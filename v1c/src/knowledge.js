@@ -202,6 +202,7 @@ const INTELLIGENCE1C = (()=>{
    else if(plan.engage&&plan.engage!==n)setup='Theo nhịp '+plan.engage+' nếu có setup và đồng đội theo kịp; không suy ra kỹ năng đang sẵn.';
    else setup='Chờ setup, quân số và tầm follow-up thực tế; nếu thiếu người mở bền vững, ưu tiên phản công hoặc bắt lẻ.';
   }
+  if(plan?.engageUncertain)setup+=' '+plan.engage+' chỉ là người mở có điều kiện; xác nhận role và build thực tế trước khi dựa vào tuyến trước.';
   const fallback=plan?.macroBranches?.[plan.macroBranches.length-1]?.action||'Nếu thiếu thông tin, quân số hoặc đường rút, không ép giao tranh; giữ wave, tầm nhìn hoặc đổi tài nguyên khi an toàn.';
   return {scope:plan?(plan.coverage||'Dự kiến'):'Lựa chọn chưa khóa',setup,primary,additional,fallback,readiness:'unknown',note:'Đây là điều kiện cần kiểm tra trước trận, không xác nhận cooldown, tiến độ, vị trí hoặc kết quả. Phải kiểm tra cả điều kiện còn lại; ưu tiên hiển thị không phải cho phép bỏ qua.',rankEffect:'none'};
  };

@@ -127,9 +127,14 @@ jobs:
           git show 2f149f721bb9047bf160cde8177ab4d87fd6d5b6:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-integrity.html
           git show 21a25da6ed3840d0d97e1508c9744fb661772f87:Rift_Strategist_v1c_internal.html > /tmp/v1c-verified-integrity.html
           python v1c/qa_integrity.py /tmp/v1c-pre-integrity.html /tmp/v1c-verified-integrity.html
-      - name: Current role-local threat uncertainty
+      - name: Historical exact role-local threat repair (frozen checkpoint)
         if: success() || failure()
-        run: python v1c/qa_uncertainty.py /tmp/v1c-verified-integrity.html Rift_Strategist_v1c_internal.html
+        run: |
+          git show 43b1ae6053e084c9f5b9824533977737cbf807d3:Rift_Strategist_v1c_internal.html > /tmp/v1c-verified-uncertainty.html
+          python v1c/qa_uncertainty.py /tmp/v1c-verified-integrity.html /tmp/v1c-verified-uncertainty.html
+      - name: Current role and build assignment consistency
+        if: success() || failure()
+        run: python v1c/qa_assignment_consistency.py /tmp/v1c-verified-uncertainty.html Rift_Strategist_v1c_internal.html
       - name: Retain current candidate test evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -149,6 +154,7 @@ jobs:
             /tmp/historical-reconciliation.json
             /tmp/integrity.json
             /tmp/uncertainty.json
+            /tmp/assignment-consistency.json
             v1c/qa/coverage_contract.json
             v1c/qa/native_file.json
             v1c/qa/intelligence.json

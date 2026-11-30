@@ -37,7 +37,7 @@
     {
       "id": "decision-consistency",
       "status": "PARTIAL",
-      "evidence": "Run 46385277107: 24/24 unchanged editorial hypotheses, 115 synthesis assertions, 130 uncertainty assertions; exact build/order/ban and all other plan fields in 16 named cases; current Game Plan/export reflect local threat list. Independent human/outcome review and broader legacy conflicts remain open."
+      "evidence": "Run 46385277107: 24/24 unchanged editorial hypotheses, 115 synthesis assertions, 130 uncertainty assertions; exact build/order/ban and all other plan fields in 16 named cases; current Game Plan/export reflect local threat list. Independent human/outcome review and broader legacy conflicts remain open. Checkpoint 17 candidate separates engagement eligibility from blended role profiles; CI pending."
     },
     {
       "id": "build-legality",
@@ -47,7 +47,7 @@
     {
       "id": "uncertainty",
       "status": "PARTIAL",
-      "evidence": "Run 46385277107: independent feasible-role enumeration 16 named cases across both sides, 130/130 assertions, six intended threat-list/priority changes, confirmed local opponents retain existing +3 bonus even with unrelated flex, ambiguous roles get none, partial duo retains only known ADC, fixed/blank parity and actual deletion. Earlier resource/local matchup controls pass. Broader assignment and resource uncertainty remain open."
+      "evidence": "Run 46385277107: independent feasible-role enumeration 16 named cases across both sides, 130/130 assertions, six intended threat-list/priority changes, confirmed local opponents retain existing +3 bonus even with unrelated flex, ambiguous roles get none, partial duo retains only known ADC, fixed/blank parity and actual deletion. Earlier resource/local matchup controls pass. Broader assignment and resource uncertainty remain open. Checkpoint 17 candidate requires role-invariant primary engagement eligibility and actual selected archetype; CI pending."
     },
     {
       "id": "regression",
