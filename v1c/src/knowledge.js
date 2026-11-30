@@ -109,6 +109,25 @@ const INTELLIGENCE1C = (()=>{
   }
   return sortWindows(rows);
  };
+ // Defensive windows use a reviewed ability and known identities only. No live state or predicted damage.
+ const survivalText={
+  damage_reduction:{priority:2,enemy:'Nếu Unbreakable Will đang hoạt động, tránh dồn cả combo vào Alistar khi còn mục tiêu an toàn khác; câu hết R hoặc giữ sát thương cho sau R. Giảm sát thương không phải bất tử, giải CC lúc kích hoạt không phải miễn CC suốt R.',own:'Giữ Unbreakable Will cho lúc thực sự bị dồn sát thương hoặc cần giải CC; không bật quá sớm. Giảm sát thương không phải bất tử hay miễn CC suốt R.'},
+  healing_amplification:{priority:2,enemy:'Nếu World Ender còn hoạt động, hạn chế cho Aatrox gây sát thương và lấy takedown; lùi khỏi vùng Q nguy hiểm, không kéo dài giao tranh bất lợi. Cân nhắc giảm hồi máu nếu hồi phục thực sự là vấn đề và có người áp dụng ổn định; không ép mua.',own:'World Ender tăng hồi phục và có thể kéo dài khi takedown. Chỉ commit khi có khả năng tiếp tục gây sát thương an toàn; không mặc định có reset, hồi đủ máu hoặc hồi sinh.'},
+  grit_shield:{priority:2,enemy:'Haymaker: quan sát Grit và khiên Sett. Né tâm W, đổi góc hoặc giữ sát thương tới khi khiên suy giảm nếu an toàn. Khiên không phải hồi máu; giảm hồi máu không giải quyết riêng cơ chế khiên, không ép mua phá khiên.',own:'Haymaker dùng Grit để tạo khiên suy giảm và phản công. Căn thời điểm theo Grit và góc trúng, không giả định khiên luôn lớn hoặc mình sống được qua mọi burst.'},
+  untargetable_window:{priority:4,enemy:'Nếu Playful / Trickster đang hoạt động, giữ kỹ năng cần trúng Fizz tới lúc hắn đáp; chuẩn bị né điểm đáp và giữ đường lui. Không suy ra E vô hiệu mọi hiệu ứng đã đặt trước.',own:'Giữ Playful / Trickster cho kỹ năng nguy hiểm hoặc đường thoát; cân nhắc điểm đáp và khả năng tái kích hoạt sớm. Không coi trạng thái không thể chọn mục tiêu là miễn mọi hiệu ứng đã đặt trước.'},
+  death_prevention:{priority:5,enemy:'Nếu Undying Rage còn hiệu lực, Tryndamere chưa thể bị kết liễu. Dùng khoảng cách, peel hoặc đổi mục tiêu an toàn; giữ kết liễu đến sau R. Hắn vẫn có thể chịu sát thương và CC, và có thể bật R khi bị CC.',own:'Undying Rage ngăn chết trong cửa sổ có giới hạn, không miễn sát thương hoặc CC. Căn lúc bật R, tính đường rút trước khi hết; không mặc định sẽ sống sau khi hiệu lực kết thúc.'},
+  outside_zone_denial:{priority:4,enemy:'Nếu Gwen ở trong Hallowed Mist và bạn ở ngoài, đừng phí kỹ năng vào mục tiêu đang được vùng bảo vệ. Chờ vùng hết, đổi mục tiêu hoặc chỉ vào trong nếu an toàn; không mặc định Gwen miễn sát thương với người ở trong vùng.',own:'Hallowed Mist bảo vệ Gwen khỏi đối thủ bên ngoài khi cô ở trong vùng; tận dụng vị trí, đừng coi đối thủ đã vào trong là bị vô hiệu. Không tự lao vào chỉ vì W còn sẵn.'},
+  shared_death_zone:{priority:6,enemy:"Nếu Lamb's Respite đang hoạt động, cả hai phe trong vùng đều được bảo vệ khỏi kết liễu. Kiểm tra vị trí mục tiêu; giữ kết liễu cho sau khi vùng kết thúc hoặc mục tiêu ra khỏi vùng nếu an toàn. Không giả định mục tiêu trong vùng chỉ là đồng minh Kindred.",own:"Lamb's Respite có thể cứu đồng minh nhưng cũng cứu đối thủ trong vùng. Dùng khi lợi ích cứu người đáng giá; phối hợp vị trí, giữ đòn kết liễu cho sau khi vùng kết thúc. Không coi R là bảo vệ toàn bản đồ.",ally:"Kindred đồng minh: Lamb's Respite cũng có thể cứu đối thủ trong vùng. Phối hợp vị trí và đòn kết liễu khi vùng hết; đừng dồn hết combo vào mục tiêu đã chạm ngưỡng bảo vệ. Không mặc định Kindred sẽ bật R đúng lúc."}
+ };
+ const survivalWindows=(n,allies,enemies)=>{
+  if(!profiles[n])return [];const known=xs=>[...new Set(xs)].filter(x=>x!==n&&profiles[x]).sort(),e=known(enemies),a=known(allies);
+  if(!e.length)return [];const row=(x,side)=>({id:'1c-survival-'+x.champion.toLowerCase()+'-'+side,family:'survival',relation:x.activation.kind,side,priority:survivalText[x.activation.kind].priority,names:[x.champion],text:survivalText[x.activation.kind][side],evidenceLevel:'E2',inputLevel:'E3',claimId:x.id,sourceUrl:x.source.url,sourceUrls:[x.source.url],rankEffect:'none'});
+  const own=reviewedAbilities.get(n),out=[];
+  if(own&&survivalText[own.activation.kind])out.push(row(own,'own'));
+  const ally=reviewedAbilities.get('Kindred');if(a.includes('Kindred')&&!e.includes('Kindred')&&ally)out.push(row(ally,'ally'));
+  const threats=e.map(x=>reviewedAbilities.get(x)).filter(x=>x&&survivalText[x.activation.kind]).map(x=>row(x,'enemy'));
+  return [...out,...sortWindows(threats)];
+ };
  const laneReady=(c,r)=>{const a=c.knownA||[],e=c.knownE||[];return r>=3?!!(a[3]&&a[4]&&e[3]&&e[4]):!!(a[r]&&e[r]);};
  const commit=(c,b,q)=>{
   const enemies=(c.enemyNames||c.e).filter(Boolean),out=[];
@@ -117,11 +136,11 @@ const INTELLIGENCE1C = (()=>{
   const opener=dive.find(n=>lock.some(x=>x!==n));const follow=lock.find(n=>n!==opener);
   if(['dps','peel','poke','control'].includes(q.kind)&&opener&&follow&&!q.commitRules.some(x=>x.names.includes(opener)&&x.names.includes(follow)))out.push({id:'1c-dive-lock',names:[opener,follow],text:'Nếu nguồn áp sát mở và nguồn khóa khác đủ tầm, có thể nối áp lực lên backline. Giữ công cụ phòng thủ cho lượt vào, tránh đứng cô lập; không suy ra cooldown hoặc thứ tự kỹ năng.',evidenceLevel:'E2',inputLevel:'E1'});
   if(!out.length&&poke.length>=2&&['front','follow','peel'].includes(q.kind))out.push({id:'1c-poke-window',names:poke.slice(0,3),text:'Nếu bị bào máu trước objective, ưu tiên reset và wave; chỉ mở khi carry đủ tầm và còn máu. Không giả định đội đã mất máu.',evidenceLevel:'E2',inputLevel:'E1'});
-  return [...out.slice(0,2),...controlWindows(c.n,enemies),...accessWindows(c.n,enemies),...damageWindows(c.n,enemies)];
+  return [...out.slice(0,2),...controlWindows(c.n,enemies),...accessWindows(c.n,enemies),...damageWindows(c.n,enemies),...survivalWindows(c.n,c.allyNames||c.a,enemies)];
  };
  if(JSON.stringify(RESEARCH1C.ontology.champions)!==JSON.stringify(NAMES)||JSON.stringify(RESEARCH1C.ontology.fields)!==JSON.stringify(fields)||JSON.stringify(RESEARCH1C.ontology.signals)!==JSON.stringify(Object.keys(TAG)))throw Error('Knowledge ontology differs from frozen runtime');
  const context=(c,b,q)=>({champion:c.n,patch,role:S.role,archetype:b.plan,knownRoles:LANES.map((name,r)=>({name,ally:c.knownA[r]||null,enemy:c.knownE[r]||null,matchupReady:laneReady(c,r)})),knownIdentities:{ally:c.allyNames,enemy:c.enemyNames},mission:q.kind,engageType:q.engageType||null,plannedItems:itemCapabilities1b(b),evidence:'E1 inherited; E2 conditional inference; no empirical calibration'});
- return {patch,fields,profiles,rules,infer,laneReady,commit,context,controlWindows,accessWindows,damageWindows};
+ return {patch,fields,profiles,rules,infer,laneReady,commit,context,controlWindows,accessWindows,damageWindows,survivalWindows};
 })();
 
-function claimUI1c(c){const claims=[c.n,...(c.enemyNames||c.e)].filter(Boolean).flatMap(n=>INTELLIGENCE1C.profiles[n]?.fields.mechanics.claims||[]);return claims.length?`<details><summary>Evidence cơ chế · ${claims.length} ghi nhận</summary>${claims.map(x=>`<p class="caption"><b>${H(x.champion)} · ${H(x.level)}</b> · ${H(x.statement)} · <a href="${H(x.source.url)}" target="_blank" rel="noopener noreferrer">Nguồn</a><br><small>${H(x.origin)} · ${H(x.patchScope)}</small></p>`).join('')}</details>`:'';}
+function claimUI1c(c){const enemies=(c.enemyNames||c.e).filter(Boolean),allies=(c.allyNames||c.a).filter(Boolean),claims=[...new Set([c.n,...enemies,...(enemies.length&&allies.includes('Kindred')?['Kindred']:[])])].filter(Boolean).flatMap(n=>INTELLIGENCE1C.profiles[n]?.fields.mechanics.claims||[]);return claims.length?`<details><summary>Evidence cơ chế · ${claims.length} ghi nhận</summary>${claims.map(x=>`<p class="caption"><b>${H(x.champion)} · ${H(x.level)}</b> · ${H(x.statement)} · <a href="${H(x.source.url)}" target="_blank" rel="noopener noreferrer">Nguồn</a><br><small>${H(x.origin)} · ${H(x.patchScope)}</small></p>`).join('')}</details>`:'';}

@@ -64,12 +64,13 @@ jobs:
         run: |
           mkdir -p qa/completion
           python dev/qa_ranking_completion.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html
-      - name: Draft and briefing consolidation parity
+      - name: Historical Draft and briefing exact parity (frozen checkpoint)
         if: success() || failure()
         run: |
           set -o pipefail
           git show 104cf5df7931a2c30a2138e0cb6fa110510a9d71:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-draft-consolidation.html
-          python v1c/qa_draft_consolidation.py /tmp/v1c-pre-draft-consolidation.html Rift_Strategist_v1c_internal.html | tee /tmp/draft-consolidation.json
+          git show 0803965d55aad6f8b40108854e8cc034afe80a61:Rift_Strategist_v1c_internal.html > /tmp/v1c-verified-draft-consolidation.html
+          python v1c/qa_draft_consolidation.py /tmp/v1c-pre-draft-consolidation.html /tmp/v1c-verified-draft-consolidation.html | tee /tmp/draft-consolidation.json
       - name: Historical runtime lifecycle exact parity (frozen checkpoint)
         if: success() || failure()
         run: |
@@ -89,6 +90,12 @@ jobs:
           set -o pipefail
           git show ba6756b9503c34e291ab6a92f5de3ee4b52e5794:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-delivery.html
           python v1c/qa_damage_windows.py /tmp/v1c-pre-delivery.html Rift_Strategist_v1c_internal.html | tee /tmp/damage-windows.json
+      - name: Reviewed survivability decision benchmark
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          git show 0803965d55aad6f8b40108854e8cc034afe80a61:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-survival.html
+          python v1c/qa_survival_windows.py /tmp/v1c-pre-survival.html Rift_Strategist_v1c_internal.html | tee /tmp/survival-windows.json
       - name: Retain current candidate test evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -101,6 +108,7 @@ jobs:
             /tmp/lifecycle.json
             /tmp/access-windows.json
             /tmp/damage-windows.json
+            /tmp/survival-windows.json
             v1c/qa/intelligence.json
             Rift_Strategist_v11_0_6_3_stress_results.json
             Rift_Strategist_v11_0_6_final_QA.json

@@ -598,6 +598,167 @@
         "scope": "enemy",
         "ability": "Final Spark"
       }
+    },
+    {
+      "id": "review-73g-alistar-survival",
+      "champion": "Alistar",
+      "field": "mechanics",
+      "statement": "Unbreakable Will removes crowd control on activation and grants temporary damage reduction.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c survivability mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/alistar",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide, accessed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; scope defense, targetability, timing, both-team zone and limitations; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Not permanent crowd-control immunity, not invulnerability, no assertion about every damage type or exact true-damage interaction.",
+      "activation": {
+        "kind": "damage_reduction",
+        "scope": "self",
+        "ability": "Unbreakable Will"
+      }
+    },
+    {
+      "id": "review-73g-aatrox-survival",
+      "champion": "Aatrox",
+      "field": "mechanics",
+      "statement": "World Ender increases healing, attack damage and movement speed; takedowns can extend its duration. Umbral Dash grants physical vamp against champions.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c survivability mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/aatrox",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide, accessed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; scope defense, targetability, timing, both-team zone and limitations; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "No quantified healing prediction, guaranteed takedown, or universal anti-heal requirement; no revival claim.",
+      "activation": {
+        "kind": "healing_amplification",
+        "scope": "self",
+        "ability": "World Ender"
+      }
+    },
+    {
+      "id": "review-73g-sett-survival",
+      "champion": "Sett",
+      "field": "mechanics",
+      "statement": "Haymaker consumes stored Grit to create a decaying shield and strike; center deals true damage and outer area physical damage.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c survivability mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/sett",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide, accessed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; scope defense, targetability, timing, both-team zone and limitations; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "No live Grit, shield size or hit prediction; shield is not healing, and an anti-shield purchase is not automatic.",
+      "activation": {
+        "kind": "grit_shield",
+        "scope": "self",
+        "ability": "Haymaker"
+      }
+    },
+    {
+      "id": "review-73g-fizz-survival",
+      "champion": "Fizz",
+      "field": "mechanics",
+      "statement": "Fizz becomes untargetable while balanced on the trident; recast can end the window early.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c survivability mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/fizz",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide, accessed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; scope defense, targetability, timing, both-team zone and limitations; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Untargetability is not blanket immunity to prior effects; no exact spell cancellation guarantee or live duration inference.",
+      "activation": {
+        "kind": "untargetable_window",
+        "scope": "self",
+        "ability": "Playful / Trickster"
+      }
+    },
+    {
+      "id": "review-73g-tryndamere-survival",
+      "champion": "Tryndamere",
+      "field": "mechanics",
+      "statement": "Undying Rage temporarily prevents death and can be cast while crowd controlled.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c survivability mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/tryndamere",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide, accessed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; scope defense, targetability, timing, both-team zone and limitations; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Not immunity to damage or crowd control; no assertion about actual current cooldown or health.",
+      "activation": {
+        "kind": "death_prevention",
+        "scope": "self",
+        "ability": "Undying Rage"
+      }
+    },
+    {
+      "id": "review-73g-gwen-survival",
+      "champion": "Gwen",
+      "field": "mechanics",
+      "statement": "Inside Hallowed Mist Gwen is untargetable to enemies outside the zone and gains resistances; the mist can move once with her.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c survivability mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/gwen",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide, accessed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; scope defense, targetability, timing, both-team zone and limitations; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Not universal invulnerability; attackers inside the mist are not excluded by this position rule. No forced entry recommendation or exact pair collision tested.",
+      "activation": {
+        "kind": "outside_zone_denial",
+        "scope": "self",
+        "ability": "Hallowed Mist"
+      }
+    },
+    {
+      "id": "review-73g-kindred-survival",
+      "champion": "Kindred",
+      "field": "mechanics",
+      "statement": "Lamb's Respite creates a zone preventing death of units within it on both teams; low-health units inside become protected from damage and healing until the zone ends, then remaining units are healed. Structures excluded.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c survivability mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/kindred",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide, accessed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; scope defense, targetability, timing, both-team zone and limitations; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "No claim about exact objective/Smite timing, health threshold tracking, current position or cooldown. Protection can benefit enemies; leaving the zone changes eligibility.",
+      "activation": {
+        "kind": "shared_death_zone",
+        "scope": "all_units_in_zone",
+        "ability": "Lamb's Respite"
+      }
     }
   ]
 }

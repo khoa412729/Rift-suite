@@ -30,7 +30,8 @@ def validate(o,r,c):
     activation_scopes={'self_cc_immunity':'self','self_spell_shield':'self','magic_shield_cc_immunity':'self_or_ally'}
     access_abilities={'Poppy':('dash_stop','nearby_enemies','Steadfast Presence'),'Rakan':('dash_entry','self','Grand Entrance'),'Ezreal':('blink','self','Arcane Shift'),'Kassadin':('blink','self','Riftwalk'),'Nocturne':('unstoppable_entry','self','Paranoia'),'Janna':('knockback_peel','nearby_enemies','Monsoon')}
     delivery_abilities={'Jax':('attack_dodge','self','Counter Strike'),'Shen':('attack_block_zone','self_or_ally',"Spirit's Refuge"),'Master Yi':('attack_true_damage','self','Wuju Style'),'Yasuo':('projectile_wall','wall','Wind Wall'),'Ashe':('traveling_projectile','enemy','Enchanted Crystal Arrow'),'Lux':('beam_spell','enemy','Final Spark')}
-    typed_abilities={**access_abilities,**delivery_abilities}
+    survival_abilities={'Alistar':('damage_reduction','self','Unbreakable Will'),'Aatrox':('healing_amplification','self','World Ender'),'Sett':('grit_shield','self','Haymaker'),'Fizz':('untargetable_window','self','Playful / Trickster'),'Tryndamere':('death_prevention','self','Undying Rage'),'Gwen':('outside_zone_denial','self','Hallowed Mist'),'Kindred':('shared_death_zone','all_units_in_zone',"Lamb's Respite")}
+    typed_abilities={**access_abilities,**delivery_abilities,**survival_abilities}
     for x in c['claims']:
         require(txt(x['id']) and re.fullmatch(r'[a-z0-9-]+',x['id']) is not None,'claim id');ids.append(x['id'])
         require(x['champion'] in o['champions'] and x['field'] in o['fields'],'unknown champion/field')
