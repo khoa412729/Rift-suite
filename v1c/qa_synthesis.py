@@ -65,7 +65,7 @@ with sync_playwright() as w:
             el=p.locator('[data-synthesis1c]')
             ck('Khống chế' in el.text_content() and 'Veigar + Lulu' in el.text_content(),side+' explicit control retained in '+tab)
     # A real reviewed control window and inherited lock row in opposite insertion orders.
-    mixed=p.evaluate("""()=>{const rows=INTELLIGENCE1C.controlWindows('Lux',['Olaf','Ahri','Nautilus']);const legacy={id:'nautilus-ahri',names:['Nautilus','Ahri'],text:'Inherited multi-lock condition'};const poke={id:'1c-poke-window',names:['Ahri'],text:'Poke condition',inputLevel:'E1'};const run=x=>INTELLIGENCE1C.synthesize('Lux',[],['Olaf','Ahri','Nautilus'],x,[],{kind:'burst'});const a=run([legacy,poke,...rows]),b=run([...rows,poke,legacy]);return {a,b,reviewed:rows.length}}""")
+    mixed=p.evaluate("""()=>{const rows=INTELLIGENCE1C.controlWindows('Nautilus',['Olaf','Ahri','Vi']);const legacy={id:'1c-lock-chain',names:['Vi','Ahri'],text:'Inherited multi-lock condition',inputLevel:'E1'};const poke={id:'1c-poke-window',names:['Ahri'],text:'Poke condition',inputLevel:'E1'};const run=x=>INTELLIGENCE1C.synthesize('Nautilus',[],['Olaf','Ahri','Vi'],x,[],{kind:'front'});const a=run([legacy,poke,...rows]),b=run([...rows,poke,legacy]);return {a,b,reviewed:rows.length}}""")
     ck(mixed['reviewed']>0,'actual reviewed control fixture active')
     ck(mixed['a']==mixed['b'],'mixed control priority independent of order')
     groups={g['id']:g for g in mixed['a']['primary']+mixed['a']['additional']}
