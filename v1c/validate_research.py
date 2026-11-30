@@ -32,6 +32,7 @@ def validate(o,r,c):
     delivery_abilities={'Jax':('attack_dodge','self','Counter Strike'),'Shen':('attack_block_zone','self_or_ally',"Spirit's Refuge"),'Master Yi':('attack_true_damage','self','Wuju Style'),'Yasuo':('projectile_wall','wall','Wind Wall'),'Ashe':('traveling_projectile','enemy','Enchanted Crystal Arrow'),'Lux':('beam_spell','enemy','Final Spark')}
     survival_abilities={'Alistar':('damage_reduction','self','Unbreakable Will'),'Aatrox':('healing_amplification','self','World Ender'),'Sett':('grit_shield','self','Haymaker'),'Fizz':('untargetable_window','self','Playful / Trickster'),'Tryndamere':('death_prevention','self','Undying Rage'),'Gwen':('outside_zone_denial','self','Hallowed Mist'),'Kindred':('shared_death_zone','all_units_in_zone',"Lamb's Respite")}
     typed_abilities={**access_abilities,**delivery_abilities,**survival_abilities}
+    power_abilities={'Kayle':('power_level','self','Divine Ascent'),'Nasus':('power_damage_stack','self','Siphoning Strike'),'Veigar':('power_ap_stack','self','Phenomenal Evil Power'),'Kayn':('power_form','self','The Darkin Scythe'),'Renekton':('power_resource','self','Reign of Anger'),"Kai'Sa":('power_evolution','self','Second Skin'),'Kindred':('power_mark','self','Mark of the Kindred')}
     for x in c['claims']:
         require(txt(x['id']) and re.fullmatch(r'[a-z0-9-]+',x['id']) is not None,'claim id');ids.append(x['id'])
         require(x['champion'] in o['champions'] and x['field'] in o['fields'],'unknown champion/field')
@@ -49,11 +50,12 @@ def validate(o,r,c):
             require(isinstance(a,dict) and set(a) in ({'kind','scope'},{'kind','scope','ability'}),'invalid typed activation')
             require(x['level']=='E3' and x['patchScope']=='7.3g' and x['field']=='mechanics' and txt(x.get('limitations')),'activation requires reviewed patch-scoped mechanic and limits')
             if 'ability' in a:
-                require(typed_abilities.get(x['champion'])==(a['kind'],a['scope'],a['ability']),'unapproved typed ability/kind/scope')
+                require((power_abilities if a['kind'].startswith('power_') else typed_abilities).get(x['champion'])==(a['kind'],a['scope'],a['ability']),'unapproved typed ability/kind/scope')
             else:
                 require(a['kind'] in activation_scopes and a['scope']==activation_scopes[a['kind']],'unknown activation kind or incompatible scope')
-            require(x['champion'] not in activated,'duplicate or conflicting active mechanic claim')
-            activated.add(x['champion'])
+            key=(x['champion'],'power' if a['kind'].startswith('power_') else 'interaction')
+            require(key not in activated,'duplicate or conflicting active mechanic claim within family')
+            activated.add(key)
     require(unique(ids),'duplicate claim id')
     return {'ontology':o,'rules':r['rules'],'claims':c['claims']}
 

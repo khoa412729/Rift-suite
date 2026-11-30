@@ -96,6 +96,12 @@ jobs:
           set -o pipefail
           git show 0803965d55aad6f8b40108854e8cc034afe80a61:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-survival.html
           python v1c/qa_survival_windows.py /tmp/v1c-pre-survival.html Rift_Strategist_v1c_internal.html | tee /tmp/survival-windows.json
+      - name: Reviewed power-window decision benchmark
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          git show 1f844fc38423c64e317f582b43ded5081bfafb7a:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-power.html
+          python v1c/qa_power_windows.py /tmp/v1c-pre-power.html Rift_Strategist_v1c_internal.html | tee /tmp/power-windows.json
       - name: Retain current candidate test evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -109,6 +115,7 @@ jobs:
             /tmp/access-windows.json
             /tmp/damage-windows.json
             /tmp/survival-windows.json
+            /tmp/power-windows.json
             v1c/qa/intelligence.json
             Rift_Strategist_v11_0_6_3_stress_results.json
             Rift_Strategist_v11_0_6_final_QA.json
