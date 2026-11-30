@@ -70,10 +70,6 @@ class DefenseTest(unittest.TestCase):
         with self.assertRaises(ValueError): c.auto("a")
 
     def test_lethal_primary_no_secondary_refund(self):
-        c=Combat(YiState(100,40),{"a":Target(350)})
-        c.cast("Q",marks={"a":4})
-        c.advance(1000)
-        # Q leaves 210 HP, replace with a fresh scenario to isolate primary kill.
         c=Combat(YiState(100,40),{"a":Target(490)})
         c.cast("Q",marks={"a":4}); c.advance(1000)
         for time in (1000,2000,3000,4000):
@@ -84,10 +80,11 @@ class DefenseTest(unittest.TestCase):
         self.assertEqual(c.targets["a"].hp,0)
 
     def test_proc_lethal_primary_no_secondary(self):
-        c=Combat(YiState(100,40),{"a":Target(430)},procs=(Proc("test","on_hit",Damage(true=10)),))
+        c=Combat(YiState(100,40),{"a":Target(435)},procs=(Proc("test","on_hit",Damage(true=10)),))
         for time in (0,1000,2000,3000):
             c.advance(time); c.auto("a")
         self.assertEqual(c.targets["a"].hp,0)
+        self.assertEqual([e["source"] for e in c.trace if e["kind"]=="damage"][-1],"test")
         self.assertEqual(c.yi.passive_stacks,0)
         self.assertEqual(sum(e.kind=="auto_hit" for e in c.yi.events),4)
 
