@@ -12,7 +12,7 @@
     {
       "id": "protected-foundation",
       "status": "PASS",
-      "evidence": "Protected foundation verifier and runtime equality passed in run 46368440374."
+      "evidence": "Protected foundation verifier and runtime equality passed in run 46385277107."
     },
     {
       "id": "architecture",
@@ -37,7 +37,7 @@
     {
       "id": "decision-consistency",
       "status": "PARTIAL",
-      "evidence": "Run 46365930918: 115 synthesis assertions, 24/24 unchanged predeclared editorial decision-quality hypotheses; 22 comparable v1b cases pass, two v1c-only cases pass. M07 first failure retained and repaired by explicit inherited multi-lock grouping, not score changes. Independent human/outcome review and broader legacy conflicts remain open."
+      "evidence": "Run 46385277107: 24/24 unchanged editorial hypotheses, 115 synthesis assertions, 130 uncertainty assertions; exact build/order/ban and all other plan fields in 16 named cases; current Game Plan/export reflect local threat list. Independent human/outcome review and broader legacy conflicts remain open."
     },
     {
       "id": "build-legality",
@@ -47,35 +47,35 @@
     {
       "id": "uncertainty",
       "status": "PARTIAL",
-      "evidence": "22 local matchup/resource/context controls passed again on current candidate; full uncertainty audit remains open. Checkpoint 16 candidate fixes role-local threat priority under unrelated flex; independent assignment enumeration pending."
+      "evidence": "Run 46385277107: independent feasible-role enumeration 16 named cases across both sides, 130/130 assertions, six intended threat-list/priority changes, confirmed local opponents retain existing +3 bonus even with unrelated flex, ambiguous roles get none, partial duo retains only known ADC, fixed/blank parity and actual deletion. Earlier resource/local matchup controls pass. Broader assignment and resource uncertainty remain open."
     },
     {
       "id": "regression",
       "status": "PASS",
-      "evidence": "Run 46368440374: full current version-aware regression contract PASS. Original archived QA112 and QA116 ranking expressions replayed verbatim against immediate v1b DQ: 40 full rank/ban snapshots and 65 x 3 rank sensitivity contexts identical. QA115 original targeted expression PASS; independent full exact/group/fallback projection 40612/40612 identical, 9266 intended fallback activations. 40 additional rank/ban snapshots identical. Historical failures vs obsolete versions preserved and not relabeled PASS. Prior current suites and 24 editorial hypotheses pass; 715 all-role, 49457 stress. No empirical certification."
+      "evidence": "Run 46385277107: all current regression suites PASS, 195 ranking contexts unchanged, historical version-aware pair/rank/ban contracts, current quality 24/24, 130 uncertainty controls. Historical exact Draft/lifecycle/architecture comparators on explicitly frozen verified checkpoints. No empirical efficacy claim."
     },
     {
       "id": "stress",
       "status": "PASS",
-      "evidence": "Five seeds, 49457 assertions, zero assertion failures in run 46368440374; diagnostics retained."
+      "evidence": "Five seeds, 49457 assertions, zero assertion failures in run 46385277107; diagnostics retained."
     },
     {
       "id": "compatibility",
       "status": "BLOCKED",
-      "evidence": "Desktop Linux Chromium actual file:// navigation, localStorage, save/reload/resume, valid/invalid CSV, CSV download and clipboard write/read: 11/11 PASS, run 46368440374. Separate injected storage/fallback suite 11/11. Physical iOS/iPadOS Safari and Android devices unavailable; gate remains BLOCKED."
+      "evidence": "Current desktop Chromium file-origin report 11/11, zero failed/blocked in run 46385277107. Physical iOS/iPadOS Safari and Android remain unavailable; gate BLOCKED."
     },
     {
       "id": "reproducibility",
       "status": "PASS",
-      "evidence": "Canonical source build byte-compared with candidate; frozen v1b archive SHA and nested CRC verified in run 46368440374."
+      "evidence": "Canonical source build byte-compared with candidate in run 46385277107."
     }
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "21a25da6ed3840d0d97e1508c9744fb661772f87",
-    "artifactSha256": "49377652e52c036238e4da0fe7082c31922b4c3977f5ac4c4c5617eef0062ab3",
-    "actionsRun": 46381348917,
-    "actionsArtifactId": 15359280561,
+    "commit": "0333d591a8d97f9718569256eb6ae28fb0d28bcc",
+    "artifactSha256": "beadfb164f14f2f44ca502e48c8acc37786da6d9d7b89ac5ee5c4e82ab520c1f",
+    "actionsRun": 46385277107,
+    "actionsArtifactId": 15360826197,
     "ciStatus": "PASS",
     "verified": {
       "boundaryControls": 9,
@@ -122,9 +122,12 @@
       "integrityCases": 30,
       "integrityAssertions": 781,
       "inventoryFunctions": 146,
-      "observedFunctions": 129
+      "observedFunctions": 129,
+      "uncertaintyCases": 16,
+      "uncertaintyAssertions": 130,
+      "uncertaintyChangedCases": 6
     },
-    "scope": "Verified checkpoint 15; exact decision and DOM parity, current uncertainty candidate pending. Not native mobile or empirical outcome validation.",
+    "scope": "Current role-local threat repair verified. Historical exact architecture comparator 781 assertions rerun against frozen checkpoint 15; new uncertainty test and general current suites on current artifact. No physical mobile or empirical outcome certification.",
     "historicalLifecycleComparator": {
       "assertions": 104,
       "artifactSha256": "3b8a150491c5f84a147d312898c28d2f82d966bd4e3d23a205eb654752a4f917",
@@ -137,6 +140,13 @@
       "artifactSha256": "2e9ae11ec27e1996689969f27e20b000bf48a0f1b1355d0f50bcaad90485a22f",
       "commit": "0803965d55aad6f8b40108854e8cc034afe80a61",
       "reason": "Exact historical explanations intentionally differ after survival advice integration; unchanged comparator rerun on frozen verified checkpoint. Current ranking regression, prior mechanism benchmarks and new survivability decision parity remain active."
+    },
+    "historicalArchitectureComparator": {
+      "commit": "21a25da6ed3840d0d97e1508c9744fb661772f87",
+      "artifactSha256": "49377652e52c036238e4da0fe7082c31922b4c3977f5ac4c4c5617eef0062ab3",
+      "cases": 30,
+      "assertions": 781,
+      "reason": "Intentional local threat priority changes in checkpoint 16; prior full exact comparator retained on verified checkpoint 15."
     }
   },
   "remaining": [
