@@ -2,6 +2,7 @@
 from pathlib import Path
 import json,re,datetime,sys
 from urllib.parse import urlparse
+from mechanism_engine import compile_mechanisms
 ROOT=Path(__file__).resolve().parent
 
 def load(root=ROOT/'research'):
@@ -74,7 +75,9 @@ def validate(o,r,c):
         key=(x['side'],*sorted((a['champion'],b['champion'])))
         require(key not in pair_keys,'duplicate champion pair for side');pair_keys.add(key)
         require(strings(x['labels']) and len(x['labels'])==2 and txt(x['adviceA']) and txt(x['adviceB']),'missing paired advice/ability labels')
-    return {'ontology':o,'rules':r['rules'],'claims':c['claims'],'reviewedPairs':r.get('reviewedPairs',[])}
+    engine=r.get('mechanismEngine')
+    generated=compile_mechanisms(engine,c['claims'],r.get('reviewedPairs',[]),o['champions']) if engine is not None else []
+    return {'ontology':o,'rules':r['rules'],'claims':c['claims'],'reviewedPairs':r.get('reviewedPairs',[]),'mechanismPairs':generated}
 
 if __name__=='__main__':
     d=load();print(f"Validated structure: {len(d['ontology']['champions'])} champions; {len(d['rules'])} rules; {len(d['claims'])} claims. No source truth certification.")

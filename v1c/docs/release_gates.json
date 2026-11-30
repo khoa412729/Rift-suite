@@ -32,7 +32,7 @@
     {
       "id": "interaction-intelligence",
       "status": "PARTIAL",
-      "evidence": "Run 46365930918: prior 40612 pair contexts, 85 access, 103 delivery, 127 survival, 148 power and 115 synthesis controls. Inherited multi-lock explicit control grouping with separate provenance and conditional priority. No empirical calibration. Checkpoint 21 run 46393906365: full CI PASS, H11/H18 resolved, 20 assignment cases / 82 controls; remaining ranking hypotheses H02/H04/H05 open. 22 new two-claim pair rules awaiting CI; no empirical calibration. Batch A run 46405309133 PASS: 22 pairs, 536 controls, 40612 contexts, 44 directed activations. Batch B adds 100 pairs pending CI."
+      "evidence": "Run 46365930918: prior 40612 pair contexts, 85 access, 103 delivery, 127 survival, 148 power and 115 synthesis controls. Inherited multi-lock explicit control grouping with separate provenance and conditional priority. No empirical calibration. Checkpoint 21 run 46393906365: full CI PASS, H11/H18 resolved, 20 assignment cases / 82 controls; remaining ranking hypotheses H02/H04/H05 open. 22 new two-claim pair rules awaiting CI; no empirical calibration. Batch A run 46405309133 PASS: 22 pairs, 536 controls, 40612 contexts, 44 directed activations. Batch B adds 100 pairs pending CI. Batch B run 46406289441 PASS: 122 pairs, 2948 controls. Mechanism Engine compiles 153 additional conditional pairs from 32 capability groups and 22 templates, pending CI."
     },
     {
       "id": "decision-consistency",
@@ -72,10 +72,10 @@
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "b1c4933026dd9041c1dda42e856dec93c4e3a380",
-    "artifactSha256": "be5058cf2b54dbd5287fc2f0e5118565c9f7a6392886246828875fc8ac27930d",
-    "actionsRun": 46405309133,
-    "actionsArtifactId": 15371324678,
+    "commit": "1eaef12d6dbb689aaef3362d9959d11aa92b6eff",
+    "artifactSha256": "079849b6fa14bcbd42a2fa9b3c900bdbada00a3a9de9417de436fcae0cce8e50",
+    "actionsRun": 46406289441,
+    "actionsArtifactId": 15373195792,
     "ciStatus": "PASS",
     "verified": {
       "boundaryControls": 9,
@@ -134,12 +134,12 @@
       "rosterCompletionAssertions": 2011,
       "sourceReviewedClaims": 144,
       "sourceReviewedChampions": 143,
-      "reviewedPairRules": 22,
-      "reviewedPairAssertions": 536,
+      "reviewedPairRules": 122,
+      "reviewedPairAssertions": 2948,
       "reviewedPairContexts": 40612,
-      "reviewedPairActivations": 44
+      "reviewedPairActivations": 244
     },
-    "scope": "Interaction A full CI PASS; 22 paired conditional rules; 536 controls; roster D preserved; 39/42 editorial hypotheses.",
+    "scope": "Interaction B full CI PASS; 122 paired conditional rules, 2948 controls, 40612 contexts, 244 ordered activations. No scoring change.",
     "historicalLifecycleComparator": {
       "assertions": 104,
       "artifactSha256": "3b8a150491c5f84a147d312898c28d2f82d966bd4e3d23a205eb654752a4f917",
@@ -316,20 +316,22 @@
     "interactionIntelligence": {
       "status": "IN_PROGRESS",
       "latestVerified": {
-        "batch": "A",
-        "commit": "b1c4933026dd9041c1dda42e856dec93c4e3a380",
-        "run": 46405309133,
-        "pairs": 22,
-        "checks": 536,
+        "batch": "B",
+        "commit": "1eaef12d6dbb689aaef3362d9959d11aa92b6eff",
+        "run": 46406289441,
+        "pairs": 122,
+        "checks": 2948,
         "orderedContexts": 40612,
-        "orderedActivations": 44
+        "orderedActivations": 244
       },
       "pending": {
-        "batch": "B",
-        "newPairs": 100,
-        "totalPairs": 122,
-        "expectedOrderedActivations": 244,
-        "scope": "Nine relation groups; indexed by champion; cumulative QA across full roster and real contexts; no scoring change."
+        "batch": "Mechanism Engine",
+        "capabilities": 32,
+        "templates": 22,
+        "newGeneratedPairs": 153,
+        "totalPairs": 275,
+        "expectedOrderedActivations": 550,
+        "scope": "Build-time compile, explicit overrides, role legality, conditional advice and exhaustive QA. No new E3 or weights; pending CI."
       }
     },
     "strategicDecision": {

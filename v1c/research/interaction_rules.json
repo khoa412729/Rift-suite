@@ -1672,5 +1672,1416 @@
       "adviceA": "Dùng Tidecaller's Blessing khi Lee Sin có nhịp đòn hồi năng lượng và mục tiêu an toàn trong tầm. Không giả định toàn bộ đòn hoặc kỹ năng đều tiêu thụ buff giống nhau.",
       "adviceB": "Nếu nhận Tidecaller's Blessing, khai thác nhịp đòn hồi năng lượng từ Flurry khi đủ tầm; không vượt tuyến trước chỉ để dùng hết buff."
     }
-  ]
+  ],
+  "mechanismEngine": {
+    "schema": 1,
+    "capabilities": {
+      "attack": [
+        {
+          "claim": "review-73g-kogmaw-field-damage",
+          "ability": "Bio-Arcane Barrage",
+          "detail": "sát thương phép theo máu từ đòn đánh"
+        },
+        {
+          "claim": "review-73g-vayne-field-damage",
+          "ability": "Silver Bolts",
+          "detail": "nhịp đánh cùng mục tiêu"
+        },
+        {
+          "claim": "review-73g-lucian-field-mobility",
+          "ability": "Lightslinger",
+          "detail": "đòn kép sau kỹ năng"
+        },
+        {
+          "claim": "review-73g-riven-field-damage",
+          "ability": "Runic Blade",
+          "detail": "đòn đánh cường hóa"
+        },
+        {
+          "claim": "review-73g-twitch-field-damage",
+          "ability": "Deadly Venom",
+          "detail": "đòn đánh tích độc"
+        },
+        {
+          "claim": "review-73g-lee-sin-field-resource",
+          "ability": "Flurry",
+          "detail": "đòn đánh hồi năng lượng"
+        },
+        {
+          "claim": "review-73g-ambessa-field-resource",
+          "ability": "Drakehound's Step",
+          "detail": "đòn đánh cường hóa hồi năng lượng"
+        },
+        {
+          "claim": "review-73g-master-yi-delivery",
+          "ability": "Wuju Style",
+          "detail": "sát thương chuẩn gắn với đòn đánh"
+        },
+        {
+          "claim": "review-73g-jhin-field-resource",
+          "ability": "Whisper",
+          "detail": "đạn và đòn cuối"
+        },
+        {
+          "claim": "review-73g-graves-field-resource",
+          "ability": "New Destiny",
+          "detail": "đòn đánh và nhịp nạp"
+        },
+        {
+          "claim": "review-73g-varus-field-damage",
+          "ability": "Blighted Quiver",
+          "detail": "đòn đánh tích Blight"
+        },
+        {
+          "claim": "review-73g-nasus-power",
+          "ability": "Siphoning Strike",
+          "detail": "đòn Q tích lũy"
+        },
+        {
+          "claim": "review-73g-maokai-field-durability",
+          "ability": "Sap Magic",
+          "detail": "đòn đánh hồi phục"
+        },
+        {
+          "claim": "review-73g-kayle-power",
+          "ability": "Divine Ascent",
+          "detail": "đòn đánh theo ngưỡng cấp"
+        }
+      ],
+      "attack_gate": [
+        {
+          "claim": "review-73g-jax-delivery",
+          "ability": "Counter Strike",
+          "detail": "né đòn đủ điều kiện"
+        },
+        {
+          "claim": "review-73g-shen-delivery",
+          "ability": "Spirit's Refuge",
+          "detail": "chặn đòn trong vùng"
+        },
+        {
+          "claim": "review-73g-nilah-field-durability",
+          "ability": "Jubilant Veil",
+          "detail": "né đòn đủ điều kiện, không phải đòn trụ"
+        },
+        {
+          "claim": "review-73g-teemo-field-damage",
+          "ability": "Blinding Dart",
+          "detail": "làm đòn đủ điều kiện bị mù"
+        }
+      ],
+      "retaliate": [
+        {
+          "claim": "review-73g-rammus-field-durability",
+          "ability": "Defensive Ball Curl",
+          "detail": "phản sát thương khi bị đánh thường"
+        }
+      ],
+      "attack_slow": [
+        {
+          "claim": "review-73g-malphite-field-crowdcontrol",
+          "ability": "Ground Slam",
+          "detail": "giảm tốc đánh khi trúng"
+        }
+      ],
+      "dash": [
+        {
+          "claim": "review-73g-ahri-field-mobility",
+          "ability": "Spirit Rush",
+          "detail": "charge và điểm đến"
+        },
+        {
+          "claim": "review-73g-diana-field-mobility",
+          "ability": "Lunar Rush",
+          "detail": "dấu Moonlight"
+        },
+        {
+          "claim": "review-73g-irelia-field-mobility",
+          "ability": "Bladesurge",
+          "detail": "dấu hoặc kết liễu"
+        },
+        {
+          "claim": "review-73g-tristana-field-mobility",
+          "ability": "Rocket Jump",
+          "detail": "điểm đáp và reset"
+        },
+        {
+          "claim": "review-73g-gragas-field-mobility",
+          "ability": "Body Slam",
+          "detail": "đường lao và vật cản"
+        },
+        {
+          "claim": "review-73g-lucian-field-mobility",
+          "ability": "Relentless Pursuit",
+          "detail": "đòn Lightslinger giảm hồi"
+        },
+        {
+          "claim": "review-73g-zeri-field-mobility",
+          "ability": "Spark Surge",
+          "detail": "đường vượt tường"
+        },
+        {
+          "claim": "review-73g-rakan-access",
+          "ability": "Grand Entrance",
+          "detail": "điểm đáp và hất tung"
+        }
+      ],
+      "dash_gate": [
+        {
+          "claim": "review-73g-poppy-access",
+          "ability": "Steadfast Presence",
+          "detail": "dash qua vùng cản"
+        },
+        {
+          "claim": "review-73g-taliyah-field-crowdcontrol",
+          "ability": "Unraveled Earth",
+          "detail": "dash qua vùng đá"
+        },
+        {
+          "claim": "review-73g-vex-field-crowdcontrol",
+          "ability": "Doom",
+          "detail": "Doom còn sẵn và kỹ năng trúng"
+        },
+        {
+          "claim": "review-73g-singed-field-crowdcontrol",
+          "ability": "Mega Adhesive",
+          "detail": "đang grounded trước kích hoạt kỹ năng di chuyển"
+        }
+      ],
+      "blink": [
+        {
+          "claim": "review-73g-ezreal-access",
+          "ability": "Arcane Shift",
+          "detail": "blink tới điểm đến"
+        },
+        {
+          "claim": "review-73g-kassadin-access",
+          "ability": "Riftwalk",
+          "detail": "blink và chi phí mana"
+        }
+      ],
+      "blink_exception": [
+        {
+          "claim": "review-73g-poppy-access",
+          "ability": "Steadfast Presence",
+          "detail": "chặn dash không tự suy ra chặn blink"
+        },
+        {
+          "claim": "review-73g-taliyah-field-crowdcontrol",
+          "ability": "Unraveled Earth",
+          "detail": "đá phản ứng với dash hoặc displacement, không tự suy ra chặn blink"
+        },
+        {
+          "claim": "review-73g-vex-field-crowdcontrol",
+          "ability": "Doom / Gloom",
+          "detail": "blink có thể tạo Gloom, không đồng nghĩa ngắt blink"
+        }
+      ],
+      "eligible_cc": [
+        {
+          "claim": "review-73g-kennen-field-crowdcontrol",
+          "ability": "Mark of the Storm",
+          "detail": "stun khi đủ dấu"
+        },
+        {
+          "claim": "review-73g-ryze-field-crowdcontrol",
+          "ability": "Rune Prison",
+          "detail": "root khi có Flux"
+        },
+        {
+          "claim": "review-73g-xayah-field-crowdcontrol",
+          "ability": "Bladecaller",
+          "detail": "root khi đủ lông"
+        },
+        {
+          "claim": "review-73g-seraphine-field-crowdcontrol",
+          "ability": "Beat Drop",
+          "detail": "root hoặc stun khi đủ điều kiện"
+        },
+        {
+          "claim": "review-73g-annie-field-resource",
+          "ability": "Pyromania",
+          "detail": "stun khi đủ cộng dồn"
+        },
+        {
+          "claim": "review-73g-fiddlesticks-field-crowdcontrol",
+          "ability": "Terrify",
+          "detail": "fear khi đủ điều kiện"
+        },
+        {
+          "claim": "review-73g-hecarim-field-crowdcontrol",
+          "ability": "Onslaught of Shadows",
+          "detail": "fear tại điểm đáp"
+        },
+        {
+          "claim": "review-73g-nautilus-field-crowdcontrol",
+          "ability": "Staggering Blow",
+          "detail": "root từ đòn đủ điều kiện"
+        },
+        {
+          "claim": "review-73g-lissandra-field-durability",
+          "ability": "Frozen Tomb",
+          "detail": "stun khi dùng lên địch"
+        },
+        {
+          "claim": "review-73g-soraka-field-crowdcontrol",
+          "ability": "Equinox",
+          "detail": "root khi hết vùng"
+        },
+        {
+          "claim": "review-73g-singed-field-crowdcontrol",
+          "ability": "Fling / Mega Adhesive",
+          "detail": "root khi Fling vào keo"
+        },
+        {
+          "claim": "review-73g-ashe-delivery",
+          "ability": "Enchanted Crystal Arrow",
+          "detail": "stun khi projectile trúng"
+        }
+      ],
+      "cc_immunity": [
+        {
+          "claim": "review-73g-olaf-ragnarok",
+          "ability": "Ragnarok",
+          "detail": "miễn CC đang hiệu lực"
+        },
+        {
+          "claim": "review-73g-morgana-black-shield",
+          "ability": "Black Shield",
+          "detail": "khiên trên đúng mục tiêu còn nguyên"
+        }
+      ],
+      "cleanse": [
+        {
+          "claim": "review-73g-milio-field-crowdcontrol",
+          "ability": "Breath of Life",
+          "detail": "đồng đội trong tầm và hiệu ứng đủ điều kiện"
+        }
+      ],
+      "airborne": [
+        {
+          "claim": "review-73g-braum-field-crowdcontrol",
+          "ability": "Glacial Fissure",
+          "detail": "hất tung khi trúng"
+        },
+        {
+          "claim": "review-73g-rakan-access",
+          "ability": "Grand Entrance",
+          "detail": "hất tung tại điểm đáp"
+        },
+        {
+          "claim": "review-73g-lulu-field-crowdcontrol",
+          "ability": "Wild Growth",
+          "detail": "hất tung gần đồng minh được cường hóa"
+        },
+        {
+          "claim": "review-73g-kalista-field-synergy",
+          "ability": "Fate's Call",
+          "detail": "hất tung nếu người liên kết lao trúng"
+        }
+      ],
+      "cc_follow": [
+        {
+          "claim": "review-73g-seraphine-field-crowdcontrol",
+          "ability": "Beat Drop",
+          "detail": "slow nâng lên root; root nâng lên stun"
+        }
+      ],
+      "slow": [
+        {
+          "claim": "review-73g-nami-field-synergy",
+          "ability": "Tidecaller's Blessing",
+          "detail": "slow từ đòn cường hóa"
+        },
+        {
+          "claim": "review-73g-ryze-field-crowdcontrol",
+          "ability": "Rune Prison",
+          "detail": "slow khi không tiêu Flux"
+        },
+        {
+          "claim": "review-73g-aurora-field-mobility",
+          "ability": "Between Worlds",
+          "detail": "slow trong điều kiện vùng"
+        },
+        {
+          "claim": "review-73g-braum-field-crowdcontrol",
+          "ability": "Glacial Fissure",
+          "detail": "vùng slow sau R"
+        }
+      ],
+      "trap": [
+        {
+          "claim": "review-73g-caitlyn-field-macro",
+          "ability": "Yordle Snap Trap",
+          "detail": "vị trí bẫy và thời gian kích hoạt"
+        }
+      ],
+      "ball": [
+        {
+          "claim": "review-73g-orianna-field-synergy",
+          "ability": "Command: Protect",
+          "detail": "Ball thực sự gắn và không vượt tầm"
+        }
+      ],
+      "entry": [
+        {
+          "claim": "review-73g-rakan-access",
+          "ability": "Grand Entrance",
+          "detail": "điểm đáp và hất tung"
+        },
+        {
+          "claim": "review-73g-gragas-field-mobility",
+          "ability": "Body Slam",
+          "detail": "đường lao và vật cản"
+        },
+        {
+          "claim": "review-73g-diana-field-mobility",
+          "ability": "Lunar Rush",
+          "detail": "dấu Moonlight"
+        },
+        {
+          "claim": "review-73g-irelia-field-mobility",
+          "ability": "Bladesurge",
+          "detail": "dấu hoặc kết liễu"
+        },
+        {
+          "claim": "review-73g-hecarim-field-crowdcontrol",
+          "ability": "Onslaught of Shadows",
+          "detail": "điểm đáp"
+        },
+        {
+          "claim": "review-73g-jarvan-iv-field-crowdcontrol",
+          "ability": "Cataclysm",
+          "detail": "vùng địa hình"
+        },
+        {
+          "claim": "review-73g-camille-field-crowdcontrol",
+          "ability": "Hextech Ultimatum",
+          "detail": "vùng cô lập"
+        },
+        {
+          "claim": "review-73g-rell-field-durability",
+          "ability": "Ferromancy: Crash Down",
+          "detail": "vị trí chuyển dạng"
+        },
+        {
+          "claim": "review-73g-tristana-field-mobility",
+          "ability": "Rocket Jump",
+          "detail": "điểm đáp và đường rút"
+        },
+        {
+          "claim": "review-73g-zeri-field-mobility",
+          "ability": "Spark Surge",
+          "detail": "điểm đáp sau vượt tường"
+        }
+      ],
+      "attack_support": [
+        {
+          "claim": "review-73g-nami-field-synergy",
+          "ability": "Tidecaller's Blessing",
+          "detail": "buff lên đòn đánh đủ điều kiện"
+        }
+      ],
+      "magic_source": [
+        {
+          "claim": "review-73g-brand-field-damage",
+          "ability": "Blaze",
+          "detail": "sát thương phép theo máu"
+        },
+        {
+          "claim": "review-73g-lillia-field-damage",
+          "ability": "Dream-Laden Bough",
+          "detail": "sát thương phép theo máu"
+        },
+        {
+          "claim": "review-73g-kogmaw-field-damage",
+          "ability": "Bio-Arcane Barrage",
+          "detail": "sát thương phép thêm trên đòn đánh"
+        },
+        {
+          "claim": "review-73g-varus-field-damage",
+          "ability": "Blighted Quiver",
+          "detail": "sát thương phép khi tiêu Blight"
+        },
+        {
+          "claim": "review-73g-lux-delivery",
+          "ability": "Final Spark",
+          "detail": "tia sát thương phép"
+        },
+        {
+          "claim": "review-73g-kassadin-access",
+          "ability": "Riftwalk",
+          "detail": "sát thương phép khi đến điểm đáp"
+        }
+      ],
+      "magic_support": [
+        {
+          "claim": "review-73g-amumu-field-synergy",
+          "ability": "Cursed Touch",
+          "detail": "sát thương chuẩn bổ sung theo sát thương phép nhận vào"
+        }
+      ],
+      "magic_shield": [
+        {
+          "claim": "review-73g-galio-field-durability",
+          "ability": "Shield of Durand",
+          "detail": "khiên phép và giảm sát thương khi vận sức"
+        },
+        {
+          "claim": "review-73g-morgana-black-shield",
+          "ability": "Black Shield",
+          "detail": "khiên chống sát thương phép"
+        }
+      ],
+      "lethal": [
+        {
+          "claim": "review-73g-darius-field-teamfight",
+          "ability": "Noxian Guillotine",
+          "detail": "sát thương chuẩn và reset nếu kết liễu"
+        },
+        {
+          "claim": "review-73g-pyke-field-economy",
+          "ability": "Death from Below",
+          "detail": "execute nếu đủ ngưỡng"
+        },
+        {
+          "claim": "review-73g-urgot-field-teamfight",
+          "ability": "Fear Beyond Death",
+          "detail": "execute nếu đạt ngưỡng và điều kiện dấu"
+        },
+        {
+          "claim": "review-73g-chogath-field-powercurve",
+          "ability": "Feast",
+          "detail": "sát thương chuẩn và stack nếu kết liễu"
+        }
+      ],
+      "death_gate": [
+        {
+          "claim": "review-73g-tryndamere-survival",
+          "ability": "Undying Rage",
+          "detail": "ngăn chết khi còn hiệu lực"
+        },
+        {
+          "claim": "review-73g-kindred-survival",
+          "ability": "Lamb's Respite",
+          "detail": "ngăn chết trong vùng ở cả hai phe"
+        }
+      ],
+      "reset": [
+        {
+          "claim": "review-73g-ahri-field-mobility",
+          "ability": "Spirit Rush",
+          "detail": "charge thêm nếu nhận essence"
+        },
+        {
+          "claim": "review-73g-katarina-field-teamfight",
+          "ability": "Voracity",
+          "detail": "giảm hồi khi địch đủ điều kiện chết"
+        },
+        {
+          "claim": "review-73g-viego-field-teamfight",
+          "ability": "Sovereign's Domination",
+          "detail": "possession khi có wraith hợp lệ"
+        },
+        {
+          "claim": "review-73g-jinx-field-teamfight",
+          "ability": "Get Excited",
+          "detail": "takedown đủ điều kiện"
+        },
+        {
+          "claim": "review-73g-tristana-field-mobility",
+          "ability": "Rocket Jump",
+          "detail": "reset từ takedown hoặc E đủ cộng dồn"
+        },
+        {
+          "claim": "review-73g-darius-field-teamfight",
+          "ability": "Noxian Guillotine",
+          "detail": "reset khi kết liễu"
+        },
+        {
+          "claim": "review-73g-draven-field-economy",
+          "ability": "League of Draven",
+          "detail": "cash-in nếu đủ điều kiện kết liễu"
+        },
+        {
+          "claim": "review-73g-akshan-field-teamfight",
+          "ability": "Going Rogue",
+          "detail": "hồi sinh khi Scoundrel đủ điều kiện chết"
+        }
+      ],
+      "target_gate": [
+        {
+          "claim": "review-73g-fizz-survival",
+          "ability": "Playful / Trickster",
+          "detail": "untargetable trong cửa sổ"
+        },
+        {
+          "claim": "review-73g-ekko-field-durability",
+          "ability": "Chronobreak",
+          "detail": "untargetable khi quay về"
+        },
+        {
+          "claim": "review-73g-vladimir-field-durability",
+          "ability": "Sanguine Pool",
+          "detail": "untargetable khi Pool hoạt động"
+        },
+        {
+          "claim": "review-73g-lissandra-field-durability",
+          "ability": "Frozen Tomb",
+          "detail": "stasis khi tự R"
+        },
+        {
+          "claim": "review-73g-gwen-survival",
+          "ability": "Hallowed Mist",
+          "detail": "đối thủ ngoài vùng không chọn được Gwen trong vùng"
+        }
+      ],
+      "range_gate": [
+        {
+          "claim": "review-73g-xin-zhao-field-teamfight",
+          "ability": "Crescent Guard",
+          "detail": "vùng phòng thủ trước nguồn bên ngoài"
+        }
+      ],
+      "projectile": [
+        {
+          "claim": "review-73g-ashe-delivery",
+          "ability": "Enchanted Crystal Arrow",
+          "detail": "projectile di chuyển"
+        }
+      ],
+      "projectile_gate": [
+        {
+          "claim": "review-73g-mel-field-durability",
+          "ability": "Rebuttal",
+          "detail": "phản projectile đủ điều kiện, không chặn sát thương trụ"
+        }
+      ],
+      "beam": [
+        {
+          "claim": "review-73g-lux-delivery",
+          "ability": "Final Spark",
+          "detail": "tia sáng, không phải vật thể bay"
+        }
+      ],
+      "terrain": [
+        {
+          "claim": "review-73g-jarvan-iv-field-crowdcontrol",
+          "ability": "Cataclysm",
+          "detail": "địa hình R có thể chủ động mở lại"
+        }
+      ],
+      "terrain_traverse": [
+        {
+          "claim": "review-73g-zeri-field-mobility",
+          "ability": "Spark Surge",
+          "detail": "vượt tường nếu tiếp xúc hợp lệ"
+        },
+        {
+          "claim": "review-73g-talon-field-macro",
+          "ability": "Assassin's Path",
+          "detail": "vượt địa hình khi đủ điều kiện"
+        },
+        {
+          "claim": "review-73g-bard-field-mobility",
+          "ability": "Magical Journey",
+          "detail": "portal qua địa hình dùng được bởi cả hai đội"
+        }
+      ],
+      "revive": [
+        {
+          "claim": "review-73g-zilean-field-durability",
+          "ability": "Chronoshift",
+          "detail": "hồi sinh trì hoãn khi dấu còn hiệu lực lúc nhận sát thương chí tử"
+        }
+      ]
+    },
+    "templates": [
+      {
+        "id": "attack-denial",
+        "a": "attack",
+        "b": "attack_gate",
+        "side": "enemy",
+        "relation": "attack_denial",
+        "groupA": "delivery",
+        "groupB": "response",
+        "adviceA": "Nếu {bAbility} đang {bDetail}, kiểm tra đường truyền đòn đánh của {aAbility} ({aDetail}); chờ hoặc đổi mục tiêu nếu an toàn. Không suy ra mọi hiệu ứng phụ hoặc kỹ năng đều bị chặn.",
+        "adviceB": "Căn {bAbility} ({bDetail}) theo cửa sổ {aAbility} của {aName}; chỉ xử lý đòn đủ điều kiện, không miễn mọi sát thương."
+      },
+      {
+        "id": "retaliation",
+        "a": "attack",
+        "b": "retaliate",
+        "side": "enemy",
+        "relation": "retaliation",
+        "groupA": "durability",
+        "groupB": "response",
+        "adviceA": "Nếu {bAbility} còn hiệu lực ({bDetail}), cân nhắc rủi ro trước {aAbility}; không mặc định đánh liên tục an toàn hoặc mọi sát thương là đòn đánh.",
+        "adviceB": "Căn {bAbility} theo nhịp {aAbility} của {aName}; không coi phản sát thương bảo đảm thắng trao đổi."
+      },
+      {
+        "id": "attack-slow",
+        "a": "attack",
+        "b": "attack_slow",
+        "side": "enemy",
+        "relation": "attack_slow",
+        "groupA": "delivery",
+        "groupB": "response",
+        "adviceA": "Nếu trúng {bAbility} ({bDetail}), đánh giá lại nhịp {aAbility}; giảm tốc đánh không đồng nghĩa chặn đòn hoặc giảm mọi sát thương kỹ năng.",
+        "adviceB": "Dùng {bAbility} khi {aName} có nhịp đánh trong tầm; kiểm tra ngoại lệ tốc đánh, không mặc định vô hiệu toàn bộ {aAbility}."
+      },
+      {
+        "id": "dash-gate",
+        "a": "dash",
+        "b": "dash_gate",
+        "side": "enemy",
+        "relation": "dash_gate",
+        "groupA": "access",
+        "groupB": "response",
+        "adviceA": "Kiểm tra {bAbility} ({bDetail}) trước {aAbility}; đổi góc hoặc chờ điều kiện phù hợp. Không mặc định mọi dash bị ngắt.",
+        "adviceB": "Giữ {bAbility} cho đường vào {aAbility} khi {bDetail} thực sự phù hợp; không đồng nhất dash với blink."
+      },
+      {
+        "id": "blink-exception",
+        "a": "blink",
+        "b": "blink_exception",
+        "side": "enemy",
+        "relation": "blink_exception",
+        "groupA": "response",
+        "groupB": "response",
+        "adviceA": "{aAbility} là {aDetail}; {bDetail}. Vẫn kiểm tra CC tại điểm đến và trạng thái grounded trước kích hoạt.",
+        "adviceB": "{bDetail}; giữ {bAbility} hoặc công cụ khóa phù hợp cho lúc {aName} thực sự xuất hiện trong tầm. Không coi blink miễn CC."
+      },
+      {
+        "id": "cc-immunity",
+        "a": "eligible_cc",
+        "b": "cc_immunity",
+        "side": "enemy",
+        "relation": "cc_immunity",
+        "groupA": "control",
+        "groupB": "response",
+        "adviceA": "Nếu {bAbility} đang có {bDetail}, đừng phụ thuộc vào {aAbility} ({aDetail}) để giữ mục tiêu; chờ hoặc đổi góc. Miễn CC không phải miễn mọi sát thương.",
+        "adviceB": "Giữ {bAbility} cho {aAbility} của {aName}; kiểm tra {bDetail} và vị trí mục tiêu."
+      },
+      {
+        "id": "cleanse",
+        "a": "cleanse",
+        "b": "eligible_cc",
+        "side": "enemy",
+        "relation": "cleanse_window",
+        "groupA": "response",
+        "groupB": "control",
+        "adviceA": "Giữ {aAbility} cho {bAbility} ({bDetail}) khi {aDetail}; không mặc định giải được mọi hiệu ứng.",
+        "adviceB": "Nếu {aAbility} còn sẵn và {aDetail}, {bDetail} có thể bị giải; kiểm tra nhịp khóa tiếp theo."
+      },
+      {
+        "id": "airborne",
+        "a": "cleanse",
+        "b": "airborne",
+        "side": "enemy",
+        "relation": "airborne_exception",
+        "groupA": "response",
+        "groupB": "response",
+        "adviceA": "{aAbility} không giải hất tung từ {bAbility} ({bDetail}); né góc trúng và giữ giải cho CC đủ điều kiện khác.",
+        "adviceB": "{bAbility} có hất tung ngoài phạm vi giải airborne của {aAbility}; vẫn cần trúng và đồng đội theo kịp."
+      },
+      {
+        "id": "cc-root-follow",
+        "a": "cc_follow",
+        "b": "eligible_cc",
+        "side": "ally",
+        "relation": "cc_followup",
+        "groupA": "coordination",
+        "groupB": "coordination",
+        "adviceA": "Nối {aAbility} khi {bAbility} tạo root hoặc stun thực tế còn trên mục tiêu; chỉ khẳng định stun nếu điều kiện root của Beat Drop thực sự đạt, không suy rộng từ mọi stun.",
+        "adviceB": "Tạo {bDetail} khi an toàn, báo nhịp cho {aName} nối {aAbility}; kiểm tra hiệu ứng thật trên mục tiêu."
+      },
+      {
+        "id": "cc-slow-follow",
+        "a": "cc_follow",
+        "b": "slow",
+        "side": "ally",
+        "relation": "cc_followup",
+        "groupA": "coordination",
+        "groupB": "coordination",
+        "adviceA": "Nối {aAbility} khi slow từ {bAbility} còn hiệu lực; slow nâng lên root, không mặc định stun.",
+        "adviceB": "Tạo {bDetail} khi có góc và báo nhịp cho {aAbility}; không ép nối nếu ngoài tầm."
+      },
+      {
+        "id": "trap-follow",
+        "a": "trap",
+        "b": "eligible_cc",
+        "side": "ally",
+        "relation": "trap_followup",
+        "groupA": "coordination",
+        "groupB": "coordination",
+        "adviceA": "Nếu {bAbility} đã khóa mục tiêu, cân nhắc {aAbility} ở vị trí mục tiêu còn đứng khi bẫy kích hoạt; không coi bẫy chắc trúng.",
+        "adviceB": "Tạo {bDetail} khi an toàn, mở góc để {aName} đặt {aAbility}; không ép chase."
+      },
+      {
+        "id": "ball-follow",
+        "a": "ball",
+        "b": "entry",
+        "side": "ally",
+        "relation": "ball_followup",
+        "groupA": "coordination",
+        "groupB": "coordination",
+        "adviceA": "Nếu {aDetail}, kiểm tra {bAbility} và {bDetail} trước nối kỹ năng vùng. Không mặc định Shockwave trúng.",
+        "adviceB": "Nếu mang Ball, kiểm tra {bAbility} và khoảng cách với {aName} trước commit; không lao sâu chỉ vì được gắn Ball."
+      },
+      {
+        "id": "attack-support",
+        "a": "attack_support",
+        "b": "attack",
+        "side": "ally",
+        "relation": "attack_support",
+        "groupA": "coordination",
+        "groupB": "coordination",
+        "adviceA": "Dùng {aAbility} khi {bName} có {bDetail} và đòn đánh an toàn; không giả định mọi kỹ năng tiêu thụ buff giống nhau.",
+        "adviceB": "Nếu nhận {aAbility}, tận dụng {bAbility} khi đủ tầm; không vượt tuyến trước chỉ để dùng hết buff."
+      },
+      {
+        "id": "magic-support",
+        "a": "magic_support",
+        "b": "magic_source",
+        "side": "ally",
+        "relation": "magic_followup",
+        "groupA": "coordination",
+        "groupB": "coordination",
+        "adviceA": "Nếu mục tiêu mang {aAbility}, phối hợp phần sát thương phép từ {bAbility}; không chuyển toàn bộ sát thương thành chuẩn.",
+        "adviceB": "Khai thác {bAbility} khi mục tiêu thực sự mang {aAbility}, với góc gây sát thương an toàn."
+      },
+      {
+        "id": "magic-shield",
+        "a": "magic_source",
+        "b": "magic_shield",
+        "side": "enemy",
+        "relation": "magic_shield",
+        "groupA": "durability",
+        "groupB": "response",
+        "adviceA": "Kiểm tra {bAbility} ({bDetail}) trước dồn phần sát thương phép từ {aAbility}; không mặc định khiên chặn mọi loại sát thương.",
+        "adviceB": "Giữ {bAbility} cho nhịp phép nguy hiểm từ {aAbility}; kiểm tra khiên và phạm vi thực tế."
+      },
+      {
+        "id": "lethal-gate",
+        "a": "lethal",
+        "b": "death_gate",
+        "side": "enemy",
+        "relation": "lethal_gate",
+        "groupA": "finish",
+        "groupB": "response",
+        "adviceA": "Nếu {bAbility} còn {bDetail}, đừng mặc định {aAbility} kết liễu hoặc reset. Chờ hết cửa sổ hoặc đổi mục tiêu khi an toàn.",
+        "adviceB": "Dùng {bAbility} khi cần tránh kết liễu từ {aAbility}; kiểm tra thời điểm hết hiệu lực và vị trí, không coi miễn mọi sát thương."
+      },
+      {
+        "id": "reset-gate",
+        "a": "reset",
+        "b": "death_gate",
+        "side": "enemy",
+        "relation": "reset_gate",
+        "groupA": "finish",
+        "groupB": "response",
+        "adviceA": "Nếu {bAbility} đang {bDetail}, không coi điều kiện takedown của {aAbility} đã đạt; giữ vị trí và chờ cửa sổ kết liễu hợp lệ.",
+        "adviceB": "Căn {bAbility} để bảo vệ mục tiêu nguy hiểm; không mặc định đã phủ nhận mọi cơ hội {aAbility} hoặc takedown."
+      },
+      {
+        "id": "lethal-target",
+        "a": "lethal",
+        "b": "target_gate",
+        "side": "enemy",
+        "relation": "target_gate",
+        "groupA": "target",
+        "groupB": "response",
+        "adviceA": "Kiểm tra {bAbility} ({bDetail}) trước {aAbility}; chỉ dùng nếu mục tiêu và đường tác động hợp lệ. Không suy rộng thành miễn hiệu ứng đã đặt trước.",
+        "adviceB": "Giữ {bAbility} khi có nguy cơ {aAbility}; kiểm tra phạm vi và thời điểm kết thúc, không giả định miễn mọi sát thương."
+      },
+      {
+        "id": "projectile-reflect",
+        "a": "projectile",
+        "b": "projectile_gate",
+        "side": "enemy",
+        "relation": "projectile_denial",
+        "groupA": "delivery",
+        "groupB": "response",
+        "adviceA": "Kiểm tra {bAbility} ({bDetail}) trước {aAbility}; đổi góc hoặc chờ hết nếu an toàn. Không mặc định mọi projectile phản được trong mọi tình huống.",
+        "adviceB": "Giữ {bAbility} cho {aAbility} khi có đường bay và điều kiện phản phù hợp; không coi chống được mọi kỹ năng."
+      },
+      {
+        "id": "beam-exception",
+        "a": "beam",
+        "b": "projectile_gate",
+        "side": "enemy",
+        "relation": "beam_exception",
+        "groupA": "response",
+        "groupB": "response",
+        "adviceA": "{aAbility} là {aDetail}, không tự suy ra bị phản như projectile. Tuy nhiên {bAbility} còn có cửa sổ invulnerability; kiểm tra hiệu lực trước khi dồn sát thương.",
+        "adviceB": "Không dựa vào phản projectile để giải thích {aAbility}; kiểm tra riêng invulnerability và góc né."
+      },
+      {
+        "id": "terrain-exit",
+        "a": "terrain_traverse",
+        "b": "terrain",
+        "side": "enemy",
+        "relation": "terrain_gate",
+        "groupA": "access",
+        "groupB": "response",
+        "adviceA": "Kiểm tra {aAbility} ({aDetail}) và địa hình {bAbility}; không mặc định vượt được mọi địa hình tạo ra. Giữ đường thoát khác nếu chưa xác nhận.",
+        "adviceB": "Khi dùng {bAbility}, kiểm tra {aAbility} của {aName}; không mặc định địa hình khóa chắc, chuẩn bị phản ứng nếu họ thoát."
+      },
+      {
+        "id": "revive-window",
+        "a": "lethal",
+        "b": "revive",
+        "side": "enemy",
+        "relation": "revive_window",
+        "groupA": "finish",
+        "groupB": "response",
+        "adviceA": "Nếu {bAbility} còn dấu trên mục tiêu, {aAbility} có thể kích hoạt cửa sổ hồi sinh thay vì loại mục tiêu khỏi giao tranh lâu dài. Không suy ra reset hay vàng chắc chắn; kiểm tra lúc trở lại.",
+        "adviceB": "Giữ {bAbility} cho mục tiêu có nguy cơ từ {aAbility}; chuẩn bị bảo kê sau hồi sinh, không coi mục tiêu miễn mọi hiệu ứng."
+      }
+    ],
+    "exclude": [
+      [
+        "enemy",
+        "Master Yi",
+        "Jax"
+      ],
+      [
+        "enemy",
+        "Master Yi",
+        "Shen"
+      ],
+      [
+        "enemy",
+        "Rakan",
+        "Poppy"
+      ],
+      [
+        "enemy",
+        "Ezreal",
+        "Poppy"
+      ],
+      [
+        "enemy",
+        "Kassadin",
+        "Poppy"
+      ]
+    ],
+    "roles": {
+      "Aatrox": [
+        0,
+        1
+      ],
+      "Ahri": [
+        2
+      ],
+      "Akali": [
+        0,
+        2
+      ],
+      "Akshan": [
+        0,
+        2,
+        3
+      ],
+      "Alistar": [
+        4
+      ],
+      "Ambessa": [
+        0,
+        1
+      ],
+      "Amumu": [
+        1,
+        4
+      ],
+      "Annie": [
+        2
+      ],
+      "Ashe": [
+        3
+      ],
+      "Aurelion Sol": [
+        2
+      ],
+      "Aurora": [
+        0,
+        2
+      ],
+      "Bard": [
+        4
+      ],
+      "Blitzcrank": [
+        4
+      ],
+      "Brand": [
+        1,
+        2,
+        4
+      ],
+      "Braum": [
+        4
+      ],
+      "Caitlyn": [
+        3
+      ],
+      "Camille": [
+        0,
+        1
+      ],
+      "Cho'Gath": [
+        0,
+        1
+      ],
+      "Corki": [
+        2,
+        3
+      ],
+      "Darius": [
+        0,
+        1
+      ],
+      "Diana": [
+        1,
+        2
+      ],
+      "Dr. Mundo": [
+        0,
+        1
+      ],
+      "Draven": [
+        3
+      ],
+      "Ekko": [
+        1,
+        2
+      ],
+      "Evelynn": [
+        1
+      ],
+      "Ezreal": [
+        2,
+        3
+      ],
+      "Fiddlesticks": [
+        1
+      ],
+      "Fiora": [
+        0
+      ],
+      "Fizz": [
+        1,
+        2
+      ],
+      "Galio": [
+        2,
+        4
+      ],
+      "Garen": [
+        0
+      ],
+      "Gnar": [
+        0
+      ],
+      "Gragas": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "Graves": [
+        0,
+        1
+      ],
+      "Gwen": [
+        0,
+        1
+      ],
+      "Hecarim": [
+        1
+      ],
+      "Heimerdinger": [
+        0,
+        2,
+        4
+      ],
+      "Hwei": [
+        2,
+        4
+      ],
+      "Irelia": [
+        0,
+        2
+      ],
+      "Janna": [
+        4
+      ],
+      "Jarvan IV": [
+        0,
+        1,
+        4
+      ],
+      "Jax": [
+        0,
+        1
+      ],
+      "Jayce": [
+        0,
+        2
+      ],
+      "Jhin": [
+        3
+      ],
+      "Jinx": [
+        3
+      ],
+      "K'Santé": [
+        0,
+        1
+      ],
+      "Kai'Sa": [
+        3
+      ],
+      "Kalista": [
+        0,
+        3
+      ],
+      "Karma": [
+        2,
+        4
+      ],
+      "Kassadin": [
+        2
+      ],
+      "Katarina": [
+        2
+      ],
+      "Kayle": [
+        0,
+        2
+      ],
+      "Kayn": [
+        1
+      ],
+      "Kennen": [
+        0,
+        2
+      ],
+      "Kha'Zix": [
+        1
+      ],
+      "Kindred": [
+        1
+      ],
+      "Kog'Maw": [
+        3
+      ],
+      "Lee Sin": [
+        1
+      ],
+      "Leona": [
+        4
+      ],
+      "Lillia": [
+        1
+      ],
+      "Lissandra": [
+        2
+      ],
+      "Lucian": [
+        2,
+        3
+      ],
+      "Lulu": [
+        4
+      ],
+      "Lux": [
+        2,
+        4
+      ],
+      "Malphite": [
+        0,
+        4
+      ],
+      "Maokai": [
+        0,
+        1,
+        4
+      ],
+      "Master Yi": [
+        1
+      ],
+      "Mel": [
+        2
+      ],
+      "Milio": [
+        4
+      ],
+      "Miss Fortune": [
+        3
+      ],
+      "Mordekaiser": [
+        0
+      ],
+      "Morgana": [
+        1,
+        2,
+        4
+      ],
+      "Nami": [
+        4
+      ],
+      "Nasus": [
+        0
+      ],
+      "Nautilus": [
+        0,
+        4
+      ],
+      "Nidalee": [
+        1
+      ],
+      "Nilah": [
+        1,
+        3
+      ],
+      "Nocturne": [
+        1
+      ],
+      "Norra": [
+        2
+      ],
+      "Nunu & Willump": [
+        1
+      ],
+      "Olaf": [
+        0,
+        1
+      ],
+      "Orianna": [
+        2
+      ],
+      "Ornn": [
+        0,
+        4
+      ],
+      "Pantheon": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "Poppy": [
+        0,
+        1,
+        4
+      ],
+      "Pyke": [
+        4
+      ],
+      "Rakan": [
+        4
+      ],
+      "Rammus": [
+        1
+      ],
+      "Rell": [
+        4
+      ],
+      "Renekton": [
+        0
+      ],
+      "Rengar": [
+        0,
+        1
+      ],
+      "Riven": [
+        0,
+        1
+      ],
+      "Rumble": [
+        0
+      ],
+      "Ryze": [
+        0,
+        2
+      ],
+      "Samira": [
+        3
+      ],
+      "Senna": [
+        3,
+        4
+      ],
+      "Seraphine": [
+        2,
+        3,
+        4
+      ],
+      "Sett": [
+        0,
+        4
+      ],
+      "Shen": [
+        0,
+        1,
+        4
+      ],
+      "Shyvana": [
+        1
+      ],
+      "Singed": [
+        0
+      ],
+      "Sion": [
+        0
+      ],
+      "Sivir": [
+        3
+      ],
+      "Skarner": [
+        0,
+        1
+      ],
+      "Smolder": [
+        0,
+        3
+      ],
+      "Sona": [
+        4
+      ],
+      "Soraka": [
+        4
+      ],
+      "Swain": [
+        0,
+        2,
+        4
+      ],
+      "Sylas": [
+        0,
+        1,
+        2
+      ],
+      "Syndra": [
+        2
+      ],
+      "Taliyah": [
+        2
+      ],
+      "Talon": [
+        1
+      ],
+      "Teemo": [
+        0,
+        2
+      ],
+      "Thresh": [
+        4
+      ],
+      "Tristana": [
+        3
+      ],
+      "Tryndamere": [
+        0,
+        1
+      ],
+      "Twisted Fate": [
+        2
+      ],
+      "Twitch": [
+        1,
+        3
+      ],
+      "Urgot": [
+        0
+      ],
+      "Varus": [
+        3
+      ],
+      "Vayne": [
+        0,
+        3
+      ],
+      "Veigar": [
+        2,
+        4
+      ],
+      "Vel'Koz": [
+        2,
+        4
+      ],
+      "Vex": [
+        2
+      ],
+      "Vi": [
+        1
+      ],
+      "Viego": [
+        1
+      ],
+      "Viktor": [
+        2
+      ],
+      "Vladimir": [
+        0,
+        2
+      ],
+      "Volibear": [
+        0,
+        1
+      ],
+      "Warwick": [
+        0,
+        1
+      ],
+      "Wukong": [
+        0,
+        1
+      ],
+      "Xayah": [
+        3
+      ],
+      "Xin Zhao": [
+        1
+      ],
+      "Yasuo": [
+        0,
+        2,
+        3
+      ],
+      "Yone": [
+        0,
+        1,
+        2
+      ],
+      "Yunara": [
+        3
+      ],
+      "Yuumi": [
+        4
+      ],
+      "Zed": [
+        1,
+        2
+      ],
+      "Zeri": [
+        3
+      ],
+      "Ziggs": [
+        2
+      ],
+      "Zilean": [
+        4
+      ],
+      "Zoe": [
+        2
+      ],
+      "Zyra": [
+        1,
+        2,
+        4
+      ]
+    }
+  }
 }

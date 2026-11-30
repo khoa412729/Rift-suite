@@ -20,7 +20,7 @@ with sync_playwright() as w:
     ck(not rows('Nautilus',['Unknown','Nautilus']),'unknown/self opponents do not activate')
     ck(len(rows('Nautilus',['Olaf','Olaf']))==1,'duplicate identity not duplicated')
     def own(side):
-        return p.evaluate("""s=>{S=cp(DEFAULT);S.mode='quick';S.depth=0;S.side=s;S.role=4;S.picks={[s+'5']:{n:'Nautilus',r:4},[opp(s)+'2']:{n:'Olaf',r:1}};reindex();const d=stratDecision108();return {windows:d.q.commitRules.filter(x=>x.claimId),brief:stratBrief(),items:d.b.items,build:own115(d).build}}""",side)
+        return p.evaluate("""s=>{S=cp(DEFAULT);S.mode='quick';S.depth=0;S.side=s;S.role=4;S.picks={[s+'5']:{n:'Nautilus',r:4},[opp(s)+'2']:{n:'Olaf',r:1}};reindex();const d=stratDecision108();return {windows:d.q.commitRules.filter(x=>x.claimId&&!x.family),brief:stratBrief(),items:d.b.items,build:own115(d).build}}""",side)
     a=own('B');z=own('R')
     ck(a['windows']==z['windows'] and len(a['windows'])==1,'both sides same control window')
     ck('Ragnarok' in a['brief'] and a['windows'][0]['sourceUrl'] in a['brief'],'export contains reviewed action and source')

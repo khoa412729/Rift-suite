@@ -1,0 +1,1233 @@
+{
+  "schema": 1,
+  "explicit": 122,
+  "generated": 153,
+  "templates": 22,
+  "capabilities": 32,
+  "expected": [
+    {
+      "id": "1c-mech-attack-denial-master-yi-nilah",
+      "a": "Master Yi",
+      "b": "Nilah",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-master-yi-teemo",
+      "a": "Master Yi",
+      "b": "Teemo",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-jhin-jax",
+      "a": "Jhin",
+      "b": "Jax",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-jhin-shen",
+      "a": "Jhin",
+      "b": "Shen",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-jhin-nilah",
+      "a": "Jhin",
+      "b": "Nilah",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-jhin-teemo",
+      "a": "Jhin",
+      "b": "Teemo",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-graves-jax",
+      "a": "Graves",
+      "b": "Jax",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-graves-shen",
+      "a": "Graves",
+      "b": "Shen",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-graves-nilah",
+      "a": "Graves",
+      "b": "Nilah",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-graves-teemo",
+      "a": "Graves",
+      "b": "Teemo",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-varus-jax",
+      "a": "Varus",
+      "b": "Jax",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-varus-shen",
+      "a": "Varus",
+      "b": "Shen",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-varus-nilah",
+      "a": "Varus",
+      "b": "Nilah",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-varus-teemo",
+      "a": "Varus",
+      "b": "Teemo",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-nasus-jax",
+      "a": "Nasus",
+      "b": "Jax",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-nasus-shen",
+      "a": "Nasus",
+      "b": "Shen",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-nasus-nilah",
+      "a": "Nasus",
+      "b": "Nilah",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-nasus-teemo",
+      "a": "Nasus",
+      "b": "Teemo",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-maokai-jax",
+      "a": "Maokai",
+      "b": "Jax",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-maokai-shen",
+      "a": "Maokai",
+      "b": "Shen",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-maokai-nilah",
+      "a": "Maokai",
+      "b": "Nilah",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-maokai-teemo",
+      "a": "Maokai",
+      "b": "Teemo",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-kayle-jax",
+      "a": "Kayle",
+      "b": "Jax",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-kayle-shen",
+      "a": "Kayle",
+      "b": "Shen",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-kayle-nilah",
+      "a": "Kayle",
+      "b": "Nilah",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-attack-denial-kayle-teemo",
+      "a": "Kayle",
+      "b": "Teemo",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "template": "attack-denial"
+    },
+    {
+      "id": "1c-mech-retaliation-master-yi-rammus",
+      "a": "Master Yi",
+      "b": "Rammus",
+      "side": "enemy",
+      "relation": "retaliation",
+      "template": "retaliation"
+    },
+    {
+      "id": "1c-mech-retaliation-jhin-rammus",
+      "a": "Jhin",
+      "b": "Rammus",
+      "side": "enemy",
+      "relation": "retaliation",
+      "template": "retaliation"
+    },
+    {
+      "id": "1c-mech-retaliation-graves-rammus",
+      "a": "Graves",
+      "b": "Rammus",
+      "side": "enemy",
+      "relation": "retaliation",
+      "template": "retaliation"
+    },
+    {
+      "id": "1c-mech-retaliation-varus-rammus",
+      "a": "Varus",
+      "b": "Rammus",
+      "side": "enemy",
+      "relation": "retaliation",
+      "template": "retaliation"
+    },
+    {
+      "id": "1c-mech-retaliation-nasus-rammus",
+      "a": "Nasus",
+      "b": "Rammus",
+      "side": "enemy",
+      "relation": "retaliation",
+      "template": "retaliation"
+    },
+    {
+      "id": "1c-mech-retaliation-maokai-rammus",
+      "a": "Maokai",
+      "b": "Rammus",
+      "side": "enemy",
+      "relation": "retaliation",
+      "template": "retaliation"
+    },
+    {
+      "id": "1c-mech-retaliation-kayle-rammus",
+      "a": "Kayle",
+      "b": "Rammus",
+      "side": "enemy",
+      "relation": "retaliation",
+      "template": "retaliation"
+    },
+    {
+      "id": "1c-mech-attack-slow-kog-maw-malphite",
+      "a": "Kog'Maw",
+      "b": "Malphite",
+      "side": "enemy",
+      "relation": "attack_slow",
+      "template": "attack-slow"
+    },
+    {
+      "id": "1c-mech-attack-slow-vayne-malphite",
+      "a": "Vayne",
+      "b": "Malphite",
+      "side": "enemy",
+      "relation": "attack_slow",
+      "template": "attack-slow"
+    },
+    {
+      "id": "1c-mech-attack-slow-lucian-malphite",
+      "a": "Lucian",
+      "b": "Malphite",
+      "side": "enemy",
+      "relation": "attack_slow",
+      "template": "attack-slow"
+    },
+    {
+      "id": "1c-mech-attack-slow-riven-malphite",
+      "a": "Riven",
+      "b": "Malphite",
+      "side": "enemy",
+      "relation": "attack_slow",
+      "template": "attack-slow"
+    },
+    {
+      "id": "1c-mech-attack-slow-twitch-malphite",
+      "a": "Twitch",
+      "b": "Malphite",
+      "side": "enemy",
+      "relation": "attack_slow",
+      "template": "attack-slow"
+    },
+    {
+      "id": "1c-mech-attack-slow-lee-sin-malphite",
+      "a": "Lee Sin",
+      "b": "Malphite",
+      "side": "enemy",
+      "relation": "attack_slow",
+      "template": "attack-slow"
+    },
+    {
+      "id": "1c-mech-attack-slow-ambessa-malphite",
+      "a": "Ambessa",
+      "b": "Malphite",
+      "side": "enemy",
+      "relation": "attack_slow",
+      "template": "attack-slow"
+    },
+    {
+      "id": "1c-mech-attack-slow-master-yi-malphite",
+      "a": "Master Yi",
+      "b": "Malphite",
+      "side": "enemy",
+      "relation": "attack_slow",
+      "template": "attack-slow"
+    },
+    {
+      "id": "1c-mech-attack-slow-jhin-malphite",
+      "a": "Jhin",
+      "b": "Malphite",
+      "side": "enemy",
+      "relation": "attack_slow",
+      "template": "attack-slow"
+    },
+    {
+      "id": "1c-mech-attack-slow-graves-malphite",
+      "a": "Graves",
+      "b": "Malphite",
+      "side": "enemy",
+      "relation": "attack_slow",
+      "template": "attack-slow"
+    },
+    {
+      "id": "1c-mech-attack-slow-varus-malphite",
+      "a": "Varus",
+      "b": "Malphite",
+      "side": "enemy",
+      "relation": "attack_slow",
+      "template": "attack-slow"
+    },
+    {
+      "id": "1c-mech-attack-slow-nasus-malphite",
+      "a": "Nasus",
+      "b": "Malphite",
+      "side": "enemy",
+      "relation": "attack_slow",
+      "template": "attack-slow"
+    },
+    {
+      "id": "1c-mech-attack-slow-maokai-malphite",
+      "a": "Maokai",
+      "b": "Malphite",
+      "side": "enemy",
+      "relation": "attack_slow",
+      "template": "attack-slow"
+    },
+    {
+      "id": "1c-mech-attack-slow-kayle-malphite",
+      "a": "Kayle",
+      "b": "Malphite",
+      "side": "enemy",
+      "relation": "attack_slow",
+      "template": "attack-slow"
+    },
+    {
+      "id": "1c-mech-blink-exception-ezreal-taliyah",
+      "a": "Ezreal",
+      "b": "Taliyah",
+      "side": "enemy",
+      "relation": "blink_exception",
+      "template": "blink-exception"
+    },
+    {
+      "id": "1c-mech-blink-exception-ezreal-vex",
+      "a": "Ezreal",
+      "b": "Vex",
+      "side": "enemy",
+      "relation": "blink_exception",
+      "template": "blink-exception"
+    },
+    {
+      "id": "1c-mech-blink-exception-kassadin-taliyah",
+      "a": "Kassadin",
+      "b": "Taliyah",
+      "side": "enemy",
+      "relation": "blink_exception",
+      "template": "blink-exception"
+    },
+    {
+      "id": "1c-mech-blink-exception-kassadin-vex",
+      "a": "Kassadin",
+      "b": "Vex",
+      "side": "enemy",
+      "relation": "blink_exception",
+      "template": "blink-exception"
+    },
+    {
+      "id": "1c-mech-cc-immunity-nautilus-olaf",
+      "a": "Nautilus",
+      "b": "Olaf",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "template": "cc-immunity"
+    },
+    {
+      "id": "1c-mech-cc-immunity-nautilus-morgana",
+      "a": "Nautilus",
+      "b": "Morgana",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "template": "cc-immunity"
+    },
+    {
+      "id": "1c-mech-cc-immunity-lissandra-olaf",
+      "a": "Lissandra",
+      "b": "Olaf",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "template": "cc-immunity"
+    },
+    {
+      "id": "1c-mech-cc-immunity-lissandra-morgana",
+      "a": "Lissandra",
+      "b": "Morgana",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "template": "cc-immunity"
+    },
+    {
+      "id": "1c-mech-cc-immunity-soraka-olaf",
+      "a": "Soraka",
+      "b": "Olaf",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "template": "cc-immunity"
+    },
+    {
+      "id": "1c-mech-cc-immunity-soraka-morgana",
+      "a": "Soraka",
+      "b": "Morgana",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "template": "cc-immunity"
+    },
+    {
+      "id": "1c-mech-cc-immunity-singed-olaf",
+      "a": "Singed",
+      "b": "Olaf",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "template": "cc-immunity"
+    },
+    {
+      "id": "1c-mech-cc-immunity-singed-morgana",
+      "a": "Singed",
+      "b": "Morgana",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "template": "cc-immunity"
+    },
+    {
+      "id": "1c-mech-cc-immunity-ashe-olaf",
+      "a": "Ashe",
+      "b": "Olaf",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "template": "cc-immunity"
+    },
+    {
+      "id": "1c-mech-cc-immunity-ashe-morgana",
+      "a": "Ashe",
+      "b": "Morgana",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "template": "cc-immunity"
+    },
+    {
+      "id": "1c-mech-cleanse-milio-lissandra",
+      "a": "Milio",
+      "b": "Lissandra",
+      "side": "enemy",
+      "relation": "cleanse_window",
+      "template": "cleanse"
+    },
+    {
+      "id": "1c-mech-cleanse-milio-soraka",
+      "a": "Milio",
+      "b": "Soraka",
+      "side": "enemy",
+      "relation": "cleanse_window",
+      "template": "cleanse"
+    },
+    {
+      "id": "1c-mech-cleanse-milio-singed",
+      "a": "Milio",
+      "b": "Singed",
+      "side": "enemy",
+      "relation": "cleanse_window",
+      "template": "cleanse"
+    },
+    {
+      "id": "1c-mech-cleanse-milio-ashe",
+      "a": "Milio",
+      "b": "Ashe",
+      "side": "enemy",
+      "relation": "cleanse_window",
+      "template": "cleanse"
+    },
+    {
+      "id": "1c-mech-airborne-milio-rakan",
+      "a": "Milio",
+      "b": "Rakan",
+      "side": "enemy",
+      "relation": "airborne_exception",
+      "template": "airborne"
+    },
+    {
+      "id": "1c-mech-airborne-milio-lulu",
+      "a": "Milio",
+      "b": "Lulu",
+      "side": "enemy",
+      "relation": "airborne_exception",
+      "template": "airborne"
+    },
+    {
+      "id": "1c-mech-airborne-milio-kalista",
+      "a": "Milio",
+      "b": "Kalista",
+      "side": "enemy",
+      "relation": "airborne_exception",
+      "template": "airborne"
+    },
+    {
+      "id": "1c-mech-cc-root-follow-seraphine-kennen",
+      "a": "Seraphine",
+      "b": "Kennen",
+      "side": "ally",
+      "relation": "cc_followup",
+      "template": "cc-root-follow"
+    },
+    {
+      "id": "1c-mech-cc-root-follow-seraphine-annie",
+      "a": "Seraphine",
+      "b": "Annie",
+      "side": "ally",
+      "relation": "cc_followup",
+      "template": "cc-root-follow"
+    },
+    {
+      "id": "1c-mech-cc-root-follow-seraphine-fiddlesticks",
+      "a": "Seraphine",
+      "b": "Fiddlesticks",
+      "side": "ally",
+      "relation": "cc_followup",
+      "template": "cc-root-follow"
+    },
+    {
+      "id": "1c-mech-cc-root-follow-seraphine-hecarim",
+      "a": "Seraphine",
+      "b": "Hecarim",
+      "side": "ally",
+      "relation": "cc_followup",
+      "template": "cc-root-follow"
+    },
+    {
+      "id": "1c-mech-cc-root-follow-seraphine-lissandra",
+      "a": "Seraphine",
+      "b": "Lissandra",
+      "side": "ally",
+      "relation": "cc_followup",
+      "template": "cc-root-follow"
+    },
+    {
+      "id": "1c-mech-cc-root-follow-seraphine-ashe",
+      "a": "Seraphine",
+      "b": "Ashe",
+      "side": "ally",
+      "relation": "cc_followup",
+      "template": "cc-root-follow"
+    },
+    {
+      "id": "1c-mech-cc-slow-follow-seraphine-aurora",
+      "a": "Seraphine",
+      "b": "Aurora",
+      "side": "ally",
+      "relation": "cc_followup",
+      "template": "cc-slow-follow"
+    },
+    {
+      "id": "1c-mech-cc-slow-follow-seraphine-braum",
+      "a": "Seraphine",
+      "b": "Braum",
+      "side": "ally",
+      "relation": "cc_followup",
+      "template": "cc-slow-follow"
+    },
+    {
+      "id": "1c-mech-trap-follow-caitlyn-fiddlesticks",
+      "a": "Caitlyn",
+      "b": "Fiddlesticks",
+      "side": "ally",
+      "relation": "trap_followup",
+      "template": "trap-follow"
+    },
+    {
+      "id": "1c-mech-trap-follow-caitlyn-hecarim",
+      "a": "Caitlyn",
+      "b": "Hecarim",
+      "side": "ally",
+      "relation": "trap_followup",
+      "template": "trap-follow"
+    },
+    {
+      "id": "1c-mech-trap-follow-caitlyn-singed",
+      "a": "Caitlyn",
+      "b": "Singed",
+      "side": "ally",
+      "relation": "trap_followup",
+      "template": "trap-follow"
+    },
+    {
+      "id": "1c-mech-ball-follow-orianna-tristana",
+      "a": "Orianna",
+      "b": "Tristana",
+      "side": "ally",
+      "relation": "ball_followup",
+      "template": "ball-follow"
+    },
+    {
+      "id": "1c-mech-ball-follow-orianna-zeri",
+      "a": "Orianna",
+      "b": "Zeri",
+      "side": "ally",
+      "relation": "ball_followup",
+      "template": "ball-follow"
+    },
+    {
+      "id": "1c-mech-attack-support-nami-ambessa",
+      "a": "Nami",
+      "b": "Ambessa",
+      "side": "ally",
+      "relation": "attack_support",
+      "template": "attack-support"
+    },
+    {
+      "id": "1c-mech-attack-support-nami-master-yi",
+      "a": "Nami",
+      "b": "Master Yi",
+      "side": "ally",
+      "relation": "attack_support",
+      "template": "attack-support"
+    },
+    {
+      "id": "1c-mech-attack-support-nami-graves",
+      "a": "Nami",
+      "b": "Graves",
+      "side": "ally",
+      "relation": "attack_support",
+      "template": "attack-support"
+    },
+    {
+      "id": "1c-mech-attack-support-nami-varus",
+      "a": "Nami",
+      "b": "Varus",
+      "side": "ally",
+      "relation": "attack_support",
+      "template": "attack-support"
+    },
+    {
+      "id": "1c-mech-attack-support-nami-nasus",
+      "a": "Nami",
+      "b": "Nasus",
+      "side": "ally",
+      "relation": "attack_support",
+      "template": "attack-support"
+    },
+    {
+      "id": "1c-mech-attack-support-nami-maokai",
+      "a": "Nami",
+      "b": "Maokai",
+      "side": "ally",
+      "relation": "attack_support",
+      "template": "attack-support"
+    },
+    {
+      "id": "1c-mech-attack-support-nami-kayle",
+      "a": "Nami",
+      "b": "Kayle",
+      "side": "ally",
+      "relation": "attack_support",
+      "template": "attack-support"
+    },
+    {
+      "id": "1c-mech-magic-support-amumu-lux",
+      "a": "Amumu",
+      "b": "Lux",
+      "side": "ally",
+      "relation": "magic_followup",
+      "template": "magic-support"
+    },
+    {
+      "id": "1c-mech-magic-support-amumu-kassadin",
+      "a": "Amumu",
+      "b": "Kassadin",
+      "side": "ally",
+      "relation": "magic_followup",
+      "template": "magic-support"
+    },
+    {
+      "id": "1c-mech-magic-shield-brand-galio",
+      "a": "Brand",
+      "b": "Galio",
+      "side": "enemy",
+      "relation": "magic_shield",
+      "template": "magic-shield"
+    },
+    {
+      "id": "1c-mech-magic-shield-brand-morgana",
+      "a": "Brand",
+      "b": "Morgana",
+      "side": "enemy",
+      "relation": "magic_shield",
+      "template": "magic-shield"
+    },
+    {
+      "id": "1c-mech-magic-shield-lillia-galio",
+      "a": "Lillia",
+      "b": "Galio",
+      "side": "enemy",
+      "relation": "magic_shield",
+      "template": "magic-shield"
+    },
+    {
+      "id": "1c-mech-magic-shield-lillia-morgana",
+      "a": "Lillia",
+      "b": "Morgana",
+      "side": "enemy",
+      "relation": "magic_shield",
+      "template": "magic-shield"
+    },
+    {
+      "id": "1c-mech-magic-shield-kog-maw-galio",
+      "a": "Kog'Maw",
+      "b": "Galio",
+      "side": "enemy",
+      "relation": "magic_shield",
+      "template": "magic-shield"
+    },
+    {
+      "id": "1c-mech-magic-shield-kog-maw-morgana",
+      "a": "Kog'Maw",
+      "b": "Morgana",
+      "side": "enemy",
+      "relation": "magic_shield",
+      "template": "magic-shield"
+    },
+    {
+      "id": "1c-mech-magic-shield-varus-galio",
+      "a": "Varus",
+      "b": "Galio",
+      "side": "enemy",
+      "relation": "magic_shield",
+      "template": "magic-shield"
+    },
+    {
+      "id": "1c-mech-magic-shield-varus-morgana",
+      "a": "Varus",
+      "b": "Morgana",
+      "side": "enemy",
+      "relation": "magic_shield",
+      "template": "magic-shield"
+    },
+    {
+      "id": "1c-mech-magic-shield-lux-galio",
+      "a": "Lux",
+      "b": "Galio",
+      "side": "enemy",
+      "relation": "magic_shield",
+      "template": "magic-shield"
+    },
+    {
+      "id": "1c-mech-magic-shield-lux-morgana",
+      "a": "Lux",
+      "b": "Morgana",
+      "side": "enemy",
+      "relation": "magic_shield",
+      "template": "magic-shield"
+    },
+    {
+      "id": "1c-mech-magic-shield-kassadin-galio",
+      "a": "Kassadin",
+      "b": "Galio",
+      "side": "enemy",
+      "relation": "magic_shield",
+      "template": "magic-shield"
+    },
+    {
+      "id": "1c-mech-magic-shield-kassadin-morgana",
+      "a": "Kassadin",
+      "b": "Morgana",
+      "side": "enemy",
+      "relation": "magic_shield",
+      "template": "magic-shield"
+    },
+    {
+      "id": "1c-mech-lethal-gate-darius-tryndamere",
+      "a": "Darius",
+      "b": "Tryndamere",
+      "side": "enemy",
+      "relation": "lethal_gate",
+      "template": "lethal-gate"
+    },
+    {
+      "id": "1c-mech-lethal-gate-darius-kindred",
+      "a": "Darius",
+      "b": "Kindred",
+      "side": "enemy",
+      "relation": "lethal_gate",
+      "template": "lethal-gate"
+    },
+    {
+      "id": "1c-mech-lethal-gate-pyke-tryndamere",
+      "a": "Pyke",
+      "b": "Tryndamere",
+      "side": "enemy",
+      "relation": "lethal_gate",
+      "template": "lethal-gate"
+    },
+    {
+      "id": "1c-mech-lethal-gate-pyke-kindred",
+      "a": "Pyke",
+      "b": "Kindred",
+      "side": "enemy",
+      "relation": "lethal_gate",
+      "template": "lethal-gate"
+    },
+    {
+      "id": "1c-mech-lethal-gate-urgot-tryndamere",
+      "a": "Urgot",
+      "b": "Tryndamere",
+      "side": "enemy",
+      "relation": "lethal_gate",
+      "template": "lethal-gate"
+    },
+    {
+      "id": "1c-mech-lethal-gate-urgot-kindred",
+      "a": "Urgot",
+      "b": "Kindred",
+      "side": "enemy",
+      "relation": "lethal_gate",
+      "template": "lethal-gate"
+    },
+    {
+      "id": "1c-mech-lethal-gate-cho-gath-tryndamere",
+      "a": "Cho'Gath",
+      "b": "Tryndamere",
+      "side": "enemy",
+      "relation": "lethal_gate",
+      "template": "lethal-gate"
+    },
+    {
+      "id": "1c-mech-lethal-gate-cho-gath-kindred",
+      "a": "Cho'Gath",
+      "b": "Kindred",
+      "side": "enemy",
+      "relation": "lethal_gate",
+      "template": "lethal-gate"
+    },
+    {
+      "id": "1c-mech-reset-gate-ahri-tryndamere",
+      "a": "Ahri",
+      "b": "Tryndamere",
+      "side": "enemy",
+      "relation": "reset_gate",
+      "template": "reset-gate"
+    },
+    {
+      "id": "1c-mech-reset-gate-ahri-kindred",
+      "a": "Ahri",
+      "b": "Kindred",
+      "side": "enemy",
+      "relation": "reset_gate",
+      "template": "reset-gate"
+    },
+    {
+      "id": "1c-mech-reset-gate-katarina-tryndamere",
+      "a": "Katarina",
+      "b": "Tryndamere",
+      "side": "enemy",
+      "relation": "reset_gate",
+      "template": "reset-gate"
+    },
+    {
+      "id": "1c-mech-reset-gate-katarina-kindred",
+      "a": "Katarina",
+      "b": "Kindred",
+      "side": "enemy",
+      "relation": "reset_gate",
+      "template": "reset-gate"
+    },
+    {
+      "id": "1c-mech-reset-gate-viego-tryndamere",
+      "a": "Viego",
+      "b": "Tryndamere",
+      "side": "enemy",
+      "relation": "reset_gate",
+      "template": "reset-gate"
+    },
+    {
+      "id": "1c-mech-reset-gate-viego-kindred",
+      "a": "Viego",
+      "b": "Kindred",
+      "side": "enemy",
+      "relation": "reset_gate",
+      "template": "reset-gate"
+    },
+    {
+      "id": "1c-mech-reset-gate-jinx-tryndamere",
+      "a": "Jinx",
+      "b": "Tryndamere",
+      "side": "enemy",
+      "relation": "reset_gate",
+      "template": "reset-gate"
+    },
+    {
+      "id": "1c-mech-reset-gate-jinx-kindred",
+      "a": "Jinx",
+      "b": "Kindred",
+      "side": "enemy",
+      "relation": "reset_gate",
+      "template": "reset-gate"
+    },
+    {
+      "id": "1c-mech-reset-gate-tristana-tryndamere",
+      "a": "Tristana",
+      "b": "Tryndamere",
+      "side": "enemy",
+      "relation": "reset_gate",
+      "template": "reset-gate"
+    },
+    {
+      "id": "1c-mech-reset-gate-tristana-kindred",
+      "a": "Tristana",
+      "b": "Kindred",
+      "side": "enemy",
+      "relation": "reset_gate",
+      "template": "reset-gate"
+    },
+    {
+      "id": "1c-mech-reset-gate-draven-tryndamere",
+      "a": "Draven",
+      "b": "Tryndamere",
+      "side": "enemy",
+      "relation": "reset_gate",
+      "template": "reset-gate"
+    },
+    {
+      "id": "1c-mech-reset-gate-draven-kindred",
+      "a": "Draven",
+      "b": "Kindred",
+      "side": "enemy",
+      "relation": "reset_gate",
+      "template": "reset-gate"
+    },
+    {
+      "id": "1c-mech-reset-gate-akshan-tryndamere",
+      "a": "Akshan",
+      "b": "Tryndamere",
+      "side": "enemy",
+      "relation": "reset_gate",
+      "template": "reset-gate"
+    },
+    {
+      "id": "1c-mech-reset-gate-akshan-kindred",
+      "a": "Akshan",
+      "b": "Kindred",
+      "side": "enemy",
+      "relation": "reset_gate",
+      "template": "reset-gate"
+    },
+    {
+      "id": "1c-mech-lethal-target-darius-fizz",
+      "a": "Darius",
+      "b": "Fizz",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-darius-ekko",
+      "a": "Darius",
+      "b": "Ekko",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-darius-vladimir",
+      "a": "Darius",
+      "b": "Vladimir",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-darius-lissandra",
+      "a": "Darius",
+      "b": "Lissandra",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-darius-gwen",
+      "a": "Darius",
+      "b": "Gwen",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-pyke-fizz",
+      "a": "Pyke",
+      "b": "Fizz",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-pyke-ekko",
+      "a": "Pyke",
+      "b": "Ekko",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-pyke-vladimir",
+      "a": "Pyke",
+      "b": "Vladimir",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-pyke-lissandra",
+      "a": "Pyke",
+      "b": "Lissandra",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-pyke-gwen",
+      "a": "Pyke",
+      "b": "Gwen",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-urgot-fizz",
+      "a": "Urgot",
+      "b": "Fizz",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-urgot-ekko",
+      "a": "Urgot",
+      "b": "Ekko",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-urgot-vladimir",
+      "a": "Urgot",
+      "b": "Vladimir",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-urgot-lissandra",
+      "a": "Urgot",
+      "b": "Lissandra",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-urgot-gwen",
+      "a": "Urgot",
+      "b": "Gwen",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-cho-gath-fizz",
+      "a": "Cho'Gath",
+      "b": "Fizz",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-cho-gath-ekko",
+      "a": "Cho'Gath",
+      "b": "Ekko",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-cho-gath-vladimir",
+      "a": "Cho'Gath",
+      "b": "Vladimir",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-cho-gath-lissandra",
+      "a": "Cho'Gath",
+      "b": "Lissandra",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-lethal-target-cho-gath-gwen",
+      "a": "Cho'Gath",
+      "b": "Gwen",
+      "side": "enemy",
+      "relation": "target_gate",
+      "template": "lethal-target"
+    },
+    {
+      "id": "1c-mech-projectile-reflect-ashe-mel",
+      "a": "Ashe",
+      "b": "Mel",
+      "side": "enemy",
+      "relation": "projectile_denial",
+      "template": "projectile-reflect"
+    },
+    {
+      "id": "1c-mech-beam-exception-lux-mel",
+      "a": "Lux",
+      "b": "Mel",
+      "side": "enemy",
+      "relation": "beam_exception",
+      "template": "beam-exception"
+    },
+    {
+      "id": "1c-mech-terrain-exit-zeri-jarvan-iv",
+      "a": "Zeri",
+      "b": "Jarvan IV",
+      "side": "enemy",
+      "relation": "terrain_gate",
+      "template": "terrain-exit"
+    },
+    {
+      "id": "1c-mech-terrain-exit-talon-jarvan-iv",
+      "a": "Talon",
+      "b": "Jarvan IV",
+      "side": "enemy",
+      "relation": "terrain_gate",
+      "template": "terrain-exit"
+    },
+    {
+      "id": "1c-mech-terrain-exit-bard-jarvan-iv",
+      "a": "Bard",
+      "b": "Jarvan IV",
+      "side": "enemy",
+      "relation": "terrain_gate",
+      "template": "terrain-exit"
+    },
+    {
+      "id": "1c-mech-revive-window-darius-zilean",
+      "a": "Darius",
+      "b": "Zilean",
+      "side": "enemy",
+      "relation": "revive_window",
+      "template": "revive-window"
+    },
+    {
+      "id": "1c-mech-revive-window-pyke-zilean",
+      "a": "Pyke",
+      "b": "Zilean",
+      "side": "enemy",
+      "relation": "revive_window",
+      "template": "revive-window"
+    },
+    {
+      "id": "1c-mech-revive-window-urgot-zilean",
+      "a": "Urgot",
+      "b": "Zilean",
+      "side": "enemy",
+      "relation": "revive_window",
+      "template": "revive-window"
+    },
+    {
+      "id": "1c-mech-revive-window-cho-gath-zilean",
+      "a": "Cho'Gath",
+      "b": "Zilean",
+      "side": "enemy",
+      "relation": "revive_window",
+      "template": "revive-window"
+    }
+  ]
+}
