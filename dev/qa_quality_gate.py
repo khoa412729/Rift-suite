@@ -1,6 +1,7 @@
 """Pure gate policy tests, no browser or fabricated production evidence."""
-import copy
-from quality_gate import registry,evaluate,verify_pins,validate_registry_ids,verify_archive_members
+import copy, tempfile, hashlib
+from pathlib import Path
+from quality_gate import registry,evaluate,verify_pins,validate_registry_ids,verify_archive_members,verify_suite_artifacts
 req,debt,suites,src=registry();verify_pins();checks=0
 def ck(v,n):
  global checks
@@ -24,4 +25,16 @@ for names in (['a','a','MANIFEST.json'],['a'],['a','MANIFEST.json','extra']):
  try:verify_archive_members(names,{'a','MANIFEST.json'})
  except ValueError:ck(True,'reject invalid archive membership')
  else:raise AssertionError('invalid archive accepted')
+with tempfile.TemporaryDirectory() as t:
+ root=Path(t);(root/'log').write_bytes(b'log');(root/'evidence').write_bytes(b'evidence');digest=lambda v:hashlib.sha256(v).hexdigest();r={'focused':{'status':'PASS','runtime_sha256':'runtime','log':'log','log_sha256':digest(b'log'),'evidence':'evidence','evidence_sha256':digest(b'evidence')}}
+ verify_suite_artifacts(root,r,['focused'],'runtime');ck(True,'suite artifacts unchanged')
+ for key in ('log','evidence'):
+  f=root/key;original=f.read_bytes();f.write_bytes(b'changed')
+  try:verify_suite_artifacts(root,r,['focused'],'runtime')
+  except ValueError:ck(True,'changed suite '+key+' rejected')
+  else:raise AssertionError('changed suite artifact accepted')
+  f.write_bytes(original)
+ try:verify_suite_artifacts(root,r,['focused'],'other')
+ except ValueError:ck(True,'suite runtime mismatch rejected')
+ else:raise AssertionError('wrong suite runtime accepted')
 print(f'{checks} policy assertions PASS')

@@ -43,6 +43,13 @@ def evaluate(req,debt,src,results):
  open_debt=[d['id'] for d in debt if d['blocks_release'] and d['disposition']=='OPEN'];external=[x['id'] for x in src['external_blockers'] if x['status']!='PASS'];mandatory=dependency_status(['build','focused','consolidation','completion','manual_stress','finalization','inherited','package']);status='FAIL' if mandatory=='FAIL' or any(x['status']=='FAIL' for x in gates) else 'BLOCKED' if mandatory!='PASS' or any(x['status']!='PASS' for x in gates) or open_debt or external else 'PASS';return {'status':status,'gates':gates,'blocking_debt':open_debt,'external_blockers':external,'debt_evidence':[dict(d,evidence_status=dependency_status(d['suites'])) for d in debt]}
 def include(p):
  r=p.relative_to(P);return p.is_file() and not any(x in ('__pycache__','.git') for x in r.parts) and r.as_posix() not in ('MANIFEST.json','qa/v11/legacy_compat.html') and p.suffix not in ('.pyc','.zip')
+def verify_suite_artifacts(root,results,suite_ids,runtime_hash):
+ for name in suite_ids:
+  r=results.get(name,{})
+  if r.get('status')!='PASS':continue
+  check(r.get('runtime_sha256')==runtime_hash,'suite runtime mismatch '+name)
+  for key in ('log','evidence'):
+   f=root/r[key];check(f.is_file() and sha(f)==r.get(key+'_sha256'),'suite artifact changed '+name+' '+key)
 def verify_archive_members(names,expected):
  check(len(names)==len(set(names)),'duplicate archive member');check(set(names)==set(expected),'zip file set mismatch')
 def package(path,status):
@@ -72,6 +79,7 @@ def main():
    print(n,r['status'],flush=True);return n,r
   with ThreadPoolExecutor(max_workers=2) as ex:results.update(dict(ex.map(test,suites)))
   check(sha(H)==digest and verify_pins()==pins,'runtime/pins changed during QA');check(all(sha(P/f)==v for f,v in input_hashes.items()),'source changed during QA')
+  verify_suite_artifacts(P,results,[s['id'] for s in suites],digest)
   if results['inherited']['status']=='PASS':dump(Q/'coverage.json',coverage())
   # Packaging is tested independently on a provisional archive before asserting PASS. Gate and final package are rebuilt afterward.
   results['package']={'status':'NOT RUN'};base={'schema':1,'runtime_sha256':digest,'inputs':input_hashes,'pinned_inputs':pins,'suites':results,'policy_test':policy,'generated_utc':now()};dump(report,{**base,**evaluate(req,debt,src,results)})

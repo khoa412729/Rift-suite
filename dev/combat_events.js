@@ -76,7 +76,15 @@ function projectCombatLedger(run){
 
 
 // Validate recorded row identities, without inventing missing provenance for legacy exports.
-function auditCombatLedger(run){const l=projectCombatLedger(run),errors=[],counts={},native=new Map(),index=new Map();
+function auditCombatLedger(run){
+ const rawTrace=run?.result?.traceEvents,current=run?.result?.status==='partial'&&run.result.options?.traceEvents===true;
+ const fail=errors=>({status:'FAIL',traceAvailable:Array.isArray(rawTrace),counts:{},errors});
+ if(rawTrace!==undefined&&!Array.isArray(rawTrace))return fail(['invalid trace container']);
+ if(rawTrace?.some(e=>!e||typeof e.id!=='string'||!e.id||typeof e.kind!=='string'||!e.kind||!e.values||typeof e.values!=='object'||Array.isArray(e.values)||(current&&(!Number.isFinite(e.t)||(e.actionId!==null&&typeof e.actionId!=='string')))))return fail(['invalid native event structure']);
+ let l;try{l=projectCombatLedger(run);}catch(e){return fail(['invalid ledger structure: '+e.message]);}
+ const errors=[],counts={},native=new Map(),index=new Map();
+ const actionKinds=new Set(['schedule-dispatch','real-auto','deferred-dispatch','persistent-tick','stack-proc','cast-attempt','periodic-dispatch','defense-dispatch']);
+ const seenDispatch=new Set();for(const e of l.native.filter(e=>actionKinds.has(e.kind))){const id=e.kind==='defense-dispatch'?e.values.dispatchId:e.actionId;if(typeof id!=='string'||!id||seenDispatch.has(id))errors.push('invalid or duplicate dispatch '+id);seenDispatch.add(id);}
  for(const e of l.native){if(native.has(e.id))errors.push('duplicate native ID '+e.id);native.set(e.id,e);}
  for(const [stream,rows,kind,key,idKey] of [['outgoing',l.outgoing,'packet','rowIndex','packetId'],['incoming',l.incoming,'defense-log','defenseIndex','nativeEventId'],['schedule',l.schedule,'schedule-dispatch','scheduleIndex','nativeEventId'],['resources',l.resources,'resource-log','resourceIndex','nativeEventId']]){
   index.clear();for(const e of l.native.filter(v=>v.kind===kind)){const i=e.values[key];if(!Number.isInteger(i)||i<0||i>=rows.length)errors.push('invalid '+stream+' index '+i);if(index.has(i))errors.push('duplicate '+stream+' index '+i);index.set(i,e.id);}
