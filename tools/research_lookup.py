@@ -7,7 +7,9 @@ def lookup(records, entity, field, patch, region, mode):
     candidates=[r for r in records if r["entity_id"]==entity and r["field"]==field]
     exact=[r for r in candidates if all(r[k]==v for k,v in (("patch",patch),("region",region),("mode",mode)))]
     other=[r for r in candidates if r not in exact]
-    return {"state":"reference_only" if exact else "no_exact_scope", "exact":compare(exact),
+    groups=compare(exact)
+    state="no_exact_scope" if not exact else "disputed_reference" if any(g["state"]=="disputed" for g in groups) else "multiple_reference_scopes" if len(groups)>1 else "reference_only"
+    return {"state":state, "exact":groups,
             "historical_or_other_scope_ids":sorted(r["id"] for r in other), "canonical_value":None}
 
 def check_summary(summary,ledger,report,fields):

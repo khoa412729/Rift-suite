@@ -32,7 +32,7 @@ def compute(calendar,ledger,report):
         require(r["patch"] in positions,"change outside calendar")
         groups[(r["entity_id"],r["field"],r["unit"],r["mode"],c["region"])].append(r)
     transitions=[]
-    for _,rows in sorted(groups.items(),key=lambda x: min(report["changes"].index(r) for r in x[1])):
+    for rows in groups.values():
         rows=sorted(rows,key=lambda r:positions[r["patch"]])
         for a,b in zip(rows,rows[1:]):
             distance=positions[b["patch"]]-positions[a["patch"]]

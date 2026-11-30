@@ -13,7 +13,7 @@ ALLOWED=frozenset((
  "sources/registry.json","sources/rights_review.json","sources/use_policy.json",
  "knowledge/contract.json","knowledge/fields.json","knowledge/research.json",
  "patches/lineage.json","patches/reported_changes.json","knowledge/comparison_audit.json",
- "knowledge/research_summary.json","docs/EVIDENCE_GUIDE.md","integration/consumer_contract.json","knowledge/quality_audit.json","evidence/verification_queue.json","patches/publications.json","patches/history_audit.json",
+ "knowledge/research_summary.json","docs/EVIDENCE_GUIDE.md","integration/consumer_contract.json","knowledge/quality_audit.json","evidence/verification_queue.json","patches/publications.json","patches/history_audit.json","knowledge/field_presence.json",
 ))
 def require(ok,msg):
     if not ok:
@@ -47,7 +47,24 @@ def query(ledger,entity,field,patch,region,mode):
     require(all(isinstance(v,str) and v.strip() for v in (entity,field,patch,region,mode)),"scope required")
     records=[r for r in ledger["records"] if r["entity_id"]==entity and r["field"]==field]
     exact=[r for r in records if all(r[k]==v for k,v in (("patch",patch),("region",region),("mode",mode)))]
-    return {"scope":{"entity":entity,"field":field,"patch":patch,"region":region,"mode":mode},"status":"reference_only" if exact else "no_exact_scope","records":exact,"other_scope_ids":sorted(r["id"] for r in records if r not in exact),"canonical_value":None,"runtime_activation_allowed":False}
+    groups={}
+    for r in exact:
+        # Keep unknown statistic windows separate from other stated windows.
+        group=(r["unit"],r["value"]["window"] if r["domain"]=="ranked_stat" and r["field"]=="snapshot" else "")
+        groups.setdefault(group,[]).append(r)
+    summaries=[]
+    for group,rows in sorted(groups.items()):
+        values=[]
+        for r in rows:
+            if r["value"] is not None and r["value"] not in values:
+                values.append(r["value"])
+        disputed=len(values)>1 or any(r["verification_status"]=="disputed" for r in rows)
+        summaries.append({"unit":group[0],"window":group[1] or None,
+            "state":"disputed" if disputed else "consistent_unverified" if values else "unknown",
+            "claim_ids":sorted(r["id"] for r in rows),
+            "known_upstream_families":len({r["upstream_identity"] for r in rows if r["upstream_identity"] not in {"mixed_upstream","unresolved"}})})
+    status="no_exact_scope" if not exact else "disputed_reference" if any(g["state"]=="disputed" for g in summaries) else "multiple_reference_scopes" if len(summaries)>1 else "reference_only"
+    return {"scope":{"entity":entity,"field":field,"patch":patch,"region":region,"mode":mode},"status":status,"records":exact,"groups":summaries,"other_scope_ids":sorted(r["id"] for r in records if r not in exact),"canonical_value":None,"runtime_activation_allowed":False}
 
 def main():
     p=argparse.ArgumentParser()

@@ -74,6 +74,10 @@
         {
           "file": "baseline/r2_deep_audit.json",
           "check": "Read-only aggregate counts of item fields, rune value types, champion stats and ability evidence statuses; no bulk copy."
+        },
+        {
+          "file": "knowledge/field_presence.json",
+          "check": "Measured field vocabulary presence at any and target patch, not entity coverage; independent of R2 import."
         }
       ],
       "blocker": "Complete coverage of all domains and remaining evidence statuses after authorized access."
@@ -165,6 +169,12 @@
           "run_id": 46448121785,
           "tests_passed": 96,
           "check": "355 records, 149 changes, 346 scope groups; quality inventory and reference bundle PASS."
+        },
+        {
+          "tested_commit": "7cb306e96ee43bfd0fd5a4ab1d54b5a73cc1f319",
+          "run_id": 46461276671,
+          "tests_passed": 107,
+          "check": "8 publication dates, 246 series, 6 transitions, 3 nonadjacent, 0 mismatches; bundle PASS."
         }
       ]
     },
@@ -348,6 +358,12 @@
         {
           "file": "knowledge/research.json",
           "check": "Batch I: +103 historical numeric changes from 7.3a/b/d. Hwei variants distinct, no current carry-forward; CI pending."
+        },
+        {
+          "tested_commit": "7cb306e96ee43bfd0fd5a4ab1d54b5a73cc1f319",
+          "run_id": 46461276671,
+          "tests_passed": 107,
+          "check": "8 publication dates, 246 series, 6 transitions, 3 nonadjacent, 0 mismatches; bundle PASS."
         }
       ]
     },
@@ -424,6 +440,12 @@
         {
           "file": "patches/publications.json",
           "check": "Eight publisher publication dates and linked source claims; history comparison; no live deployment or automatic carry-forward."
+        },
+        {
+          "tested_commit": "7cb306e96ee43bfd0fd5a4ab1d54b5a73cc1f319",
+          "run_id": 46461276671,
+          "tests_passed": 107,
+          "check": "8 publication dates, 246 series, 6 transitions, 3 nonadjacent, 0 mismatches; bundle PASS."
         }
       ]
     },
@@ -447,6 +469,10 @@
           "run_id": 46447408775,
           "tests_passed": 82,
           "check": "311 records, 149 reported changes, 305 scope groups, offline reader tests and bundle PASS. No downstream runtime tests."
+        },
+        {
+          "file": "tools/reference_reader.py",
+          "check": "Offline response marks conflicting references explicitly; preserves raw records and forbids runtime activation. CI pending."
         }
       ]
     },
