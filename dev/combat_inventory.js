@@ -14,3 +14,12 @@ function resolveInventoryStats(n,b,items,level,db=KDB){const base=championStatsA
  const contributions=INVENTORY_STAT_KEYS.map(key=>{const rows=itemRows.get(key)??[],changes=adjustments.filter(x=>x.key===key);const baseKnown=Number.isFinite(base[key]),baseMissing=Object.hasOwn(base,key)&&!baseKnown,modeledTotal=Number.isFinite(s[key])?s[key]:null;return {key,base:baseKnown?base[key]:baseMissing?null:0,baseStatus:baseKnown?'reference':baseMissing?'unresolved':'model-zero',items:rows,raw:bonuses[key]??0,resolverAdjustment:modeledTotal===null?null:changes.reduce((v,x)=>v+x.value,0),adjustments:changes,modeledTotal,total:baseMissing?null:modeledTotal};});
  const extraItemStats=[...itemRows].filter(([key])=>!INVENTORY_STAT_KEYS.includes(key)).map(([key,items])=>({key,items,raw:bonuses[key]}));
  return {base,s,adjustments,bonuses,itemRows,contributions,extraItemStats,context,missing:items.filter(name=>!db.items[name]?.stats||!Object.keys(db.items[name].stats).length||db.items[name].status!=='reference')};}
+
+function labResolveInventoryR3(n,items,level,target,budget,db=KDB){
+ if(!NAMES.includes(n)||!Array.isArray(items)||items.length>6||new Set(items).size!==items.length||!Number.isInteger(level)||level<1||level>15||!Number.isFinite(budget)||budget<0||budget>100000)throw Error('Inventory: champion/level/budget/slots không hợp lệ.');
+ if(items.some(x=>!Object.hasOwn(db.items,x)||!Number.isFinite(db.items[x].gold)||db.items[x].gold<=0))throw Error('Inventory: tên hoặc giá item không có trong data pack.');
+ if(items.filter(x=>db.items[x].category==='boots').length>1||RESTRICT_GROUPS.some(g=>items.filter(x=>g.has(x)).length>1))throw Error('Inventory: trùng nhóm item độc quyền hoặc giày.');
+ const cost=items.reduce((s,x)=>s+db.items[x].gold,0);if(cost>budget)throw Error('Inventory: '+cost+'g vượt budget '+budget+'g.');
+ const role=roles(n)[0]??2,b={k:arch(n,role)},q=resolveInventoryStats(n,b,items,level,db);if(!q)throw Error('Thiếu stat snapshot.');return {snap:{n,base:q.base,s:q.s,items:[...items],partials:q.missing,cost,role,archetype:b.k},resolution:q};
+}
+function labInventoryR3(n,items,level,target,budget,db=KDB){return labResolveInventoryR3(n,items,level,target,budget,db).snap;}

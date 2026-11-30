@@ -1210,14 +1210,6 @@ function prepareSequenceR3(snap,o,db=KDB){
  timeline.sort((a,b)=>a.at-b.at||(a.kind===b.kind?0:a.kind==='cast'?-1:1));
  return {startMana,plannedMana:mana,manaSpent:0,landed:0,stages,timeline,ready,ranks};
 }
-function labResolveInventoryR3(n,items,level,target,budget,db=KDB){
- if(!NAMES.includes(n)||!Array.isArray(items)||items.length>6||new Set(items).size!==items.length||!Number.isInteger(level)||level<1||level>15||!Number.isFinite(budget)||budget<0||budget>100000)throw Error('Inventory: champion/level/budget/slots không hợp lệ.');
- if(items.some(x=>!Object.hasOwn(db.items,x)||!Number.isFinite(db.items[x].gold)||db.items[x].gold<=0))throw Error('Inventory: tên hoặc giá item không có trong data pack.');
- if(items.filter(x=>db.items[x].category==='boots').length>1||RESTRICT_GROUPS.some(g=>items.filter(x=>g.has(x)).length>1))throw Error('Inventory: trùng nhóm item độc quyền hoặc giày.');
- const cost=items.reduce((s,x)=>s+db.items[x].gold,0);if(cost>budget)throw Error('Inventory: '+cost+'g vượt budget '+budget+'g.');
- const role=roles(n)[0]??2,b={k:arch(n,role)},q=resolveInventoryStats(n,b,items,level,db);if(!q)throw Error('Thiếu stat snapshot.');return {snap:{n,base:q.base,s:q.s,items:[...items],partials:q.missing,cost,role,archetype:b.k},resolution:q};
-}
-function labInventoryR3(n,items,level,target,budget,db=KDB){return labResolveInventoryR3(n,items,level,target,budget,db).snap;}
 function labRunR3(cfg,items,db=KDB){
  const target={hp:cfg.hp,armor:cfg.armor,mr:cfg.mr};if(![cfg.hp,cfg.armor,cfg.mr,cfg.seconds,cfg.uptime].every(Number.isFinite)||cfg.hp<1||cfg.hp>1000000||cfg.armor< -500||cfg.armor>2000||cfg.mr< -500||cfg.mr>2000)throw Error('Target stats không hợp lệ.');
  if(!Array.isArray(cfg.runes)||cfg.runes.some(x=>!Object.hasOwn(MECH1044.runes,x)&&!(cfg.itemOverlay&&Object.hasOwn(RUNE1046,x))&&!(cfg.advancedOverlay&&Object.hasOwn(R2_RUNE,x))&&!(cfg.defEnabled&&Object.hasOwn(DEF_RUNES,x)))||cfg.runes.filter(x=>KEYSTONES.has(x)).length>1||cfg.runes.length>5)throw Error('Chọn tối đa 1 keystone + 4 proc minor; không phải full rune page.');

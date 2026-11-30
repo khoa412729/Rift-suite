@@ -2,6 +2,7 @@
 import argparse, hashlib, json
 from pathlib import Path
 from playwright.sync_api import sync_playwright, Error
+from qa_delivery import delivery_audit
 
 P=Path(__file__).resolve().parents[1]; H=P/'Rift_Laboratory_v1_1_preview.html'
 CASES=[
@@ -34,7 +35,12 @@ def main():
     assert not errors and not requests,(errors,requests)
     if not result['calibration']:result['calibration']=cases
     else:assert result['calibration']==cases,'cross-browser deterministic model mismatch'
-    result['browsers'][name]={'status':'PASS','version':browser.version,'file_origin':origin,'routes':4,'calibration_cases':len(cases)}
+    delivery_checks=[]
+    def check(ok,label):
+     assert ok,label
+     delivery_checks.append(label)
+    delivery=delivery_audit(browser,H,check)
+    result['browsers'][name]={'delivery':delivery,'delivery_checks':len(delivery_checks),'status':'PASS','version':browser.version,'file_origin':origin,'routes':4,'calibration_cases':len(cases)}
    except Exception as e:result['browsers'][name]={'status':'FAIL','reason':str(e)}
    finally:
     if browser:browser.close()

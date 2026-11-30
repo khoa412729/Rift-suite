@@ -85,5 +85,20 @@ function auditCombatLedger(run){const l=projectCombatLedger(run),errors=[],count
  }
  const dispatchIds=new Set([...l.actions,...l.defenseDispatches].map(e=>e.id));
  for(const e of [...l.outgoing,...l.incoming,...l.schedule,...l.resources])if(e.dispatchId!=null&&!dispatchIds.has(e.dispatchId))errors.push('unknown dispatch '+e.dispatchId);
- return {status:errors.length?'FAIL':l.traceAvailable?'RECORDED':'LEGACY_UNTRACED',traceAvailable:l.traceAvailable,counts,errors};
+ // Audit explicit raw causal references before projection can discard a dangling ID.
+ const positions=new Map(l.native.map((e,i)=>[e.id,i]));let causalLinks=0;
+ const ref=(e,id,kind,predicate=()=>true)=>{if(id==null)return;causalLinks++;const target=native.get(id);if(!target||target.kind!==kind||positions.get(id)>=positions.get(e.id)||!predicate(target))errors.push('invalid causal '+e.id+' -> '+id+' ('+kind+')');};
+ const dispatchRefs=new Map([...l.actions,...l.defenseDispatches].map(e=>[e.id,e.eventId]));
+ for(const e of l.native){const v=e.values??{};
+  for(const key of ['parentDispatchId','castDispatchId','triggerDispatchId'])if(v[key]!=null){causalLinks++;const id=dispatchRefs.get(v[key]);if(!id||positions.get(id)>=positions.get(e.id))errors.push('invalid causal dispatch '+e.id+' -> '+v[key]);}
+  ref(e,v.causePacketId,'packet');ref(e,v.packetId,'packet');ref(e,v.causeDefenseEventId,'defense-log');ref(e,v.grantEventId,'defense-log',x=>x.values.defenseKind==='shield');ref(e,v.lightStateEventId,'stack-transition',x=>x.values.stateKey==='light');
+  ref(e,v.previousStateEventId,'stack-transition',x=>x.values.stateKey===v.stateKey&&x.values.after===v.before);
+  ref(e,v.previousApplicationEventId,'persistent-application',x=>x.values.id===v.id);
+  if(e.kind!=='persistent-application')ref(e,v.applicationEventId,'persistent-application',x=>x.values.id===v.effectId);
+  if(e.kind!=='deferred-enqueue')ref(e,v.scheduleEventId,'deferred-enqueue',x=>x.values.dispatchId===(v.dispatchId??e.actionId));
+  for(const id of v.contributionPacketIds??[])ref(e,id,'packet');for(const id of v.contributionEventIds??[])ref(e,id,'stack-transition');
+  for(const id of v.ccEventIds??[])ref(e,id,'defense-log',x=>x.values.defenseKind==='cc');for(const x of v.shieldAbsorptions??[])ref(e,x.grantEventId,'defense-log',y=>y.values.defenseKind==='shield');
+  const state=v.resolution?.statSample?.stateEventIds??{};for(const [key,id] of Object.entries(state))ref(e,id,'stack-transition',x=>x.values.stateKey===key);
+ }
+ return {causalLinks,status:errors.length?'FAIL':l.traceAvailable?'RECORDED':'LEGACY_UNTRACED',traceAvailable:l.traceAvailable,counts,errors};
 }

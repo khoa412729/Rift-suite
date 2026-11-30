@@ -10,9 +10,15 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def check(x,msg):
  if not x:raise ValueError(msg)
+def validate_registry_ids(req,debt,src):
+ check({r['id'] for r in req}=={'UX','SESSION','STATS','PICKERS','PRESETS','RESULTS','CONTEXT','ARCH','QA','PACKAGE'} and len(req)==10,'requirement IDs')
+ check({d['id'] for d in debt}=={f'TD-{i:02}' for i in range(1,26)} and len(debt)==25,'debt IDs')
+ external=src['external_blockers'];check(len(external)==4 and {x['id'] for x in external}=={'EXT-ASSETS','EXT-RUNES','EXT-NATIVE','EXT-CLIENT'},'external blocker IDs')
+ check(all(x['status'] in ('BLOCKED','PASS') for x in external),'invalid external status')
+ check(all(type(d['blocks_release']) is bool and d['disposition'] in ('OPEN','CLOSED','CONTROLLED','RETAIN','ARCHIVED') for d in debt),'invalid debt disposition')
 def registry():
  req=load(Q/'requirements.json')['requirements'];debt=load(Q/'debt.json')['items'];suites=load(Q/'regression.json')['suites'];src=load(Q/'sources.json')
- ids=[s['id'] for s in suites]; check(len(ids)==len(set(ids)), 'duplicate suite IDs');check(set(ids)=={'focused','consolidation','completion','manual_stress','finalization','inherited'},'missing mandatory suite');check(len(req)==10 and len({r['id'] for r in req})==10,'requirement IDs');check({d['id'] for d in debt}=={f'TD-{i:02}' for i in range(1,26)},'debt IDs');check(all(set(r['suites'])<=set(ids+['build','package']) and r['suites'] for r in req+debt),'unregistered evidence dependency');check(all(r['max_status'] in ('PASS','PARTIAL','BLOCKED') for r in req),'invalid status cap');check(all(s['requirement'] in {r['id'] for r in req} for s in src['external_blockers']),'unregistered external blocker');return req,debt,suites,src
+ validate_registry_ids(req,debt,src);ids=[s['id'] for s in suites]; check(len(ids)==len(set(ids)), 'duplicate suite IDs');check(set(ids)=={'focused','consolidation','completion','manual_stress','finalization','inherited'},'missing mandatory suite');check(len(req)==10 and len({r['id'] for r in req})==10,'requirement IDs');check({d['id'] for d in debt}=={f'TD-{i:02}' for i in range(1,26)},'debt IDs');check(all(set(r['suites'])<=set(ids+['build','package']) and r['suites'] for r in req+debt),'unregistered evidence dependency');check(all(r['max_status'] in ('PASS','PARTIAL','BLOCKED') for r in req),'invalid status cap');check(all(s['requirement'] in {r['id'] for r in req} for s in src['external_blockers']),'unregistered external blocker');return req,debt,suites,src
 def verify_pins():
  pins=load(Q/'pins.json');check(pins['core']=='R2' and pins['patch']=='7.3g','wrong identity');check(len(pins['sha256'])==6,'missing pinned inputs');actual={f:sha(P/f) for f in pins['sha256']};check(actual==pins['sha256'],'immutable input hash mismatch');return actual
 def run_cmd(name,args,timeout):
