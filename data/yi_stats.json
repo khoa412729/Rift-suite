@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "game": "Wild Rift",
+  "patch": "7.3g",
+  "mode": "ranked",
+  "status": "inherited_baseline",
+  "source": {
+    "repository": "khoa412729/Rift-Laboratory",
+    "path": "core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+    "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee"
+  },
+  "growth": [
+    0,
+    0.74,
+    0.78,
+    0.82,
+    0.86,
+    0.9,
+    0.94,
+    0.98,
+    1.02,
+    1.06,
+    1.1,
+    1.14,
+    1.18,
+    1.22,
+    1.26
+  ],
+  "stats": {
+    "hp": [
+      630,
+      130
+    ],
+    "ad": [
+      54,
+      3.6
+    ],
+    "armor": [
+      40,
+      4.5
+    ],
+    "mr": [
+      38,
+      2
+    ],
+    "mana": [
+      345,
+      49
+    ],
+    "hpRegen": [
+      9,
+      0.68
+    ],
+    "manaRegen": [
+      12,
+      0.7
+    ],
+    "ms": 355
+  }
+}

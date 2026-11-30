@@ -10,6 +10,8 @@ from pathlib import Path
 from .client_evidence import ROOT, read_json, require
 from .client_review import review_report
 from .scenario import run_scenario
+from .trace_metrics import TRACE_METRICS, extract
+from .stats import inherited_stat
 
 # Only comparable summary measurements are accepted. A scenario's final clock
 # is caller supplied and is not an independent attack-timing prediction.
@@ -19,7 +21,11 @@ MEASUREMENT_METRICS={
     "B03.w_turret_true":{"incoming_hp_damage"},
     "B04.effects":{"damage","shield_damage","incoming_hp_damage","healing"},
 }
-UNITS={metric:"hp" for metrics in MEASUREMENT_METRICS.values() for metric in metrics}
+STAT_METRICS={f"stat_{name}":"stat" for name in ("hp","ad","armor","mr","mana","hpRegen","manaRegen","ms")}
+METRIC_UNITS={group:{metric:"hp" for metric in metrics} for group,metrics in MEASUREMENT_METRICS.items()}
+for group,metrics in TRACE_METRICS.items():
+    METRIC_UNITS.setdefault(group,{}).update(metrics)
+METRIC_UNITS["B01.stats"]=STAT_METRICS
 def compare(bundle,protocol,reviews,attachments,plans):
     report=review_report(bundle,protocol,reviews,attachments)
     require(isinstance(plans,dict) and plans.get("schema")==1,"comparison schema")
@@ -43,22 +49,44 @@ def compare(bundle,protocol,reviews,attachments,plans):
         require(p.get("measurement")==group["measurement"] and p.get("conditions")==group["conditions"] and p.get("client_build")==group["client_build"],"group binding mismatch")
         require(isinstance(p.get("engine_commit"),str) and re.fullmatch(r"[0-9a-f]{40}",p["engine_commit"]),"engine commit required")
         metric=p.get("metric")
-        require(isinstance(metric,str) and metric in MEASUREMENT_METRICS.get(group["measurement"],set()),"unsupported metric for measurement")
-        require(all(rows[i]["unit"]==UNITS[metric] for i in ids),"unit mismatch")
+        allowed=METRIC_UNITS.get(group["measurement"],{})
+        require(isinstance(metric,str) and metric in allowed,"unsupported metric for measurement")
+        unit=allowed[metric]
+        require(all(rows[i]["unit"]==unit for i in ids),"unit mismatch")
         tolerance=p.get("absolute_tolerance")
         require(type(tolerance) in (int,float) and math.isfinite(tolerance) and tolerance>=0,"invalid tolerance")
+        if unit=="sequence":
+            require(tolerance==0,"sequence comparison requires exact equality")
         require(isinstance(p.get("tolerance_reason"),str) and bool(p["tolerance_reason"].strip()),"tolerance rationale required")
         scenario=run_scenario(p["scenario"])
         require(p.get("input_sha256")==scenario["input_sha256"] and p.get("result_sha256")==scenario["result_sha256"],"scenario hash mismatch")
-        predicted=scenario["result"]["summary"][metric]
-        require(type(predicted) in (int,float) and math.isfinite(predicted),"unavailable prediction")
+        index=p.get("event_index",0)
+        require(type(index) is int and index>=0,"invalid event index")
+        if metric in STAT_METRICS:
+            require(index==0,"stat comparison does not use event index")
+            predicted=inherited_stat(metric,group["conditions"])
+            origin="inherited_baseline"
+        elif metric in TRACE_METRICS.get(group["measurement"],{}):
+            predicted=extract(scenario["result"],metric,index)
+            origin="modeled_trace"
+        else:
+            require(index==0,"summary comparison does not use event index")
+            predicted=scenario["result"]["summary"][metric]
+            origin="modeled_summary"
+        if unit=="sequence":
+            require(isinstance(predicted,list) and bool(predicted),"unavailable sequence")
+        else:
+            require(type(predicted) in (int,float) and math.isfinite(predicted),"unavailable prediction")
         samples=[]
         for i in key:
             actual=rows[i]["value"]
-            error=abs(predicted-actual)
-            require(math.isfinite(error),"nonfinite comparison")
-            samples.append({"observation":i,"observed":actual,"absolute_error":error,"within_tolerance":error<=tolerance})
-        results.append({"id":ident,"measurement":group["measurement"],"metric":metric,"predicted":predicted,
+            if unit=="sequence":
+                samples.append({"observation":i,"observed":actual,"absolute_error":None,"within_tolerance":predicted==actual})
+            else:
+                error=abs(predicted-actual)
+                require(math.isfinite(error),"nonfinite comparison")
+                samples.append({"observation":i,"observed":actual,"absolute_error":error,"within_tolerance":error<=tolerance})
+        results.append({"id":ident,"measurement":group["measurement"],"metric":metric,"predicted":predicted,"prediction_origin":origin,"event_index":index,
                         "engine_commit_declared":p["engine_commit"],"input_sha256":scenario["input_sha256"],
                         "result_sha256":scenario["result_sha256"],"samples":samples,
                         "status":"within_tolerance" if all(s["within_tolerance"] for s in samples) else "mismatch"})
