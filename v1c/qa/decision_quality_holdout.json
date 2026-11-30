@@ -7,9 +7,9 @@
       "id": "H01",
       "category": "specialist",
       "type": "rank",
-      "role": 0,
+      "role": 1,
       "subject": "Rammus",
-      "comparison": "Garen",
+      "comparison": "Vi",
       "control": {
         "allies": {},
         "enemies": {
@@ -24,7 +24,7 @@
           "3": "Jinx"
         }
       },
-      "rationale": "Attack-dependent threats should increase Rammus relative value versus a generalist; no universal counter claim.",
+      "rationale": "Attack-dependent threats should increase Rammus relative value versus a generalist jungler; no universal counter claim.",
       "criterion": "relative_gain"
     },
     {
