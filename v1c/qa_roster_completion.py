@@ -7,9 +7,13 @@ f=Path(sys.argv[1]);prior=Path(sys.argv[2]);prior_claims=json.loads(prior.read_t
 claims=json.loads((root/'research/claims.json').read_text())['claims']
 new=[x for x in claims if x.get('decisionAdvice')]
 assert claims[:len(prior_claims)]==prior_claims,'historical claims mutated'
-assert len(new)==115 and len({x['champion'] for x in new})==115
-batch=claims[len(prior_claims):]
-assert len(prior_claims)==118 and len(batch)==43 and all(x.get('decisionAdvice') for x in batch),'batch D admission'
+historical=json.loads(Path(sys.argv[3]).read_text())['claims']
+assert len(historical)==161 and claims[:len(historical)]==historical,'verified batch D claims mutated'
+assert len(prior_claims)==118 and len(historical[len(prior_claims):])==43
+assert len([x for x in historical if x.get('decisionAdvice')])==115
+assert len({x['champion'] for x in historical if x.get('decisionAdvice')})==115
+by_champion=collections.defaultdict(list)
+for x in new:by_champion[x['champion']].append(x)
 assert not any(x['champion']=='Olaf' for x in new),'neutral own fixture must not have field advice'
 checks=[];errors=[];requests=[]
 def ck(ok,label):
@@ -30,8 +34,10 @@ with sync_playwright() as w:
         for side in ('own','ally','enemy'):
             ctx={'n':n if side=='own' else 'Olaf','allyNames':[n] if side=='ally' else [],'enemyNames':[n] if side=='enemy' else []}
             rows=p.evaluate('c=>reviewedFieldNotes1c(c)',ctx)
-            ck(len(rows)==1 and rows[0]['id']==key and rows[0]['side']==side and rows[0]['text']==x['decisionAdvice'][side],key+' '+side+' applicability')
-            ck(rows[0]['rankEffect']=='none' and rows[0]['readiness']=='unknown' and rows[0]['sourceUrl']==x['source']['url'],key+' '+side+' scope')
+            ck([z['id'] for z in rows]==[z['id'] for z in by_champion[n]],key+' '+side+' exact membership')
+            row=next(z for z in rows if z['id']==key)
+            ck(row['side']==side and row['text']==x['decisionAdvice'][side],key+' '+side+' applicability')
+            ck(row['rankEffect']=='none' and row['readiness']=='unknown' and row['sourceUrl']==x['source']['url'],key+' '+side+' scope')
         ck(p.evaluate("n=>reviewedFieldNotes1c({n:'Olaf',allyNames:[n,n],enemyNames:[n]}).length",n)==0,key+' ambiguous identity abstains')
     ck(p.evaluate("reviewedFieldNotes1c({n:'Unknown',allyNames:['Braum'],enemyNames:[]}).length")==0,'unknown own abstains')
     ck(p.evaluate("reviewedFieldNotes1c({n:'Olaf',allyNames:[],enemyNames:[]}).length")==0,'no unrelated notes')
@@ -63,7 +69,7 @@ with sync_playwright() as w:
         for side in ('B','R'):
             state={'mode':'quick','side':side,'role':r,'depth':0,'picks':{side+str(r+1):{'n':n,'r':r}}}
             result=p.evaluate("""x=>{S=validateState({...cp(DEFAULT),...x});reindex();const d=stratDecision108();return {n:d.c.n,rows:reviewedFieldNotes1c(d.c),brief:stratBrief(),items:d.b.items,valid:validateRunes(d.b.rune,d.b.minor)}}""",state)
-            ck(result['n']==n and len(result['rows'])==1 and result['rows'][0]['id']==x['id'],side+' '+n+' own selected scope')
+            ck(result['n']==n and [z['id'] for z in result['rows']]==[z['id'] for z in by_champion[n]],side+' '+n+' own selected scope')
             ck(x['decisionAdvice']['own'] in result['brief'] and x['source']['url'] in result['brief'],side+' '+n+' export')
             ck(len(result['items'])==5 and result['valid'],side+' '+n+' legal loadout')
         # Actual selected views on Red; both sides have runtime/export coverage above.
@@ -71,6 +77,8 @@ with sync_playwright() as w:
             p.evaluate('(t)=>{S.tab=t;render()}',tab)
             el=p.locator('[data-reviewed-field1c]')
             ck(el.count()==1 and x['decisionAdvice']['own'] in el.text_content(),n+' '+tab+' actual reviewed guidance')
+    # Synthetic QA-only second note: does not admit a knowledge claim or change the artifact.
+    ck(p.evaluate("""()=>{const source=RESEARCH1C.claims.find(x=>x.champion==='Galio'&&x.decisionAdvice);const original=RESEARCH1C.claims.slice();const probe={...source,id:'qa-only-second-galio-note',field:'mobility'};try{RESEARCH1C.claims.push(probe);for(const side of ['own','ally','enemy']){const ctx={n:side==='own'?'Galio':'Olaf',allyNames:side==='ally'?['Galio']:[],enemyNames:side==='enemy'?['Galio']:[]};const rows=reviewedFieldNotes1c(ctx);if(rows.filter(x=>x.id===probe.id&&x.side===side).length!==1||!rows.some(x=>x.id===source.id))return false;}return reviewedFieldNotes1c({n:'Olaf',allyNames:['Galio'],enemyNames:['Galio']}).length===0;}finally{RESEARCH1C.claims.splice(0,RESEARCH1C.claims.length,...original)}}"""),'multiple notes retained in all three contexts and contradictory identity abstains')
     ck(not errors,'no page errors');ck(not requests,'offline');b.close()
 fields={}
 for r in records:

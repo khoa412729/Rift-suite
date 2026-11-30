@@ -23,7 +23,7 @@ def state(c,allies,enemies,subjects):
             names.append(n)
     assert len(names)==len(set(names)),(label,'duplicate champion')
     assert not any(n in names for n in subjects),(label,'candidate already picked')
-for f in ('decision_quality_cases.json','decision_quality_holdout.json'):
+for f in ('decision_quality_cases.json','decision_quality_holdout.json','decision_quality_debt_diagnostics.json'):
     for c in json.loads((root/'qa'/f).read_text())['cases']:
         assert c['id'] not in ids,(c['id'],'duplicate case id')
         ids.add(c['id']);count+=1

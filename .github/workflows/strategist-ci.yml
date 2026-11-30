@@ -114,7 +114,8 @@ jobs:
         if: success() || failure()
         run: |
           git show dfeb24d0aa62e430da1cfa16cf6a611f9943eed5:v1c/research/claims.json > /tmp/roster-prior-claims.json
-          python v1c/qa_roster_completion.py Rift_Strategist_v1c_internal.html /tmp/roster-prior-claims.json
+          git show 5e1a5bd7ba5c73c7ca6ec2bfeba44cecea6b4134:v1c/research/claims.json > /tmp/roster-batch-d-claims.json
+          python v1c/qa_roster_completion.py Rift_Strategist_v1c_internal.html /tmp/roster-prior-claims.json /tmp/roster-batch-d-claims.json
       - name: Scoped two-claim interaction benchmark
         if: success() || failure()
         run: |
@@ -130,6 +131,9 @@ jobs:
       - name: Expanded editorial holdout (report, not release acceptance)
         if: success() || failure()
         run: python v1c/qa_decision_quality.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html --fixture v1c/qa/decision_quality_holdout.json --trace --out /tmp/decision-quality-holdout.json
+      - name: Single-slot strategic debt attribution (diagnostic report only)
+        if: success() || failure()
+        run: python v1c/qa_decision_quality.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html --fixture v1c/qa/decision_quality_debt_diagnostics.json --trace --out /tmp/decision-quality-debt-diagnostics.json
       - name: Historical regression reconciliation
         if: success() || failure()
         run: python v1c/qa_historical_reconciliation.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html
@@ -177,6 +181,7 @@ jobs:
             /tmp/reviewed-pairs.json
             /tmp/decision-quality.json
             /tmp/decision-quality-holdout.json
+            /tmp/decision-quality-debt-diagnostics.json
             /tmp/historical-reconciliation.json
             /tmp/integrity.json
             /tmp/uncertainty.json
