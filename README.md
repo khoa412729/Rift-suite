@@ -1,5 +1,7 @@
-# Yi Lab
+# Yi Lab — Master Yi Digital Twin
 
-Master Yi interaction laboratory, simulation and optimization engine. Separate project, drawing on the existing Rift Laboratory baseline. No game interaction is certified merely by enumeration or simulation.
+Wild Rift, Ranked 7.3g inherited baseline. Separate repository; no changes to Rift projects. Initial checkpoint M0: catalog + deterministic interaction backlog. This is not a verified game simulator.
 
-Initial checkpoint: M0 bootstrap. See the scope and evidence model as the foundation is developed.
+Run with Python 3.11+: `python -m unittest discover -s tests -v`, `python -m yilab summary`, or `python -m yilab export --out interactions.jsonl`. No external dependencies. Every generated interaction is a research candidate, not proof of an interaction or legal loadout.
+
+See docs/ROADMAP.md and AGENTS.md. Source blobs are recorded in data/catalog.json. Current catalog is inherited, not a claim of full live-patch coverage.
