@@ -49,6 +49,33 @@ with sync_playwright() as w:
     ck(d['b']['items'][:2]==e['b']['items'][:2],'core unchanged under role resolution')
     u=setup(uncertain)
     ck(not u['c']['fixed'] and len(u['damage']['ap'])<3 and not u['resourceReady'],'insufficient certain AP does not activate threshold')
+    # Team-level certainty can exceed the count of individually certain AP champions.
+    # Enumerate assignments independently in Python using explicit damage-role inputs.
+    from itertools import permutations
+    rolemap=p.evaluate("()=>Object.fromEntries(NAMES.map(n=>[n,roles(n)]))")
+    for side in ('B','R'):
+        enemy='R' if side=='B' else 'B'
+        for flexname,expected in [('Gragas',(3,3)),('Nautilus',(2,3))]:
+            fixture={'mode':'draft','side':side,'slot':1,'role':0,'depth':0,
+                     'picks':{side+'1':{'n':'Shen','r':0},**{enemy+str(i+1):{'n':n,'r':r} for i,(n,r) in enumerate([('Malphite',-1),('Diana',1),('Orianna',2),('Jinx',3),(flexname,-1)])}}}
+            names=[v['n'] for k,v in fixture['picks'].items() if k.startswith(enemy)]
+            assigned=[v['r'] for k,v in fixture['picks'].items() if k.startswith(enemy)]
+            counts=[sum(n in ('Diana','Orianna') or (n in ('Malphite','Gragas') and rr!=4) for n,rr in zip(names,rs))
+                    for rs in permutations(range(5)) if all(rr==r if r>=0 else rr in rolemap[n] for n,r,rr in zip(names,assigned,rs))]
+            ck(len(counts)==2 and (min(counts),max(counts))==expected,side+' independent '+flexname+' feasible bounds')
+            d=setup(fixture)
+            ck(set(d['damage']['ap'])=={'Diana','Orianna'} and not d['c']['fixed'],side+' marginal certainty remains limited '+flexname)
+            bounds=p.evaluate("()=>damageFamilyBounds1c('AP')")
+            ck((bounds['min'],bounds['max'])==expected,side+' joint AP bounds '+flexname)
+            ck(d['resourceReady']==(expected[0]>=3),side+' joint threshold '+flexname)
+            control=p.evaluate("""()=>{const c=stratContext(),items=['Heartsteel','Sunfire Aegis','Frozen Heart','Unending Despair','Thornmail'];const note=resourceItems111('Shen',items,null,c.e,true,resourceDamageReady1c(c));return {items,note};}""")
+            ck(control['items'][2]==('Force of Nature' if expected[0]>=3 else 'Dawnshroud'),side+' actual resource replacement '+flexname)
+            if expected[0]>=3:
+                for top,support in [(0,4),(4,0)]:
+                    fixed={**fixture,'picks':{**fixture['picks'],enemy+'1':{'n':'Malphite','r':top},enemy+'5':{'n':flexname,'r':support}}}
+                    e=setup(fixed)
+                    ck(d['base']['items']==e['base']['items'] and d['base']['resourceNote']==e['base']['resourceNote'],side+' resource parity after role resolution')
+    ck(p.evaluate("()=>!NAMES.some(n=>has('auto',n)&&LANES.some((_,r)=>dmg(n,r)==='AP'))"),'current auto and AP families disjoint; three autos and three AP cannot coexist in five picks')
     # Positive/negative controls on the actual helper, not a duplicated implementation.
     ctl=p.evaluate("""()=>{const make=()=>['Heartsteel','Sunfire Aegis','Frozen Heart','Unending Despair','Thornmail'];const run=(e,adaptive,fixed)=>{const items=make(),note=resourceItems111('Shen',items,null,e,adaptive,fixed);return {items,note,legal:items.every((x,i)=>KDB.items[x]&&compatible(x,items.filter((_,j)=>j!==i)))};};return {ap:run(['Gnar','Diana','Brand','Jinx','Lux'],true,true),autos:run(['Jax','Master Yi','Ahri','Jinx','Lulu'],true,false),base:run(['Gnar','Diana','Brand','Jinx','Lux'],false,true)};}""")
     ck(ctl['ap']['items'][2]=='Force of Nature' and ctl['ap']['legal'],'confirmed AP replacement legal')
