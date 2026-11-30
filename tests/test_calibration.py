@@ -63,3 +63,6 @@ class CalibrationTest(unittest.TestCase):
     def test_no_tolerance_without_rationale(self):
         self.prepare([30,30,30]); self.plans["comparisons"][0]["tolerance_reason"]=""
         with self.assertRaises(ValueError): self.report()
+    def test_same_unit_wrong_metric(self):
+        self.prepare([30,30,30]); self.plans["comparisons"][0]["metric"]="damage"
+        with self.assertRaises(ValueError): self.report()

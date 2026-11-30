@@ -11,8 +11,15 @@ from .client_evidence import ROOT, read_json, require
 from .client_review import review_report
 from .scenario import run_scenario
 
-METRICS={"damage","shield_damage","incoming_hp_damage","healing","yi_hp","time_ms"}
-UNITS={"damage":"hp","shield_damage":"hp","incoming_hp_damage":"hp","healing":"hp","yi_hp":"hp","time_ms":"ms"}
+# Only comparable summary measurements are accepted. A scenario's final clock
+# is caller supplied and is not an independent attack-timing prediction.
+MEASUREMENT_METRICS={
+    "B03.w_guard":{"incoming_hp_damage"},
+    "B03.w_heal":{"healing"},
+    "B03.w_turret_true":{"incoming_hp_damage"},
+    "B04.effects":{"damage","shield_damage","incoming_hp_damage","healing"},
+}
+UNITS={metric:"hp" for metrics in MEASUREMENT_METRICS.values() for metric in metrics}
 def compare(bundle,protocol,reviews,attachments,plans):
     report=review_report(bundle,protocol,reviews,attachments)
     require(isinstance(plans,dict) and plans.get("schema")==1,"comparison schema")
@@ -36,7 +43,7 @@ def compare(bundle,protocol,reviews,attachments,plans):
         require(p.get("measurement")==group["measurement"] and p.get("conditions")==group["conditions"] and p.get("client_build")==group["client_build"],"group binding mismatch")
         require(isinstance(p.get("engine_commit"),str) and re.fullmatch(r"[0-9a-f]{40}",p["engine_commit"]),"engine commit required")
         metric=p.get("metric")
-        require(isinstance(metric,str) and metric in METRICS,"unsupported scenario metric")
+        require(isinstance(metric,str) and metric in MEASUREMENT_METRICS.get(group["measurement"],set()),"unsupported metric for measurement")
         require(all(rows[i]["unit"]==UNITS[metric] for i in ids),"unit mismatch")
         tolerance=p.get("absolute_tolerance")
         require(type(tolerance) in (int,float) and math.isfinite(tolerance) and tolerance>=0,"invalid tolerance")
