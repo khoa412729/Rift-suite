@@ -92,8 +92,9 @@
       "limitations": "Verify individual item patch and mode.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "pending",
-      "access_review": "pending"
+      "rights_review": "unresolved",
+      "access_review": "listing_found_terms_unavailable",
+      "review_ref": "sources/rights_review.json"
     },
     {
       "id": "wrstats",
@@ -160,8 +161,9 @@
       "limitations": "Simulation output is not observed gameplay; check patch.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "pending",
-      "access_review": "pending"
+      "rights_review": "unresolved",
+      "access_review": "public_documentation_found",
+      "review_ref": "sources/rights_review.json"
     },
     {
       "id": "wrstat",
@@ -199,8 +201,9 @@
       "limitations": "Verify exact file, commit and licensing; no guarantee historical files remain at HEAD.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "pending",
-      "access_review": "pending"
+      "rights_review": "restricted",
+      "access_review": "public_documentation_found",
+      "review_ref": "sources/rights_review.json"
     },
     {
       "id": "ry2x",
@@ -212,8 +215,9 @@
       "limitations": "Resolve all upstreams, timestamp and region per metric.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "pending",
-      "access_review": "pending"
+      "rights_review": "unresolved",
+      "access_review": "public_documentation_found",
+      "review_ref": "sources/rights_review.json"
     },
     {
       "id": "wrchina",
@@ -238,8 +242,9 @@
       "limitations": "Editorial claims stay separate from mechanics facts.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "pending",
-      "access_review": "pending"
+      "rights_review": "unresolved",
+      "access_review": "public_documentation_found",
+      "review_ref": "sources/rights_review.json"
     },
     {
       "id": "community_reports",
@@ -264,8 +269,9 @@
       "limitations": "Exact page, game, patch, licensing and provenance must be checked; do not import PC mechanics by default.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "pending",
-      "access_review": "pending"
+      "rights_review": "unresolved",
+      "access_review": "robots_blocked",
+      "review_ref": "sources/rights_review.json"
     }
   ]
 }

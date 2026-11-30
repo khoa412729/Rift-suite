@@ -33,22 +33,52 @@
       "url": "https://wildrifter.com/terms",
       "status": "restricted",
       "action": "Links and limited quotation allowed; bulk automated collection, redistribution and competing data products require permission under stated terms."
+    },
+    {
+      "id": "timlindeijer",
+      "url": "https://github.com/TimLindeijer/wildrift-stats",
+      "status": "restricted",
+      "action": "README explicitly says no license selected. CN statistics and base numeric data derive from Tencent; English descriptions derive from Riot. Reference only; no blanket reuse permission."
+    },
+    {
+      "id": "ry2x",
+      "url": "https://github.com/ry2x/WildRift-Merged-Stats-Data/blob/main/readme_en.md",
+      "status": "unresolved",
+      "action": "README describes China API metrics and merged champion identity data; license and upstream permissions not established. Do not count as independent Tencent evidence."
+    },
+    {
+      "id": "wildrift_tools",
+      "url": "https://wildrifttools.com/privacy/",
+      "status": "unresolved",
+      "action": "Privacy page found; direct /terms/ retrieval failed. Item listing accessible via search, but reuse terms not confirmed. Reference only."
+    },
+    {
+      "id": "wrpocket",
+      "url": "https://wrpocket.app/en/privacy",
+      "status": "unresolved",
+      "action": "Privacy policy and unofficial site guide located; no bulk reuse grant established. Separate tool output from measured observations."
+    },
+    {
+      "id": "wildriftmeta",
+      "url": "https://www.wildriftmeta.com/methodology/",
+      "status": "unresolved",
+      "action": "Methodology and dated statistical snapshots found; terms and upstream independence not established. No ingestion."
+    },
+    {
+      "id": "leagueoflegends_wiki",
+      "url": "https://wiki.leagueoflegends.com",
+      "status": "unresolved",
+      "action": "Direct retrieval blocked by robots policy. Do not circumvent. Wild Rift applicability and rights not established."
     }
   ],
   "pending_ids": [
     "tencent_cn",
     "client_observations",
-    "wildrift_tools",
     "riftpatchnotes",
-    "wrpocket",
     "wrstat",
     "hub_game",
-    "timlindeijer",
-    "ry2x",
     "wrchina",
-    "wildriftmeta",
-    "community_reports",
-    "leagueoflegends_wiki"
+    "community_reports"
   ],
   "inherited": {
     "repository": "khoa412729/Rift-Laboratory",
