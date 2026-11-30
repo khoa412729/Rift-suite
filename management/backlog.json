@@ -147,6 +147,12 @@
           "run_id": 46445798204,
           "tests_passed": 69,
           "check": "172 records, 166 scope groups, 66 changes; internal bundle PASS; release blocked."
+        },
+        {
+          "tested_commit": "c148dbcd68d711cb57d4b820bea7f980a7734627",
+          "run_id": 46446958513,
+          "tests_passed": 75,
+          "check": "273 records, 111 reported changes; bundle passed; release blocked."
         }
       ]
     },
@@ -221,6 +227,12 @@
           "run_id": 46445798204,
           "tests_passed": 69,
           "check": "172 records, 166 scope groups, 66 changes; internal bundle PASS; release blocked."
+        },
+        {
+          "tested_commit": "c148dbcd68d711cb57d4b820bea7f980a7734627",
+          "run_id": 46446958513,
+          "tests_passed": 75,
+          "check": "273 records, 111 reported changes; bundle passed; release blocked."
         }
       ]
     },
@@ -278,6 +290,16 @@
         {
           "file": "knowledge/research.json",
           "check": "Batch E added 101 records; historical combat, on-hit, runes, ability and AAA data; pending CI."
+        },
+        {
+          "tested_commit": "c148dbcd68d711cb57d4b820bea7f980a7734627",
+          "run_id": 46446958513,
+          "tests_passed": 75,
+          "check": "273 records, 111 reported changes; bundle passed; release blocked."
+        },
+        {
+          "file": "knowledge/research.json",
+          "check": "Batch F adds 38 sourced changes for AP, AD, healing, mana, economy and item effects."
         }
       ]
     },
@@ -332,6 +354,12 @@
           "run_id": 46445798204,
           "tests_passed": 69,
           "check": "172 records, 166 scope groups, 66 changes; internal bundle PASS; release blocked."
+        },
+        {
+          "tested_commit": "c148dbcd68d711cb57d4b820bea7f980a7734627",
+          "run_id": 46446958513,
+          "tests_passed": 75,
+          "check": "273 records, 111 reported changes; bundle passed; release blocked."
         }
       ]
     },
@@ -339,13 +367,18 @@
       "id": "RC-010",
       "milestone": "M6",
       "priority": "P1",
-      "status": "open",
+      "status": "in_progress",
       "title": "Kiểm tra tương thích ba ứng dụng",
       "acceptance": "Kiểm tra offline và baseline; owner duyệt trước khi đổi pin.",
       "dependencies": [
         "RC-009"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "file": "integration/consumer_contract.json",
+          "check": "Read-only consumer audit of 3 pinned commits; offline reader pilot with synthetic/local bundle tests; no runtime tests or pin updates."
+        }
+      ]
     },
     {
       "id": "RC-011",

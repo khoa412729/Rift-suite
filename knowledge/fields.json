@@ -170,6 +170,42 @@
       "effect.target_cap": [
         "integer",
         "targets"
+      ],
+      "damage.initial_base_by_rank": [
+        "rank_series",
+        "damage"
+      ],
+      "damage.initial_ap_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "damage.secondary_base_by_rank": [
+        "rank_series",
+        "damage"
+      ],
+      "damage.secondary_ap_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "damage.ap_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "damage.bonus_ad_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "damage.second_hit_ad_ratio_by_tier": [
+        "rank_series",
+        "ratio"
+      ],
+      "damage.base_range": [
+        "range_pair",
+        "damage"
+      ],
+      "buff.attack_speed_range": [
+        "range_pair",
+        "ratio"
       ]
     },
     "item": {
@@ -308,6 +344,42 @@
       "effect.resistance_per_stack_range": [
         "range_pair",
         "resistance"
+      ],
+      "effect.first_projectile_damage": [
+        "formula",
+        "formula"
+      ],
+      "effect.secondary_projectile_damage": [
+        "formula",
+        "formula"
+      ],
+      "effect.mana_refund_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.health_per_stack": [
+        "nonnegative",
+        "health"
+      ],
+      "effect.mana_per_stack": [
+        "nonnegative",
+        "resource"
+      ],
+      "effect.spellblade_ap_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "stats.health": [
+        "nonnegative",
+        "health"
+      ],
+      "effect.active_damage": [
+        "formula",
+        "formula"
+      ],
+      "effect.gold_per_minute": [
+        "nonnegative",
+        "gold_per_minute"
       ]
     },
     "rune": {

@@ -1,8 +1,8 @@
-# Bảng điều hành — Research E (30/11/2026)
-- M0 hoàn thành; M1–M5 tiếp tục trên develop/m1. Main và ba repo khác giữ nguyên.
-- 273 bản ghi tham chiếu, 111 thay đổi báo cáo, 181 trường/12 nhóm. Thêm crit, tốc đánh, lifesteal, on-hit, Lethal Tempo, Demolish, vật phẩm và cân bằng AAA. Các giá trị 7.3/7.0c không tự mang sang 7.3g.
-- Nguồn: Riot 7.3, 7.3c, 7.3g và Wild Rift Pocket. Tooltip không ghi patch được đánh dấu unknown. Không suy ra công thức tương tác phức tạp hoặc kết quả mô phỏng.
-- CI trước: 69/69 PASS tại ad2e8fd65009c4841a469641fb9c20907020321e, run 46445798204. Batch E chờ CI.
-- 19 nguồn đánh giá sơ bộ; 0 quan sát thực nghiệm; 2 blocker quyền/sao chép R2. Không phát hành.
+# Bảng điều hành — Research E/F (30/11/2026)
+- M0 hoàn thành; M1–M6 có công việc đang triển khai; main và ba repo khác giữ nguyên.
+- 311 bản ghi, 149 thay đổi báo cáo, 199 trường/12 nhóm; mở rộng combat/on-hit/rune và AP/AD/mana/kinh tế trong 7.3f. Bản ghi lịch sử không tự là hiện hành.
+- 19 nguồn có đánh giá sơ bộ; 2 blocker quyền và sao chép R2; 0 quan sát client. Không có bản chuẩn.
+- Khảo sát 3 repo ở commit bất biến, ghi yêu cầu giữ R2/offline. Đã tạo bộ đọc gói tham chiếu offline dùng SHA-256 từ nguồn tin cậy, trả về dữ liệu đúng phạm vi, không kích hoạt runtime. Chưa kiểm thử runtime của 3 sản phẩm.
+- Batch E: 75/75 PASS tại c148dbcd68d711cb57d4b820bea7f980a7734627, run 46446958513; Batch F chờ CI.
 ## Tiếp theo
-Kiểm tra CI; xây dựng hợp đồng đọc tham chiếu offline và khảo sát tương thích 3 repo không đổi pin; kiểm soát chất lượng nguồn và độ phủ, hoàn thiện phê duyệt bằng chứng.
+Nghiệm thu reader; mở rộng kiểm tra nguồn và tình trạng thiếu dữ liệu; hoàn thiện quy trình đánh giá độc lập, không nâng cấp bằng chứng khi chưa có quan sát.
