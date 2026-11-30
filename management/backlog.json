@@ -141,6 +141,12 @@
           "run_id": 46445458503,
           "tests_passed": 63,
           "check": "167 reference records, 66 changes, 161 scope groups, reference bundle passed; release blocked."
+        },
+        {
+          "tested_commit": "ad2e8fd65009c4841a469641fb9c20907020321e",
+          "run_id": 46445798204,
+          "tests_passed": 69,
+          "check": "172 records, 166 scope groups, 66 changes; internal bundle PASS; release blocked."
         }
       ]
     },
@@ -209,6 +215,12 @@
           "run_id": 46445458503,
           "tests_passed": 63,
           "check": "167 reference records, 66 changes, 161 scope groups, reference bundle passed; release blocked."
+        },
+        {
+          "tested_commit": "ad2e8fd65009c4841a469641fb9c20907020321e",
+          "run_id": 46445798204,
+          "tests_passed": 69,
+          "check": "172 records, 166 scope groups, 66 changes; internal bundle PASS; release blocked."
         }
       ]
     },
@@ -256,6 +268,16 @@
         {
           "file": "knowledge/research.json",
           "check": "5 dated ranked snapshots; CN only; samples unknown; scope validation."
+        },
+        {
+          "tested_commit": "ad2e8fd65009c4841a469641fb9c20907020321e",
+          "run_id": 46445798204,
+          "tests_passed": 69,
+          "check": "172 records, 166 scope groups, 66 changes; internal bundle PASS; release blocked."
+        },
+        {
+          "file": "knowledge/research.json",
+          "check": "Batch E added 101 records; historical combat, on-hit, runes, ability and AAA data; pending CI."
         }
       ]
     },
@@ -304,6 +326,12 @@
           "run_id": 46445458503,
           "tests_passed": 63,
           "check": "167 reference records, 66 changes, 161 scope groups, reference bundle passed; release blocked."
+        },
+        {
+          "tested_commit": "ad2e8fd65009c4841a469641fb9c20907020321e",
+          "run_id": 46445798204,
+          "tests_passed": 69,
+          "check": "172 records, 166 scope groups, 66 changes; internal bundle PASS; release blocked."
         }
       ]
     },

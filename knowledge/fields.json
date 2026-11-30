@@ -64,6 +64,14 @@
       "stats.attack_speed_growth": [
         "nonnegative",
         "ratio_per_level"
+      ],
+      "stats.health_growth": [
+        "nonnegative",
+        "health_per_level"
+      ],
+      "balance.ability_cooldown_multiplier": [
+        "nonnegative",
+        "ratio"
       ]
     },
     "ability": {
@@ -126,6 +134,42 @@
       "shield.base_by_rank": [
         "rank_series",
         "health"
+      ],
+      "damage.ad_ratio_by_rank": [
+        "rank_series",
+        "ratio"
+      ],
+      "damage.percent_by_rank": [
+        "rank_series",
+        "ratio"
+      ],
+      "buff.bonus_ad_by_rank": [
+        "rank_series",
+        "damage"
+      ],
+      "cooldown.reduction_per_attack": [
+        "nonnegative",
+        "seconds"
+      ],
+      "cost.by_rank": [
+        "rank_series",
+        "resource"
+      ],
+      "damage.bonus_monster_minion_by_rank": [
+        "rank_series",
+        "damage"
+      ],
+      "damage.extra_crit_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "damage.repeat_target_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.target_cap": [
+        "integer",
+        "targets"
       ]
     },
     "item": {
@@ -180,6 +224,90 @@
       "effect.bolt_movement_speed": [
         "nonnegative",
         "ratio"
+      ],
+      "stats.lifesteal": [
+        "nonnegative",
+        "ratio"
+      ],
+      "stats.tenacity": [
+        "probability",
+        "ratio"
+      ],
+      "stats.armor_penetration": [
+        "probability",
+        "ratio"
+      ],
+      "stats.movement_speed_bonus": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.target_current_health_ratio_melee": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.target_current_health_ratio_ranged": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.on_hit_monster_cap": [
+        "nonnegative",
+        "damage"
+      ],
+      "effect.on_hit_minimum": [
+        "nonnegative",
+        "damage"
+      ],
+      "effect.trigger_hits": [
+        "integer",
+        "hits"
+      ],
+      "effect.slow": [
+        "probability",
+        "ratio"
+      ],
+      "effect.cooldown": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.attack_speed_per_stack": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.max_stacks": [
+        "integer",
+        "stacks"
+      ],
+      "effect.extra_on_hit_period": [
+        "integer",
+        "hits"
+      ],
+      "effect.critical_multiplier": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.bolt_targets": [
+        "integer",
+        "targets"
+      ],
+      "effect.bolt_damage_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.shield_melee_range": [
+        "range_pair",
+        "health"
+      ],
+      "effect.shield_ranged_range": [
+        "range_pair",
+        "health"
+      ],
+      "effect.penetration_per_stack": [
+        "probability",
+        "ratio"
+      ],
+      "effect.resistance_per_stack_range": [
+        "range_pair",
+        "resistance"
       ]
     },
     "rune": {
@@ -226,6 +354,90 @@
       "shield.ap_ratio": [
         "nonnegative",
         "ratio"
+      ],
+      "effect.attack_speed_per_stack_melee": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.attack_speed_per_stack_ranged": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.max_stacks": [
+        "integer",
+        "stacks"
+      ],
+      "effect.stack_duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "damage.melee_range": [
+        "range_pair",
+        "damage"
+      ],
+      "damage.ranged_range": [
+        "range_pair",
+        "damage"
+      ],
+      "damage.bonus_as_scaling_melee": [
+        "nonnegative",
+        "ratio"
+      ],
+      "damage.bonus_as_scaling_ranged": [
+        "nonnegative",
+        "ratio"
+      ],
+      "stats.bonus_ad_per_stack_range": [
+        "range_pair",
+        "damage"
+      ],
+      "stats.ap_per_stack_range": [
+        "range_pair",
+        "ability_power"
+      ],
+      "stats.ability_haste_per_stack": [
+        "nonnegative",
+        "haste"
+      ],
+      "stats.ability_haste_cap": [
+        "nonnegative",
+        "haste"
+      ],
+      "effect.trigger_hits": [
+        "integer",
+        "hits"
+      ],
+      "damage.melee_base": [
+        "nonnegative",
+        "damage"
+      ],
+      "damage.ranged_base": [
+        "nonnegative",
+        "damage"
+      ],
+      "damage.melee_max_health_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "damage.ranged_max_health_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "stats.bonus_ad_range": [
+        "range_pair",
+        "damage"
+      ],
+      "stats.ap_range": [
+        "range_pair",
+        "ability_power"
+      ],
+      "availability.status": [
+        "enum",
+        "state",
+        [
+          "removed",
+          "introduced"
+        ]
       ]
     },
     "spell": {
@@ -386,6 +598,14 @@
       "minion.xp_range": [
         "nonnegative",
         "published_range_units"
+      ],
+      "critical_strike.base_multiplier": [
+        "nonnegative",
+        "ratio"
+      ],
+      "attack_speed.cap": [
+        "nonnegative",
+        "attacks_per_second"
       ]
     },
     "objective": {
