@@ -112,6 +112,9 @@ jobs:
         if: success() || failure()
         run: |
           python v1c/qa_decision_quality.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html --out /tmp/decision-quality.json
+      - name: Expanded editorial holdout (report, not release acceptance)
+        if: success() || failure()
+        run: python v1c/qa_decision_quality.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html --fixture v1c/qa/decision_quality_holdout.json --out /tmp/decision-quality-holdout.json
       - name: Historical regression reconciliation
         if: success() || failure()
         run: python v1c/qa_historical_reconciliation.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html
@@ -156,6 +159,7 @@ jobs:
             /tmp/power-windows.json
             /tmp/synthesis.json
             /tmp/decision-quality.json
+            /tmp/decision-quality-holdout.json
             /tmp/historical-reconciliation.json
             /tmp/integrity.json
             /tmp/uncertainty.json

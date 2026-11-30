@@ -10,10 +10,13 @@ from playwright.sync_api import sync_playwright
 parser=argparse.ArgumentParser()
 parser.add_argument('baseline',type=Path);parser.add_argument('candidate',type=Path)
 parser.add_argument('--enforce',action='store_true')
+parser.add_argument('--fixture',type=Path,default=Path(__file__).parent/'qa'/'decision_quality_cases.json')
 parser.add_argument('--out',type=Path,default=Path('/tmp/decision-quality.json'))
 args=parser.parse_args()
-fixture_path=Path(__file__).parent/'qa'/'decision_quality_cases.json'
+fixture_path=args.fixture
 fixture=json.loads(fixture_path.read_text())
+ids=[c['id'] for c in fixture['cases']]
+if not ids or len(ids)!=len(set(ids)):raise ValueError('Empty fixture or duplicate case IDs')
 errors=[];requests=[];records=[]
 shim='<script>Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem(){return null},setItem(){},removeItem(){}}});</script>'
 rank_js="""x=>{const other=opp(x.side),picks={};for(const [r,n] of Object.entries(x.a))picks[x.side+(+r+1)]={n,r:+r};for(const [r,n] of Object.entries(x.e))picks[other+(+r+1)]={n,r:+r};S=validateState({...cp(DEFAULT),mode:'quick',side:x.side,role:x.r,depth:0,weight:x.weight,picks,pool:{},bans:[],onlyPool:false,plans:{}});reindex();if(JSON.stringify(S.picks)!==JSON.stringify(picks))throw Error('state changed during validation');const rs=draftCandidates106(S.picks,x.side+(x.r+1));const pick=n=>{const i=rs.findIndex(z=>z.n===n);if(i<0)throw Error('candidate not legal: '+n);const z=rs[i];return {name:n,rank:i+1,raw:z.rawScore,kind:z.kind,groups:z.groups,parts:z.parts}};return {subject:pick(x.subject),comparison:pick(x.comparison),top5:rs.slice(0,5).map(z=>z.n),count:rs.length}}"""
@@ -33,6 +36,7 @@ def predicate(actual,rule):
     if op=='some_field':return isinstance(actual,list) and any(isinstance(x,dict) and x.get(rule['field'])==v for x in actual)
     if op=='no_field':return isinstance(actual,list) and all(isinstance(x,dict) and x.get(rule['field'])!=v for x in actual)
     if op=='some_text':return isinstance(actual,list) and any(isinstance(x,dict) and v.casefold() in str(x.get(rule['field'],'')).casefold() for x in actual)
+    if op=='not_contains':return isinstance(actual,str) and all(s.casefold() not in actual.casefold() for s in v)
     if op=='contains_any':return isinstance(actual,str) and any(s.casefold() in actual.casefold() for s in v)
     raise ValueError(op)
 with sync_playwright() as w:
