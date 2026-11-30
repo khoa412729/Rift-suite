@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "patch": "7.3g",
-  "checkpoint": "M1.7c calibration metric scope",
+  "checkpoint": "M1.8a event metrics",
   "status": "blocked",
   "entries": [
     {
@@ -92,7 +92,7 @@
       "status": "partial",
       "description": "Attack cadence lacks windup, dynamic AS rescheduling and range",
       "evidence": "yilab/combat.py",
-      "resolution": "Windup, recovery, dynamic AS progress, range at start/hit and explicit cancel modeled; actual game animation calibration pending. Added explicit attackable-target query and partition-invariant timing regression. Replay API exposes explicit time, speed, range, reset and cancel actions for regression.",
+      "resolution": "Windup, recovery, dynamic AS progress, range at start/hit and explicit cancel modeled; actual game animation calibration pending. Added explicit attackable-target query and partition-invariant timing regression. Replay API exposes explicit time, speed, range, reset and cancel actions for regression. Natural attack-cycle readiness is emitted at the modeled boundary, independent of requested final time.",
       "verified_commit": "09e246be554d07cc76cfb57d2ceddb95958779ca",
       "verified_run": 46428939663
     },
@@ -146,7 +146,7 @@
       "status": "blocked",
       "description": "Live-client reference traces and patch-specific proc ordering",
       "evidence": "docs/M1_COMBAT.md",
-      "progress": "Client ingestion structural validator and protocol implemented; 11 measurement groups, independent review required; no actual client recordings. Review ledger now binds observation hashes, rejects same collector/reviewer, checks attestations and reports per-condition reviewed groups. Identity and recording authenticity require human verification; no observations or reviews supplied. Replayable scenario inputs and result hashes available for later comparison to reviewed recordings. Numeric diagnostic comparator reruns a hash-bound scenario against a complete reviewed observation group, with matching units, conditions and explicit tolerance rationale. Actual observations, semantic condition mapping, tolerances and reviewer authenticity still require independent evidence. Measurement-specific summary allowlist prevents unrelated same-unit comparisons and caller-supplied final-clock timing comparisons. Four of eleven measurement groups have numeric summary adapters; other groups still need dedicated trace/stat extractors."
+      "progress": "Client ingestion structural validator and protocol implemented; 11 measurement groups, independent review required; no actual client recordings. Review ledger now binds observation hashes, rejects same collector/reviewer, checks attestations and reports per-condition reviewed groups. Identity and recording authenticity require human verification; no observations or reviews supplied. Replayable scenario inputs and result hashes available for later comparison to reviewed recordings. Numeric diagnostic comparator reruns a hash-bound scenario against a complete reviewed observation group, with matching units, conditions and explicit tolerance rationale. Actual observations, semantic condition mapping, tolerances and reviewer authenticity still require independent evidence. Measurement-specific summary allowlist prevents unrelated same-unit comparisons and caller-supplied final-clock timing comparisons. Four of eleven measurement groups have numeric summary adapters; other groups still need dedicated trace/stat extractors. Trace extractors added for passive, Q refund, E reset, takedown reductions, windup/recovery and packet-level proc sequence; pending calibration integration."
     }
   ]
 }

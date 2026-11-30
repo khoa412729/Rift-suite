@@ -130,7 +130,10 @@ class TimedCombat:
                 end=min(end,c.yi.w_until)
             if self._pending:
                 end=min(end,now+max(1,ceil((self._windup-self._progress)/rate)))
-            self._progress=min(Fraction(1),self._progress+(end-now)*rate)
+            old_progress=self._progress
+            if old_progress<1:
+                end=min(end,now+max(1,ceil((1-old_progress)/rate)))
+            self._progress=min(Fraction(1),old_progress+(end-now)*rate)
             c.advance(end)
             if self._pending and self._progress>=self._windup:
                 target,crit,secondary=self._pending
@@ -140,3 +143,7 @@ class TimedCombat:
                     self._pending=None
                     c.next_attack=end
                     c.auto(target,crit_primary=crit,crit_secondary=secondary)
+            if old_progress<1 and self._progress>=1 and self._pending is None:
+                # Natural recovery only; cancelled windup has its own event.
+                if not (c.trace and c.trace[-1].get("kind")=="windup_cancel" and c.trace[-1]["time_ms"]==end):
+                    c.trace.append({"time_ms":end,"kind":"attack_cycle_ready"})

@@ -326,12 +326,12 @@ class Combat:
             raise ValueError("unknown or defeated target")
         return self.targets[name]
 
-    def _damage(self, time, target, packet, source, *, lifesteal_eligible=False):
+    def _damage(self, time, target, packet, source, *, lifesteal_eligible=False, source_kind="ability"):
         if self.targets[target].hp <= 0:
             self.trace.append({"time_ms":time,"kind":"damage_skipped","target":target,"source":source,"reason":"defeated"})
             return
         result=self.targets[target].receive(packet,self.outgoing,now=time)
-        self.trace.append({"time_ms":time,"kind":"damage","target":target,"source":source,
+        self.trace.append({"time_ms":time,"kind":"damage","target":target,"source":source,"source_kind":source_kind,
                            "physical":packet.physical,"magic":packet.magic,"true":packet.true,
                            **result,"status":"scenario_model"})
         if self.self_target is not None and self.self_target.hp>0:
@@ -367,7 +367,7 @@ class Combat:
                 crit=crit_secondary if secondary else crit_primary
                 multiplier=self.policy.crit_multiplier if crit else 1
                 # Base damage first; proc damage in declared order. No recursive proc.
-                self._damage(event.time_ms,target,Damage(physical=p["physical"]*multiplier,true=p["true"]),"P" if secondary else "AA",lifesteal_eligible=True)
+                self._damage(event.time_ms,target,Damage(physical=p["physical"]*multiplier,true=p["true"]),"P" if secondary else "AA",lifesteal_eligible=True,source_kind="secondary_auto" if secondary else "primary_auto")
                 for proc in self.procs:
                     if self.targets[target].hp <= 0:
                         break
@@ -376,7 +376,7 @@ class Combat:
                     if event.time_ms < self._proc_ready.get(proc.name,0):
                         continue
                     self._proc_ready[proc.name]=event.time_ms+proc.cooldown_ms
-                    self._damage(event.time_ms,target,proc.damage,proc.name)
+                    self._damage(event.time_ms,target,proc.damage,proc.name,source_kind="synthetic_proc")
         self._cursor=len(self.yi.events)
 
     def _alive(self):
@@ -503,11 +503,12 @@ class Combat:
         fraction=self.policy.takedown_remaining_reduction
         if fraction is not None or self.policy.documented_yi:
             fractions={slot:(fraction if fraction is not None else (.9 if slot=="W" else .7)) for slot in "QWE"}
+            before={slot:max(0,self.yi.ready_at[slot]-self.yi.now) for slot in fractions}
             for slot,rate in fractions.items():
-                remaining=max(0,self.yi.ready_at[slot]-self.yi.now)
                 # Round remaining milliseconds upward, correcting float representation near integers.
-                self.yi.ready_at[slot]=self.yi.now+ceil(remaining*(1-rate)-1e-9)
-            self.yi.emit("scenario_takedown_reduction",fractions=fractions,policy="explicit_hypothesis" if fraction is not None else "documented_5.1")
+                self.yi.ready_at[slot]=self.yi.now+ceil(before[slot]*(1-rate)-1e-9)
+            after={slot:self.yi.ready_at[slot]-self.yi.now for slot in fractions}
+            self.yi.emit("scenario_takedown_reduction",fractions=fractions,before_ms=before,after_ms=after,policy="explicit_hypothesis" if fraction is not None else "documented_5.1")
         self._drain()
 
     def summary(self):
