@@ -113,6 +113,16 @@
       "id": "m22_lulu_e_1",
       "url": "https://wildrift.leagueoflegends.com/en-us/champions/lulu/",
       "scope": "official champion page, unversioned"
+    },
+    {
+      "id": "m23_wr_cc",
+      "url": "https://wiki.leagueoflegends.com/en-us/Types_of_Crowd_Control_%28Wild_Rift%29",
+      "scope": "secondary Wild Rift CC taxonomy, patch unconfirmed"
+    },
+    {
+      "id": "m23_wr_morgana",
+      "url": "https://wiki.leagueoflegends.com/en-us/WR%3AMorgana",
+      "scope": "secondary Wild Rift champion page, patch unconfirmed"
     }
   ],
   "seeds": [
@@ -285,13 +295,15 @@
       ],
       "sources": [
         "m22_morgana_e_0",
-        "m22_morgana_e_1"
+        "m22_morgana_e_1",
+        "m23_wr_morgana"
       ],
       "claim": "Black Shield absorbs magic damage and grants control protection while intact.",
       "questions": {
         "ally": {
           "W": "Can Black Shield prevent control that would interrupt Meditate?",
-          "R": "Which non-slow controls are blocked while R is active?"
+          "R": "Which non-slow controls are blocked while R is active?",
+          "P": "Does the magic shield prevent disarm or stun before an attack resolves?"
         },
         "enemy": {
           "E": "Does Wuju Style interact with the magic-only shield?"

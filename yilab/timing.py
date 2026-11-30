@@ -7,6 +7,12 @@ from math import ceil
 from .combat import Combat, checkpoint, restore
 from .mechanics import nonnegative, UnsupportedMechanic
 
+# Scenario policies; forced motion and cast-specific exceptions are not simulated.
+ATTACK_DISABLED=frozenset(("hard","stun","airborne","polymorph","disarm"))
+CAST_DISABLED=frozenset(("hard","stun","airborne","polymorph","silence"))
+CHANNEL_INTERRUPTS=CAST_DISABLED
+CONTROL_KINDS=ATTACK_DISABLED|CAST_DISABLED|frozenset(("root","blind","attack_speed_slow","movement_slow"))
+
 def transaction(method):
     @wraps(method)
     def run(self,*args,**kwargs):
@@ -44,6 +50,9 @@ class TimedCombat:
         entry=self._controls.get(kind)
         return entry if entry is not None and entry[0]>self._c.yi.now else None
 
+    def _any_active(self,kinds):
+        return any(self._active(k) for k in kinds)
+
     def _slow_multiplier(self,kind):
         entry=self._active(kind)
         return 1-entry[1] if entry and not self._c.yi.r_active else 1
@@ -52,7 +61,7 @@ class TimedCombat:
     def control(self,kind,duration,reduction=None):
         c=self._c
         c._alive()
-        if kind not in ("hard","blind","attack_speed_slow","movement_slow") or type(duration) is not int or duration<=0:
+        if kind not in CONTROL_KINDS or type(duration) is not int or duration<=0:
             raise ValueError("control configuration")
         if c.yi.untargetable:
             raise UnsupportedMechanic("control application during Q not established")
@@ -61,13 +70,18 @@ class TimedCombat:
             if reduction>=1: raise ValueError("slow reduction must be below one")
         elif reduction is not None:
             raise ValueError("reduction only for slows")
+        if c.self_target is not None and c.self_target.control_protected(c.yi.now):
+            c.trace.append({"time_ms":c.yi.now,"kind":"control_prevented","control":kind,
+                            "reason":"magic_control_shield","status":"scenario_model"})
+            return
         if self._active(kind):
             raise ValueError("overlapping same-kind control not modeled")
         self._controls[kind]=(c.yi.now+duration,reduction)
         c.trace.append({"time_ms":c.yi.now,"kind":"control_start","control":kind,
                         "expires":c.yi.now+duration,"reduction":reduction,"status":"scenario_model"})
-        if kind=="hard":
-            self._cancel("hard_control")
+        if kind in ATTACK_DISABLED:
+            self._cancel("hard_control" if kind=="hard" else kind)
+        if kind in CHANNEL_INTERRUPTS:
             c.interrupt_w()
 
     def snapshot(self):
@@ -77,11 +91,13 @@ class TimedCombat:
                          "attackable_targets":self.attackable_targets(),
                          "controls":{k:{"expires":v[0],"reduction":v[1]} for k,v in self._controls.items() if self._active(k)},
                          "attack_speed_multiplier":self._slow_multiplier("attack_speed_slow"),
-                         "movement_speed_multiplier":self._slow_multiplier("movement_slow")})
+                         "movement_speed_multiplier":self._slow_multiplier("movement_slow"),
+                         "movement_locked":self._any_active(("root","hard","stun","airborne")),
+                         "control_protected":bool(self._c.self_target and self._c.self_target.control_protected(self._c.yi.now))})
 
     def attackable_targets(self):
         c=self._c
-        if self._active("hard") or self._progress<1 or self._pending or c.yi.channeling or c.yi.untargetable or (c.self_target is not None and c.self_target.hp<=0):
+        if self._any_active(ATTACK_DISABLED) or self._progress<1 or self._pending or c.yi.channeling or c.yi.untargetable or (c.self_target is not None and c.self_target.hp<=0):
             return []
         return sorted(k for k,target in c.targets.items() if target.hp>0 and self._dist[k]<=self._reach and not target.defense("untargetable",c.yi.now))
 
@@ -94,7 +110,7 @@ class TimedCombat:
             raise ValueError("untargetable attack target")
         if type(crit) is not bool or type(secondary_crit) is not bool:
             raise ValueError("crit flags")
-        if self._active("hard") or self._progress<1 or self._pending or self._dist[target]>self._reach:
+        if self._any_active(ATTACK_DISABLED) or self._progress<1 or self._pending or self._dist[target]>self._reach:
             raise ValueError("not ready or out of range")
         if c.yi.channeling or c.yi.untargetable:
             raise UnsupportedMechanic("Q/W active")
@@ -129,8 +145,10 @@ class TimedCombat:
     @transaction
     def cast(self,slot,**kwargs):
         c=self._c
-        if self._active("hard"):
-            raise UnsupportedMechanic("casting during hard control not modeled")
+        if self._any_active(CAST_DISABLED):
+            raise UnsupportedMechanic("casting disabled by control")
+        if slot=="Q" and self._active("root"):
+            raise UnsupportedMechanic("Q mobility under root not modeled")
         c.cast(slot,**kwargs)
         reset=(slot=="E" and c.policy.documented_yi) or (slot=="W" and (c.policy.w_attack_reset or c.policy.extended_yi))
         if reset or slot in ("Q","W"):
