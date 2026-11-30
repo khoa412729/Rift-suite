@@ -61,7 +61,20 @@ def validate(o,r,c):
             require(key not in activated,'duplicate or conflicting active mechanic claim within family')
             activated.add(key)
     require(unique(ids),'duplicate claim id')
-    return {'ontology':o,'rules':r['rules'],'claims':c['claims']}
+    # Explicit two-claim pair rules. They are conditional E2 advice, never score weights.
+    lookup={x['id']:x for x in c['claims']};pair_ids=set();pair_keys=set()
+    relations={'attack_denial':'enemy','retaliation':'enemy','cleanse_window':'enemy','airborne_exception':'enemy','cc_followup':'ally','magic_followup':'ally'}
+    for x in r.get('reviewedPairs',[]):
+        require(set(x)=={'id','a','b','side','relation','labels','adviceA','adviceB'},'invalid reviewed pair fields')
+        require(txt(x['id']) and re.fullmatch(r'1c-pair-[a-z0-9-]+',x['id']) and x['id'] not in pair_ids,'invalid/duplicate pair id');pair_ids.add(x['id'])
+        require(x['relation'] in relations and x['side']==relations[x['relation']],'invalid pair relation/side')
+        require(x['a'] in lookup and x['b'] in lookup,'missing pair claim')
+        a,b=lookup[x['a']],lookup[x['b']]
+        require(a['champion']!=b['champion'] and all(z['level']=='E3' and z['patchScope']=='7.3g' for z in (a,b)),'pair requires distinct reviewed champions')
+        key=(x['side'],*sorted((a['champion'],b['champion'])))
+        require(key not in pair_keys,'duplicate champion pair for side');pair_keys.add(key)
+        require(strings(x['labels']) and len(x['labels'])==2 and txt(x['adviceA']) and txt(x['adviceB']),'missing paired advice/ability labels')
+    return {'ontology':o,'rules':r['rules'],'claims':c['claims'],'reviewedPairs':r.get('reviewedPairs',[])}
 
 if __name__=='__main__':
     d=load();print(f"Validated structure: {len(d['ontology']['champions'])} champions; {len(d['rules'])} rules; {len(d['claims'])} claims. No source truth certification.")

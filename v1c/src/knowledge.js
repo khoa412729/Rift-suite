@@ -148,6 +148,21 @@ const INTELLIGENCE1C = (()=>{
  };
  // One conditional decision synthesis, derived from existing advice. Priority is editorial, not a matchup score.
  const claimById=new Map(RESEARCH1C.claims.map(x=>[x.id,x]));
+ const pairGroups={attack_denial:'delivery',retaliation:'durability',cleanse_window:'control',airborne_exception:'response',cc_followup:'coordination',magic_followup:'coordination'};
+ const reviewedPairWindows=(n,allies,enemies)=>{
+  if(!profiles[n])return [];
+  const a=new Set(allies.filter(x=>x!==n&&profiles[x])),e=new Set(enemies.filter(x=>x!==n&&profiles[x]));
+  const rows=[];
+  for(const rule of RESEARCH1C.reviewedPairs){
+   const first=claimById.get(rule.a),second=claimById.get(rule.b);
+   if(!first||!second)continue;
+   const isA=first.champion===n,isB=second.champion===n;if(!isA&&!isB)continue;
+   const other=isA?second.champion:first.champion;
+   if(a.has(other)&&e.has(other)||!(rule.side==='ally'?a:e).has(other))continue;
+   rows.push({id:rule.id,family:'reviewed_pair',relation:rule.relation,group:rule.relation==='attack_denial'&&isB?'response':pairGroups[rule.relation],side:rule.side,names:[other],text:isA?rule.adviceA:rule.adviceB,abilityLabels:rule.labels,claimId:rule.a,claimIds:[rule.a,rule.b],sourceUrl:first.source.url,sourceUrls:[first.source.url,second.source.url],evidenceLevel:'E2',inputLevel:'E3',rankEffect:'none',progress:'unknown'});
+  }
+  return rows.sort((x,y)=>x.id.localeCompare(y.id));
+ };
  const synthesisLabels={
   finish:['Kết liễu','Giữ kỹ năng kết liễu cho lúc mục tiêu thực sự có thể chết; nếu chưa đạt điều kiện, đổi mục tiêu hoặc lùi an toàn.'],
   delivery:['Gây sát thương','Kiểm tra cửa sổ chặn/né đòn hoặc vật thể bay đúng kỹ năng; đổi góc, mục tiêu hoặc giữ sát thương tới khi có đường truyền hợp lệ.'],
@@ -157,6 +172,7 @@ const INTELLIGENCE1C = (()=>{
   response:['Phòng thủ và ngoại lệ','Kiểm tra đúng kỹ năng, vị trí và thời điểm; giữ công cụ phản ứng phù hợp, không suy rộng thành miễn nhiễm cả bộ kỹ năng.'],
   durability:['Cửa sổ chống chịu','Cân nhắc chờ giảm sát thương, khiên hoặc hồi phục; đổi mục tiêu nếu an toàn. Không tự phá core vì một cơ chế.'],
   progression:['Ngưỡng sức mạnh','Kiểm tra cấp, tài nguyên, tiến hóa, trang bị hoặc tiến độ thực tế; không coi build dự kiến hay thời gian trận là đã đạt ngưỡng.'],
+  coordination:['Phối hợp cơ chế','Chỉ nối kỹ năng khi điều kiện áp dụng, tầm và thời điểm của đồng đội thực sự phù hợp; không mặc định combo chắc chắn.'],
   pressure:['Áp lực còn lại','Kiểm tra nguồn khóa, dive hoặc poke còn sẵn và tầm đồng đội; không mặc định thứ tự kỹ năng.']
  };
  const synthesize=(n,allies,enemies,combat,power,plan=null)=>{
@@ -164,6 +180,7 @@ const INTELLIGENCE1C = (()=>{
   const known=x=>x===n||a.has(x)||e.has(x),groups=new Map(),seen=new Set(),kind=plan?.kind||null;
   const classify=w=>{
    if(w.family==='power')return 'progression';
+   if(w.family==='reviewed_pair')return w.group;
    const own=claimById.get(w.claimId)?.champion===n;
    if(w.family==='survival'){
     if(w.relation==='shared_death_zone'||w.relation==='death_prevention'&&w.side==='enemy')return 'finish';
@@ -178,12 +195,12 @@ const INTELLIGENCE1C = (()=>{
    if(['1c-lock-chain','nautilus-ahri','nautilus-rammus'].includes(w.id))return 'control';
    return 'pressure';
   };
-  const priority=(g,w)=>({finish:90,delivery:kind==='reset'||kind==='dps'?95:76,access:kind==='burst'||kind==='follow'?94:82,target:85,control:w.inputLevel==='E3'?(kind==='reset'||kind==='burst'?93:80):(kind==='reset'||kind==='burst'?84:74),response:kind==='peel'||kind==='front'?92:64,durability:60,progression:45,pressure:70}[g]);
+  const priority=(g,w)=>({finish:90,delivery:kind==='reset'||kind==='dps'?95:76,access:kind==='burst'||kind==='follow'?94:82,target:85,control:w.inputLevel==='E3'?(kind==='reset'||kind==='burst'?93:80):(kind==='reset'||kind==='burst'?84:74),response:kind==='peel'||kind==='front'?92:64,durability:60,progression:45,coordination:68,pressure:70}[g]);
   for(const w of [...combat,...power]){
    if(!w?.id||seen.has(w.id)||!w.names?.length||!w.names.every(known))continue;
    seen.add(w.id);const g=classify(w),entry=groups.get(g)||{id:g,label:synthesisLabels[g][0],action:synthesisLabels[g][1],priority:priority(g,w),names:[],checks:[],sources:[]};
    entry.priority=Math.max(entry.priority,priority(g,w));
-   const claim=claimById.get(w.claimId),abilities=(w.claimIds||[w.claimId]).map(id=>claimById.get(id)).filter(Boolean).map(x=>x.activation?.ability||({self_cc_immunity:'Ragnarok',self_spell_shield:'Spell Shield',magic_shield_cc_immunity:'Black Shield'}[x.activation?.kind])||x.champion);
+   const claim=claimById.get(w.claimId),abilities=w.abilityLabels||(w.claimIds||[w.claimId]).map(id=>claimById.get(id)).filter(Boolean).map(x=>x.activation?.ability||({self_cc_immunity:'Ragnarok',self_spell_shield:'Spell Shield',magic_shield_cc_immunity:'Black Shield'}[x.activation?.kind])||x.champion);
    const sourceIds=w.claimIds||[w.claimId].filter(Boolean);
    const subject=w.side==='ally'?'Đồng minh ':w.side==='own'||claim?.champion===n?'Bản thân / tương tác ': '';
    entry.names.push(...w.names.filter(x=>x!==n));entry.checks.push({id:w.id,label:subject+w.names.join(' + ')+(abilities.length?' · '+abilities.join(' / '):''),text:w.text,claimIds:sourceIds,sourceUrls:w.sourceUrls||[w.sourceUrl].filter(Boolean),progress:w.progress||'unknown'});
@@ -215,11 +232,11 @@ const INTELLIGENCE1C = (()=>{
   const opener=dive.find(n=>lock.some(x=>x!==n));const follow=lock.find(n=>n!==opener);
   if(['dps','peel','poke','control'].includes(q.kind)&&opener&&follow&&!q.commitRules.some(x=>x.names.includes(opener)&&x.names.includes(follow)))out.push({id:'1c-dive-lock',names:[opener,follow],text:'Nếu nguồn áp sát mở và nguồn khóa khác đủ tầm, có thể nối áp lực lên backline. Giữ công cụ phòng thủ cho lượt vào, tránh đứng cô lập; không suy ra cooldown hoặc thứ tự kỹ năng.',evidenceLevel:'E2',inputLevel:'E1'});
   if(!out.length&&poke.length>=2&&['front','follow','peel'].includes(q.kind))out.push({id:'1c-poke-window',names:poke.slice(0,3),text:'Nếu bị bào máu trước objective, ưu tiên reset và wave; chỉ mở khi carry đủ tầm và còn máu. Không giả định đội đã mất máu.',evidenceLevel:'E2',inputLevel:'E1'});
-  return [...out.slice(0,2),...controlWindows(c.n,enemies),...accessWindows(c.n,enemies),...damageWindows(c.n,enemies),...survivalWindows(c.n,c.allyNames||c.a,enemies)];
+  return [...out.slice(0,2),...controlWindows(c.n,enemies),...accessWindows(c.n,enemies),...damageWindows(c.n,enemies),...survivalWindows(c.n,c.allyNames||c.a,enemies),...reviewedPairWindows(c.n,c.allyNames||c.a,enemies)];
  };
  if(JSON.stringify(RESEARCH1C.ontology.champions)!==JSON.stringify(NAMES)||JSON.stringify(RESEARCH1C.ontology.fields)!==JSON.stringify(fields)||JSON.stringify(RESEARCH1C.ontology.signals)!==JSON.stringify(Object.keys(TAG)))throw Error('Knowledge ontology differs from frozen runtime');
  const context=(c,b,q)=>({champion:c.n,patch,role:S.role,archetype:b.plan,knownRoles:LANES.map((name,r)=>({name,ally:c.knownA[r]||null,enemy:c.knownE[r]||null,matchupReady:laneReady(c,r)})),knownIdentities:{ally:c.allyNames,enemy:c.enemyNames},mission:q.kind,engageType:q.engageType||null,plannedItems:itemCapabilities1b(b),evidence:'E1 inherited; E2 conditional inference; no empirical calibration'});
- return {patch,fields,profiles,rules,infer,laneReady,commit,context,controlWindows,accessWindows,damageWindows,survivalWindows,powerWindows,synthesize};
+ return {patch,fields,profiles,rules,infer,laneReady,commit,context,controlWindows,accessWindows,damageWindows,survivalWindows,powerWindows,reviewedPairWindows,synthesize};
 })();
 
 function claimUI1c(c){const enemies=(c.enemyNames||c.e).filter(Boolean),allies=(c.allyNames||c.a).filter(Boolean),claims=[...new Set([c.n,...enemies,...(enemies.length&&allies.includes('Kindred')?['Kindred']:[])])].filter(Boolean).flatMap(n=>INTELLIGENCE1C.profiles[n]?.fields.mechanics.claims||[]);return claims.length?`<details><summary>Evidence cơ chế · ${claims.length} ghi nhận</summary>${claims.map(x=>`<p class="caption"><b>${H(x.champion)} · ${H(x.level)}</b> · ${H(x.statement)} · <a href="${H(x.source.url)}" target="_blank" rel="noopener noreferrer">Nguồn</a><br><small>${H(x.origin)} · ${H(x.patchScope)}</small></p>`).join('')}</details>`:'';}
@@ -227,7 +244,7 @@ function claimUI1c(c){const enemies=(c.enemyNames||c.e).filter(Boolean),allies=(
 function powerUI1c(q){const rows=q.powerWindows||[];return rows.length?panel('Ngưỡng sức mạnh · điều kiện',rows.map(x=>'<div class="rule"><b>'+H(x.names[0]+' · '+(x.side==='own'?'Bản thân':x.side==='ally'?'Đồng minh':'Đối thủ'))+'</b><p>'+H(x.text)+'</p><small>'+H('Cần kiểm tra: '+x.check+' · Chưa biết tiến độ thực tế')+' · <a href="'+H(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Nguồn</a></small></div>').join('')+'<small>Điều kiện trước trận; không dự đoán cấp, vàng, stack hoặc kết quả giao tranh.</small>'):'';}
 
 function synthesisText1c(s){return ['ƯU TIÊN TRƯỚC GIAO TRANH · '+s.scope,'1. Setup: '+s.setup,...s.primary.map((g,i)=>(i+2)+'. '+g.label+': '+g.action+' Kiểm tra: '+g.checks.map(x=>x.label).join('; ')),...(s.additional.length?['Điều kiện còn lại (không bỏ qua): '+s.additional.map(g=>g.label+' — '+g.checks.map(x=>x.label).join('; ')).join(' | ')]:[]),'Nếu chưa đạt: '+s.fallback,s.note].join('\n');}
-function synthesisUI1c(s){const group=g=>'<div class="rule"><b>'+H(g.label)+'</b><p>'+H(g.action)+'</p><small>'+H('Kiểm tra: '+g.checks.map(x=>x.label).join('; '))+'</small>'+(g.sources.length?'<p class="caption">'+g.sources.map((url,i)=>'<a href="'+H(url)+'" target="_blank" rel="noopener noreferrer">Nguồn '+(i+1)+'</a>').join(' · ')+'</p>':'')+'</div>';return '<div class="strategic115" data-synthesis1c><p class="gold"><b>Ưu tiên trước giao tranh</b></p><p>'+H(s.setup)+'</p>'+s.primary.map(group).join('')+(s.additional.length?'<details><summary>Điều kiện còn lại ('+s.additional.length+') · không bỏ qua</summary>'+s.additional.map(group).join('')+'</details>':'')+'<p class="warning"><b>Nếu chưa đạt:</b> '+H(s.fallback)+'</p><small>'+H(s.note)+'</small></div>';}
+function synthesisUI1c(s){const group=g=>'<div class="rule"><b>'+H(g.label)+'</b><p>'+H(g.action)+'</p><small>'+H('Kiểm tra: '+g.checks.map(x=>x.label).join('; '))+'</small>'+g.checks.filter(x=>x.id.startsWith('1c-pair-')).map(x=>'<p class="caption">'+H(x.text)+'</p>').join('')+(g.sources.length?'<p class="caption">'+g.sources.map((url,i)=>'<a href="'+H(url)+'" target="_blank" rel="noopener noreferrer">Nguồn '+(i+1)+'</a>').join(' · ')+'</p>':'')+'</div>';return '<div class="strategic115" data-synthesis1c><p class="gold"><b>Ưu tiên trước giao tranh</b></p><p>'+H(s.setup)+'</p>'+s.primary.map(group).join('')+(s.additional.length?'<details><summary>Điều kiện còn lại ('+s.additional.length+') · không bỏ qua</summary>'+s.additional.map(group).join('')+'</details>':'')+'<p class="warning"><b>Nếu chưa đạt:</b> '+H(s.fallback)+'</p><small>'+H(s.note)+'</small></div>';}
 
 // Scoped reviewed field guidance is distinct from active interaction windows and ranking evidence.
 function reviewedFieldNotes1c(c){const own=c.n,allies=(c.allyNames||c.a||[]).filter(Boolean),enemies=(c.enemyNames||c.e||[]).filter(Boolean);if(!INTELLIGENCE1C.profiles[own])return [];const a=new Set(allies),e=new Set(enemies);return RESEARCH1C.claims.filter(x=>x.decisionAdvice&&x.level==='E3').flatMap(x=>{const n=x.champion,side=n===own?'own':a.has(n)&&!e.has(n)?'ally':e.has(n)&&!a.has(n)?'enemy':null;return side?[{id:x.id,champion:n,field:x.field,side,text:x.decisionAdvice[side],sourceUrl:x.source.url,inputLevel:'E3',evidenceLevel:'E2',readiness:'unknown',rankEffect:'none'}]:[];});}

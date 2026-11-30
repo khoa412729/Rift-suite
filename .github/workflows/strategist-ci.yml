@@ -115,6 +115,11 @@ jobs:
         run: |
           git show dfeb24d0aa62e430da1cfa16cf6a611f9943eed5:v1c/research/claims.json > /tmp/roster-prior-claims.json
           python v1c/qa_roster_completion.py Rift_Strategist_v1c_internal.html /tmp/roster-prior-claims.json
+      - name: Scoped two-claim interaction benchmark
+        if: success() || failure()
+        run: |
+          git show 395d5c22761ccb71edfb14f6a51926e9769deb3e:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-reviewed-pairs.html
+          python v1c/qa_reviewed_pairs.py /tmp/v1c-pre-reviewed-pairs.html Rift_Strategist_v1c_internal.html
       - name: Independent editorial decision quality audit (report, not release acceptance)
         if: success() || failure()
         run: |
@@ -166,6 +171,7 @@ jobs:
             /tmp/power-windows.json
             /tmp/synthesis.json
             /tmp/roster-completion.json
+            /tmp/reviewed-pairs.json
             /tmp/decision-quality.json
             /tmp/decision-quality-holdout.json
             /tmp/historical-reconciliation.json

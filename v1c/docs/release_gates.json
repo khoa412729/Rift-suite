@@ -27,12 +27,12 @@
     {
       "id": "evidence",
       "status": "PARTIAL",
-      "evidence": "17 inherited E1 and 29 source-reviewed E3 ability records retained. No new ability claims in checkpoint 12; no native execution or full roster review. Run 46361759410 passed. Batch A run 46396938698: 41 scoped E3 claims across 40 champions, 139 controls PASS; 782 cells lack baseline and scoped review. Batch B adds 24 claims pending CI; no field-wide promotion. Batch B run 46400175416: 65 scoped E3 claims across 64 champions; 547 controls PASS; 772 cells lack baseline and scoped review. Batch C adds 36 claims pending CI; no field-wide promotion. Batch C 46402567890 failed the roster QA fixture, other steps passed; fixed neutral fixture in D. Batch D adds 43 scoped claims, candidate covers all 143 champions at least once, pending CI. No field-wide promotion."
+      "evidence": "17 inherited E1 and 29 source-reviewed E3 ability records retained. No new ability claims in checkpoint 12; no native execution or full roster review. Run 46361759410 passed. Batch A run 46396938698: 41 scoped E3 claims across 40 champions, 139 controls PASS; 782 cells lack baseline and scoped review. Batch B adds 24 claims pending CI; no field-wide promotion. Batch B run 46400175416: 65 scoped E3 claims across 64 champions; 547 controls PASS; 772 cells lack baseline and scoped review. Batch C adds 36 claims pending CI; no field-wide promotion. Batch C 46402567890 failed the roster QA fixture, other steps passed; fixed neutral fixture in D. Batch D adds 43 scoped claims, candidate covers all 143 champions at least once, pending CI. No field-wide promotion. Batch D run 46403500962 PASS: 143/143 champions with at least one scoped E3 claim, 144 claims, 2011 checks, 749 uncovered cells. Depth remains open."
     },
     {
       "id": "interaction-intelligence",
       "status": "PARTIAL",
-      "evidence": "Run 46365930918: prior 40612 pair contexts, 85 access, 103 delivery, 127 survival, 148 power and 115 synthesis controls. Inherited multi-lock explicit control grouping with separate provenance and conditional priority. No empirical calibration. Checkpoint 21 run 46393906365: full CI PASS, H11/H18 resolved, 20 assignment cases / 82 controls; remaining ranking hypotheses H02/H04/H05 open."
+      "evidence": "Run 46365930918: prior 40612 pair contexts, 85 access, 103 delivery, 127 survival, 148 power and 115 synthesis controls. Inherited multi-lock explicit control grouping with separate provenance and conditional priority. No empirical calibration. Checkpoint 21 run 46393906365: full CI PASS, H11/H18 resolved, 20 assignment cases / 82 controls; remaining ranking hypotheses H02/H04/H05 open. 22 new two-claim pair rules awaiting CI; no empirical calibration."
     },
     {
       "id": "decision-consistency",
@@ -72,10 +72,10 @@
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "6ced3b724836d7fd7993e64b41adf99b25b68b77",
-    "artifactSha256": "457401a3202b73c39cefbf97c8d3e7bd6ae83399c4607a28aafd38dee51f8230",
-    "actionsRun": 46400175416,
-    "actionsArtifactId": 15369688500,
+    "commit": "395d5c22761ccb71edfb14f6a51926e9769deb3e",
+    "artifactSha256": "b276ce6847cbbbf2923b9386042f2909ba2483d7cd98eb4379a67aedfc44b52a",
+    "actionsRun": 46403500962,
+    "actionsArtifactId": 15371207795,
     "ciStatus": "PASS",
     "verified": {
       "boundaryControls": 9,
@@ -131,11 +131,11 @@
       "assignmentChangedCases": 2,
       "teamAssignmentCases": 20,
       "teamAssignmentAssertions": 82,
-      "rosterCompletionAssertions": 547,
-      "sourceReviewedClaims": 65,
-      "sourceReviewedChampions": 64
+      "rosterCompletionAssertions": 2011,
+      "sourceReviewedClaims": 144,
+      "sourceReviewedChampions": 143
     },
-    "scope": "Batch B full CI PASS; 65 E3 scoped claims, 64 champions, 547 roster controls. 24/24 original and 15/18 holdout editorial cases; no scoring change.",
+    "scope": "Batch D full CI PASS; 144 E3 scoped claims, 143 champions, 2011 roster checks. 24/24 original and 15/18 holdout editorial hypotheses; no scoring change.",
     "historicalLifecycleComparator": {
       "assertions": 104,
       "artifactSha256": "3b8a150491c5f84a147d312898c28d2f82d966bd4e3d23a205eb654752a4f917",
@@ -289,37 +289,33 @@
   },
   "workstreams": {
     "championIntelligence": {
-      "status": "IN_PROGRESS",
+      "status": "FIRST_ROSTER_PASS_VERIFIED_DEPTH_OPEN",
       "baselineCells": 2288,
       "baselineMissing": 786,
       "latestVerified": {
-        "batch": "B",
-        "commit": "6ced3b724836d7fd7993e64b41adf99b25b68b77",
-        "run": 46400175416,
-        "claims": 65,
-        "champions": 64,
-        "scopedCells": 64,
-        "remainingNoBaselineOrReview": 772,
-        "checks": 547
+        "batch": "D",
+        "commit": "395d5c22761ccb71edfb14f6a51926e9769deb3e",
+        "run": 46403500962,
+        "claims": 144,
+        "champions": 143,
+        "scopedCells": 143,
+        "remainingNoBaselineOrReview": 749,
+        "checks": 2011
       },
       "priorFailed": {
         "batch": "C",
         "commit": "dfeb24d0aa62e430da1cfa16cf6a611f9943eed5",
         "run": 46402567890,
         "reason": "Galio ally fixture expected one row while own Garen gained its own field advice; all other steps passed; corrected neutral fixture to Olaf with explicit admission assertion. Original failure retained."
-      },
-      "pending": {
-        "batch": "D",
-        "newClaims": 43,
-        "expectedReviewedClaims": 144,
-        "expectedReviewedChampions": 143,
-        "expectedScopedCells": 143,
-        "expectedRemainingNoBaselineOrReview": 749,
-        "scope": "Completes first scoped description pass of roster, cumulative contextual and selected view QA; no entire-field or empirical certification; full CI pending."
       }
     },
     "interactionIntelligence": {
-      "status": "OPEN"
+      "status": "IN_PROGRESS",
+      "pending": {
+        "batch": "A",
+        "pairs": 22,
+        "scope": "Explicit paired conditional E2 advice from existing E3 source descriptions, 44 ordered activations expected; exhaustive 40612 contexts, actual selected and candidate coverage pending CI. No numerical weights."
+      }
     },
     "strategicDecision": {
       "status": "OPEN"

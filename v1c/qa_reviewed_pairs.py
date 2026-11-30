@@ -1,0 +1,81 @@
+"""Scoped paired mechanisms: two source claims, conditional inference, no scoring change."""
+from pathlib import Path
+import hashlib,json,sys
+from playwright.sync_api import sync_playwright
+old,new=map(Path,sys.argv[1:3]);root=Path(__file__).resolve().parent
+rules=json.loads((root/'research/interaction_rules.json').read_text())['reviewedPairs']
+claims={x['id']:x for x in json.loads((root/'research/claims.json').read_text())['claims']}
+checks=[];errors=[];requests=[]
+def ck(v,label):
+    assert v,label
+    checks.append(label)
+shim='<script>Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem(){return null},setItem(){},removeItem(){}}});</script>'
+# Independently specified membership and scope, not generated from the runtime.
+expected={}
+for name in ('kog','vayne'):
+    for defender in ('jax','shen','nilah','teemo'):expected[f'1c-pair-{name}-{defender}']=('enemy','attack_denial')
+    expected[f'1c-pair-{name}-rammus']=('enemy','retaliation')
+for name in ('kennen','ryze','xayah','seraphine'):expected[f'1c-pair-milio-{name}']=('enemy','cleanse_window')
+expected['1c-pair-milio-braum']=('enemy','airborne_exception')
+for name in ('ryze','nautilus','xayah'):expected[f'1c-pair-seraphine-{name}']=('ally','cc_followup')
+for name in ('brand','lillia','kog','varus'):expected[f'1c-pair-amumu-{name}']=('ally','magic_followup')
+ck({x['id']:(x['side'],x['relation']) for x in rules}==expected,'22 independently enumerated relationships')
+with sync_playwright() as w:
+    b=w.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);pages=[]
+    for f in (old,new):
+        p=b.new_page(viewport={'width':390,'height':844})
+        p.on('pageerror',lambda e:errors.append(str(e)));p.on('request',lambda r:requests.append(r.url) if r.url.startswith(('http://','https://')) else None)
+        p.set_content(f.read_text().replace('<head>','<head>'+shim,1));pages.append(p)
+    a,p=pages
+    # Exhaustive ordered roster-pair membership and no unintended activations.
+    actual=p.evaluate("""()=>{const out=[];let count=0;for(const n of NAMES)for(const other of NAMES){if(n===other)continue;for(const side of ['ally','enemy']){count++;for(const r of INTELLIGENCE1C.reviewedPairWindows(n,side==='ally'?[other]:[],side==='enemy'?[other]:[]))out.push([n,other,side,r.id]);}}return {count,out}}""")
+    want=[]
+    for x in rules:
+        n,m=claims[x['a']]['champion'],claims[x['b']]['champion']
+        want.extend([[n,m,x['side'],x['id']],[m,n,x['side'],x['id']]])
+    ck(actual['count']==143*142*2 and sorted(actual['out'])==sorted(want),'40612 ordered contexts; 44 scoped activations only')
+    script="""x=>{S=validateState({...cp(DEFAULT),...x});reindex();const d=stratDecision108(),q={...d.q};delete q.synthesis;q.commitRules=q.commitRules.filter(z=>z.family!=='reviewed_pair');return {b:d.b,order:d.order,q,alerts:d.alerts,rows:d.q.commitRules.filter(z=>z.family==='reviewed_pair'),s:d.q.synthesis,brief:stratBrief(),build:own115(d).build}}"""
+    # Named explicit role selection, independently checked against the frozen catalog.
+    for x in rules:
+        ca,cb=claims[x['a']],claims[x['b']];n,m=ca['champion'],cb['champion']
+        for own,other,key in ((n,m,'adviceA'),(m,n,'adviceB')):
+            v={'n':own,'m':other,'side':x['side']}
+            rows=p.evaluate("""x=>INTELLIGENCE1C.reviewedPairWindows(x.n,x.side==='ally'?[x.m,x.m]:[],x.side==='enemy'?[x.m,x.m]:[])""",v)
+            ck(len(rows)==1 and rows[0]['id']==x['id'] and rows[0]['text']==x[key],x['id']+' '+own+' exact reciprocal advice')
+            row=rows[0]
+            ck(row['relation']==x['relation'] and row['rankEffect']=='none' and row['progress']=='unknown' and row['inputLevel']=='E3' and row['evidenceLevel']=='E2',x['id']+' conditional scope')
+            ck(row['claimIds']==[x['a'],x['b']] and row['sourceUrls']==[ca['source']['url'],cb['source']['url']],x['id']+' dual provenance')
+            ck(not p.evaluate("""x=>INTELLIGENCE1C.reviewedPairWindows(x.n,x.side==='enemy'?[x.m]:[],x.side==='ally'?[x.m]:[]).length""",v),x['id']+' wrong side abstention')
+            ck(not p.evaluate("x=>INTELLIGENCE1C.reviewedPairWindows(x.n,[x.m],[x.m]).length",v),x['id']+' conflicting identity abstention')
+        roles=p.evaluate("x=>[roles(x[0]),roles(x[1])]",[n,m])
+        valid=[(r,s) for r in roles[0] for s in roles[1] if x['side']=='enemy' or r!=s]
+        ck(bool(valid),x['id']+' catalog-supported slots')
+        r,s=valid[0]
+        for side in ('B','R'):
+            other=side if x['side']=='ally' else ('R' if side=='B' else 'B')
+            state={'mode':'quick','depth':0,'side':side,'role':r,'picks':{side+str(r+1):{'n':n,'r':r},other+str(s+1):{'n':m,'r':s}}}
+            pre,post=[page.evaluate(script,state) for page in pages]
+            ck(all(pre[k]==post[k] for k in ('b','order','q','alerts')),x['id']+' '+side+' only paired advice differs')
+            ck(len(post['rows'])==1 and post['rows'][0]['id']==x['id'],x['id']+' '+side+' actual selected activation')
+            found=[z for g in post['s']['primary']+post['s']['additional'] for z in g['checks'] if z['id']==x['id']]
+            ck(len(found)==1 and found[0]['text']==x['adviceA'] and found[0]['sourceUrls']==post['rows'][0]['sourceUrls'],x['id']+' '+side+' synthesis retention')
+            ck(x['adviceA'] in post['brief'] and all(u in post['brief'] for u in post['rows'][0]['sourceUrls']) and 'không tự đổi core' in post['build'],x['id']+' '+side+' briefing and build scope')
+        # Real selected views for each relationship, and candidate rank/explanation before selecting.
+        for tab in ('draft','build','play'):
+            p.evaluate('(t)=>{S.tab=t;render()}',tab)
+            el=p.locator('[data-synthesis1c]')
+            ck(el.count()==1 and x['adviceA'] in el.text_content(),x['id']+' '+tab+' real advice')
+        candidate="""x=>{S=validateState({...cp(DEFAULT),...x.state});delete S.picks[S.side+(S.role+1)];reindex();const rows=draftCandidates106(S.picks,S.side+(S.role+1));const z=rows.find(z=>z.n===x.n);return {scores:rows.map(z=>[z.n,z.rawScore,z.score,z.parts]),html:z?pickExplanation106(z):''}}"""
+        pre,post=[page.evaluate(candidate,{'state':state,'n':n}) for page in pages]
+        ck(pre['scores']==post['scores'],x['id']+' exact candidate score parity')
+        ck(bool(post['html']) and all(u in post['html'] for u in [ca['source']['url'],cb['source']['url']]),x['id']+' candidate source provenance')
+    ck(not p.evaluate("INTELLIGENCE1C.reviewedPairWindows('Unknown',[],['Jax']).length"),'unknown subject')
+    ck(not p.evaluate("INTELLIGENCE1C.reviewedPairWindows('Vayne',[],[]).length"),'no invented opponent')
+    # Multiple mechanisms retained without a display cap.
+    multi=p.evaluate("""()=>INTELLIGENCE1C.reviewedPairWindows('Vayne',[],['Jax','Shen','Nilah','Teemo','Rammus'])""")
+    ck(len(multi)==5 and len({z['id'] for z in multi})==5,'all five named blockers retained')
+    ck(multi==p.evaluate("""()=>INTELLIGENCE1C.reviewedPairWindows('Vayne',[],['Rammus','Teemo','Nilah','Shen','Jax','Jax'])"""),'deterministic and deduplicated')
+    ck(not errors,'no JavaScript errors');ck(not requests,'offline');b.close()
+report={'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'baselineSha256':hashlib.sha256(old.read_bytes()).hexdigest(),'pairs':len(rules),'orderedContexts':actual['count'],'orderedActivations':len(actual['out']),'checks':len(checks),'passed':checks,'scope':'Conditional pair inference from two existing reviewed descriptions; not live combat testing or empirical score calibration.','pageErrors':errors,'httpRequests':requests}
+Path('/tmp/reviewed-pairs.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps({k:v for k,v in report.items() if k!='passed'},ensure_ascii=False))
