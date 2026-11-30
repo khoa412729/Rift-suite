@@ -5,6 +5,11 @@
   "baselineSha256": "0b3039f20119642ee9a808fe3a1b1cfc30f0dbe1996535da49b93a1b3e9ccffd",
   "gates": [
     {
+      "id": "product-boundary",
+      "status": "PARTIAL",
+      "evidence": "Packaging allowlist, route contract, static network/active resource checks and negative controls implemented; CI result pending, semantic admission and dynamic audit not certified."
+    },
+    {
       "id": "protected-foundation",
       "status": "PASS",
       "evidence": "core script blocks byte-identical; runtime BASE_META/FOUNDATION/KN115/EVIDENCE113 equal"
@@ -12,7 +17,7 @@
     {
       "id": "architecture",
       "status": "PARTIAL",
-      "evidence": "20\u219214 textual override count; source separation, not full module isolation"
+      "evidence": "20→14 textual override count; source separation, not full module isolation"
     },
     {
       "id": "roster-audit",

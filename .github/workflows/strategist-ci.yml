@@ -17,6 +17,10 @@ jobs:
           python-version: '3.12'
       - name: Protected foundation
         run: python scripts/verify_foundation.py
+      - name: Product boundary packaging and negative controls
+        run: |
+          python v1c/product_boundary.py
+          python v1c/qa_boundary.py
       - name: Research schema and negative controls
         run: |
           python v1c/validate_research.py
