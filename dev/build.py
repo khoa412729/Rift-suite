@@ -2,7 +2,7 @@ from pathlib import Path
 import hashlib,json,re,subprocess,tempfile,os
 P=Path(__file__).resolve().parent.parent; D=P/'dev'; S=P/'source';Q=P/'qa/v11';Q.mkdir(parents=True,exist_ok=True)
 sha=lambda b:hashlib.sha256(b).hexdigest()
-ENGINE_MODULES=('engine_part1.js','engine_part2.js','combat_events.js','combat_defense.js','combat_stats.js','combat_damage.js','combat_scheduler.js','combat_effects.js','combat_advanced_effects.js','combat_onhit.js','combat_resources.js','combat_champion_adapters.js','combat_execution.js','engine_part3.js')
+ENGINE_MODULES=('engine_part1.js','engine_part2.js','combat_events.js','combat_defense.js','combat_stats.js','combat_damage.js','combat_scheduler.js','combat_effects.js','combat_advanced_effects.js','combat_onhit.js','combat_resources.js','combat_champion_adapters.js','combat_execution.js','engine_part3.js','legacy_ui.js')
 engine='\n'.join((D/name).read_text() for name in ENGINE_MODULES)
 audit=json.loads((S/'Rift_Laboratory_v10_4_7_Item_Rune_Audit.json').read_text())
 core=P/'core/Rift_Data_Pack_7_3g_v10_4_5_R2.json'
@@ -24,6 +24,7 @@ with tempfile.TemporaryDirectory() as t:
  (t/'full.js').write_text(full)
  subprocess.run(['node',str(D/'prune_runtime.cjs'),str(t/'full.js'),str(t/'clean.js'),str(Q/'pruned_symbols.json')],check=True,env={**os.environ,'NODE_PATH':os.environ.get('NODE_PATH') or subprocess.check_output(['npm','root','-g'],text=True).strip()})
  clean=(t/'clean.js').read_text()
+ subprocess.run(['node',str(D/'check_architecture.cjs'),str(t/'clean.js'),str(Q/'architecture.json'),str(D),*ENGINE_MODULES],check=True,env={**os.environ,'NODE_PATH':os.environ.get('NODE_PATH') or subprocess.check_output(['npm','root','-g'],text=True).strip()})
 main=shell.replace('<button data-act="new">+ Trận mới</button><button data-act="export">Xuất save</button>','').replace('<input id="loadfile" type="file" accept=".json,application/json" hidden>','')
 (P/'Rift_Laboratory_v1_1_preview.html').write_text(main.replace('</body>','<script>'+clean+'</script></body>'))
 print('runtime bytes',len(clean.encode()),'core SHA256',ident['coreSHA256'])

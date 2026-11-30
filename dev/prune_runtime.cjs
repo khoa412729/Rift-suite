@@ -9,10 +9,9 @@ for(const n of sf.statements){if(n.getStart()>boundary)break;const t=n.getText()
  if(ts.isFunctionDeclaration(n)&&n.name?.text==='render'){ranges.push([n.getStart(),n.end,'function render(){}']);removed.push('legacy render body');continue;}
  if(ts.isExpressionStatement(n)){
  const oldListener=/^(?:document|\$\('loadfile'\))\.addEventListener\(/.test(t);
- const keepListener=/dataset\.(?:purchase104|shop1042|econ|econValue)/.test(t);
  const oldRenderer=/^(?:render|renderCoreCombat10b|renderBuildEvidence|compactData|shortBuild7|renderSettings5)\s*=/.test(t);
  const oldSwitch=/^\$\('labSwitchR3'\)\.onclick=/.test(t);
- if((oldListener&&!keepListener)||oldRenderer||oldSwitch){ranges.push([n.getStart(),n.end,'']);removed.push(t.slice(0,100));}
+ if(oldListener||oldRenderer||oldSwitch){ranges.push([n.getStart(),n.end,'']);removed.push(t.slice(0,100));}
  }
 }
 edit(ranges);
