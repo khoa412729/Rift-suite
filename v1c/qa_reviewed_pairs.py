@@ -80,7 +80,33 @@ with sync_playwright() as w:
     prev_page=b.new_page()
     prev_page.set_content(Path(sys.argv[5]).read_text().replace('<head>','<head>'+shim,1))
     prev_rows=prev_page.evaluate('RESEARCH1C.mechanismPairs')
-    ck(len(prev_rows)==289 and [x for x in generated if x['id'] in {y['id'] for y in prev_rows}]==prev_rows,'all prior generated text, claims, scope and order preserved')
+    supplements={
+    "1c-mech-sunlight-attack-leona-kog-maw": [
+        " Bio-Arcane Barrage thêm sát thương phép trên đòn đánh; không suy ra phần sát thương bổ sung tiêu Sunlight riêng.",
+        " Sát thương phép bổ sung gắn với đòn đánh trúng; không mặc định mỗi thành phần sát thương tiêu một dấu."
+    ],
+    "1c-mech-sunlight-attack-leona-varus": [
+        " Phân biệt đòn đánh tích Blight và kỹ năng kích nổ Blight gây sát thương phép; không mặc định mỗi cộng dồn tiêu Sunlight riêng.",
+        " Tích Blight bằng đòn đánh, kích nổ bằng kỹ năng khác khi hợp lệ; kiểm tra Sunlight còn hay không, không suy ra số lần tiêu dấu."
+    ],
+    "1c-mech-outside-attacks-kog-maw-xin-zhao": [
+        " Sát thương phép bổ sung gắn với đòn đánh; kiểm tra vị trí nguồn, không suy ra phần phép tự vượt vùng.",
+        " Xét nguồn của đòn đánh và phần sát thương phép bổ sung; không mặc định mọi thành phần đều bị chặn."
+    ],
+    "1c-mech-outside-attacks-varus-xin-zhao": [
+        " Đòn đánh tích Blight khác kỹ năng kích nổ Blight gây sát thương phép; kiểm tra vị trí nguồn khi gây sát thương, không suy ra kích nổ vượt vùng.",
+        " Phân biệt nhịp tích Blight và kích nổ bằng kỹ năng khác; kiểm tra vị trí nguồn, không mặc định vùng chặn mọi thành phần."
+    ]
+}
+    adjusted=[]
+    for row in prev_rows:
+        row=dict(row)
+        if row['id'] in supplements:
+            row['adviceA']+=supplements[row['id']][0]
+            row['adviceB']+=supplements[row['id']][1]
+        adjusted.append(row)
+    ck(len(prev_rows)==289 and [x for x in generated if x['id'] in {y['id'] for y in prev_rows}]==adjusted,'prior generated rows exact except four independently specified delivery supplements')
+    ck(sum(x['id'] in supplements for x in prev_rows)==4,'four scoped supplements on historical winners')
     prev_page.close()
     ck(p.evaluate('()=>Object.fromEntries(NAMES.map(n=>[n,roles(n)]))')==engine['roles'],'engine roles match actual frozen catalog')
     ck(p.evaluate('RESEARCH1C.mechanismPairs')==generated,'reproducible compiled payload')

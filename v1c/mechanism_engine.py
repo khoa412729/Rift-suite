@@ -85,4 +85,29 @@ def compile_mechanisms(engine,claims,explicit,champions):
             ident=f"1c-mech-{t['id']}-{slug(an)}-{slug(bn)}"
             req(ident not in ids,'duplicate generated rule id');ids.add(ident)
             out.append(dict(id=ident,a=a['claim'],b=b['claim'],side=t['side'],relation=t['relation'],labels=[a['ability'],b['ability']],adviceA=t['adviceA'].format(**values),adviceB=t['adviceB'].format(**values),groupA=t['groupA'],groupB=t['groupB'],template=t['id']))
+    # Scoped editorial consolidation; retain original advice and both delivery conditions.
+    supplements={
+    "1c-mech-sunlight-attack-leona-kog-maw": [
+        " Bio-Arcane Barrage thêm sát thương phép trên đòn đánh; không suy ra phần sát thương bổ sung tiêu Sunlight riêng.",
+        " Sát thương phép bổ sung gắn với đòn đánh trúng; không mặc định mỗi thành phần sát thương tiêu một dấu."
+    ],
+    "1c-mech-sunlight-attack-leona-varus": [
+        " Phân biệt đòn đánh tích Blight và kỹ năng kích nổ Blight gây sát thương phép; không mặc định mỗi cộng dồn tiêu Sunlight riêng.",
+        " Tích Blight bằng đòn đánh, kích nổ bằng kỹ năng khác khi hợp lệ; kiểm tra Sunlight còn hay không, không suy ra số lần tiêu dấu."
+    ],
+    "1c-mech-outside-attacks-kog-maw-xin-zhao": [
+        " Sát thương phép bổ sung gắn với đòn đánh; kiểm tra vị trí nguồn, không suy ra phần phép tự vượt vùng.",
+        " Xét nguồn của đòn đánh và phần sát thương phép bổ sung; không mặc định mọi thành phần đều bị chặn."
+    ],
+    "1c-mech-outside-attacks-varus-xin-zhao": [
+        " Đòn đánh tích Blight khác kỹ năng kích nổ Blight gây sát thương phép; kiểm tra vị trí nguồn khi gây sát thương, không suy ra kích nổ vượt vùng.",
+        " Phân biệt nhịp tích Blight và kích nổ bằng kỹ năng khác; kiểm tra vị trí nguồn, không mặc định vùng chặn mọi thành phần."
+    ]
+}
+    req(set(supplements)<=ids,'conditional supplement winner missing')
+    for row in out:
+        if row['id'] in supplements:
+            a,b=supplements[row['id']]
+            row['adviceA']+=a
+            row['adviceB']+=b
     return out

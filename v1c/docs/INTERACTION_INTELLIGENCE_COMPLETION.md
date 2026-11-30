@@ -47,3 +47,8 @@ Static audit reconstructs all 131 suppressed candidates and exact winner claim I
 ## Semantic suppression checkpoint verified
 
 Run 46428632627 SUCCESS, job 141882096128, artifact 15384851424, commit `487bd5d401d50b4dcdd7bdd4c6398cd23ad5726a`, canonical SHA-256 `0007e6be03b5761e40164d3fd68caf8f5a007161cff2fade7d03772d9b60353d`. No gate promotion. Four open variants require explicit delivery semantics: Kog'Maw attack-linked magic is not a separate cast; Varus Blight application and detonation are distinct conditions. Leona mark consumption must not assume extra procs; Xin Zhao defense must retain source-position conditions. Preserve both perspectives and provenance; do not count duplicate wording as a new interaction. These are implementation requirements, not new verified game claims.
+
+
+## Conditional delivery consolidation candidate
+
+Four existing generated winners retain original reciprocal advice and append explicit attack-linked magic / Blight application versus detonation and source-position conditions. No new relationship count or E3 claim; proc and exact zone behavior remain unverified. Frozen suppression ledger remains historical evidence. Prior generated parity permits only four exact advice suffixes; all runtime view, provenance, rank and membership checks retained. Candidate CI pending.
