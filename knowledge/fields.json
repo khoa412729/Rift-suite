@@ -52,6 +52,18 @@
       "balance.attack_speed_ratio_multiplier": [
         "nonnegative",
         "ratio"
+      ],
+      "stats.attack_speed_ratio": [
+        "nonnegative",
+        "attacks_per_second"
+      ],
+      "stats.base_bonus_attack_speed": [
+        "nonnegative",
+        "ratio"
+      ],
+      "stats.attack_speed_growth": [
+        "nonnegative",
+        "ratio_per_level"
       ]
     },
     "ability": {
@@ -156,6 +168,18 @@
       "effect.on_hit_magic_damage": [
         "nonnegative",
         "damage"
+      ],
+      "stats.heal_shield_power": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.bolt_damage": [
+        "nonnegative",
+        "damage"
+      ],
+      "effect.bolt_movement_speed": [
+        "nonnegative",
+        "ratio"
       ]
     },
     "rune": {
@@ -188,6 +212,26 @@
       "burn.bonus_magic_resistance_ratio": [
         "nonnegative",
         "ratio"
+      ],
+      "smite.initial_damage": [
+        "integer",
+        "damage"
+      ],
+      "smite.first_upgrade_damage": [
+        "integer",
+        "damage"
+      ],
+      "smite.second_upgrade_damage": [
+        "integer",
+        "damage"
+      ],
+      "smite.first_upgrade_stacks": [
+        "integer",
+        "stacks"
+      ],
+      "smite.second_upgrade_stacks": [
+        "integer",
+        "stacks"
       ]
     },
     "mechanic": {
@@ -198,6 +242,38 @@
       "damage.formula": [
         "formula",
         "formula"
+      ],
+      "attack_speed.growth_step_base": [
+        "nonnegative",
+        "ratio"
+      ],
+      "attack_speed.growth_step_per_level": [
+        "nonnegative",
+        "ratio"
+      ],
+      "turret.consecutive_hit_multiplier": [
+        "hit_series",
+        "ratio"
+      ],
+      "baron.melee_caster_reduction_vs_champions": [
+        "range_pair",
+        "ratio"
+      ],
+      "baron.cannon_siege_reduction_vs_champions": [
+        "probability",
+        "ratio"
+      ],
+      "baron.melee_reduction_vs_minions": [
+        "probability",
+        "ratio"
+      ],
+      "baron.other_reduction_vs_minions_excluding_super": [
+        "probability",
+        "ratio"
+      ],
+      "baron.reduction_vs_turrets_excluding_super": [
+        "probability",
+        "ratio"
       ]
     },
     "objective": {
@@ -212,6 +288,22 @@
       "reward.gold": [
         "integer",
         "gold"
+      ],
+      "stats.health_range": [
+        "range_pair",
+        "health"
+      ],
+      "stats.armor_range": [
+        "range_pair",
+        "armor"
+      ],
+      "stats.magic_resistance_range": [
+        "range_pair",
+        "magic_resistance"
+      ],
+      "stats.level_range": [
+        "range_pair",
+        "levels"
       ]
     },
     "map": {
@@ -240,6 +332,14 @@
       "conservation.gold_when_behind": [
         "integer",
         "gold"
+      ],
+      "conservation.stack_interval": [
+        "nonnegative",
+        "seconds"
+      ],
+      "conservation.max_stacks": [
+        "integer",
+        "stacks"
       ]
     },
     "game_rule": {

@@ -484,6 +484,178 @@
       "after": 55,
       "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
       "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3d-divine-price",
+      "claim_id": "7.3d-divine-price",
+      "entity_id": "item:divine-sunderer",
+      "field": "price",
+      "unit": "gold",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 3400,
+      "after": 3300,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3d-essence-ad",
+      "claim_id": "7.3d-essence-ad",
+      "entity_id": "item:essence-reaver",
+      "field": "stats.attack_damage",
+      "unit": "damage",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 50,
+      "after": 55,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3d-circlet-healshield",
+      "claim_id": "7.3d-circlet-healshield",
+      "entity_id": "item:whispering-circlet",
+      "field": "stats.heal_shield_power",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.08,
+      "after": 0.06,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3d-diadem-healshield",
+      "claim_id": "7.3d-diadem-healshield",
+      "entity_id": "item:diadem-of-songs",
+      "field": "stats.heal_shield_power",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.08,
+      "after": 0.06,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3d-storm-bolt",
+      "claim_id": "7.3d-storm-bolt",
+      "entity_id": "item:stormrazor",
+      "field": "effect.bolt_damage",
+      "unit": "damage",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 120,
+      "after": 100,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3d-storm-ms",
+      "claim_id": "7.3d-storm-ms",
+      "entity_id": "item:stormrazor",
+      "field": "effect.bolt_movement_speed",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.45,
+      "after": 0.35,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3d-baron-melee-caster",
+      "claim_id": "7.3d-baron-melee-caster",
+      "entity_id": "mechanic:baron-minion-buff",
+      "field": "baron.melee_caster_reduction_vs_champions",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": [
+        0.5,
+        0.7
+      ],
+      "after": [
+        0.55,
+        0.75
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3d-baron-cannon",
+      "claim_id": "7.3d-baron-cannon",
+      "entity_id": "mechanic:baron-minion-buff",
+      "field": "baron.cannon_siege_reduction_vs_champions",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.3,
+      "after": 0.35,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3d-baron-melee",
+      "claim_id": "7.3d-baron-melee",
+      "entity_id": "mechanic:baron-minion-buff",
+      "field": "baron.melee_reduction_vs_minions",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.8,
+      "after": 0.9,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3d-baron-other",
+      "claim_id": "7.3d-baron-other",
+      "entity_id": "mechanic:baron-minion-buff",
+      "field": "baron.other_reduction_vs_minions_excluding_super",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.2,
+      "after": 0.25,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3d-baron-turret",
+      "claim_id": "7.3d-baron-turret",
+      "entity_id": "mechanic:baron-minion-buff",
+      "field": "baron.reduction_vs_turrets_excluding_super",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.25,
+      "after": 0.3,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3d-turret-sequence",
+      "claim_id": "7.3d-turret-sequence",
+      "entity_id": "mechanic:turret-consecutive-attacks",
+      "field": "turret.consecutive_hit_multiplier",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": [
+        1,
+        1.5,
+        2.15,
+        3
+      ],
+      "after": [
+        1,
+        1.5,
+        2.1,
+        2.7
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
     }
   ]
 }

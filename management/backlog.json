@@ -123,6 +123,12 @@
         {
           "file": "knowledge/fields.json",
           "check": "Expanded typed vocabulary and rank-series validation; new CI pending."
+        },
+        {
+          "tested_commit": "97a1188a0efaa9ab503a8bf1f925811e3cd23bac",
+          "run_id": 46442353246,
+          "tests_passed": 52,
+          "check": "Research batch A passed; 46 records, 32 reported changes, 40 scope groups, internal reference bundle."
         }
       ]
     },
@@ -165,6 +171,12 @@
         {
           "file": "knowledge/comparison_audit.json",
           "check": "Real mirror and cross-patch scope comparison; not independent verification."
+        },
+        {
+          "tested_commit": "97a1188a0efaa9ab503a8bf1f925811e3cd23bac",
+          "run_id": 46442353246,
+          "tests_passed": 52,
+          "check": "Research batch A passed; 46 records, 32 reported changes, 40 scope groups, internal reference bundle."
         }
       ]
     },
@@ -182,6 +194,16 @@
         {
           "file": "knowledge/research.json",
           "check": "46 reference-only records; selected changes, no client verified facts."
+        },
+        {
+          "tested_commit": "97a1188a0efaa9ab503a8bf1f925811e3cd23bac",
+          "run_id": 46442353246,
+          "tests_passed": 52,
+          "check": "Research batch A passed; 46 records, 32 reported changes, 40 scope groups, internal reference bundle."
+        },
+        {
+          "file": "knowledge/research.json",
+          "check": "Batch B: 91 reference records; attack speed, jungle, Smite, Baron, Elder, turret and item updates. CI pending."
         }
       ]
     },
@@ -212,6 +234,12 @@
         {
           "file": "patches/reported_changes.json",
           "check": "32 publisher-reported changes in separate historical ledger, no baseline rewrite."
+        },
+        {
+          "tested_commit": "97a1188a0efaa9ab503a8bf1f925811e3cd23bac",
+          "run_id": 46442353246,
+          "tests_passed": 52,
+          "check": "Research batch A passed; 46 records, 32 reported changes, 40 scope groups, internal reference bundle."
         }
       ]
     },
