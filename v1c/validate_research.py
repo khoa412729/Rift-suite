@@ -87,7 +87,7 @@ def validate_context_rules(context,lookup):
     def txt(v):return isinstance(v,str) and bool(v.strip())
     def refs(v):
         return isinstance(v,list) and bool(v) and len(set(v))==len(v) and all(k in lookup and lookup[k]['level']=='E3' and lookup[k]['patchScope']=='7.3g' for k in v)
-    req(set(context)=={'schema','patch','spellSource','loadout','multi'} and context['schema']==1 and context['patch']=='7.3g','context schema')
+    req(set(context) in ({'schema','patch','spellSource','loadout','multi'},{'schema','patch','spellSource','loadout','multi','specialists'}) and context['schema']==1 and context['patch']=='7.3g','context schema')
     source=context['spellSource']
     req(set(source)=={'url','level','reviewedOn','scope','spells'} and source['url']=='https://wrstats.app/en/spells' and source['level']=='E3' and txt(source['scope']),'context spell source')
     datetime.date.fromisoformat(source['reviewedOn'])
@@ -106,6 +106,9 @@ def validate_context_rules(context,lookup):
     for row in context['multi']:
         common(row,{'id','own','ally','enemy','text'},{'own','ally','enemy'})
         req(all(refs(row[k]) for k in ('own','ally','enemy')),'multi claims')
+    for row in context.get('specialists',[]):
+        common(row,{'id','own','enemy','text'},{'enemy'})
+        req(refs([row['own']]) and refs(row['enemy']) and all(lookup[x]['champion']!=lookup[row['own']]['champion'] for x in row['enemy']),'specialist claim scope')
 
 if __name__=='__main__':
     d=load();print(f"Validated structure: {len(d['ontology']['champions'])} champions; {len(d['rules'])} rules; {len(d['claims'])} claims. No source truth certification.")

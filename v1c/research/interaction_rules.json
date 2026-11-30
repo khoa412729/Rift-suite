@@ -4320,6 +4320,57 @@
         ],
         "text": "{own} chỉ tiếp cận sau setup đủ điều kiện của {ally} và khi có góc xử lý {enemy}. Không suy ra setup của đồng đội vô hiệu vùng chặn dash."
       }
+    ],
+    "specialists": [
+      {
+        "id": "1c-context-specialist-magic",
+        "own": "review-73g-galio-field-durability",
+        "enemy": [
+          "review-73g-depth-gwen-thousand-heal",
+          "review-73g-depth-evelynn-caress",
+          "review-73g-brand-field-damage",
+          "review-73g-lillia-field-damage",
+          "review-73g-kogmaw-field-damage",
+          "review-73g-varus-field-damage"
+        ],
+        "text": "Galio có công cụ phòng thủ phép phù hợp với nguồn sát thương đã biết từ {enemy}. Đây là lợi thế cơ chế có điều kiện; không coi toàn bộ sát thương của họ là phép, không bỏ qua sát thương chuẩn, kháng phép bị giảm hoặc thời điểm W/R."
+      },
+      {
+        "id": "1c-context-specialist-peel",
+        "own": "review-73g-braum-field-crowdcontrol",
+        "enemy": [
+          "review-73g-camille-field-crowdcontrol",
+          "review-73g-nocturne-access",
+          "review-73g-rakan-access",
+          "review-73g-hecarim-field-crowdcontrol",
+          "review-73g-irelia-field-mobility"
+        ],
+        "text": "Braum có thể giữ vị trí cạnh carry và dành W/R để phản mở trước {enemy}. Kiểm tra điểm vào và trạng thái khống chế thực tế; không mặc định E chặn dive, R ngắt mọi dash hay carry đã an toàn."
+      },
+      {
+        "id": "1c-context-specialist-frontline",
+        "own": "review-73g-kogmaw-field-damage",
+        "enemy": [
+          "review-73g-depth-ornn-stat-scaling",
+          "review-73g-sion-field-powercurve",
+          "review-73g-chogath-field-powercurve",
+          "review-73g-rell-field-durability",
+          "review-73g-rammus-field-durability"
+        ],
+        "text": "Kog'Maw có sát thương theo máu tối đa từ W trước mục tiêu chống chịu như {enemy}; cần tầm đánh, W còn sẵn và cửa sổ DPS. Không suy ra sát thương chuẩn hay vượt mọi kháng phép, khiên và cơ chế phản đòn."
+      },
+      {
+        "id": "1c-context-specialist-retaliation",
+        "own": "review-73g-kogmaw-field-damage",
+        "enemy": [
+          "review-73g-rammus-field-durability",
+          "review-73g-jax-delivery",
+          "review-73g-shen-delivery",
+          "review-73g-nilah-field-durability",
+          "review-73g-teemo-field-damage"
+        ],
+        "text": "Kog'Maw phải cân lợi thế đánh frontline với cơ chế phản hoặc từ chối đòn của {enemy}. Kiểm tra trạng thái cụ thể, ưu tiên mục tiêu an toàn hoặc chờ cửa sổ; không xóa counter chỉ vì địch nhiều máu."
+      }
     ]
   }
 }

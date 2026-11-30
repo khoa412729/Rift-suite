@@ -133,7 +133,11 @@ jobs:
         if: success() || failure()
         run: |
           git show 1f4f1160e3ba3613726fd783ce790aa3de77e72c:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-debt-consolidation.html
-          python v1c/qa_debt_consolidation.py /tmp/v1c-pre-debt-consolidation.html Rift_Strategist_v1c_internal.html
+          git show bd431035c6b7d365bfab5fe11e735dcc10960798:Rift_Strategist_v1c_internal.html > /tmp/v1c-verified-debt-consolidation.html
+          python v1c/qa_debt_consolidation.py /tmp/v1c-pre-debt-consolidation.html /tmp/v1c-verified-debt-consolidation.html
+      - name: Knowledge depth and specialist tradeoff parity
+        if: success() || failure()
+        run: python v1c/qa_depth_specialist.py /tmp/v1c-verified-debt-consolidation.html Rift_Strategist_v1c_internal.html
       - name: Independent editorial decision quality audit (report, not release acceptance)
         if: success() || failure()
         run: |
@@ -194,6 +198,7 @@ jobs:
             /tmp/decision-quality-debt-diagnostics.json
             /tmp/superbatch.json
             /tmp/debt-consolidation.json
+            /tmp/depth-specialist.json
             /tmp/historical-reconciliation.json
             /tmp/integrity.json
             /tmp/uncertainty.json

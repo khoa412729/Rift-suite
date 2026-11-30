@@ -281,6 +281,27 @@ function contextClaimMatch1c(ids,known){
  if(!index)return ids.map(id=>CONTEXT_CLAIMS1c.get(id)).filter(x=>x&&known.has(x.champion));
  return [...known].flatMap(n=>index.get(n)||[]).sort((a,b)=>a.i-b.i).map(z=>z.x);
 }
+
+function specialistWindows1c(c){
+ const spec=RESEARCH1C.contextRules?.specialists||[],n=c?.n;
+ if(!n||!INTELLIGENCE1C.profiles[n])return [];
+ const a=new Set(c.allyNames||c.a||[]),e=new Set(c.enemyNames||c.e||[]);
+ if(e.has(n))return [];
+ const out=[];
+ for(const rule of spec){
+  const own=CONTEXT_CLAIMS1c.get(rule.own);if(own?.champion!==n)continue;
+  const foes=rule.enemy.map(id=>CONTEXT_CLAIMS1c.get(id)).filter(x=>x&&e.has(x.champion)&&!a.has(x.champion));
+  if(!foes.length)continue;
+  const names=[...new Set(foes.map(x=>x.champion))];
+  out.push({id:rule.id,type:'specialist',side:'enemy',names,text:rule.text.replace('{enemy}',names.join(', ')),claimIds:[own.id,...foes.map(x=>x.id)],sourceUrls:[...new Set([own.source.url,...foes.map(x=>x.source.url)])],inputLevel:'E3',evidenceLevel:'E2',rankEffect:'none',progress:'unknown',selection:'conditional'});
+ }
+ return out;
+}
+function specialistCandidateUI1c(n,ctx){
+ const rows=specialistWindows1c({n,allyNames:ctx.a,enemyNames:ctx.e});
+ return rows.length?'<div data-specialist-candidate1c><small>Điểm mạnh và đánh đổi theo đội hình đã biết · không cộng điểm</small>'+rows.map(x=>'<p class="caption">'+H(x.text)+' '+x.sourceUrls.map((u,i)=>'<a href="'+H(u)+'" target="_blank" rel="noopener noreferrer">Nguồn '+(i+1)+'</a>').join(' · ')+'</p>').join('')+'</div>':'';
+}
+
 function contextWindows1c(c,b){
  const spec=RESEARCH1C.contextRules;if(!spec||!c||!b||!INTELLIGENCE1C.profiles[c.n])return [];
  const own=c.n,a=new Set((c.allyNames||c.a||[]).filter(n=>n!==own&&INTELLIGENCE1C.profiles[n])),e=new Set((c.enemyNames||c.e||[]).filter(n=>n!==own&&INTELLIGENCE1C.profiles[n]));
@@ -310,7 +331,7 @@ function contextWindows1c(c,b){
   const names=x=>[...new Set(x.map(y=>y.champion))].join(', '),all=[...ownRows,...allyRows,...enemyRows];
   out.push({id:row.id,type:'team',side:'mixed',names:[...new Set(all.map(x=>x.champion))],text:fmt(row.text,{own,ally:names(allyRows),enemy:names(enemyRows)}),claimIds:[...new Set(all.map(x=>x.id))],sourceUrls:links(all),inputLevel:'E3',evidenceLevel:'E2',rankEffect:'none',progress:'unknown',selection:'conditional'});
  }
- return out;
+ return [...out,...specialistWindows1c(c)];
 }
 function contextWindowsUI1c(c,b){const rows=contextWindows1c(c,b);return rows.length?'<details data-context-windows1c><summary>Trang bị, rune, phép & phối hợp · '+rows.length+'</summary><small>Dự kiến / lựa chọn, không xác nhận đã mua hoặc đang sẵn.</small>'+rows.map(x=>'<p class="caption">'+H(x.text)+' <small>'+H('E2 từ '+x.inputLevel)+' · '+x.sourceUrls.map((u,i)=>'<a href="'+H(u)+'" target="_blank" rel="noopener noreferrer">Nguồn '+(i+1)+'</a>').join(' · ')+'</small></p>').join('')+'</details>':'';}
 function contextWindowsText1c(c,b){const rows=contextWindows1c(c,b);return rows.length?'KIỂM TRA TRƯỚC TRẬN (dự kiến, không xác nhận trạng thái): '+rows.map(x=>'[E2 từ '+x.inputLevel+'] '+x.text+' ['+x.sourceUrls.join(' · ')+']').join(' | '):'';}

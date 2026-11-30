@@ -3565,6 +3565,604 @@
         "ally": "Tận dụng vùng cây khi có lợi; không chase ra khỏi góc kiểm soát.",
         "enemy": "Đổi góc hoặc dọn cây an toàn; tránh lao qua vùng root khi thiếu thông tin."
       }
+    },
+    {
+      "id": "review-73g-depth-galio-hero",
+      "champion": "Galio",
+      "field": "macro",
+      "statement": "Hero's Entrance uses an allied target to establish a delayed arrival point and grants nearby allies a magic shield.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/galio",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Giữ R cho góc đồng minh có thể giữ vị trí an toàn đến lúc bạn tới; kiểm tra khoảng cách và đường rút.",
+        "ally": "Nếu Galio có R, tạo điểm đáp hợp lý thay vì lao sâu khi đồng đội chưa đủ tầm.",
+        "enemy": "Theo dõi vùng đáp dự kiến; đổi góc thay vì đứng chờ Galio đến."
+      }
+    },
+    {
+      "id": "review-73g-depth-galio-mana",
+      "champion": "Galio",
+      "field": "resource",
+      "statement": "Shield of Durand and Hero's Entrance require mana; the ultimate has a larger listed mana cost than the basic defensive spell.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/galio",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Giữ đủ mana cho R và W nếu nhiệm vụ là phản mở; không tiêu hết vào dọn wave.",
+        "ally": "Đừng mặc định Galio còn đủ mana cho cả R và W trước khi gọi mở.",
+        "enemy": "Nếu Galio ít mana thực tế, kiểm tra kỹ năng còn dùng được; không giả định hết công cụ phòng thủ."
+      }
+    },
+    {
+      "id": "review-73g-depth-braum-ally-leap",
+      "champion": "Braum",
+      "field": "mobility",
+      "statement": "Stand Behind Me leaps toward an ally and grants temporary defensive stats on arrival.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/braum",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Giữ một mục tiêu đồng minh hợp lệ làm đường vào hoặc lùi; không nhảy quá xa carry chỉ để mở.",
+        "ally": "Giữ vị trí để Braum có điểm tiếp cận nếu cần; không coi W là dash tự do.",
+        "enemy": "Nếu ép Braum xa đồng minh, kiểm tra đường W về trước khi chase."
+      }
+    },
+    {
+      "id": "review-73g-depth-braum-mana",
+      "champion": "Braum",
+      "field": "resource",
+      "statement": "Stand Behind Me, Unbreakable and Glacial Fissure have individual mana costs; the defensive sequence requires available mana for each cast.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/braum",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Dành mana cho W, E và R khi dự kiến bảo kê; kiểm tra thực tế trước khi nối chuỗi.",
+        "ally": "Không gọi Braum dùng cả chuỗi phản mở nếu chưa biết mana và hồi chiêu.",
+        "enemy": "Bào tài nguyên có thể giảm lựa chọn phản mở; không suy ra khiên đã hết chỉ vì Braum ít mana."
+      }
+    },
+    {
+      "id": "review-73g-depth-kogmaw-ooze",
+      "champion": "Kog'Maw",
+      "field": "crowdControl",
+      "statement": "Void Ooze damages enemies and leaves a slowing trail.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/kogmaw",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Giữ E tạo khoảng cách khi bị áp sát, không coi slow là khóa cứng.",
+        "ally": "Giữ công cụ peel nối với vùng slow nếu đối phương thực sự đi qua.",
+        "enemy": "Đổi góc khỏi vệt E khi tiếp cận; không mặc định slow chặn dash."
+      }
+    },
+    {
+      "id": "review-73g-depth-kogmaw-artillery",
+      "champion": "Kog'Maw",
+      "field": "resource",
+      "statement": "Repeated Living Artillery casts within a short window increase mana cost.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/kogmaw",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Không spam R trước mục tiêu lớn đến mức thiếu mana cho W và E; kiểm tra chi phí hiện tại.",
+        "ally": "Khi cần cấu rỉa, cân nhắc tài nguyên R của Kog; không ép spam trước giao tranh.",
+        "enemy": "Nếu Kog dùng nhiều R liên tiếp, xem mana thật trước khi ép; không suy ra hết W."
+      }
+    },
+    {
+      "id": "review-73g-depth-rammus-stance",
+      "champion": "Rammus",
+      "field": "resource",
+      "statement": "Defensive Ball Curl and Frenzying Taunt consume mana; activating the defensive stance cancels Powerball.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/rammus",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Chọn lúc đổi từ Q sang W và dành mana E khi định giữ mục tiêu; không mặc định vừa giữ Q vừa giữ W.",
+        "ally": "Chờ Rammus có đủ tài nguyên và đúng thế phòng thủ trước khi nối sát thương.",
+        "enemy": "Kiểm tra Rammus đã chuyển thế hay chưa; đừng coi mọi lần lao vào đều đang có W."
+      }
+    },
+    {
+      "id": "review-73g-depth-rammus-taunt",
+      "champion": "Rammus",
+      "field": "synergy",
+      "statement": "Frenzying Taunt forces an eligible target to attack Rammus for its control window.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/rammus",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Chọn mục tiêu E mà đồng đội có thể theo sát; không tự kéo mình khỏi tầm follow-up.",
+        "ally": "Chỉ nối sát thương khi mục tiêu thật sự bị taunt và nằm trong tầm; không coi E là áp chế.",
+        "enemy": "Giữ khoảng cách với tầm E; kiểm tra công cụ phản ứng phù hợp trước khi đánh Rammus."
+      }
+    },
+    {
+      "id": "review-73g-depth-ornn-stat-scaling",
+      "champion": "Ornn",
+      "field": "powerCurve",
+      "statement": "Living Forge amplifies bonus health and defensive stats, making eligible stat purchases contribute to his durability.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/ornn",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Đánh giá ngưỡng chống chịu theo đồ thực tế; không mặc định Ornn đã đủ tank chỉ vì cấp cao.",
+        "ally": "Chờ Ornn có ngưỡng trang bị phù hợp trước khi giao nhiệm vụ chịu sát thương chính.",
+        "enemy": "Kiểm tra đồ và nguồn sát thương phù hợp thay vì coi Ornn bất tử cuối trận."
+      }
+    },
+    {
+      "id": "review-73g-depth-ornn-terrain",
+      "champion": "Ornn",
+      "field": "counter",
+      "statement": "Searing Charge can produce a knock-up when colliding with terrain and can destroy enemy-created terrain.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/ornn",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Chọn góc E có địa hình thích hợp; không mặc định mọi tường đều đang tồn tại hoặc mọi mục tiêu sẽ bị hất.",
+        "ally": "Phối hợp theo điểm va địa hình thực tế, không dựa vào E như hất tung chắc chắn ngoài tường.",
+        "enemy": "Tránh đứng sát địa hình khi Ornn có góc E; kiểm tra riêng loại địa hình và hướng va."
+      }
+    },
+    {
+      "id": "review-73g-depth-ahri-essence-heal",
+      "champion": "Ahri",
+      "field": "durability",
+      "statement": "Essence Theft provides conditional healing after ability-hit stacks and qualifying champion essence consumption.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/ahri",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Xem stack và điều kiện hồi thực tế trước khi tái vào; không đổi máu dựa trên hồi phục chưa kích hoạt.",
+        "ally": "Đừng giả định Ahri sẽ hồi đủ để tiếp tục nếu chưa có mục tiêu hợp lệ.",
+        "enemy": "Tính cửa sổ hồi có điều kiện, không mặc định mỗi lần Ahri tung phép đều được hồi."
+      }
+    },
+    {
+      "id": "review-73g-depth-pyke-gray-health",
+      "champion": "Pyke",
+      "field": "durability",
+      "statement": "Gift of the Drowned Ones stores eligible champion damage for healing out of enemy vision and converts bonus health into attack damage.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/pyke",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Rút khỏi tầm nhìn để hồi phần máu tích hợp lệ; không coi đồ máu tăng máu tối đa như tanker khác.",
+        "ally": "Tạo đường rút cho Pyke hồi phục; không giao nhiệm vụ chịu sát thương kéo dài như tank thuần.",
+        "enemy": "Giữ tầm nhìn an toàn nếu muốn hạn chế hồi máu; không chase mù chỉ vì Pyke thấp máu."
+      }
+    },
+    {
+      "id": "review-73g-depth-pyke-phantom",
+      "champion": "Pyke",
+      "field": "mobility",
+      "statement": "Phantom Undertow dashes and leaves a phantom that returns after a delay, stunning enemies it hits.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/pyke",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Chừa đường E thoát hoặc góc phantom trúng; không mặc định dash đồng nghĩa stun ngay.",
+        "ally": "Nối khóa theo đường phantom thực tế, không lao trước khi mục tiêu bị choáng.",
+        "enemy": "Đổi vị trí khỏi đường phantom quay về; kiểm tra E trước khi đuổi."
+      }
+    },
+    {
+      "id": "review-73g-depth-pyke-hook-refund",
+      "champion": "Pyke",
+      "field": "resource",
+      "statement": "Overcharging Bone Skewer partially refunds cooldown and mana according to the ability description.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/pyke",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Nếu không có góc Q, cân nhắc hết nhịp charge thay vì ném mù; kiểm tra mana và hồi chiêu thật.",
+        "ally": "Không coi Pyke luôn có Q sẵn sau khi hủy charge; xác nhận trước khi bắt.",
+        "enemy": "Quan sát cách Q kết thúc để đánh giá cửa sổ, không mặc định hủy Q mất toàn bộ tài nguyên."
+      }
+    },
+    {
+      "id": "review-73g-depth-mf-strut",
+      "champion": "Miss Fortune",
+      "field": "mobility",
+      "statement": "Strut grants movement speed after avoiding damage; activation provides the movement bonus and a temporary attack-speed window.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/miss-fortune",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Tận dụng tốc chạy để đổi góc trước giao tranh; kiểm tra khi vừa nhận sát thương.",
+        "ally": "Giữ vùng an toàn cho Miss Fortune lấy lại nhịp di chuyển; không coi W là dash.",
+        "enemy": "Poke có thể ảnh hưởng tốc chạy thụ động; không mặc định W chủ động đã hết."
+      }
+    },
+    {
+      "id": "review-73g-depth-mf-rain",
+      "champion": "Miss Fortune",
+      "field": "crowdControl",
+      "statement": "Make it Rain applies magic damage and a slow within its area.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/miss-fortune",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Dùng E giữ góc R hoặc kite, không coi slow tự bảo đảm toàn bộ R trúng.",
+        "ally": "Nối CC cứng nếu mục tiêu vẫn trong vùng E; không coi E là root.",
+        "enemy": "Ra khỏi vùng E trước khi bị nối kỹ năng; không đánh đồng slow với stun."
+      }
+    },
+    {
+      "id": "review-73g-depth-gwen-snip-stacks",
+      "champion": "Gwen",
+      "field": "resource",
+      "statement": "Attack hits build temporary Snip Snip stacks; casting consumes them to add snips.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/gwen",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Kiểm tra stack Q trước nhịp đổi máu; không suy ra đủ stack chỉ vì đã vào giao tranh.",
+        "ally": "Đợi cửa sổ Q có stack và góc giữa nếu muốn nối sát thương.",
+        "enemy": "Xem stack Q thực tế trước khi trade; tránh tâm kéo nếu có thể."
+      }
+    },
+    {
+      "id": "review-73g-depth-gwen-thousand-heal",
+      "champion": "Gwen",
+      "field": "durability",
+      "statement": "Thousand Cuts adds max-health magic damage and provides capped conditional healing from champion damage.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/gwen",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Đánh giá hồi phục theo khả năng chạm tướng, không coi đối thủ nhiều máu là bảo đảm sống.",
+        "ally": "Tạo khoảng trống để Gwen đánh mục tiêu hợp lệ; không coi hồi máu là miễn burst.",
+        "enemy": "Giữ khoảng cách để hạn chế cửa sổ gây sát thương và hồi phục; kiểm tra giảm hồi máu thực tế."
+      }
+    },
+    {
+      "id": "review-73g-depth-gwen-needle-slow",
+      "champion": "Gwen",
+      "field": "crowdControl",
+      "statement": "Needlework slows enemies hit and has successive recasts.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/gwen",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Dùng R tạo nhịp giữ tầm, không coi slow là khóa cứng hoặc đủ mọi lần R.",
+        "ally": "Nối kỹ năng khi kim thực sự trúng và mục tiêu còn trong tầm.",
+        "enemy": "Đổi góc tránh các lần R còn lại; không mặc định lần đầu trượt thì hết nguy hiểm."
+      }
+    },
+    {
+      "id": "review-73g-depth-evelynn-allure",
+      "champion": "Evelynn",
+      "field": "crowdControl",
+      "statement": "Allure produces a slow on early consumption; sufficient preparation enables charm and magic-resistance reduction on champion targets.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/evelynn",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Phân biệt dùng W sớm để slow với chờ đủ điều kiện charm; không ép đợi nếu mất góc an toàn.",
+        "ally": "Chỉ nối sát thương khi W thật sự đã được kích hoạt đúng điều kiện.",
+        "enemy": "Khi thấy dấu W, đổi góc hoặc giữ đường rút trước lúc đủ điều kiện charm."
+      }
+    },
+    {
+      "id": "review-73g-depth-evelynn-caress",
+      "champion": "Evelynn",
+      "field": "durability",
+      "statement": "Last Caress briefly makes Evelynn untargetable, deals magic damage with a low-health bonus and relocates her backward.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/evelynn",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Giữ R cho nhịp kết thúc có đường lùi; không coi R là execute hay miễn sát thương toàn bộ.",
+        "ally": "Đọc điểm Evelynn lùi về sau R, không mặc định cô ấy còn ở điểm gây sát thương.",
+        "enemy": "Kiểm tra cửa sổ không thể chọn mục tiêu và điểm lùi; đừng dùng hết kỹ năng vào lúc đó."
+      }
+    },
+    {
+      "id": "review-73g-depth-camille-adaptive",
+      "champion": "Camille",
+      "field": "durability",
+      "statement": "Adaptive Defenses creates a damage-type-specific shield when attacking an enemy champion.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/camille",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Chọn nhịp đánh để tận dụng đúng loại khiên, không coi khiên bảo vệ mọi sát thương.",
+        "ally": "Phối hợp khi Camille có cửa sổ phòng thủ phù hợp; không giả định khiên đã sẵn.",
+        "enemy": "Phân biệt khiên vật lý và phép của Camille; kiểm tra mục tiêu kích hoạt và thời điểm."
+      }
+    },
+    {
+      "id": "review-73g-depth-nocturne-spell-shield",
+      "champion": "Nocturne",
+      "field": "durability",
+      "statement": "Shroud of Darkness briefly blocks the next eligible enemy ability and rewards a successful block with attack speed and a nearby slow.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/nocturne",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Giữ W cho kỹ năng nguy hiểm đủ điều kiện; không coi W là miễn toàn bộ CC.",
+        "ally": "Nối sát thương sau khi Nocturne có cửa sổ vào phù hợp, không giả định W còn.",
+        "enemy": "Câu hoặc chờ W nếu an toàn trước khóa chính; không coi mọi hiệu ứng đều bị chặn."
+      }
+    },
+    {
+      "id": "review-73g-depth-nocturne-vision",
+      "champion": "Nocturne",
+      "field": "macro",
+      "statement": "Paranoia first reduces enemy vision and can then be recast for an unstoppable launch toward an enemy champion.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/nocturne",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Tách nhịp cắt tầm nhìn với nhịp lao vào; chỉ recast nếu có thông tin và đồng đội theo kịp.",
+        "ally": "Khi R tối bản đồ, giữ góc hỗ trợ thay vì mặc định Nocturne đã lao.",
+        "enemy": "Khi mất tầm nhìn, giữ đội hình và đường rút; không suy ra mục tiêu của lần R thứ hai."
+      }
+    },
+    {
+      "id": "review-73g-depth-jinx-rocket-mana",
+      "champion": "Jinx",
+      "field": "resource",
+      "statement": "Fishbones attacks consume mana in return for increased range and area damage; Pow-Pow builds attack speed.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/jinx",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Đổi súng theo tầm và mana thật; tránh tiêu hết mana rocket trước mục tiêu.",
+        "ally": "Giữ khoảng cách phù hợp với súng Jinx đang dùng, không giả định đủ mana.",
+        "enemy": "Kiểm tra dạng súng và tài nguyên thật trước khi ép; không mặc định hết mana thì hết sát thương."
+      }
+    },
+    {
+      "id": "review-73g-depth-jinx-chompers",
+      "champion": "Jinx",
+      "field": "crowdControl",
+      "statement": "Flame Chompers arm after a delay and root champions that trigger them, with a documented dash-interruption effect.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c depth batch E; scoped source description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/jinx",
+        "kind": "secondary-provider",
+        "access": "7.3g-labelled guide ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of the named ability; conditional strategic advice; not native combat execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual HP, mana, cooldown, position and outcome unknown. No whole-field promotion or rank effect.",
+      "decisionAdvice": {
+        "own": "Đặt E sớm ở góc lối vào khi cần tự bảo vệ; không coi bẫy chưa kích hoạt là vùng khóa chắc chắn.",
+        "ally": "Giữ địch tại góc bẫy đã kích hoạt nếu đủ tầm; không ép chase qua vùng khác.",
+        "enemy": "Kiểm tra bẫy đã lên hay chưa, tránh đường bẫy; không suy rộng sang mọi dạng đổi vị trí."
+      }
     }
   ]
 }
