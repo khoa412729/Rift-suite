@@ -140,7 +140,9 @@ jobs:
         run: |
           git show 79e2119dcfa37142af80b4efb77ec87faccb0173:v1c/research/claims.json > /tmp/v1c-depth-e-claims.json
           git show 79e2119dcfa37142af80b4efb77ec87faccb0173:v1c/research/interaction_rules.json > /tmp/v1c-depth-e-rules.json
-          python v1c/qa_depth_specialist.py /tmp/v1c-verified-debt-consolidation.html Rift_Strategist_v1c_internal.html /tmp/v1c-depth-e-claims.json /tmp/v1c-depth-e-rules.json
+          git show 9ef3f1afd780fcad18b86d64a5ade87745f71d89:v1c/research/claims.json > /tmp/v1c-depth-f-claims.json
+          git show 9ef3f1afd780fcad18b86d64a5ade87745f71d89:v1c/research/interaction_rules.json > /tmp/v1c-depth-f-rules.json
+          python v1c/qa_depth_specialist.py /tmp/v1c-verified-debt-consolidation.html Rift_Strategist_v1c_internal.html /tmp/v1c-depth-e-claims.json /tmp/v1c-depth-e-rules.json /tmp/v1c-depth-f-claims.json /tmp/v1c-depth-f-rules.json
       - name: Independent editorial decision quality audit (report, not release acceptance)
         if: success() || failure()
         run: |

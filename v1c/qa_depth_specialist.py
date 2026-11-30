@@ -21,13 +21,18 @@ with sync_playwright() as w:
     pre=a.evaluate('RESEARCH1C');post=p.evaluate('RESEARCH1C')
     prior=pre['claims'];newclaims=post['claims'][len(prior):]
     ck(len(prior)==161 and post['claims'][:161]==prior,'historical claims exact')
-    ck(len(newclaims)==65 and len({(x['champion'],x['field']) for x in newclaims})==65,'cumulative unique scoped fields')
+    ck(len(newclaims)==118 and len({(x['champion'],x['field']) for x in newclaims})==118,'cumulative unique scoped fields')
     verified=json.loads(Path(sys.argv[3]).read_text())['claims']
     verified_rules=json.loads(Path(sys.argv[4]).read_text())['contextRules']
     ck(len(verified)==187 and post['claims'][:187]==verified,'verified batch E exact prefix')
-    ck(len(post['claims'][187:])==39,'batch F append count')
+    ck(len(post['claims'][187:226])==39,'batch F append count')
+    verified_f=json.loads(Path(sys.argv[5]).read_text())['claims']
+    verified_f_rules=json.loads(Path(sys.argv[6]).read_text())['contextRules']
+    ck(len(verified_f)==226 and post['claims'][:226]==verified_f,'verified batch F exact prefix')
+    ck(len(post['claims'][226:])==53,'batch G append count')
+    ck(len(verified_f_rules['specialists'])==8 and post['contextRules']['specialists'][:8]==verified_f_rules['specialists'],'verified specialist F exact prefix')
     ck(len(verified_rules['specialists'])==4 and post['contextRules']['specialists'][:4]==verified_rules['specialists'],'previous specialist rules exact prefix')
-    ck(len(post['contextRules']['specialists'])==8,'cumulative specialist count')
+    ck(len(post['contextRules']['specialists'])==12,'cumulative specialist count')
     for key in ('ontology','rules','reviewedPairs','mechanismPairs'):
         ck(pre[key]==post[key],key+' unchanged')
     ck({k:v for k,v in post['contextRules'].items() if k!='specialists'}==pre['contextRules'],'previous contextual rules exact')
@@ -38,7 +43,7 @@ with sync_playwright() as w:
         ck(cur['level']=='E0' and cur['claims']==base['claims']+[x],'scoped review not baseline promotion '+x['id'])
     old_missing=sum(v['level']=='E0' and not any(x['level']=='E3' for x in v['claims']) for n in oldprofiles.values() for v in n['fields'].values())
     new_missing=sum(v['level']=='E0' and not any(x['level']=='E3' for x in v['claims']) for n in profiles.values() for v in n['fields'].values())
-    ck(old_missing==749 and new_missing==684,'cumulative actual gaps addressed, not field-wide verified')
+    ck(old_missing==749 and new_missing==631,'cumulative actual gaps addressed, not field-wide verified')
     for n,profile in profiles.items():
         for f,cell in profile['fields'].items():
             ck({k:v for k,v in cell.items() if k!='claims'}=={k:v for k,v in oldprofiles[n]['fields'][f].items() if k!='claims'},n+' '+f+' baseline exact')
@@ -71,7 +76,7 @@ with sync_playwright() as w:
             p.evaluate("t=>{S.tab=t;render()}",tab);el=p.locator('[data-context-windows1c]')
             ck(el.count()==1 and all(x['text'] in el.text_content() for x in result['rows']),side+' '+tab+' both trade-offs retained')
     # Current legal selected examples: independent real contexts, not synthetic combat outcomes.
-    fixtures=[('Master Yi',1,{0:'Nasus',1:'Rammus'},{'1c-context-specialist-yi-wither','1c-context-specialist-yi-hit-cycle'}),('Renekton',0,{0:'Sett'},{'1c-context-specialist-renekton-shield'}),('Graves',1,{0:'Fiora'},{'1c-context-specialist-graves-armor'})]
+    fixtures=[('Master Yi',1,{0:'Nasus',1:'Rammus'},{'1c-context-specialist-yi-wither','1c-context-specialist-yi-hit-cycle'}),('Renekton',0,{0:'Sett'},{'1c-context-specialist-renekton-shield'}),('Graves',1,{0:'Fiora'},{'1c-context-specialist-graves-armor'}),('Varus',3,{0:'Jax'},{'1c-context-specialist-varus-cycle'}),('Xayah',3,{0:'Camille'},{'1c-context-specialist-xayah-dive'}),('Thresh',4,{0:'Poppy'},{'1c-context-specialist-thresh-lantern'}),('Vayne',3,{1:'Nocturne'},{'1c-context-specialist-vayne-wall'})]
     for side in ('B','R'):
         other='R' if side=='B' else 'B'
         for n,r,enemies,expected in fixtures:
@@ -86,6 +91,6 @@ with sync_playwright() as w:
                 ck(el.count()==1 and all(z['text'] in el.text_content() for z in result['rows']),side+' '+n+' '+tab+' all scoped trade-offs')
     ck(not errors and not requests,'offline no page errors')
     browser.close()
-report={'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'checks':len(checks),'newScopedClaims':len(newclaims),'batchFClaims':len(newclaims)-26,'remainingNoBaselineOrReview':new_missing,'specialistTemplates':len(post['contextRules']['specialists']),'scope':'Scoped source review and qualitative decision support; no numeric calibration or live combat certification.','pageErrors':errors,'httpRequests':requests}
+report={'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'checks':len(checks),'newScopedClaims':len(newclaims),'batchFClaims':39,'batchGClaims':len(newclaims)-65,'remainingNoBaselineOrReview':new_missing,'specialistTemplates':len(post['contextRules']['specialists']),'scope':'Scoped source review and qualitative decision support; no numeric calibration or live combat certification.','pageErrors':errors,'httpRequests':requests}
 Path('/tmp/depth-specialist.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(report,ensure_ascii=False))

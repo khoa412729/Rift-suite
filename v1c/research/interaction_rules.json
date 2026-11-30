@@ -4412,6 +4412,46 @@
           "review-73g-sett-survival"
         ],
         "text": "Giáp tích từ Quickdraw giúp Graves trước nguồn vật lý phù hợp, không trực tiếp giảm sát thương chuẩn của {enemy}. Không coi đủ stack hoặc mọi thành phần sát thương của đối thủ đều là chuẩn."
+      },
+      {
+        "id": "1c-context-specialist-varus-cycle",
+        "own": "review-73g-depth-g-varus-blight-refund",
+        "enemy": [
+          "review-73g-jax-delivery",
+          "review-73g-shen-delivery",
+          "review-73g-nilah-field-durability",
+          "review-73g-teemo-field-damage"
+        ],
+        "text": "Varus cần tách nhịp tích Blight và kích nổ trên mục tiêu hợp lệ trước {enemy}. Đòn đánh bị từ chối có thể làm điều kiện tích stack chưa đạt; không xác nhận số stack, hoàn hồi chiêu hoặc kết quả từng hiệu ứng on-hit."
+      },
+      {
+        "id": "1c-context-specialist-xayah-dive",
+        "own": "review-73g-depth-g-xayah-featherstorm",
+        "enemy": [
+          "review-73g-camille-field-crowdcontrol",
+          "review-73g-nocturne-access",
+          "review-73g-irelia-field-mobility"
+        ],
+        "text": "Xayah có cửa sổ không thể bị chọn từ R khi đối mặt {enemy}. Kiểm tra thời điểm, điểm kết thúc và công cụ còn lại; không coi untargetable là bất tử hay chắc chắn vô hiệu mọi lần áp sát."
+      },
+      {
+        "id": "1c-context-specialist-thresh-lantern",
+        "own": "review-73g-depth-g-thresh-lantern",
+        "enemy": [
+          "review-73g-poppy-access",
+          "review-73g-taliyah-field-crowdcontrol"
+        ],
+        "text": "Đèn Thresh cần đồng minh chủ động sử dụng và di chuyển tới Thresh. Trước {enemy}, xem điểm đến và nguy cơ vùng chống cơ động; chưa xác minh chính xác tương tác riêng của đèn với từng hiệu ứng, không cam kết đèn vượt vùng."
+      },
+      {
+        "id": "1c-context-specialist-vayne-wall",
+        "own": "review-73g-depth-g-vayne-condemn",
+        "enemy": [
+          "review-73g-camille-field-crowdcontrol",
+          "review-73g-nocturne-access",
+          "review-73g-irelia-field-mobility"
+        ],
+        "text": "Vayne có thể dùng Condemn để đổi khoảng cách trước {enemy}; chỉ xét stun nếu mục tiêu va tường đủ điều kiện. Không coi E chắc chắn ngắt kỹ năng đang diễn ra, chống unstoppable hoặc bảo đảm thoát."
       }
     ]
   }
