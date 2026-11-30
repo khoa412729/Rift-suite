@@ -1,0 +1,3 @@
+# Calibration diagnostics
+
+A plan binds a full reviewed observation group (IDs, measurement, conditions, client build) to a replayable scenario, declared engine commit, input/result hashes, numeric summary metric and absolute tolerance with rationale. Unit matching is enforced. The comparator checks every observed value, not just the average. A match is diagnostic only: it does not authenticate the recording or reviewer, prove the declared engine revision, verify that the scenario faithfully represents the conditions, validate the tolerance, or cover the whole measurement grid. Sequence and detailed stat/cooldown trace calibration are not yet supported. No automatic release or client verification. Empty plans and ledgers are intentional until actual data arrives.

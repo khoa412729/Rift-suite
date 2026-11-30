@@ -1,6 +1,6 @@
 # Yi Lab — Master Yi Digital Twin
 
-Wild Rift Ranked 7.3g inherited baseline. Separate repository; no changes to Rift projects. Current checkpoint M1.7a consolidated scenario replay, partial: inventory, Yi core event model, combat and defensive scenario adapter. Not a verified game simulator.
+Wild Rift Ranked 7.3g inherited baseline. Separate repository; no changes to Rift projects. Current checkpoint M1.7b replay and calibration diagnostics, partial: inventory, Yi core event model, combat and defensive scenario adapter. Not a verified game simulator.
 
 Run with Python 3.11+: `python -m unittest discover -s tests -v`, `python -m yilab summary`, or `python -m yilab export --out interactions.jsonl`. No external dependencies. APIs: `from yilab.mechanics import YiState`, `from yilab.combat import Combat, Target, Policy, Proc, Damage, Modifiers`. Every generated interaction is a research candidate, not proof of interaction or legal loadout.
 
@@ -17,3 +17,5 @@ M1.5: source-linked formula helpers in `yilab.profile`; validate client submissi
 Client review records: `python -m yilab.client_review quality/client_observations.json quality/client_reviews.json --attachments quality`. Review metadata is not proof of human identity or authenticity; strict gate remains blocked.
 
 Scenario runner: `python -m yilab.scenario examples/core_combo.json`. Explicit profiles legacy/documented/extended (extended includes documented mechanics). JSON input and output hashes identify replayable scenarios; no live-game accuracy claim. Low-level mutable API remains for compatibility, not the recommended integration surface.
+
+Calibration: `python -m yilab.calibration quality/calibration_plans.json`. Replays scenarios for reviewed numeric groups, checks hashes and reports per-sample errors. Empty plans intentional; no client evidence or automatic certification.
