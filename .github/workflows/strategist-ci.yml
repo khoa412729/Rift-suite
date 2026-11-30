@@ -129,6 +129,11 @@ jobs:
         run: |
           git show 62fcb3ddc3dabef178f806c040bbeb42198c7010:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-superbatch.html
           python v1c/qa_superbatch.py /tmp/v1c-pre-superbatch.html Rift_Strategist_v1c_internal.html
+      - name: Debt consolidation exact parity and uncertainty
+        if: success() || failure()
+        run: |
+          git show 1f4f1160e3ba3613726fd783ce790aa3de77e72c:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-debt-consolidation.html
+          python v1c/qa_debt_consolidation.py /tmp/v1c-pre-debt-consolidation.html Rift_Strategist_v1c_internal.html
       - name: Independent editorial decision quality audit (report, not release acceptance)
         if: success() || failure()
         run: |
@@ -188,6 +193,7 @@ jobs:
             /tmp/decision-quality-holdout.json
             /tmp/decision-quality-debt-diagnostics.json
             /tmp/superbatch.json
+            /tmp/debt-consolidation.json
             /tmp/historical-reconciliation.json
             /tmp/integrity.json
             /tmp/uncertainty.json

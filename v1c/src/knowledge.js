@@ -4,6 +4,9 @@ const INTELLIGENCE1C = (()=>{
  const cell=(value,source,limits='',level='E1')=>({level:value===null?'E0':level,value,source:value===null?[]:source,patch,limits});
  const tag=(n,ks)=>ks.filter(k=>has(k,n));
  const positive=(n,ks)=>{const t=tag(n,ks);return t.length?t:null;};
+ // Build the field index once; preserve source order and empty cells without rescanning the ledger.
+ const fieldClaims=new Map();
+ for(const x of RESEARCH1C.claims){const key=x.champion+'|'+x.field;if(!fieldClaims.has(key))fieldClaims.set(key,[]);fieldClaims.get(key).push(x);}
  const profiles=Object.fromEntries(NAMES.map(n=>{
   const r=roles(n),p=profile115(n),id=identity9(n),th=THREAT7[n],ab=FOUNDATION.abilities[n]||[],knownRules=RULE115.filter(x=>!x.x.has(n)&&(x.p.has(n)||x.t.has(n))),exact=EVIDENCE113.rows.filter(x=>x.a===n||x.b===n),sources=[...new Set([...exact.flatMap(x=>x.sources),...knownRules.flatMap(x=>x.providerSources?.[n]||x.basis)])];
   const relation=side=>{const g=knownRules.filter(x=>x.side===side).map(x=>x.id),e=exact.filter(x=>(x.kind==='synergy'?'ally':'enemy')===side).map(x=>x.id);return g.length||e.length?{rules:g,exact:e}:null;};
@@ -24,7 +27,7 @@ const INTELLIGENCE1C = (()=>{
    build:cell(r.map(x=>({role:x,archetype:arch(n,x),variants:Object.keys(variants(n,x)),roleCore:ROLE_CORE[n+':'+x]||null})),['ROLE_CORE','variants','arch'],'Authored templates, not empirical optimization.'),
    failureModes:cell({dependency:p.dependency,against:p.against,threat:th?.[1]||null},['KN115.patterns','THREAT7'],'Conditional tactical guidance.'),
    evidence:cell({exact:exact.map(x=>x.id),ruleSources:sources},['EVIDENCE113','KN115.sources'],'Prior review ledger; current patch execution untested.')
-  };for(const key of fields)f[key].claims=RESEARCH1C.claims.filter(x=>x.champion===n&&x.field===key);return [n,{champion:n,signals:tag(n,Object.keys(TAG)),fields:f}];
+  };for(const key of fields)f[key].claims=[...(fieldClaims.get(n+'|'+key)||[])];return [n,{champion:n,signals:tag(n,Object.keys(TAG)),fields:f}];
  }));
  const rules=RESEARCH1C.rules;
  const signal=(n,k)=>profiles[n]?.signals.includes(k)||false;
@@ -254,18 +257,36 @@ function synthesisText1c(s){return ['ƯU TIÊN TRƯỚC GIAO TRANH · '+s.scope,
 function synthesisUI1c(s){const group=g=>'<div class="rule"><b>'+H(g.label)+'</b><p>'+H(g.action)+'</p><small>'+H('Kiểm tra: '+g.checks.map(x=>x.label).join('; '))+'</small>'+g.checks.filter(x=>x.id.startsWith('1c-pair-')||x.id.startsWith('1c-mech-')).map(x=>'<p class="caption">'+H(x.text)+'</p>').join('')+(g.sources.length?'<p class="caption">'+g.sources.map((url,i)=>'<a href="'+H(url)+'" target="_blank" rel="noopener noreferrer">Nguồn '+(i+1)+'</a>').join(' · ')+'</p>':'')+'</div>';return '<div class="strategic115" data-synthesis1c><p class="gold"><b>Ưu tiên trước giao tranh</b></p><p>'+H(s.setup)+'</p>'+s.primary.map(group).join('')+(s.additional.length?'<details><summary>Điều kiện còn lại ('+s.additional.length+') · không bỏ qua</summary>'+s.additional.map(group).join('')+'</details>':'')+'<p class="warning"><b>Nếu chưa đạt:</b> '+H(s.fallback)+'</p><small>'+H(s.note)+'</small></div>';}
 
 // Scoped reviewed field guidance is distinct from active interaction windows and ranking evidence.
-function reviewedFieldNotes1c(c){const own=c.n,allies=(c.allyNames||c.a||[]).filter(Boolean),enemies=(c.enemyNames||c.e||[]).filter(Boolean);if(!INTELLIGENCE1C.profiles[own])return [];const a=new Set(allies),e=new Set(enemies);return RESEARCH1C.claims.filter(x=>x.decisionAdvice&&x.level==='E3').flatMap(x=>{const n=x.champion,side=n===own?'own':a.has(n)&&!e.has(n)?'ally':e.has(n)&&!a.has(n)?'enemy':null;return side?[{id:x.id,champion:n,field:x.field,side,text:x.decisionAdvice[side],sourceUrl:x.source.url,inputLevel:'E3',evidenceLevel:'E2',readiness:'unknown',rankEffect:'none'}]:[];});}
+function reviewedFieldNotes1c(c){const own=c.n,allies=(c.allyNames||c.a||[]).filter(Boolean),enemies=(c.enemyNames||c.e||[]).filter(Boolean);if(!INTELLIGENCE1C.profiles[own]||enemies.includes(own))return [];const a=new Set(allies),e=new Set(enemies);return RESEARCH1C.claims.filter(x=>x.decisionAdvice&&x.level==='E3').flatMap(x=>{const n=x.champion,side=n===own?'own':a.has(n)&&!e.has(n)?'ally':e.has(n)&&!a.has(n)?'enemy':null;return side?[{id:x.id,champion:n,field:x.field,side,text:x.decisionAdvice[side],sourceUrl:x.source.url,inputLevel:'E3',evidenceLevel:'E2',readiness:'unknown',rankEffect:'none'}]:[];});}
 function reviewedFieldUI1c(c){const rows=reviewedFieldNotes1c(c);return rows.length?'<details data-reviewed-field1c><summary>Lưu ý cơ chế đã đối chiếu · '+rows.length+'</summary>'+rows.map(x=>'<p class="caption"><b>'+H(x.champion+' · '+({own:'Bản thân',ally:'Đồng minh',enemy:'Đối thủ'}[x.side]))+'</b> · '+H(x.text)+' · <a href="'+H(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Nguồn</a></p>').join('')+'<small>Điều kiện cần kiểm tra; không xác nhận trạng thái trận hoặc thay đổi điểm pick.</small></details>':'';}
+function candidateFieldUI1c(n){
+ const rows=reviewedFieldNotes1c({n,allyNames:[],enemyNames:[]});
+ return rows.length?'<div data-candidate-field1c><small>Điều kiện cơ chế riêng của lựa chọn (không cộng điểm xếp hạng)</small>'+rows.map(x=>'<p class="caption">'+H(x.text)+' · <a href="'+H(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Nguồn</a></p>').join('')+'</div>':'';
+}
 function reviewedFieldText1c(c){const rows=reviewedFieldNotes1c(c);return rows.length?'LƯU Ý CƠ CHẾ ĐÃ ĐỐI CHIẾU: '+rows.map(x=>x.champion+' · '+({own:'Bản thân',ally:'Đồng minh',enemy:'Đối thủ'}[x.side])+': '+x.text+' ['+x.sourceUrl+']').join(' | '):'';}
 
 /* Scoped pre-game loadout and multi-champion checks. Never assume purchase, selection or readiness. */
 const CONTEXT_CLAIMS1c=new Map(RESEARCH1C.claims.map(x=>[x.id,x]));
+// Index authored claim-list identities once; retain original ordering across known champions.
+const CONTEXT_LIST_INDEX1c=new Map();
+if(RESEARCH1C.contextRules){
+ const spec=RESEARCH1C.contextRules;
+ for(const ids of [...spec.loadout.map(x=>x.claims),...spec.multi.flatMap(x=>[x.own,x.ally,x.enemy])]){
+  const byName=new Map();ids.forEach((id,i)=>{const x=CONTEXT_CLAIMS1c.get(id);if(!x)return;if(!byName.has(x.champion))byName.set(x.champion,[]);byName.get(x.champion).push({x,i});});
+  CONTEXT_LIST_INDEX1c.set(ids,byName);
+ }
+}
+function contextClaimMatch1c(ids,known){
+ const index=CONTEXT_LIST_INDEX1c.get(ids);
+ if(!index)return ids.map(id=>CONTEXT_CLAIMS1c.get(id)).filter(x=>x&&known.has(x.champion));
+ return [...known].flatMap(n=>index.get(n)||[]).sort((a,b)=>a.i-b.i).map(z=>z.x);
+}
 function contextWindows1c(c,b){
  const spec=RESEARCH1C.contextRules;if(!spec||!c||!b||!INTELLIGENCE1C.profiles[c.n])return [];
  const own=c.n,a=new Set((c.allyNames||c.a||[]).filter(n=>n!==own&&INTELLIGENCE1C.profiles[n])),e=new Set((c.enemyNames||c.e||[]).filter(n=>n!==own&&INTELLIGENCE1C.profiles[n]));
  if((c.enemyNames||c.e||[]).includes(own))return [];
  for(const n of [...a])if(e.has(n)){a.delete(n);e.delete(n);}
- const eligible={own:new Set([own]),ally:a,enemy:e},match=(ids,side)=>ids.map(id=>CONTEXT_CLAIMS1c.get(id)).filter(x=>x&&eligible[side].has(x.champion));
+ const eligible={own:new Set([own]),ally:a,enemy:e},match=(ids,side)=>contextClaimMatch1c(ids,eligible[side]);
  const spells=new Set(String(b.spell||'').split(/[+/]/).map(x=>x.trim())),items=new Set(b.items||[]),runes=new Set([b.rune,...(b.minor||[])]),out=[];
  const fmt=(s,vals)=>s.replace(/\{(\w+)\}/g,(_,k)=>vals[k]);
  const links=rows=>[...new Set(rows.map(x=>x.source.url))];

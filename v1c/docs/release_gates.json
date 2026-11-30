@@ -17,7 +17,7 @@
     {
       "id": "architecture",
       "status": "PARTIAL",
-      "evidence": "Six superseded bodies and ten wrapper assignments consolidated across checkpoints 02/06/07. Current run 46349627107: 49 exact decision contexts, 100 assertions; 104 runtime lifecycle assertions. Static scan found no direct named-function reassignment matching the scanned patterns; seven first-time initialization assignments remain. This is not a full reachability or dependency audit. Gate PARTIAL. Checkpoint 15 run 46381348917: removed redundant plan adjustment and repeated solver/context/mission work; 781/781 exact parity and integrity controls, 129 of 146 named functions observed, 17 not proven dead. Remaining architecture PARTIAL."
+      "evidence": "Six superseded bodies and ten wrapper assignments consolidated across checkpoints 02/06/07. Current run 46349627107: 49 exact decision contexts, 100 assertions; 104 runtime lifecycle assertions. Static scan found no direct named-function reassignment matching the scanned patterns; seven first-time initialization assignments remain. This is not a full reachability or dependency audit. Gate PARTIAL. Checkpoint 15 run 46381348917: removed redundant plan adjustment and repeated solver/context/mission work; 781/781 exact parity and integrity controls, 129 of 146 named functions observed, 17 not proven dead. Remaining architecture PARTIAL. Candidate indexes startup field claims and context claim lists; no persistent state cache. Exact previous-output QA pending."
     },
     {
       "id": "roster-audit",
@@ -27,17 +27,17 @@
     {
       "id": "evidence",
       "status": "PARTIAL",
-      "evidence": "17 inherited E1 and 29 source-reviewed E3 ability records retained. No new ability claims in checkpoint 12; no native execution or full roster review. Run 46361759410 passed. Batch A run 46396938698: 41 scoped E3 claims across 40 champions, 139 controls PASS; 782 cells lack baseline and scoped review. Batch B adds 24 claims pending CI; no field-wide promotion. Batch B run 46400175416: 65 scoped E3 claims across 64 champions; 547 controls PASS; 772 cells lack baseline and scoped review. Batch C adds 36 claims pending CI; no field-wide promotion. Batch C 46402567890 failed the roster QA fixture, other steps passed; fixed neutral fixture in D. Batch D adds 43 scoped claims, candidate covers all 143 champions at least once, pending CI. No field-wide promotion. Batch D run 46403500962 PASS: 143/143 champions with at least one scoped E3 claim, 144 claims, 2011 checks, 749 uncovered cells. Depth remains open. Cumulative roster QA generalized for multiple notes; frozen 161 claim parity and synthetic multiple-note control; pending CI."
+      "evidence": "17 inherited E1 and 29 source-reviewed E3 ability records retained. No new ability claims in checkpoint 12; no native execution or full roster review. Run 46361759410 passed. Batch A run 46396938698: 41 scoped E3 claims across 40 champions, 139 controls PASS; 782 cells lack baseline and scoped review. Batch B adds 24 claims pending CI; no field-wide promotion. Batch B run 46400175416: 65 scoped E3 claims across 64 champions; 547 controls PASS; 772 cells lack baseline and scoped review. Batch C adds 36 claims pending CI; no field-wide promotion. Batch C 46402567890 failed the roster QA fixture, other steps passed; fixed neutral fixture in D. Batch D adds 43 scoped claims, candidate covers all 143 champions at least once, pending CI. No field-wide promotion. Batch D run 46403500962 PASS: 143/143 champions with at least one scoped E3 claim, 144 claims, 2011 checks, 749 uncovered cells. Depth remains open. Cumulative roster QA generalized for multiple notes; frozen 161 claim parity and synthetic multiple-note control; pending CI. Verified cumulative 2357 roster controls on run 46443801453; 749 missing cells unchanged."
     },
     {
       "id": "interaction-intelligence",
       "status": "PARTIAL",
-      "evidence": "Run 46365930918: prior 40612 pair contexts, 85 access, 103 delivery, 127 survival, 148 power and 115 synthesis controls. Inherited multi-lock explicit control grouping with separate provenance and conditional priority. No empirical calibration. Checkpoint 21 run 46393906365: full CI PASS, H11/H18 resolved, 20 assignment cases / 82 controls; remaining ranking hypotheses H02/H04/H05 open. 22 new two-claim pair rules awaiting CI; no empirical calibration. Batch A run 46405309133 PASS: 22 pairs, 536 controls, 40612 contexts, 44 directed activations. Batch B adds 100 pairs pending CI. Batch B run 46406289441 PASS: 122 pairs, 2948 controls. Mechanism Engine compiles 153 additional conditional pairs from 32 capability groups and 22 templates, pending CI. Engine run 46407972169 failed role-order audit; 20 order differences, zero membership differences in independent source reconstruction. Engine 2 corrects catalog order and adds 136 rules, pending CI. Engine 2 46409708645 failed wrong-side test, not a confirmed runtime error; corrected expected opposite-side membership. Multi-mechanism engine preserves 411 relationships, adds 3 masked conditions, 131 same-relation suppression entries audited, sparse index and full QA pending. Run 46426114553 SUCCESS: 414 rules, 828 activations, 40612 contexts, 11958 checks; artifact 0007e6be03b5761e40164d3fd68caf8f5a007161cff2fade7d03772d9b60353d. Static audit: 122 explicit identity matches, 5 exact typed overrides, 4 conditional variants open. Compiler hardening and new QA pending CI; no gate promotion. Run 46428632627 SUCCESS on 487bd5d; canonical SHA unchanged; semantic audit checkpoint verified, four conditional variants remain open. Four existing winner advice supplements implemented; CI pending; no new rules or gate promotion. P0 runtime CI PASS 46431282247; 12090 checks; P1 research queue is not admitted coverage. P1 first admission 32 conditional rules pending CI; 68 intake questions remain open. P1 second admission 21 conditional rules pending CI; 47 intake questions remain open. Super Batch champion workstream 120 new paired rules, full CI pending. Super Batch adds 21 planned loadout templates and four multi-champion templates, CI pending."
+      "evidence": "Run 46365930918: prior 40612 pair contexts, 85 access, 103 delivery, 127 survival, 148 power and 115 synthesis controls. Inherited multi-lock explicit control grouping with separate provenance and conditional priority. No empirical calibration. Checkpoint 21 run 46393906365: full CI PASS, H11/H18 resolved, 20 assignment cases / 82 controls; remaining ranking hypotheses H02/H04/H05 open. 22 new two-claim pair rules awaiting CI; no empirical calibration. Batch A run 46405309133 PASS: 22 pairs, 536 controls, 40612 contexts, 44 directed activations. Batch B adds 100 pairs pending CI. Batch B run 46406289441 PASS: 122 pairs, 2948 controls. Mechanism Engine compiles 153 additional conditional pairs from 32 capability groups and 22 templates, pending CI. Engine run 46407972169 failed role-order audit; 20 order differences, zero membership differences in independent source reconstruction. Engine 2 corrects catalog order and adds 136 rules, pending CI. Engine 2 46409708645 failed wrong-side test, not a confirmed runtime error; corrected expected opposite-side membership. Multi-mechanism engine preserves 411 relationships, adds 3 masked conditions, 131 same-relation suppression entries audited, sparse index and full QA pending. Run 46426114553 SUCCESS: 414 rules, 828 activations, 40612 contexts, 11958 checks; artifact 0007e6be03b5761e40164d3fd68caf8f5a007161cff2fade7d03772d9b60353d. Static audit: 122 explicit identity matches, 5 exact typed overrides, 4 conditional variants open. Compiler hardening and new QA pending CI; no gate promotion. Run 46428632627 SUCCESS on 487bd5d; canonical SHA unchanged; semantic audit checkpoint verified, four conditional variants remain open. Four existing winner advice supplements implemented; CI pending; no new rules or gate promotion. P0 runtime CI PASS 46431282247; 12090 checks; P1 research queue is not admitted coverage. P1 first admission 32 conditional rules pending CI; 68 intake questions remain open. P1 second admission 21 conditional rules pending CI; 47 intake questions remain open. Super Batch champion workstream 120 new paired rules, full CI pending. Super Batch adds 21 planned loadout templates and four multi-champion templates, CI pending. Verified 46443801453: 587 rules, 17191 checks, 1174 directed activations and 459 context checks PASS."
     },
     {
       "id": "decision-consistency",
       "status": "PARTIAL",
-      "evidence": "Run 46388571569: 73 assignment assertions, 24/24 unchanged editorial hypotheses and prior synthesis suites pass. Gragas flex downgraded from primary to conditional both sides, reliable Nautilus alternative preserved; Jarvan tank/bruiser and Yi identity preserved. Shared UI/export conditions and macro fallback verified. Broader legacy conflict and independent human/outcome review open. Checkpoint 18 full CI and 47 decision-context controls PASS; checkpoint 19 not yet accepted. Checkpoint 19 run 46391121504: 14 team assignment scenarios, 58 controls PASS; remaining independent strategic validation open. Checkpoint 21 run 46393906365: full CI PASS, H11/H18 resolved, 20 assignment cases / 82 controls; remaining ranking hypotheses H02/H04/H05 open. Eight single-slot diagnostic cases added without changing original hypotheses or ranking; pending CI."
+      "evidence": "Run 46388571569: 73 assignment assertions, 24/24 unchanged editorial hypotheses and prior synthesis suites pass. Gragas flex downgraded from primary to conditional both sides, reliable Nautilus alternative preserved; Jarvan tank/bruiser and Yi identity preserved. Shared UI/export conditions and macro fallback verified. Broader legacy conflict and independent human/outcome review open. Checkpoint 18 full CI and 47 decision-context controls PASS; checkpoint 19 not yet accepted. Checkpoint 19 run 46391121504: 14 team assignment scenarios, 58 controls PASS; remaining independent strategic validation open. Checkpoint 21 run 46393906365: full CI PASS, H11/H18 resolved, 20 assignment cases / 82 controls; remaining ranking hypotheses H02/H04/H05 open. Eight single-slot diagnostic cases added without changing original hypotheses or ranking; pending CI. Eight single-slot diagnostics verified; original 39/42 editorial hypotheses remain. Candidate source-backed own-mechanic disclosure implemented; pending exact ranking and UI QA."
     },
     {
       "id": "build-legality",
@@ -47,7 +47,7 @@
     {
       "id": "uncertainty",
       "status": "PARTIAL",
-      "evidence": "Run 46388571569: all feasible ally role projections must qualify for primary engagement; mixed projections conditional, explicit role/build check and safe macro fallback. 14 named cases, 73 assertions, two intentional changes, actual own build determines eligibility, existing threat results preserved on named cases. Checkpoint 16 exact role-local comparator passes on frozen artifact; broader carry/peel and resource uncertainty open. Checkpoint 18 run 46390568705: 47 decision-context controls; jointly guaranteed AP family threshold, uncertain 2–3 abstention and resource replacement verified. Carry/side/peel checkpoint 19 pending. Checkpoint 19 run 46391121504: 14 team assignment scenarios, 58 controls PASS; remaining independent strategic validation open. Checkpoint 21 run 46393906365: full CI PASS, H11/H18 resolved, 20 assignment cases / 82 controls; remaining ranking hypotheses H02/H04/H05 open."
+      "evidence": "Run 46388571569: all feasible ally role projections must qualify for primary engagement; mixed projections conditional, explicit role/build check and safe macro fallback. 14 named cases, 73 assertions, two intentional changes, actual own build determines eligibility, existing threat results preserved on named cases. Checkpoint 16 exact role-local comparator passes on frozen artifact; broader carry/peel and resource uncertainty open. Checkpoint 18 run 46390568705: 47 decision-context controls; jointly guaranteed AP family threshold, uncertain 2–3 abstention and resource replacement verified. Carry/side/peel checkpoint 19 pending. Checkpoint 19 run 46391121504: 14 team assignment scenarios, 58 controls PASS; remaining independent strategic validation open. Checkpoint 21 run 46393906365: full CI PASS, H11/H18 resolved, 20 assignment cases / 82 controls; remaining ranking hypotheses H02/H04/H05 open. Candidate rejects contradictory own enemy identity for field advice, consistent with loadout context; pending QA."
     },
     {
       "id": "regression",
@@ -72,27 +72,31 @@
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "5e1a5bd7ba5c73c7ca6ec2bfeba44cecea6b4134",
-    "artifactSha256": "d67d650671c56c31cb8c08621a0520f23ed1b1fa99de91914562f40ab7f6aa1f",
-    "actionsRun": 46431282247,
-    "actionsArtifactId": 15384148872,
+    "commit": "1f4f1160e3ba3613726fd783ce790aa3de77e72c",
+    "artifactSha256": "28c054c5cae9ca544b6dff92b9e2c8dfc62bf757b9421b6752c7c249b4aa7ce3",
+    "actionsRun": 46443801453,
+    "actionsArtifactId": 15391621719,
     "ciStatus": "PASS",
     "verified": {
-      "interactionPairs": 414,
+      "interactionPairs": 587,
       "explicitPairs": 122,
-      "generatedPairs": 292,
+      "generatedPairs": 465,
       "orderedContexts": 40612,
-      "orderedActivations": 828,
-      "interactionChecks": 12090,
-      "capabilities": 45,
-      "templates": 36,
+      "orderedActivations": 1174,
+      "interactionChecks": 17191,
+      "capabilities": 57,
+      "templates": 47,
       "sameRelationSuppressions": 131,
       "sourceReviewedClaims": 144,
       "sourceReviewedChampions": 143,
-      "championIntelligenceChecks": 2011,
-      "remainingNoBaselineOrReview": 749
+      "championIntelligenceChecks": 2357,
+      "remainingNoBaselineOrReview": 749,
+      "loadoutTemplates": 21,
+      "loadoutAssociations": 141,
+      "multiChampionTemplates": 4,
+      "superBatchChecks": 459
     },
-    "scope": "Full CI success; four delivery supplements verified in runtime QA, exact proc behavior unverified.",
+    "scope": "Verified Super Batch full CI; source-based conditional advice, not live combat or strategic efficacy. Next remediation candidate pending.",
     "historicalLifecycleComparator": {
       "assertions": 104,
       "artifactSha256": "3b8a150491c5f84a147d312898c28d2f82d966bd4e3d23a205eb654752a4f917",
@@ -272,8 +276,8 @@
       "H05": -11.12
     },
     "notes": "Full CI SUCCESS means report valid, not hypotheses met. H11 and H18 runtime remediation in checkpoint 21; other ranking hypotheses remain open without empirical evidence. Original fixtures unchanged after admission correction.",
-    "latestRun": 46393906365,
-    "latestArtifactId": 15364184084,
+    "latestRun": 46443801453,
+    "latestArtifactId": 15391621719,
     "latestCandidate": {
       "PASS": 15,
       "FAIL": 3,
@@ -308,7 +312,22 @@
         "total": -11.12
       }
     },
-    "remaining": "H02/H04 lack appropriate context response; H05 confounded by Rammus attack counter and composition. No scoring modification justified by these observations alone."
+    "remaining": "H02/H04 lack appropriate context response; H05 confounded by Rammus attack counter and composition. No scoring modification justified by these observations alone.",
+    "singleSlot": {
+      "run": 46443801453,
+      "artifactId": 15391621719,
+      "zeroMeta": {
+        "D02-0": -4,
+        "D02-1": 0,
+        "D04-0": 0,
+        "D04-1": 0,
+        "D04-3": 0,
+        "D05-0": 0,
+        "D05-1": -7,
+        "D05-4": 0
+      },
+      "scope": "All eight diagnostic relative-gain expectations fail; H05 joint composition contribution is not isolated by single substitutions. No score tuning."
+    }
   },
   "workstreams": {
     "championIntelligence": {
@@ -316,14 +335,14 @@
       "baselineCells": 2288,
       "baselineMissing": 786,
       "latestVerified": {
-        "batch": "D",
-        "commit": "395d5c22761ccb71edfb14f6a51926e9769deb3e",
-        "run": 46403500962,
+        "batch": "D cumulative QA",
+        "commit": "1f4f1160e3ba3613726fd783ce790aa3de77e72c",
+        "run": 46443801453,
         "claims": 144,
         "champions": 143,
         "scopedCells": 143,
         "remainingNoBaselineOrReview": 749,
-        "checks": 2011
+        "checks": 2357
       },
       "priorFailed": {
         "batch": "C",
@@ -335,22 +354,25 @@
     "interactionIntelligence": {
       "status": "IN_PROGRESS",
       "latestVerified": {
-        "batch": "Multi-mechanism Engine",
-        "commit": "f6829a0f991f8a880314f989b0bf0c4f1895ad91",
-        "run": 46426114553,
-        "artifactId": 15380837979,
-        "artifactSha256": "0007e6be03b5761e40164d3fd68caf8f5a007161cff2fade7d03772d9b60353d",
-        "pairs": 414,
+        "batch": "Super Batch",
+        "commit": "1f4f1160e3ba3613726fd783ce790aa3de77e72c",
+        "run": 46443801453,
+        "artifactId": 15391621719,
+        "artifactSha256": "28c054c5cae9ca544b6dff92b9e2c8dfc62bf757b9421b6752c7c249b4aa7ce3",
+        "pairs": 587,
         "explicitPairs": 122,
-        "generatedPairs": 292,
-        "checks": 11958,
+        "generatedPairs": 465,
+        "checks": 17191,
         "orderedContexts": 40612,
-        "orderedActivations": 828,
-        "capabilities": 45,
-        "templates": 36,
-        "uniquePairSides": 411,
-        "multiPairSides": 3,
-        "sameRelationSuppressions": 131
+        "orderedActivations": 1174,
+        "capabilities": 57,
+        "templates": 47,
+        "uniquePairSides": 556,
+        "multiPairSides": 31,
+        "sameRelationSuppressions": 131,
+        "loadoutTemplates": 21,
+        "multiTemplates": 4,
+        "superBatchChecks": 459
       },
       "priorFailed": {
         "batch": "Mechanism Engine 2",
@@ -359,13 +381,13 @@
         "reason": "Wrong-side fixture asserted zero rows, but Miss Fortune/Kennen ally setup is valid while enemy channel risk is absent. Prior role ordering test passed. All other CI steps passed."
       },
       "semanticAudit": {
-        "status": "IMPLEMENTED_STATIC_AUDIT_CI_PENDING",
+        "status": "FOUR_VARIANTS_ADVICE_VERIFIED",
         "counts": {
           "EXPLICIT_IDENTITY_MATCH": 122,
           "TYPED_OVERRIDE": 5,
           "CONDITIONAL_VARIANT_OPEN": 4
         },
-        "remaining": "Four conditional variants require runtime representation and targeted QA. Identity matches do not certify full semantic equivalence or source truth.",
+        "remaining": "Four conditional variants retained as scoped reciprocal advice, verified CI 46431282247; exact in-game outcomes and semantic equivalence not certified.",
         "ledger": "v1c/qa/semantic_suppression_audit.json"
       }
     },
