@@ -14,6 +14,19 @@
 
 /* Keyboard navigation: visible focus without changing pointer appearance. */
 .rw-active :is(button,input,select,textarea,summary):focus-visible{outline:2px solid #77d6bc;outline-offset:2px}.rw-title h1:focus{outline:none}
+/* Keep compact headers within their actual width, including wider system fonts. */
+@media(max-width:480px){
+  .rw-active .head{flex-wrap:wrap;gap:8px}
+  .rw-active .brand{min-width:0;flex:1 1 160px}
+  .rw-active .brand .mark{flex:0 0 32px}
+  .rw-active .brand>div:last-child{min-width:0;overflow-wrap:anywhere}
+  .rw-active .header-actions{min-width:0;max-width:100%;flex:0 1 auto}
+  .rw-active .header-actions button{max-width:100%;overflow-wrap:anywhere}
+  .rw-title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);gap:8px}
+  .rw-title>div:first-child{overflow-wrap:anywhere}
+  .rw-version{white-space:normal;overflow-wrap:anywhere;max-width:110px}
+  .rw-columns{grid-template-columns:minmax(0,1fr)}
+}
 </style></head><body><header><div class="head"><div class="brand"><div class="mark">◈</div><div><strong>RIFT LABORATORY</strong><div class="caption">RESEARCH WORKSPACE / V1.1</div></div></div><div class="header-actions"><button id="labSwitchR3" type="button">Legacy labs</button></div></div></header><div class="layout"><aside class="sidebar" id="nav"></aside><main id="app"></main></div><div id="toast" class="toast hidden" role="status"></div><script>const LANES=['Baron','Jungle','Mid','ADC','Support'], ORDER=['B1','R1','R2','B2','B3','R3','R4','B4','B5','R5'], GROUPS=[['B1'],['R1','R2'],['B2','B3'],['R3','R4'],['B4','B5'],['R5']];
 const RAW=[
 `Shen,53.12,2.21,.59;Teemo,52.88,5.02,24.07;Malphite,52.17,5.73,34.61;Ambessa,51.91,2.84,1.17;K'Santé,51.84,8.33,20.25;Wukong,51.58,1.75,.43;Olaf,51.57,1.23,1.76;Garen,51.50,13.05,2.42;Vayne,51.38,1.97,5.12;Mordekaiser,51.37,10.17,34.82;Ornn,50.96,1.85,.19;Gwen,50.83,4.48,4.97;Gnar,50.76,4.35,.75;Kalista,50.72,2.24,14.17;Jax,50.64,4.45,.51;Cho'Gath,50.57,7.33,27.12;Sett,50.46,7.39,1.26;Nautilus,50.34,1.20,5.73;Aatrox,50.16,6.69,8.50;Smolder,50.14,1.33,7.05;Kayle,50.12,1.79,.18;Fiora,50.10,3.25,.64;Dr. Mundo,50.09,6.31,1.98;Vladimir,50,1.20,3.08;Darius,49.98,14.65,12.99;Camille,49.83,2.59,.14;Sion,49.80,2.15,.26;Kennen,49.68,2.91,.87;Poppy,49.68,1.51,.23;Volibear,49.47,4.91,4.95;Rumble,49.43,2.11,.39;Yone,49.22,4.92,6.28;Jayce,49.09,3.94,3.66;Renekton,48.92,4.56,.41;Urgot,48.91,3.65,1.96;Akali,48.61,1.23,3.24;Riven,48.36,1.73,.27;Yasuo,47.31,2.17,9.22;Sylas,47.15,3.22,67.01;Nasus,46.97,6.19,2.47;Irelia,46.63,2.25,.97;Tryndamere,45.67,1.86,20.62`,

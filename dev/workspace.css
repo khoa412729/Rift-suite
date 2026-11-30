@@ -12,3 +12,16 @@ body.rw-active{--rw-bg:#0b111a;--rw-panel:#121d2b;--rw-border:#2a3b4e;--rw-muted
 
 /* Keyboard navigation: visible focus without changing pointer appearance. */
 .rw-active :is(button,input,select,textarea,summary):focus-visible{outline:2px solid #77d6bc;outline-offset:2px}.rw-title h1:focus{outline:none}
+/* Keep compact headers within their actual width, including wider system fonts. */
+@media(max-width:480px){
+  .rw-active .head{flex-wrap:wrap;gap:8px}
+  .rw-active .brand{min-width:0;flex:1 1 160px}
+  .rw-active .brand .mark{flex:0 0 32px}
+  .rw-active .brand>div:last-child{min-width:0;overflow-wrap:anywhere}
+  .rw-active .header-actions{min-width:0;max-width:100%;flex:0 1 auto}
+  .rw-active .header-actions button{max-width:100%;overflow-wrap:anywhere}
+  .rw-title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);gap:8px}
+  .rw-title>div:first-child{overflow-wrap:anywhere}
+  .rw-version{white-space:normal;overflow-wrap:anywhere;max-width:110px}
+  .rw-columns{grid-template-columns:minmax(0,1fr)}
+}
