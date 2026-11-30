@@ -12,7 +12,7 @@
     {
       "id": "protected-foundation",
       "status": "PASS",
-      "evidence": "Protected foundation verifier and runtime equality passed in run 46365930918."
+      "evidence": "Protected foundation verifier and runtime equality passed in run 46368440374."
     },
     {
       "id": "architecture",
@@ -51,31 +51,31 @@
     },
     {
       "id": "regression",
-      "status": "PARTIAL",
-      "evidence": "Run 46365930918: 715 all-role scenarios, 195 ranking contexts unchanged vs v1b, 25953 ranking assertions, 85 access, 103 delivery, 127 survival, 148 power, 115 synthesis and 24 quality hypotheses pass on current candidate. Historical exact comparators on frozen artifacts; QA112/115/116 historical contracts remain open. Failed repair-run test fixture evidence retained."
+      "status": "PASS",
+      "evidence": "Run 46368440374: full current version-aware regression contract PASS. Original archived QA112 and QA116 ranking expressions replayed verbatim against immediate v1b DQ: 40 full rank/ban snapshots and 65 x 3 rank sensitivity contexts identical. QA115 original targeted expression PASS; independent full exact/group/fallback projection 40612/40612 identical, 9266 intended fallback activations. 40 additional rank/ban snapshots identical. Historical failures vs obsolete versions preserved and not relabeled PASS. Prior current suites and 24 editorial hypotheses pass; 715 all-role, 49457 stress. No empirical certification."
     },
     {
       "id": "stress",
       "status": "PASS",
-      "evidence": "Five seeds, 49457 assertions, zero assertion failures in run 46365930918; diagnostics retained."
+      "evidence": "Five seeds, 49457 assertions, zero assertion failures in run 46368440374; diagnostics retained."
     },
     {
       "id": "compatibility",
       "status": "BLOCKED",
-      "evidence": "file-origin blocked, native real devices not tested"
+      "evidence": "Desktop Linux Chromium actual file:// navigation, localStorage, save/reload/resume, valid/invalid CSV, CSV download and clipboard write/read: 11/11 PASS, run 46368440374. Separate injected storage/fallback suite 11/11. Physical iOS/iPadOS Safari and Android devices unavailable; gate remains BLOCKED."
     },
     {
       "id": "reproducibility",
       "status": "PASS",
-      "evidence": "Canonical source build byte-compared with candidate in run 46365930918."
+      "evidence": "Canonical source build byte-compared with candidate; frozen v1b archive SHA and nested CRC verified in run 46368440374."
     }
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "3cbbe5fe72bd65d63f1d6c8adebf2a1396a98db4",
+    "commit": "9c67c14403b0b492afb5610a896048becc71dfd5",
     "artifactSha256": "35dddd157686fa50a82e74e8c9bb3547ff5247f642b114b5758fcf036bbe090a",
-    "actionsRun": 46365930918,
-    "actionsArtifactId": 15352027989,
+    "actionsRun": 46368440374,
+    "actionsArtifactId": 15353148050,
     "ciStatus": "PASS",
     "verified": {
       "boundaryControls": 9,
@@ -106,9 +106,21 @@
       "synthesisAssertions": 115,
       "decisionQualityCases": 24,
       "decisionQualityPass": 24,
-      "decisionQualityInvalid": 0
+      "decisionQualityInvalid": 0,
+      "independentPairContexts": 40612,
+      "independentPairDifferences": 0,
+      "newRankBanSnapshots": 40,
+      "newRankRows": 1288,
+      "newBanRows": 3931,
+      "archivedQA112RankBanContexts": 40,
+      "archivedQA116RankContexts": 65,
+      "archivedQA116WeightContexts": 195,
+      "archivedQA115Targeted": "PASS",
+      "coverageUiControls": 11,
+      "desktopFileOriginControls": 11,
+      "desktopFileOriginFailures": 0
     },
-    "scope": "Current artifact tested in Chromium CI. This is not native execution, independent strategic outcome validation or release acceptance. Stress diagnostics are retained; zero assertion failures does not mean zero strategic caveats.",
+    "scope": "Current product artifact unchanged from checkpoint 13; fresh full Chromium CI, actual desktop Linux file-origin and native storage/clipboard verified. Not physical mobile device certification or empirical strategic outcome validation.",
     "historicalLifecycleComparator": {
       "assertions": 104,
       "artifactSha256": "3b8a150491c5f84a147d312898c28d2f82d966bd4e3d23a205eb654752a4f917",
@@ -129,7 +141,7 @@
     "Full decision-value roster source review and broader typed evidence activation",
     "Complete shared decision intelligence across Draft, Build and Game Plan",
     "Independent benchmark fixtures, exception review and calibration where supported",
-    "Resolve retained historical regression failures and test native devices/file-origin"
+    "Physical iOS/iPadOS Safari and Android device compatibility; desktop file-origin passed and historical regression contracts reconciled"
   ],
   "decisionQualityAudit": {
     "fixtureCommit": "39236aaf7bc17af9ba2b3982d867c2a7939babfe",
@@ -162,5 +174,17 @@
       "FAIL": 0,
       "INVALID": 0
     }
+  },
+  "historicalReconciliation": {
+    "firstRun": 46367941387,
+    "firstArtifactId": 15353207258,
+    "finalRun": 46368440374,
+    "finalArtifactId": 15353148050,
+    "frozenArchiveSha256": "e568f3e371dbe1c1badab7ab1c675c4c7c5fd2a6df98a410b6041921f7d4d1e1",
+    "status": "VERSION_AWARE_CONTRACT_PASS",
+    "qa112": "Original archived full rank/ban expression: 40/40 identical vs immediate v1b DQ, plus 40 new snapshots. Obsolete historical baseline exact failure retained.",
+    "qa115": "Independent Python projection of complete rows 40,612/40,612; original archived targeted expression PASS; 9,266 new fallback rows only in legacy gaps. Group-only old set expectation intentionally superseded.",
+    "qa116": "Original archived rank expression: 65 contexts x 3 meta weights, identical vs immediate v1b DQ. Old historical baseline failure retained.",
+    "nativeFileOrigin": "First run 6 pass, CSV retry test timed out after disclosure closed; corrected harness, final 11/11 actual desktop Linux Chromium file-origin checks including actual clipboard read/write, zero failed/blocked. Mobile physical device testing remains blocked."
   }
 }
