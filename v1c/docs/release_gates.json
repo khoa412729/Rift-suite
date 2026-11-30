@@ -12,7 +12,7 @@
     {
       "id": "protected-foundation",
       "status": "PASS",
-      "evidence": "Protected foundation verifier and runtime equality passed on run 46350699389."
+      "evidence": "Protected foundation verifier and runtime equality passed in run 46354015460."
     },
     {
       "id": "architecture",
@@ -27,22 +27,22 @@
     {
       "id": "evidence",
       "status": "PARTIAL",
-      "evidence": "17 inherited E1 and 15 reviewed E3 ability descriptions; six new scoped damage-delivery records, source review and candidate QA pending. No whole-field promotion or native certification."
+      "evidence": "17 inherited E1 and 15 source-reviewed E3 ability claims, including six new delivery records; 30 structural controls and 103 named delivery assertions passed in run 46354015460. No whole-field promotion, native interaction test or full roster review."
     },
     {
       "id": "interaction-intelligence",
       "status": "PARTIAL",
-      "evidence": "Current run 46350699389: 40612 baseline relation contexts plus 85 named target-access assertions; eight named defensive/mobility pairs, both perspectives, conditional advice and exceptions, dual provenance. No empirical effect claim or ranking weight. Candidate extends reviewed ability pairs to attack denial, projectile denial and named spell/beam exceptions, with no ranking weights."
+      "evidence": "Run 46354015460: 40612 baseline pair contexts, 85 target-access and 103 delivery checks. Eight named delivery pairs, both perspectives, dual-source provenance, exception and multiple-threat controls. No ranking weights or empirical effectiveness claim."
     },
     {
       "id": "decision-consistency",
       "status": "PARTIAL",
-      "evidence": "Current run 46350699389: 22 context, 23 control-window and 85 target-access checks passed, shared guidance across Draft, Build, Game Plan and export. Full benchmark and efficacy review remain open. Candidate integrates damage-delivery windows through the same Draft/Build/Game Plan/export paths; benchmark pending."
+      "evidence": "Run 46354015460: 22 context, 23 control, 85 access and 103 delivery assertions; shared named action in Draft, Build, Game Plan and export, previous build/mission and ranking unchanged in tested cases. Broader independent benchmark remains open."
     },
     {
       "id": "build-legality",
       "status": "PASS",
-      "evidence": "715 all-role scenarios, 456 supported role-mode scenarios, fixed target-access build/order/mission parity and sampled stress passed on run 46350699389."
+      "evidence": "715 all-role scenarios, 456 supported role-mode scenarios, exact named-case build/order/core/mission comparisons and stress passed in run 46354015460."
     },
     {
       "id": "uncertainty",
@@ -52,12 +52,12 @@
     {
       "id": "regression",
       "status": "PARTIAL",
-      "evidence": "Current run 46350699389: 715 all-role scenarios, 195 ranking contexts unchanged vs v1b, 25953 ranking assertions, 49 exact historical decision contexts, 104 lifecycle checks and 85 new target-access assertions. Historical QA112/115/116 contracts still unresolved."
+      "evidence": "Run 46354015460: 715 all-role scenarios, 195 ranking contexts unchanged vs v1b, 25953 ranking assertions, 49 exact decision contexts, 85 access and 103 delivery assertions on current artifact. Historical 104 exact lifecycle assertions on frozen verified checkpoint (not current evidence panel); general UI and current delivery picker/navigation/deletion QA pass. QA112/115/116 historical contracts remain unresolved."
     },
     {
       "id": "stress",
       "status": "PASS",
-      "evidence": "Five sampled seeds, 49457 assertions, zero assertion failures on run 46350699389. Diagnostics retained."
+      "evidence": "Five seeds, 49457 assertions, zero assertion failures in run 46354015460. Diagnostics retained, including one permitted manaless resource exception."
     },
     {
       "id": "compatibility",
@@ -67,19 +67,19 @@
     {
       "id": "reproducibility",
       "status": "PASS",
-      "evidence": "Canonical source build byte-compared with candidate on run 46350699389."
+      "evidence": "Canonical source build byte-compared with candidate in run 46354015460."
     }
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "9594142f3958aa5ee520fba4002f7262e0b24565",
-    "artifactSha256": "3b8a150491c5f84a147d312898c28d2f82d966bd4e3d23a205eb654752a4f917",
-    "actionsRun": 46350699389,
-    "actionsArtifactId": 15345514931,
+    "commit": "e5629ec992a34f416e079325c610cd309c2e3ca7",
+    "artifactSha256": "2e9ae11ec27e1996689969f27e20b000bf48a0f1b1355d0f50bcaad90485a22f",
+    "actionsRun": 46354015460,
+    "actionsArtifactId": 15347740638,
     "ciStatus": "PASS",
     "verified": {
       "boundaryControls": 9,
-      "researchSchemaControls": 26,
+      "researchSchemaControls": 30,
       "decisionContextControls": 22,
       "controlWindowControls": 23,
       "registryChecks": 7293,
@@ -100,11 +100,17 @@
       "rankingChangedTop1": 0,
       "draftConsolidationContexts": 49,
       "draftConsolidationAssertions": 100,
-      "runtimeLifecycleAssertions": 104,
       "accessWindowAssertions": 85,
-      "reviewedAbilityClaims": 9
+      "reviewedAbilityClaims": 15,
+      "damageDeliveryAssertions": 103
     },
-    "scope": "Current artifact tested in Chromium CI. This is not native execution, independent strategic outcome validation or release acceptance. Stress diagnostics are retained; zero assertion failures does not mean zero strategic caveats."
+    "scope": "Current artifact tested in Chromium CI. This is not native execution, independent strategic outcome validation or release acceptance. Stress diagnostics are retained; zero assertion failures does not mean zero strategic caveats.",
+    "historicalLifecycleComparator": {
+      "assertions": 104,
+      "artifactSha256": "3b8a150491c5f84a147d312898c28d2f82d966bd4e3d23a205eb654752a4f917",
+      "commit": "ba6756b9503c34e291ab6a92f5de3ee4b52e5794",
+      "reason": "Exact old UI snapshots retained on frozen historical artifact; current evidence panel intentionally changed. Current UI actions tested by general UI QA and damage-delivery benchmark."
+    }
   },
   "remaining": [
     "Complete semantic product boundary audit",
