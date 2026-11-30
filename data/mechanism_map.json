@@ -270,6 +270,54 @@
     "tether": [
       "tether",
       "gap"
+    ],
+    "statAD": [
+      "stat_buff",
+      "partial"
+    ],
+    "takedown_reset": [
+      "cooldown_reset",
+      "gap"
+    ],
+    "camouflage": [
+      "vision",
+      "gap"
+    ],
+    "delayed_area_damage": [
+      "area_damage",
+      "gap"
+    ],
+    "forced_movement": [
+      "movement",
+      "gap"
+    ],
+    "magic_to_true_bonus": [
+      "conditional_damage",
+      "gap"
+    ],
+    "physical_damage_reduction": [
+      "damage_reduction",
+      "partial"
+    ],
+    "hit_trigger_cooldown": [
+      "cooldown_reset",
+      "gap"
+    ],
+    "experience_transfer": [
+      "experience",
+      "gap"
+    ],
+    "revive": [
+      "revive",
+      "gap"
+    ],
+    "conditional_heal": [
+      "heal",
+      "gap"
+    ],
+    "silence": [
+      "control",
+      "generic"
     ]
   }
 }

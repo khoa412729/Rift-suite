@@ -725,6 +725,160 @@
       "expected": {
         "damage": 100
       }
+    },
+    {
+      "id": "spell_shield_q",
+      "family": "spell_shield",
+      "actions": [
+        {
+          "at": 0,
+          "action": "spell_shield",
+          "args": {
+            "target": "a",
+            "duration": 1200
+          }
+        },
+        {
+          "at": 0,
+          "action": "cast",
+          "args": {
+            "slot": "Q",
+            "marks": {
+              "a": 4
+            }
+          }
+        },
+        {
+          "at": 1000,
+          "action": "advance",
+          "args": {}
+        }
+      ],
+      "expected": {
+        "damage": 0
+      }
+    },
+    {
+      "id": "directional_front",
+      "family": "directional_defense",
+      "actions": [
+        {
+          "at": 0,
+          "action": "directional",
+          "args": {
+            "target": "a",
+            "duration": 500,
+            "reduction": 0.5,
+            "source_side": "front"
+          }
+        },
+        {
+          "at": 0,
+          "action": "attack",
+          "args": {
+            "target": "a"
+          }
+        },
+        {
+          "at": 300,
+          "action": "advance",
+          "args": {}
+        }
+      ],
+      "expected": {
+        "damage": 50
+      }
+    },
+    {
+      "id": "periodic_damage",
+      "family": "periodic_damage",
+      "actions": [
+        {
+          "at": 0,
+          "action": "periodic_damage",
+          "args": {
+            "name": "test",
+            "target": "a",
+            "packet": {
+              "magic": 20
+            },
+            "interval": 100,
+            "ticks": 3
+          }
+        },
+        {
+          "at": 300,
+          "action": "advance",
+          "args": {}
+        }
+      ],
+      "expected": {
+        "damage": 60
+      }
+    },
+    {
+      "id": "stack_mark",
+      "family": "stack_proc",
+      "actions": [
+        {
+          "at": 0,
+          "action": "stack_mark",
+          "args": {
+            "name": "test",
+            "target": "a",
+            "threshold": 2,
+            "initial": 1,
+            "packet": {
+              "magic": 20
+            },
+            "duration": 500
+          }
+        },
+        {
+          "at": 0,
+          "action": "attack",
+          "args": {
+            "target": "a"
+          }
+        },
+        {
+          "at": 300,
+          "action": "advance",
+          "args": {}
+        }
+      ],
+      "expected": {
+        "damage": 120
+      }
+    },
+    {
+      "id": "resistance_buff",
+      "family": "resistance_buff",
+      "actions": [
+        {
+          "at": 0,
+          "action": "resistance_buff",
+          "args": {
+            "name": "test",
+            "target": null,
+            "kind": "armor",
+            "amount": 100,
+            "duration": 500
+          }
+        },
+        {
+          "at": 100,
+          "action": "incoming",
+          "args": {
+            "packet": {
+              "physical": 100
+            }
+          }
+        }
+      ],
+      "expected": {
+        "incoming_hp_damage": 50
+      }
     }
   ]
 }

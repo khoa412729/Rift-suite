@@ -223,6 +223,51 @@
       "id": "m26_karma",
       "url": "https://www.wildriftfire.com/guide/karma",
       "scope": "secondary 7.3g label"
+    },
+    {
+      "id": "m27_leona",
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/leona/",
+      "scope": "official champion page, unversioned; ability descriptions only"
+    },
+    {
+      "id": "m27_darius",
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/darius/",
+      "scope": "official champion page, unversioned; ability descriptions only"
+    },
+    {
+      "id": "m27_twitch",
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/twitch/",
+      "scope": "official champion page, unversioned; ability descriptions only"
+    },
+    {
+      "id": "m27_brand",
+      "url": "https://wildrift.leagueoflegends.com/en-gb/champions/brand/",
+      "scope": "official champion page, unversioned; ability descriptions only"
+    },
+    {
+      "id": "m27_singed",
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/singed/",
+      "scope": "official champion page, unversioned; ability descriptions only"
+    },
+    {
+      "id": "m27_amumu",
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/amumu/",
+      "scope": "official champion page, unversioned; ability descriptions only"
+    },
+    {
+      "id": "m27_zilean",
+      "url": "https://wildrift.leagueoflegends.com/en-gb/champions/zilean/",
+      "scope": "official champion page, unversioned; ability descriptions only"
+    },
+    {
+      "id": "m27_garen",
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/garen/",
+      "scope": "official champion page, unversioned; ability descriptions only"
+    },
+    {
+      "id": "m27_lux",
+      "url": "https://wildrift.leagueoflegends.com/en-gb/champions/lux/",
+      "scope": "official champion page, unversioned; ability descriptions only"
     }
   ],
   "seeds": [
@@ -1039,6 +1084,350 @@
         "ally": {
           "W": "How does the shield combine with Meditate?",
           "R": "How does ally movement speed stack with Highlander?"
+        }
+      }
+    },
+    {
+      "champion": "Leona",
+      "slot": "P",
+      "expected_name": "Sunlight",
+      "tags": [
+        "target_mark",
+        "ally_stack_proc"
+      ],
+      "sources": [
+        "m27_leona"
+      ],
+      "claim": "Leona's damaging spells mark enemies; allied champion damage consumes the mark for bonus magic damage.",
+      "questions": {
+        "ally": {
+          "P": "Does the first or second Double Strike consume a single mark?",
+          "Q": "Can Alpha Strike consume a mark on each affected enemy?",
+          "E": "What is the ordering of mark damage and attached true damage?"
+        }
+      }
+    },
+    {
+      "champion": "Leona",
+      "slot": "E",
+      "expected_name": "Zenith Blade",
+      "tags": [
+        "root",
+        "dash"
+      ],
+      "sources": [
+        "m27_leona"
+      ],
+      "claim": "Zenith Blade damages enemies in a line and briefly roots the last champion struck before Leona moves to them.",
+      "questions": {
+        "enemy": {
+          "Q": "What happens when the target becomes untargetable during the hit or dash?",
+          "W": "Does the root interrupt Meditate or only affect movement?"
+        },
+        "ally": {
+          "P": "Does the root create time for the next attack cycle?"
+        }
+      }
+    },
+    {
+      "champion": "Darius",
+      "slot": "P",
+      "expected_name": "Hemorrhage",
+      "tags": [
+        "damage_over_time",
+        "stack_proc",
+        "statAD"
+      ],
+      "sources": [
+        "m27_darius"
+      ],
+      "claim": "Attacks and damaging abilities cause stacking physical bleed; maximum stacks grant a temporary AD bonus.",
+      "questions": {
+        "enemy": {
+          "Q": "Do existing bleed ticks persist during Alpha Strike?",
+          "W": "How are bleed ticks mitigated during Meditate?",
+          "R": "How does full-stack bonus damage affect survival while Highlander is active?"
+        }
+      }
+    },
+    {
+      "champion": "Darius",
+      "slot": "R",
+      "expected_name": "Noxian Guillotine",
+      "tags": [
+        "true_damage",
+        "conditional_damage",
+        "takedown_reset"
+      ],
+      "sources": [
+        "m27_darius"
+      ],
+      "claim": "Ultimate deals true damage scaled by bleed stacks and refreshes on a killing blow.",
+      "questions": {
+        "enemy": {
+          "Q": "Does Alpha Strike evade the targeted ultimate at impact?",
+          "W": "How does true damage interact with the W guard?",
+          "R": "What is the order of death and cooldown reset when the hit is lethal?"
+        }
+      }
+    },
+    {
+      "champion": "Twitch",
+      "slot": "P",
+      "expected_name": "Deadly Venom",
+      "tags": [
+        "damage_over_time",
+        "true_damage"
+      ],
+      "sources": [
+        "m27_twitch"
+      ],
+      "claim": "Basic attacks apply an effect dealing periodic true damage.",
+      "questions": {
+        "enemy": {
+          "Q": "Do existing venom ticks continue while Yi is untargetable?",
+          "W": "Can Meditate mitigate a venom tick?"
+        }
+      }
+    },
+    {
+      "champion": "Twitch",
+      "slot": "Q",
+      "expected_name": "Ambush",
+      "tags": [
+        "camouflage",
+        "movement_speed_buff",
+        "attack_speed_buff",
+        "takedown_reset"
+      ],
+      "sources": [
+        "m27_twitch"
+      ],
+      "claim": "Ambush grants camouflage and movement speed, then temporary attack speed on exit; death of a poisoned champion resets it.",
+      "questions": {
+        "enemy": {
+          "Q": "How does camouflage affect target availability during Q?",
+          "R": "How does the attack speed burst affect an opposing damage race?"
+        }
+      }
+    },
+    {
+      "champion": "Brand",
+      "slot": "P",
+      "expected_name": "Blaze",
+      "tags": [
+        "damage_over_time",
+        "stack_proc",
+        "delayed_area_damage"
+      ],
+      "sources": [
+        "m27_brand"
+      ],
+      "claim": "Spells apply a stacking burn; reaching the instability threshold on a champion or large monster schedules an area detonation.",
+      "questions": {
+        "enemy": {
+          "Q": "Can a pending detonation affect Yi while untargetable?",
+          "W": "How are burn and delayed detonation ordered relative to Meditate healing?"
+        }
+      }
+    },
+    {
+      "champion": "Singed",
+      "slot": "P",
+      "expected_name": "Noxious Slipstream",
+      "tags": [
+        "movement_speed_buff",
+        "conditional_ally_selection"
+      ],
+      "sources": [
+        "m27_singed"
+      ],
+      "claim": "Passing nearby champions gives Singed temporary movement speed.",
+      "questions": {
+        "enemy": {
+          "P": "Does the speed burst move the target outside modeled attack reach?"
+        }
+      }
+    },
+    {
+      "champion": "Singed",
+      "slot": "E",
+      "expected_name": "Fling",
+      "tags": [
+        "airborne",
+        "root",
+        "forced_movement"
+      ],
+      "sources": [
+        "m27_singed"
+      ],
+      "claim": "Fling displaces an enemy; landing in adhesive also roots the target.",
+      "questions": {
+        "enemy": {
+          "Q": "Can the targeted displacement resolve during Alpha Strike?",
+          "W": "How is W interrupted by displacement?",
+          "R": "Does Highlander affect the subsequent root?"
+        }
+      }
+    },
+    {
+      "champion": "Amumu",
+      "slot": "P",
+      "expected_name": "Cursed Touch",
+      "tags": [
+        "target_mark",
+        "magic_to_true_bonus"
+      ],
+      "sources": [
+        "m27_amumu"
+      ],
+      "claim": "Amumu's attacks curse enemies, causing incoming magic damage to add true damage.",
+      "questions": {
+        "ally": {
+          "P": "Which allied magic procs generate the extra true damage?",
+          "E": "Does Wuju Style itself trigger the magic-dependent effect?"
+        }
+      }
+    },
+    {
+      "champion": "Amumu",
+      "slot": "E",
+      "expected_name": "Tantrum",
+      "tags": [
+        "physical_damage_reduction",
+        "hit_trigger_cooldown"
+      ],
+      "sources": [
+        "m27_amumu"
+      ],
+      "claim": "Tantrum passively reduces physical damage, and being hit lowers its cooldown.",
+      "questions": {
+        "enemy": {
+          "P": "Do both Double Strike hits reduce Tantrum cooldown separately?",
+          "E": "How is attached true damage separated from physical reduction?",
+          "Q": "How many hit-triggered cooldown changes occur on repeated marks?"
+        }
+      }
+    },
+    {
+      "champion": "Zilean",
+      "slot": "P",
+      "expected_name": "Time in a Bottle",
+      "tags": [
+        "experience_transfer",
+        "conditional_ally_selection"
+      ],
+      "sources": [
+        "m27_zilean"
+      ],
+      "claim": "Zilean can share stored experience with a nearby ally who can level up.",
+      "questions": {
+        "ally": {
+          "P": "How does a mid-combat level gain affect Yi's base AD and attack cadence?"
+        }
+      }
+    },
+    {
+      "champion": "Zilean",
+      "slot": "R",
+      "expected_name": "Chronoshift",
+      "tags": [
+        "revive",
+        "untargetable",
+        "ally_heal"
+      ],
+      "sources": [
+        "m27_zilean"
+      ],
+      "claim": "A protective rune triggers a revival sequence after lethal damage, with an untargetable interval before restoration.",
+      "questions": {
+        "ally": {
+          "R": "How do death, revival and Highlander interact?",
+          "W": "Does the revival sequence cancel ongoing Meditate?"
+        },
+        "enemy": {
+          "R": "Which event qualifies for Yi's takedown refund when revival is pending?"
+        }
+      }
+    },
+    {
+      "champion": "Garen",
+      "slot": "P",
+      "expected_name": "Perseverance",
+      "tags": [
+        "conditional_heal",
+        "self_heal"
+      ],
+      "sources": [
+        "m27_garen"
+      ],
+      "claim": "Garen regenerates health when sufficiently long without being struck by hostile damage or abilities.",
+      "questions": {
+        "enemy": {
+          "P": "Does each Double Strike reset the regeneration delay?",
+          "Q": "Do repeated Alpha Strike marks refresh the delay?"
+        }
+      }
+    },
+    {
+      "champion": "Garen",
+      "slot": "Q",
+      "expected_name": "Decisive Strike",
+      "tags": [
+        "self_cleanse",
+        "movement_speed_buff",
+        "attack_modifier",
+        "silence"
+      ],
+      "sources": [
+        "m27_garen"
+      ],
+      "claim": "Garen clears slows, gains movement speed and empowers the next attack with bonus damage and silence.",
+      "questions": {
+        "enemy": {
+          "W": "Does the empowered silence interrupt Meditate after its damage packet?",
+          "Q": "Can the empowered strike be avoided during Q?",
+          "R": "Does Highlander change the silence interaction?"
+        }
+      }
+    },
+    {
+      "champion": "Lux",
+      "slot": "P",
+      "expected_name": "Illumination",
+      "tags": [
+        "target_mark",
+        "attack_modifier"
+      ],
+      "sources": [
+        "m27_lux"
+      ],
+      "claim": "Lux applies a mark with damaging spells; her own follow-up attack can trigger additional magic damage.",
+      "questions": {
+        "ally": {
+          "P": "Can Yi's attacks consume Lux's personal mark, or is it owner-restricted?"
+        },
+        "enemy": {
+          "W": "How does mark damage combine with the triggering attack during W?"
+        }
+      }
+    },
+    {
+      "champion": "Lux",
+      "slot": "R",
+      "expected_name": "Final Spark",
+      "tags": [
+        "target_mark",
+        "delayed_area_damage"
+      ],
+      "sources": [
+        "m27_lux"
+      ],
+      "claim": "Final Spark deals area damage and triggers or refreshes Lux's mark according to the official description.",
+      "questions": {
+        "enemy": {
+          "Q": "Does the beam resolve against Yi while untargetable?",
+          "W": "How is the beam and mark damage ordered relative to W mitigation?"
         }
       }
     }

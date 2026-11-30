@@ -43,3 +43,8 @@ class ChampionMappingTest(unittest.TestCase):
         self.assertTrue(any(m["family"]=="spell_shield" and m["support"]=="partial" for m in r["mechanisms"]))
     def test_all_curated_tags_explicitly_mapped(self):
         self.assertTrue(all(tag in self.rules["tags"] for seed in self.data[2]["seeds"] for tag in seed["tags"]))
+
+    def test_curated_expected_name_mismatch_rejected(self):
+        c,m,r=self.data; r=copy.deepcopy(r)
+        next(s for s in r["seeds"] if "expected_name" in s)["expected_name"]="wrong skill"
+        with self.assertRaises(ValueError): mapping(c,m,r,self.rules)

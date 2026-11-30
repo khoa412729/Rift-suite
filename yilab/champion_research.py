@@ -28,6 +28,8 @@ def index(catalog,metadata,research):
     for s in research["seeds"]:
         key=(s["champion"],s["slot"])
         require(key in records and key not in curated and bool(s["sources"]) and set(s["sources"])<=set(src),"seed identity or source")
+        if "expected_name" in s:
+            require(isinstance(s["expected_name"],str) and s["expected_name"].casefold()==records[key]["name"].casefold(),"curated skill identity mismatch")
         for role,questions in s["questions"].items():
             require(role in ("ally","enemy") and bool(questions) and set(questions)<=set("PQWER"),"question scope")
             require(all(isinstance(q,str) and q.endswith("?") or isinstance(q,str) and q.endswith(".") for q in questions.values()),"question text")

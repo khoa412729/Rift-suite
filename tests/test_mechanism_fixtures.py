@@ -25,7 +25,8 @@ class MechanismFixtureTest(unittest.TestCase):
         self.assertEqual(run_pack(self.pack),run_pack(self.pack))
     def test_no_gap_promoted(self):
         r=report(self.pack,self.slots)
-        self.assertNotIn("spell_shield",r["families_exercised"])
+        self.assertIn("spell_shield",r["families_exercised"])
+        self.assertFalse(any("spell_shield" in s["generic_families"] for s in r["associations"]))
         self.assertFalse(any("directional_defense" in s["generic_families"] for s in r["associations"]))
     def test_vi_denting_blows_identity(self):
         seed=next(s for s in self.data[2]["seeds"] if s["champion"]=="Vi")
