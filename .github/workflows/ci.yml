@@ -14,3 +14,4 @@ jobs:
       - run: python -m yilab summary
       - run: python -m yilab.quality --allow-blocked
       - run: python -m yilab.client_evidence quality/client_observations.json --attachments quality
+      - run: python -m yilab.client_review quality/client_observations.json quality/client_reviews.json --attachments quality

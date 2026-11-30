@@ -1,6 +1,6 @@
 # Yi Lab — Master Yi Digital Twin
 
-Wild Rift Ranked 7.3g inherited baseline. Separate repository; no changes to Rift projects. Current checkpoint M1.4 quality and evidence, partial: inventory, Yi core event model, combat and defensive scenario adapter. Not a verified game simulator.
+Wild Rift Ranked 7.3g inherited baseline. Separate repository; no changes to Rift projects. Current checkpoint M1.6b hardening and evidence review, partial: inventory, Yi core event model, combat and defensive scenario adapter. Not a verified game simulator.
 
 Run with Python 3.11+: `python -m unittest discover -s tests -v`, `python -m yilab summary`, or `python -m yilab export --out interactions.jsonl`. No external dependencies. APIs: `from yilab.mechanics import YiState`, `from yilab.combat import Combat, Target, Policy, Proc, Damage, Modifiers`. Every generated interaction is a research candidate, not proof of interaction or legal loadout.
 
@@ -13,3 +13,5 @@ Timing API: `from yilab.timing import TimedCombat` (isolated scenario state, exp
 M1.5: source-linked formula helpers in `yilab.profile`; validate client submissions with `python -m yilab.client_evidence quality/client_observations.json --attachments quality`. Empty ledger is intentional. Structural validation does not certify authenticity; independent review still required.
 
 `Policy(extended_yi=True)` opts into Q target-kind and explicit critical-mark damage, dynamic W heal interpolation, and raw R movement bonus reporting. `Target(kind="monster")` or `kind="minion"` selects PvE Q damage. E passive remains a separate helper to prevent AD double-counting. These are scenario assumptions, not a verified patch implementation.
+
+Client review records: `python -m yilab.client_review quality/client_observations.json quality/client_reviews.json --attachments quality`. Review metadata is not proof of human identity or authenticity; strict gate remains blocked.
