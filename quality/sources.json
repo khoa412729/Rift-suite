@@ -1,0 +1,1231 @@
+{
+  "schema": 1,
+  "patch": "7.3g",
+  "policy": "Inherited provenance, not fresh verification. No source-backed parameter is labeled client calibrated.",
+  "canonical_sources": {
+    "base": {
+      "url": "https://github.com/TimLindeijer/wildrift-stats/blob/main/data/base-stats.json",
+      "label": "Tencent CN mirror · 7.3",
+      "sha": "b35a1a6b0fabb8a854d8abf53a816a0c8d4812d5"
+    },
+    "abilities": {
+      "url": "https://github.com/TimLindeijer/wildrift-stats/blob/main/data/abilities.json",
+      "label": "Riot names / Tencent numeric mirror · no per-record patch",
+      "sha": "431df63f591811d4f74b9bd947146a1c8ea5d3e0"
+    },
+    "items": {
+      "url": "https://wildrifttools.com/items/",
+      "label": "Wild Rift Tools · 7.3g listing (partial extraction)"
+    },
+    "runes": {
+      "url": "https://wrstats.app/en/runes",
+      "label": "WRstats 7.3g / qualitative summaries"
+    },
+    "riot": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+      "label": "Riot 7.3g ranked changes · 25/11/2026"
+    },
+    "items6": {
+      "url": "https://wildrifttools.com/items/",
+      "label": "Wild Rift Tools 7.3g item listing · stat references checked 2026-11-29"
+    },
+    "wrstats6": {
+      "url": "https://wrstats.app/en/items",
+      "label": "WRstats 7.3g individual item references"
+    },
+    "cross6": {
+      "url": "https://wildrifter.com/en/items/plated-steelcaps",
+      "label": "WildRifter 7.3g / WRstats / RiftPatchNotes cross-check for Plated Steelcaps and Sunfire"
+    },
+    "items8": {
+      "url": "https://wrstats.app/en/items",
+      "label": "WRstats individual item cards · 7.3g, 29/11/2026"
+    },
+    "sylas8": {
+      "url": "https://www.wildriftfire.com/guide/sylas",
+      "label": "WildRiftFire Sylas 7.3g ability / guide; role plans editorial"
+    },
+    "riot10_73": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "label": "Riot patch 7.3",
+      "patch": "7.3"
+    },
+    "riot10_a": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "label": "Riot patch 7.3a",
+      "patch": "7.3a"
+    },
+    "riot10_b": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "label": "Riot patch 7.3b",
+      "patch": "7.3b"
+    },
+    "riot10_f": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+      "label": "Riot patch 7.3f",
+      "patch": "7.3f"
+    },
+    "riot10_g": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+      "label": "Riot patch 7.3g",
+      "patch": "7.3g"
+    },
+    "sylas10": {
+      "url": "https://wrpocket.app/en/champions/sylas",
+      "label": "Wild Rift Pocket Sylas · pre-7.3g skill card (7.3g W override separately)",
+      "patch": "7.3f reference"
+    },
+    "yi10": {
+      "url": "https://wrpocket.app/champions/master-yi",
+      "label": "Wild Rift Pocket Master Yi · 7.0/7.3 history",
+      "patch": "7.0 reference"
+    },
+    "shen10": {
+      "url": "https://wrpocket.app/champions/shen",
+      "label": "Wild Rift Pocket Shen · skill history 7.1f and 7.3f",
+      "patch": "7.1f reference"
+    },
+    "c10_longsword": {
+      "url": "https://wrstats.app/en/items/long-sword",
+      "label": "Long Sword · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_dagger": {
+      "url": "https://wrstats.app/en/items/dagger",
+      "label": "Dagger · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_brawlersgloves": {
+      "url": "https://wrstats.app/en/items/brawlers-gloves",
+      "label": "Brawler's Gloves · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_amplifyingtome": {
+      "url": "https://wrstats.app/en/items/amplifying-tome",
+      "label": "Amplifying Tome · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_rubycrystal": {
+      "url": "https://wrstats.app/en/items/ruby-crystal",
+      "label": "Ruby Crystal · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_clotharmor": {
+      "url": "https://wrstats.app/en/items/cloth-armor",
+      "label": "Cloth Armor · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_ringofrevelation": {
+      "url": "https://wrstats.app/en/items/ring-of-revelation",
+      "label": "Ring of Revelation · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_pickaxe": {
+      "url": "https://wrstats.app/en/items/pickaxe",
+      "label": "Pickaxe · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_bfsword": {
+      "url": "https://wrstats.app/en/items/b-f-sword",
+      "label": "B. F. Sword · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_recurvebow": {
+      "url": "https://wrstats.app/en/items/recurve-bow",
+      "label": "Recurve Bow · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_vampiricscepter": {
+      "url": "https://wrstats.app/en/items/vampiric-scepter",
+      "label": "Vampiric Scepter · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_hearthboundaxe": {
+      "url": "https://wrstats.app/en/items/hearthbound-axe",
+      "label": "Hearthbound Axe · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_noonquiver": {
+      "url": "https://wrstats.app/en/items/noonquiver",
+      "label": "Noonquiver · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_zeal": {
+      "url": "https://wrstats.app/en/items/zeal",
+      "label": "Zeal · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_kircheisshard": {
+      "url": "https://wrstats.app/en/items/kircheis-shard",
+      "label": "Kircheis Shard · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_fiendishcodex": {
+      "url": "https://wrstats.app/en/items/fiendish-codex",
+      "label": "Fiendish Codex · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_blastingwand": {
+      "url": "https://wrstats.app/en/items/blasting-wand",
+      "label": "Blasting Wand · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_hauntingguise": {
+      "url": "https://wrstats.app/en/items/haunting-guise",
+      "label": "Haunting Guise · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_phage": {
+      "url": "https://wrstats.app/en/items/phage",
+      "label": "Phage · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_sheen": {
+      "url": "https://wrstats.app/en/items/sheen",
+      "label": "Sheen · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_aetherwisp": {
+      "url": "https://wrstats.app/en/items/aether-wisp",
+      "label": "Aether Wisp · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_glacialshroud": {
+      "url": "https://wrstats.app/en/items/glacial-shroud",
+      "label": "Glacial Shroud · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_wardensmail": {
+      "url": "https://wrstats.app/en/items/wardens-mail",
+      "label": "Warden's Mail · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_caulfieldswarhammer": {
+      "url": "https://wrstats.app/en/items/caulfields-warhammer",
+      "label": "Caulfield's Warhammer · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_trinityforce": {
+      "url": "https://wrstats.app/en/items/trinity-force",
+      "label": "Trinity Force · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_frozenheart": {
+      "url": "https://wrstats.app/en/items/frozen-heart",
+      "label": "Frozen Heart · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_bladeoftheruinedking": {
+      "url": "https://wrstats.app/en/items/blade-of-the-ruined-king",
+      "label": "Blade of the Ruined King · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_infinityedge": {
+      "url": "https://wrstats.app/en/items/infinity-edge",
+      "label": "Infinity Edge · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_riftmaker": {
+      "url": "https://wrstats.app/en/items/riftmaker",
+      "label": "Riftmaker · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_nashorstooth": {
+      "url": "https://wrstats.app/en/items/nashors-tooth",
+      "label": "Nashor's Tooth · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_krakenslayer": {
+      "url": "https://wrstats.app/en/items/kraken-slayer",
+      "label": "Kraken Slayer · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_rapidfirecannon": {
+      "url": "https://wrstats.app/en/items/rapid-firecannon",
+      "label": "Rapid Firecannon · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_lichbane": {
+      "url": "https://wrstats.app/en/items/lich-bane",
+      "label": "Lich Bane · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_galeforce": {
+      "url": "https://wrstats.app/en/items/galeforce",
+      "label": "Galeforce · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_essencereaver": {
+      "url": "https://wrstats.app/en/items/essence-reaver",
+      "label": "Essence Reaver · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "c10_bloodthirster": {
+      "url": "https://wrstats.app/en/items/bloodthirster",
+      "label": "Bloodthirster · WRstats 7.3g",
+      "patch": "7.3g"
+    },
+    "p104_giants-belt": {
+      "url": "https://wrstats.app/en/items/giants-belt",
+      "label": "WRstats item · 7.3g · giants-belt",
+      "patch": "7.3g"
+    },
+    "p104_kindlegem": {
+      "url": "https://wrstats.app/en/items/kindlegem",
+      "label": "WRstats item · 7.3g · kindlegem",
+      "patch": "7.3g"
+    },
+    "p104_bamis-cinder": {
+      "url": "https://wrstats.app/en/items/bamis-cinder",
+      "label": "WRstats item · 7.3g · bamis-cinder",
+      "patch": "7.3g"
+    },
+    "p104_chain-vest": {
+      "url": "https://wrstats.app/en/items/chain-vest",
+      "label": "WRstats item · 7.3g · chain-vest",
+      "patch": "7.3g"
+    },
+    "p104_boots-of-speed": {
+      "url": "https://wrstats.app/en/items/boots-of-speed",
+      "label": "WRstats item · 7.3g · boots-of-speed",
+      "patch": "7.3g"
+    },
+    "p104_null-magic-mantle": {
+      "url": "https://wrstats.app/en/items/null-magic-mantle",
+      "label": "WRstats item · 7.3g · null-magic-mantle",
+      "patch": "7.3g"
+    },
+    "p104_needlessly-large-rod": {
+      "url": "https://wrstats.app/en/items/needlessly-large-rod",
+      "label": "WRstats item · 7.3g · needlessly-large-rod",
+      "patch": "7.3g"
+    },
+    "p104_hextech-alternator": {
+      "url": "https://wrstats.app/en/items/hextech-alternator",
+      "label": "WRstats item · 7.3g · hextech-alternator",
+      "patch": "7.3g"
+    },
+    "p104_bramble-vest": {
+      "url": "https://wrstats.app/en/items/bramble-vest",
+      "label": "WRstats item · 7.3g · bramble-vest",
+      "patch": "7.3g"
+    },
+    "p104_negatron-cloak": {
+      "url": "https://wrstats.app/en/items/negatron-cloak",
+      "label": "WRstats item · 7.3g · negatron-cloak",
+      "patch": "7.3g"
+    },
+    "p104_heartsteel": {
+      "url": "https://wrstats.app/en/items/heartsteel",
+      "label": "WRstats item · 7.3g · heartsteel",
+      "patch": "7.3g"
+    },
+    "p104_sunfire-aegis": {
+      "url": "https://wrstats.app/en/items/sunfire-aegis",
+      "label": "WRstats item · 7.3g · sunfire-aegis",
+      "patch": "7.3g"
+    },
+    "p104_boots-of-mana": {
+      "url": "https://wrstats.app/en/items/boots-of-mana",
+      "label": "WRstats item · 7.3g · boots-of-mana",
+      "patch": "7.3g"
+    },
+    "p104_berserkers-greaves": {
+      "url": "https://wrstats.app/en/items/berserkers-greaves",
+      "label": "WRstats item · 7.3g · berserkers-greaves",
+      "patch": "7.3g"
+    },
+    "p104_plated-steelcaps": {
+      "url": "https://wrstats.app/en/items/plated-steelcaps",
+      "label": "WRstats item · 7.3g · plated-steelcaps",
+      "patch": "7.3g"
+    },
+    "p104_mercurys-treads": {
+      "url": "https://wrstats.app/en/items/mercurys-treads",
+      "label": "WRstats item · 7.3g · mercurys-treads",
+      "patch": "7.3g"
+    },
+    "p104_ionian-boots-of-lucidity": {
+      "url": "https://wrstats.app/en/items/ionian-boots-of-lucidity",
+      "label": "WRstats item · 7.3g · ionian-boots-of-lucidity",
+      "patch": "7.3g"
+    },
+    "p104_gluttonous-greaves": {
+      "url": "https://wrstats.app/en/items/gluttonous-greaves",
+      "label": "WRstats item · 7.3g · gluttonous-greaves",
+      "patch": "7.3g"
+    },
+    "p104_boots-of-dynamism": {
+      "url": "https://wrstats.app/en/items/boots-of-dynamism",
+      "label": "WRstats item · 7.3g · boots-of-dynamism",
+      "patch": "7.3g"
+    },
+    "p104_thornmail": {
+      "url": "https://wrstats.app/en/items/thornmail",
+      "label": "WRstats item · 7.3g · thornmail",
+      "patch": "7.3g"
+    },
+    "p104_black-cleaver": {
+      "url": "https://wrstats.app/en/items/black-cleaver",
+      "label": "WRstats item · 7.3g · black-cleaver",
+      "patch": "7.3g"
+    },
+    "p104_guinsoos-rageblade": {
+      "url": "https://wrstats.app/en/items/guinsoos-rageblade",
+      "label": "WRstats item · 7.3g · guinsoos-rageblade",
+      "patch": "7.3g"
+    },
+    "p104_rabadons-deathcap": {
+      "url": "https://wrstats.app/en/items/rabadons-deathcap",
+      "label": "WRstats item · 7.3g · rabadons-deathcap",
+      "patch": "7.3g"
+    },
+    "p104_infinity-orb": {
+      "url": "https://wrstats.app/en/items/infinity-orb",
+      "label": "WRstats item · 7.3g · infinity-orb",
+      "patch": "7.3g"
+    },
+    "p104_radiant-virtue": {
+      "url": "https://wrstats.app/en/items/radiant-virtue",
+      "label": "WRstats item · 7.3g · radiant-virtue",
+      "patch": "7.3g"
+    },
+    "p104_unending-despair": {
+      "url": "https://wrstats.app/en/items/unending-despair",
+      "label": "WRstats item · 7.3g · unending-despair",
+      "patch": "7.3g"
+    },
+    "p104_lost-chapter": {
+      "url": "https://wrstats.app/en/items/lost-chapter",
+      "label": "WRstats item · 7.3g · lost-chapter",
+      "patch": "7.3g"
+    },
+    "p104_fated-ashes": {
+      "url": "https://wrstats.app/en/items/fated-ashes",
+      "label": "WRstats item · 7.3g · fated-ashes",
+      "patch": "7.3g"
+    },
+    "p104_bandleglass-mirror": {
+      "url": "https://wrstats.app/en/items/bandleglass-mirror",
+      "label": "WRstats item · 7.3g · bandleglass-mirror",
+      "patch": "7.3g"
+    },
+    "p104_ludens-echo": {
+      "url": "https://wrstats.app/en/items/ludens-echo",
+      "label": "WRstats item · 7.3g · ludens-echo",
+      "patch": "7.3g"
+    },
+    "p104_blackfire-torch": {
+      "url": "https://wrstats.app/en/items/blackfire-torch",
+      "label": "WRstats item · 7.3g · blackfire-torch",
+      "patch": "7.3g"
+    },
+    "p104_eclipse": {
+      "url": "https://wrstats.app/en/items/eclipse",
+      "label": "WRstats item · 7.3g · eclipse",
+      "patch": "7.3g"
+    },
+    "p104_stormrazor": {
+      "url": "https://wrstats.app/en/items/stormrazor",
+      "label": "WRstats item · 7.3g · stormrazor",
+      "patch": "7.3g"
+    },
+    "p104_harmonic-echo": {
+      "url": "https://wrstats.app/en/items/harmonic-echo",
+      "label": "WRstats item · 7.3g · harmonic-echo",
+      "patch": "7.3g"
+    },
+    "riot1041_72e": {
+      "url": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-72e/",
+      "label": "Riot official 7.2e",
+      "patch": "7.2e"
+    },
+    "riot1041_73b": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "label": "Riot official 7.3b",
+      "patch": "7.3b"
+    },
+    "riot1041_72": {
+      "url": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-2/",
+      "label": "Riot official 7.2",
+      "patch": "7.2"
+    },
+    "p1041_last-whisper": {
+      "url": "https://wrstats.app/en/items/last-whisper",
+      "label": "WRstats item card · 7.3g · Last Whisper",
+      "patch": "7.3g"
+    },
+    "p1041_executioners-calling": {
+      "url": "https://wrstats.app/en/items/executioners-calling",
+      "label": "WRstats item card · 7.3g · Executioner's Calling",
+      "patch": "7.3g"
+    },
+    "p1041_serrated-dirk": {
+      "url": "https://wrstats.app/en/items/serrated-dirk",
+      "label": "WRstats item card · 7.3g · Serrated Dirk",
+      "patch": "7.3g"
+    },
+    "p1041_forbidden-idol": {
+      "url": "https://wrstats.app/en/items/forbidden-idol",
+      "label": "WRstats item card · 7.3g · Forbidden Idol",
+      "patch": "7.3g"
+    },
+    "p1041_tear-of-the-goddess": {
+      "url": "https://wrstats.app/en/items/tear-of-the-goddess",
+      "label": "WRstats item card · 7.3g · Tear of the Goddess",
+      "patch": "7.3g"
+    },
+    "p1041_winged-moonplate": {
+      "url": "https://wrstats.app/en/items/winged-moonplate",
+      "label": "WRstats item card · 7.3g · Winged Moonplate",
+      "patch": "7.3g"
+    },
+    "p1041_jaurims-fist": {
+      "url": "https://wrstats.app/en/items/jaurims-fist",
+      "label": "WRstats item card · 7.3g · Jaurim's Fist",
+      "patch": "7.3g"
+    },
+    "p1041_verdant-barrier": {
+      "url": "https://wrstats.app/en/items/verdant-barrier",
+      "label": "WRstats item card · 7.3g · Verdant Barrier",
+      "patch": "7.3g"
+    },
+    "p1041_void-amethyst": {
+      "url": "https://wrstats.app/en/items/void-amethyst",
+      "label": "WRstats item card · 7.3g · Void Amethyst",
+      "patch": "7.3g"
+    },
+    "p1041_seekers-armguard": {
+      "url": "https://wrstats.app/en/items/seekers-armguard",
+      "label": "WRstats item card · 7.3g · Seeker's Armguard",
+      "patch": "7.3g"
+    },
+    "p1041_quicksilver-sash": {
+      "url": "https://wrstats.app/en/items/quicksilver-sash",
+      "label": "WRstats item card · 7.3g · Quicksilver Sash",
+      "patch": "7.3g"
+    },
+    "p1041_spectres-cowl": {
+      "url": "https://wrstats.app/en/items/spectres-cowl",
+      "label": "WRstats item card · 7.3g · Spectre's Cowl",
+      "patch": "7.3g"
+    },
+    "p1041_hexdrinker": {
+      "url": "https://wrstats.app/en/items/hexdrinker",
+      "label": "WRstats item card · 7.3g · Hexdrinker",
+      "patch": "7.3g"
+    },
+    "p1041_catalyst-of-aeons": {
+      "url": "https://wrstats.app/en/items/catalyst-of-aeons",
+      "label": "WRstats item card · 7.3g · Catalyst of Aeons",
+      "patch": "7.3g"
+    },
+    "p1041_oblivion-orb": {
+      "url": "https://wrstats.app/en/items/oblivion-orb",
+      "label": "WRstats item card · 7.3g · Oblivion Orb",
+      "patch": "7.3g"
+    },
+    "p1041_ionian-boots-of-lucidity": {
+      "url": "https://wrstats.app/en/items/ionian-boots-of-lucidity",
+      "label": "WRstats item card · 7.3g · Ionian Boots of Lucidity",
+      "patch": "7.3g"
+    },
+    "p1041_shurelyas-battlesong": {
+      "url": "https://wrstats.app/en/items/shurelyas-battlesong",
+      "label": "WRstats item card · 7.3g · Shurelya's Battlesong",
+      "patch": "7.3g"
+    },
+    "p1041_berserkers-greaves": {
+      "url": "https://wrstats.app/en/items/berserkers-greaves",
+      "label": "WRstats item card · 7.3g · Berserker's Greaves",
+      "patch": "7.3g"
+    },
+    "p1041_boots-of-dynamism": {
+      "url": "https://wrstats.app/en/items/boots-of-dynamism",
+      "label": "WRstats item card · 7.3g · Boots of Dynamism",
+      "patch": "7.3g"
+    },
+    "p1041_mercurys-treads": {
+      "url": "https://wrstats.app/en/items/mercurys-treads",
+      "label": "WRstats item card · 7.3g · Mercury's Treads",
+      "patch": "7.3g"
+    },
+    "p1041_deaths-dance": {
+      "url": "https://wrstats.app/en/items/deaths-dance",
+      "label": "WRstats item card · 7.3g · Death's Dance",
+      "patch": "7.3g"
+    },
+    "p1041_warmogs-armor": {
+      "url": "https://wrstats.app/en/items/warmogs-armor",
+      "label": "WRstats item card · 7.3g · Warmog's Armor",
+      "patch": "7.3g"
+    },
+    "p1041_ardent-censer": {
+      "url": "https://wrstats.app/en/items/ardent-censer",
+      "label": "WRstats item card · 7.3g · Ardent Censer",
+      "patch": "7.3g"
+    },
+    "p1041_echoes-of-helia": {
+      "url": "https://wrstats.app/en/items/echoes-of-helia",
+      "label": "WRstats item card · 7.3g · Echoes of Helia",
+      "patch": "7.3g"
+    },
+    "p1041_amaranths-twinguard": {
+      "url": "https://wrstats.app/en/items/amaranths-twinguard",
+      "label": "WRstats item card · 7.3g · Amaranth's Twinguard",
+      "patch": "7.3g"
+    },
+    "p1041_mortal-reminder": {
+      "url": "https://wrstats.app/en/items/mortal-reminder",
+      "label": "WRstats item card · 7.3g · Mortal Reminder",
+      "patch": "7.3g"
+    },
+    "p1041_guardian-angel": {
+      "url": "https://wrstats.app/en/items/guardian-angel",
+      "label": "WRstats item card · 7.3g · Guardian Angel",
+      "patch": "7.3g"
+    },
+    "p1041_banshees-veil": {
+      "url": "https://wrstats.app/en/items/banshees-veil",
+      "label": "WRstats item card · 7.3g · Banshee's Veil",
+      "patch": "7.3g"
+    },
+    "p1041_zekes-convergence": {
+      "url": "https://wrstats.app/en/items/zekes-convergence",
+      "label": "WRstats item card · 7.3g · Zeke's Convergence",
+      "patch": "7.3g"
+    },
+    "p1041_seryldas-grudge": {
+      "url": "https://wrstats.app/en/items/seryldas-grudge",
+      "label": "WRstats item card · 7.3g · Serylda's Grudge",
+      "patch": "7.3g"
+    },
+    "p1041_serpents-fang": {
+      "url": "https://wrstats.app/en/items/serpents-fang",
+      "label": "WRstats item card · 7.3g · Serpent's Fang",
+      "patch": "7.3g"
+    },
+    "p1041_oceanids-trident": {
+      "url": "https://wrstats.app/en/items/oceanids-trident",
+      "label": "WRstats item card · 7.3g · Oceanid's Trident",
+      "patch": "7.3g"
+    },
+    "p1041_cryptbloom": {
+      "url": "https://wrstats.app/en/items/cryptbloom",
+      "label": "WRstats item card · 7.3g · Cryptbloom",
+      "patch": "7.3g"
+    },
+    "p1041_void-staff": {
+      "url": "https://wrstats.app/en/items/void-staff",
+      "label": "WRstats item card · 7.3g · Void Staff",
+      "patch": "7.3g"
+    },
+    "p1041_knights-vow": {
+      "url": "https://wrstats.app/en/items/knights-vow",
+      "label": "WRstats item card · 7.3g · Knight's Vow",
+      "patch": "7.3g"
+    },
+    "p1041_force-of-nature": {
+      "url": "https://wrstats.app/en/items/force-of-nature",
+      "label": "WRstats item card · 7.3g · Force of Nature",
+      "patch": "7.3g"
+    },
+    "p1041_zhonyas-hourglass": {
+      "url": "https://wrstats.app/en/items/zhonyas-hourglass",
+      "label": "WRstats item card · 7.3g · Zhonya's Hourglass",
+      "patch": "7.3g"
+    },
+    "p1041_yun-tal-wildarrows": {
+      "url": "https://wrstats.app/en/items/yun-tal-wildarrows",
+      "label": "WRstats item card · 7.3g · Yun Tal Wildarrows",
+      "patch": "7.3g"
+    },
+    "p1041_the-collector": {
+      "url": "https://wrstats.app/en/items/the-collector",
+      "label": "WRstats item card · 7.3g · The Collector",
+      "patch": "7.3g"
+    },
+    "p1041_lord-dominiks-regard": {
+      "url": "https://wrstats.app/en/items/lord-dominiks-regard",
+      "label": "WRstats item card · 7.3g · Lord Dominik's Regard",
+      "patch": "7.3g"
+    },
+    "p1041_mikaels-blessing": {
+      "url": "https://wrstats.app/en/items/mikaels-blessing",
+      "label": "WRstats item card · 7.3g · Mikael's Blessing",
+      "patch": "7.3g"
+    },
+    "p1041_mercurial-scimitar": {
+      "url": "https://wrstats.app/en/items/mercurial-scimitar",
+      "label": "WRstats item card · 7.3g · Mercurial Scimitar",
+      "patch": "7.3g"
+    },
+    "p1041_hullbreaker": {
+      "url": "https://wrstats.app/en/items/hullbreaker",
+      "label": "WRstats item card · 7.3g · Hullbreaker",
+      "patch": "7.3g"
+    },
+    "p1041_steraks-gage": {
+      "url": "https://wrstats.app/en/items/steraks-gage",
+      "label": "WRstats item card · 7.3g · Sterak's Gage",
+      "patch": "7.3g"
+    },
+    "p1041_kaenic-rookern": {
+      "url": "https://wrstats.app/en/items/kaenic-rookern",
+      "label": "WRstats item card · 7.3g · Kaenic Rookern",
+      "patch": "7.3g"
+    },
+    "p1041_randuins-omen": {
+      "url": "https://wrstats.app/en/items/randuins-omen",
+      "label": "WRstats item card · 7.3g · Randuin's Omen",
+      "patch": "7.3g"
+    },
+    "p1041_edge-of-night": {
+      "url": "https://wrstats.app/en/items/edge-of-night",
+      "label": "WRstats item card · 7.3g · Edge of Night",
+      "patch": "7.3g"
+    },
+    "p1041_archangels-staff": {
+      "url": "https://wrstats.app/en/items/archangels-staff",
+      "label": "WRstats item card · 7.3g · Archangel's Staff",
+      "patch": "7.3g"
+    },
+    "p1041_liandrys-torment": {
+      "url": "https://wrstats.app/en/items/liandrys-torment",
+      "label": "WRstats item card · 7.3g · Liandry's Torment",
+      "patch": "7.3g"
+    },
+    "p1041_youmuus-ghostblade": {
+      "url": "https://wrstats.app/en/items/youmuus-ghostblade",
+      "label": "WRstats item card · 7.3g · Youmuu's Ghostblade",
+      "patch": "7.3g"
+    },
+    "p1041_terminus": {
+      "url": "https://wrstats.app/en/items/terminus",
+      "label": "WRstats item card · 7.3g · Terminus",
+      "patch": "7.3g"
+    },
+    "p1041_sundered-sky": {
+      "url": "https://wrstats.app/en/items/sundered-sky",
+      "label": "WRstats item card · 7.3g · Sundered Sky",
+      "patch": "7.3g"
+    },
+    "p1041_spear-of-shojin": {
+      "url": "https://wrstats.app/en/items/spear-of-shojin",
+      "label": "WRstats item card · 7.3g · Spear of Shojin",
+      "patch": "7.3g"
+    },
+    "p1041_staff-of-flowing-water": {
+      "url": "https://wrstats.app/en/items/staff-of-flowing-water",
+      "label": "WRstats item card · 7.3g · Staff of Flowing Water",
+      "patch": "7.3g"
+    },
+    "p1041_redemption": {
+      "url": "https://wrstats.app/en/items/redemption",
+      "label": "WRstats item card · 7.3g · Redemption",
+      "patch": "7.3g"
+    },
+    "p1041_maw-of-malmortius": {
+      "url": "https://wrstats.app/en/items/maw-of-malmortius",
+      "label": "WRstats item card · 7.3g · Maw of Malmortius",
+      "patch": "7.3g"
+    },
+    "p1041_hexoptics-c44": {
+      "url": "https://wrstats.app/en/items/hexoptics-c44",
+      "label": "WRstats item card · 7.3g · Hexoptics C44",
+      "patch": "7.3g"
+    },
+    "p1041_manamune": {
+      "url": "https://wrstats.app/en/items/manamune",
+      "label": "WRstats item card · 7.3g · Manamune",
+      "patch": "7.3g"
+    },
+    "p1041_dusk-and-dawn": {
+      "url": "https://wrstats.app/en/items/dusk-and-dawn",
+      "label": "WRstats item card · 7.3g · Dusk and Dawn",
+      "patch": "7.3g"
+    },
+    "p1041_malignance": {
+      "url": "https://wrstats.app/en/items/malignance",
+      "label": "WRstats item card · 7.3g · Malignance",
+      "patch": "7.3g"
+    },
+    "p1041_stormsurge": {
+      "url": "https://wrstats.app/en/items/stormsurge",
+      "label": "WRstats item card · 7.3g · Stormsurge",
+      "patch": "7.3g"
+    },
+    "p1041_iceborn-gauntlet": {
+      "url": "https://wrstats.app/en/items/iceborn-gauntlet",
+      "label": "WRstats item card · 7.3g · Iceborn Gauntlet",
+      "patch": "7.3g"
+    },
+    "p1041_runaans-hurricane": {
+      "url": "https://wrstats.app/en/items/runaans-hurricane",
+      "label": "WRstats item card · 7.3g · Runaan's Hurricane",
+      "patch": "7.3g"
+    },
+    "p1041_duskblade-of-draktharr": {
+      "url": "https://wrstats.app/en/items/duskblade-of-draktharr",
+      "label": "WRstats item card · 7.3g · Duskblade of Draktharr",
+      "patch": "7.3g"
+    },
+    "p1041_hollow-radiance": {
+      "url": "https://wrstats.app/en/items/hollow-radiance",
+      "label": "WRstats item card · 7.3g · Hollow Radiance",
+      "patch": "7.3g"
+    },
+    "p1041_divine-sunderer": {
+      "url": "https://wrstats.app/en/items/divine-sunderer",
+      "label": "WRstats item card · 7.3g · Divine Sunderer",
+      "patch": "7.3g"
+    },
+    "p1041_gargoyle-stoneplate": {
+      "url": "https://wrstats.app/en/items/gargoyle-stoneplate",
+      "label": "WRstats item card · 7.3g · Gargoyle Stoneplate",
+      "patch": "7.3g"
+    },
+    "p1041_imperial-mandate": {
+      "url": "https://wrstats.app/en/items/imperial-mandate",
+      "label": "WRstats item card · 7.3g · Imperial Mandate",
+      "patch": "7.3g"
+    },
+    "p1041_cosmic-drive": {
+      "url": "https://wrstats.app/en/items/cosmic-drive",
+      "label": "WRstats item card · 7.3g · Cosmic Drive",
+      "patch": "7.3g"
+    },
+    "p1041_rod-of-ages": {
+      "url": "https://wrstats.app/en/items/rod-of-ages",
+      "label": "WRstats item card · 7.3g · Rod of Ages",
+      "patch": "7.3g"
+    },
+    "p1041_horizon-focus": {
+      "url": "https://wrstats.app/en/items/horizon-focus",
+      "label": "WRstats item card · 7.3g · Horizon Focus",
+      "patch": "7.3g"
+    },
+    "p1041_wits-end": {
+      "url": "https://wrstats.app/en/items/wits-end",
+      "label": "WRstats item card · 7.3g · Wit's End",
+      "patch": "7.3g"
+    },
+    "p1041_navori-quickblades": {
+      "url": "https://wrstats.app/en/items/navori-quickblades",
+      "label": "WRstats item card · 7.3g · Navori Quickblades",
+      "patch": "7.3g"
+    },
+    "p1041_dead-mans-plate": {
+      "url": "https://wrstats.app/en/items/dead-mans-plate",
+      "label": "WRstats item card · 7.3g · Dead Man's Plate",
+      "patch": "7.3g"
+    },
+    "p1041_overlords-bloodmail": {
+      "url": "https://wrstats.app/en/items/overlords-bloodmail",
+      "label": "WRstats item card · 7.3g · Overlord's Bloodmail",
+      "patch": "7.3g"
+    },
+    "p1041_abyssal-mask": {
+      "url": "https://wrstats.app/en/items/abyssal-mask",
+      "label": "WRstats item card · 7.3g · Abyssal Mask",
+      "patch": "7.3g"
+    },
+    "p1041_stridebreaker": {
+      "url": "https://wrstats.app/en/items/stridebreaker",
+      "label": "WRstats item card · 7.3g · Stridebreaker",
+      "patch": "7.3g"
+    },
+    "p1041_immortal-shieldbow": {
+      "url": "https://wrstats.app/en/items/immortal-shieldbow",
+      "label": "WRstats item card · 7.3g · Immortal Shieldbow",
+      "patch": "7.3g"
+    },
+    "p1041_bloodletters-curse": {
+      "url": "https://wrstats.app/en/items/bloodletters-curse",
+      "label": "WRstats item card · 7.3g · Bloodletter's Curse",
+      "patch": "7.3g"
+    },
+    "p1041_hextech-rocketbelt": {
+      "url": "https://wrstats.app/en/items/hextech-rocketbelt",
+      "label": "WRstats item card · 7.3g · Hextech Rocketbelt",
+      "patch": "7.3g"
+    },
+    "p1041_rylais-crystal-scepter": {
+      "url": "https://wrstats.app/en/items/rylais-crystal-scepter",
+      "label": "WRstats item card · 7.3g · Rylai's Crystal Scepter",
+      "patch": "7.3g"
+    },
+    "p1041_fiendhunter-bolts": {
+      "url": "https://wrstats.app/en/items/fiendhunter-bolts",
+      "label": "WRstats item card · 7.3g · Fiendhunter Bolts",
+      "patch": "7.3g"
+    },
+    "p1041_chempunk-chainsword": {
+      "url": "https://wrstats.app/en/items/chempunk-chainsword",
+      "label": "WRstats item card · 7.3g · Chempunk Chainsword",
+      "patch": "7.3g"
+    },
+    "p1041_goredrinker": {
+      "url": "https://wrstats.app/en/items/goredrinker",
+      "label": "WRstats item card · 7.3g · Goredrinker",
+      "patch": "7.3g"
+    },
+    "p1041_morellonomicon": {
+      "url": "https://wrstats.app/en/items/morellonomicon",
+      "label": "WRstats item card · 7.3g · Morellonomicon",
+      "patch": "7.3g"
+    },
+    "p1041_yordle-trap": {
+      "url": "https://wrstats.app/en/items/yordle-trap",
+      "label": "WRstats item card · 7.3g · Yordle Trap",
+      "patch": "7.3g"
+    },
+    "p1041_locket-of-the-iron-solari": {
+      "url": "https://wrstats.app/en/items/locket-of-the-iron-solari",
+      "label": "WRstats item card · 7.3g · Locket of the Iron Solari",
+      "patch": "7.3g"
+    },
+    "p1041_dawnshroud": {
+      "url": "https://wrstats.app/en/items/dawnshroud",
+      "label": "WRstats item card · 7.3g · Dawnshroud",
+      "patch": "7.3g"
+    },
+    "p1041_mantle-of-the-twelfth-hour": {
+      "url": "https://wrstats.app/en/items/mantle-of-the-twelfth-hour",
+      "label": "WRstats item card · 7.3g · Mantle of the Twelfth Hour",
+      "patch": "7.3g"
+    },
+    "p1041_winters-approach": {
+      "url": "https://wrstats.app/en/items/winters-approach",
+      "label": "WRstats item card · 7.3g · Winter's Approach",
+      "patch": "7.3g"
+    },
+    "p1041_titanic-hydra": {
+      "url": "https://wrstats.app/en/items/titanic-hydra",
+      "label": "WRstats item card · 7.3g · Titanic Hydra",
+      "patch": "7.3g"
+    },
+    "p1041_experimental-hexplate": {
+      "url": "https://wrstats.app/en/items/experimental-hexplate",
+      "label": "WRstats item card · 7.3g · Experimental Hexplate",
+      "patch": "7.3g"
+    },
+    "p1041_phantom-dancer": {
+      "url": "https://wrstats.app/en/items/phantom-dancer",
+      "label": "WRstats item card · 7.3g · Phantom Dancer",
+      "patch": "7.3g"
+    },
+    "p1041_spellslingers-shoes": {
+      "url": "https://wrstats.app/en/items/spellslingers-shoes",
+      "label": "WRstats item card · 7.3g · Spellslinger's Shoes",
+      "patch": "7.3g"
+    },
+    "p1041_chainlaced-crushers": {
+      "url": "https://wrstats.app/en/items/chainlaced-crushers",
+      "label": "WRstats item card · 7.3g · Chainlaced Crushers",
+      "patch": "7.3g"
+    },
+    "p1041_gunmetal-greaves": {
+      "url": "https://wrstats.app/en/items/gunmetal-greaves",
+      "label": "WRstats item card · 7.3g · Gunmetal Greaves",
+      "patch": "7.3g"
+    },
+    "p1041_armored-advance": {
+      "url": "https://wrstats.app/en/items/armored-advance",
+      "label": "WRstats item card · 7.3g · Armored Advance",
+      "patch": "7.3g"
+    },
+    "p1041_immortal-treads": {
+      "url": "https://wrstats.app/en/items/immortal-treads",
+      "label": "WRstats item card · 7.3g · Immortal Treads",
+      "patch": "7.3g"
+    },
+    "p1041_armorcrusher-boots": {
+      "url": "https://wrstats.app/en/items/armorcrusher-boots",
+      "label": "WRstats item card · 7.3g · Armorcrusher Boots",
+      "patch": "7.3g"
+    },
+    "p1041_crimson-lucidity": {
+      "url": "https://wrstats.app/en/items/crimson-lucidity",
+      "label": "WRstats item card · 7.3g · Crimson Lucidity",
+      "patch": "7.3g"
+    },
+    "p1041_bulwark-of-the-mountain": {
+      "url": "https://wrstats.app/en/items/bulwark-of-the-mountain",
+      "label": "WRstats item card · 7.3g · Bulwark of the Mountain",
+      "patch": "7.3g"
+    },
+    "p1041_black-mist-scythe": {
+      "url": "https://wrstats.app/en/items/black-mist-scythe",
+      "label": "WRstats item card · 7.3g · Black Mist Scythe",
+      "patch": "7.3g"
+    },
+    "p1041_statikk-shiv": {
+      "url": "https://wrstats.app/en/items/statikk-shiv",
+      "label": "WRstats item card · 7.3g · Statikk Shiv",
+      "patch": "7.3g"
+    },
+    "p1041_diadem-of-songs": {
+      "url": "https://wrstats.app/en/items/diadem-of-songs",
+      "label": "WRstats item card · 7.3g · Diadem of Songs",
+      "patch": "7.3g"
+    },
+    "p1041_muramana": {
+      "url": "https://wrstats.app/en/items/muramana",
+      "label": "WRstats item card · 7.3g · Muramana",
+      "patch": "7.3g"
+    },
+    "p1041_seraphs-embrace": {
+      "url": "https://wrstats.app/en/items/seraphs-embrace",
+      "label": "WRstats item card · 7.3g · Seraph's Embrace",
+      "patch": "7.3g"
+    },
+    "riot1045_73d": {
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "label": "Riot · Wild Rift 7.3d"
+    },
+    "champ1045_yi": {
+      "url": "https://wiki.leagueoflegends.com/en-us/WR:Master_Yi",
+      "label": "Wild Rift Wiki · Master Yi ability details; legacy snapshot, cross-check patch"
+    },
+    "champ1045_vayne": {
+      "url": "https://wiki.leagueoflegends.com/en-us/WR:Vayne",
+      "label": "Wild Rift Wiki · Vayne ability details; legacy snapshot, cross-check patch"
+    },
+    "champ1045_garen": {
+      "url": "https://wiki.leagueoflegends.com/en-us/WR:Garen",
+      "label": "Wild Rift Wiki · Garen ability details; legacy snapshot, cross-check patch"
+    },
+    "wiki1045b_ahri": {
+      "url": "https://wiki.leagueoflegends.com/en-us/WR:Ahri",
+      "label": "Wild Rift Wiki · Ahri · historical baseline, not client verified"
+    },
+    "wiki1045b_lux": {
+      "url": "https://wiki.leagueoflegends.com/en-us/WR:Lux",
+      "label": "Wild Rift Wiki · Lux · historical baseline, not client verified"
+    },
+    "wiki1045b_annie": {
+      "url": "https://wiki.leagueoflegends.com/en-us/WR:Annie",
+      "label": "Wild Rift Wiki · Annie · historical baseline, not client verified"
+    },
+    "wiki1045b_malphite": {
+      "url": "https://wiki.leagueoflegends.com/en-us/WR:Malphite",
+      "label": "Wild Rift Wiki · Malphite · historical baseline, not client verified"
+    },
+    "wiki1045b_lee_sin": {
+      "url": "https://wiki.leagueoflegends.com/en-us/WR:Lee_Sin",
+      "label": "Wild Rift Wiki · Lee Sin · historical baseline, not client verified"
+    },
+    "wiki1045b_shen": {
+      "url": "https://wiki.leagueoflegends.com/en-us/WR:Shen",
+      "label": "Wild Rift Wiki · Shen · historical baseline, not client verified"
+    },
+    "wiki1045b_aatrox": {
+      "url": "https://wiki.leagueoflegends.com/en-us/WR:Aatrox",
+      "label": "Wild Rift Wiki · Aatrox · historical baseline, not client verified"
+    },
+    "wiki1045b_nasus": {
+      "url": "https://wiki.leagueoflegends.com/en-us/WR:Nasus",
+      "label": "Wild Rift Wiki · Nasus · historical baseline, not client verified"
+    },
+    "wiki1045b_viktor": {
+      "url": "https://wiki.leagueoflegends.com/en-us/WR:Viktor",
+      "label": "Wild Rift Wiki · Viktor · historical baseline, not client verified"
+    },
+    "wiki1045b_kalista": {
+      "url": "https://wiki.leagueoflegends.com/en-us/WR:Kalista",
+      "label": "Wild Rift Wiki · Kalista · historical baseline, not client verified"
+    },
+    "wiki1045b_irelia": {
+      "url": "https://wiki.leagueoflegends.com/en-us/WR:Irelia",
+      "label": "Wild Rift Wiki · Irelia · historical baseline, not client verified"
+    },
+    "wiki1045b_nocturne": {
+      "url": "https://wiki.leagueoflegends.com/en-us/WR:Nocturne",
+      "label": "Wild Rift Wiki · Nocturne · historical baseline, not client verified"
+    },
+    "pocket1045b_hwei": {
+      "url": "https://wrpocket.app/en/champions/hwei",
+      "label": "Wild Rift Pocket · Hwei 7.3g · secondary"
+    },
+    "pocket1045b_sylas": {
+      "url": "https://wrpocket.app/en/champions/sylas",
+      "label": "Wild Rift Pocket · Sylas 7.3g · secondary"
+    }
+  },
+  "rune_topology": {
+    "patch": "7.3g",
+    "scope": "Layout reference for canonical Core R2 only; not mechanic coverage or client verification",
+    "sources": [
+      "https://wrstats.app/en/runes",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1/",
+      "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3/",
+      "https://www.wr-meta.com/create-build/51/",
+      "https://wrstats.app/en/runes/nimbus-cloak"
+    ],
+    "conflicts": {
+      "Nimbus Cloak": "Riot 7.1 explicitly states Resolve row 3; WRstats 7.3g header says Sorcery row 3 but its own change history says Resolve row 3. Official placement used provisionally; pages containing this rune report unresolved topology, not verified."
+    },
+    "excluded": "WRstats lists Mark of the Weak and removed Legend: Tenacity; neither is in canonical R2. Riot 7.3 explicitly replaces Legend: Tenacity with Legend: Haste. Do not add records to Core.",
+    "keystones": [
+      "Aery",
+      "Arcane Comet",
+      "Conqueror",
+      "Dark Harvest",
+      "Electrocute",
+      "Empowerment",
+      "First Strike",
+      "Fleet Footwork",
+      "Grasp of the Undying",
+      "Guardian",
+      "Ice Overlord",
+      "Lethal Tempo",
+      "Phase Rush"
+    ],
+    "rows": {
+      "Domination": [
+        [
+          "Cheap Shot",
+          "Empowered Attack",
+          "Sudden Impact"
+        ],
+        [
+          "Chain Assault",
+          "Hubris",
+          "Tyrant"
+        ],
+        [
+          "Eyeball Collector",
+          "Relentless Hunter",
+          "Zombie Ward"
+        ]
+      ],
+      "Precision": [
+        [
+          "Battle Zeal",
+          "Brutal",
+          "Triumph"
+        ],
+        [
+          "Coup de Grace",
+          "Cut Down",
+          "Last Stand"
+        ],
+        [
+          "Legend: Alacrity",
+          "Legend: Bloodline",
+          "Legend: Haste"
+        ]
+      ],
+      "Resolve": [
+        [
+          "Courage of the Colossus",
+          "Demolish",
+          "Font of Life",
+          "Unshakeable"
+        ],
+        [
+          "Bone Plating",
+          "Nullifying Orb",
+          "Second Wind"
+        ],
+        [
+          "Overgrowth",
+          "Perseverance",
+          "Revitalize",
+          "Nimbus Cloak"
+        ]
+      ],
+      "Sorcery": [
+        [
+          "Axiom Arcanist",
+          "Botanist",
+          "Hextech Flashtraption",
+          "Manaflow Band"
+        ],
+        [
+          "Absolute Focus",
+          "Celerity",
+          "Transcendence"
+        ],
+        [
+          "Gathering Storm",
+          "Ixtali Seedjar",
+          "Scorch"
+        ]
+      ]
+    }
+  },
+  "audit_sources": [
+    "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+    "https://wrstats.app/en/items/amaranths-twinguard",
+    "https://wrstats.app/en/items/blackfire-torch",
+    "https://wrstats.app/en/items/bloodletters-curse",
+    "https://wrstats.app/en/items/bloodthirster",
+    "https://wrstats.app/en/items/deaths-dance",
+    "https://wrstats.app/en/items/eclipse",
+    "https://wrstats.app/en/items/force-of-nature",
+    "https://wrstats.app/en/items/frozen-heart",
+    "https://wrstats.app/en/items/hextech-alternator",
+    "https://wrstats.app/en/items/immortal-shieldbow",
+    "https://wrstats.app/en/items/infinity-orb",
+    "https://wrstats.app/en/items/kircheis-shard",
+    "https://wrstats.app/en/items/ludens-echo",
+    "https://wrstats.app/en/items/malignance",
+    "https://wrstats.app/en/items/maw-of-malmortius",
+    "https://wrstats.app/en/items/navori-quickblades",
+    "https://wrstats.app/en/items/overlords-bloodmail",
+    "https://wrstats.app/en/items/phantom-dancer",
+    "https://wrstats.app/en/items/randuins-omen",
+    "https://wrstats.app/en/items/rapid-firecannon",
+    "https://wrstats.app/en/items/spear-of-shojin",
+    "https://wrstats.app/en/items/steraks-gage",
+    "https://wrstats.app/en/items/stormrazor",
+    "https://wrstats.app/en/items/stormsurge",
+    "https://wrstats.app/en/items/sundered-sky",
+    "https://wrstats.app/en/items/sunfire-aegis",
+    "https://wrstats.app/en/items/the-collector",
+    "https://wrstats.app/en/items/titanic-hydra",
+    "https://wrstats.app/en/items/wardens-mail",
+    "https://wrstats.app/en/items/warmogs-armor",
+    "https://wrstats.app/en/runes/aery",
+    "https://wrstats.app/en/runes/arcane-comet",
+    "https://wrstats.app/en/runes/bone-plating",
+    "https://wrstats.app/en/runes/dark-harvest",
+    "https://wrstats.app/en/runes/empowerment",
+    "https://wrstats.app/en/runes/first-strike",
+    "https://wrstats.app/en/runes/fleet-footwork",
+    "https://wrstats.app/en/runes/grasp-of-the-undying",
+    "https://wrstats.app/en/runes/legend-bloodline",
+    "https://wrstats.app/en/runes/nullifying-orb",
+    "https://wrstats.app/en/runes/perseverance",
+    "https://wrstats.app/en/runes/revitalize",
+    "https://wrstats.app/en/runes/second-wind"
+  ],
+  "external_blockers": [
+    {
+      "id": "EXT-ASSETS",
+      "requirement": "PICKERS",
+      "status": "BLOCKED",
+      "reason": "No verified licensed offline asset pack supplied; previous DNS failure; monograms retained."
+    },
+    {
+      "id": "EXT-RUNES",
+      "requirement": "PICKERS",
+      "status": "BLOCKED",
+      "reason": "Nimbus Cloak conflicting reference and no game client available."
+    },
+    {
+      "id": "EXT-NATIVE",
+      "requirement": "QA",
+      "status": "BLOCKED",
+      "reason": "No real Safari/iOS/Android devices or client measurements supplied."
+    },
+    {
+      "id": "EXT-CLIENT",
+      "requirement": "QA",
+      "status": "BLOCKED",
+      "reason": "Client calibration requires measured patch-specific scenarios; roadmap v1.5."
+    }
+  ]
+}
