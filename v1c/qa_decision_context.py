@@ -57,7 +57,7 @@ with sync_playwright() as w:
         enemy='R' if side=='B' else 'B'
         for flexname,expected in [('Gragas',(3,3)),('Nautilus',(2,3))]:
             fixture={'mode':'draft','side':side,'slot':1,'role':0,'depth':0,
-                     'picks':{side+'1':{'n':'Shen','r':0},**{enemy+str(i+1):{'n':n,'r':r} for i,(n,r) in enumerate([('Malphite',-1),('Diana',1),('Orianna',2),('Jinx',3),(flexname,-1)])}}}
+                     'picks':{**{side+str(i+1):{'n':n,'r':i} for i,n in enumerate(['Shen','Lee Sin','Ahri','Ashe','Lulu'])},**{enemy+str(i+1):{'n':n,'r':r} for i,(n,r) in enumerate([('Malphite',-1),('Diana',1),('Orianna',2),('Jinx',3),(flexname,-1)])}}}
             names=[v['n'] for k,v in fixture['picks'].items() if k.startswith(enemy)]
             assigned=[v['r'] for k,v in fixture['picks'].items() if k.startswith(enemy)]
             counts=[sum(n in ('Diana','Orianna') or (n in ('Malphite','Gragas') and rr!=4) for n,rr in zip(names,rs))
