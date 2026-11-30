@@ -44,5 +44,24 @@ with sync_playwright() as w:
     pre,post=[page.evaluate(script2) for page in pages]
     ck(pre['scores']==post['scores'],'actual Draft scoring exact equality')
     ck('Arcane Shift' in post['html'] and 'Grand Entrance' in post['html'] and 'Nguồn 2' in post['html'],'actual Draft explanation both windows and sources')
+    # H11: four distinct known threats, including two blink exceptions, must not crowd out the dash case.
+    for defender in ('Poppy','Janna'):
+        e=['Nocturne','Ezreal','Kassadin','Rakan']
+        many=rows(defender,e)
+        ck([x['relation'] for x in many]==['unstoppable_exception','blink_exception','blink_exception','conditional_dash'],defender+' four reviewed access conditions retained')
+        ck(many==rows(defender,list(reversed(e))+['Rakan','Unknown']),defender+' no duplicates and stable ordering')
+        ck(all(len(set(x['claimIds']))==2 and x['rankEffect']=='none' for x in many),defender+' provenance retained')
+    for side in ('B','R'):
+        data=p.evaluate("""s=>{S=cp(DEFAULT);S.mode='quick';S.depth=0;S.side=s;S.role=0;const other=opp(s);S.picks={[s+'1']:{n:'Poppy',r:0},[other+'2']:{n:'Nocturne',r:1},[other+'3']:{n:'Kassadin',r:2},[other+'4']:{n:'Ezreal',r:3},[other+'5']:{n:'Rakan',r:4}};reindex();const q=stratDecision108().q;return {windows:q.commitRules.filter(x=>x.family==='access'),synthesis:q.synthesis,brief:stratBrief()}}""",side)
+        ck(len(data['windows'])==4,side+' actual four access rows')
+        ids=[z['id'] for g in data['synthesis']['primary']+data['synthesis']['additional'] for z in g['checks']]
+        ck(all(ids.count(x['id'])==1 for x in data['windows']),side+' no omitted or duplicate synthesis conditions')
+        ck(all(x in data['brief'] for x in ['Grand Entrance','Riftwalk','Arcane Shift','Paranoia']),side+' export all four abilities')
+        for tab in ('draft','build','play'):
+            p.evaluate('(t)=>{S.tab=t;render()}',tab)
+            ck('Grand Entrance' in p.locator('#app').text_content(),side+' '+tab+' retained dash advice')
+        p.evaluate("""()=>{S.tab='draft';render()}""")
+        p.locator('[data-cp-clear="pick:'+('R' if side=='B' else 'B')+'5"]').click()
+        ck(p.evaluate("!stratDecision108().q.commitRules.some(x=>x.family==='access'&&x.relation==='conditional_dash')"),side+' actual deletion clears dash')
     ck(not errors,'no JS errors');ck(not requests,'offline');browser.close()
 print(json.dumps({'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'baselineSha256':hashlib.sha256(old.read_bytes()).hexdigest(),'checks':len(checks),'passed':checks,'pageErrors':errors,'httpRequests':requests},ensure_ascii=False,indent=2))

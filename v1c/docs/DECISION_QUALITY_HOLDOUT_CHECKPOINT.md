@@ -5,3 +5,7 @@ Predeclared before execution against verified checkpoint 19, artifact 35c75a7d10
 ## Fixture admission correction
 
 Preflight against the frozen role catalog found H01 Rammus Baron is not a supported recommendation role. Correct H01 to Jungle versus Vi (both supported), retain enemy controls and relative-gain hypothesis. Original fixture remains at c178898ab850bc464820d860043f40c02982a503 and first run 46392961332 retained; no runtime change or result-driven relaxation. All six rank subjects and comparisons checked against RAW plus EXTRA role catalog before corrected submission.
+
+## Corrected holdout observed results
+
+Run 46393089796 SUCCESS (artifact 15363718263; report mode); fixture SHA-256 `0090c7a13840866a95be3623300f78b837390aeb755edd1eacaaddd82cfe2c54`. Candidate 13 PASS / 5 FAIL / 0 INVALID; baseline 11 PASS / 4 FAIL / 3 NA. H02 Galio relative gain -4 at 0 meta weight; H04 Braum gain 0; H05 Kog'Maw gain -11.12. All three fail on both sides and both weights. H11 Poppy: two blink exceptions and an unstoppable exception exhaust the top-three access list, dropping Rakan conditional dash. H18: q.carry null both sides. Original 24-case benchmark unchanged. No empirical rank validation; three rank hypotheses remain findings, not justification to invent weights. H11 and H18 deterministic logic remediation in checkpoint 21. Original failed admission run preserved.

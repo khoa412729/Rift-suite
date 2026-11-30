@@ -59,7 +59,7 @@ const INTELLIGENCE1C = (()=>{
  const reviewedAbilities=new Map(RESEARCH1C.claims.filter(x=>x.level==='E3'&&x.activation?.ability&&!x.activation.kind.startsWith('power_')).map(x=>[x.champion,x]));
  const reviewedPower=new Map(RESEARCH1C.claims.filter(x=>x.level==='E3'&&x.activation?.kind.startsWith('power_')).map(x=>[x.champion,x]));
  const reviewedPair=(family,def,source,other,relation,priority,text)=>({id:'1c-'+family+'-'+def.champion.toLowerCase().replaceAll(' ','-')+'-'+source.champion.toLowerCase().replaceAll(' ','-'),family,relation,priority,names:[other],text,evidenceLevel:'E2',inputLevel:'E3',claimId:def.id,claimIds:[def.id,source.id],sourceUrl:def.source.url,sourceUrls:[def.source.url,source.source.url],rankEffect:'none'});
- const sortWindows=rows=>rows.sort((a,b)=>b.priority-a.priority||a.id.localeCompare(b.id)).slice(0,3);
+ const sortWindows=(rows,limit=3)=>rows.sort((a,b)=>b.priority-a.priority||a.id.localeCompare(b.id)).slice(0,limit);
  const activeAccess=new Map([...reviewedAbilities].filter(([n,x])=>['dash_stop','knockback_peel','dash_entry','blink','unstoppable_entry'].includes(x.activation.kind)));
  const accessWindows=(n,enemies)=>{
   const own=activeAccess.get(n);if(!own)return [];
@@ -82,7 +82,8 @@ const INTELLIGENCE1C = (()=>{
    }
    rows.push(reviewedPair('access',def,move,other,relation,priority,advice));
   }
-  return sortWindows(rows);
+  // Keep all reviewed access conditions for the five known opponent slots; synthesis handles display priority.
+  return sortWindows(rows,5);
  };
  // Damage delivery is scoped to a named ability, not the champion's entire kit.
  const damageWindows=(n,enemies)=>{

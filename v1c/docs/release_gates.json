@@ -214,9 +214,43 @@
     "nativeFileOrigin": "First run 6 pass, CSV retry test timed out after disclosure closed; corrected harness, final 11/11 actual desktop Linux Chromium file-origin checks including actual clipboard read/write, zero failed/blocked. Mobile physical device testing remains blocked."
   },
   "holdoutAudit": {
-    "status": "PREDECLARED_NOT_RUN",
+    "status": "NOT_MET",
     "fixture": "v1c/qa/decision_quality_holdout.json",
     "cases": 18,
-    "scope": "New editorial holdout fixed before execution; 18 cases across ranking, build, macro, partial information and mechanic exceptions. Both sides; rank at 0 and 30 meta weight. Not blind to source design, not human or empirical match validation. Failures retained; no weight changes during benchmark admission."
+    "scope": "New editorial holdout fixed before execution; 18 cases across ranking, build, macro, partial information and mechanic exceptions. Both sides; rank at 0 and 30 meta weight. Not blind to source design, not human or empirical match validation. Failures retained; no weight changes during benchmark admission.",
+    "firstRun": 46392961332,
+    "correctedRun": 46393089796,
+    "artifactId": 15363718263,
+    "fixtureSha256": "0090c7a13840866a95be3623300f78b837390aeb755edd1eacaaddd82cfe2c54",
+    "candidateSha256": "35c75a7d10cda95176c017e0cdba7008f082d21e896b6d2308c9c9a238ea7d49",
+    "baseline": {
+      "PASS": 11,
+      "FAIL": 4,
+      "NA": 3
+    },
+    "candidate": {
+      "PASS": 13,
+      "FAIL": 5,
+      "INVALID": 0
+    },
+    "failedCases": [
+      "H02",
+      "H04",
+      "H05",
+      "H11",
+      "H18"
+    ],
+    "rankGainsAtZeroMeta": {
+      "H02": -4,
+      "H04": 0,
+      "H05": -11.12
+    },
+    "notes": "Full CI SUCCESS means report valid, not hypotheses met. H11 and H18 runtime remediation in checkpoint 21; other ranking hypotheses remain open without empirical evidence. Original fixtures unchanged after admission correction."
+  },
+  "pendingCandidate": {
+    "commit": "a8f147ada4c4a07840d54caa78cb0f4f7020a0ef",
+    "actionsRun": 46393665206,
+    "status": "CI_IN_PROGRESS_AT_RECORDING",
+    "scope": "Checkpoint 21 grouping DPS repair; access retention subsequently amended in same checkpoint; new CI required."
   }
 }
