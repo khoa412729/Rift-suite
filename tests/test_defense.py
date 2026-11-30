@@ -44,9 +44,16 @@ class DefenseTest(unittest.TestCase):
     def test_w_first_window(self):
         c=self.make(); c.cast("W")
         self.assertAlmostEqual(c.incoming(Damage(physical=200))["actual"],10)
+        self.assertAlmostEqual(c.self_target.hp,990)
+        c.advance(499)
+        self.assertAlmostEqual(c.self_target.hp,990)
         c.advance(500)
+        self.assertEqual(c.self_target.hp,1000)
+        self.assertAlmostEqual([e for e in c.trace if e["kind"]=="heal"][-1]["actual"],10)
+        before=list(c.trace)
         with self.assertRaises(UnsupportedMechanic): c.incoming(Damage(physical=200))
-        self.assertEqual(c.self_target.hp,990)
+        self.assertEqual(c.self_target.hp,1000)
+        self.assertEqual(c.trace,before)
 
     def test_w_unknown_mixed_atomic(self):
         c=self.make(); c.cast("W")

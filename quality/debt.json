@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "patch": "7.3g",
+  "checkpoint": "M1.3 debt remediation",
+  "status": "candidate_pending_ci",
+  "entries": [
+    {
+      "id": "D01",
+      "type": "software",
+      "status": "fix_committed",
+      "description": "W first tick regression expected stale HP",
+      "evidence": "tests/test_defense.py"
+    },
+    {
+      "id": "D02",
+      "type": "software",
+      "status": "fix_committed",
+      "description": "Q cooldown refund trace reported 1000 when actual less",
+      "evidence": "tests/test_debt.py"
+    },
+    {
+      "id": "D03",
+      "type": "software",
+      "status": "fix_committed",
+      "description": "Invalid combat configuration and packet types accepted or failed inconsistently",
+      "evidence": "tests/test_debt.py"
+    },
+    {
+      "id": "D04",
+      "type": "software",
+      "status": "fix_committed",
+      "description": "Overflow in target damage/heal/shield could poison state",
+      "evidence": "tests/test_debt.py"
+    },
+    {
+      "id": "D05",
+      "type": "software",
+      "status": "fix_committed",
+      "description": "Nested trace payload shared with mutable core event",
+      "evidence": "tests/test_debt.py"
+    },
+    {
+      "id": "D06",
+      "type": "software",
+      "status": "fix_committed",
+      "description": "Summary omitted shield damage, incoming HP damage and healing",
+      "evidence": "tests/test_debt.py"
+    },
+    {
+      "id": "D07",
+      "type": "software",
+      "status": "fix_committed",
+      "description": "Historical docs presented obsolete combat limitations as current",
+      "evidence": "docs/M1_COMBAT.md"
+    },
+    {
+      "id": "D08",
+      "type": "software",
+      "status": "fix_committed",
+      "description": "Invalid hit callback could mutate passive before failing",
+      "evidence": "tests/test_debt.py"
+    },
+    {
+      "id": "D09",
+      "type": "software",
+      "status": "open",
+      "description": "Combat action transaction safety for extreme inputs and public mutable state",
+      "evidence": "yilab/combat.py"
+    },
+    {
+      "id": "D10",
+      "type": "software",
+      "status": "open",
+      "description": "Attack cadence lacks windup, dynamic AS rescheduling and range",
+      "evidence": "yilab/combat.py"
+    },
+    {
+      "id": "D11",
+      "type": "software",
+      "status": "open",
+      "description": "Shield expiry/typed priority, stacking modifiers and lifesteal not implemented",
+      "evidence": "docs/M1_DEFENSE.md"
+    },
+    {
+      "id": "D12",
+      "type": "software",
+      "status": "open",
+      "description": "Structured evidence registry and strict release gate not yet implemented",
+      "evidence": "docs/ROADMAP.md"
+    },
+    {
+      "id": "B01",
+      "type": "evidence",
+      "status": "blocked",
+      "description": "Reconcile inherited legacy formula and stats to target patch",
+      "evidence": "data/catalog.json"
+    },
+    {
+      "id": "B02",
+      "type": "evidence",
+      "status": "blocked",
+      "description": "Exact P threshold/retarget, Q refund/cooldown/targeting, E cost and R reset/extension rules",
+      "evidence": "docs/M1_CORE.md"
+    },
+    {
+      "id": "B03",
+      "type": "evidence",
+      "status": "blocked",
+      "description": "W later mitigation, missing HP scaling, turret and true damage, reset timing",
+      "evidence": "docs/M1_DEFENSE.md"
+    },
+    {
+      "id": "B04",
+      "type": "evidence",
+      "status": "blocked",
+      "description": "Live-client reference traces and patch-specific proc ordering",
+      "evidence": "docs/M1_COMBAT.md"
+    }
+  ]
+}

@@ -209,6 +209,8 @@ class YiState:
         """Resolved noncritical hit. No attack cadence, item procs, or hit validation."""
         if not isinstance(target, str) or not target:
             raise ValueError("target")
+        if resolve_hit is not None and not callable(resolve_hit):
+            raise ValueError("resolve_hit")
         if self.untargetable or self.channeling:
             raise UnsupportedMechanic("auto while Q/W active not modeled")
         double = self.passive_stacks >= self.passive_threshold
@@ -222,8 +224,9 @@ class YiState:
                       true=e_raw(self.e_rank, self.bonus_ad) if self.e_active else 0,
                       on_hit_candidate=True)
             if self.ready_at["Q"] > self.now:
-                self.ready_at["Q"] = max(self.now, self.ready_at["Q"] - 1000)
-                self.emit("q_refund", amount_ms=1000, ready_at=self.ready_at["Q"],
+                refund = min(1000, self.ready_at["Q"] - self.now)
+                self.ready_at["Q"] -= refund
+                self.emit("q_refund", amount_ms=refund, ready_at=self.ready_at["Q"],
                           policy="provisional_per_landed_hit")
             if resolve_hit is not None and not resolve_hit():
                 break

@@ -1,4 +1,5 @@
 """Scenario-level combat adapter. Explicit assumptions; not a live-game oracle."""
+from copy import deepcopy
 from dataclasses import dataclass, field
 from math import ceil, isfinite
 from .mechanics import YiState, UnsupportedMechanic, nonnegative, r_attack_speed_bonus
@@ -64,12 +65,15 @@ class Target:
         nonnegative(self.heal_multiplier,"heal_multiplier")
 
     def receive(self, packet, modifiers=None):
-        m = modifiers or Modifiers()
+        if not isinstance(packet,Damage) or (modifiers is not None and not isinstance(modifiers,Modifiers)):
+            raise ValueError("damage packet or modifiers")
+        m = modifiers if modifiers is not None else Modifiers()
         armor = effective_resistance(self.armor,m.armor_pen_pct,m.armor_pen_flat)
         mr = effective_resistance(self.mr,m.magic_pen_pct,m.magic_pen_flat)
         mitigated = (packet.physical*m.physical_multiplier*resistance_multiplier(armor)
                      + packet.magic*m.magic_multiplier*resistance_multiplier(mr)
                      + packet.true*m.true_multiplier)
+        nonnegative(mitigated,"mitigated damage")
         absorbed = min(self.shield,mitigated) if self.hp > 0 else 0
         self.shield -= absorbed
         actual = min(self.hp,mitigated-absorbed)
@@ -81,6 +85,7 @@ class Target:
     def heal(self, amount):
         nonnegative(amount,"heal amount")
         effective=amount*self.heal_multiplier
+        nonnegative(effective,"effective healing")
         actual=min(self.max_hp-self.hp,effective) if self.hp > 0 else 0
         self.hp+=actual
         return {"actual":actual,"unused":effective-actual,"remaining_hp":self.hp}
@@ -89,7 +94,9 @@ class Target:
         nonnegative(amount,"shield amount")
         if self.hp <= 0:
             raise ValueError("defeated recipient")
-        self.shield+=amount
+        total=self.shield+amount
+        nonnegative(total,"total shield")
+        self.shield=total
         return self.shield
 
 @dataclass(frozen=True)
@@ -141,9 +148,14 @@ class Combat:
     _proc_ready: dict = field(default_factory=dict,init=False)
 
     def __post_init__(self):
+        if not isinstance(self.yi,YiState) or not isinstance(self.policy,Policy) or not isinstance(self.outgoing,Modifiers):
+            raise ValueError("combat configuration")
+        if not isinstance(self.procs,(tuple,list)) or any(not isinstance(p,Proc) for p in self.procs):
+            raise ValueError("proc configuration")
+        self.procs=tuple(self.procs)
         if self.yi.now != 0 or self.yi.events:
             raise ValueError("fresh YiState required")
-        if not self.targets or any(not isinstance(k,str) or not k or not isinstance(v,Target) for k,v in self.targets.items()):
+        if not isinstance(self.targets,dict) or not self.targets or any(not isinstance(k,str) or not k or not isinstance(v,Target) for k,v in self.targets.items()):
             raise ValueError("targets")
         if len({id(v) for v in self.targets.values()}) != len(self.targets):
             raise ValueError("targets must have distinct state")
@@ -153,7 +165,7 @@ class Combat:
             raise ValueError("duplicate proc names")
 
     def _target(self, name):
-        if name not in self.targets or self.targets[name].hp <= 0:
+        if not isinstance(name,str) or name not in self.targets or self.targets[name].hp <= 0:
             raise ValueError("unknown or defeated target")
         return self.targets[name]
 
@@ -169,7 +181,7 @@ class Combat:
     def _drain(self, crit_primary=False, crit_secondary=False):
         for event in self.yi.events[self._cursor:]:
             p=event.payload
-            self.trace.append({"time_ms":event.time_ms,"kind":"core_event","event":event.kind,"payload":dict(p)})
+            self.trace.append({"time_ms":event.time_ms,"kind":"core_event","event":event.kind,"payload":deepcopy(p)})
             if event.kind == "q_raw_damage":
                 self._damage(event.time_ms,p["target"],Damage(physical=p["physical"]),"Q")
             elif event.kind == "w_minimum_heal_tick" and self.self_target is not None:
@@ -206,8 +218,10 @@ class Combat:
         self._alive()
         if self.self_target is None:
             raise ValueError("Yi health state required")
-        if not isinstance(packet,Damage) or targeting not in ("targeted","persistent","area"):
-            raise ValueError("incoming packet or targeting")
+        if (not isinstance(packet,Damage) or targeting not in ("targeted","persistent","area")
+                or not isinstance(origin,str) or not origin
+                or (modifiers is not None and not isinstance(modifiers,Modifiers))):
+            raise ValueError("incoming packet, targeting, origin or modifiers")
         if self.yi.untargetable:
             if targeting == "targeted":
                 result={"blocked":True,"reason":"scenario_untargetable"}
@@ -295,4 +309,7 @@ class Combat:
         return {"time_ms":self.yi.now,"targets":{k:v.hp for k,v in self.targets.items()},
                 "yi_hp":self.self_target.hp if self.self_target is not None else None,
                 "damage":sum(x["actual"] for x in self.trace if x["kind"]=="damage"),
+                "shield_damage":sum(x["absorbed"] for x in self.trace if x["kind"]=="damage"),
+                "incoming_hp_damage":sum(x["actual"] for x in self.trace if x["kind"]=="incoming"),
+                "healing":sum(x["actual"] for x in self.trace if x["kind"]=="heal"),
                 "status":"scenario_model","client_verified":False}
