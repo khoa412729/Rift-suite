@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "patch": "7.3g",
-  "checkpoint": "M1.6c mode scope and gate hardening",
+  "checkpoint": "M1.7a consolidated scenario replay",
   "status": "blocked",
   "entries": [
     {
@@ -82,7 +82,7 @@
       "status": "partial",
       "description": "Combat action transaction safety for extreme inputs and public mutable state",
       "evidence": "yilab/combat.py",
-      "resolution": "Bounded checkpoint now shared by Combat and TimedCombat; histories not copied during transactions; legacy mutable API remains supported only as low-level scenario interface. Public action boundaries reject corrupted legacy state and unconsumed core events; bounded rollback retained. Valid external mutations remain a low-level compatibility limitation.",
+      "resolution": "Bounded checkpoint now shared by Combat and TimedCombat; histories not copied during transactions; legacy mutable API remains supported only as low-level scenario interface. Public action boundaries reject corrupted legacy state and unconsumed core events; bounded rollback retained. Valid external mutations remain a low-level compatibility limitation. Added detached, fresh JSON scenario runner with strict named profile/action allowlist and deterministic hashes; legacy direct object API remains mutable.",
       "verified_commit": "09e246be554d07cc76cfb57d2ceddb95958779ca",
       "verified_run": 46428939663
     },
@@ -92,7 +92,7 @@
       "status": "partial",
       "description": "Attack cadence lacks windup, dynamic AS rescheduling and range",
       "evidence": "yilab/combat.py",
-      "resolution": "Windup, recovery, dynamic AS progress, range at start/hit and explicit cancel modeled; actual game animation calibration pending. Added explicit attackable-target query and partition-invariant timing regression.",
+      "resolution": "Windup, recovery, dynamic AS progress, range at start/hit and explicit cancel modeled; actual game animation calibration pending. Added explicit attackable-target query and partition-invariant timing regression. Replay API exposes explicit time, speed, range, reset and cancel actions for regression.",
       "verified_commit": "09e246be554d07cc76cfb57d2ceddb95958779ca",
       "verified_run": 46428939663
     },
@@ -146,7 +146,7 @@
       "status": "blocked",
       "description": "Live-client reference traces and patch-specific proc ordering",
       "evidence": "docs/M1_COMBAT.md",
-      "progress": "Client ingestion structural validator and protocol implemented; 11 measurement groups, independent review required; no actual client recordings. Review ledger now binds observation hashes, rejects same collector/reviewer, checks attestations and reports per-condition reviewed groups. Identity and recording authenticity require human verification; no observations or reviews supplied."
+      "progress": "Client ingestion structural validator and protocol implemented; 11 measurement groups, independent review required; no actual client recordings. Review ledger now binds observation hashes, rejects same collector/reviewer, checks attestations and reports per-condition reviewed groups. Identity and recording authenticity require human verification; no observations or reviews supplied. Replayable scenario inputs and result hashes available for later comparison to reviewed recordings."
     }
   ]
 }

@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "game": "Wild Rift",
+  "patch": "7.3g",
+  "mode": "ranked",
+  "profile": "extended",
+  "yi": {
+    "total_ad": 100,
+    "bonus_ad": 40
+  },
+  "targets": {
+    "dummy": {
+      "max_hp": 2000,
+      "armor": 100
+    }
+  },
+  "self_target": {
+    "max_hp": 1000,
+    "hp": 500
+  },
+  "distances": {
+    "dummy": 100
+  },
+  "actions": [
+    {
+      "at": 0,
+      "action": "attack",
+      "args": {
+        "target": "dummy"
+      }
+    },
+    {
+      "at": 300,
+      "action": "cast",
+      "args": {
+        "slot": "E"
+      }
+    },
+    {
+      "at": 300,
+      "action": "attack",
+      "args": {
+        "target": "dummy"
+      }
+    },
+    {
+      "at": 600,
+      "action": "cast",
+      "args": {
+        "slot": "W"
+      }
+    },
+    {
+      "at": 1100,
+      "action": "interrupt_w"
+    },
+    {
+      "at": 1100,
+      "action": "cast",
+      "args": {
+        "slot": "Q",
+        "marks": {
+          "dummy": 4
+        },
+        "critical_marks": {
+          "dummy": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "at": 2100,
+      "action": "advance"
+    }
+  ]
+}

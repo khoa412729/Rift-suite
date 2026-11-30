@@ -1,0 +1,3 @@
+# Consolidated scenario interface
+
+Use the JSON runner for new integrations; legacy/documented/extended profiles are explicit, with extended combining both prior opt-in flags. All actions use integer millisecond timestamps; scheduled events resolve before each explicit action. Target kinds, distances, crit marks and synthetic effects are caller supplied. The runner creates a detached instance per execution and rejects unknown fields/actions and incompatible game/patch/mode. Input and output hashes identify deterministic replays within an engine revision; record the commit separately for cross-version reproduction. Example is synthetic, not a real build or client recording. No new coverage or blocker closure implied.
