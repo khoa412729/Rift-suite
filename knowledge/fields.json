@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "status": "draft field vocabulary; not an exhaustive game model",
+  "domains": {
+    "champion": {
+      "availability.announced_release_date": [
+        "date",
+        "date_utc"
+      ],
+      "availability.status": [
+        "enum",
+        "state",
+        [
+          "announced",
+          "released",
+          "ranked_eligible",
+          "unavailable"
+        ]
+      ],
+      "stats.base_attack_damage": [
+        "nonnegative",
+        "damage"
+      ],
+      "stats.base_attack_speed": [
+        "nonnegative",
+        "attacks_per_second"
+      ],
+      "stats.base_health": [
+        "nonnegative",
+        "health"
+      ]
+    },
+    "ability": {
+      "cooldown": [
+        "nonnegative",
+        "seconds"
+      ],
+      "cost": [
+        "nonnegative",
+        "resource"
+      ],
+      "range": [
+        "nonnegative",
+        "game_units"
+      ],
+      "duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "damage.formula": [
+        "formula",
+        "formula"
+      ],
+      "effect.rule": [
+        "rule",
+        "rule"
+      ]
+    },
+    "item": {
+      "price": [
+        "integer",
+        "gold"
+      ],
+      "stats.attack_damage": [
+        "nonnegative",
+        "damage"
+      ],
+      "stats.attack_speed_bonus": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.rule": [
+        "rule",
+        "rule"
+      ],
+      "recipe": [
+        "ids",
+        "entity_ids"
+      ]
+    },
+    "rune": {
+      "effect.rule": [
+        "rule",
+        "rule"
+      ],
+      "cooldown": [
+        "nonnegative",
+        "seconds"
+      ]
+    },
+    "spell": {
+      "cooldown": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.rule": [
+        "rule",
+        "rule"
+      ]
+    },
+    "mechanic": {
+      "effect.rule": [
+        "rule",
+        "rule"
+      ],
+      "damage.formula": [
+        "formula",
+        "formula"
+      ]
+    },
+    "objective": {
+      "spawn_time": [
+        "nonnegative",
+        "seconds"
+      ],
+      "respawn_time": [
+        "nonnegative",
+        "seconds"
+      ],
+      "reward.gold": [
+        "integer",
+        "gold"
+      ]
+    },
+    "map": {
+      "objective_ids": [
+        "ids",
+        "entity_ids"
+      ],
+      "rule": [
+        "rule",
+        "rule"
+      ]
+    },
+    "economy": {
+      "starting_gold": [
+        "integer",
+        "gold"
+      ],
+      "passive_gold_rate": [
+        "nonnegative",
+        "gold_per_second"
+      ]
+    },
+    "game_rule": {
+      "rule": [
+        "rule",
+        "rule"
+      ],
+      "team_size": [
+        "integer",
+        "players"
+      ]
+    },
+    "patch": {
+      "release_date": [
+        "date",
+        "date_utc"
+      ],
+      "change.rule": [
+        "rule",
+        "rule"
+      ]
+    },
+    "ranked_stat": {
+      "win_rate": [
+        "probability",
+        "ratio"
+      ],
+      "pick_rate": [
+        "probability",
+        "ratio"
+      ],
+      "ban_rate": [
+        "probability",
+        "ratio"
+      ],
+      "sample_size": [
+        "integer",
+        "matches"
+      ]
+    }
+  },
+  "formula": "nonnegative base + sum(coefficient * named variable); no executable expressions; sign and variable rules must be expanded before complex formulas",
+  "rule": "structured trigger, conditions and effect; not an executable game engine"
+}

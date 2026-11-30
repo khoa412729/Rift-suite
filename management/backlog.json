@@ -70,6 +70,10 @@
         {
           "file": "baseline/r2_coverage.json",
           "check": "Direct read-only audit of both originals; roster mismatch identified."
+        },
+        {
+          "file": "baseline/r2_deep_audit.json",
+          "check": "Read-only aggregate counts of item fields, rune value types, champion stats and ability evidence statuses; no bulk copy."
         }
       ],
       "blocker": "Complete coverage of all domains and remaining evidence statuses after authorized access."
@@ -98,6 +102,15 @@
           "run_id": 46438575297,
           "commit": "676db20a1e931ac29ff784cf10dbbe0d5432486d",
           "check": "21 tests ran; legacy missing-review test assumed pending list nonempty; revised to remove a reviewed entry and preserve negative check."
+        },
+        {
+          "run_id": 46438720560,
+          "commit": "7af9eba61780c78ba8707ece123aaabd4e5230fd",
+          "check": "21/21 passed; raw_copy and release blocked."
+        },
+        {
+          "file": "knowledge/fields.json",
+          "check": "Typed draft vocabulary across 12 domains; fixture tests, new CI pending."
         }
       ]
     },
@@ -151,7 +164,7 @@
       "id": "RC-009",
       "milestone": "M5",
       "priority": "P1",
-      "status": "open",
+      "status": "in_progress",
       "title": "Quy trình patch và kiểm tra phát hành",
       "acceptance": "Kiểm thử CI chạy thực tế; bản đóng gói có hash và lịch sử thay đổi.",
       "dependencies": [
@@ -226,6 +239,40 @@
           "release": "BLOCKED",
           "client_verification": "NOT_PERFORMED",
           "url": "https://github.com/khoa412729/Rift-Core/actions/runs/46433717154"
+        }
+      ]
+    },
+    {
+      "id": "RC-014",
+      "milestone": "M2",
+      "priority": "P1",
+      "status": "in_review",
+      "title": "Xây dựng quy trình nhận kết quả thử nghiệm",
+      "acceptance": "Kiểm tra metadata, tệp đính kèm, trạng thái chưa duyệt và kiểm thử thực tế; không xác nhận client giả.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "file": "evidence/submissions.json"
+        },
+        {
+          "file": "tools/check_evidence.py"
+        }
+      ]
+    },
+    {
+      "id": "RC-015",
+      "milestone": "M5",
+      "priority": "P1",
+      "status": "in_review",
+      "title": "Theo dõi chuỗi phiên bản và thay đổi",
+      "acceptance": "Kiểm tra chuỗi phiên bản, nguồn và các thay đổi; dữ liệu mẫu không phải patch thật.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "file": "patches/lineage.json"
+        },
+        {
+          "file": "tools/check_patches.py"
         }
       ]
     }

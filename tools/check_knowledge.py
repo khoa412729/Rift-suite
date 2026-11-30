@@ -4,6 +4,10 @@ import re
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
+try:
+    from tools.field_types import validate_field
+except ModuleNotFoundError:
+    from field_types import validate_field
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = json.loads((ROOT / "knowledge/contract.json").read_text(encoding="utf-8"))
@@ -42,8 +46,7 @@ def validate(record, registry, synthetic=False):
     source = registry[record["source_id"]]
     require(record["upstream_identity"] == source["upstream_family"] or source["upstream_family"] in {"mixed_upstream", "unresolved"}, "upstream mismatch")
     require(record["source_locator"].startswith("https://") or synthetic, "source locator required")
-    if record["field"] == "availability.announced_release_date":
-        require(record["unit"] == "date_utc" and valid_date(record["value"]), "invalid announced date")
+    validate_field(record)
     if record["evidence_kind"] in {"client_observation", "reproduced_observation"}:
         raise ValueError("client evidence review workflow not implemented")
     json.dumps(record["value"], allow_nan=False)

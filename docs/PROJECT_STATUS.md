@@ -1,12 +1,11 @@
-# Bảng điều hành — M1/M2/M3 song song (30/11/2026)
-- M0 hoàn thành; main giữ nguyên. Nhánh develop/m1.
-- M1: hai tệp R2 được ghim và kiểm tra hash ở đợt trước; chưa sao chép vì quyền tái sử dụng chưa rõ. Chênh lệch Rek'Sai đã giải thích bằng thông báo Riot 29/11, ngày ra mắt dự kiến 4/12 UTC; không tự sửa tệp gốc hoặc khẳng định Ranked.
-- M2: bản nháp chuẩn ghi nhận tri thức cho 12 nhóm, tách phiên bản, khu vực, chế độ, nguồn và mức xác minh. Kiểm tra xung đột chỉ trên cùng phạm vi, không tự chọn giá trị chuẩn.
-- M3: 18/18 nguồn đã có đánh giá sơ bộ, nhiều nguồn vẫn chưa rõ quyền sử dụng; chưa có nguồn được cấp quyền thu thập hàng loạt. TimLindeijer chưa chọn license; ry2x dùng số liệu Tencent CN. Wiki bị chặn truy xuất; không vượt giới hạn.
-- Kiểm tra trước đợt này: run 46437607437 thành công ở a57a3dc7c043cc6564131e3a7ece3ee5f165487e. Run 46438380499: 20 bài, 1 lỗi định dạng patch; đã sửa và bổ sung kiểm tra hồi quy. Run 46438575297: lỗi bài kiểm tra cũ giả định còn nguồn chưa rà soát; sửa bài kiểm tra để loại một mục đã rà soát, vẫn kiểm tra đúng thiếu hồ sơ. Kết quả lần sửa cần xác nhận.
-- Một bản ghi nghiên cứu có nguồn về lịch công bố, không phải dữ liệu gameplay chuẩn. Không có kiểm chứng client, chưa phát hành, không đổi repo khác.
+# Bảng điều hành — 30/11/2026
+- M0 hoàn thành; M1, M2, M3 và phần nền M5 đang triển khai trên develop/m1. Main giữ nguyên.
+- M1: kiểm kê sâu R2 chỉ đọc; 175 trang bị, 172 có giá số, 140 có mô tả hiệu ứng dạng chuỗi; 52 rune đều có giá trị cấp cao nhất dạng văn bản; 653/715 slot chưa có công thức. Không suy ra độ phủ thực tế toàn game. Rek'Sai vẫn chỉ là thông báo ra mắt trong hồ sơ nghiên cứu.
+- M2: danh mục trường có kiểu và đơn vị cho 12 nhóm; công thức đơn giản và quy tắc hiệu ứng ở mức mô tả, không mô phỏng. Hồ sơ thử nghiệm kiểm tra patch, điều kiện, đo đạc và mã kiểm tra tệp; chưa có quan sát thật, chưa có cơ chế phê duyệt độc lập.
+- M3: 18/18 nguồn có đánh giá sơ bộ; 4 có điều kiện, 6 hạn chế, 8 chưa rõ. Không có quyền thu thập hàng loạt được xác lập.
+- M5: khởi tạo chuỗi phiên bản 7.3g kế thừa; kiểm tra liên kết và thay đổi trên dữ liệu mẫu. Chưa có lịch sử patch thực tế hay gói phát hành.
+- Run 46438720560 ở commit 7af9eba61780c78ba8707ece123aaabd4e5230fd: 21/21 bài kiểm tra thành công. Đợt này thêm các kiểm tra trường dữ liệu, hồ sơ quan sát và chuỗi patch; kết quả CI mới chưa xác nhận.
+- Hai blocker quyền và sao chép R2 vẫn mở. Chưa sửa repo phụ thuộc, chưa phát hành, chưa có dữ liệu client xác minh.
 
-## Ưu tiên
-1. Kiểm tra CI và sửa lỗi nếu có. Mở rộng chuẩn định danh, đơn vị và schema riêng từng nhóm; thêm dữ liệu mẫu không lấy từ game.
-2. Làm rõ quyền với từng loại dữ kiện thay vì coi toàn bộ website có chung giấy phép.
-3. Đo độ phủ sâu hơn khi có căn cứ sử dụng; thêm quy trình nhận chứng cứ client; kiểm tra tương thích trước khi đổi pin.
+## Tiếp theo
+Kiểm tra CI; mở rộng quy tắc chi tiết, hoàn thiện liên kết claim/patch và phê duyệt bằng chứng độc lập; thực hiện nghiên cứu nguồn ở mức từng trường; gói kiểm tra nội bộ có hash, không mở khóa phát hành.
