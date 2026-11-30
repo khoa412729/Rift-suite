@@ -12,7 +12,7 @@
     {
       "id": "protected-foundation",
       "status": "PASS",
-      "evidence": "Protected foundation verifier and runtime equality passed in run 46361759410."
+      "evidence": "Protected foundation verifier and runtime equality passed in run 46365930918."
     },
     {
       "id": "architecture",
@@ -32,17 +32,17 @@
     {
       "id": "interaction-intelligence",
       "status": "PARTIAL",
-      "evidence": "Run 46361759410: existing 40612 baseline pair contexts, 85 access, 103 delivery, 127 survival and 148 power controls pass. New 88 conditional synthesis controls include multiple simultaneous blockers and beam/ally Kindred exceptions. No measured outcomes or score changes."
+      "evidence": "Run 46365930918: prior 40612 pair contexts, 85 access, 103 delivery, 127 survival, 148 power and 115 synthesis controls. Inherited multi-lock explicit control grouping with separate provenance and conditional priority. No empirical calibration."
     },
     {
       "id": "decision-consistency",
       "status": "PARTIAL",
-      "evidence": "Run 46361759410: 88 synthesis assertions pass, preserving prior plan/build/order/alerts, retaining condition IDs exactly once in named cases, role-sensitive bounded priorities and remaining conditions, fallback, unknown readiness, selected Draft/Build/Game Plan UI equality and export. Prior mechanism suites pass. Candidate unlocked build remains provisional. Comprehensive independent quality benchmark and broader legacy conflict review open. Checkpoint 13 predeclared editorial decision-quality audit pending; no acceptance claimed."
+      "evidence": "Run 46365930918: 115 synthesis assertions, 24/24 unchanged predeclared editorial decision-quality hypotheses; 22 comparable v1b cases pass, two v1c-only cases pass. M07 first failure retained and repaired by explicit inherited multi-lock grouping, not score changes. Independent human/outcome review and broader legacy conflicts remain open."
     },
     {
       "id": "build-legality",
       "status": "PASS",
-      "evidence": "715 all-role scenarios, 456 supported role-mode scenarios, named-case exact prior build/order/plan/alerts comparisons and sampled stress pass in run 46361759410."
+      "evidence": "715 all-role scenarios, 456 supported role-mode scenarios and prior build/order/mission checks pass in run 46365930918."
     },
     {
       "id": "uncertainty",
@@ -52,12 +52,12 @@
     {
       "id": "regression",
       "status": "PARTIAL",
-      "evidence": "Run 46361759410: 715 all-role scenarios, 195 ranking contexts unchanged vs v1b, 25953 ranking assertions, 85 access, 103 delivery, 127 survival, 148 power and 88 synthesis assertions pass on current candidate. Historical 49 exact Draft/brief contexts (100 assertions) and 104 lifecycle assertions rerun on frozen artifacts. QA112/115/116 historical contracts still open."
+      "evidence": "Run 46365930918: 715 all-role scenarios, 195 ranking contexts unchanged vs v1b, 25953 ranking assertions, 85 access, 103 delivery, 127 survival, 148 power, 115 synthesis and 24 quality hypotheses pass on current candidate. Historical exact comparators on frozen artifacts; QA112/115/116 historical contracts remain open. Failed repair-run test fixture evidence retained."
     },
     {
       "id": "stress",
       "status": "PASS",
-      "evidence": "Five seeds, 49457 assertions, zero assertion failures in run 46361759410. Diagnostics retained."
+      "evidence": "Five seeds, 49457 assertions, zero assertion failures in run 46365930918; diagnostics retained."
     },
     {
       "id": "compatibility",
@@ -67,15 +67,15 @@
     {
       "id": "reproducibility",
       "status": "PASS",
-      "evidence": "Canonical source build byte-compared with candidate in run 46361759410."
+      "evidence": "Canonical source build byte-compared with candidate in run 46365930918."
     }
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "2ba2ca3a161c6d8a8764b727549c9315a45a96fc",
-    "artifactSha256": "cc924245eb06889ab64d585acf735adc15c2784dea6a1a5bc78aa47a44c4882f",
-    "actionsRun": 46361759410,
-    "actionsArtifactId": 15350357629,
+    "commit": "3cbbe5fe72bd65d63f1d6c8adebf2a1396a98db4",
+    "artifactSha256": "35dddd157686fa50a82e74e8c9bb3547ff5247f642b114b5758fcf036bbe090a",
+    "actionsRun": 46365930918,
+    "actionsArtifactId": 15352027989,
     "ciStatus": "PASS",
     "verified": {
       "boundaryControls": 9,
@@ -103,7 +103,10 @@
       "damageDeliveryAssertions": 103,
       "survivalWindowAssertions": 127,
       "powerWindowAssertions": 148,
-      "synthesisAssertions": 88
+      "synthesisAssertions": 115,
+      "decisionQualityCases": 24,
+      "decisionQualityPass": 24,
+      "decisionQualityInvalid": 0
     },
     "scope": "Current artifact tested in Chromium CI. This is not native execution, independent strategic outcome validation or release acceptance. Stress diagnostics are retained; zero assertion failures does not mean zero strategic caveats.",
     "historicalLifecycleComparator": {
@@ -141,10 +144,23 @@
       "PASS": 23,
       "FAIL": 1
     },
-    "status": "NOT_MET",
+    "status": "HYPOTHESES_MET_NOT_EMPIRICAL",
     "failedCases": [
       "M07"
     ],
-    "note": "First audit result preserved. Bounded control classification repair pending fresh verification; no empirical efficacy or release acceptance."
+    "note": "Original 24 predeclared hypotheses unchanged. Twenty-two comparable cases pass both versions; two additional v1c-only cases pass after repair. Editorial hypotheses not independent human or empirical match validation. Broader ranking calibration, holdout and native validation remain open.",
+    "repairRun": 46365559775,
+    "repairArtifactId": 15352915478,
+    "repairRunQuality": {
+      "PASS": 24
+    },
+    "repairRunCI": "FAIL (invalid additional mixed-control fixture, preserved)",
+    "finalRun": 46365930918,
+    "finalArtifactId": 15352027989,
+    "finalCandidate": {
+      "PASS": 24,
+      "FAIL": 0,
+      "INVALID": 0
+    }
   }
 }
