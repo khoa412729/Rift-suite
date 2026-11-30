@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "patch": "7.3g",
-  "checkpoint": "M1.9b evidence checklist",
+  "checkpoint": "M1.9c software acceptance; evidence blocked",
   "status": "blocked",
   "entries": [
     {
@@ -79,12 +79,12 @@
     {
       "id": "D09",
       "type": "software",
-      "status": "partial",
+      "status": "resolved",
       "description": "Combat action transaction safety for extreme inputs and public mutable state",
       "evidence": "yilab/combat.py",
-      "resolution": "Bounded checkpoint now shared by Combat and TimedCombat; histories not copied during transactions; legacy mutable API remains supported only as low-level scenario interface. Public action boundaries reject corrupted legacy state and unconsumed core events; bounded rollback retained. Valid external mutations remain a low-level compatibility limitation. Added detached, fresh JSON scenario runner with strict named profile/action allowlist and deterministic hashes; legacy direct object API remains mutable. W scheduled-event invariants reject inconsistent tick counters, deadlines and orphaned pause flags. Valid external legacy mutations remain unsupported; still partial. Supported SimulationSession now accepts detached configurations and commands, exposes only detached snapshots, and rolls back timestamp advance plus action as a unit. Combat validates postconditions before commit. Legacy object access is explicitly unsupported for integrations; pending CI and scope acceptance.",
-      "verified_commit": "09e246be554d07cc76cfb57d2ceddb95958779ca",
-      "verified_run": 46428939663
+      "resolution": "Bounded checkpoint now shared by Combat and TimedCombat; histories not copied during transactions; legacy mutable API remains supported only as low-level scenario interface. Public action boundaries reject corrupted legacy state and unconsumed core events; bounded rollback retained. Valid external mutations remain a low-level compatibility limitation. Added detached, fresh JSON scenario runner with strict named profile/action allowlist and deterministic hashes; legacy direct object API remains mutable. W scheduled-event invariants reject inconsistent tick counters, deadlines and orphaned pause flags. Valid external legacy mutations remain unsupported; still partial. Supported SimulationSession now accepts detached configurations and commands, exposes only detached snapshots, and rolls back timestamp advance plus action as a unit. Combat validates postconditions before commit. Legacy object access is explicitly unsupported for integrations; pending CI and scope acceptance. Accepted for supported public integration API after 173-test CI pass. Existing mutable low-level APIs retained only for backwards compatibility/internal use; not a guarantee of immutability or protection from private attribute access. Whole-command rollback and pre/post validation tested in tests/test_session.py.",
+      "verified_commit": "fe8e811b361a705449eaae925a8e7c741b21e9dc",
+      "verified_run": 46438181607
     },
     {
       "id": "D10",
