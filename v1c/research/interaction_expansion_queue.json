@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "patch": "7.3g",
-  "scope": "Research candidates from existing scoped claims; not admitted interactions or source re-review. Existing relation overlap intentionally flagged. First admitted subset conditional E2 from existing descriptions, no new source review or combat certification.",
+  "scope": "Research candidates from existing scoped claims; not admitted interactions or source re-review. Existing relation overlap intentionally flagged. First admitted subset conditional E2 from existing descriptions, no new source review or combat certification. Second subset preserves position, suppression/separation, and uncertain execute/shield conditions.",
   "count": 100,
   "rows": [
     {
@@ -457,8 +457,10 @@
         "https://www.wildriftfire.com/guide/warwick"
       ],
       "question": "Check channel interruption or separation independently; no automatic equivalence.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-channel-suppression-miss-fortune-warwick",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "channel_suppression",
@@ -481,8 +483,10 @@
         "https://www.wildriftfire.com/guide/norra"
       ],
       "question": "Check channel interruption or separation independently; no automatic equivalence.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-channel-separation-miss-fortune-norra",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "channel_suppression",
@@ -505,8 +509,10 @@
         "https://www.wildriftfire.com/guide/mordekaiser"
       ],
       "question": "Check channel interruption or separation independently; no automatic equivalence.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-channel-separation-miss-fortune-mordekaiser",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "isolation_support",
@@ -1544,8 +1550,10 @@
         "https://www.wildriftfire.com/guide/caitlyn"
       ],
       "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-return-choice-zone-ekko-caitlyn",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "return_zone_extra",
@@ -1568,8 +1576,10 @@
         "https://www.wildriftfire.com/guide/heimerdinger"
       ],
       "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-return-choice-zone-ekko-heimerdinger",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "return_zone_extra",
@@ -1592,8 +1602,10 @@
         "https://www.wildriftfire.com/guide/zyra"
       ],
       "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-return-choice-zone-ekko-zyra",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "return_zone_extra",
@@ -1616,8 +1628,10 @@
         "https://www.wildriftfire.com/guide/soraka"
       ],
       "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-return-choice-zone-ekko-soraka",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "return_zone_extra",
@@ -1640,8 +1654,10 @@
         "https://www.wildriftfire.com/guide/taliyah"
       ],
       "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-return-choice-zone-ekko-taliyah",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "return_zone_extra",
@@ -1664,8 +1680,10 @@
         "https://www.wildriftfire.com/guide/caitlyn"
       ],
       "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-return-choice-zone-zed-caitlyn",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "return_zone_extra",
@@ -1688,8 +1706,10 @@
         "https://www.wildriftfire.com/guide/heimerdinger"
       ],
       "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-return-choice-zone-zed-heimerdinger",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "return_zone_extra",
@@ -1712,8 +1732,10 @@
         "https://www.wildriftfire.com/guide/zyra"
       ],
       "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-return-choice-zone-zed-zyra",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "return_zone_extra",
@@ -1736,8 +1758,10 @@
         "https://www.wildriftfire.com/guide/soraka"
       ],
       "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-return-choice-zone-zed-soraka",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "return_zone_extra",
@@ -1760,8 +1784,10 @@
         "https://www.wildriftfire.com/guide/taliyah"
       ],
       "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-return-choice-zone-zed-taliyah",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "return_zone_extra",
@@ -2208,8 +2234,10 @@
         "https://www.wildriftfire.com/guide/sett"
       ],
       "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-execute-shield-check-pyke-sett",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "shield_damage_review",
@@ -2232,8 +2260,10 @@
         "https://www.wildriftfire.com/guide/blitzcrank"
       ],
       "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-execute-shield-check-pyke-blitzcrank",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "shield_damage_review",
@@ -2256,8 +2286,10 @@
         "https://www.wildriftfire.com/guide/sion"
       ],
       "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-execute-shield-check-pyke-sion",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "shield_damage_review",
@@ -2280,8 +2312,10 @@
         "https://www.wildriftfire.com/guide/hwei"
       ],
       "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-execute-shield-check-pyke-hwei",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "shield_damage_review",
@@ -2304,8 +2338,10 @@
         "https://www.wildriftfire.com/guide/sett"
       ],
       "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-execute-shield-check-urgot-sett",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "shield_damage_review",
@@ -2328,8 +2364,10 @@
         "https://www.wildriftfire.com/guide/blitzcrank"
       ],
       "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-execute-shield-check-urgot-blitzcrank",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "shield_damage_review",
@@ -2352,8 +2390,10 @@
         "https://www.wildriftfire.com/guide/sion"
       ],
       "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-execute-shield-check-urgot-sion",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "shield_damage_review",
@@ -2376,8 +2416,10 @@
         "https://www.wildriftfire.com/guide/hwei"
       ],
       "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-execute-shield-check-urgot-hwei",
+      "disposition": "Planning inference from existing scoped E3 descriptions; no exact proc, interrupt, or execute outcome certified."
     },
     {
       "family": "shield_damage_review",

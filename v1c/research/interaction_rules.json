@@ -2670,6 +2670,49 @@
           "ability": "Pool of Reflection",
           "detail": "khiên từ Pool of Reflection"
         }
+      ],
+      "return_choice": [
+        {
+          "claim": "review-73g-ekko-field-durability",
+          "ability": "Chronobreak",
+          "detail": "quay về vị trí trước đó, có cửa sổ không thể bị chọn"
+        },
+        {
+          "claim": "review-73g-zed-field-mobility",
+          "ability": "Living Shadow / Death Mark",
+          "detail": "tái kích hoạt để đổi vị trí tới bóng phù hợp"
+        }
+      ],
+      "suppression": [
+        {
+          "claim": "review-73g-warwick-field-crowdcontrol",
+          "ability": "Infinite Duress",
+          "detail": "áp chế khi bắt trúng tướng"
+        }
+      ],
+      "combat_separation": [
+        {
+          "claim": "review-73g-norra-field-crowdcontrol",
+          "ability": "Journey to Nowhere",
+          "detail": "tạm đưa địch khỏi giao tranh thường; không thể đánh hoặc dùng kỹ năng"
+        },
+        {
+          "claim": "review-73g-mordekaiser-field-teamfight",
+          "ability": "Realm of Death",
+          "detail": "cô lập một tướng địch và tạm lấy chỉ số"
+        }
+      ],
+      "threshold_execute": [
+        {
+          "claim": "review-73g-pyke-field-economy",
+          "ability": "Death from Below",
+          "detail": "execute nếu đủ ngưỡng"
+        },
+        {
+          "claim": "review-73g-urgot-field-teamfight",
+          "ability": "Fear Beyond Death",
+          "detail": "execute nếu đạt ngưỡng và điều kiện dấu"
+        }
       ]
     },
     "templates": [
@@ -3101,6 +3144,50 @@
         "groupB": "durability",
         "adviceA": "Trước {aAbility} ({aDetail}), kiểm tra máu và khiên từ {bAbility} ({bDetail}). Không đồng nhất sát thương chuẩn với bỏ qua mọi khiên; không suy ra đủ sát thương hoặc điều kiện kết liễu.",
         "adviceB": "Khi {aName} có {aAbility}, kiểm tra {bAbility} và lượng khiên thực tế; không mặc định giáp/MR giảm thành phần sát thương chuẩn, hoặc khiên luôn cứu khỏi kết liễu."
+      },
+      {
+        "id": "return-choice-zone",
+        "a": "return_choice",
+        "b": "zone_setup",
+        "side": "enemy",
+        "relation": "return_position",
+        "groupA": "access",
+        "groupB": "control",
+        "adviceA": "Trước {aAbility} ({aDetail}), kiểm tra điểm đến có nằm trong {bAbility} ({bDetail}) hay không. Không mặc định điểm đến an toàn, cũng không suy ra đây là dash hoặc chắc chắn kích hoạt bẫy/đá.",
+        "adviceB": "Đọc điểm đến khả dĩ của {aName} khi dùng {aAbility}; chỉ tạo áp lực bằng {bAbility} nếu vị trí và thời điểm thực sự phù hợp. Không coi mọi lần đổi vị trí là dash hoặc khống chế bảo đảm."
+      },
+      {
+        "id": "channel-suppression",
+        "a": "channel",
+        "b": "suppression",
+        "side": "enemy",
+        "relation": "channel_suppression",
+        "groupA": "response",
+        "groupB": "control",
+        "adviceA": "Trước {aAbility}, kiểm tra góc tiếp cận của {bName} và {bAbility} ({bDetail}); nếu bị áp chế khi đang channel, có nguy cơ mất cửa sổ gây sát thương. Không giả định kỹ năng đã trúng hoặc xác nhận cách ngắt chính xác.",
+        "adviceB": "Xét {bAbility} để đe dọa góc channel {aAbility} nếu tiếp cận và bắt trúng được {aName}. Không đánh đồng áp chế với stun thường hoặc suy ra miễn nhiễm/giải khống chế."
+      },
+      {
+        "id": "channel-separation",
+        "a": "channel",
+        "b": "combat_separation",
+        "side": "enemy",
+        "relation": "channel_separation",
+        "groupA": "response",
+        "groupB": "control",
+        "adviceA": "Khi chọn góc {aAbility}, kiểm tra {bAbility} ({bDetail}) và các mục tiêu có còn tham gia cùng giao tranh hay không. Không mặc định channel đang chạy bị ngắt hoặc gây sát thương qua trạng thái tách giao tranh.",
+        "adviceB": "Nếu {bAbility} thực sự tách mục tiêu khỏi giao tranh thường, xét lại góc {aAbility} của {aName} và khả năng nối sát thương của hai đội. Không coi tách giao tranh là áp chế hay khẳng định quy tắc ngắt channel."
+      },
+      {
+        "id": "execute-shield-check",
+        "a": "threshold_execute",
+        "b": "shield_review",
+        "side": "enemy",
+        "relation": "execute_shield_check",
+        "groupA": "finish",
+        "groupB": "durability",
+        "adviceA": "Trước {aAbility} ({aDetail}), phân biệt máu hiện tại và khiên từ {bAbility} ({bDetail}); kiểm tra điều kiện dấu, ngưỡng và mục tiêu thực tế theo kỹ năng. Chưa xác minh cách khiên ảnh hưởng phép kiểm tra execute; không cam kết kết liễu.",
+        "adviceB": "Đọc ngưỡng nguy hiểm của {aAbility} và điều kiện kích hoạt {bAbility}; không coi khiên là tăng máu hiện tại hoặc bảo đảm tránh execute. Quy tắc tương tác cụ thể chưa được xác minh."
       }
     ],
     "exclude": [

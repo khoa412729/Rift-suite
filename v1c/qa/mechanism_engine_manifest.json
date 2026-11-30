@@ -2,10 +2,10 @@
   "schema": 2,
   "explicit": 122,
   "priorGenerated": 289,
-  "generated": 324,
-  "templates": 39,
-  "capabilities": 50,
-  "uniquePairSides": 443,
+  "generated": 345,
+  "templates": 43,
+  "capabilities": 54,
+  "uniquePairSides": 464,
   "multiPairSides": 3,
   "expected": [
     {
@@ -2599,6 +2599,174 @@
       "side": "enemy",
       "relation": "shield_damage_window",
       "template": "true-shield-window"
+    },
+    {
+      "id": "1c-mech-return-choice-zone-ekko-caitlyn",
+      "a": "Ekko",
+      "b": "Caitlyn",
+      "side": "enemy",
+      "relation": "return_position",
+      "template": "return-choice-zone"
+    },
+    {
+      "id": "1c-mech-return-choice-zone-ekko-heimerdinger",
+      "a": "Ekko",
+      "b": "Heimerdinger",
+      "side": "enemy",
+      "relation": "return_position",
+      "template": "return-choice-zone"
+    },
+    {
+      "id": "1c-mech-return-choice-zone-ekko-zyra",
+      "a": "Ekko",
+      "b": "Zyra",
+      "side": "enemy",
+      "relation": "return_position",
+      "template": "return-choice-zone"
+    },
+    {
+      "id": "1c-mech-return-choice-zone-ekko-soraka",
+      "a": "Ekko",
+      "b": "Soraka",
+      "side": "enemy",
+      "relation": "return_position",
+      "template": "return-choice-zone"
+    },
+    {
+      "id": "1c-mech-return-choice-zone-ekko-taliyah",
+      "a": "Ekko",
+      "b": "Taliyah",
+      "side": "enemy",
+      "relation": "return_position",
+      "template": "return-choice-zone"
+    },
+    {
+      "id": "1c-mech-return-choice-zone-zed-caitlyn",
+      "a": "Zed",
+      "b": "Caitlyn",
+      "side": "enemy",
+      "relation": "return_position",
+      "template": "return-choice-zone"
+    },
+    {
+      "id": "1c-mech-return-choice-zone-zed-heimerdinger",
+      "a": "Zed",
+      "b": "Heimerdinger",
+      "side": "enemy",
+      "relation": "return_position",
+      "template": "return-choice-zone"
+    },
+    {
+      "id": "1c-mech-return-choice-zone-zed-zyra",
+      "a": "Zed",
+      "b": "Zyra",
+      "side": "enemy",
+      "relation": "return_position",
+      "template": "return-choice-zone"
+    },
+    {
+      "id": "1c-mech-return-choice-zone-zed-soraka",
+      "a": "Zed",
+      "b": "Soraka",
+      "side": "enemy",
+      "relation": "return_position",
+      "template": "return-choice-zone"
+    },
+    {
+      "id": "1c-mech-return-choice-zone-zed-taliyah",
+      "a": "Zed",
+      "b": "Taliyah",
+      "side": "enemy",
+      "relation": "return_position",
+      "template": "return-choice-zone"
+    },
+    {
+      "id": "1c-mech-channel-suppression-miss-fortune-warwick",
+      "a": "Miss Fortune",
+      "b": "Warwick",
+      "side": "enemy",
+      "relation": "channel_suppression",
+      "template": "channel-suppression"
+    },
+    {
+      "id": "1c-mech-channel-separation-miss-fortune-norra",
+      "a": "Miss Fortune",
+      "b": "Norra",
+      "side": "enemy",
+      "relation": "channel_separation",
+      "template": "channel-separation"
+    },
+    {
+      "id": "1c-mech-channel-separation-miss-fortune-mordekaiser",
+      "a": "Miss Fortune",
+      "b": "Mordekaiser",
+      "side": "enemy",
+      "relation": "channel_separation",
+      "template": "channel-separation"
+    },
+    {
+      "id": "1c-mech-execute-shield-check-pyke-sett",
+      "a": "Pyke",
+      "b": "Sett",
+      "side": "enemy",
+      "relation": "execute_shield_check",
+      "template": "execute-shield-check"
+    },
+    {
+      "id": "1c-mech-execute-shield-check-pyke-blitzcrank",
+      "a": "Pyke",
+      "b": "Blitzcrank",
+      "side": "enemy",
+      "relation": "execute_shield_check",
+      "template": "execute-shield-check"
+    },
+    {
+      "id": "1c-mech-execute-shield-check-pyke-sion",
+      "a": "Pyke",
+      "b": "Sion",
+      "side": "enemy",
+      "relation": "execute_shield_check",
+      "template": "execute-shield-check"
+    },
+    {
+      "id": "1c-mech-execute-shield-check-pyke-hwei",
+      "a": "Pyke",
+      "b": "Hwei",
+      "side": "enemy",
+      "relation": "execute_shield_check",
+      "template": "execute-shield-check"
+    },
+    {
+      "id": "1c-mech-execute-shield-check-urgot-sett",
+      "a": "Urgot",
+      "b": "Sett",
+      "side": "enemy",
+      "relation": "execute_shield_check",
+      "template": "execute-shield-check"
+    },
+    {
+      "id": "1c-mech-execute-shield-check-urgot-blitzcrank",
+      "a": "Urgot",
+      "b": "Blitzcrank",
+      "side": "enemy",
+      "relation": "execute_shield_check",
+      "template": "execute-shield-check"
+    },
+    {
+      "id": "1c-mech-execute-shield-check-urgot-sion",
+      "a": "Urgot",
+      "b": "Sion",
+      "side": "enemy",
+      "relation": "execute_shield_check",
+      "template": "execute-shield-check"
+    },
+    {
+      "id": "1c-mech-execute-shield-check-urgot-hwei",
+      "a": "Urgot",
+      "b": "Hwei",
+      "side": "enemy",
+      "relation": "execute_shield_check",
+      "template": "execute-shield-check"
     }
   ],
   "suppressed": [

@@ -45,13 +45,13 @@ ck(manifest['priorPairs']==22 and manifest['newPairs']==100 and manifest['expect
 generated=load()['mechanismPairs']
 engine=json.loads((root/'research/interaction_rules.json').read_text())['mechanismEngine']
 frozen=json.loads((root/'qa/mechanism_engine_manifest.json').read_text())
-ck(frozen['schema']==2 and frozen['explicit']==122 and frozen['priorGenerated']==289 and frozen['generated']==len(generated)==324,'cumulative compiled rules with queue admissions')
+ck(frozen['schema']==2 and frozen['explicit']==122 and frozen['priorGenerated']==289 and frozen['generated']==len(generated)==345,'cumulative compiled rules with queue admissions')
 prior_engine=json.loads(Path(sys.argv[4]).read_text())
 ck(prior_engine['generated']==289 and [x for x in frozen['expected'] if x['id'] in {y['id'] for y in prior_engine['expected']}]==prior_engine['expected'],'all prior generated membership and order retained')
-ck(frozen['templates']==len(engine['templates'])==39 and frozen['capabilities']==len(engine['capabilities'])==50,'capability/template inventory')
+ck(frozen['templates']==len(engine['templates'])==43 and frozen['capabilities']==len(engine['capabilities'])==54,'capability/template inventory')
 ck(frozen['expected']==[{'id':x['id'],'a':claims[x['a']]['champion'],'b':claims[x['b']]['champion'],'side':x['side'],'relation':x['relation'],'template':x['template']} for x in generated],'frozen compiled membership')
-ck(len({(x['side'],*sorted((claims[x['a']]['champion'],claims[x['b']]['champion'])),x['relation']) for x in rules+generated})==446,'no duplicated champion pair/side/relation')
-ck(len({(x['side'],*sorted((claims[x['a']]['champion'],claims[x['b']]['champion']))) for x in rules+generated})==frozen['uniquePairSides']==443,'distinct pair/side coverage')
+ck(len({(x['side'],*sorted((claims[x['a']]['champion'],claims[x['b']]['champion'])),x['relation']) for x in rules+generated})==467,'no duplicated champion pair/side/relation')
+ck(len({(x['side'],*sorted((claims[x['a']]['champion'],claims[x['b']]['champion']))) for x in rules+generated})==frozen['uniquePairSides']==464,'distinct pair/side coverage')
 from collections import defaultdict
 pair_ids=defaultdict(set)
 for x in rules+generated:
@@ -72,8 +72,8 @@ ck(load()['reviewedPairs']==rules,'explicit rule values preserved')
 # Independently admit the reviewed subset of the 100 intake questions; no silent expansion.
 queue=json.loads((root/'research/interaction_expansion_queue.json').read_text())
 intake=[x for x in queue['rows'] if x['runtime']]
-ck(len(queue['rows'])==100 and len(intake)==32,'queue admission count')
-ck({x['ruleId'] for x in intake}=={x['id'] for x in generated if x['template'] in ('mundo-first-control','lethal-invulnerability','true-shield-window')},'exact admitted intake membership')
+ck(len(queue['rows'])==100 and len(intake)==53,'queue admission count')
+ck({x['ruleId'] for x in intake}=={x['id'] for x in generated if x['template'] in ('mundo-first-control','lethal-invulnerability','true-shield-window','return-choice-zone','channel-suppression','channel-separation','execute-shield-check')},'exact admitted intake membership')
 for x in intake:
     row=by_id[x['ruleId']]
     ck(x['status']=='ADMITTED_E2_CONDITIONAL' and [row['a'],row['b']]==[x['a']['claim'],x['b']['claim']] and row['side']==x['side'],x['ruleId']+' intake scope')
@@ -125,7 +125,7 @@ with sync_playwright() as w:
     for x in rules:
         n,m=claims[x['a']]['champion'],claims[x['b']]['champion']
         want.extend([[n,m,x['side'],x['id']],[m,n,x['side'],x['id']]])
-    ck(actual['count']==143*142*2 and len(want)==892 and sorted(actual['out'])==sorted(want),'40612 ordered contexts; 892 scoped activations only')
+    ck(actual['count']==143*142*2 and len(want)==934 and sorted(actual['out'])==sorted(want),'40612 ordered contexts; 934 scoped activations only')
     script="""x=>{S=validateState({...cp(DEFAULT),...x});reindex();const d=stratDecision108(),q={...d.q};delete q.synthesis;q.commitRules=q.commitRules.filter(z=>z.family!=='reviewed_pair');return {b:d.b,order:d.order,q,alerts:d.alerts,rows:d.q.commitRules.filter(z=>z.family==='reviewed_pair'),s:d.q.synthesis,brief:stratBrief(),build:own115(d).build}}"""
     # Named explicit role selection, independently checked against the frozen catalog.
     for x in rules:

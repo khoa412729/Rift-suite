@@ -62,3 +62,8 @@ CI 46431282247 PASS, artifact 15384148872, 12090 interaction checks, 40612 conte
 ## P1 first admission — 32 conditional relationships
 
 Admit 12 Mundo first-immobilization windows, four Mel invulnerability/finish windows and 16 true-damage/shield planning windows. Explicitly distinguish immobilization versus slow, invulnerability versus projectile reflection, true damage versus shield bypass, and unknown timing/execute eligibility. Existing E3 descriptions only, inference E2, no fresh source review or native combat assertion. Remaining 68 intake questions stay REVIEW_REQUIRED, including suppression removal, isolation classification, resource on-hit consequences and exact execute/shield behavior. No score change. 446 total rules, 892 ordered activations expected. CI pending.
+
+
+## P1 second admission — 21 conditional relationships
+
+Ten Ekko/Zed return-position/zone windows, one Warwick suppression/channel risk, two Norra/Mordekaiser separation/channel windows, and eight Pyke/Urgot execute/shield checks. Explicit non-equivalence and unknown timing/trigger behavior. Norra return-zone candidates withheld because affected enemy returns, not Norra. No claim that shielding bypasses or prevents execute; no native proc validation. 467 total, 934 directed activations expected; 53/100 intake admitted, 47 still pending. No rank effect. Prior CI pending at submission; current full CI required.
