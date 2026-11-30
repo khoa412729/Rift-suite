@@ -42,7 +42,7 @@ class ChampionMappingTest(unittest.TestCase):
         r=next(r for r in mapping(*self.data,self.rules) if (r["champion"],r["slot"])==("Sivir","E"))
         self.assertTrue(any(m["family"]=="spell_shield" and m["support"]=="partial" for m in r["mechanisms"]))
     def test_all_curated_tags_explicitly_mapped(self):
-        self.assertTrue(all(tag in self.rules["tags"] for seed in self.data[2]["seeds"] for tag in seed["tags"]))
+        self.assertEqual(sorted({tag for seed in self.data[2]["seeds"] for tag in seed["tags"] if tag not in self.rules["tags"]}),[])
 
     def test_curated_expected_name_mismatch_rejected(self):
         c,m,r=self.data; r=copy.deepcopy(r)

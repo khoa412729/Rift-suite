@@ -318,6 +318,10 @@
     "silence": [
       "control",
       "generic"
+    ],
+    "conditional_damage": [
+      "conditional_damage",
+      "gap"
     ]
   }
 }
