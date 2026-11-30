@@ -113,7 +113,7 @@ jobs:
       - name: Champion intelligence coverage and reviewed advice
         if: success() || failure()
         run: |
-          git show e166650ae43f55b8c9b7a960dd3c80cad3d892ff:v1c/research/claims.json > /tmp/roster-prior-claims.json
+          git show 6ced3b724836d7fd7993e64b41adf99b25b68b77:v1c/research/claims.json > /tmp/roster-prior-claims.json
           python v1c/qa_roster_completion.py Rift_Strategist_v1c_internal.html /tmp/roster-prior-claims.json
       - name: Independent editorial decision quality audit (report, not release acceptance)
         if: success() || failure()

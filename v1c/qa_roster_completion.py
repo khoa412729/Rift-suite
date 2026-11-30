@@ -7,9 +7,9 @@ f=Path(sys.argv[1]);prior=Path(sys.argv[2]);prior_claims=json.loads(prior.read_t
 claims=json.loads((root/'research/claims.json').read_text())['claims']
 new=[x for x in claims if x.get('decisionAdvice')]
 assert claims[:len(prior_claims)]==prior_claims,'historical claims mutated'
-assert len(new)==36 and len({x['champion'] for x in new})==36
+assert len(new)==72 and len({x['champion'] for x in new})==72
 batch=claims[len(prior_claims):]
-assert len(prior_claims)==58 and len(batch)==24 and all(x.get('decisionAdvice') for x in batch),'batch B admission'
+assert len(prior_claims)==82 and len(batch)==36 and all(x.get('decisionAdvice') for x in batch),'batch C admission'
 checks=[];errors=[];requests=[]
 def ck(ok,label):
     assert ok,label
@@ -52,9 +52,10 @@ with sync_playwright() as w:
                 ck(el.count()==1,side+' '+n+' '+tab+' one advice panel')
                 texts.append(el.text_content())
             ck(texts[0]==texts[1]==texts[2],side+' '+n+' shared advice')
-    # Every newly reviewed champion is selected on both sides, in a catalog-supported role.
+    # Every scoped field-advice champion is selected on both sides, in a catalog-supported role.
+    # Cumulative coverage retains the actual selected cases from B and expands to A/C.
     # Derive roles from the frozen runtime, not manually guessed roles.
-    for x in batch:
+    for x in new:
         n=x['champion'];r=p.evaluate('n=>roles(n)[0]',n)
         ck(type(r)==int and 0<=r<5,n+' catalog-supported role')
         for side in ('B','R'):

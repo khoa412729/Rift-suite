@@ -27,7 +27,7 @@
     {
       "id": "evidence",
       "status": "PARTIAL",
-      "evidence": "17 inherited E1 and 29 source-reviewed E3 ability records retained. No new ability claims in checkpoint 12; no native execution or full roster review. Run 46361759410 passed. Batch A run 46396938698: 41 scoped E3 claims across 40 champions, 139 controls PASS; 782 cells lack baseline and scoped review. Batch B adds 24 claims pending CI; no field-wide promotion."
+      "evidence": "17 inherited E1 and 29 source-reviewed E3 ability records retained. No new ability claims in checkpoint 12; no native execution or full roster review. Run 46361759410 passed. Batch A run 46396938698: 41 scoped E3 claims across 40 champions, 139 controls PASS; 782 cells lack baseline and scoped review. Batch B adds 24 claims pending CI; no field-wide promotion. Batch B run 46400175416: 65 scoped E3 claims across 64 champions; 547 controls PASS; 772 cells lack baseline and scoped review. Batch C adds 36 claims pending CI; no field-wide promotion."
     },
     {
       "id": "interaction-intelligence",
@@ -72,10 +72,10 @@
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "e166650ae43f55b8c9b7a960dd3c80cad3d892ff",
-    "artifactSha256": "0b46ef51186b5f42222f6ba2ef870ef7501d1c62e9a5783467db65262485ef35",
-    "actionsRun": 46396938698,
-    "actionsArtifactId": 15369480124,
+    "commit": "6ced3b724836d7fd7993e64b41adf99b25b68b77",
+    "artifactSha256": "457401a3202b73c39cefbf97c8d3e7bd6ae83399c4607a28aafd38dee51f8230",
+    "actionsRun": 46400175416,
+    "actionsArtifactId": 15369688500,
     "ciStatus": "PASS",
     "verified": {
       "boundaryControls": 9,
@@ -131,11 +131,11 @@
       "assignmentChangedCases": 2,
       "teamAssignmentCases": 20,
       "teamAssignmentAssertions": 82,
-      "rosterCompletionAssertions": 139,
-      "sourceReviewedClaims": 41,
-      "sourceReviewedChampions": 40
+      "rosterCompletionAssertions": 547,
+      "sourceReviewedClaims": 65,
+      "sourceReviewedChampions": 64
     },
-    "scope": "Batch A full CI PASS; 41 E3 scoped claims, 40 champions, 139 roster controls. 24/24 original and 15/18 holdout editorial cases; no scoring change.",
+    "scope": "Batch B full CI PASS; 65 E3 scoped claims, 64 champions, 547 roster controls. 24/24 original and 15/18 holdout editorial cases; no scoring change.",
     "historicalLifecycleComparator": {
       "assertions": 104,
       "artifactSha256": "3b8a150491c5f84a147d312898c28d2f82d966bd4e3d23a205eb654752a4f917",
@@ -293,23 +293,23 @@
       "baselineCells": 2288,
       "baselineMissing": 786,
       "latestVerified": {
-        "batch": "A",
-        "commit": "e166650ae43f55b8c9b7a960dd3c80cad3d892ff",
-        "run": 46396938698,
-        "claims": 41,
-        "champions": 40,
-        "scopedCells": 40,
-        "remainingNoBaselineOrReview": 782,
-        "checks": 139
+        "batch": "B",
+        "commit": "6ced3b724836d7fd7993e64b41adf99b25b68b77",
+        "run": 46400175416,
+        "claims": 65,
+        "champions": 64,
+        "scopedCells": 64,
+        "remainingNoBaselineOrReview": 772,
+        "checks": 547
       },
       "pending": {
-        "batch": "B",
-        "newClaims": 24,
-        "expectedReviewedClaims": 65,
-        "expectedReviewedChampions": 64,
-        "expectedScopedCells": 64,
-        "expectedRemainingNoBaselineOrReview": 772,
-        "scope": "24 new source-description claims; existing shared guidance; all current claims and actual selected views tested; CI pending."
+        "batch": "C",
+        "newClaims": 36,
+        "expectedReviewedClaims": 101,
+        "expectedReviewedChampions": 100,
+        "expectedScopedCells": 100,
+        "expectedRemainingNoBaselineOrReview": 762,
+        "scope": "36 new source-description claims in nine fields; cumulative selected champion cases, existing guidance and protected scoring; CI pending."
       }
     },
     "interactionIntelligence": {
