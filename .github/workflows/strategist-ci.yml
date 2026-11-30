@@ -112,6 +112,15 @@ jobs:
         if: success() || failure()
         run: |
           python v1c/qa_decision_quality.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html --out /tmp/decision-quality.json
+      - name: Historical regression reconciliation
+        if: success() || failure()
+        run: python v1c/qa_historical_reconciliation.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html
+      - name: Current coverage, CSV and storage fallback
+        if: success() || failure()
+        run: python v1c/qa_coverage_contract.py
+      - name: Actual desktop Chromium file-origin compatibility (report)
+        if: success() || failure()
+        run: python v1c/qa_native_file.py
       - name: Retain current candidate test evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -128,6 +137,9 @@ jobs:
             /tmp/power-windows.json
             /tmp/synthesis.json
             /tmp/decision-quality.json
+            /tmp/historical-reconciliation.json
+            v1c/qa/coverage_contract.json
+            v1c/qa/native_file.json
             v1c/qa/intelligence.json
             Rift_Strategist_v11_0_6_3_stress_results.json
             Rift_Strategist_v11_0_6_final_QA.json
