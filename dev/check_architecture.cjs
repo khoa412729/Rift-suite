@@ -13,7 +13,7 @@ const source=fs.readFileSync(runtime,'utf8'),f=parse('primary runtime',source);c
 check(!globalListeners.some(t=>/legacyPurchaseChange|legacyShopChange|legacyEconomyChange|dataset\.(purchase104|shop1042|econ|econValue)/.test(t)),'legacy listener leaked into primary runtime');
 check(!f.statements.some(n=>ts.isExpressionStatement(n)&&/^renderLabR3\s*=/.test(n.getText())),'legacy renderer wrapper leaked into primary runtime');
 // Check primary presentation call sites and single ownership of selected engine boundaries.
-const entryPoints=['mechanism1044','labResolveInventoryR3','labRunR3','projectCombatLedger','createCombatEvents'];
+const entryPoints=['collectInventoryStats','resolveInventoryStats','mechanism1044','labResolveInventoryR3','labRunR3','projectCombatLedger','createCombatEvents'];
 for(const n of entryPoints)check(f.statements.filter(x=>ts.isFunctionDeclaration(x)&&x.name?.text===n).length===1,'primary boundary ownership '+n);
 const presentation=['workspace.js','product.js','product_experience.js'];
 for(const name of presentation){const ast=parse(name,fs.readFileSync(path.join(dir,name),'utf8'));function walk(n){if(ts.isCallExpression(n)&&ts.isIdentifier(n.expression)&&entryPoints.includes(n.expression.text))throw Error(name+': direct engine boundary call '+n.expression.text);ts.forEachChild(n,walk);}walk(ast);}
