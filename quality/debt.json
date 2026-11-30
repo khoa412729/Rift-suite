@@ -82,14 +82,15 @@
       "status": "partial",
       "description": "Combat action transaction safety for extreme inputs and public mutable state",
       "evidence": "yilab/combat.py",
-      "resolution": "Atomic rollback for Combat public actions, bounded state snapshot; public mutable legacy state still exposed."
+      "resolution": "Rollback default fields verified in run 46428631586; isolated TimedCombat snapshots implemented; legacy state remains mutable, full-copy facade needs profiling."
     },
     {
       "id": "D10",
       "type": "software",
-      "status": "open",
+      "status": "partial",
       "description": "Attack cadence lacks windup, dynamic AS rescheduling and range",
-      "evidence": "yilab/combat.py"
+      "evidence": "yilab/combat.py",
+      "resolution": "Windup, recovery, dynamic AS progress, range at start/hit and explicit cancel modeled; actual game animation calibration pending."
     },
     {
       "id": "D11",
