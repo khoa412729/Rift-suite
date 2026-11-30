@@ -11,11 +11,16 @@
       "id": "RC-001",
       "milestone": "M0",
       "priority": "P1",
-      "status": "in_review",
+      "status": "done",
       "title": "Thiết lập quản lý dự án",
       "acceptance": "Đọc lại README, AGENTS, roadmap, status và backlog sau commit.",
       "dependencies": [],
-      "evidence": []
+      "evidence": [
+        {
+          "commit": "5f335c6e090003995910fa03e80f0db76b24392f",
+          "check": "Read back all 6 project/source files; parsed both JSON files; 11 unique work IDs, all dependency IDs resolve; 17 unique source IDs; main HEAD matched. Documentation verification only, not CI."
+        }
+      ]
     },
     {
       "id": "RC-002",
