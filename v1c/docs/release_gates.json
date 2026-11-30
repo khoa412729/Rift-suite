@@ -27,7 +27,7 @@
     {
       "id": "evidence",
       "status": "PARTIAL",
-      "evidence": "17 inherited E1 and 29 source-reviewed E3 ability records retained. No new ability claims in checkpoint 12; no native execution or full roster review. Run 46361759410 passed."
+      "evidence": "17 inherited E1 and 29 source-reviewed E3 ability records retained. No new ability claims in checkpoint 12; no native execution or full roster review. Run 46361759410 passed. Batch A run 46396938698: 41 scoped E3 claims across 40 champions, 139 controls PASS; 782 cells lack baseline and scoped review. Batch B adds 24 claims pending CI; no field-wide promotion."
     },
     {
       "id": "interaction-intelligence",
@@ -72,10 +72,10 @@
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "9ecae90d4ae8150eaf7d1c31b3bb544ff48dd8db",
-    "artifactSha256": "eb2023b8848d8dff1f30ed9e7484561f5bf237ef3ed00c5229666d8e84bd0b37",
-    "actionsRun": 46395002165,
-    "actionsArtifactId": 15366095333,
+    "commit": "e166650ae43f55b8c9b7a960dd3c80cad3d892ff",
+    "artifactSha256": "0b46ef51186b5f42222f6ba2ef870ef7501d1c62e9a5783467db65262485ef35",
+    "actionsRun": 46396938698,
+    "actionsArtifactId": 15369480124,
     "ciStatus": "PASS",
     "verified": {
       "boundaryControls": 9,
@@ -130,9 +130,12 @@
       "assignmentConsistencyAssertions": 73,
       "assignmentChangedCases": 2,
       "teamAssignmentCases": 20,
-      "teamAssignmentAssertions": 82
+      "teamAssignmentAssertions": 82,
+      "rosterCompletionAssertions": 139,
+      "sourceReviewedClaims": 41,
+      "sourceReviewedChampions": 40
     },
-    "scope": "Checkpoint 22 full workflow success; exact artifact unchanged from checkpoint 21; 42 editorial cases, 56 rank traces, 39/42 editorial hypotheses. Historical comparators frozen.",
+    "scope": "Batch A full CI PASS; 41 E3 scoped claims, 40 champions, 139 roster controls. 24/24 original and 15/18 holdout editorial cases; no scoring change.",
     "historicalLifecycleComparator": {
       "assertions": 104,
       "artifactSha256": "3b8a150491c5f84a147d312898c28d2f82d966bd4e3d23a205eb654752a4f917",
@@ -289,8 +292,25 @@
       "status": "IN_PROGRESS",
       "baselineCells": 2288,
       "baselineMissing": 786,
-      "sourceReviewBatch": 12,
-      "scope": "12 new scoped E3 source-description claims with separate E2 conditional notes; full runtime QA pending, no wholesale field promotion."
+      "latestVerified": {
+        "batch": "A",
+        "commit": "e166650ae43f55b8c9b7a960dd3c80cad3d892ff",
+        "run": 46396938698,
+        "claims": 41,
+        "champions": 40,
+        "scopedCells": 40,
+        "remainingNoBaselineOrReview": 782,
+        "checks": 139
+      },
+      "pending": {
+        "batch": "B",
+        "newClaims": 24,
+        "expectedReviewedClaims": 65,
+        "expectedReviewedChampions": 64,
+        "expectedScopedCells": 64,
+        "expectedRemainingNoBaselineOrReview": 772,
+        "scope": "24 new source-description claims; existing shared guidance; all current claims and actual selected views tested; CI pending."
+      }
     },
     "interactionIntelligence": {
       "status": "OPEN"

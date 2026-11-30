@@ -7,7 +7,9 @@ f=Path(sys.argv[1]);prior=Path(sys.argv[2]);prior_claims=json.loads(prior.read_t
 claims=json.loads((root/'research/claims.json').read_text())['claims']
 new=[x for x in claims if x.get('decisionAdvice')]
 assert claims[:len(prior_claims)]==prior_claims,'historical claims mutated'
-assert len(new)==12 and len({x['champion'] for x in new})==12
+assert len(new)==36 and len({x['champion'] for x in new})==36
+batch=claims[len(prior_claims):]
+assert len(prior_claims)==58 and len(batch)==24 and all(x.get('decisionAdvice') for x in batch),'batch B admission'
 checks=[];errors=[];requests=[]
 def ck(ok,label):
     assert ok,label
@@ -50,6 +52,22 @@ with sync_playwright() as w:
                 ck(el.count()==1,side+' '+n+' '+tab+' one advice panel')
                 texts.append(el.text_content())
             ck(texts[0]==texts[1]==texts[2],side+' '+n+' shared advice')
+    # Every newly reviewed champion is selected on both sides, in a catalog-supported role.
+    # Derive roles from the frozen runtime, not manually guessed roles.
+    for x in batch:
+        n=x['champion'];r=p.evaluate('n=>roles(n)[0]',n)
+        ck(type(r)==int and 0<=r<5,n+' catalog-supported role')
+        for side in ('B','R'):
+            state={'mode':'quick','side':side,'role':r,'depth':0,'picks':{side+str(r+1):{'n':n,'r':r}}}
+            result=p.evaluate("""x=>{S=validateState({...cp(DEFAULT),...x});reindex();const d=stratDecision108();return {n:d.c.n,rows:reviewedFieldNotes1c(d.c),brief:stratBrief(),items:d.b.items,valid:validateRunes(d.b.rune,d.b.minor)}}""",state)
+            ck(result['n']==n and len(result['rows'])==1 and result['rows'][0]['id']==x['id'],side+' '+n+' own selected scope')
+            ck(x['decisionAdvice']['own'] in result['brief'] and x['source']['url'] in result['brief'],side+' '+n+' export')
+            ck(len(result['items'])==5 and result['valid'],side+' '+n+' legal loadout')
+        # Actual selected views on Red; both sides have runtime/export coverage above.
+        for tab in ('draft','build','play'):
+            p.evaluate('(t)=>{S.tab=t;render()}',tab)
+            el=p.locator('[data-reviewed-field1c]')
+            ck(el.count()==1 and x['decisionAdvice']['own'] in el.text_content(),n+' '+tab+' actual reviewed guidance')
     ck(not errors,'no page errors');ck(not requests,'offline');b.close()
 fields={}
 for r in records:
