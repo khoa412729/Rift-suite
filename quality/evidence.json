@@ -112,6 +112,15 @@
       "claims": [
         "W pauses E/R durations and resets basic attack timer"
       ]
+    },
+    {
+      "id": "riot72c_mode",
+      "url": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-2c/",
+      "kind": "official_patch",
+      "patch": "7.2c",
+      "claims": [
+        "AAA ARAM section only: Q added AP scaling; W AP scaling increased. Exclude both from Ranked profile."
+      ]
     }
   ],
   "cases": [
@@ -124,7 +133,8 @@
         "riot70c",
         "riot73",
         "riot73g",
-        "wrfire73g"
+        "wrfire73g",
+        "riot72c_mode"
       ],
       "procedure": "Compare ranked client level 1/15 stats and all ability ranks against source; record build and exact patch."
     },
