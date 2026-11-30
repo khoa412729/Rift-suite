@@ -148,18 +148,19 @@ const INTELLIGENCE1C = (()=>{
  };
  // One conditional decision synthesis, derived from existing advice. Priority is editorial, not a matchup score.
  const claimById=new Map(RESEARCH1C.claims.map(x=>[x.id,x]));
- const pairGroups={attack_denial:'delivery',retaliation:'durability',cleanse_window:'control',airborne_exception:'response',cc_followup:'coordination',magic_followup:'coordination'};
+ const pairGroups={attack_denial:'delivery',retaliation:'durability',cleanse_window:'control',airborne_exception:'response',cc_followup:'coordination',magic_followup:'coordination',dash_gate:'access',cc_immunity:'control',trap_followup:'coordination',ball_followup:'coordination',attack_support:'coordination'};
+ const reviewedPairsByChampion=new Map();for(const rule of RESEARCH1C.reviewedPairs){for(const id of [rule.a,rule.b]){const n=claimById.get(id)?.champion;if(!n)continue;const rows=reviewedPairsByChampion.get(n)||[];rows.push(rule);reviewedPairsByChampion.set(n,rows);}}
  const reviewedPairWindows=(n,allies,enemies)=>{
   if(!profiles[n])return [];
   const a=new Set(allies.filter(x=>x!==n&&profiles[x])),e=new Set(enemies.filter(x=>x!==n&&profiles[x]));
   const rows=[];
-  for(const rule of RESEARCH1C.reviewedPairs){
+  for(const rule of reviewedPairsByChampion.get(n)||[]){
    const first=claimById.get(rule.a),second=claimById.get(rule.b);
    if(!first||!second)continue;
    const isA=first.champion===n,isB=second.champion===n;if(!isA&&!isB)continue;
    const other=isA?second.champion:first.champion;
    if(a.has(other)&&e.has(other)||!(rule.side==='ally'?a:e).has(other))continue;
-   rows.push({id:rule.id,family:'reviewed_pair',relation:rule.relation,group:rule.relation==='attack_denial'&&isB?'response':pairGroups[rule.relation],side:rule.side,names:[other],text:isA?rule.adviceA:rule.adviceB,abilityLabels:rule.labels,claimId:rule.a,claimIds:[rule.a,rule.b],sourceUrl:first.source.url,sourceUrls:[first.source.url,second.source.url],evidenceLevel:'E2',inputLevel:'E3',rankEffect:'none',progress:'unknown'});
+   rows.push({id:rule.id,family:'reviewed_pair',relation:rule.relation,group:(['attack_denial','dash_gate','cc_immunity','retaliation'].includes(rule.relation)&&isB)?'response':pairGroups[rule.relation],side:rule.side,names:[other],text:isA?rule.adviceA:rule.adviceB,abilityLabels:rule.labels,claimId:rule.a,claimIds:[rule.a,rule.b],sourceUrl:first.source.url,sourceUrls:[first.source.url,second.source.url],evidenceLevel:'E2',inputLevel:'E3',rankEffect:'none',progress:'unknown'});
   }
   return rows.sort((x,y)=>x.id.localeCompare(y.id));
  };

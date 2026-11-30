@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib,json,sys
 from playwright.sync_api import sync_playwright
 old,new=map(Path,sys.argv[1:3]);root=Path(__file__).resolve().parent
+prior=json.loads(Path(sys.argv[3]).read_text())['reviewedPairs']
 rules=json.loads((root/'research/interaction_rules.json').read_text())['reviewedPairs']
 claims={x['id']:x for x in json.loads((root/'research/claims.json').read_text())['claims']}
 checks=[];errors=[];requests=[]
@@ -19,7 +20,24 @@ for name in ('kennen','ryze','xayah','seraphine'):expected[f'1c-pair-milio-{name
 expected['1c-pair-milio-braum']=('enemy','airborne_exception')
 for name in ('ryze','nautilus','xayah'):expected[f'1c-pair-seraphine-{name}']=('ally','cc_followup')
 for name in ('brand','lillia','kog','varus'):expected[f'1c-pair-amumu-{name}']=('ally','magic_followup')
-ck({x['id']:(x['side'],x['relation']) for x in rules}==expected,'22 independently enumerated relationships')
+# Batch B independently enumerated group memberships; no derivation from actual rule output.
+for name in ('lucian','riven','twitch','lee-sin','ambessa'):
+    for defender in ('jax','shen','nilah','teemo'):expected[f'1c-pair-{name}-{defender}']=('enemy','attack_denial')
+    expected[f'1c-pair-{name}-rammus']=('enemy','retaliation')
+for name in ('ahri','diana','irelia','tristana','gragas','lucian','zeri','rakan'):
+    for defender in ('poppy','taliyah','vex','singed'):
+        if (name,defender)!=('rakan','poppy'):expected[f'1c-pair-{name}-{defender}']=('enemy','dash_gate')
+for name in ('kennen','ryze','xayah','seraphine','annie','fiddlesticks','hecarim'):
+    for defender in ('olaf','morgana'):expected[f'1c-pair-{name}-{defender}']=('enemy','cc_immunity')
+for name in ('nautilus','annie','fiddlesticks','hecarim'):expected[f'1c-pair-milio-{name}']=('enemy','cleanse_window')
+for name in ('singed','soraka','nami'):expected[f'1c-pair-seraphine-{name}']=('ally','cc_followup')
+for name in ('annie','nautilus','kennen','ryze','seraphine','lissandra','soraka','braum'):expected[f'1c-pair-caitlyn-{name}']=('ally','trap_followup')
+for name in ('rakan','hecarim','gragas','jarvan-iv','diana','irelia','camille','rell'):expected[f'1c-pair-orianna-{name}']=('ally','ball_followup')
+for name in ('kog','vayne','lucian','jhin','riven','twitch','lee-sin'):expected[f'1c-pair-nami-{name}']=('ally','attack_support')
+ck(len(prior)==22 and rules[:22]==prior and len(rules)==122,'all 22 prior rows unchanged; 100 new pairs')
+ck({x['id']:(x['side'],x['relation']) for x in rules}==expected and len(expected)==122,'122 independently enumerated relationships')
+manifest=json.loads((root/'qa/reviewed_pairs_batch_b.json').read_text())
+ck(manifest['priorPairs']==22 and manifest['newPairs']==100 and manifest['expected']==[{'id':x['id'],'side':x['side'],'relation':x['relation'],'a':claims[x['a']]['champion'],'b':claims[x['b']]['champion']} for x in rules],'frozen identity manifest')
 with sync_playwright() as w:
     b=w.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);pages=[]
     for f in (old,new):
@@ -33,7 +51,7 @@ with sync_playwright() as w:
     for x in rules:
         n,m=claims[x['a']]['champion'],claims[x['b']]['champion']
         want.extend([[n,m,x['side'],x['id']],[m,n,x['side'],x['id']]])
-    ck(actual['count']==143*142*2 and sorted(actual['out'])==sorted(want),'40612 ordered contexts; 44 scoped activations only')
+    ck(actual['count']==143*142*2 and len(want)==244 and sorted(actual['out'])==sorted(want),'40612 ordered contexts; 244 scoped activations only')
     script="""x=>{S=validateState({...cp(DEFAULT),...x});reindex();const d=stratDecision108(),q={...d.q};delete q.synthesis;q.commitRules=q.commitRules.filter(z=>z.family!=='reviewed_pair');return {b:d.b,order:d.order,q,alerts:d.alerts,rows:d.q.commitRules.filter(z=>z.family==='reviewed_pair'),s:d.q.synthesis,brief:stratBrief(),build:own115(d).build}}"""
     # Named explicit role selection, independently checked against the frozen catalog.
     for x in rules:
@@ -75,6 +93,21 @@ with sync_playwright() as w:
     multi=p.evaluate("""()=>INTELLIGENCE1C.reviewedPairWindows('Vayne',[],['Jax','Shen','Nilah','Teemo','Rammus'])""")
     ck(len(multi)==5 and len({z['id'] for z in multi})==5,'all five named blockers retained')
     ck(multi==p.evaluate("""()=>INTELLIGENCE1C.reviewedPairWindows('Vayne',[],['Rammus','Teemo','Nilah','Shen','Jax','Jax'])"""),'deterministic and deduplicated')
+    # Mixed full legal teams: preserve all conditions, candidate rank and selected advice.
+    for side in ('B','R'):
+        other='R' if side=='B' else 'B'
+        picks={side+'3':{'n':'Lucian','r':2},side+'5':{'n':'Nami','r':4},other+'1':{'n':'Jax','r':0},other+'2':{'n':'Rammus','r':1},other+'3':{'n':'Vex','r':2},other+'4':{'n':'Nilah','r':3},other+'5':{'n':'Shen','r':4}}
+        state={'mode':'quick','depth':0,'side':side,'role':2,'picks':picks}
+        pre,post=[page.evaluate(script,state) for page in pages]
+        ck(all(pre[k]==post[k] for k in ('b','order','q','alerts')),side+' mixed context decision parity')
+        ids={z['id'] for z in post['rows']}
+        ck(ids=={'1c-pair-lucian-jax','1c-pair-lucian-rammus','1c-pair-lucian-vex','1c-pair-lucian-nilah','1c-pair-lucian-shen','1c-pair-nami-lucian'},side+' mixed context all six paired rules')
+        shown=[z['id'] for g in post['s']['primary']+post['s']['additional'] for z in g['checks'] if z['id'].startswith('1c-pair-')]
+        ck(set(shown)==ids and len(shown)==6,side+' no lost or duplicate conditions')
+        p.evaluate("()=>{S.tab='draft';render()}")
+        p.locator('[data-cp-clear="pick:'+other+'3"]').click()
+        ck(not p.evaluate("stratDecision108().q.commitRules.some(z=>z.id==='1c-pair-lucian-vex')"),side+' real pick removal clears only removed rule')
+        ck(p.evaluate("stratDecision108().q.commitRules.filter(z=>z.family==='reviewed_pair').length")==5,side+' other five conditions retained')
     ck(not errors,'no JavaScript errors');ck(not requests,'offline');b.close()
 report={'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'baselineSha256':hashlib.sha256(old.read_bytes()).hexdigest(),'pairs':len(rules),'orderedContexts':actual['count'],'orderedActivations':len(actual['out']),'checks':len(checks),'passed':checks,'scope':'Conditional pair inference from two existing reviewed descriptions; not live combat testing or empirical score calibration.','pageErrors':errors,'httpRequests':requests}
 Path('/tmp/reviewed-pairs.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')

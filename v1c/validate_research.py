@@ -63,7 +63,7 @@ def validate(o,r,c):
     require(unique(ids),'duplicate claim id')
     # Explicit two-claim pair rules. They are conditional E2 advice, never score weights.
     lookup={x['id']:x for x in c['claims']};pair_ids=set();pair_keys=set()
-    relations={'attack_denial':'enemy','retaliation':'enemy','cleanse_window':'enemy','airborne_exception':'enemy','cc_followup':'ally','magic_followup':'ally'}
+    relations={'attack_denial':'enemy','retaliation':'enemy','cleanse_window':'enemy','airborne_exception':'enemy','cc_followup':'ally','magic_followup':'ally','dash_gate':'enemy','cc_immunity':'enemy','trap_followup':'ally','ball_followup':'ally','attack_support':'ally'}
     for x in r.get('reviewedPairs',[]):
         require(set(x)=={'id','a','b','side','relation','labels','adviceA','adviceB'},'invalid reviewed pair fields')
         require(txt(x['id']) and re.fullmatch(r'1c-pair-[a-z0-9-]+',x['id']) and x['id'] not in pair_ids,'invalid/duplicate pair id');pair_ids.add(x['id'])

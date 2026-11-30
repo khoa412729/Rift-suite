@@ -371,6 +371,1306 @@
       ],
       "adviceA": "Nếu mục tiêu đang có Cursed Touch, phối hợp phần sát thương phép từ Blighted Quiver của Varus; không mặc định tất cả sát thương được chuyển thành chuẩn hoặc đủ để kết liễu.",
       "adviceB": "Khai thác Blighted Quiver khi mục tiêu thực sự có Cursed Touch và có góc gây sát thương an toàn; phần sát thương chuẩn bổ sung phụ thuộc sát thương phép nhận vào, không phải mọi sát thương."
+    },
+    {
+      "id": "1c-pair-lucian-jax",
+      "a": "review-73g-lucian-field-mobility",
+      "b": "review-73g-jax-delivery",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Lightslinger",
+        "Counter Strike"
+      ],
+      "adviceA": "Nếu Counter Strike đang né đòn đủ điều kiện, đừng phí nhịp đòn kép và giảm hồi E của Lightslinger vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Counter Strike đúng cửa sổ Lightslinger của Lucian; né đòn đủ điều kiện có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-lucian-shen",
+      "a": "review-73g-lucian-field-mobility",
+      "b": "review-73g-shen-delivery",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Lightslinger",
+        "Spirit's Refuge"
+      ],
+      "adviceA": "Nếu Spirit's Refuge đang chặn đòn trong vùng, đừng phí nhịp đòn kép và giảm hồi E của Lightslinger vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Spirit's Refuge đúng cửa sổ Lightslinger của Lucian; chặn đòn trong vùng có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-lucian-nilah",
+      "a": "review-73g-lucian-field-mobility",
+      "b": "review-73g-nilah-field-durability",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Lightslinger",
+        "Jubilant Veil"
+      ],
+      "adviceA": "Nếu Jubilant Veil đang né đòn đủ điều kiện, đừng phí nhịp đòn kép và giảm hồi E của Lightslinger vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Jubilant Veil đúng cửa sổ Lightslinger của Lucian; né đòn đủ điều kiện có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-lucian-teemo",
+      "a": "review-73g-lucian-field-mobility",
+      "b": "review-73g-teemo-field-damage",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Lightslinger",
+        "Blinding Dart"
+      ],
+      "adviceA": "Nếu Blinding Dart đang làm đòn đánh đủ điều kiện bị mù, đừng phí nhịp đòn kép và giảm hồi E của Lightslinger vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Blinding Dart đúng cửa sổ Lightslinger của Lucian; làm đòn đánh đủ điều kiện bị mù có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-lucian-rammus",
+      "a": "review-73g-lucian-field-mobility",
+      "b": "review-73g-rammus-field-durability",
+      "side": "enemy",
+      "relation": "retaliation",
+      "labels": [
+        "Lightslinger",
+        "Defensive Ball Curl"
+      ],
+      "adviceA": "Nếu Defensive Ball Curl đang hiệu lực, cân nhắc nhịp đòn kép và giảm hồi E của Lightslinger so với phản sát thương. Đổi mục tiêu hoặc chờ nếu an toàn; không coi mọi sát thương kỹ năng là đòn đánh.",
+      "adviceB": "Căn Defensive Ball Curl cho nhịp đòn đánh từ Lightslinger của Lucian; vẫn kiểm tra máu, khoảng cách và các nguồn sát thương không phải đòn đánh."
+    },
+    {
+      "id": "1c-pair-riven-jax",
+      "a": "review-73g-riven-field-damage",
+      "b": "review-73g-jax-delivery",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Runic Blade",
+        "Counter Strike"
+      ],
+      "adviceA": "Nếu Counter Strike đang né đòn đủ điều kiện, đừng phí đòn đánh cường hóa của Runic Blade vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Counter Strike đúng cửa sổ Runic Blade của Riven; né đòn đủ điều kiện có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-riven-shen",
+      "a": "review-73g-riven-field-damage",
+      "b": "review-73g-shen-delivery",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Runic Blade",
+        "Spirit's Refuge"
+      ],
+      "adviceA": "Nếu Spirit's Refuge đang chặn đòn trong vùng, đừng phí đòn đánh cường hóa của Runic Blade vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Spirit's Refuge đúng cửa sổ Runic Blade của Riven; chặn đòn trong vùng có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-riven-nilah",
+      "a": "review-73g-riven-field-damage",
+      "b": "review-73g-nilah-field-durability",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Runic Blade",
+        "Jubilant Veil"
+      ],
+      "adviceA": "Nếu Jubilant Veil đang né đòn đủ điều kiện, đừng phí đòn đánh cường hóa của Runic Blade vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Jubilant Veil đúng cửa sổ Runic Blade của Riven; né đòn đủ điều kiện có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-riven-teemo",
+      "a": "review-73g-riven-field-damage",
+      "b": "review-73g-teemo-field-damage",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Runic Blade",
+        "Blinding Dart"
+      ],
+      "adviceA": "Nếu Blinding Dart đang làm đòn đánh đủ điều kiện bị mù, đừng phí đòn đánh cường hóa của Runic Blade vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Blinding Dart đúng cửa sổ Runic Blade của Riven; làm đòn đánh đủ điều kiện bị mù có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-riven-rammus",
+      "a": "review-73g-riven-field-damage",
+      "b": "review-73g-rammus-field-durability",
+      "side": "enemy",
+      "relation": "retaliation",
+      "labels": [
+        "Runic Blade",
+        "Defensive Ball Curl"
+      ],
+      "adviceA": "Nếu Defensive Ball Curl đang hiệu lực, cân nhắc đòn đánh cường hóa của Runic Blade so với phản sát thương. Đổi mục tiêu hoặc chờ nếu an toàn; không coi mọi sát thương kỹ năng là đòn đánh.",
+      "adviceB": "Căn Defensive Ball Curl cho nhịp đòn đánh từ Runic Blade của Riven; vẫn kiểm tra máu, khoảng cách và các nguồn sát thương không phải đòn đánh."
+    },
+    {
+      "id": "1c-pair-twitch-jax",
+      "a": "review-73g-twitch-field-damage",
+      "b": "review-73g-jax-delivery",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Deadly Venom",
+        "Counter Strike"
+      ],
+      "adviceA": "Nếu Counter Strike đang né đòn đủ điều kiện, đừng phí nhịp tích độc bằng đòn đánh của Deadly Venom vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Counter Strike đúng cửa sổ Deadly Venom của Twitch; né đòn đủ điều kiện có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-twitch-shen",
+      "a": "review-73g-twitch-field-damage",
+      "b": "review-73g-shen-delivery",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Deadly Venom",
+        "Spirit's Refuge"
+      ],
+      "adviceA": "Nếu Spirit's Refuge đang chặn đòn trong vùng, đừng phí nhịp tích độc bằng đòn đánh của Deadly Venom vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Spirit's Refuge đúng cửa sổ Deadly Venom của Twitch; chặn đòn trong vùng có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-twitch-nilah",
+      "a": "review-73g-twitch-field-damage",
+      "b": "review-73g-nilah-field-durability",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Deadly Venom",
+        "Jubilant Veil"
+      ],
+      "adviceA": "Nếu Jubilant Veil đang né đòn đủ điều kiện, đừng phí nhịp tích độc bằng đòn đánh của Deadly Venom vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Jubilant Veil đúng cửa sổ Deadly Venom của Twitch; né đòn đủ điều kiện có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-twitch-teemo",
+      "a": "review-73g-twitch-field-damage",
+      "b": "review-73g-teemo-field-damage",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Deadly Venom",
+        "Blinding Dart"
+      ],
+      "adviceA": "Nếu Blinding Dart đang làm đòn đánh đủ điều kiện bị mù, đừng phí nhịp tích độc bằng đòn đánh của Deadly Venom vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Blinding Dart đúng cửa sổ Deadly Venom của Twitch; làm đòn đánh đủ điều kiện bị mù có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-twitch-rammus",
+      "a": "review-73g-twitch-field-damage",
+      "b": "review-73g-rammus-field-durability",
+      "side": "enemy",
+      "relation": "retaliation",
+      "labels": [
+        "Deadly Venom",
+        "Defensive Ball Curl"
+      ],
+      "adviceA": "Nếu Defensive Ball Curl đang hiệu lực, cân nhắc nhịp tích độc bằng đòn đánh của Deadly Venom so với phản sát thương. Đổi mục tiêu hoặc chờ nếu an toàn; không coi mọi sát thương kỹ năng là đòn đánh.",
+      "adviceB": "Căn Defensive Ball Curl cho nhịp đòn đánh từ Deadly Venom của Twitch; vẫn kiểm tra máu, khoảng cách và các nguồn sát thương không phải đòn đánh."
+    },
+    {
+      "id": "1c-pair-lee-sin-jax",
+      "a": "review-73g-lee-sin-field-resource",
+      "b": "review-73g-jax-delivery",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Flurry",
+        "Counter Strike"
+      ],
+      "adviceA": "Nếu Counter Strike đang né đòn đủ điều kiện, đừng phí nhịp hồi năng lượng qua đòn đánh của Flurry vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Counter Strike đúng cửa sổ Flurry của Lee Sin; né đòn đủ điều kiện có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-lee-sin-shen",
+      "a": "review-73g-lee-sin-field-resource",
+      "b": "review-73g-shen-delivery",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Flurry",
+        "Spirit's Refuge"
+      ],
+      "adviceA": "Nếu Spirit's Refuge đang chặn đòn trong vùng, đừng phí nhịp hồi năng lượng qua đòn đánh của Flurry vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Spirit's Refuge đúng cửa sổ Flurry của Lee Sin; chặn đòn trong vùng có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-lee-sin-nilah",
+      "a": "review-73g-lee-sin-field-resource",
+      "b": "review-73g-nilah-field-durability",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Flurry",
+        "Jubilant Veil"
+      ],
+      "adviceA": "Nếu Jubilant Veil đang né đòn đủ điều kiện, đừng phí nhịp hồi năng lượng qua đòn đánh của Flurry vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Jubilant Veil đúng cửa sổ Flurry của Lee Sin; né đòn đủ điều kiện có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-lee-sin-teemo",
+      "a": "review-73g-lee-sin-field-resource",
+      "b": "review-73g-teemo-field-damage",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Flurry",
+        "Blinding Dart"
+      ],
+      "adviceA": "Nếu Blinding Dart đang làm đòn đánh đủ điều kiện bị mù, đừng phí nhịp hồi năng lượng qua đòn đánh của Flurry vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Blinding Dart đúng cửa sổ Flurry của Lee Sin; làm đòn đánh đủ điều kiện bị mù có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-lee-sin-rammus",
+      "a": "review-73g-lee-sin-field-resource",
+      "b": "review-73g-rammus-field-durability",
+      "side": "enemy",
+      "relation": "retaliation",
+      "labels": [
+        "Flurry",
+        "Defensive Ball Curl"
+      ],
+      "adviceA": "Nếu Defensive Ball Curl đang hiệu lực, cân nhắc nhịp hồi năng lượng qua đòn đánh của Flurry so với phản sát thương. Đổi mục tiêu hoặc chờ nếu an toàn; không coi mọi sát thương kỹ năng là đòn đánh.",
+      "adviceB": "Căn Defensive Ball Curl cho nhịp đòn đánh từ Flurry của Lee Sin; vẫn kiểm tra máu, khoảng cách và các nguồn sát thương không phải đòn đánh."
+    },
+    {
+      "id": "1c-pair-ambessa-jax",
+      "a": "review-73g-ambessa-field-resource",
+      "b": "review-73g-jax-delivery",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Drakehound's Step",
+        "Counter Strike"
+      ],
+      "adviceA": "Nếu Counter Strike đang né đòn đủ điều kiện, đừng phí đòn cường hóa hồi năng lượng của Drakehound's Step vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Counter Strike đúng cửa sổ Drakehound's Step của Ambessa; né đòn đủ điều kiện có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-ambessa-shen",
+      "a": "review-73g-ambessa-field-resource",
+      "b": "review-73g-shen-delivery",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Drakehound's Step",
+        "Spirit's Refuge"
+      ],
+      "adviceA": "Nếu Spirit's Refuge đang chặn đòn trong vùng, đừng phí đòn cường hóa hồi năng lượng của Drakehound's Step vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Spirit's Refuge đúng cửa sổ Drakehound's Step của Ambessa; chặn đòn trong vùng có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-ambessa-nilah",
+      "a": "review-73g-ambessa-field-resource",
+      "b": "review-73g-nilah-field-durability",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Drakehound's Step",
+        "Jubilant Veil"
+      ],
+      "adviceA": "Nếu Jubilant Veil đang né đòn đủ điều kiện, đừng phí đòn cường hóa hồi năng lượng của Drakehound's Step vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Jubilant Veil đúng cửa sổ Drakehound's Step của Ambessa; né đòn đủ điều kiện có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-ambessa-teemo",
+      "a": "review-73g-ambessa-field-resource",
+      "b": "review-73g-teemo-field-damage",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Drakehound's Step",
+        "Blinding Dart"
+      ],
+      "adviceA": "Nếu Blinding Dart đang làm đòn đánh đủ điều kiện bị mù, đừng phí đòn cường hóa hồi năng lượng của Drakehound's Step vào cửa sổ bị từ chối; kiểm tra đòn nào thực sự trúng, chờ hoặc đổi mục tiêu. Không coi toàn bộ kỹ năng của bạn bị vô hiệu.",
+      "adviceB": "Giữ Blinding Dart đúng cửa sổ Drakehound's Step của Ambessa; làm đòn đánh đủ điều kiện bị mù có thể cắt nhịp đòn đánh nhưng không bảo đảm chặn mọi sát thương hay hiệu ứng phụ. Kiểm tra vị trí và thời điểm."
+    },
+    {
+      "id": "1c-pair-ambessa-rammus",
+      "a": "review-73g-ambessa-field-resource",
+      "b": "review-73g-rammus-field-durability",
+      "side": "enemy",
+      "relation": "retaliation",
+      "labels": [
+        "Drakehound's Step",
+        "Defensive Ball Curl"
+      ],
+      "adviceA": "Nếu Defensive Ball Curl đang hiệu lực, cân nhắc đòn cường hóa hồi năng lượng của Drakehound's Step so với phản sát thương. Đổi mục tiêu hoặc chờ nếu an toàn; không coi mọi sát thương kỹ năng là đòn đánh.",
+      "adviceB": "Căn Defensive Ball Curl cho nhịp đòn đánh từ Drakehound's Step của Ambessa; vẫn kiểm tra máu, khoảng cách và các nguồn sát thương không phải đòn đánh."
+    },
+    {
+      "id": "1c-pair-ahri-poppy",
+      "a": "review-73g-ahri-field-mobility",
+      "b": "review-73g-poppy-access",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Spirit Rush",
+        "Steadfast Presence"
+      ],
+      "adviceA": "Trước Spirit Rush, kiểm tra Steadfast Presence: tránh dash qua vùng cản nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Steadfast Presence theo Spirit Rush của Ahri, kiểm tra đi qua vùng và điều kiện chặn. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-ahri-taliyah",
+      "a": "review-73g-ahri-field-mobility",
+      "b": "review-73g-taliyah-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Spirit Rush",
+        "Unraveled Earth"
+      ],
+      "adviceA": "Trước Spirit Rush, kiểm tra Unraveled Earth: tránh dash qua vùng đá nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Unraveled Earth theo Spirit Rush của Ahri, kiểm tra đường đi qua đá và điều kiện kích nổ. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-ahri-vex",
+      "a": "review-73g-ahri-field-mobility",
+      "b": "review-73g-vex-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Spirit Rush",
+        "Doom"
+      ],
+      "adviceA": "Trước Spirit Rush, kiểm tra Doom: tránh dash khi Doom và kỹ năng phản ứng còn sẵn nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Doom theo Spirit Rush của Ahri, kiểm tra Doom sẵn và kỹ năng thực sự trúng. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-ahri-singed",
+      "a": "review-73g-ahri-field-mobility",
+      "b": "review-73g-singed-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Spirit Rush",
+        "Mega Adhesive"
+      ],
+      "adviceA": "Trước Spirit Rush, kiểm tra Mega Adhesive: tránh kích hoạt kỹ năng di chuyển khi đang bị grounded nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Mega Adhesive theo Spirit Rush của Ahri, kiểm tra mục tiêu đứng trong vùng trước lúc kích hoạt. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-diana-poppy",
+      "a": "review-73g-diana-field-mobility",
+      "b": "review-73g-poppy-access",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Lunar Rush",
+        "Steadfast Presence"
+      ],
+      "adviceA": "Trước Lunar Rush, kiểm tra Steadfast Presence: tránh dash qua vùng cản nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Steadfast Presence theo Lunar Rush của Diana, kiểm tra đi qua vùng và điều kiện chặn. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-diana-taliyah",
+      "a": "review-73g-diana-field-mobility",
+      "b": "review-73g-taliyah-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Lunar Rush",
+        "Unraveled Earth"
+      ],
+      "adviceA": "Trước Lunar Rush, kiểm tra Unraveled Earth: tránh dash qua vùng đá nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Unraveled Earth theo Lunar Rush của Diana, kiểm tra đường đi qua đá và điều kiện kích nổ. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-diana-vex",
+      "a": "review-73g-diana-field-mobility",
+      "b": "review-73g-vex-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Lunar Rush",
+        "Doom"
+      ],
+      "adviceA": "Trước Lunar Rush, kiểm tra Doom: tránh dash khi Doom và kỹ năng phản ứng còn sẵn nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Doom theo Lunar Rush của Diana, kiểm tra Doom sẵn và kỹ năng thực sự trúng. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-diana-singed",
+      "a": "review-73g-diana-field-mobility",
+      "b": "review-73g-singed-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Lunar Rush",
+        "Mega Adhesive"
+      ],
+      "adviceA": "Trước Lunar Rush, kiểm tra Mega Adhesive: tránh kích hoạt kỹ năng di chuyển khi đang bị grounded nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Mega Adhesive theo Lunar Rush của Diana, kiểm tra mục tiêu đứng trong vùng trước lúc kích hoạt. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-irelia-poppy",
+      "a": "review-73g-irelia-field-mobility",
+      "b": "review-73g-poppy-access",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Bladesurge",
+        "Steadfast Presence"
+      ],
+      "adviceA": "Trước Bladesurge, kiểm tra Steadfast Presence: tránh dash qua vùng cản nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Steadfast Presence theo Bladesurge của Irelia, kiểm tra đi qua vùng và điều kiện chặn. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-irelia-taliyah",
+      "a": "review-73g-irelia-field-mobility",
+      "b": "review-73g-taliyah-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Bladesurge",
+        "Unraveled Earth"
+      ],
+      "adviceA": "Trước Bladesurge, kiểm tra Unraveled Earth: tránh dash qua vùng đá nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Unraveled Earth theo Bladesurge của Irelia, kiểm tra đường đi qua đá và điều kiện kích nổ. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-irelia-vex",
+      "a": "review-73g-irelia-field-mobility",
+      "b": "review-73g-vex-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Bladesurge",
+        "Doom"
+      ],
+      "adviceA": "Trước Bladesurge, kiểm tra Doom: tránh dash khi Doom và kỹ năng phản ứng còn sẵn nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Doom theo Bladesurge của Irelia, kiểm tra Doom sẵn và kỹ năng thực sự trúng. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-irelia-singed",
+      "a": "review-73g-irelia-field-mobility",
+      "b": "review-73g-singed-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Bladesurge",
+        "Mega Adhesive"
+      ],
+      "adviceA": "Trước Bladesurge, kiểm tra Mega Adhesive: tránh kích hoạt kỹ năng di chuyển khi đang bị grounded nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Mega Adhesive theo Bladesurge của Irelia, kiểm tra mục tiêu đứng trong vùng trước lúc kích hoạt. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-tristana-poppy",
+      "a": "review-73g-tristana-field-mobility",
+      "b": "review-73g-poppy-access",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Rocket Jump",
+        "Steadfast Presence"
+      ],
+      "adviceA": "Trước Rocket Jump, kiểm tra Steadfast Presence: tránh dash qua vùng cản nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Steadfast Presence theo Rocket Jump của Tristana, kiểm tra đi qua vùng và điều kiện chặn. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-tristana-taliyah",
+      "a": "review-73g-tristana-field-mobility",
+      "b": "review-73g-taliyah-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Rocket Jump",
+        "Unraveled Earth"
+      ],
+      "adviceA": "Trước Rocket Jump, kiểm tra Unraveled Earth: tránh dash qua vùng đá nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Unraveled Earth theo Rocket Jump của Tristana, kiểm tra đường đi qua đá và điều kiện kích nổ. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-tristana-vex",
+      "a": "review-73g-tristana-field-mobility",
+      "b": "review-73g-vex-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Rocket Jump",
+        "Doom"
+      ],
+      "adviceA": "Trước Rocket Jump, kiểm tra Doom: tránh dash khi Doom và kỹ năng phản ứng còn sẵn nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Doom theo Rocket Jump của Tristana, kiểm tra Doom sẵn và kỹ năng thực sự trúng. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-tristana-singed",
+      "a": "review-73g-tristana-field-mobility",
+      "b": "review-73g-singed-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Rocket Jump",
+        "Mega Adhesive"
+      ],
+      "adviceA": "Trước Rocket Jump, kiểm tra Mega Adhesive: tránh kích hoạt kỹ năng di chuyển khi đang bị grounded nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Mega Adhesive theo Rocket Jump của Tristana, kiểm tra mục tiêu đứng trong vùng trước lúc kích hoạt. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-gragas-poppy",
+      "a": "review-73g-gragas-field-mobility",
+      "b": "review-73g-poppy-access",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Body Slam",
+        "Steadfast Presence"
+      ],
+      "adviceA": "Trước Body Slam, kiểm tra Steadfast Presence: tránh dash qua vùng cản nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Steadfast Presence theo Body Slam của Gragas, kiểm tra đi qua vùng và điều kiện chặn. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-gragas-taliyah",
+      "a": "review-73g-gragas-field-mobility",
+      "b": "review-73g-taliyah-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Body Slam",
+        "Unraveled Earth"
+      ],
+      "adviceA": "Trước Body Slam, kiểm tra Unraveled Earth: tránh dash qua vùng đá nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Unraveled Earth theo Body Slam của Gragas, kiểm tra đường đi qua đá và điều kiện kích nổ. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-gragas-vex",
+      "a": "review-73g-gragas-field-mobility",
+      "b": "review-73g-vex-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Body Slam",
+        "Doom"
+      ],
+      "adviceA": "Trước Body Slam, kiểm tra Doom: tránh dash khi Doom và kỹ năng phản ứng còn sẵn nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Doom theo Body Slam của Gragas, kiểm tra Doom sẵn và kỹ năng thực sự trúng. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-gragas-singed",
+      "a": "review-73g-gragas-field-mobility",
+      "b": "review-73g-singed-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Body Slam",
+        "Mega Adhesive"
+      ],
+      "adviceA": "Trước Body Slam, kiểm tra Mega Adhesive: tránh kích hoạt kỹ năng di chuyển khi đang bị grounded nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Mega Adhesive theo Body Slam của Gragas, kiểm tra mục tiêu đứng trong vùng trước lúc kích hoạt. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-lucian-poppy",
+      "a": "review-73g-lucian-field-mobility",
+      "b": "review-73g-poppy-access",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Relentless Pursuit",
+        "Steadfast Presence"
+      ],
+      "adviceA": "Trước Relentless Pursuit, kiểm tra Steadfast Presence: tránh dash qua vùng cản nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Steadfast Presence theo Relentless Pursuit của Lucian, kiểm tra đi qua vùng và điều kiện chặn. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-lucian-taliyah",
+      "a": "review-73g-lucian-field-mobility",
+      "b": "review-73g-taliyah-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Relentless Pursuit",
+        "Unraveled Earth"
+      ],
+      "adviceA": "Trước Relentless Pursuit, kiểm tra Unraveled Earth: tránh dash qua vùng đá nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Unraveled Earth theo Relentless Pursuit của Lucian, kiểm tra đường đi qua đá và điều kiện kích nổ. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-lucian-vex",
+      "a": "review-73g-lucian-field-mobility",
+      "b": "review-73g-vex-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Relentless Pursuit",
+        "Doom"
+      ],
+      "adviceA": "Trước Relentless Pursuit, kiểm tra Doom: tránh dash khi Doom và kỹ năng phản ứng còn sẵn nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Doom theo Relentless Pursuit của Lucian, kiểm tra Doom sẵn và kỹ năng thực sự trúng. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-lucian-singed",
+      "a": "review-73g-lucian-field-mobility",
+      "b": "review-73g-singed-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Relentless Pursuit",
+        "Mega Adhesive"
+      ],
+      "adviceA": "Trước Relentless Pursuit, kiểm tra Mega Adhesive: tránh kích hoạt kỹ năng di chuyển khi đang bị grounded nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Mega Adhesive theo Relentless Pursuit của Lucian, kiểm tra mục tiêu đứng trong vùng trước lúc kích hoạt. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-zeri-poppy",
+      "a": "review-73g-zeri-field-mobility",
+      "b": "review-73g-poppy-access",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Spark Surge",
+        "Steadfast Presence"
+      ],
+      "adviceA": "Trước Spark Surge, kiểm tra Steadfast Presence: tránh dash qua vùng cản nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Steadfast Presence theo Spark Surge của Zeri, kiểm tra đi qua vùng và điều kiện chặn. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-zeri-taliyah",
+      "a": "review-73g-zeri-field-mobility",
+      "b": "review-73g-taliyah-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Spark Surge",
+        "Unraveled Earth"
+      ],
+      "adviceA": "Trước Spark Surge, kiểm tra Unraveled Earth: tránh dash qua vùng đá nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Unraveled Earth theo Spark Surge của Zeri, kiểm tra đường đi qua đá và điều kiện kích nổ. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-zeri-vex",
+      "a": "review-73g-zeri-field-mobility",
+      "b": "review-73g-vex-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Spark Surge",
+        "Doom"
+      ],
+      "adviceA": "Trước Spark Surge, kiểm tra Doom: tránh dash khi Doom và kỹ năng phản ứng còn sẵn nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Doom theo Spark Surge của Zeri, kiểm tra Doom sẵn và kỹ năng thực sự trúng. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-zeri-singed",
+      "a": "review-73g-zeri-field-mobility",
+      "b": "review-73g-singed-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Spark Surge",
+        "Mega Adhesive"
+      ],
+      "adviceA": "Trước Spark Surge, kiểm tra Mega Adhesive: tránh kích hoạt kỹ năng di chuyển khi đang bị grounded nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Mega Adhesive theo Spark Surge của Zeri, kiểm tra mục tiêu đứng trong vùng trước lúc kích hoạt. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-rakan-taliyah",
+      "a": "review-73g-rakan-access",
+      "b": "review-73g-taliyah-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Grand Entrance",
+        "Unraveled Earth"
+      ],
+      "adviceA": "Trước Grand Entrance, kiểm tra Unraveled Earth: tránh dash qua vùng đá nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Unraveled Earth theo Grand Entrance của Rakan, kiểm tra đường đi qua đá và điều kiện kích nổ. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-rakan-vex",
+      "a": "review-73g-rakan-access",
+      "b": "review-73g-vex-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Grand Entrance",
+        "Doom"
+      ],
+      "adviceA": "Trước Grand Entrance, kiểm tra Doom: tránh dash khi Doom và kỹ năng phản ứng còn sẵn nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Doom theo Grand Entrance của Rakan, kiểm tra Doom sẵn và kỹ năng thực sự trúng. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-rakan-singed",
+      "a": "review-73g-rakan-access",
+      "b": "review-73g-singed-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "dash_gate",
+      "labels": [
+        "Grand Entrance",
+        "Mega Adhesive"
+      ],
+      "adviceA": "Trước Grand Entrance, kiểm tra Mega Adhesive: tránh kích hoạt kỹ năng di chuyển khi đang bị grounded nếu chưa có phương án an toàn. Câu công cụ phòng thủ hoặc đổi góc; không coi mọi dash đều chắc chắn bị ngắt.",
+      "adviceB": "Căn Mega Adhesive theo Grand Entrance của Rakan, kiểm tra mục tiêu đứng trong vùng trước lúc kích hoạt. Giữ công cụ phản ứng cho đường áp sát thật; không đồng nhất dash với blink hoặc không thể ngắt."
+    },
+    {
+      "id": "1c-pair-kennen-olaf",
+      "a": "review-73g-kennen-field-crowdcontrol",
+      "b": "review-73g-olaf-ragnarok",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "labels": [
+        "Mark of the Storm",
+        "Ragnarok"
+      ],
+      "adviceA": "Nếu cửa sổ miễn CC còn hiệu lực của Ragnarok, không phụ thuộc vào stun khi đủ dấu từ Mark of the Storm để giữ mục tiêu. Chờ, đổi mục tiêu hoặc xử lý khiên bằng cách phù hợp; không coi miễn CC là miễn sát thương.",
+      "adviceB": "Giữ Ragnarok cho nhịp stun khi đủ dấu từ Mark of the Storm của Kennen, kiểm tra cửa sổ miễn CC còn hiệu lực. Không mặc định bảo vệ cả đội hoặc toàn bộ chuỗi kỹ năng."
+    },
+    {
+      "id": "1c-pair-kennen-morgana",
+      "a": "review-73g-kennen-field-crowdcontrol",
+      "b": "review-73g-morgana-black-shield",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "labels": [
+        "Mark of the Storm",
+        "Black Shield"
+      ],
+      "adviceA": "Nếu khiên trên đúng mục tiêu còn nguyên của Black Shield, không phụ thuộc vào stun khi đủ dấu từ Mark of the Storm để giữ mục tiêu. Chờ, đổi mục tiêu hoặc xử lý khiên bằng cách phù hợp; không coi miễn CC là miễn sát thương.",
+      "adviceB": "Giữ Black Shield cho nhịp stun khi đủ dấu từ Mark of the Storm của Kennen, kiểm tra khiên trên đúng mục tiêu còn nguyên. Không mặc định bảo vệ cả đội hoặc toàn bộ chuỗi kỹ năng."
+    },
+    {
+      "id": "1c-pair-ryze-olaf",
+      "a": "review-73g-ryze-field-crowdcontrol",
+      "b": "review-73g-olaf-ragnarok",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "labels": [
+        "Rune Prison",
+        "Ragnarok"
+      ],
+      "adviceA": "Nếu cửa sổ miễn CC còn hiệu lực của Ragnarok, không phụ thuộc vào root khi có Flux từ Rune Prison để giữ mục tiêu. Chờ, đổi mục tiêu hoặc xử lý khiên bằng cách phù hợp; không coi miễn CC là miễn sát thương.",
+      "adviceB": "Giữ Ragnarok cho nhịp root khi có Flux từ Rune Prison của Ryze, kiểm tra cửa sổ miễn CC còn hiệu lực. Không mặc định bảo vệ cả đội hoặc toàn bộ chuỗi kỹ năng."
+    },
+    {
+      "id": "1c-pair-ryze-morgana",
+      "a": "review-73g-ryze-field-crowdcontrol",
+      "b": "review-73g-morgana-black-shield",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "labels": [
+        "Rune Prison",
+        "Black Shield"
+      ],
+      "adviceA": "Nếu khiên trên đúng mục tiêu còn nguyên của Black Shield, không phụ thuộc vào root khi có Flux từ Rune Prison để giữ mục tiêu. Chờ, đổi mục tiêu hoặc xử lý khiên bằng cách phù hợp; không coi miễn CC là miễn sát thương.",
+      "adviceB": "Giữ Black Shield cho nhịp root khi có Flux từ Rune Prison của Ryze, kiểm tra khiên trên đúng mục tiêu còn nguyên. Không mặc định bảo vệ cả đội hoặc toàn bộ chuỗi kỹ năng."
+    },
+    {
+      "id": "1c-pair-xayah-olaf",
+      "a": "review-73g-xayah-field-crowdcontrol",
+      "b": "review-73g-olaf-ragnarok",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "labels": [
+        "Bladecaller",
+        "Ragnarok"
+      ],
+      "adviceA": "Nếu cửa sổ miễn CC còn hiệu lực của Ragnarok, không phụ thuộc vào root khi đủ lông trúng từ Bladecaller để giữ mục tiêu. Chờ, đổi mục tiêu hoặc xử lý khiên bằng cách phù hợp; không coi miễn CC là miễn sát thương.",
+      "adviceB": "Giữ Ragnarok cho nhịp root khi đủ lông trúng từ Bladecaller của Xayah, kiểm tra cửa sổ miễn CC còn hiệu lực. Không mặc định bảo vệ cả đội hoặc toàn bộ chuỗi kỹ năng."
+    },
+    {
+      "id": "1c-pair-xayah-morgana",
+      "a": "review-73g-xayah-field-crowdcontrol",
+      "b": "review-73g-morgana-black-shield",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "labels": [
+        "Bladecaller",
+        "Black Shield"
+      ],
+      "adviceA": "Nếu khiên trên đúng mục tiêu còn nguyên của Black Shield, không phụ thuộc vào root khi đủ lông trúng từ Bladecaller để giữ mục tiêu. Chờ, đổi mục tiêu hoặc xử lý khiên bằng cách phù hợp; không coi miễn CC là miễn sát thương.",
+      "adviceB": "Giữ Black Shield cho nhịp root khi đủ lông trúng từ Bladecaller của Xayah, kiểm tra khiên trên đúng mục tiêu còn nguyên. Không mặc định bảo vệ cả đội hoặc toàn bộ chuỗi kỹ năng."
+    },
+    {
+      "id": "1c-pair-seraphine-olaf",
+      "a": "review-73g-seraphine-field-crowdcontrol",
+      "b": "review-73g-olaf-ragnarok",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "labels": [
+        "Beat Drop",
+        "Ragnarok"
+      ],
+      "adviceA": "Nếu cửa sổ miễn CC còn hiệu lực của Ragnarok, không phụ thuộc vào root hoặc stun theo điều kiện từ Beat Drop để giữ mục tiêu. Chờ, đổi mục tiêu hoặc xử lý khiên bằng cách phù hợp; không coi miễn CC là miễn sát thương.",
+      "adviceB": "Giữ Ragnarok cho nhịp root hoặc stun theo điều kiện từ Beat Drop của Seraphine, kiểm tra cửa sổ miễn CC còn hiệu lực. Không mặc định bảo vệ cả đội hoặc toàn bộ chuỗi kỹ năng."
+    },
+    {
+      "id": "1c-pair-seraphine-morgana",
+      "a": "review-73g-seraphine-field-crowdcontrol",
+      "b": "review-73g-morgana-black-shield",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "labels": [
+        "Beat Drop",
+        "Black Shield"
+      ],
+      "adviceA": "Nếu khiên trên đúng mục tiêu còn nguyên của Black Shield, không phụ thuộc vào root hoặc stun theo điều kiện từ Beat Drop để giữ mục tiêu. Chờ, đổi mục tiêu hoặc xử lý khiên bằng cách phù hợp; không coi miễn CC là miễn sát thương.",
+      "adviceB": "Giữ Black Shield cho nhịp root hoặc stun theo điều kiện từ Beat Drop của Seraphine, kiểm tra khiên trên đúng mục tiêu còn nguyên. Không mặc định bảo vệ cả đội hoặc toàn bộ chuỗi kỹ năng."
+    },
+    {
+      "id": "1c-pair-annie-olaf",
+      "a": "review-73g-annie-field-resource",
+      "b": "review-73g-olaf-ragnarok",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "labels": [
+        "Pyromania",
+        "Ragnarok"
+      ],
+      "adviceA": "Nếu cửa sổ miễn CC còn hiệu lực của Ragnarok, không phụ thuộc vào stun khi đủ cộng dồn từ Pyromania để giữ mục tiêu. Chờ, đổi mục tiêu hoặc xử lý khiên bằng cách phù hợp; không coi miễn CC là miễn sát thương.",
+      "adviceB": "Giữ Ragnarok cho nhịp stun khi đủ cộng dồn từ Pyromania của Annie, kiểm tra cửa sổ miễn CC còn hiệu lực. Không mặc định bảo vệ cả đội hoặc toàn bộ chuỗi kỹ năng."
+    },
+    {
+      "id": "1c-pair-annie-morgana",
+      "a": "review-73g-annie-field-resource",
+      "b": "review-73g-morgana-black-shield",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "labels": [
+        "Pyromania",
+        "Black Shield"
+      ],
+      "adviceA": "Nếu khiên trên đúng mục tiêu còn nguyên của Black Shield, không phụ thuộc vào stun khi đủ cộng dồn từ Pyromania để giữ mục tiêu. Chờ, đổi mục tiêu hoặc xử lý khiên bằng cách phù hợp; không coi miễn CC là miễn sát thương.",
+      "adviceB": "Giữ Black Shield cho nhịp stun khi đủ cộng dồn từ Pyromania của Annie, kiểm tra khiên trên đúng mục tiêu còn nguyên. Không mặc định bảo vệ cả đội hoặc toàn bộ chuỗi kỹ năng."
+    },
+    {
+      "id": "1c-pair-fiddlesticks-olaf",
+      "a": "review-73g-fiddlesticks-field-crowdcontrol",
+      "b": "review-73g-olaf-ragnarok",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "labels": [
+        "Terrify",
+        "Ragnarok"
+      ],
+      "adviceA": "Nếu cửa sổ miễn CC còn hiệu lực của Ragnarok, không phụ thuộc vào fear khi đủ điều kiện từ Terrify để giữ mục tiêu. Chờ, đổi mục tiêu hoặc xử lý khiên bằng cách phù hợp; không coi miễn CC là miễn sát thương.",
+      "adviceB": "Giữ Ragnarok cho nhịp fear khi đủ điều kiện từ Terrify của Fiddlesticks, kiểm tra cửa sổ miễn CC còn hiệu lực. Không mặc định bảo vệ cả đội hoặc toàn bộ chuỗi kỹ năng."
+    },
+    {
+      "id": "1c-pair-fiddlesticks-morgana",
+      "a": "review-73g-fiddlesticks-field-crowdcontrol",
+      "b": "review-73g-morgana-black-shield",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "labels": [
+        "Terrify",
+        "Black Shield"
+      ],
+      "adviceA": "Nếu khiên trên đúng mục tiêu còn nguyên của Black Shield, không phụ thuộc vào fear khi đủ điều kiện từ Terrify để giữ mục tiêu. Chờ, đổi mục tiêu hoặc xử lý khiên bằng cách phù hợp; không coi miễn CC là miễn sát thương.",
+      "adviceB": "Giữ Black Shield cho nhịp fear khi đủ điều kiện từ Terrify của Fiddlesticks, kiểm tra khiên trên đúng mục tiêu còn nguyên. Không mặc định bảo vệ cả đội hoặc toàn bộ chuỗi kỹ năng."
+    },
+    {
+      "id": "1c-pair-hecarim-olaf",
+      "a": "review-73g-hecarim-field-crowdcontrol",
+      "b": "review-73g-olaf-ragnarok",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "labels": [
+        "Onslaught of Shadows",
+        "Ragnarok"
+      ],
+      "adviceA": "Nếu cửa sổ miễn CC còn hiệu lực của Ragnarok, không phụ thuộc vào fear tại điểm đáp từ Onslaught of Shadows để giữ mục tiêu. Chờ, đổi mục tiêu hoặc xử lý khiên bằng cách phù hợp; không coi miễn CC là miễn sát thương.",
+      "adviceB": "Giữ Ragnarok cho nhịp fear tại điểm đáp từ Onslaught of Shadows của Hecarim, kiểm tra cửa sổ miễn CC còn hiệu lực. Không mặc định bảo vệ cả đội hoặc toàn bộ chuỗi kỹ năng."
+    },
+    {
+      "id": "1c-pair-hecarim-morgana",
+      "a": "review-73g-hecarim-field-crowdcontrol",
+      "b": "review-73g-morgana-black-shield",
+      "side": "enemy",
+      "relation": "cc_immunity",
+      "labels": [
+        "Onslaught of Shadows",
+        "Black Shield"
+      ],
+      "adviceA": "Nếu khiên trên đúng mục tiêu còn nguyên của Black Shield, không phụ thuộc vào fear tại điểm đáp từ Onslaught of Shadows để giữ mục tiêu. Chờ, đổi mục tiêu hoặc xử lý khiên bằng cách phù hợp; không coi miễn CC là miễn sát thương.",
+      "adviceB": "Giữ Black Shield cho nhịp fear tại điểm đáp từ Onslaught of Shadows của Hecarim, kiểm tra khiên trên đúng mục tiêu còn nguyên. Không mặc định bảo vệ cả đội hoặc toàn bộ chuỗi kỹ năng."
+    },
+    {
+      "id": "1c-pair-milio-nautilus",
+      "a": "review-73g-milio-field-crowdcontrol",
+      "b": "review-73g-nautilus-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "cleanse_window",
+      "labels": [
+        "Breath of Life",
+        "Staggering Blow"
+      ],
+      "adviceA": "Giữ Breath of Life cho đồng đội trong tầm chịu root từ đòn đầu đủ điều kiện từ Staggering Blow; không mặc định giải mọi hiệu ứng hoặc luôn sẵn.",
+      "adviceB": "Nếu Breath of Life còn sẵn và mục tiêu trong tầm, root từ đòn đầu đủ điều kiện từ Staggering Blow có thể bị giải. Câu giải hoặc nối nhịp khóa sau; vẫn cần góc trúng."
+    },
+    {
+      "id": "1c-pair-milio-annie",
+      "a": "review-73g-milio-field-crowdcontrol",
+      "b": "review-73g-annie-field-resource",
+      "side": "enemy",
+      "relation": "cleanse_window",
+      "labels": [
+        "Breath of Life",
+        "Pyromania"
+      ],
+      "adviceA": "Giữ Breath of Life cho đồng đội trong tầm chịu stun khi đủ cộng dồn từ Pyromania; không mặc định giải mọi hiệu ứng hoặc luôn sẵn.",
+      "adviceB": "Nếu Breath of Life còn sẵn và mục tiêu trong tầm, stun khi đủ cộng dồn từ Pyromania có thể bị giải. Câu giải hoặc nối nhịp khóa sau; vẫn cần góc trúng."
+    },
+    {
+      "id": "1c-pair-milio-fiddlesticks",
+      "a": "review-73g-milio-field-crowdcontrol",
+      "b": "review-73g-fiddlesticks-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "cleanse_window",
+      "labels": [
+        "Breath of Life",
+        "Terrify"
+      ],
+      "adviceA": "Giữ Breath of Life cho đồng đội trong tầm chịu fear khi đủ điều kiện từ Terrify; không mặc định giải mọi hiệu ứng hoặc luôn sẵn.",
+      "adviceB": "Nếu Breath of Life còn sẵn và mục tiêu trong tầm, fear khi đủ điều kiện từ Terrify có thể bị giải. Câu giải hoặc nối nhịp khóa sau; vẫn cần góc trúng."
+    },
+    {
+      "id": "1c-pair-milio-hecarim",
+      "a": "review-73g-milio-field-crowdcontrol",
+      "b": "review-73g-hecarim-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "cleanse_window",
+      "labels": [
+        "Breath of Life",
+        "Onslaught of Shadows"
+      ],
+      "adviceA": "Giữ Breath of Life cho đồng đội trong tầm chịu fear tại điểm đáp từ Onslaught of Shadows; không mặc định giải mọi hiệu ứng hoặc luôn sẵn.",
+      "adviceB": "Nếu Breath of Life còn sẵn và mục tiêu trong tầm, fear tại điểm đáp từ Onslaught of Shadows có thể bị giải. Câu giải hoặc nối nhịp khóa sau; vẫn cần góc trúng."
+    },
+    {
+      "id": "1c-pair-seraphine-singed",
+      "a": "review-73g-seraphine-field-crowdcontrol",
+      "b": "review-73g-singed-field-crowdcontrol",
+      "side": "ally",
+      "relation": "cc_followup",
+      "labels": [
+        "Beat Drop",
+        "Fling / Mega Adhesive"
+      ],
+      "adviceA": "Nếu Fling / Mega Adhesive tạo root khi Fling vào keo và hiệu ứng còn trên mục tiêu, nối Beat Drop khi đủ tầm. Slow chỉ nâng lên root; không mặc định stun.",
+      "adviceB": "Tạo root khi Fling vào keo từ Fling / Mega Adhesive khi có góc an toàn; báo nhịp cho Beat Drop, không ép combo nếu Seraphine ngoài tầm."
+    },
+    {
+      "id": "1c-pair-seraphine-soraka",
+      "a": "review-73g-seraphine-field-crowdcontrol",
+      "b": "review-73g-soraka-field-crowdcontrol",
+      "side": "ally",
+      "relation": "cc_followup",
+      "labels": [
+        "Beat Drop",
+        "Equinox"
+      ],
+      "adviceA": "Nếu Equinox tạo root khi còn trong vùng lúc hết hiệu lực và hiệu ứng còn trên mục tiêu, nối Beat Drop khi đủ tầm. Slow chỉ nâng lên root; không mặc định stun.",
+      "adviceB": "Tạo root khi còn trong vùng lúc hết hiệu lực từ Equinox khi có góc an toàn; báo nhịp cho Beat Drop, không ép combo nếu Seraphine ngoài tầm."
+    },
+    {
+      "id": "1c-pair-seraphine-nami",
+      "a": "review-73g-seraphine-field-crowdcontrol",
+      "b": "review-73g-nami-field-synergy",
+      "side": "ally",
+      "relation": "cc_followup",
+      "labels": [
+        "Beat Drop",
+        "Tidecaller's Blessing"
+      ],
+      "adviceA": "Nếu Tidecaller's Blessing tạo slow từ đòn cường hóa và hiệu ứng còn trên mục tiêu, nối Beat Drop khi đủ tầm. Slow chỉ nâng lên root; không mặc định stun.",
+      "adviceB": "Tạo slow từ đòn cường hóa từ Tidecaller's Blessing khi có góc an toàn; báo nhịp cho Beat Drop, không ép combo nếu Seraphine ngoài tầm."
+    },
+    {
+      "id": "1c-pair-caitlyn-annie",
+      "a": "review-73g-caitlyn-field-macro",
+      "b": "review-73g-annie-field-resource",
+      "side": "ally",
+      "relation": "trap_followup",
+      "labels": [
+        "Yordle Snap Trap",
+        "Pyromania"
+      ],
+      "adviceA": "Nếu stun khi đủ cộng dồn từ Pyromania xảy ra, đặt Yordle Snap Trap tại vị trí mục tiêu có khả năng còn đứng khi bẫy kích hoạt; kiểm tra thời gian và tầm, không coi CC là bẫy chắc trúng.",
+      "adviceB": "Tạo stun khi đủ cộng dồn khi có lợi, cho Caitlyn góc đặt bẫy; không kéo dài chase chỉ để lấy Headshot."
+    },
+    {
+      "id": "1c-pair-caitlyn-nautilus",
+      "a": "review-73g-caitlyn-field-macro",
+      "b": "review-73g-nautilus-field-crowdcontrol",
+      "side": "ally",
+      "relation": "trap_followup",
+      "labels": [
+        "Yordle Snap Trap",
+        "Staggering Blow"
+      ],
+      "adviceA": "Nếu root đủ điều kiện từ Staggering Blow xảy ra, đặt Yordle Snap Trap tại vị trí mục tiêu có khả năng còn đứng khi bẫy kích hoạt; kiểm tra thời gian và tầm, không coi CC là bẫy chắc trúng.",
+      "adviceB": "Tạo root đủ điều kiện khi có lợi, cho Caitlyn góc đặt bẫy; không kéo dài chase chỉ để lấy Headshot."
+    },
+    {
+      "id": "1c-pair-caitlyn-kennen",
+      "a": "review-73g-caitlyn-field-macro",
+      "b": "review-73g-kennen-field-crowdcontrol",
+      "side": "ally",
+      "relation": "trap_followup",
+      "labels": [
+        "Yordle Snap Trap",
+        "Mark of the Storm"
+      ],
+      "adviceA": "Nếu stun khi đủ dấu từ Mark of the Storm xảy ra, đặt Yordle Snap Trap tại vị trí mục tiêu có khả năng còn đứng khi bẫy kích hoạt; kiểm tra thời gian và tầm, không coi CC là bẫy chắc trúng.",
+      "adviceB": "Tạo stun khi đủ dấu khi có lợi, cho Caitlyn góc đặt bẫy; không kéo dài chase chỉ để lấy Headshot."
+    },
+    {
+      "id": "1c-pair-caitlyn-ryze",
+      "a": "review-73g-caitlyn-field-macro",
+      "b": "review-73g-ryze-field-crowdcontrol",
+      "side": "ally",
+      "relation": "trap_followup",
+      "labels": [
+        "Yordle Snap Trap",
+        "Rune Prison"
+      ],
+      "adviceA": "Nếu root khi có Flux từ Rune Prison xảy ra, đặt Yordle Snap Trap tại vị trí mục tiêu có khả năng còn đứng khi bẫy kích hoạt; kiểm tra thời gian và tầm, không coi CC là bẫy chắc trúng.",
+      "adviceB": "Tạo root khi có Flux khi có lợi, cho Caitlyn góc đặt bẫy; không kéo dài chase chỉ để lấy Headshot."
+    },
+    {
+      "id": "1c-pair-caitlyn-seraphine",
+      "a": "review-73g-caitlyn-field-macro",
+      "b": "review-73g-seraphine-field-crowdcontrol",
+      "side": "ally",
+      "relation": "trap_followup",
+      "labels": [
+        "Yordle Snap Trap",
+        "Beat Drop"
+      ],
+      "adviceA": "Nếu root hoặc stun khi đủ điều kiện từ Beat Drop xảy ra, đặt Yordle Snap Trap tại vị trí mục tiêu có khả năng còn đứng khi bẫy kích hoạt; kiểm tra thời gian và tầm, không coi CC là bẫy chắc trúng.",
+      "adviceB": "Tạo root hoặc stun khi đủ điều kiện khi có lợi, cho Caitlyn góc đặt bẫy; không kéo dài chase chỉ để lấy Headshot."
+    },
+    {
+      "id": "1c-pair-caitlyn-lissandra",
+      "a": "review-73g-caitlyn-field-macro",
+      "b": "review-73g-lissandra-field-durability",
+      "side": "ally",
+      "relation": "trap_followup",
+      "labels": [
+        "Yordle Snap Trap",
+        "Frozen Tomb"
+      ],
+      "adviceA": "Nếu stun khi dùng lên địch từ Frozen Tomb xảy ra, đặt Yordle Snap Trap tại vị trí mục tiêu có khả năng còn đứng khi bẫy kích hoạt; kiểm tra thời gian và tầm, không coi CC là bẫy chắc trúng.",
+      "adviceB": "Tạo stun khi dùng lên địch khi có lợi, cho Caitlyn góc đặt bẫy; không kéo dài chase chỉ để lấy Headshot."
+    },
+    {
+      "id": "1c-pair-caitlyn-soraka",
+      "a": "review-73g-caitlyn-field-macro",
+      "b": "review-73g-soraka-field-crowdcontrol",
+      "side": "ally",
+      "relation": "trap_followup",
+      "labels": [
+        "Yordle Snap Trap",
+        "Equinox"
+      ],
+      "adviceA": "Nếu root khi hết vùng từ Equinox xảy ra, đặt Yordle Snap Trap tại vị trí mục tiêu có khả năng còn đứng khi bẫy kích hoạt; kiểm tra thời gian và tầm, không coi CC là bẫy chắc trúng.",
+      "adviceB": "Tạo root khi hết vùng khi có lợi, cho Caitlyn góc đặt bẫy; không kéo dài chase chỉ để lấy Headshot."
+    },
+    {
+      "id": "1c-pair-caitlyn-braum",
+      "a": "review-73g-caitlyn-field-macro",
+      "b": "review-73g-braum-field-crowdcontrol",
+      "side": "ally",
+      "relation": "trap_followup",
+      "labels": [
+        "Yordle Snap Trap",
+        "Glacial Fissure"
+      ],
+      "adviceA": "Nếu hất tung khi trúng từ Glacial Fissure xảy ra, đặt Yordle Snap Trap tại vị trí mục tiêu có khả năng còn đứng khi bẫy kích hoạt; kiểm tra thời gian và tầm, không coi CC là bẫy chắc trúng.",
+      "adviceB": "Tạo hất tung khi trúng khi có lợi, cho Caitlyn góc đặt bẫy; không kéo dài chase chỉ để lấy Headshot."
+    },
+    {
+      "id": "1c-pair-orianna-rakan",
+      "a": "review-73g-orianna-field-synergy",
+      "b": "review-73g-rakan-access",
+      "side": "ally",
+      "relation": "ball_followup",
+      "labels": [
+        "Command: Protect",
+        "Grand Entrance"
+      ],
+      "adviceA": "Nếu Ball đang gắn Rakan, kiểm tra điểm đáp W, khoảng cách Ball và tầm follow-up trước khi dùng kỹ năng vùng. Ball có thể trở về nếu quá xa; không mặc định combo Shockwave trúng.",
+      "adviceB": "Khi mang Ball, kiểm tra điểm đáp W và khoảng cách với Orianna; chỉ commit khi đồng đội đủ tầm. Không lao sâu chỉ vì có Ball."
+    },
+    {
+      "id": "1c-pair-orianna-hecarim",
+      "a": "review-73g-orianna-field-synergy",
+      "b": "review-73g-hecarim-field-crowdcontrol",
+      "side": "ally",
+      "relation": "ball_followup",
+      "labels": [
+        "Command: Protect",
+        "Onslaught of Shadows"
+      ],
+      "adviceA": "Nếu Ball đang gắn Hecarim, kiểm tra điểm kết thúc R, khoảng cách Ball và tầm follow-up trước khi dùng kỹ năng vùng. Ball có thể trở về nếu quá xa; không mặc định combo Shockwave trúng.",
+      "adviceB": "Khi mang Ball, kiểm tra điểm kết thúc R và khoảng cách với Orianna; chỉ commit khi đồng đội đủ tầm. Không lao sâu chỉ vì có Ball."
+    },
+    {
+      "id": "1c-pair-orianna-gragas",
+      "a": "review-73g-orianna-field-synergy",
+      "b": "review-73g-gragas-field-mobility",
+      "side": "ally",
+      "relation": "ball_followup",
+      "labels": [
+        "Command: Protect",
+        "Body Slam"
+      ],
+      "adviceA": "Nếu Ball đang gắn Gragas, kiểm tra đường E và vật cản, khoảng cách Ball và tầm follow-up trước khi dùng kỹ năng vùng. Ball có thể trở về nếu quá xa; không mặc định combo Shockwave trúng.",
+      "adviceB": "Khi mang Ball, kiểm tra đường E và vật cản và khoảng cách với Orianna; chỉ commit khi đồng đội đủ tầm. Không lao sâu chỉ vì có Ball."
+    },
+    {
+      "id": "1c-pair-orianna-jarvan-iv",
+      "a": "review-73g-orianna-field-synergy",
+      "b": "review-73g-jarvan-iv-field-crowdcontrol",
+      "side": "ally",
+      "relation": "ball_followup",
+      "labels": [
+        "Command: Protect",
+        "Cataclysm"
+      ],
+      "adviceA": "Nếu Ball đang gắn Jarvan IV, kiểm tra vùng địa hình R, khoảng cách Ball và tầm follow-up trước khi dùng kỹ năng vùng. Ball có thể trở về nếu quá xa; không mặc định combo Shockwave trúng.",
+      "adviceB": "Khi mang Ball, kiểm tra vùng địa hình R và khoảng cách với Orianna; chỉ commit khi đồng đội đủ tầm. Không lao sâu chỉ vì có Ball."
+    },
+    {
+      "id": "1c-pair-orianna-diana",
+      "a": "review-73g-orianna-field-synergy",
+      "b": "review-73g-diana-field-mobility",
+      "side": "ally",
+      "relation": "ball_followup",
+      "labels": [
+        "Command: Protect",
+        "Lunar Rush"
+      ],
+      "adviceA": "Nếu Ball đang gắn Diana, kiểm tra điểm đến Q/R và dấu, khoảng cách Ball và tầm follow-up trước khi dùng kỹ năng vùng. Ball có thể trở về nếu quá xa; không mặc định combo Shockwave trúng.",
+      "adviceB": "Khi mang Ball, kiểm tra điểm đến Q/R và dấu và khoảng cách với Orianna; chỉ commit khi đồng đội đủ tầm. Không lao sâu chỉ vì có Ball."
+    },
+    {
+      "id": "1c-pair-orianna-irelia",
+      "a": "review-73g-orianna-field-synergy",
+      "b": "review-73g-irelia-field-mobility",
+      "side": "ally",
+      "relation": "ball_followup",
+      "labels": [
+        "Command: Protect",
+        "Bladesurge"
+      ],
+      "adviceA": "Nếu Ball đang gắn Irelia, kiểm tra điểm đến Q và điều kiện reset, khoảng cách Ball và tầm follow-up trước khi dùng kỹ năng vùng. Ball có thể trở về nếu quá xa; không mặc định combo Shockwave trúng.",
+      "adviceB": "Khi mang Ball, kiểm tra điểm đến Q và điều kiện reset và khoảng cách với Orianna; chỉ commit khi đồng đội đủ tầm. Không lao sâu chỉ vì có Ball."
+    },
+    {
+      "id": "1c-pair-orianna-camille",
+      "a": "review-73g-orianna-field-synergy",
+      "b": "review-73g-camille-field-crowdcontrol",
+      "side": "ally",
+      "relation": "ball_followup",
+      "labels": [
+        "Command: Protect",
+        "Hextech Ultimatum"
+      ],
+      "adviceA": "Nếu Ball đang gắn Camille, kiểm tra vùng cô lập R, khoảng cách Ball và tầm follow-up trước khi dùng kỹ năng vùng. Ball có thể trở về nếu quá xa; không mặc định combo Shockwave trúng.",
+      "adviceB": "Khi mang Ball, kiểm tra vùng cô lập R và khoảng cách với Orianna; chỉ commit khi đồng đội đủ tầm. Không lao sâu chỉ vì có Ball."
+    },
+    {
+      "id": "1c-pair-orianna-rell",
+      "a": "review-73g-orianna-field-synergy",
+      "b": "review-73g-rell-field-durability",
+      "side": "ally",
+      "relation": "ball_followup",
+      "labels": [
+        "Command: Protect",
+        "Ferromancy: Crash Down"
+      ],
+      "adviceA": "Nếu Ball đang gắn Rell, kiểm tra dạng và vị trí sau chuyển dạng, khoảng cách Ball và tầm follow-up trước khi dùng kỹ năng vùng. Ball có thể trở về nếu quá xa; không mặc định combo Shockwave trúng.",
+      "adviceB": "Khi mang Ball, kiểm tra dạng và vị trí sau chuyển dạng và khoảng cách với Orianna; chỉ commit khi đồng đội đủ tầm. Không lao sâu chỉ vì có Ball."
+    },
+    {
+      "id": "1c-pair-nami-kog",
+      "a": "review-73g-nami-field-synergy",
+      "b": "review-73g-kogmaw-field-damage",
+      "side": "ally",
+      "relation": "attack_support",
+      "labels": [
+        "Tidecaller's Blessing",
+        "Bio-Arcane Barrage"
+      ],
+      "adviceA": "Dùng Tidecaller's Blessing khi Kog'Maw có đánh trong tầm W và mục tiêu an toàn trong tầm. Không giả định toàn bộ đòn hoặc kỹ năng đều tiêu thụ buff giống nhau.",
+      "adviceB": "Nếu nhận Tidecaller's Blessing, khai thác đánh trong tầm W từ Bio-Arcane Barrage khi đủ tầm; không vượt tuyến trước chỉ để dùng hết buff."
+    },
+    {
+      "id": "1c-pair-nami-vayne",
+      "a": "review-73g-nami-field-synergy",
+      "b": "review-73g-vayne-field-damage",
+      "side": "ally",
+      "relation": "attack_support",
+      "labels": [
+        "Tidecaller's Blessing",
+        "Silver Bolts"
+      ],
+      "adviceA": "Dùng Tidecaller's Blessing khi Vayne có nhịp đánh cùng mục tiêu và mục tiêu an toàn trong tầm. Không giả định toàn bộ đòn hoặc kỹ năng đều tiêu thụ buff giống nhau.",
+      "adviceB": "Nếu nhận Tidecaller's Blessing, khai thác nhịp đánh cùng mục tiêu từ Silver Bolts khi đủ tầm; không vượt tuyến trước chỉ để dùng hết buff."
+    },
+    {
+      "id": "1c-pair-nami-lucian",
+      "a": "review-73g-nami-field-synergy",
+      "b": "review-73g-lucian-field-mobility",
+      "side": "ally",
+      "relation": "attack_support",
+      "labels": [
+        "Tidecaller's Blessing",
+        "Lightslinger"
+      ],
+      "adviceA": "Dùng Tidecaller's Blessing khi Lucian có đòn đánh sau kỹ năng và mục tiêu an toàn trong tầm. Không giả định toàn bộ đòn hoặc kỹ năng đều tiêu thụ buff giống nhau.",
+      "adviceB": "Nếu nhận Tidecaller's Blessing, khai thác đòn đánh sau kỹ năng từ Lightslinger khi đủ tầm; không vượt tuyến trước chỉ để dùng hết buff."
+    },
+    {
+      "id": "1c-pair-nami-jhin",
+      "a": "review-73g-nami-field-synergy",
+      "b": "review-73g-jhin-field-resource",
+      "side": "ally",
+      "relation": "attack_support",
+      "labels": [
+        "Tidecaller's Blessing",
+        "Whisper"
+      ],
+      "adviceA": "Dùng Tidecaller's Blessing khi Jhin có đạn còn sẵn và mục tiêu an toàn trong tầm. Không giả định toàn bộ đòn hoặc kỹ năng đều tiêu thụ buff giống nhau.",
+      "adviceB": "Nếu nhận Tidecaller's Blessing, khai thác đạn còn sẵn từ Whisper khi đủ tầm; không vượt tuyến trước chỉ để dùng hết buff."
+    },
+    {
+      "id": "1c-pair-nami-riven",
+      "a": "review-73g-nami-field-synergy",
+      "b": "review-73g-riven-field-damage",
+      "side": "ally",
+      "relation": "attack_support",
+      "labels": [
+        "Tidecaller's Blessing",
+        "Runic Blade"
+      ],
+      "adviceA": "Dùng Tidecaller's Blessing khi Riven có đòn cường hóa sau kỹ năng và mục tiêu an toàn trong tầm. Không giả định toàn bộ đòn hoặc kỹ năng đều tiêu thụ buff giống nhau.",
+      "adviceB": "Nếu nhận Tidecaller's Blessing, khai thác đòn cường hóa sau kỹ năng từ Runic Blade khi đủ tầm; không vượt tuyến trước chỉ để dùng hết buff."
+    },
+    {
+      "id": "1c-pair-nami-twitch",
+      "a": "review-73g-nami-field-synergy",
+      "b": "review-73g-twitch-field-damage",
+      "side": "ally",
+      "relation": "attack_support",
+      "labels": [
+        "Tidecaller's Blessing",
+        "Deadly Venom"
+      ],
+      "adviceA": "Dùng Tidecaller's Blessing khi Twitch có đòn tích độc và mục tiêu an toàn trong tầm. Không giả định toàn bộ đòn hoặc kỹ năng đều tiêu thụ buff giống nhau.",
+      "adviceB": "Nếu nhận Tidecaller's Blessing, khai thác đòn tích độc từ Deadly Venom khi đủ tầm; không vượt tuyến trước chỉ để dùng hết buff."
+    },
+    {
+      "id": "1c-pair-nami-lee-sin",
+      "a": "review-73g-nami-field-synergy",
+      "b": "review-73g-lee-sin-field-resource",
+      "side": "ally",
+      "relation": "attack_support",
+      "labels": [
+        "Tidecaller's Blessing",
+        "Flurry"
+      ],
+      "adviceA": "Dùng Tidecaller's Blessing khi Lee Sin có nhịp đòn hồi năng lượng và mục tiêu an toàn trong tầm. Không giả định toàn bộ đòn hoặc kỹ năng đều tiêu thụ buff giống nhau.",
+      "adviceB": "Nếu nhận Tidecaller's Blessing, khai thác nhịp đòn hồi năng lượng từ Flurry khi đủ tầm; không vượt tuyến trước chỉ để dùng hết buff."
     }
   ]
 }

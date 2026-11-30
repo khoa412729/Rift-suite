@@ -118,8 +118,9 @@ jobs:
       - name: Scoped two-claim interaction benchmark
         if: success() || failure()
         run: |
-          git show 395d5c22761ccb71edfb14f6a51926e9769deb3e:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-reviewed-pairs.html
-          python v1c/qa_reviewed_pairs.py /tmp/v1c-pre-reviewed-pairs.html Rift_Strategist_v1c_internal.html
+          git show b1c4933026dd9041c1dda42e856dec93c4e3a380:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-reviewed-pairs.html
+          git show b1c4933026dd9041c1dda42e856dec93c4e3a380:v1c/research/interaction_rules.json > /tmp/v1c-prior-pair-rules.json
+          python v1c/qa_reviewed_pairs.py /tmp/v1c-pre-reviewed-pairs.html Rift_Strategist_v1c_internal.html /tmp/v1c-prior-pair-rules.json
       - name: Independent editorial decision quality audit (report, not release acceptance)
         if: success() || failure()
         run: |
