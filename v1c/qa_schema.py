@@ -68,4 +68,5 @@ run('engine unknown placeholder',lambda a,b,d:b['mechanismEngine']['templates'][
 run('engine duplicate template',lambda a,b,d:b['mechanismEngine']['templates'].append(b['mechanismEngine']['templates'][0]))
 run('engine base-first role order mismatch',lambda a,b,d:b['mechanismEngine']['roles']['Brand'].reverse())
 run('engine plausible but unsupported role',lambda a,b,d:b['mechanismEngine']['roles']['Garen'].append(4))
+run('engine unscoped exclusion',lambda a,b,d:b['mechanismEngine']['exclude'][0].pop())
 print(json.dumps({'checks':len(checks),'passed':checks,'scope':'structural validation only'},ensure_ascii=False,indent=2))

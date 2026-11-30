@@ -1674,7 +1674,7 @@
     }
   ],
   "mechanismEngine": {
-    "schema": 1,
+    "schema": 2,
     "capabilities": {
       "attack": [
         {
@@ -2954,27 +2954,32 @@
       [
         "enemy",
         "Master Yi",
-        "Jax"
+        "Jax",
+        "attack_denial"
       ],
       [
         "enemy",
         "Master Yi",
-        "Shen"
+        "Shen",
+        "attack_denial"
       ],
       [
         "enemy",
         "Rakan",
-        "Poppy"
+        "Poppy",
+        "dash_gate"
       ],
       [
         "enemy",
         "Ezreal",
-        "Poppy"
+        "Poppy",
+        "blink_exception"
       ],
       [
         "enemy",
         "Kassadin",
-        "Poppy"
+        "Poppy",
+        "blink_exception"
       ]
     ],
     "roles": {

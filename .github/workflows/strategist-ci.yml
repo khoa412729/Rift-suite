@@ -120,8 +120,9 @@ jobs:
         run: |
           git show b1c4933026dd9041c1dda42e856dec93c4e3a380:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-reviewed-pairs.html
           git show b1c4933026dd9041c1dda42e856dec93c4e3a380:v1c/research/interaction_rules.json > /tmp/v1c-prior-pair-rules.json
-          git show de1af0d39cac49327b43c7ef6c7616db4f5c419b:v1c/qa/mechanism_engine_manifest.json > /tmp/v1c-prior-mechanism-manifest.json
-          python v1c/qa_reviewed_pairs.py /tmp/v1c-pre-reviewed-pairs.html Rift_Strategist_v1c_internal.html /tmp/v1c-prior-pair-rules.json /tmp/v1c-prior-mechanism-manifest.json
+          git show e04f162ebcd1f5bc95d00bade85fcbb7446cd6b7:v1c/qa/mechanism_engine_manifest.json > /tmp/v1c-prior-mechanism-manifest.json
+          git show e04f162ebcd1f5bc95d00bade85fcbb7446cd6b7:Rift_Strategist_v1c_internal.html > /tmp/v1c-prior-mechanism.html
+          python v1c/qa_reviewed_pairs.py /tmp/v1c-pre-reviewed-pairs.html Rift_Strategist_v1c_internal.html /tmp/v1c-prior-pair-rules.json /tmp/v1c-prior-mechanism-manifest.json /tmp/v1c-prior-mechanism.html
       - name: Independent editorial decision quality audit (report, not release acceptance)
         if: success() || failure()
         run: |

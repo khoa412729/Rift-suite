@@ -43,12 +43,29 @@ ck(manifest['priorPairs']==22 and manifest['newPairs']==100 and manifest['expect
 generated=load()['mechanismPairs']
 engine=json.loads((root/'research/interaction_rules.json').read_text())['mechanismEngine']
 frozen=json.loads((root/'qa/mechanism_engine_manifest.json').read_text())
-ck(frozen['explicit']==122 and frozen['priorGenerated']==153 and frozen['generated']==len(generated)==289,'289 generated rules, 136 additional')
+ck(frozen['schema']==2 and frozen['explicit']==122 and frozen['priorGenerated']==289 and frozen['generated']==len(generated)==292,'292 generated rules, 3 previously masked relationships')
 prior_engine=json.loads(Path(sys.argv[4]).read_text())
-ck(prior_engine['generated']==153 and frozen['expected'][:153]==prior_engine['expected'],'all prior generated membership retained')
+ck(prior_engine['generated']==289 and [x for x in frozen['expected'] if x['id'] in {y['id'] for y in prior_engine['expected']}]==prior_engine['expected'],'all prior generated membership and order retained')
 ck(frozen['templates']==len(engine['templates'])==36 and frozen['capabilities']==len(engine['capabilities'])==45,'capability/template inventory')
 ck(frozen['expected']==[{'id':x['id'],'a':claims[x['a']]['champion'],'b':claims[x['b']]['champion'],'side':x['side'],'relation':x['relation'],'template':x['template']} for x in generated],'frozen compiled membership')
-ck(len({(x['side'],*sorted((claims[x['a']]['champion'],claims[x['b']]['champion']))) for x in rules+generated})==411,'no duplicated champion pair/side')
+ck(len({(x['side'],*sorted((claims[x['a']]['champion'],claims[x['b']]['champion'])),x['relation']) for x in rules+generated})==414,'no duplicated champion pair/side/relation')
+ck(len({(x['side'],*sorted((claims[x['a']]['champion'],claims[x['b']]['champion']))) for x in rules+generated})==frozen['uniquePairSides']==411,'distinct pair/side coverage')
+from collections import defaultdict
+pair_ids=defaultdict(set)
+for x in rules+generated:
+    n,m=claims[x['a']]['champion'],claims[x['b']]['champion']
+    pair_ids[(n,m,x['side'])].add(x['id']);pair_ids[(m,n,x['side'])].add(x['id'])
+ck(sum(len(ids)>1 for ids in pair_ids.values())==2*frozen['multiPairSides']==6,'three multi-relation pair sides')
+ck(len(frozen['suppressed'])==131 and frozen['excludedRole']==4 and frozen['excludedSelf']==1,'disposition ledger size')
+by_id={x['id']:x for x in rules+generated}
+typed={(side,*sorted((n,m)),rel) for side,n,m,rel in engine['exclude']}
+for row in frozen['suppressed']:
+    key=(row['side'],*sorted((row['a'],row['b'])),row['relation'])
+    if row['winner']=='typed':ck(key in typed,row['id']+' typed exclusion is scoped')
+    else:
+        winner=by_id[row['winner']]
+        ck(key==(winner['side'],*sorted((claims[winner['a']]['champion'],claims[winner['b']]['champion'])),winner['relation']),row['id']+' suppression only on same semantic relation')
+ck(sum(len(engine['capabilities'][t['a']])*len(engine['capabilities'][t['b']]) for t in engine['templates'])==len(generated)+len(frozen['suppressed'])+frozen['excludedRole']+frozen['excludedSelf'],'complete template expansion disposition')
 ck(load()['reviewedPairs']==rules,'explicit rule values preserved')
 rules=rules+generated
 with sync_playwright() as w:
@@ -58,6 +75,11 @@ with sync_playwright() as w:
         p.on('pageerror',lambda e:errors.append(str(e)));p.on('request',lambda r:requests.append(r.url) if r.url.startswith(('http://','https://')) else None)
         p.set_content(f.read_text().replace('<head>','<head>'+shim,1));pages.append(p)
     a,p=pages
+    prev_page=b.new_page()
+    prev_page.set_content(Path(sys.argv[5]).read_text().replace('<head>','<head>'+shim,1))
+    prev_rows=prev_page.evaluate('RESEARCH1C.mechanismPairs')
+    ck(len(prev_rows)==289 and [x for x in generated if x['id'] in {y['id'] for y in prev_rows}]==prev_rows,'all prior generated text, claims, scope and order preserved')
+    prev_page.close()
     ck(p.evaluate('()=>Object.fromEntries(NAMES.map(n=>[n,roles(n)]))')==engine['roles'],'engine roles match actual frozen catalog')
     ck(p.evaluate('RESEARCH1C.mechanismPairs')==generated,'reproducible compiled payload')
     # Exhaustive ordered roster-pair membership and no unintended activations.
@@ -66,7 +88,7 @@ with sync_playwright() as w:
     for x in rules:
         n,m=claims[x['a']]['champion'],claims[x['b']]['champion']
         want.extend([[n,m,x['side'],x['id']],[m,n,x['side'],x['id']]])
-    ck(actual['count']==143*142*2 and len(want)==822 and sorted(actual['out'])==sorted(want),'40612 ordered contexts; 822 scoped activations only')
+    ck(actual['count']==143*142*2 and len(want)==828 and sorted(actual['out'])==sorted(want),'40612 ordered contexts; 828 scoped activations only')
     script="""x=>{S=validateState({...cp(DEFAULT),...x});reindex();const d=stratDecision108(),q={...d.q};delete q.synthesis;q.commitRules=q.commitRules.filter(z=>z.family!=='reviewed_pair');return {b:d.b,order:d.order,q,alerts:d.alerts,rows:d.q.commitRules.filter(z=>z.family==='reviewed_pair'),s:d.q.synthesis,brief:stratBrief(),build:own115(d).build}}"""
     # Named explicit role selection, independently checked against the frozen catalog.
     for x in rules:
@@ -74,12 +96,14 @@ with sync_playwright() as w:
         for own,other,key in ((n,m,'adviceA'),(m,n,'adviceB')):
             v={'n':own,'m':other,'side':x['side']}
             rows=p.evaluate("""x=>INTELLIGENCE1C.reviewedPairWindows(x.n,x.side==='ally'?[x.m,x.m]:[],x.side==='enemy'?[x.m,x.m]:[])""",v)
-            ck(len(rows)==1 and rows[0]['id']==x['id'] and rows[0]['text']==x[key],x['id']+' '+own+' exact reciprocal advice')
-            row=rows[0]
+            ck({z['id'] for z in rows}==pair_ids[(own,other,x['side'])] and len(rows)==len(pair_ids[(own,other,x['side'])]),x['id']+' '+own+' exact contextual membership')
+            row=next(z for z in rows if z['id']==x['id']);ck(row['text']==x[key],x['id']+' '+own+' exact reciprocal advice')
             ck(row['relation']==x['relation'] and row['rankEffect']=='none' and row['progress']=='unknown' and row['inputLevel']=='E3' and row['evidenceLevel']=='E2',x['id']+' conditional scope')
             if 'template' in x:ck(row['template']==x['template'] and row['group']==x['groupA' if key=='adviceA' else 'groupB'],x['id']+' direction-specific synthesis group')
             ck(row['claimIds']==[x['a'],x['b']] and row['sourceUrls']==[ca['source']['url'],cb['source']['url']],x['id']+' dual provenance')
-            ck(not p.evaluate("""x=>INTELLIGENCE1C.reviewedPairWindows(x.n,x.side==='enemy'?[x.m]:[],x.side==='ally'?[x.m]:[]).length""",v),x['id']+' wrong side abstention')
+            wrong=p.evaluate("""x=>INTELLIGENCE1C.reviewedPairWindows(x.n,x.side==='enemy'?[x.m]:[],x.side==='ally'?[x.m]:[])""",v)
+            other_side='ally' if x['side']=='enemy' else 'enemy'
+            ck({z['id'] for z in wrong}==pair_ids.get((own,other,other_side),set()) and all(z['id']!=x['id'] for z in wrong),x['id']+' wrong-side rule abstains, valid opposite-side rules retained')
             ck(not p.evaluate("x=>INTELLIGENCE1C.reviewedPairWindows(x.n,[x.m],[x.m]).length",v),x['id']+' conflicting identity abstention')
         roles=p.evaluate("x=>[roles(x[0]),roles(x[1])]",[n,m])
         valid=[(r,s) for r in roles[0] for s in roles[1] if x['side']=='enemy' or r!=s]
@@ -90,10 +114,11 @@ with sync_playwright() as w:
             state={'mode':'quick','depth':0,'side':side,'role':r,'picks':{side+str(r+1):{'n':n,'r':r},other+str(s+1):{'n':m,'r':s}}}
             pre,post=[page.evaluate(script,state) for page in pages]
             ck(all(pre[k]==post[k] for k in ('b','order','q','alerts')),x['id']+' '+side+' only paired advice differs')
-            ck(len(post['rows'])==1 and post['rows'][0]['id']==x['id'],x['id']+' '+side+' actual selected activation')
+            ck({z['id'] for z in post['rows']}==pair_ids[(n,m,x['side'])] and len(post['rows'])==len(pair_ids[(n,m,x['side'])]),x['id']+' '+side+' exact selected activation')
+            selected=next(z for z in post['rows'] if z['id']==x['id'])
             found=[z for g in post['s']['primary']+post['s']['additional'] for z in g['checks'] if z['id']==x['id']]
-            ck(len(found)==1 and found[0]['text']==x['adviceA'] and found[0]['sourceUrls']==post['rows'][0]['sourceUrls'],x['id']+' '+side+' synthesis retention')
-            ck(x['adviceA'] in post['brief'] and all(u in post['brief'] for u in post['rows'][0]['sourceUrls']) and 'không tự đổi core' in post['build'],x['id']+' '+side+' briefing and build scope')
+            ck(len(found)==1 and found[0]['text']==x['adviceA'] and found[0]['sourceUrls']==selected['sourceUrls'],x['id']+' '+side+' synthesis retention')
+            ck(x['adviceA'] in post['brief'] and all(u in post['brief'] for u in selected['sourceUrls']) and 'không tự đổi core' in post['build'],x['id']+' '+side+' briefing and build scope')
         # Real selected views for each relationship, and candidate rank/explanation before selecting.
         for tab in ('draft','build','play'):
             p.evaluate('(t)=>{S.tab=t;render()}',tab)
@@ -103,6 +128,7 @@ with sync_playwright() as w:
         pre,post=[page.evaluate(candidate,{'state':state,'n':n}) for page in pages]
         ck(pre['scores']==post['scores'],x['id']+' exact candidate score parity')
         ck(bool(post['html']) and all(u in post['html'] for u in [ca['source']['url'],cb['source']['url']]),x['id']+' candidate source provenance')
+        ck(post['html'].count(p.evaluate('s=>H(s)',x['adviceA']))==1,x['id']+' candidate paired advice shown once')
     ck(not p.evaluate("INTELLIGENCE1C.reviewedPairWindows('Unknown',[],['Jax']).length"),'unknown subject')
     ck(not p.evaluate("INTELLIGENCE1C.reviewedPairWindows('Vayne',[],[]).length"),'no invented opponent')
     # Multiple mechanisms retained without a display cap.
@@ -137,7 +163,27 @@ with sync_playwright() as w:
     ck(p.evaluate("INTELLIGENCE1C.reviewedPairWindows('Corki',['Lux'],[]).some(z=>z.relation==='resist_followup')"),'magic shred only eligible damage')
     ck(not p.evaluate("INTELLIGENCE1C.reviewedPairWindows('Corki',['Vayne'],[]).some(z=>z.relation==='resist_followup')"),'no unsupported true damage amplification')
     ck(p.evaluate("INTELLIGENCE1C.reviewedPairWindows('Katarina',[],['Zilean']).some(z=>z.relation==='revive_reset'&&z.text.includes('Không suy ra'))"),'revival does not assert reset semantics')
+    ck(p.evaluate("INTELLIGENCE1C.reviewedPairWindows('Miss Fortune',['Kennen'],[]).map(z=>z.relation)")==['channel_setup'],'Kennen ally setup')
+    ck(p.evaluate("INTELLIGENCE1C.reviewedPairWindows('Miss Fortune',[],['Kennen']).map(z=>z.relation)")==['channel_risk'],'Kennen enemy interrupt risk')
+    for side in ('B','R'):
+        opp='R' if side=='B' else 'B'
+        picks={side+'1':{'n':'Darius','r':0},opp+'1':{'n':'Tryndamere','r':0},opp+'2':{'n':'Kindred','r':1},opp+'5':{'n':'Zilean','r':4}}
+        state={'mode':'quick','depth':0,'side':side,'role':0,'picks':picks}
+        pre,post=[page.evaluate(script,state) for page in pages]
+        ck(all(pre[k]==post[k] for k in ('b','order','q','alerts')),side+' multi-relation protected decisions')
+        expected=set().union(*(pair_ids[('Darius',n,'enemy')] for n in ('Tryndamere','Kindred','Zilean')))
+        ck(len(expected)==6 and {z['id'] for z in post['rows']}==expected,side+' six distinct mechanisms retained')
+        ck({z['id'] for g in post['s']['primary']+post['s']['additional'] for z in g['checks'] if z['id'].startswith('1c-mech-')}==expected,side+' all six in synthesis')
+        ck(all(z['text'] in post['brief'] and all(u in post['brief'] for u in z['sourceUrls']) for z in post['rows']),side+' all six in export')
+        for tab in ('draft','build','play'):
+            p.evaluate('(t)=>{S.tab=t;render()}',tab)
+            el=p.locator('[data-synthesis1c]')
+            ck(el.count()==1 and all(z['text'] in el.text_content() for z in post['rows']),side+' '+tab+' all six readable')
+        ck(p.evaluate("""()=>{let a=INTELLIGENCE1C.reviewedPairWindows('Darius',[],['Kindred']);const original=JSON.stringify(a);a[0].text='bad';a[0].sourceUrls.push('bad');a[0].names.push('bad');a[0].claimIds.push('bad');a[0].abilityLabels.push('bad');return JSON.stringify(INTELLIGENCE1C.reviewedPairWindows('Darius',[],['Kindred']))===original}"""),side+' fresh result arrays')
+        p.evaluate("()=>{S.tab='draft';render()}")
+        p.locator('[data-cp-clear="pick:'+opp+'2"]').click()
+        ck(set(p.evaluate("stratDecision108().q.commitRules.filter(z=>z.family==='reviewed_pair').map(z=>z.id)"))==expected-pair_ids[('Darius','Kindred','enemy')],side+' removal retains other four')
     ck(not errors,'no JavaScript errors');ck(not requests,'offline');b.close()
-report={'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'baselineSha256':hashlib.sha256(old.read_bytes()).hexdigest(),'pairs':len(rules),'explicitPairs':122,'generatedPairs':len(generated),'capabilities':len(engine['capabilities']),'templates':len(engine['templates']),'orderedContexts':actual['count'],'orderedActivations':len(actual['out']),'checks':len(checks),'passed':checks,'scope':'Conditional pair inference from two existing reviewed descriptions; not live combat testing or empirical score calibration.','pageErrors':errors,'httpRequests':requests}
+report={'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'baselineSha256':hashlib.sha256(old.read_bytes()).hexdigest(),'pairs':len(rules),'uniquePairSides':frozen['uniquePairSides'],'multiPairSides':frozen['multiPairSides'],'sameRelationSuppressions':len(frozen['suppressed']),'legacySubjectScanInspections':2*142*2*len(rules),'sparseExactBucketInspections':len(actual['out']),'explicitPairs':122,'generatedPairs':len(generated),'capabilities':len(engine['capabilities']),'templates':len(engine['templates']),'orderedContexts':actual['count'],'orderedActivations':len(actual['out']),'checks':len(checks),'passed':checks,'scope':'Conditional pair inference from two existing reviewed descriptions; not live combat testing or empirical score calibration.','pageErrors':errors,'httpRequests':requests}
 Path('/tmp/reviewed-pairs.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps({k:v for k,v in report.items() if k!='passed'},ensure_ascii=False))

@@ -22,9 +22,9 @@ def compile_mechanisms(engine,claims,explicit,champions):
     def req(ok,msg):
         if not ok:raise ValueError(msg)
     def txt(v):return isinstance(v,str) and bool(v.strip())
-    def key(side,a,b):return (side,*sorted((a,b)))
+    def key(side,a,b,relation):return (side,*sorted((a,b)),relation)
     def slug(n):return re.sub(r'[^a-z0-9]+','-',n.lower()).strip('-')
-    req(set(engine)=={'schema','capabilities','templates','exclude','roles'} and engine['schema']==1,'mechanism engine schema')
+    req(set(engine)=={'schema','capabilities','templates','exclude','roles'} and engine['schema']==2,'mechanism engine schema')
     lookup={x['id']:x for x in claims}
     roles=engine['roles'];req(set(roles)==set(champions),'engine roster roles')
     req(all(isinstance(v,list) and v and len(v)==len(set(v)) and all(type(i)==int and 0<=i<5 for i in v) for v in roles.values()),'engine role format')
@@ -38,9 +38,9 @@ def compile_mechanisms(engine,claims,explicit,champions):
             c=lookup[row['claim']]
             req(c['level']=='E3' and c['patchScope']=='7.3g' and c['champion'] not in seen,'capability requires distinct scoped E3 claim')
             seen.add(c['champion'])
-    occupied={key(x['side'],lookup[x['a']]['champion'],lookup[x['b']]['champion']) for x in explicit}
+    occupied={key(x['side'],lookup[x['a']]['champion'],lookup[x['b']]['champion'],x['relation']) for x in explicit}
     for row in engine['exclude']:
-        req(isinstance(row,list) and len(row)==3 and row[0] in ('ally','enemy') and row[1] in roles and row[2] in roles and row[1]!=row[2],'invalid typed-pair exclusion')
+        req(isinstance(row,list) and len(row)==4 and row[0] in ('ally','enemy') and row[1] in roles and row[2] in roles and row[1]!=row[2] and re.fullmatch(r'[a-z_]+',row[3]),'invalid typed-pair exclusion')
         occupied.add(key(*row))
     groups={'finish','delivery','access','target','control','response','durability','coordination'}
     fields={'aName','bName','aAbility','bAbility','aDetail','bDetail'}
@@ -54,7 +54,8 @@ def compile_mechanisms(engine,claims,explicit,champions):
             req(txt(t[f]) and set(re.findall(r'\{(\w+)\}',t[f]))<=fields,'invalid template placeholders')
         for a,b in product(caps[t['a']],caps[t['b']]):
             an,bn=lookup[a['claim']]['champion'],lookup[b['claim']]['champion']
-            k=key(t['side'],an,bn)
+            k=key(t['side'],an,bn,t['relation'])
+            # Explicit/earlier rules override only the same relation, not the matchup.
             if an==bn or k in occupied or not any(t['side']=='enemy' or i!=j for i,j in product(roles[an],roles[bn])):continue
             occupied.add(k)
             values=dict(aName=an,bName=bn,aAbility=a['ability'],bAbility=b['ability'],aDetail=a['detail'],bDetail=b['detail'])
