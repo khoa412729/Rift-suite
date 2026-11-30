@@ -37,7 +37,7 @@
     {
       "id": "decision-consistency",
       "status": "PARTIAL",
-      "evidence": "Run 46361759410: 88 synthesis assertions pass, preserving prior plan/build/order/alerts, retaining condition IDs exactly once in named cases, role-sensitive bounded priorities and remaining conditions, fallback, unknown readiness, selected Draft/Build/Game Plan UI equality and export. Prior mechanism suites pass. Candidate unlocked build remains provisional. Comprehensive independent quality benchmark and broader legacy conflict review open."
+      "evidence": "Run 46361759410: 88 synthesis assertions pass, preserving prior plan/build/order/alerts, retaining condition IDs exactly once in named cases, role-sensitive bounded priorities and remaining conditions, fallback, unknown readiness, selected Draft/Build/Game Plan UI equality and export. Prior mechanism suites pass. Candidate unlocked build remains provisional. Comprehensive independent quality benchmark and broader legacy conflict review open. Checkpoint 13 predeclared editorial decision-quality audit pending; no acceptance claimed."
     },
     {
       "id": "build-legality",
