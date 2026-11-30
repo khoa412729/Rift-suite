@@ -1,0 +1,68 @@
+{
+  "milestone": "v1c",
+  "status": "INTERNAL_CHECKPOINT_NOT_RELEASE",
+  "artifactSha256": "2be78e51173e5d627d894066493b4e3ef575319879bfe0322746ade0d8195b33",
+  "baselineSha256": "0b3039f20119642ee9a808fe3a1b1cfc30f0dbe1996535da49b93a1b3e9ccffd",
+  "gates": [
+    {
+      "id": "protected-foundation",
+      "status": "PASS",
+      "evidence": "core script blocks byte-identical; runtime BASE_META/FOUNDATION/KN115/EVIDENCE113 equal"
+    },
+    {
+      "id": "architecture",
+      "status": "PARTIAL",
+      "evidence": "20\u219214 textual override count; source separation, not full module isolation"
+    },
+    {
+      "id": "roster-audit",
+      "status": "PASS",
+      "evidence": "143x16 structural audit; no source-truth certification"
+    },
+    {
+      "id": "evidence",
+      "status": "OPEN",
+      "evidence": "1502 E1, 786 E0; 17 inherited claims, no fresh E3/E4"
+    },
+    {
+      "id": "interaction-intelligence",
+      "status": "PARTIAL",
+      "evidence": "six conditional fallback rules; software predicate tests PASS; semantic review open"
+    },
+    {
+      "id": "decision-consistency",
+      "status": "PARTIAL",
+      "evidence": "known flex fixture and regression PASS; not exhaustive strategic efficacy"
+    },
+    {
+      "id": "build-legality",
+      "status": "PASS",
+      "evidence": "456 supported role-mode cases and 715 all-role scenarios; sampled stress"
+    },
+    {
+      "id": "uncertainty",
+      "status": "PARTIAL",
+      "evidence": "known-role-local gating improved; legacy resource flex gate remains"
+    },
+    {
+      "id": "regression",
+      "status": "PARTIAL",
+      "evidence": "12/16 unchanged historical suites; updated version harness PASS; 3 other historical failures retained; modern A/B PASS"
+    },
+    {
+      "id": "stress",
+      "status": "PASS",
+      "evidence": "5 seeds, 49457 assertions, zero failure"
+    },
+    {
+      "id": "compatibility",
+      "status": "BLOCKED",
+      "evidence": "file-origin blocked, native real devices not tested"
+    },
+    {
+      "id": "reproducibility",
+      "status": "PASS",
+      "evidence": "deterministic source build, input hashes preserved"
+    }
+  ]
+}

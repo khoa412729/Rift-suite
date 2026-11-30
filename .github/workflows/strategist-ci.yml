@@ -1,0 +1,38 @@
+name: Strategist checkpoint smoke QA
+on:
+  push:
+    branches: ['develop/v1c', 'workstream/**', 'release/v1c']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Protected foundation
+        run: python scripts/verify_foundation.py
+      - name: Research schema and negative controls
+        run: |
+          python v1c/validate_research.py
+          python v1c/qa_schema.py
+      - name: Reproducible HTML
+        run: |
+          python v1c/build.py /tmp/strategist-rebuilt.html
+          cmp /tmp/strategist-rebuilt.html Rift_Strategist_v1c_internal.html
+      - name: Install browser QA dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          browser=$(python -c 'from playwright.sync_api import sync_playwright; w=sync_playwright().start(); print(w.chromium.executable_path); w.stop()')
+          sudo ln -sf "$browser" /usr/bin/chromium
+      - name: UI and data contracts
+        run: |
+          python dev/qa1162.py Rift_Strategist_v1c_internal.html
+          python dev/qa1163.py Rift_Strategist_v1c_internal.html
+          python dev/qa_contract_v1b.py Rift_Strategist_v1c_internal.html baseline/Rift_Strat_Data_Pack_7_3g_v11_0_1.json

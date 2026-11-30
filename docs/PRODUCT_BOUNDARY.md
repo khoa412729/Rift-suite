@@ -1,0 +1,5 @@
+# Product Boundary Contract
+
+Rift Strategist is a decision support system. Approved runtime surfaces: Draft (including ban), Build and Game Plan. Knowledge and evidence are permitted to support a contextual decision; completeness is not an independent product objective. Runtime output must be actionable, conditional where appropriate and explain trade-offs. No combat/DPS simulation, numerical experimentation, research dashboard, interactive statistical exploration, or external runtime dependency. Development-only matrices, authoring tools, diagnostics and QA remain outside the offline HTML bundle.
+
+A proposed feature is admissible only if it directly improves one of the three decisions, provides an actionable output, preserves independent offline operation and protected foundation, adds no research surface, and can be tested against a decision contract. Every release requires a boundary audit. The initial import documents this contract; automated semantic enforcement remains an open workstream.

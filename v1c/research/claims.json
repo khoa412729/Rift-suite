@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "patch": "7.3g",
+  "claims": [
+    {
+      "id": "inherited-provider-poppy",
+      "champion": "Poppy",
+      "field": "mechanics",
+      "statement": "W stops nearby eligible dashes",
+      "level": "E1",
+      "reviewedOn": "2026-11-29",
+      "patchScope": "WR qualitative; patch 7.3g execution untested",
+      "origin": "inherited KN115 source ledger; not independently reopened in v1c",
+      "source": {
+        "url": "https://wildrift.leagueoflegends.com/en-us/champions/poppy/",
+        "kind": "official-provider",
+        "access": "description visible"
+      }
+    },
+    {
+      "id": "inherited-provider-yasuo",
+      "champion": "Yasuo",
+      "field": "mechanics",
+      "statement": "R uses airborne targets",
+      "level": "E1",
+      "reviewedOn": "2026-11-29",
+      "patchScope": "WR qualitative; patch 7.3g execution untested",
+      "origin": "inherited KN115 source ledger; not independently reopened in v1c",
+      "source": {
+        "url": "https://wildrift.leagueoflegends.com/en-us/champions/yasuo/",
+        "kind": "official-provider",
+        "access": "description visible"
+      }
+    },
+    {
+      "id": "inherited-provider-braum",
+      "champion": "Braum",
+      "field": "mechanics",
+      "statement": "ally attacks stack passive after initial mark",
+      "level": "E1",
+      "reviewedOn": "2026-11-29",
+      "patchScope": "WR qualitative; patch 7.3g execution untested",
+      "origin": "inherited KN115 source ledger; not independently reopened in v1c",
+      "source": {
+        "url": "https://wildrift.leagueoflegends.com/en-us/champions/braum/",
+        "kind": "official-provider",
+        "access": "description visible"
+      }
+    },
+    {
+      "id": "inherited-provider-lulu",
+      "champion": "Lulu",
+      "field": "mechanics",
+      "statement": "Pix assists ally attacks",
+      "level": "E1",
+      "reviewedOn": "2026-11-29",
+      "patchScope": "WR qualitative; patch 7.3g execution untested",
+      "origin": "inherited KN115 source ledger; not independently reopened in v1c",
+      "source": {
+        "url": "https://wildrift.leagueoflegends.com/en-us/champions/lulu/",
+        "kind": "official-provider",
+        "access": "description visible"
+      }
+    },
+    {
+      "id": "inherited-provider-orianna",
+      "champion": "Orianna",
+      "field": "mechanics",
+      "statement": "E attaches ball to ally",
+      "level": "E1",
+      "reviewedOn": "2026-11-29",
+      "patchScope": "WR qualitative; patch 7.3g execution untested",
+      "origin": "inherited KN115 source ledger; not independently reopened in v1c",
+      "source": {
+        "url": "https://wildrift.leagueoflegends.com/en-gb/champions/orianna/",
+        "kind": "official-provider",
+        "access": "description visible"
+      }
+    },
+    {
+      "id": "inherited-provider-vex",
+      "champion": "Vex",
+      "field": "mechanics",
+      "statement": "Empowered basic ability fears and interrupts eligible dashes; nearby dashes mark enemies.",
+      "level": "E1",
+      "reviewedOn": "2026-11-29",
+      "patchScope": "WR qualitative; patch 7.3g execution untested",
+      "origin": "inherited KN115 source ledger; not independently reopened in v1c",
+      "source": {
+        "url": "https://wildrift.leagueoflegends.com/en-gb/champions/vex/",
+        "kind": "official-provider",
+        "access": "relevant description or excerpt visible"
+      }
+    },
+    {
+      "id": "inherited-provider-rammus",
+      "champion": "Rammus",
+      "field": "mechanics",
+      "statement": "W increases defenses and returns damage to basic attackers.",
+      "level": "E1",
+      "reviewedOn": "2026-11-29",
+      "patchScope": "WR qualitative; patch 7.3g execution untested",
+      "origin": "inherited KN115 source ledger; not independently reopened in v1c",
+      "source": {
+        "url": "https://wildrift.leagueoflegends.com/en-us/champions/rammus/",
+        "kind": "official-provider",
+        "access": "relevant description or excerpt visible"
+      }
+    },
+    {
+      "id": "inherited-provider-taliyah",
+      "champion": "Taliyah",
+      "field": "mechanics",
+      "statement": "E stones punish dash/displacement through the field.",
+      "level": "E1",
+      "reviewedOn": "2026-11-29",
+      "patchScope": "WR qualitative; patch 7.3g execution untested",
+      "origin": "inherited KN115 source ledger; not independently reopened in v1c",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/taliyah",
+        "kind": "secondary-provider",
+        "access": "relevant description or excerpt visible"
+      }
+    },
+    {
+      "id": "inherited-provider-mel",
+      "champion": "Mel",
+      "field": "mechanics",
+      "statement": "W reflects eligible projectiles.",
+      "level": "E1",
+      "reviewedOn": "2026-11-29",
+      "patchScope": "WR qualitative; patch 7.3g execution untested",
+      "origin": "inherited KN115 source ledger; not independently reopened in v1c",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/mel",
+        "kind": "secondary-provider",
+        "access": "relevant description or excerpt visible"
+      }
+    },
+    {
+      "id": "inherited-provider-jax",
+      "champion": "Jax",
+      "field": "mechanics",
+      "statement": "Counter Strike dodges eligible attacks and on-hit abilities (patch 6.1b notes).",
+      "level": "E1",
+      "reviewedOn": "2026-11-29",
+      "patchScope": "WR qualitative; patch 7.3g execution untested",
+      "origin": "inherited KN115 source ledger; not independently reopened in v1c",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/jax",
+        "kind": "secondary-provider",
+        "access": "relevant description or excerpt visible"
+      }
+    },
+    {
+      "id": "inherited-provider-shen",
+      "champion": "Shen",
+      "field": "mechanics",
+      "statement": "W sends blade to an ally or self and blocks attacks in zone.",
+      "level": "E1",
+      "reviewedOn": "2026-11-29",
+      "patchScope": "WR qualitative; patch 7.3g execution untested",
+      "origin": "inherited KN115 source ledger; not independently reopened in v1c",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/shen",
+        "kind": "secondary-provider",
+        "access": "relevant description or excerpt visible"
+      }
+    },
+    {
+      "id": "inherited-provider-teemo",
+      "champion": "Teemo",
+      "field": "mechanics",
+      "statement": "Q blind makes attacks miss.",
+      "level": "E1",
+      "reviewedOn": "2026-11-29",
+      "patchScope": "WR qualitative; patch 7.3g execution untested",
+      "origin": "inherited KN115 source ledger; not independently reopened in v1c",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/teemo",
+        "kind": "secondary-provider",
+        "access": "relevant description or excerpt visible"
+      }
+    },
+    {
+      "id": "inherited-provider-nilah",
+      "champion": "Nilah",
+      "field": "mechanics",
+      "statement": "W grants temporary immunity to non-tower attacks, may share with nearest ally; E is a dash.",
+      "level": "E1",
+      "reviewedOn": "2026-11-29",
+      "patchScope": "WR qualitative; patch 7.3g execution untested",
+      "origin": "inherited KN115 source ledger; not independently reopened in v1c",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/nilah",
+        "kind": "secondary-provider",
+        "access": "relevant description or excerpt visible"
+      }
+    },
+    {
+      "id": "inherited-provider-morgana",
+      "champion": "Morgana",
+      "field": "mechanics",
+      "statement": "E absorbs magic damage and grants CC immunity while shield holds.",
+      "level": "E1",
+      "reviewedOn": "2026-11-29",
+      "patchScope": "WR qualitative; patch 7.3g execution untested",
+      "origin": "inherited KN115 source ledger; not independently reopened in v1c",
+      "source": {
+        "url": "https://www.riftpatchnotes.com/champion/morgana?jump=ability-black-shield",
+        "kind": "secondary-provider",
+        "access": "relevant description or excerpt visible"
+      }
+    },
+    {
+      "id": "inherited-provider-sivir",
+      "champion": "Sivir",
+      "field": "mechanics",
+      "statement": "E grants a spell shield; heals on a successful block.",
+      "level": "E1",
+      "reviewedOn": "2026-11-29",
+      "patchScope": "WR qualitative; patch 7.3g execution untested",
+      "origin": "inherited KN115 source ledger; not independently reopened in v1c",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/sivir",
+        "kind": "secondary-provider",
+        "access": "relevant description or excerpt visible"
+      }
+    },
+    {
+      "id": "inherited-provider-olaf",
+      "champion": "Olaf",
+      "field": "mechanics",
+      "statement": "R grants CC immunity with conditional duration extension.",
+      "level": "E1",
+      "reviewedOn": "2026-11-29",
+      "patchScope": "WR qualitative; patch 7.3g execution untested",
+      "origin": "inherited KN115 source ledger; not independently reopened in v1c",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/olaf",
+        "kind": "secondary-provider",
+        "access": "relevant description or excerpt visible"
+      }
+    },
+    {
+      "id": "inherited-provider-galio",
+      "champion": "Galio",
+      "field": "mechanics",
+      "statement": "R follows allied engagement or protects allies.",
+      "level": "E1",
+      "reviewedOn": "2026-11-29",
+      "patchScope": "WR qualitative; patch 7.3g execution untested",
+      "origin": "inherited KN115 source ledger; not independently reopened in v1c",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/galio",
+        "kind": "secondary-provider",
+        "access": "relevant description or excerpt visible"
+      }
+    }
+  ]
+}

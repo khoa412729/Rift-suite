@@ -1,0 +1,13 @@
+{
+  "sha256": "2be78e51173e5d627d894066493b4e3ef575319879bfe0322746ade0d8195b33",
+  "passed": [],
+  "checks": 0,
+  "failed_or_blocked": [
+    {
+      "case": "native contract",
+      "reason": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/v1c_work/Rift_Strategist_v1c_internal.html\nCall log:\n  - navigating to \"file:///mnt/data/v1c_work/Rift_Strategist_v1c_internal.html\", waiting until \"load\"\n"
+    }
+  ],
+  "pageErrors": [],
+  "httpRequests": []
+}

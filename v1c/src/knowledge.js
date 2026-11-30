@@ -1,0 +1,58 @@
+/* Positive baseline signals are not absence proofs. Evidence level is not a ranking weight. */
+const INTELLIGENCE1C = (()=>{
+ const patch='7.3g',fields=['identity','mechanics','damage','durability','mobility','crowdControl','powerCurve','economy','resource','teamfight','macro','counter','synergy','build','failureModes','evidence'];
+ const cell=(value,source,limits='',level='E1')=>({level:value===null?'E0':level,value,source:value===null?[]:source,patch,limits});
+ const tag=(n,ks)=>ks.filter(k=>has(k,n));
+ const positive=(n,ks)=>{const t=tag(n,ks);return t.length?t:null;};
+ const profiles=Object.fromEntries(NAMES.map(n=>{
+  const r=roles(n),p=profile115(n),id=identity9(n),th=THREAT7[n],ab=FOUNDATION.abilities[n]||[],knownRules=RULE115.filter(x=>!x.x.has(n)&&(x.p.has(n)||x.t.has(n))),exact=EVIDENCE113.rows.filter(x=>x.a===n||x.b===n),sources=[...new Set([...exact.flatMap(x=>x.sources),...knownRules.flatMap(x=>x.providerSources?.[n]||x.basis)])];
+  const relation=side=>{const g=knownRules.filter(x=>x.side===side).map(x=>x.id),e=exact.filter(x=>(x.kind==='synergy'?'ally':'enemy')===side).map(x=>x.id);return g.length||e.length?{rules:g,exact:e}:null;};
+  const f={
+   identity:cell({roles:r,group:group(n),pattern:p.key,label:id.label,window:id.tip},['IDENTITY91_ROWS','KN115.profiles','roles'],'Editorial identity, not exclusive archetype.'),
+   mechanics:cell(ab.length?{abilities:ab.map(({slot,name,cd})=>({slot,name,cd})),threat:th?{slot:th[0],advice:th[1]}:null}:null,['FOUNDATION.abilities','THREAT7'],'Names/CD are catalog reference, not full mechanic verification.'),
+   damage:cell({roles:r.map(x=>({role:x,type:dmg(n,x)})),signals:tag(n,['auto','dps','poke','ap','mixed','aoe'])},['dmg','TAG'],'Damage family heuristic; no measured shares or uptime.'),
+   durability:cell(positive(n,['front','heal','shield']),['TAG'],'Positive signals only; magnitude unknown.'),
+   mobility:cell(positive(n,['dash','dive','engage']),['TAG'],'Not a skill-level dash/blink classification.'),
+   crowdControl:cell(positive(n,['lock','engage','peel']),['TAG'],'Reliability, duration, delivery not verified by these tags.'),
+   powerCurve:cell(positive(n,['early','late']),['TAG'],'No numeric power curve or timing validation.'),
+   economy:cell(null,[],'No item/gold dependency evidence.'),
+   resource:cell(MANALESS.has(n)?'manaless':null,['MANALESS'],'Other resource types not classified by this registry.'),
+   teamfight:cell({pattern:p.key,capabilities:tag(n,['front','engage','peel','dps','poke','lock','anti','reset','dive','aoe'])},['KN115','TAG'],'Intrinsic signals; actual archetype can change mission.'),
+   macro:cell(positive(n,['wave','side','early','late']),['TAG'],'No live priority or rotation evidence.'),
+   counter:cell(relation('enemy'),['KN115.rules','EVIDENCE113'],'Record references, not measured outcomes.'),
+   synergy:cell(relation('ally'),['KN115.rules','EVIDENCE113'],'Record references, not measured outcomes.'),
+   build:cell(r.map(x=>({role:x,archetype:arch(n,x),variants:Object.keys(variants(n,x)),roleCore:ROLE_CORE[n+':'+x]||null})),['ROLE_CORE','variants','arch'],'Authored templates, not empirical optimization.'),
+   failureModes:cell({dependency:p.dependency,against:p.against,threat:th?.[1]||null},['KN115.patterns','THREAT7'],'Conditional tactical guidance.'),
+   evidence:cell({exact:exact.map(x=>x.id),ruleSources:sources},['EVIDENCE113','KN115.sources'],'Prior review ledger; current patch execution untested.')
+  };for(const key of fields)f[key].claims=RESEARCH1C.claims.filter(x=>x.champion===n&&x.field===key);return [n,{champion:n,signals:tag(n,Object.keys(TAG)),fields:f}];
+ }));
+ const rules=RESEARCH1C.rules;
+ const signal=(n,k)=>profiles[n]?.signals.includes(k)||false;
+ const matches=(n,keys,any=false)=>any?keys.some(k=>signal(n,k)):keys.every(k=>signal(n,k));
+ const infer=(n,a,e,occupied)=>{
+  if(!profiles[n])return [];const byPair=new Map();
+  for(const r of rules)for(const other of new Set(r.side==='ally'?a:e)){
+   if(other===n||!profiles[other])continue;const key=r.side+'|'+other;if(occupied.has(key))continue;
+   const provider=matches(n,r.provider)&&matches(other,r.target,r.anyTarget),target=matches(other,r.provider)&&matches(n,r.target,r.anyTarget);
+   if(!provider&&!target)continue;
+   // In an ambiguous mutual threat, show the risk rather than a favorable claim.
+   const asProvider=provider&&!(r.side==='enemy'&&target),row={id:r.id,other,kind:r.side==='ally'?'synergy':asProvider?'counter':'risk',provider:asProvider?n:other,advice:asProvider?r.providerAdvice:r.targetAdvice,basis:['baseline','curated'],priority:r.priority,evidenceLevel:'E2',inputLevel:'E1',patch,rankEffect:'none'};
+   const old=byPair.get(key);if(!old||Number(row.kind==='risk')>Number(old.kind==='risk')||(row.kind===old.kind&&row.priority>old.priority))byPair.set(key,row);
+  }return [...byPair.values()];
+ };
+ const laneReady=(c,r)=>{const a=c.knownA||[],e=c.knownE||[];return r>=3?!!(a[3]&&a[4]&&e[3]&&e[4]):!!(a[r]&&e[r]);};
+ const commit=(c,b,q)=>{
+  const enemies=(c.enemyNames||c.e).filter(Boolean),out=[];
+  const lock=enemies.filter(n=>signal(n,'lock')),dive=enemies.filter(n=>signal(n,'dive')),poke=enemies.filter(n=>signal(n,'poke'));
+  if(['reset','dps','burst','follow'].includes(q.kind)&&lock.length>=2&&!q.commitRules.some(x=>x.names.every(n=>lock.includes(n))))out.push({id:'1c-lock-chain',names:lock.slice(0,3),text:'Có nhiều nguồn khóa theo tag baseline. Nếu một công cụ đã dùng, vẫn kiểm tra các nguồn còn lại trước khi tiếp cận; không mặc định chuỗi CC hoặc thời lượng khóa. Giữ đường rút và chờ đồng đội đủ tầm.',evidenceLevel:'E2',inputLevel:'E1'});
+  const opener=dive.find(n=>lock.some(x=>x!==n));const follow=lock.find(n=>n!==opener);
+  if(['dps','peel','poke','control'].includes(q.kind)&&opener&&follow&&!q.commitRules.some(x=>x.names.includes(opener)&&x.names.includes(follow)))out.push({id:'1c-dive-lock',names:[opener,follow],text:'Nếu nguồn áp sát mở và nguồn khóa khác đủ tầm, có thể nối áp lực lên backline. Giữ công cụ phòng thủ cho lượt vào, tránh đứng cô lập; không suy ra cooldown hoặc thứ tự kỹ năng.',evidenceLevel:'E2',inputLevel:'E1'});
+  if(!out.length&&poke.length>=2&&['front','follow','peel'].includes(q.kind))out.push({id:'1c-poke-window',names:poke.slice(0,3),text:'Nếu bị bào máu trước objective, ưu tiên reset và wave; chỉ mở khi carry đủ tầm và còn máu. Không giả định đội đã mất máu.',evidenceLevel:'E2',inputLevel:'E1'});
+  return out.slice(0,2);
+ };
+ if(JSON.stringify(RESEARCH1C.ontology.champions)!==JSON.stringify(NAMES)||JSON.stringify(RESEARCH1C.ontology.fields)!==JSON.stringify(fields)||JSON.stringify(RESEARCH1C.ontology.signals)!==JSON.stringify(Object.keys(TAG)))throw Error('Knowledge ontology differs from frozen runtime');
+ const context=(c,b,q)=>({champion:c.n,patch,role:S.role,archetype:b.plan,knownRoles:LANES.map((name,r)=>({name,ally:c.knownA[r]||null,enemy:c.knownE[r]||null,matchupReady:laneReady(c,r)})),knownIdentities:{ally:c.allyNames,enemy:c.enemyNames},mission:q.kind,engageType:q.engageType||null,plannedItems:itemCapabilities1b(b),evidence:'E1 inherited; E2 conditional inference; no empirical calibration'});
+ return {patch,fields,profiles,rules,infer,laneReady,commit,context};
+})();
+
+function claimUI1c(c){const claims=[c.n,...(c.enemyNames||c.e)].filter(Boolean).flatMap(n=>INTELLIGENCE1C.profiles[n]?.fields.mechanics.claims||[]);return claims.length?`<details><summary>Evidence cơ chế · ${claims.length} ghi nhận</summary>${claims.map(x=>`<p class="caption"><b>${H(x.champion)} · ${H(x.level)}</b> · ${H(x.statement)} · <a href="${H(x.source.url)}" target="_blank" rel="noopener noreferrer">Nguồn</a><br><small>${H(x.origin)} · ${H(x.patchScope)}</small></p>`).join('')}</details>`:'';}
