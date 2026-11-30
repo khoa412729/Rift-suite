@@ -71,6 +71,7 @@ class YiState:
     w_started: Optional[int] = field(default=None, init=False)
     w_until: int = field(default=0, init=False)
     w_guard_until: int = field(default=0, init=False)
+    w_pause_effects: bool = field(default=False, init=False)
     w_ticks: int = field(default=0, init=False)
     e_until: int = field(default=0, init=False)
     r_until: int = field(default=0, init=False)
@@ -110,6 +111,15 @@ class YiState:
     def r_active(self):
         return self.now < self.r_until
 
+    def _move_time(self,time_ms):
+        # Secondary-source scenario: E/R active durations do not elapse while W channels.
+        elapsed=time_ms-self.now
+        if self.channeling and self.w_pause_effects:
+            paused=min(elapsed,self.w_until-self.now)
+            if self.e_active: self.e_until+=paused
+            if self.r_active: self.r_until+=paused
+        self.now=time_ms
+
     def advance(self, time_ms):
         if type(time_ms) is not int or time_ms < self.now:
             raise ValueError("time must be monotonic integer milliseconds")
@@ -122,13 +132,14 @@ class YiState:
                 deadlines.append(self.w_started + (self.w_ticks + 1) * 500)
             if self.passive_stacks:
                 deadlines.append(self.passive_until)
-            if self.e_until > self.now:
-                deadlines.append(self.e_until)
-            if self.r_until > self.now:
-                deadlines.append(self.r_until)
+            if not (self.channeling and self.w_pause_effects):
+                if self.e_until > self.now:
+                    deadlines.append(self.e_until)
+                if self.r_until > self.now:
+                    deadlines.append(self.r_until)
             if not deadlines or min(deadlines) > time_ms:
                 break
-            self.now = min(deadlines)
+            self._move_time(min(deadlines))
             if self.q_marks and self.q_until == self.now:
                 for target, marks in self.q_marks.items():
                     amount=self.q_profile_damage[target] if target in self.q_profile_damage else q_raw(self.q_rank, self.total_ad, marks)
@@ -143,6 +154,7 @@ class YiState:
                           lower_bound=True)
                 if self.now == self.w_until:
                     self.w_started = None
+                    self.w_pause_effects = False
                     self.emit("w_end", reason="completed")
             if self.passive_stacks and self.passive_until == self.now:
                 self.passive_stacks = 0
@@ -153,7 +165,7 @@ class YiState:
             if self.r_until == self.now and self.r_until:
                 self.r_until = 0
                 self.emit("r_end")
-        self.now = time_ms
+        self._move_time(time_ms)
 
     def _cast(self, slot, cooldown_ms, cost):
         if self.untargetable or self.channeling:
@@ -188,8 +200,11 @@ class YiState:
         self.q_until = self.now + 1000
         self.emit("q_start", marks=self.q_marks.copy())
 
-    def cast_w(self):
+    def cast_w(self, *, pause_effects=False):
+        if type(pause_effects) is not bool:
+            raise ValueError("pause_effects")
         self._cast("W", 25000, 50)
+        self.w_pause_effects=pause_effects
         self.w_started, self.w_until, self.w_ticks = self.now, self.now + 4000, 0
         self.w_guard_until = self.now + 500
         self.emit("w_start")
@@ -198,21 +213,24 @@ class YiState:
         if not self.channeling:
             return False
         self.w_started = None
+        self.w_pause_effects = False
         self.emit("w_end", reason="interrupted")
         return True
 
-    def w_reduction(self, *, damage_kind, origin, documented=False):
+    def w_reduction(self, *, damage_kind, origin, documented=False, extended=False):
         """Ordinary champion physical/magic; other damage origins remain open."""
         guard = documented and self.now < self.w_guard_until
         if not self.channeling and not guard:
             return 0.0
-        if origin != "champion" or damage_kind not in ("physical", "magic"):
+        if damage_kind not in ("physical","magic") or (origin!="champion" and not (extended and origin=="turret")):
             raise UnsupportedMechanic("W damage type or origin not modeled")
-        if guard or self.now - self.w_started < 500:
-            return .90
-        if documented:
-            return rank_value((.55,.60,.65,.70),self.w_rank)
-        raise UnsupportedMechanic("W later reduction not established")
+        if guard or self.now-self.w_started<500:
+            reduction=.90
+        elif documented:
+            reduction=rank_value((.55,.60,.65,.70),self.w_rank)
+        else:
+            raise UnsupportedMechanic("W later reduction not established")
+        return reduction*.5 if origin=="turret" else reduction
 
     def cast_e(self):
         # Null inherited cost is not proof of zero; no modeled resource debit.

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "patch": "7.3g",
-  "checkpoint": "M1.5c integrated scenario profile",
+  "checkpoint": "M1.5d extended W scenario",
   "status": "blocked",
   "entries": [
     {
@@ -130,7 +130,7 @@
       "status": "blocked",
       "description": "Exact P threshold/retarget, Q refund/cooldown/targeting, E cost and R reset/extension rules",
       "evidence": "docs/M1_CORE.md",
-      "progress": "Documented E reset and R takedown reductions implemented opt-in; P/Q exact event semantics and E resource/retarget remain."
+      "progress": "Documented E reset and R takedown reductions implemented opt-in; P/Q exact event semantics and E resource/retarget remain. W/E/R duration interaction modeled as secondary-source scenario."
     },
     {
       "id": "B03",
@@ -138,7 +138,7 @@
       "status": "blocked",
       "description": "W later mitigation, missing HP scaling, turret and true damage, reset timing",
       "evidence": "docs/M1_DEFENSE.md",
-      "progress": "W missing-health linear scenario helper added; endpoints documented but curve and turret/true damage remain unverified. Dynamic per-tick scenario interpolation integrated; client curve still missing."
+      "progress": "W missing-health linear scenario helper added; endpoints documented but curve and turret/true damage remain unverified. Dynamic per-tick scenario interpolation integrated; client curve still missing. Secondary Wild Rift references support half turret mitigation, E/R duration pause and W attack reset; opt-in scenario implemented. Exact true-damage and client timing remain."
     },
     {
       "id": "B04",

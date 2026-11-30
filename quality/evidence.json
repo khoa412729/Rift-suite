@@ -92,6 +92,26 @@
       "claims": [
         "Q repeated PvE bonus multiplier"
       ]
+    },
+    {
+      "id": "wrwiki_w",
+      "url": "https://wiki.leagueoflegends.com/en-us/WR%3AMaster_Yi",
+      "kind": "secondary",
+      "patch": "unconfirmed_current",
+      "claims": [
+        "W mitigation halved against turrets",
+        "W pauses E/R durations",
+        "W resets basic attack timer"
+      ]
+    },
+    {
+      "id": "liquipedia_w",
+      "url": "https://liquipedia.net/wildrift/Master_Yi",
+      "kind": "secondary",
+      "patch": "unconfirmed_current",
+      "claims": [
+        "W pauses E/R durations and resets basic attack timer"
+      ]
     }
   ],
   "cases": [
@@ -128,7 +148,9 @@
       "sources": [
         "riot51",
         "riot51b",
-        "wrfire73g"
+        "wrfire73g",
+        "wrwiki_w",
+        "liquipedia_w"
       ],
       "procedure": "Measure W damage at 0/499/500/501ms and after interrupt; repeat turret/true damage, rank and missing-HP grid; record healing and attack timer."
     },

@@ -329,11 +329,11 @@ class Combat:
                 self.trace.append({"time_ms":self.yi.now,"kind":"incoming_blocked",**result})
                 return result
             raise UnsupportedMechanic("Q persistent/area interaction not established")
-        if self.yi.channeling or (self.policy.documented_yi and self.yi.now < self.yi.w_guard_until):
+        if self.yi.channeling or ((self.policy.documented_yi or self.policy.extended_yi) and self.yi.now < self.yi.w_guard_until):
             values={}
             for kind in ("physical","magic","true"):
                 amount=getattr(packet,kind)
-                reduction=self.yi.w_reduction(damage_kind=kind,origin=origin,documented=self.policy.documented_yi) if amount else 0
+                reduction=self.yi.w_reduction(damage_kind=kind,origin=origin,documented=self.policy.documented_yi or self.policy.extended_yi,extended=self.policy.extended_yi) if amount else 0
                 values[kind]=amount*(1-reduction)
             packet=Damage(**values)
         result=self.self_target.receive(packet,modifiers,now=self.yi.now)
@@ -408,13 +408,16 @@ class Combat:
         else:
             if marks is not None or critical_marks is not None:
                 raise ValueError("marks only for Q")
-            getattr(self.yi,"cast_"+slot.lower())()
+            if slot=="W":
+                self.yi.cast_w(pause_effects=self.policy.extended_yi)
+            else:
+                getattr(self.yi,"cast_"+slot.lower())()
         duration=self.yi.ready_at[slot]-self.yi.now
         self.yi.ready_at[slot]=self.yi.now+ceil(duration*100/(100+self.policy.haste))
         self.yi.emit("scenario_cooldown",slot=slot,ready_at=self.yi.ready_at[slot])
-        if (slot=="W" and self.policy.w_attack_reset) or (slot=="E" and self.policy.documented_yi):
+        if (slot=="W" and (self.policy.w_attack_reset or self.policy.extended_yi)) or (slot=="E" and self.policy.documented_yi):
             self.next_attack=self.yi.now
-            self.yi.emit("scenario_attack_reset",slot=slot,policy="documented_5.1" if slot=="E" else "explicit_hypothesis")
+            self.yi.emit("scenario_attack_reset",slot=slot,policy="documented_5.1" if slot=="E" else ("secondary_source_scenario" if self.policy.extended_yi else "explicit_hypothesis"))
         self._drain()
 
     @atomic

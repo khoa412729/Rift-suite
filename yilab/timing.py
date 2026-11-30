@@ -83,7 +83,7 @@ class TimedCombat:
     def cast(self,slot,**kwargs):
         c=self._c
         c.cast(slot,**kwargs)
-        reset=(slot=="E" and c.policy.documented_yi) or (slot=="W" and c.policy.w_attack_reset)
+        reset=(slot=="E" and c.policy.documented_yi) or (slot=="W" and (c.policy.w_attack_reset or c.policy.extended_yi))
         if reset or slot in ("Q","W"):
             self._cancel("cast")
         if reset:
@@ -116,7 +116,9 @@ class TimedCombat:
         while c.yi.now<time_ms:
             now=c.yi.now
             rate=Fraction(str(c.effective_attack_speed()))/1000
-            end=min(time_ms,c.yi.r_until) if c.yi.r_active else time_ms
+            end=min(time_ms,c.yi.r_until) if c.yi.r_active and not (c.yi.channeling and c.yi.w_pause_effects) else time_ms
+            if c.yi.channeling and c.yi.w_pause_effects:
+                end=min(end,c.yi.w_until)
             if self._pending:
                 end=min(end,now+max(1,ceil((self._windup-self._progress)/rate)))
             self._progress=min(Fraction(1),self._progress+(end-now)*rate)
