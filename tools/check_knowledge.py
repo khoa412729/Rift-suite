@@ -48,6 +48,13 @@ def validate(record, registry, synthetic=False):
     require(record["upstream_identity"] == expected or (expected in {"mixed_upstream", "unresolved"} and record["upstream_identity"] in {"mixed_upstream", "unresolved"}), "upstream mismatch")
     require(record["source_locator"].startswith("https://") or synthetic, "source locator required")
     validate_field(record)
+    if record["domain"] == "ranked_stat":
+        require(record["field"] == "snapshot" and record["value"] is not None,"ranked metrics require contextual snapshot")
+        s=record["value"]
+        identity="ranked_stat:"+s["champion_id"].split(":")[1]+"-"+s["rank"]+"-"+s["role"]+"-"+s["snapshot_date"]
+        require(record["entity_id"]==identity,"snapshot identity mismatch")
+        require(s["snapshot_date"]<=record["retrieved_at"],"future statistics")
+        require(record["region"] not in {"global","unspecified","unknown"} and record["mode"]=="ranked","explicit ranked geography required")
     if record["evidence_kind"] in {"client_observation", "reproduced_observation"}:
         raise ValueError("client evidence review workflow not implemented")
     json.dumps(record["value"], allow_nan=False)

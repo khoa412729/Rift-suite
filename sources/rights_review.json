@@ -111,6 +111,12 @@
       "url": null,
       "status": "conditional",
       "action": "Per-post/platform review required; public availability is not permission to copy. Use minimal factual reference and permission for recordings where needed; no blanket automated collection."
+    },
+    {
+      "id": "wildriftcore_external",
+      "url": "https://wildriftcore.com/en/terms/",
+      "status": "restricted",
+      "action": "Public terms prohibit scraping/bypassing technical limits and unauthorized reproduction of site content. Use only minimal factual reference; no bulk reuse."
     }
   ],
   "pending_ids": [],

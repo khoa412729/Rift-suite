@@ -41,6 +41,18 @@ def validate_field(record):
         require(isinstance(value,list) and len(value)==2 and all(nonnegative(x) for x in value) and value[0]<=value[1], "invalid range")
     elif kind == "hit_series":
         require(isinstance(value,list) and len(value)==4 and all(nonnegative(x) for x in value), "invalid hit sequence")
+    elif kind == "ranked_snapshot":
+        required={"champion_id","rank","role","snapshot_date","win_rate","pick_rate","ban_rate","sample_size","window"}
+        require(isinstance(value,dict) and set(value)==required,"invalid snapshot shape")
+        require(identifier(value["champion_id"]) and value["champion_id"].startswith("champion:"),"invalid champion identity")
+        require(value["rank"] in {"diamond_plus","master_plus","challenger_plus","legendary_queue","all_ranks"},"invalid rank")
+        require(value["role"] in {"baron","jungle","mid","dragon","support","unspecified"},"invalid role")
+        require(isinstance(value["snapshot_date"],str) and date.fromisoformat(value["snapshot_date"]).isoformat()==value["snapshot_date"],"invalid snapshot date")
+        require(value["window"] in {"season_to_date_reported","unspecified"},"invalid window")
+        for key in ("win_rate","pick_rate","ban_rate"):
+            require(value[key] is None or nonnegative(value[key]) and value[key]<=1,"invalid rate")
+        require(value["win_rate"] is not None,"missing win rate")
+        require(value["sample_size"] is None or type(value["sample_size"]) is int and value["sample_size"]>0,"invalid match count")
     elif kind == "descending_ratios":
         require(isinstance(value,list) and len(value)>0 and all(nonnegative(x) and x<=1 for x in value) and all(a>b for a,b in zip(value,value[1:])), "invalid descending ratio thresholds")
     elif kind == "rank_series":

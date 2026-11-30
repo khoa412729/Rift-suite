@@ -534,6 +534,10 @@
       "sample_size": [
         "integer",
         "matches"
+      ],
+      "snapshot": [
+        "ranked_snapshot",
+        "snapshot"
       ]
     }
   },

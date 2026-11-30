@@ -155,7 +155,10 @@
       "ingestion": "not_started",
       "rights_review": "unresolved",
       "access_review": "public_documentation_found",
-      "review_ref": "sources/rights_review.json"
+      "review_ref": "sources/rights_review.json",
+      "locator_upstream_overrides": {
+        "https://www.riftpatchnotes.com/winrates": "unresolved"
+      }
     },
     {
       "id": "wrpocket",
@@ -281,6 +284,20 @@
       "ingestion": "not_started",
       "rights_review": "unresolved",
       "access_review": "robots_blocked",
+      "review_ref": "sources/rights_review.json"
+    },
+    {
+      "id": "wildriftcore_external",
+      "name": "Wild Rift Core (external community website; unrelated project)",
+      "type": "community_aggregator",
+      "url": "https://wildriftcore.com/en/rankings/",
+      "upstream_family": "tencent_cn",
+      "scope": "CN ranked snapshots; reference only",
+      "limitations": "Terms restrict scraping and reproduction. Not affiliated with this repo. Sample size and metric definitions may be missing.",
+      "status": "candidate",
+      "ingestion": "not_started",
+      "rights_review": "restricted",
+      "access_review": "public_documentation_found",
       "review_ref": "sources/rights_review.json"
     }
   ]

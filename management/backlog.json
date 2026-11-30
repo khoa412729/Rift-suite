@@ -135,6 +135,12 @@
           "run_id": 46442769041,
           "tests_passed": 56,
           "check": "91 records, 44 reported changes, 85 groups; CI pass; release blocked."
+        },
+        {
+          "tested_commit": "b884e18c1612d05e5eac056182be19dd83d29829",
+          "run_id": 46445458503,
+          "tests_passed": 63,
+          "check": "167 reference records, 66 changes, 161 scope groups, reference bundle passed; release blocked."
         }
       ]
     },
@@ -143,7 +149,7 @@
       "milestone": "M3",
       "priority": "P0",
       "status": "in_progress",
-      "title": "Đánh giá 18 nguồn ứng viên",
+      "title": "Đánh giá 19 nguồn ứng viên",
       "acceptance": "Mỗi nguồn có tình trạng truy cập, quyền sử dụng, phạm vi và upstream; nguồn chưa rõ bị hạn chế nhập.",
       "dependencies": [],
       "evidence": [
@@ -154,6 +160,10 @@
         {
           "file": "sources/use_policy.json",
           "check": "Field-level authorization template; no permission granted."
+        },
+        {
+          "file": "sources/rights_review.json",
+          "check": "19 preliminary dispositions; external Wild Rift Core source reviewed, restricted. No scraping."
         }
       ],
       "blocker": "Source-specific access/rights and field-level upstream assessment not complete."
@@ -193,6 +203,12 @@
         {
           "file": "tools/research_lookup.py",
           "check": "Exact scope lookups never use prior/unknown patch as canonical."
+        },
+        {
+          "tested_commit": "b884e18c1612d05e5eac056182be19dd83d29829",
+          "run_id": 46445458503,
+          "tests_passed": 63,
+          "check": "167 reference records, 66 changes, 161 scope groups, reference bundle passed; release blocked."
         }
       ]
     },
@@ -230,6 +246,16 @@
         {
           "file": "knowledge/research_summary.json",
           "check": "Research C: 167 records, 66 reported changes, CI pending."
+        },
+        {
+          "tested_commit": "b884e18c1612d05e5eac056182be19dd83d29829",
+          "run_id": 46445458503,
+          "tests_passed": 63,
+          "check": "167 reference records, 66 changes, 161 scope groups, reference bundle passed; release blocked."
+        },
+        {
+          "file": "knowledge/research.json",
+          "check": "5 dated ranked snapshots; CN only; samples unknown; scope validation."
         }
       ]
     },
@@ -272,6 +298,12 @@
           "run_id": 46442769041,
           "tests_passed": 56,
           "check": "91 records, 44 reported changes, 85 groups; CI pass; release blocked."
+        },
+        {
+          "tested_commit": "b884e18c1612d05e5eac056182be19dd83d29829",
+          "run_id": 46445458503,
+          "tests_passed": 63,
+          "check": "167 reference records, 66 changes, 161 scope groups, reference bundle passed; release blocked."
         }
       ]
     },
