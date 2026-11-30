@@ -1,0 +1,60 @@
+"""Full roster coverage ledger; scoped field advice, never an efficacy certificate."""
+import json,hashlib,sys,collections
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parent
+f=Path(sys.argv[1]);prior=Path(sys.argv[2]);prior_claims=json.loads(prior.read_text())['claims']
+claims=json.loads((root/'research/claims.json').read_text())['claims']
+new=[x for x in claims if x.get('decisionAdvice')]
+assert claims[:len(prior_claims)]==prior_claims,'historical claims mutated'
+assert len(new)==12 and len({x['champion'] for x in new})==12
+checks=[];errors=[];requests=[]
+def ck(ok,label):
+    assert ok,label
+    checks.append(label)
+shim='<script>Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem(){return null},setItem(){},removeItem(){}}});</script>'
+with sync_playwright() as w:
+    b=w.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);p=b.new_page(viewport={'width':390,'height':844})
+    p.on('pageerror',lambda e:errors.append(str(e)));p.on('request',lambda r:requests.append(r.url) if r.url.startswith(('http://','https://')) else None)
+    p.set_content(f.read_text().replace('<head>','<head>'+shim,1))
+    records=p.evaluate("""()=>NAMES.flatMap(n=>INTELLIGENCE1C.fields.map(field=>{const x=INTELLIGENCE1C.profiles[n].fields[field];return {champion:n,field,baseline:x.level,reviewed:x.claims.filter(y=>y.level==='E3').map(y=>y.id),inherited:x.claims.filter(y=>y.level==='E1').map(y=>y.id)}}))""")
+    ck(len(records)==143*16 and len({(r['champion'],r['field']) for r in records})==len(records),'full matrix uniqueness')
+    ck({x['baseline'] for x in records}=={'E0','E1'},'no wholesale evidence inflation')
+    ck({i for r in records for i in r['reviewed']}=={x['id'] for x in claims if x['level']=='E3'},'every reviewed claim mapped to field')
+    for x in new:
+        n=x['champion'];key=x['id']
+        for side in ('own','ally','enemy'):
+            ctx={'n':n if side=='own' else 'Garen','allyNames':[n] if side=='ally' else [],'enemyNames':[n] if side=='enemy' else []}
+            rows=p.evaluate('c=>reviewedFieldNotes1c(c)',ctx)
+            ck(len(rows)==1 and rows[0]['id']==key and rows[0]['side']==side and rows[0]['text']==x['decisionAdvice'][side],key+' '+side+' applicability')
+            ck(rows[0]['rankEffect']=='none' and rows[0]['readiness']=='unknown' and rows[0]['sourceUrl']==x['source']['url'],key+' '+side+' scope')
+        ck(p.evaluate("n=>reviewedFieldNotes1c({n:'Garen',allyNames:[n,n],enemyNames:[n]}).length",n)==0,key+' ambiguous identity abstains')
+    ck(p.evaluate("reviewedFieldNotes1c({n:'Unknown',allyNames:['Braum'],enemyNames:[]}).length")==0,'unknown own abstains')
+    ck(p.evaluate("reviewedFieldNotes1c({n:'Garen',allyNames:[],enemyNames:[]}).length")==0,'no unrelated notes')
+    fixtures=[('Galio',2,{3:"Kog'Maw",4:'Braum'},{1:'Rammus',2:'Brand'}),('Draven',3,{4:'Pyke'},{2:'Twisted Fate',3:'Varus'}),('Ornn',0,{1:'Lillia'},{2:'Akali'}),('Akali',2,{}, {})]
+    for side in ('B','R'):
+        other='R' if side=='B' else 'B'
+        for n,r,allies,enemies in fixtures:
+            picks={side+str(r+1):{'n':n,'r':r}}
+            picks.update({side+str(i+1):{'n':x,'r':i} for i,x in allies.items()})
+            picks.update({other+str(i+1):{'n':x,'r':i} for i,x in enemies.items()})
+            state={'mode':'quick','side':side,'role':r,'depth':0,'picks':picks}
+            result=p.evaluate("""x=>{S=validateState({...cp(DEFAULT),...x});reindex();if(JSON.stringify(S.picks)!==JSON.stringify(x.picks))throw Error('fixture not retained');const d=stratDecision108();return {rows:reviewedFieldNotes1c(d.c),brief:stratBrief()}}""",state)
+            expected={x['id'] for x in new if x['champion'] in [n,*allies.values(),*enemies.values()]}
+            ck({x['id'] for x in result['rows']}==expected,side+' '+n+' exact known scope')
+            ck(all(x['text'] in result['brief'] and x['sourceUrl'] in result['brief'] for x in result['rows']),side+' '+n+' briefing parity')
+            texts=[]
+            for tab in ('draft','build','play'):
+                p.evaluate('(t)=>{S.tab=t;render()}',tab)
+                el=p.locator('[data-reviewed-field1c]')
+                ck(el.count()==1,side+' '+n+' '+tab+' one advice panel')
+                texts.append(el.text_content())
+            ck(texts[0]==texts[1]==texts[2],side+' '+n+' shared advice')
+    ck(not errors,'no page errors');ck(not requests,'offline');b.close()
+fields={}
+for r in records:
+    d=fields.setdefault(r['field'],collections.Counter())
+    d['cells']+=1;d[r['baseline']]+=1;d['withScopedReview']+=bool(r['reviewed']);d['noBaselineOrReview']+=r['baseline']=='E0' and not r['reviewed']
+report={'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'scope':'Baseline cell completeness and scoped source reviews are separate. Review of one mechanic is not complete field verification or empirical validation.','checks':len(checks),'passed':checks,'champions':143,'cells':len(records),'claims':len(claims),'sourceReviewedClaims':sum(x['level']=='E3' for x in claims),'sourceReviewedChampions':len({x['champion'] for x in claims if x['level']=='E3'}),'cellsWithScopedReview':sum(bool(r['reviewed']) for r in records),'remainingNoBaselineOrReview':sum(r['baseline']=='E0' and not r['reviewed'] for r in records),'fields':fields,'records':records,'pageErrors':errors,'httpRequests':requests}
+Path('/tmp/roster-completion.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps({k:v for k,v in report.items() if k not in ('records','passed')},ensure_ascii=False))

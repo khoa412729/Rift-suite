@@ -920,6 +920,282 @@
         "scope": "self",
         "ability": "Mark of the Kindred"
       }
+    },
+    {
+      "id": "review-73g-galio-field-durability",
+      "champion": "Galio",
+      "field": "durability",
+      "statement": "Shield of Durand grants a magic shield and reduces magic and physical damage while charging; Hero's Entrance grants a magic shield to allies near the target.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence batch A; source-scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/galio",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide, ability description reviewed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; qualitative mechanism only, no numeric calibration or native execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Actual cooldown, positioning, resource, gold, items and outcome unknown; no guaranteed interaction or matchup superiority.",
+      "decisionAdvice": {
+        "own": "Giữ Shield of Durand cho burst phép hoặc taunt phản mở; R cần mục tiêu đồng minh và vị trí đáp phù hợp.",
+        "ally": "Phối hợp Hero's Entrance nếu Galio có thể tới kịp; không lao vào chỉ vì có R.",
+        "enemy": "Kiểm tra khiên phép, taunt và vị trí đáp; khiên phép không chặn mọi sát thương."
+      }
+    },
+    {
+      "id": "review-73g-braum-field-crowdcontrol",
+      "champion": "Braum",
+      "field": "crowdControl",
+      "statement": "Stand Behind Me moves Braum to an ally and grants both defenses; Glacial Fissure knocks enemies up and leaves a slowing zone.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence batch A; source-scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/braum",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide, ability description reviewed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; qualitative mechanism only, no numeric calibration or native execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Actual cooldown, positioning, resource, gold, items and outcome unknown; no guaranteed interaction or matchup superiority.",
+      "decisionAdvice": {
+        "own": "Giữ Stand Behind Me và Glacial Fissure để bảo kê khi diver thực sự vào tầm; R không mặc định chặn mọi cú lao.",
+        "ally": "Giữ khoảng cách cho Braum có thể tiếp cận và phản mở; phối hợp đánh mục tiêu có dấu.",
+        "enemy": "Tách góc tiếp cận để không cùng bị Glacial Fissure; không xem mọi kỹ năng dive là projectile bị Unbreakable chặn."
+      }
+    },
+    {
+      "id": "review-73g-kogmaw-field-damage",
+      "champion": "Kog'Maw",
+      "field": "damage",
+      "statement": "Bio-Arcane Barrage temporarily adds attack range and maximum-health magic damage to attacks; Caustic Spittle reduces armor and magic resistance.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence batch A; source-scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/kogmaw",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide, ability description reviewed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; qualitative mechanism only, no numeric calibration or native execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Actual cooldown, positioning, resource, gold, items and outcome unknown; no guaranteed interaction or matchup superiority.",
+      "decisionAdvice": {
+        "own": "Giữ Bio-Arcane Barrage cho cửa sổ đánh an toàn; sát thương theo máu không bảo đảm xuyên né/chặn đòn, kiểm tra Rammus.",
+        "ally": "Tạo khoảng trống cho Bio-Arcane Barrage; không ép carry đứng bắn khi chưa xử lý công cụ khóa hoặc từ chối auto.",
+        "enemy": "Cắt cửa sổ Bio-Arcane Barrage bằng khoảng cách và công cụ hợp lệ; không mặc định tank luôn thắng hoặc thua."
+      }
+    },
+    {
+      "id": "review-73g-rammus-field-durability",
+      "champion": "Rammus",
+      "field": "durability",
+      "statement": "Defensive Ball Curl grants armor and magic resistance and retaliates against basic attacks; Powerball cancels the defensive stance.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence batch A; source-scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/rammus",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide, ability description reviewed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; qualitative mechanism only, no numeric calibration or native execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Actual cooldown, positioning, resource, gold, items and outcome unknown; no guaranteed interaction or matchup superiority.",
+      "decisionAdvice": {
+        "own": "Giữ Defensive Ball Curl cho cửa sổ bị đánh thường; Powerball kết thúc trạng thái này, giáp không miễn sát thương chuẩn.",
+        "ally": "Phối hợp khi Rammus có góc giữ mục tiêu; không ép đồng thời giữ Ball Curl và Powerball.",
+        "enemy": "Nếu Ball Curl còn hiệu lực, cân nhắc đổi mục tiêu hoặc giữ DPS cho cửa sổ sau; đánh giá cả MR và sát thương chuẩn."
+      }
+    },
+    {
+      "id": "review-73g-brand-field-damage",
+      "champion": "Brand",
+      "field": "damage",
+      "statement": "Blaze applies maximum-health magic damage over time, with delayed area detonation after three applications to a champion or large monster.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence batch A; source-scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/brand",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide, ability description reviewed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; qualitative mechanism only, no numeric calibration or native execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Actual cooldown, positioning, resource, gold, items and outcome unknown; no guaranteed interaction or matchup superiority.",
+      "decisionAdvice": {
+        "own": "Tích Blaze vào mục tiêu tiếp cận an toàn; tận dụng cụm địch nếu có setup.",
+        "ally": "Tạo góc tích Blaze; không gom đội mình vào góc nguy hiểm.",
+        "enemy": "Tách khỏi mục tiêu có nguy cơ kích nổ Blaze; cân nhắc lùi khỏi vùng lan."
+      }
+    },
+    {
+      "id": "review-73g-varus-field-damage",
+      "champion": "Varus",
+      "field": "damage",
+      "statement": "Blighted Quiver applies Blight through attacks; other abilities consume stacks for maximum-health magic damage.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence batch A; source-scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/varus",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide, ability description reviewed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; qualitative mechanism only, no numeric calibration or native execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Actual cooldown, positioning, resource, gold, items and outcome unknown; no guaranteed interaction or matchup superiority.",
+      "decisionAdvice": {
+        "own": "Kiểm tra cộng dồn Blight và góc kích nổ; sát thương theo máu vẫn cần uptime.",
+        "ally": "Tạo cửa sổ tích và kích nổ Blight; không mặc định mọi build cùng nhịp đánh.",
+        "enemy": "Khi có Blight, tránh để Varus kích nổ nhiều cộng dồn miễn phí; không suy ra sát thương thực tế."
+      }
+    },
+    {
+      "id": "review-73g-lillia-field-damage",
+      "champion": "Lillia",
+      "field": "damage",
+      "statement": "Dream-Laden Bough deals maximum-health magic damage over time on ability hits; Blooming Blows grants movement speed on hits.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence batch A; source-scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/lillia",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide, ability description reviewed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; qualitative mechanism only, no numeric calibration or native execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Actual cooldown, positioning, resource, gold, items and outcome unknown; no guaranteed interaction or matchup superiority.",
+      "decisionAdvice": {
+        "own": "Đánh theo nhịp kỹ năng trúng, giữ khoảng cách; không giả định đã tích tốc chạy.",
+        "ally": "Giữ góc cho Lillia tiếp tục chạm kỹ năng rồi rút; không ép đứng yên đối đầu frontline.",
+        "enemy": "Hạn chế để Lillia liên tục chạm kỹ năng; không coi sát thương theo máu là sát thương chuẩn."
+      }
+    },
+    {
+      "id": "review-73g-ornn-field-economy",
+      "champion": "Ornn",
+      "field": "economy",
+      "statement": "Living Forge permits Ornn to craft items away from base; ally crafting becomes available through the passive after a level prerequisite.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence batch A; source-scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/ornn",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide, ability description reviewed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; qualitative mechanism only, no numeric calibration or native execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Actual cooldown, positioning, resource, gold, items and outcome unknown; no guaranteed interaction or matchup superiority.",
+      "decisionAdvice": {
+        "own": "Kiểm tra quyền chế tạo và vàng trước objective; mua ngoài căn cứ nếu an toàn, không suy ra đã hoàn thành trang bị.",
+        "ally": "Kiểm tra điều kiện Living Forge trước khi mua ngoài căn cứ; vẫn cần vàng và thời gian an toàn.",
+        "enemy": "Không mặc định Ornn phải biến về để mua; đọc trang bị thực tế."
+      }
+    },
+    {
+      "id": "review-73g-draven-field-economy",
+      "champion": "Draven",
+      "field": "economy",
+      "statement": "Adoration accumulates from unit kills and axe catches, converts to bonus gold on champion kills, and is partly lost on death.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence batch A; source-scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/draven",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide, ability description reviewed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; qualitative mechanism only, no numeric calibration or native execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Actual cooldown, positioning, resource, gold, items and outcome unknown; no guaranteed interaction or matchup superiority.",
+      "decisionAdvice": {
+        "own": "Bảo toàn mạng và điểm rơi rìu; chỉ tìm cash-in khi có setup và đường thoát.",
+        "ally": "Tạo pha kết liễu có lợi nếu an toàn; không đổi mạng hay bỏ objective chỉ để cash-in.",
+        "enemy": "Không cho Draven cash-in miễn phí; kiểm tra trang bị thực tế, không suy đoán Adoration."
+      }
+    },
+    {
+      "id": "review-73g-twisted-fate-field-economy",
+      "champion": "Twisted Fate",
+      "field": "economy",
+      "statement": "Loaded Dice awards extra gold for unit kills; active Stacked Deck can also roll Loaded Dice on champion attacks.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence batch A; source-scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/twisted-fate",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide, ability description reviewed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; qualitative mechanism only, no numeric calibration or native execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Actual cooldown, positioning, resource, gold, items and outcome unknown; no guaranteed interaction or matchup superiority.",
+      "decisionAdvice": {
+        "own": "Ưu tiên last hit và nhịp wave; không suy ra đã hơn vàng từ nội tại hay ép roam khi wave chưa xử lý.",
+        "ally": "Hỗ trợ xử lý wave trước roam; đánh giá trang bị thực tế thay vì giả định lợi thế vàng.",
+        "enemy": "Đọc wave và trang bị; không mặc định hơn hoặc thua vàng vì Loaded Dice."
+      }
+    },
+    {
+      "id": "review-73g-pyke-field-economy",
+      "champion": "Pyke",
+      "field": "economy",
+      "statement": "Death from Below executes champions below a health threshold, can recast after execution and grants conditional bonus gold.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence batch A; source-scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/pyke",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide, ability description reviewed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; qualitative mechanism only, no numeric calibration or native execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Actual cooldown, positioning, resource, gold, items and outcome unknown; no guaranteed interaction or matchup superiority.",
+      "decisionAdvice": {
+        "own": "Kiểm tra ngưỡng kết liễu và đường thoát trước R; không ép lao vào vì vàng hoặc reset dự kiến.",
+        "ally": "Tạo setup kết liễu an toàn; không bỏ cơ hội chắc chắn chỉ để chia vàng.",
+        "enemy": "Giữ đường thoát khỏi vùng Death from Below khi thấp máu; không giả định Pyke có reset hay vàng thưởng."
+      }
+    },
+    {
+      "id": "review-73g-akali-field-resource",
+      "champion": "Akali",
+      "field": "resource",
+      "statement": "Akali uses energy for abilities; Twilight Shroud provides additional energy and conditional concealment and movement speed.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence batch A; source-scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/akali",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide, ability description reviewed 2026-11-30"
+      },
+      "reviewMethod": "Read patch-labelled ability description; qualitative mechanism only, no numeric calibration or native execution",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Actual cooldown, positioning, resource, gold, items and outcome unknown; no guaranteed interaction or matchup superiority.",
+      "decisionAdvice": {
+        "own": "Kiểm tra năng lượng trước combo; giữ Twilight Shroud cho tái định vị, không coi khói là bất tử.",
+        "ally": "Kiểm tra năng lượng và vị trí trước khi nối engage; không giả định có thể dùng đủ combo.",
+        "enemy": "Nếu Twilight Shroud hoặc năng lượng đã tiêu, đánh giá cửa sổ an toàn; không mặc định hết năng lượng là không còn kỹ năng."
+      }
     }
   ]
 }

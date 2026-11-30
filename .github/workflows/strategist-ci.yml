@@ -110,6 +110,11 @@ jobs:
           set -o pipefail
           git show 3284e2b83fb94379a9e70bd99706c738ebf83371:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-synthesis.html
           python v1c/qa_synthesis.py /tmp/v1c-pre-synthesis.html Rift_Strategist_v1c_internal.html | tee /tmp/synthesis.json
+      - name: Champion intelligence coverage and reviewed advice
+        if: success() || failure()
+        run: |
+          git show 9ecae90d4ae8150eaf7d1c31b3bb544ff48dd8db:v1c/research/claims.json > /tmp/roster-prior-claims.json
+          python v1c/qa_roster_completion.py Rift_Strategist_v1c_internal.html /tmp/roster-prior-claims.json
       - name: Independent editorial decision quality audit (report, not release acceptance)
         if: success() || failure()
         run: |
@@ -160,6 +165,7 @@ jobs:
             /tmp/survival-windows.json
             /tmp/power-windows.json
             /tmp/synthesis.json
+            /tmp/roster-completion.json
             /tmp/decision-quality.json
             /tmp/decision-quality-holdout.json
             /tmp/historical-reconciliation.json

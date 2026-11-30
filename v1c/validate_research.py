@@ -44,7 +44,11 @@ def validate(o,r,c):
             require(x['patchScope']=='7.3g' and txt(x.get('reviewMethod')) and txt(x.get('reviewer')),'E3/E4 needs patch-specific review method and reviewer')
         if x['level']=='E4':
             require(type(x.get('sampleSize')) is int and x['sampleSize']>0 and txt(x.get('protocol')) and txt(x.get('limitations')),'E4 needs sample, protocol and limitations')
-        require(set(x)<= {'id','champion','field','statement','level','patchScope','origin','reviewedOn','source','reviewMethod','reviewer','sampleSize','protocol','limitations','activation'},'unrecognized claim property (no automatic rank weight)')
+        require(set(x)<= {'id','champion','field','statement','level','patchScope','origin','reviewedOn','source','reviewMethod','reviewer','sampleSize','protocol','limitations','activation','decisionAdvice'},'unrecognized claim property (no automatic rank weight)')
+        if 'decisionAdvice' in x:
+            a=x['decisionAdvice']
+            require(x['level']=='E3' and x['patchScope']=='7.3g' and 'activation' not in x and txt(x.get('limitations')),'field advice needs reviewed non-active claim and limits')
+            require(isinstance(a,dict) and set(a)=={'own','ally','enemy'} and all(txt(v) for v in a.values()),'field advice needs three explicit contexts')
         if 'activation' in x:
             a=x['activation']
             require(isinstance(a,dict) and set(a) in ({'kind','scope'},{'kind','scope','ability'}),'invalid typed activation')

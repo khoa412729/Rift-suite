@@ -5,3 +5,7 @@ Verified reference: checkpoint 21 50339bcad58b5a467d7fbc970b200b7ad58f981e, run 
 Extend both existing benchmark reports with the exact candidate reasons, profiles, raw-score components, unweighted fit groups, coverage and top dangers. Independently reconcile sums in Python and report the signed delta-of-deltas for each raw score component and weighted fit group; meta contribution is isolated. At 0 and 30 meta weight, both sides; all 14 rank cases, 56 candidate comparisons. Invalid traces fail the report, real editorial failures stay report-only. Preserve both fixture hashes and original expectations. Add early static admission preflight on the frozen role catalog, duplicates, occupied slots and case IDs; actual browser validation remains mandatory. Precommit independent RAW+EXTRA catalog check of all 42 cases had no violations. CI still pending. No release promotion.
 
 Next decision: use signed score attribution and controlled single-factor cases to distinguish unsupported context response from legitimate counter tradeoffs. Do not calibrate on the three failed comparisons or claim empirical win-rate evidence. Review remaining display caps separately.
+
+## Verified outcome
+
+Run 46395002165 SUCCESS, artifact 15366095333; candidate HTML unchanged from checkpoint 21. Exact zero-meta signed differences: H02 counter -4; H04 all groups unchanged; H05 counter -7 and composition -4.12. No residual. H05 cannot be treated as an isolated anti-tank hypothesis because Rammus is an attack counter. Preserve all 42 expectations. No scoring change.

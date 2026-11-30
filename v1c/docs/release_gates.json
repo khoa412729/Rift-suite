@@ -72,10 +72,10 @@
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "50339bcad58b5a467d7fbc970b200b7ad58f981e",
+    "commit": "9ecae90d4ae8150eaf7d1c31b3bb544ff48dd8db",
     "artifactSha256": "eb2023b8848d8dff1f30ed9e7484561f5bf237ef3ed00c5229666d8e84bd0b37",
-    "actionsRun": 46393906365,
-    "actionsArtifactId": 15364184084,
+    "actionsRun": 46395002165,
+    "actionsArtifactId": 15366095333,
     "ciStatus": "PASS",
     "verified": {
       "boundaryControls": 9,
@@ -132,7 +132,7 @@
       "teamAssignmentCases": 20,
       "teamAssignmentAssertions": 82
     },
-    "scope": "Checkpoint 21 full CI PASS. 24 original editorial hypotheses PASS, holdout 15 PASS / 3 FAIL; no scoring change. Frozen comparators remain historical.",
+    "scope": "Checkpoint 22 full workflow success; exact artifact unchanged from checkpoint 21; 42 editorial cases, 56 rank traces, 39/42 editorial hypotheses. Historical comparators frozen.",
     "historicalLifecycleComparator": {
       "assertions": 104,
       "artifactSha256": "3b8a150491c5f84a147d312898c28d2f82d966bd4e3d23a205eb654752a4f917",
@@ -264,7 +264,45 @@
     ]
   },
   "rankScoringAudit": {
-    "status": "TRACE_PENDING",
-    "scope": "Exact raw score and group contribution delta decomposition across all 14 rank hypotheses, both sides and meta weights. No scoring changes; fixture preflight on 42 cases."
+    "status": "VERIFIED_DIAGNOSTIC",
+    "scope": "Exact raw score and group contribution delta decomposition across all 14 rank hypotheses, both sides and meta weights. No scoring changes; fixture preflight on 42 cases.",
+    "actionsRun": 46395002165,
+    "artifactId": 15366095333,
+    "zeroMeta": {
+      "H02": {
+        "counter": -4,
+        "total": -4
+      },
+      "H04": {
+        "total": 0
+      },
+      "H05": {
+        "counter": -7,
+        "composition": -4.12,
+        "total": -11.12
+      }
+    },
+    "remaining": "H02/H04 lack appropriate context response; H05 confounded by Rammus attack counter and composition. No scoring modification justified by these observations alone."
+  },
+  "workstreams": {
+    "championIntelligence": {
+      "status": "IN_PROGRESS",
+      "baselineCells": 2288,
+      "baselineMissing": 786,
+      "sourceReviewBatch": 12,
+      "scope": "12 new scoped E3 source-description claims with separate E2 conditional notes; full runtime QA pending, no wholesale field promotion."
+    },
+    "interactionIntelligence": {
+      "status": "OPEN"
+    },
+    "strategicDecision": {
+      "status": "OPEN"
+    },
+    "systemConsolidation": {
+      "status": "OPEN"
+    },
+    "releaseQualification": {
+      "status": "BLOCKED_PHYSICAL_DEVICES_AND_OTHER_GATES"
+    }
   }
 }
