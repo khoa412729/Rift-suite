@@ -7,9 +7,10 @@ f=Path(sys.argv[1]);prior=Path(sys.argv[2]);prior_claims=json.loads(prior.read_t
 claims=json.loads((root/'research/claims.json').read_text())['claims']
 new=[x for x in claims if x.get('decisionAdvice')]
 assert claims[:len(prior_claims)]==prior_claims,'historical claims mutated'
-assert len(new)==72 and len({x['champion'] for x in new})==72
+assert len(new)==115 and len({x['champion'] for x in new})==115
 batch=claims[len(prior_claims):]
-assert len(prior_claims)==82 and len(batch)==36 and all(x.get('decisionAdvice') for x in batch),'batch C admission'
+assert len(prior_claims)==118 and len(batch)==43 and all(x.get('decisionAdvice') for x in batch),'batch D admission'
+assert not any(x['champion']=='Olaf' for x in new),'neutral own fixture must not have field advice'
 checks=[];errors=[];requests=[]
 def ck(ok,label):
     assert ok,label
@@ -23,16 +24,17 @@ with sync_playwright() as w:
     ck(len(records)==143*16 and len({(r['champion'],r['field']) for r in records})==len(records),'full matrix uniqueness')
     ck({x['baseline'] for x in records}=={'E0','E1'},'no wholesale evidence inflation')
     ck({i for r in records for i in r['reviewed']}=={x['id'] for x in claims if x['level']=='E3'},'every reviewed claim mapped to field')
+    ck(len({r['champion'] for r in records if r['reviewed']})==143,'every champion has at least one scoped source review')
     for x in new:
         n=x['champion'];key=x['id']
         for side in ('own','ally','enemy'):
-            ctx={'n':n if side=='own' else 'Garen','allyNames':[n] if side=='ally' else [],'enemyNames':[n] if side=='enemy' else []}
+            ctx={'n':n if side=='own' else 'Olaf','allyNames':[n] if side=='ally' else [],'enemyNames':[n] if side=='enemy' else []}
             rows=p.evaluate('c=>reviewedFieldNotes1c(c)',ctx)
             ck(len(rows)==1 and rows[0]['id']==key and rows[0]['side']==side and rows[0]['text']==x['decisionAdvice'][side],key+' '+side+' applicability')
             ck(rows[0]['rankEffect']=='none' and rows[0]['readiness']=='unknown' and rows[0]['sourceUrl']==x['source']['url'],key+' '+side+' scope')
-        ck(p.evaluate("n=>reviewedFieldNotes1c({n:'Garen',allyNames:[n,n],enemyNames:[n]}).length",n)==0,key+' ambiguous identity abstains')
+        ck(p.evaluate("n=>reviewedFieldNotes1c({n:'Olaf',allyNames:[n,n],enemyNames:[n]}).length",n)==0,key+' ambiguous identity abstains')
     ck(p.evaluate("reviewedFieldNotes1c({n:'Unknown',allyNames:['Braum'],enemyNames:[]}).length")==0,'unknown own abstains')
-    ck(p.evaluate("reviewedFieldNotes1c({n:'Garen',allyNames:[],enemyNames:[]}).length")==0,'no unrelated notes')
+    ck(p.evaluate("reviewedFieldNotes1c({n:'Olaf',allyNames:[],enemyNames:[]}).length")==0,'no unrelated notes')
     fixtures=[('Galio',2,{3:"Kog'Maw",4:'Braum'},{1:'Rammus',2:'Brand'}),('Draven',3,{4:'Pyke'},{2:'Twisted Fate',3:'Varus'}),('Ornn',0,{1:'Lillia'},{2:'Akali'}),('Akali',2,{}, {})]
     for side in ('B','R'):
         other='R' if side=='B' else 'B'

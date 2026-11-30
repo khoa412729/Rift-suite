@@ -27,7 +27,7 @@
     {
       "id": "evidence",
       "status": "PARTIAL",
-      "evidence": "17 inherited E1 and 29 source-reviewed E3 ability records retained. No new ability claims in checkpoint 12; no native execution or full roster review. Run 46361759410 passed. Batch A run 46396938698: 41 scoped E3 claims across 40 champions, 139 controls PASS; 782 cells lack baseline and scoped review. Batch B adds 24 claims pending CI; no field-wide promotion. Batch B run 46400175416: 65 scoped E3 claims across 64 champions; 547 controls PASS; 772 cells lack baseline and scoped review. Batch C adds 36 claims pending CI; no field-wide promotion."
+      "evidence": "17 inherited E1 and 29 source-reviewed E3 ability records retained. No new ability claims in checkpoint 12; no native execution or full roster review. Run 46361759410 passed. Batch A run 46396938698: 41 scoped E3 claims across 40 champions, 139 controls PASS; 782 cells lack baseline and scoped review. Batch B adds 24 claims pending CI; no field-wide promotion. Batch B run 46400175416: 65 scoped E3 claims across 64 champions; 547 controls PASS; 772 cells lack baseline and scoped review. Batch C adds 36 claims pending CI; no field-wide promotion. Batch C 46402567890 failed the roster QA fixture, other steps passed; fixed neutral fixture in D. Batch D adds 43 scoped claims, candidate covers all 143 champions at least once, pending CI. No field-wide promotion."
     },
     {
       "id": "interaction-intelligence",
@@ -302,14 +302,20 @@
         "remainingNoBaselineOrReview": 772,
         "checks": 547
       },
-      "pending": {
+      "priorFailed": {
         "batch": "C",
-        "newClaims": 36,
-        "expectedReviewedClaims": 101,
-        "expectedReviewedChampions": 100,
-        "expectedScopedCells": 100,
-        "expectedRemainingNoBaselineOrReview": 762,
-        "scope": "36 new source-description claims in nine fields; cumulative selected champion cases, existing guidance and protected scoring; CI pending."
+        "commit": "dfeb24d0aa62e430da1cfa16cf6a611f9943eed5",
+        "run": 46402567890,
+        "reason": "Galio ally fixture expected one row while own Garen gained its own field advice; all other steps passed; corrected neutral fixture to Olaf with explicit admission assertion. Original failure retained."
+      },
+      "pending": {
+        "batch": "D",
+        "newClaims": 43,
+        "expectedReviewedClaims": 144,
+        "expectedReviewedChampions": 143,
+        "expectedScopedCells": 143,
+        "expectedRemainingNoBaselineOrReview": 749,
+        "scope": "Completes first scoped description pass of roster, cumulative contextual and selected view QA; no entire-field or empirical certification; full CI pending."
       }
     },
     "interactionIntelligence": {
