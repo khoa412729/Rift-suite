@@ -1,5 +1,6 @@
 from pathlib import Path
 import hashlib,json
+from qa_delivery import delivery_audit
 from playwright.sync_api import sync_playwright
 P=Path(__file__).resolve().parents[1];H=P/'Rift_Laboratory_v1_1_preview.html';Q=P/'qa/v11';checks=[];errors=[]
 def ck(v,n):
@@ -86,6 +87,7 @@ for(const [n,actions] of [['Brand',[[0,'Q'],[2,'W'],[4,'E']]],['Darius',[[0,'Q-o
  # Preflight is independent of execution and validates each build with the real initialization path.
  p.evaluate("rwDraft={...rwDraft,n:'Lux',level:15,seconds:10,mode:'script',dynamic:true,text:'0 Q 1',attackMode:'automatic',manualAAText:'',allowBaseline:false,hp:100000,budget:10000,itemsA:[],itemsB:['Long Sword'],runesA:[],runesB:[],compare:true,defEnabled:false,advancedOverlay:false};rwGo('combat')")
  before=p.evaluate('JSON.stringify(rwDraft)');report=p.evaluate('JSON.stringify(rwReport)');p.locator('[data-rw-act=experience-preflight]').click()
+ ck(p.evaluate('rwDraft.seconds===10'),'rerender does not apply detached numeric input to new session')
  ck(p.evaluate("rwPreflight.rows.length===2&&rwPreflight.rows.every(x=>x.state?.status==='initial-state'&&x.state.scheduledActions>0)") and p.get_by_text('Build A · initialized',exact=True).count()==1 and p.get_by_text('Build B · initialized',exact=True).count()==1,'preflight initializes both builds through engine')
  ck(p.evaluate('JSON.stringify(rwDraft)')==before and p.evaluate('JSON.stringify(rwReport)')==report and p.evaluate('rwDraft.allowBaseline') is False,'preflight preserves draft, consent and prior report')
  p.locator('[data-rw=seconds]').fill('9');ck('stale' in p.locator('#rw-preflight-content').inner_text(),'preflight stale after scenario edit')
@@ -100,5 +102,5 @@ for(const [n,actions] of [['Brand',[[0,'Q'],[2,'W'],[4,'E']]],['Darius',[[0,'Q-o
  p.locator('#rw-variant-time').fill('4');p.locator('#rw-variant-rank').fill('2');p.evaluate('rwRender()');ck(p.locator('#rw-variant-time').input_value()=='4' and p.locator('#rw-variant-rank').input_value()=='2','unsaved palette inputs survive rerender')
  p.locator('[data-rw=seconds]').fill('3');ck(p.locator('#rw-variant-time').get_attribute('max')=='3','palette time bound follows duration')
  p.locator('[data-rw-act=run]').click();ck(p.evaluate('rwCurrent()&&rwReport.A.result?.status===\'partial\''),'uncommitted palette input does not block valid experiment')
- ck(p.evaluate('''()=>{let m=ResearchAPI.metrics({result:{status:'partial'}});return Object.values(m).every(x=>x===null)}'''),'unknown metrics serialize explicitly as null');ck(not errors,'no uncaught browser errors');p.screenshot(path=str(Q/'finalization_keyboard.png'));b.close()
-(Q/'finalization.json').write_text(json.dumps({'status':'PASS','checks':checks,'assertions':len(checks),'html_sha256':hashlib.sha256(H.read_bytes()).hexdigest()},indent=2));print(len(checks),'PASS')
+ ck(p.evaluate('''()=>{let m=ResearchAPI.metrics({result:{status:'partial'}});return Object.values(m).every(x=>x===null)}'''),'unknown metrics serialize explicitly as null');ck(not errors,'no uncaught browser errors');p.screenshot(path=str(Q/'finalization_keyboard.png'));delivery=delivery_audit(b,H,ck);b.close()
+(Q/'finalization.json').write_text(json.dumps({'status':'PASS','checks':checks,'assertions':len(checks),'delivery_audit':delivery,'html_sha256':hashlib.sha256(H.read_bytes()).hexdigest()},indent=2));print(len(checks),'PASS')
