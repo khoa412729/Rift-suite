@@ -88,6 +88,11 @@
         {
           "file": "knowledge/contract.json",
           "check": "Draft typed claim contract, reference-only ledger, scope comparison, 13 new tests; CI pending. Full entity schemas and compatibility deferred."
+        },
+        {
+          "run_id": 46438380499,
+          "commit": "087c5d00f2d2f1e0520ff47d75af928dabfbfe51",
+          "check": "20 tests ran; 1 error, invalid patch due to overescaped pattern; corrected next batch."
         }
       ]
     },
@@ -102,10 +107,10 @@
       "evidence": [
         {
           "file": "sources/rights_review.json",
-          "check": "11 preliminary reviews; 7 pending; unresolved not cleared."
+          "check": "18/18 preliminary dispositions recorded; no blanket ingestion clearance; field-level provenance and rights remain unresolved."
         }
       ],
-      "blocker": "7 remaining preliminary reviews and field-level permissions still unresolved."
+      "blocker": "Source-specific access/rights and field-level upstream assessment not complete."
     },
     {
       "id": "RC-007",

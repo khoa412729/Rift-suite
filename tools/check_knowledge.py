@@ -35,7 +35,7 @@ def validate(record, registry, synthetic=False):
     require(re.fullmatch(r"[a-z_]+:[a-z0-9_-]+", record["entity_id"]) and record["entity_id"].split(":")[0] == record["domain"], "entity/domain mismatch")
     require(record["evidence_kind"] in MAPPING and record["verification_status"] in MAPPING[record["evidence_kind"]], "unsupported evidence promotion")
     require(valid_date(record["retrieved_at"]), "invalid retrieval date")
-    require(record["patch"] == "unknown" or re.fullmatch(r"[0-9]+\\.[0-9]+[a-z]?", record["patch"]), "invalid patch")
+    require(record["patch"] == "unknown" or re.fullmatch(r"[0-9]+[.][0-9]+[a-z]?", record["patch"]), "invalid patch")
     require(record["value"] is None if record["verification_status"] == "unknown" else record["value"] is not None, "unknown/value mismatch")
     require(record["evidence_kind"] == "synthetic" if synthetic else record["evidence_kind"] != "synthetic", "synthetic boundary")
     require(record["source_id"] in registry, "unknown source")

@@ -65,3 +65,10 @@ class KnowledgeTests(unittest.TestCase):
     def test_upstream_mismatch(self):
         with self.assertRaises(ValueError):
             validate(self.change(upstream_identity="other"), self.registry)
+
+    def test_patch_pattern(self):
+        for patch in ("7.3g", "7.3", "7.4", "unknown"):
+            validate(self.change(patch=patch), self.registry)
+        for patch in ("7x3g", "7.3gg", "7", "7.3.1"):
+            with self.assertRaises(ValueError):
+                validate(self.change(patch=patch), self.registry)

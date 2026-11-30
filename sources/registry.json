@@ -52,8 +52,9 @@
       "limitations": "CN scope only; endpoint not directly tested in this checkpoint.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "pending",
-      "access_review": "pending"
+      "rights_review": "unresolved",
+      "access_review": "public_documentation_found",
+      "review_ref": "sources/rights_review.json"
     },
     {
       "id": "client_observations",
@@ -65,8 +66,9 @@
       "limitations": "Requires patch, region, mode, setup, raw evidence and reproduction; no observations imported.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "pending",
-      "access_review": "pending"
+      "rights_review": "conditional",
+      "access_review": "case_by_case_no_endpoint",
+      "review_ref": "sources/rights_review.json"
     },
     {
       "id": "liquipedia_wr",
@@ -148,8 +150,9 @@
       "limitations": "Confirm changes against publisher notes; not independent corroboration.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "pending",
-      "access_review": "pending"
+      "rights_review": "unresolved",
+      "access_review": "public_documentation_found",
+      "review_ref": "sources/rights_review.json"
     },
     {
       "id": "wrpocket",
@@ -175,8 +178,9 @@
       "limitations": "Model assumptions are not client evidence.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "pending",
-      "access_review": "pending"
+      "rights_review": "unresolved",
+      "access_review": "public_documentation_found",
+      "review_ref": "sources/rights_review.json"
     },
     {
       "id": "hub_game",
@@ -188,8 +192,9 @@
       "limitations": "Distinguish transcriptions and CN aggregates; check dates.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "pending",
-      "access_review": "pending"
+      "rights_review": "restricted",
+      "access_review": "public_documentation_found",
+      "review_ref": "sources/rights_review.json"
     },
     {
       "id": "timlindeijer",
@@ -229,8 +234,9 @@
       "limitations": "Not independent of Tencent; do not extrapolate globally.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "pending",
-      "access_review": "pending"
+      "rights_review": "restricted",
+      "access_review": "public_documentation_found",
+      "review_ref": "sources/rights_review.json"
     },
     {
       "id": "wildriftmeta",
@@ -256,8 +262,9 @@
       "limitations": "Use as discovery or reviewable observations, not automatic truth; only authorized public materials.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "pending",
-      "access_review": "pending"
+      "rights_review": "conditional",
+      "access_review": "case_by_case_no_endpoint",
+      "review_ref": "sources/rights_review.json"
     },
     {
       "id": "leagueoflegends_wiki",
