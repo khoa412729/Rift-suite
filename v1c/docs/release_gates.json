@@ -12,7 +12,7 @@
     {
       "id": "protected-foundation",
       "status": "PASS",
-      "evidence": "Protected foundation verifier and runtime equality passed in run 46356606395."
+      "evidence": "Protected foundation verifier and runtime equality passed in run 46358760013."
     },
     {
       "id": "architecture",
@@ -27,22 +27,22 @@
     {
       "id": "evidence",
       "status": "PARTIAL",
-      "evidence": "17 inherited E1 and 29 reviewed E3 ability descriptions, seven progression records; CI pending. Separate Kindred abilities; no whole-field promotion or native validation."
+      "evidence": "17 inherited E1 and 29 source-reviewed E3 ability claims, including seven power records; 38 structural controls and 148 power-window assertions pass in run 46358760013. Veigar inconsistent numerical stack count omitted; no whole-field promotion, native execution or full roster review."
     },
     {
       "id": "interaction-intelligence",
       "status": "PARTIAL",
-      "evidence": "Run 46356606395: 40612 baseline pair contexts, 85 access, 103 delivery and 127 survivability assertions. Self/enemy scopes, ally Kindred bilateral protection, timing and position exceptions, bounded multi-threat ordering. No empirical efficacy or ranking weight."
+      "evidence": "Run 46358760013: 40612 baseline pair contexts, 85 access, 103 delivery, 127 survivability and 148 power-window assertions. Distinct Kindred progression and survival abilities coexist; explicit unknown progress and scoped own/ally/enemy advice. No empirical efficacy or ranking weight."
     },
     {
       "id": "decision-consistency",
       "status": "PARTIAL",
-      "evidence": "Run 46356606395: 22 context, 23 control, 85 access, 103 delivery and 127 survival controls pass; shared source-backed guidance in Draft/Build/Game Plan/export. Prior decisions preserved on named cases, broader independent efficacy benchmark open. Candidate integrates independent progression windows in Draft, Build, Game Plan and export; benchmark pending."
+      "evidence": "Run 46358760013: 22 context, 23 control, 85 access, 103 delivery, 127 survival and 148 power controls pass; shared source-backed guidance in Draft/Build/Game Plan/export. Prior decisions preserved on named cases, broader independent efficacy benchmark open."
     },
     {
       "id": "build-legality",
       "status": "PASS",
-      "evidence": "715 all-role scenarios, 456 supported role-mode scenarios, exact named-case build/order/core/mission comparisons and stress passed in run 46356606395."
+      "evidence": "715 all-role scenarios, 456 supported role-mode scenarios, exact named-case build/order/core/mission comparisons and stress passed in run 46358760013."
     },
     {
       "id": "uncertainty",
@@ -52,12 +52,12 @@
     {
       "id": "regression",
       "status": "PARTIAL",
-      "evidence": "Run 46356606395: 715 all-role scenarios, 195 ranking contexts unchanged vs v1b, 25953 ranking assertions, 85 access, 103 delivery and 127 survival assertions on current artifact. Historical 49 exact Draft/brief contexts (100 assertions) and 104 lifecycle assertions rerun against frozen verified checkpoints, not current evidence content; general UI and current mechanism/decision parity tests pass. QA112/115/116 historical contracts remain unresolved."
+      "evidence": "Run 46358760013: 715 all-role scenarios, 195 ranking contexts unchanged vs v1b, 25953 ranking assertions, 85 access, 103 delivery, 127 survival and 148 power assertions on current artifact. Historical 49 exact Draft/brief contexts (100 assertions) and 104 lifecycle assertions rerun against frozen verified checkpoints, not current evidence content; general UI and current mechanism/decision parity tests pass. QA112/115/116 historical contracts remain unresolved."
     },
     {
       "id": "stress",
       "status": "PASS",
-      "evidence": "Five seeds, 49457 assertions, zero assertion failures in run 46356606395. Diagnostics retained, including permitted manaless resource exception."
+      "evidence": "Five seeds, 49457 assertions, zero assertion failures in run 46358760013. Diagnostics retained."
     },
     {
       "id": "compatibility",
@@ -67,19 +67,19 @@
     {
       "id": "reproducibility",
       "status": "PASS",
-      "evidence": "Canonical source build byte-compared with candidate in run 46356606395."
+      "evidence": "Canonical source build byte-compared with candidate in run 46358760013."
     }
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "d8cd294453bd5d1582183029e1cfa3e99d174c8c",
-    "artifactSha256": "05792a956ec11baf41a68f38ee3e2871396177146531fa50cee2e4df462d4eac",
-    "actionsRun": 46356606395,
-    "actionsArtifactId": 15348323961,
+    "commit": "7cb586134f2053773b547ad84eebfde270b3f54e",
+    "artifactSha256": "0e73aa0c453147e5bd349004975397fb22e1db1544ebcc3ef91cc77fcc1ae1b5",
+    "actionsRun": 46358760013,
+    "actionsArtifactId": 15349776366,
     "ciStatus": "PASS",
     "verified": {
       "boundaryControls": 9,
-      "researchSchemaControls": 34,
+      "researchSchemaControls": 38,
       "decisionContextControls": 22,
       "controlWindowControls": 23,
       "registryChecks": 7293,
@@ -99,9 +99,10 @@
       "rankingDiffContexts": 0,
       "rankingChangedTop1": 0,
       "accessWindowAssertions": 85,
-      "reviewedAbilityClaims": 22,
+      "reviewedAbilityClaims": 29,
       "damageDeliveryAssertions": 103,
-      "survivalWindowAssertions": 127
+      "survivalWindowAssertions": 127,
+      "powerWindowAssertions": 148
     },
     "scope": "Current artifact tested in Chromium CI. This is not native execution, independent strategic outcome validation or release acceptance. Stress diagnostics are retained; zero assertion failures does not mean zero strategic caveats.",
     "historicalLifecycleComparator": {
