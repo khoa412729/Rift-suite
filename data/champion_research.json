@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "game": "Wild Rift",
+  "patch": "7.3g",
+  "mode": "ranked",
+  "sources": [
+    {
+      "id": "riot_jax61b",
+      "url": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-6-1b/",
+      "scope": "historical official patch"
+    },
+    {
+      "id": "wiki_shen",
+      "url": "https://wiki.leagueoflegends.com/en-us/WR%3AShen",
+      "scope": "secondary current page, patch unconfirmed"
+    },
+    {
+      "id": "wrfire_shen",
+      "url": "https://www.wildriftfire.com/guide/shen",
+      "scope": "secondary 7.3g label"
+    },
+    {
+      "id": "wiki_yi",
+      "url": "https://wiki.leagueoflegends.com/en-us/WR%3AMaster_Yi",
+      "scope": "secondary current page, patch unconfirmed"
+    },
+    {
+      "id": "wiki_nasus",
+      "url": "https://wiki.leagueoflegends.com/en-us/WR%3ANasus",
+      "scope": "secondary current page, patch unconfirmed"
+    },
+    {
+      "id": "wrfire_nasus",
+      "url": "https://www.wildriftfire.com/guide/nasus",
+      "scope": "secondary 7.3g label"
+    },
+    {
+      "id": "riot_yi",
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/master-yi/",
+      "scope": "official champion page, unversioned"
+    }
+  ],
+  "seeds": [
+    {
+      "champion": "Jax",
+      "slot": "E",
+      "tags": [
+        "attack_dodge",
+        "on_hit_dodge"
+      ],
+      "sources": [
+        "riot_jax61b"
+      ],
+      "claim": "Historical official note extends dodge to abilities applying on-hit effects.",
+      "questions": {
+        "enemy": {
+          "P": "Does dodge prevent stack progression and the second strike?",
+          "Q": "Does Alpha Strike bypass dodge, and what is its hit classification?",
+          "E": "Does dodge prevent the attached true damage?"
+        }
+      }
+    },
+    {
+      "champion": "Shen",
+      "slot": "W",
+      "tags": [
+        "attack_block",
+        "protective_zone"
+      ],
+      "sources": [
+        "wiki_shen",
+        "wrfire_shen"
+      ],
+      "claim": "Protective area blocks enemy basic attacks against protected allies.",
+      "questions": {
+        "enemy": {
+          "P": "Does block prevent both strikes and passive stacks?",
+          "Q": "Does Alpha Strike interact with the protection?",
+          "E": "Does block prevent attached true damage?"
+        },
+        "ally": {
+          "W": "Which incoming attacks are blocked while Yi channels?"
+        }
+      }
+    },
+    {
+      "champion": "Nasus",
+      "slot": "W",
+      "tags": [
+        "movement_slow",
+        "attack_speed_slow"
+      ],
+      "sources": [
+        "wiki_nasus",
+        "wrfire_nasus",
+        "wiki_yi",
+        "riot_yi"
+      ],
+      "claim": "Wither modifies movement and attack speed; sources describe Highlander slow/cripple immunity.",
+      "questions": {
+        "enemy": {
+          "R": "Test Wither applied before and during R, including attack-speed reduction and expiration.",
+          "P": "Measure cadence outside and inside R."
+        }
+      }
+    }
+  ]
+}

@@ -14,3 +14,5 @@ M9: searchable interface, release and patch maintenance.
 M0 acceptance: deterministic unique IDs, complete cross-product over imported slots/items/runes, explicit unknown state and tests. Imported catalog may be incomplete or stale. M1+ incomplete. No live client validation. Summoner spells, terrain, modes and monster data not yet imported. Candidate pairings do not establish relevance or legality.
 
 M1.9c checkpoint: registered software debt accepted within supported scenario-interface scope; M1 full evidence acceptance still blocked by B01–B04. Do not count software acceptance as game accuracy, release approval or interaction coverage. Remaining work: source-history reconciliation, unlearned R / passive retarget / Q proc / W true damage model cases, real recordings, independent review and calibration. M2 research may be planned, but no verified expansion is implied.
+
+M2.1 research inventory started in parallel with M1 evidence remediation; no release gate relaxation. See docs/M2_RESEARCH.md.

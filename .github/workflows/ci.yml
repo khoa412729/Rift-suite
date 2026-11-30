@@ -18,3 +18,4 @@ jobs:
       - run: python -m yilab.scenario examples/core_combo.json > /tmp/yi-scenario.json
       - run: python -m yilab.calibration quality/calibration_plans.json
       - run: python -m yilab.acceptance
+      - run: python -m yilab.champion_research

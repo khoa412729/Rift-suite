@@ -1,6 +1,6 @@
 # Yi Lab — Master Yi Digital Twin
 
-Wild Rift Ranked 7.3g inherited baseline. Separate repository; no changes to Rift projects. Current checkpoint M1.9c software acceptance, evidence blocked, partial: inventory, Yi core event model, combat and defensive scenario adapter. Not a verified game simulator.
+Wild Rift Ranked 7.3g inherited baseline. Separate repository; no changes to Rift projects. Current checkpoint M2.1 research inventory; M1 evidence blocked, partial: inventory, Yi core event model, combat and defensive scenario adapter. Not a verified game simulator.
 
 Run with Python 3.11+: `python -m unittest discover -s tests -v`, `python -m yilab summary`, or `python -m yilab export --out interactions.jsonl`. No external dependencies. APIs: `from yilab.mechanics import YiState`, `from yilab.combat import Combat, Target, Policy, Proc, Damage, Modifiers`. Every generated interaction is a research candidate, not proof of interaction or legal loadout.
 
@@ -27,3 +27,5 @@ D10/D11 software scope accepted at 8b928fe (CI 46433737297). D09 accepted for su
 Supported public integration: `from yilab.scenario import SimulationSession, run_scenario`. Session config is a scenario without actions; apply one timestamped action and read a detached snapshot. Failed commands roll back elapsed time and all intermediate events. Legacy Combat/YiState/Target/TimedCombat object APIs are low-level mutable compatibility interfaces, not supported integration surfaces. Python private attributes are not a security boundary.
 
 Evidence checklist: `python -m yilab.acceptance` (39 initial conditions; not exhaustive). All 12 registered software debts accepted within their documented scopes; four evidence blockers remain. M1 is not fully accepted for game accuracy or release.
+
+M2 research: `python -m yilab.champion_research` or `python -m yilab.champion_research --champion Jax`. Metadata is pinned and partial, questions are not outcomes.
