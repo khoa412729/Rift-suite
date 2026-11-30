@@ -13,10 +13,10 @@ class ChampionMappingTest(unittest.TestCase):
         self.assertEqual(sum(r["slots_by_status"].values()),720)
         self.assertEqual(r["champion_implemented"],0)
         self.assertEqual(r["client_verified"],0)
-    def test_missing_reksai(self):
+    def test_reksai_curated_without_inherited_metadata(self):
         rr=[r for r in mapping(*self.data,self.rules) if r["champion"]=="Rek'Sai"]
         self.assertEqual(len(rr),5)
-        self.assertTrue(all(r["status"]=="missing_metadata" and not r["mechanisms"] for r in rr))
+        self.assertTrue(all(r["status"]=="curated" and r["metadata_name_match"] is None and all(m["origin"]=="curated" for m in r["mechanisms"]) for r in rr))
     def test_jax_explicit_gap(self):
         r=next(r for r in mapping(*self.data,self.rules) if (r["champion"],r["slot"])==("Jax","E"))
         self.assertEqual({m["support"] for m in r["mechanisms"] if m["origin"]=="curated"},{"generic","gap"})
@@ -38,3 +38,8 @@ class ChampionMappingTest(unittest.TestCase):
     def test_bad_scope(self):
         rule=dict(self.rules,patch="7.3f")
         with self.assertRaises(ValueError): mapping(*self.data,rule)
+    def test_spell_shield_is_not_ordinary_shield(self):
+        r=next(r for r in mapping(*self.data,self.rules) if (r["champion"],r["slot"])==("Sivir","E"))
+        self.assertTrue(any(m["family"]=="spell_shield" and m["support"]=="gap" for m in r["mechanisms"]))
+    def test_all_curated_tags_explicitly_mapped(self):
+        self.assertTrue(all(tag in self.rules["tags"] for seed in self.data[2]["seeds"] for tag in seed["tags"]))

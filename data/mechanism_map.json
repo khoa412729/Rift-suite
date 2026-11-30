@@ -162,6 +162,114 @@
     "overheal_shield": [
       "overheal_shield",
       "generic"
+    ],
+    "retaliation": [
+      "retaliation",
+      "partial"
+    ],
+    "resistance_buff": [
+      "resistance_buff",
+      "gap"
+    ],
+    "parry": [
+      "parry",
+      "gap"
+    ],
+    "directional_damage_block": [
+      "directional_defense",
+      "gap"
+    ],
+    "ally_stack_proc": [
+      "stack_proc",
+      "gap"
+    ],
+    "stun": [
+      "control",
+      "generic"
+    ],
+    "projectile_intercept": [
+      "projectile_intercept",
+      "gap"
+    ],
+    "directional_damage_reduction": [
+      "directional_defense",
+      "gap"
+    ],
+    "first_hit_negation": [
+      "first_hit_negation",
+      "gap"
+    ],
+    "spell_shield": [
+      "spell_shield",
+      "gap"
+    ],
+    "self_heal": [
+      "heal",
+      "partial"
+    ],
+    "damage_reduction": [
+      "damage_reduction",
+      "partial"
+    ],
+    "self_cleanse": [
+      "cleanse",
+      "partial"
+    ],
+    "resource_state": [
+      "resource_state",
+      "gap"
+    ],
+    "attack_modifier": [
+      "attack_modifier",
+      "partial"
+    ],
+    "reveal": [
+      "vision",
+      "gap"
+    ],
+    "form_variant": [
+      "form_variant",
+      "gap"
+    ],
+    "airborne": [
+      "control",
+      "partial"
+    ],
+    "true_damage": [
+      "true_damage",
+      "partial"
+    ],
+    "terrain_creation": [
+      "terrain",
+      "gap"
+    ],
+    "target_mark": [
+      "target_mark",
+      "gap"
+    ],
+    "dash": [
+      "movement",
+      "gap"
+    ],
+    "missing_hp_damage": [
+      "conditional_damage",
+      "gap"
+    ],
+    "shield": [
+      "shield",
+      "generic"
+    ],
+    "stack_proc": [
+      "stack_proc",
+      "gap"
+    ],
+    "root": [
+      "control",
+      "partial"
+    ],
+    "tether": [
+      "tether",
+      "gap"
     ]
   }
 }
