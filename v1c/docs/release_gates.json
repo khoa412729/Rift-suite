@@ -17,7 +17,7 @@
     {
       "id": "architecture",
       "status": "PARTIAL",
-      "evidence": "Three superseded function bodies consolidated (planFor, stratModeFor, stratRank). Remaining legacy dependencies and parity verification open; original 14 textual overrides were not a full reachability audit."
+      "evidence": "Three superseded functions consolidated; 33/33 behavioral parity on artifact 58ec0ed2a443b16e4a178e3c0d023c8a8581c78ecf188cef77de425e56aaee98, Actions run 46340880288. Remaining override/dependency audit open."
     },
     {
       "id": "roster-audit",
@@ -47,7 +47,7 @@
     {
       "id": "uncertainty",
       "status": "PARTIAL",
-      "evidence": "known-role-local gating improved; legacy resource flex gate remains"
+      "evidence": "Known-role header and resource AP threshold integrated across Build/Game Plan; candidate CI pending. No role certainty or measured damage share inferred."
     },
     {
       "id": "regression",
@@ -70,5 +70,5 @@
       "evidence": "deterministic source build, input hashes preserved"
     }
   ],
-  "evidenceScope": "artifactSha256 identifies the imported checkpoint; historical PASS entries are not certification of subsequent source changes. New candidate parity and smoke QA pending at this commit."
+  "evidenceScope": "artifactSha256 identifies the imported v1c checkpoint; new candidate QA is tracked by commit and artifact hash in Actions. Do not treat historical PASS entries as fresh results."
 }
