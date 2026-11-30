@@ -12,12 +12,12 @@
     {
       "id": "protected-foundation",
       "status": "PASS",
-      "evidence": "Protected Foundation verifier and runtime equality checks passed in run 46342113010."
+      "evidence": "Protected Foundation verifier and runtime equality passed in current run 46347871964."
     },
     {
       "id": "architecture",
       "status": "PARTIAL",
-      "evidence": "Previous 33-case parity verified; three superseded Draft definitions and three reassignment wrappers consolidated in candidate, new exact parity CI pending. Remaining legacy wrappers/dependencies not yet certified."
+      "evidence": "Six superseded function bodies removed across checkpoints 02 and 06 (planFor, stratModeFor, stratRank, cand5, recommend, banRank), plus three wrappers in checkpoint 06. Historical 33/33 parity, fresh 49/49 contexts and 100/100 assertions in run 46347871964; remaining UI wrappers, legacy fallbacks and dependency/reachability audit open."
     },
     {
       "id": "roster-audit",
@@ -42,7 +42,7 @@
     {
       "id": "build-legality",
       "status": "PASS",
-      "evidence": "715 all-role scenarios and 456 supported role-mode scenarios plus sampled stress passed in run 46342469615 on preceding verified artifact."
+      "evidence": "715 all-role scenarios, 456 supported role-mode scenarios and stress passed on current run 46347871964."
     },
     {
       "id": "uncertainty",
@@ -52,12 +52,12 @@
     {
       "id": "regression",
       "status": "PARTIAL",
-      "evidence": "Latest verified run 46342469615: 715 all-role scenarios, 195 ranking contexts, 25953 ranking assertions, no ranking differences vs v1b. Historical QA112/115/116 failures retained until their distinct contracts are reconciled."
+      "evidence": "Current run 46347871964: 715 all-role scenarios, 195 ranking contexts, 25953 ranking assertions, zero ranking differences vs v1b; 49 exact decision/UI/ban/lookahead/brief contexts vs preceding v1c. Historical QA112/115/116 failures remain distinct contracts to reconcile."
     },
     {
       "id": "stress",
       "status": "PASS",
-      "evidence": "5 seeds, 49457 assertions, zero assertion failures, current run 46342113010. Diagnostic counts retained including one permitted mana_on_manaless exception."
+      "evidence": "Five seeds, 49457 assertions, zero failures on current run 46347871964; diagnostics retained, including permitted manaless exception."
     },
     {
       "id": "compatibility",
@@ -67,15 +67,15 @@
     {
       "id": "reproducibility",
       "status": "PASS",
-      "evidence": "Canonical Python source build byte-compared to current HTML in run 46342113010."
+      "evidence": "Canonical source build byte-compared with candidate HTML in current run 46347871964."
     }
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "104cf5df7931a2c30a2138e0cb6fa110510a9d71",
-    "artifactSha256": "37356baa2fcd26b1c90875852c53d529f613d6f0b02a1afe551e959779a06ae8",
-    "actionsRun": 46342469615,
-    "actionsArtifactId": 15342881094,
+    "commit": "88e3f40f40d352f684d03fac959fcda8f2d22f2b",
+    "artifactSha256": "f0c6860db735669f6aab9570c35596890a87389468455c75b6a6b0172df82c59",
+    "actionsRun": 46347871964,
+    "actionsArtifactId": 15345311089,
     "ciStatus": "PASS",
     "verified": {
       "boundaryControls": 9,
@@ -97,7 +97,9 @@
       "rankingAssertions": 25953,
       "rankingRows": 8586,
       "rankingDiffContexts": 0,
-      "rankingChangedTop1": 0
+      "rankingChangedTop1": 0,
+      "draftConsolidationContexts": 49,
+      "draftConsolidationAssertions": 100
     },
     "scope": "Current artifact tested in Chromium CI. This is not native execution, independent strategic outcome validation or release acceptance. Stress diagnostics are retained; zero assertion failures does not mean zero strategic caveats."
   },
