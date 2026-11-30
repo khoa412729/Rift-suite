@@ -76,6 +76,12 @@ jobs:
           set -o pipefail
           git show 14c4d239aa3f8351585e8afb43bc7b5f576357a3:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-lifecycle.html
           python v1c/qa_lifecycle.py /tmp/v1c-pre-lifecycle.html Rift_Strategist_v1c_internal.html | tee /tmp/lifecycle.json
+      - name: Reviewed target-access decision benchmark
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          git show 4eccffc8f2034d2d57a306f400877c3b6001f6d8:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-access.html
+          python v1c/qa_access_windows.py /tmp/v1c-pre-access.html Rift_Strategist_v1c_internal.html | tee /tmp/access-windows.json
       - name: Retain current candidate test evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -86,6 +92,7 @@ jobs:
             /tmp/control-windows.json
             /tmp/draft-consolidation.json
             /tmp/lifecycle.json
+            /tmp/access-windows.json
             v1c/qa/intelligence.json
             Rift_Strategist_v11_0_6_3_stress_results.json
             Rift_Strategist_v11_0_6_final_QA.json

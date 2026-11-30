@@ -27,17 +27,17 @@
     {
       "id": "evidence",
       "status": "PARTIAL",
-      "evidence": "17 inherited E1 preserved; three E3 patch-labelled source-reviewed claims with bounded activation; guidance is E2. 22 schema controls and 23 reviewed control-window controls passed in run 46342113010. Full roster source review, independent gameplay review and broader typed ingestion remain open."
+      "evidence": "17 inherited E1, 9 reviewed E3 mechanics including 6 target-access ability records; candidate validation pending. No whole-field promotion. Native execution and full roster review open."
     },
     {
       "id": "interaction-intelligence",
       "status": "PARTIAL",
-      "evidence": "40612 pair contexts, 20663 predicate controls and 23 reviewed control-window controls passed in run 46342113010. Broader independent strategic review and exception validation remain open."
+      "evidence": "Target-access advice uses two reviewed ability records with explicit dash, blink, unstoppable and knockback distinctions; no weights. Candidate benchmark pending."
     },
     {
       "id": "decision-consistency",
       "status": "PARTIAL",
-      "evidence": "22 context controls and 23 reviewed control-window controls passed in run 46342113010; targeted integration only, not full strategic benchmark or efficacy validation."
+      "evidence": "Shared target-access advice across Draft, Build, Game Plan and export; candidate QA pending. Broad independent strategic efficacy benchmark remains open."
     },
     {
       "id": "build-legality",

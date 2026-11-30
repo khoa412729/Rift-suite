@@ -41,7 +41,7 @@ const INTELLIGENCE1C = (()=>{
   }return [...byPair.values()];
  };
  // Reviewed control-window claims activate conditional advice, never ranking weights or inferred cooldown state.
- const activeControl=RESEARCH1C.claims.filter(x=>x.activation&&x.level==='E3');
+ const activeControl=RESEARCH1C.claims.filter(x=>x.activation&&!x.activation.ability&&x.level==='E3');
  const controlWindows=(n,enemies)=>{
   if(!profiles[n])return [];const known=[...new Set(enemies)].filter(x=>x!==n&&profiles[x]),rows=[];
   const labels={
@@ -55,6 +55,31 @@ const INTELLIGENCE1C = (()=>{
   if(signal(n,'lock')||signal(n,'engage'))for(const x of activeControl)if(known.includes(x.champion))rows.push(row(x,[x.champion],labels[x.activation.kind].against));
   return rows.slice(0,2);
  };
+ // Typed, ability-scoped access advice: two reviewed descriptions, conditional inference, no ranking effect.
+ const activeAccess=new Map(RESEARCH1C.claims.filter(x=>x.level==='E3'&&x.activation?.ability).map(x=>[x.champion,x]));
+ const accessWindows=(n,enemies)=>{
+  const own=activeAccess.get(n);if(!own)return [];
+  const rows=[];
+  for(const other of [...new Set(enemies)].sort()){
+   if(other===n)continue;const foe=activeAccess.get(other);if(!foe)continue;
+   const pair=[own,foe],def=pair.find(x=>['dash_stop','knockback_peel'].includes(x.activation.kind)),move=pair.find(x=>['dash_entry','blink','unstoppable_entry'].includes(x.activation.kind));if(!def||!move)continue;
+   const d=def.activation,m=move.activation,protect=def.champion===n;let advice,priority,relation;
+   if(m.kind==='unstoppable_entry'){
+    relation='unstoppable_exception';priority=3;
+    advice=protect?'Paranoia: Nocturne không thể bị gián đoạn trong lúc lao tới. Đừng dựa vào '+d.ability+' để chặn đường bay; giữ vị trí cạnh carry và dùng công cụ phòng thủ sau khi hắn đáp xuống nếu còn trong tầm.':'Paranoia có cửa sổ không thể bị gián đoạn khi lao tới, không phải miễn CC sau khi đáp. Kiểm tra '+d.ability+' của '+def.champion+' và đường rút trước khi chọn mục tiêu.';
+   }else if(m.kind==='blink'){
+    relation='blink_exception';priority=2;
+    if(d.kind==='dash_stop')advice=protect?m.ability+': đây là blink, không mặc định Steadfast Presence chặn được. Giữ vị trí bảo kê và dùng CC phù hợp khi '+move.champion+' xuất hiện trong tầm.':m.ability+' là blink; không đồng nhất với dash để suy ra bị Steadfast Presence chặn. Vẫn kiểm tra trạng thái grounded, CC và đường thoát.';
+    else advice=protect?m.ability+': '+move.champion+' có thể xuất hiện hoặc rời tầm bằng blink. Giữ Monsoon cho lúc đối thủ thực sự áp sát; không dùng trước chỉ vì thấy kỹ năng dịch chuyển.':'Monsoon có thể đẩy bạn ra sau khi '+m.ability+' đưa bạn vào tầm. Chọn điểm đến và giữ đường thoát; không mặc định blink miễn CC.';
+   }else{
+    relation='conditional_dash';priority=1;
+    if(d.kind==='dash_stop')advice=protect?'Grand Entrance là cú dash của Rakan. Giữ Steadfast Presence khi Rakan có góc lao qua vùng bảo kê; khả năng chặn phụ thuộc vị trí, thời điểm và điều kiện kỹ năng.':'Nếu Steadfast Presence còn sẵn, tránh dùng Grand Entrance qua vùng của Poppy; câu W hoặc đổi góc, giữ đường rút. Không coi mọi lần lao vào đều bị chặn.';
+    else advice=protect?'Nếu Rakan dùng Grand Entrance vào tầm, giữ Monsoon để tách hắn khỏi carry khi có góc phù hợp. Không giả định luôn ngắt được cú lao hoặc hất tung.':'Nếu Monsoon còn sẵn, không ép Grand Entrance khi đồng đội chưa theo kịp; câu công cụ đẩy lùi hoặc đổi góc, giữ đường rút.';
+   }
+   rows.push({id:'1c-access-'+def.champion.toLowerCase()+'-'+move.champion.toLowerCase(),family:'access',relation,priority,names:[other],text:advice,evidenceLevel:'E2',inputLevel:'E3',claimId:def.id,claimIds:[def.id,move.id],sourceUrl:def.source.url,sourceUrls:[def.source.url,move.source.url],rankEffect:'none'});
+  }
+  return rows.sort((a,b)=>b.priority-a.priority||a.id.localeCompare(b.id)).slice(0,3);
+ };
  const laneReady=(c,r)=>{const a=c.knownA||[],e=c.knownE||[];return r>=3?!!(a[3]&&a[4]&&e[3]&&e[4]):!!(a[r]&&e[r]);};
  const commit=(c,b,q)=>{
   const enemies=(c.enemyNames||c.e).filter(Boolean),out=[];
@@ -63,11 +88,11 @@ const INTELLIGENCE1C = (()=>{
   const opener=dive.find(n=>lock.some(x=>x!==n));const follow=lock.find(n=>n!==opener);
   if(['dps','peel','poke','control'].includes(q.kind)&&opener&&follow&&!q.commitRules.some(x=>x.names.includes(opener)&&x.names.includes(follow)))out.push({id:'1c-dive-lock',names:[opener,follow],text:'Nếu nguồn áp sát mở và nguồn khóa khác đủ tầm, có thể nối áp lực lên backline. Giữ công cụ phòng thủ cho lượt vào, tránh đứng cô lập; không suy ra cooldown hoặc thứ tự kỹ năng.',evidenceLevel:'E2',inputLevel:'E1'});
   if(!out.length&&poke.length>=2&&['front','follow','peel'].includes(q.kind))out.push({id:'1c-poke-window',names:poke.slice(0,3),text:'Nếu bị bào máu trước objective, ưu tiên reset và wave; chỉ mở khi carry đủ tầm và còn máu. Không giả định đội đã mất máu.',evidenceLevel:'E2',inputLevel:'E1'});
-  return [...out.slice(0,2),...controlWindows(c.n,enemies)];
+  return [...out.slice(0,2),...controlWindows(c.n,enemies),...accessWindows(c.n,enemies)];
  };
  if(JSON.stringify(RESEARCH1C.ontology.champions)!==JSON.stringify(NAMES)||JSON.stringify(RESEARCH1C.ontology.fields)!==JSON.stringify(fields)||JSON.stringify(RESEARCH1C.ontology.signals)!==JSON.stringify(Object.keys(TAG)))throw Error('Knowledge ontology differs from frozen runtime');
  const context=(c,b,q)=>({champion:c.n,patch,role:S.role,archetype:b.plan,knownRoles:LANES.map((name,r)=>({name,ally:c.knownA[r]||null,enemy:c.knownE[r]||null,matchupReady:laneReady(c,r)})),knownIdentities:{ally:c.allyNames,enemy:c.enemyNames},mission:q.kind,engageType:q.engageType||null,plannedItems:itemCapabilities1b(b),evidence:'E1 inherited; E2 conditional inference; no empirical calibration'});
- return {patch,fields,profiles,rules,infer,laneReady,commit,context,controlWindows};
+ return {patch,fields,profiles,rules,infer,laneReady,commit,context,controlWindows,accessWindows};
 })();
 
 function claimUI1c(c){const claims=[c.n,...(c.enemyNames||c.e)].filter(Boolean).flatMap(n=>INTELLIGENCE1C.profiles[n]?.fields.mechanics.claims||[]);return claims.length?`<details><summary>Evidence cơ chế · ${claims.length} ghi nhận</summary>${claims.map(x=>`<p class="caption"><b>${H(x.champion)} · ${H(x.level)}</b> · ${H(x.statement)} · <a href="${H(x.source.url)}" target="_blank" rel="noopener noreferrer">Nguồn</a><br><small>${H(x.origin)} · ${H(x.patchScope)}</small></p>`).join('')}</details>`:'';}

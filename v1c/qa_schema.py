@@ -32,4 +32,8 @@ run('unknown typed activation',lambda a,b,d:d['claims'][-1]['activation'].update
 run('typed scope mismatch',lambda a,b,d:d['claims'][-1]['activation'].update(scope='global'))
 run('typed conflict',lambda a,b,d:d['claims'].append({**d['claims'][-1],'id':'synthetic-conflict'}))
 run('typed missing limits',lambda a,b,d:d['claims'][-1].update(limitations=''))
+run('access wrong ability',lambda a,b,d:d['claims'][-1]['activation'].update(ability='Unknown'))
+run('access wrong champion',lambda a,b,d:d['claims'][-1].update(champion='Garen'))
+run('access ability absent',lambda a,b,d:d['claims'][-1]['activation'].pop('ability'))
+run('access downgraded evidence',lambda a,b,d:d['claims'][-1].update(level='E2'))
 print(json.dumps({'checks':len(checks),'passed':checks,'scope':'structural validation only'},ensure_ascii=False,indent=2))

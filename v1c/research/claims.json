@@ -322,6 +322,144 @@
         "kind": "magic_shield_cc_immunity",
         "scope": "self_or_ally"
       }
+    },
+    {
+      "id": "review-73g-poppy-access",
+      "champion": "Poppy",
+      "field": "mechanics",
+      "statement": "W creates a temporary field around Poppy that can stop enemy dashes and ground enemies whose dash is stopped.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c target-access mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/poppy",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide"
+      },
+      "reviewMethod": "Read patch-labelled ability description; distinguish movement type and timing; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Does not establish that a specific dash is always interruptible, or that a blink is a dash.",
+      "activation": {
+        "kind": "dash_stop",
+        "scope": "nearby_enemies",
+        "ability": "Steadfast Presence"
+      }
+    },
+    {
+      "id": "review-73g-rakan-access",
+      "champion": "Rakan",
+      "field": "mechanics",
+      "statement": "W travels to a location and knocks enemies airborne after arrival.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c target-access mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/rakan",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide"
+      },
+      "reviewMethod": "Read patch-labelled ability description; distinguish movement type and timing; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "The description identifies a dash; the precise Poppy collision and timing were not tested.",
+      "activation": {
+        "kind": "dash_entry",
+        "scope": "self",
+        "ability": "Grand Entrance"
+      }
+    },
+    {
+      "id": "review-73g-ezreal-access",
+      "champion": "Ezreal",
+      "field": "mechanics",
+      "statement": "E relocates Ezreal by blinking to a destination and fires a bolt.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c target-access mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/ezreal",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide"
+      },
+      "reviewMethod": "Read patch-labelled ability description; distinguish movement type and timing; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "No claim that all control effects are bypassed; grounding and cast timing require separate review.",
+      "activation": {
+        "kind": "blink",
+        "scope": "self",
+        "ability": "Arcane Shift"
+      }
+    },
+    {
+      "id": "review-73g-kassadin-access",
+      "champion": "Kassadin",
+      "field": "mechanics",
+      "statement": "R relocates Kassadin by blinking to a destination and damages nearby enemies; repeated uses increase mana cost.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c target-access mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/kassadin",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide"
+      },
+      "reviewMethod": "Read patch-labelled ability description; distinguish movement type and timing; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Does not establish immunity to grounding, other control or resource limitations.",
+      "activation": {
+        "kind": "blink",
+        "scope": "self",
+        "ability": "Riftwalk"
+      }
+    },
+    {
+      "id": "review-73g-nocturne-access",
+      "champion": "Nocturne",
+      "field": "mechanics",
+      "statement": "R recast launches Nocturne at an enemy champion with unstoppable status during the launch.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c target-access mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/nocturne",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide"
+      },
+      "reviewMethod": "Read patch-labelled ability description; distinguish movement type and timing; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Unstoppable status is scoped to travel, not the subsequent fight; exact interactions with individual defenses untested.",
+      "activation": {
+        "kind": "unstoppable_entry",
+        "scope": "self",
+        "ability": "Paranoia"
+      }
+    },
+    {
+      "id": "review-73g-janna-access",
+      "champion": "Janna",
+      "field": "mechanics",
+      "statement": "R pushes away enemies near Janna and heals nearby allies.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c target-access mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/janna",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide"
+      },
+      "reviewMethod": "Read patch-labelled ability description; distinguish movement type and timing; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "No assumption of a guaranteed interrupt, range, cooldown, or a particular target's immunity status.",
+      "activation": {
+        "kind": "knockback_peel",
+        "scope": "nearby_enemies",
+        "ability": "Monsoon"
+      }
     }
   ]
 }

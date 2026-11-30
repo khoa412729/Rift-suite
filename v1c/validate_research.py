@@ -28,6 +28,7 @@ def validate(o,r,c):
         require(set(x)<= {'id','side','provider','target','anyTarget','priority','providerAdvice','targetAdvice'},'unrecognized rule property (weights not allowed)')
     require(unique(ids),'duplicate rule id'); ids=[]; activated=set()
     activation_scopes={'self_cc_immunity':'self','self_spell_shield':'self','magic_shield_cc_immunity':'self_or_ally'}
+    access_abilities={'Poppy':('dash_stop','nearby_enemies','Steadfast Presence'),'Rakan':('dash_entry','self','Grand Entrance'),'Ezreal':('blink','self','Arcane Shift'),'Kassadin':('blink','self','Riftwalk'),'Nocturne':('unstoppable_entry','self','Paranoia'),'Janna':('knockback_peel','nearby_enemies','Monsoon')}
     for x in c['claims']:
         require(txt(x['id']) and re.fullmatch(r'[a-z0-9-]+',x['id']) is not None,'claim id');ids.append(x['id'])
         require(x['champion'] in o['champions'] and x['field'] in o['fields'],'unknown champion/field')
@@ -42,10 +43,13 @@ def validate(o,r,c):
         require(set(x)<= {'id','champion','field','statement','level','patchScope','origin','reviewedOn','source','reviewMethod','reviewer','sampleSize','protocol','limitations','activation'},'unrecognized claim property (no automatic rank weight)')
         if 'activation' in x:
             a=x['activation']
-            require(isinstance(a,dict) and set(a)=={'kind','scope'},'invalid typed activation')
+            require(isinstance(a,dict) and set(a) in ({'kind','scope'},{'kind','scope','ability'}),'invalid typed activation')
             require(x['level']=='E3' and x['patchScope']=='7.3g' and x['field']=='mechanics' and txt(x.get('limitations')),'activation requires reviewed patch-scoped mechanic and limits')
-            require(a['kind'] in activation_scopes and a['scope']==activation_scopes[a['kind']],'unknown activation kind or incompatible scope')
-            require(x['champion'] not in activated,'duplicate or conflicting active control-window claim')
+            if 'ability' in a:
+                require(access_abilities.get(x['champion'])==(a['kind'],a['scope'],a['ability']),'unapproved access ability/kind/scope')
+            else:
+                require(a['kind'] in activation_scopes and a['scope']==activation_scopes[a['kind']],'unknown activation kind or incompatible scope')
+            require(x['champion'] not in activated,'duplicate or conflicting active mechanic claim')
             activated.add(x['champion'])
     require(unique(ids),'duplicate claim id')
     return {'ontology':o,'rules':r['rules'],'claims':c['claims']}
