@@ -24,6 +24,7 @@ jobs:
       - run: python -m tools.check_reviews
       - run: python -m tools.patch_history
       - run: python -m tools.field_presence
+      - run: python -m tools.check_snapshot_contract
       - run: python -m tools.build_reference --out out/rift-core-reference.zip
       - uses: actions/upload-artifact@v4
         with:

@@ -42,7 +42,24 @@
         "Preserve both R2 SHA-256 values",
         "Do not substitute unverified reference values for simulation parameters"
       ],
-      "runtime_test": "NOT_RUN"
+      "runtime_test": "NOT_RUN",
+      "build_parity": {
+        "commit": "e003f6eb7394d3ea06a632794c8c4cf75803fa3c",
+        "run_id": 46469601706,
+        "result": "PASS",
+        "outputs": [
+          {
+            "path": "Rift_Laboratory_v1_1_preview.html",
+            "sha256": "5aee0a80e6d5cbaf0baaa67113a36e35133ee2fd8abf4a0ad9e66cc712275d32",
+            "comparison": "byte_identical_sha256"
+          },
+          {
+            "path": "qa/v11/legacy_compat.html",
+            "sha256": "d3445956c6b6fc5340a52e5b09176bd0426df60fb66607e19d3ab516dda432d5",
+            "comparison": "byte_identical_sha256"
+          }
+        ]
+      }
     },
     {
       "repository": "khoa412729/Yi-Lab",
@@ -57,5 +74,5 @@
       "runtime_test": "NOT_RUN"
     }
   ],
-  "policy": "No downstream write, migration, runtime verification, or approval. Offline reader is a prototype for research references only."
+  "policy": "No downstream main write, pin change, production migration, or approval. Lab-only pilot branch exists; offline research reader is reference-only."
 }

@@ -30,3 +30,6 @@
 
 ## R2 owner authorization (2026-11-30)
 - Owner has authorized internal R2 project operations. Use original private pinned files in place; do not require further routine owner permission. Third-party rights, canonical evidence and release gates remain separate.
+
+## Snapshot architecture
+- Core is the target shared factual authoring authority; generated offline snapshots are not independent knowledge sources. Until rights, parity, full consumer gates and explicit cutover approval are satisfied, retain original R2 location and pins. Never replace a consumer legacy adapter with unverified research. Workstream-only migration pilots are allowed.

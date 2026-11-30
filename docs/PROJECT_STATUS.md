@@ -7,4 +7,6 @@
 
 - Bộ đọc/truy vấn đánh dấu tranh chấp, không tự chọn giá trị. Kiểm kê từ vựng: 214/242 trường có ít nhất một bản ghi ở bất kỳ patch, 67/242 ở 7.3g; không phải độ phủ gameplay. Batch K: 112/112 PASS, run 46461538072.
 
-- Owner cho phép thao tác R2 ngày 30/11. Cả hai repo private. Ghi quyền owner riêng; internal read-in-place đã mở, RC-004 không phụ thuộc nhập raw. RC-002/003 vẫn chặn sao chép/redistribution bên thứ ba, không chặn kiểm kê nội bộ. RC-019 mới đang nghiệm thu. Đọc lại hai blob gốc: 715 slot partial, 710 not-integrated, 5 partial-event; 144 bộ stats/abilities, 175 item, 52 rune. Không suy ra gameplay. CI mới chờ.
+- Owner cho phép thao tác R2 ngày 30/11. Cả hai repo private. Ghi quyền owner riêng; internal read-in-place đã mở, RC-004 không phụ thuộc nhập raw. RC-002/003 vẫn chặn sao chép/redistribution bên thứ ba, không chặn kiểm kê nội bộ. RC-019 hoàn thành kiểm tra nội bộ. Đọc lại hai blob gốc: 715 slot partial, 710 not-integrated, 5 partial-event; 144 bộ stats/abilities, 175 item, 52 rune. Không suy ra gameplay. 119/119 PASS, run 46467419724.
+
+- Owner thống nhất Single Source of Truth + Versioned Offline Snapshots. Lab pilot develop/core-snapshot-pilot đã thay literal FOUNDATION bằng R2 + delta tương thích; 10 projection/7 policy assertions, hai HTML SHA-256 khớp hoàn toàn ở e003f6eb7394d3ea06a632794c8c4cf75803fa3c, run 46469601706. Full candidate gate đã được kích hoạt ở 145d6fd2bbdbd1886d45054ab9a6f68c50735e2d, chưa xác nhận. Main và pin giữ nguyên. Core ghi hợp đồng chuyển đổi, chưa chuyển quyền dữ liệu hoặc phát hành.

@@ -483,6 +483,12 @@
         {
           "file": "tools/reference_reader.py",
           "check": "Offline response marks conflicting references explicitly; preserves raw records and forbids runtime activation. CI pending."
+        },
+        {
+          "repository": "khoa412729/Rift-Laboratory",
+          "tested_commit": "e003f6eb7394d3ea06a632794c8c4cf75803fa3c",
+          "run_id": 46469601706,
+          "check": "Both primary and legacy HTML builds byte-identical by SHA-256; 10 projection and 7 gate policy assertions passed; full QA pending; main untouched."
         }
       ]
     },
@@ -670,7 +676,7 @@
       "id": "RC-019",
       "milestone": "M1",
       "priority": "P1",
-      "status": "in_review",
+      "status": "done",
       "title": "Sử dụng R2 trực tiếp từ nguồn riêng tư đã ghim",
       "acceptance": "Ghi quyền owner, kiểm tra nguyên trạng bytes/hash/blob, đọc tại chỗ không sao chép, kiểm kê cấu trúc. CI fixture và đọc nguồn thật phân biệt rõ.",
       "dependencies": [],
@@ -685,8 +691,35 @@
         {
           "file": "tools/r2_local_reader.py",
           "check": "Local reader implementation; fixture tests pending; not yet run on actual checkout."
+        },
+        {
+          "tested_commit": "b41b543ada9d23e515b857e5a74b4321de59cdfd",
+          "run_id": 46467419724,
+          "tests_passed": 119,
+          "check": "Fixture tests PASS; independently recomputed actual original file SHA-256 and blob IDs matched via connector, not local checkout execution."
         }
       ]
+    },
+    {
+      "id": "RC-020",
+      "milestone": "M6",
+      "priority": "P1",
+      "status": "in_progress",
+      "title": "Loại bỏ dư thừa tác giả dữ liệu bằng snapshot ngoại tuyến",
+      "acceptance": "Lab pilot tái tạo byte, nghiệm thu đầy đủ, quyền nguồn và rollback được xử lý; không tự đổi pin, không chuyển quyền dữ liệu trước cổng kiểm tra.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "file": "integration/snapshot_contract.json"
+        },
+        {
+          "repository": "khoa412729/Rift-Laboratory",
+          "commit": "e003f6eb7394d3ea06a632794c8c4cf75803fa3c",
+          "run_id": 46469601706,
+          "check": "Byte parity PASS; Lab-only adapter."
+        }
+      ],
+      "blocker": "Full product gate, source-rights clearance and source ownership transfer remain outstanding."
     }
   ]
 }
