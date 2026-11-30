@@ -145,6 +145,63 @@ const INTELLIGENCE1C = (()=>{
   const collect=(xs,side)=>xs.map(x=>reviewedPower.get(x)).filter(Boolean).map(x=>row(x,side)).sort((a,b)=>b.priority-a.priority||a.id.localeCompare(b.id));
   const own=reviewedPower.get(n);return [...(own?[row(own,'own')]:[]),...collect(e,'enemy').slice(0,2),...collect(a,'ally').slice(0,1)];
  };
+ // One conditional decision synthesis, derived from existing advice. Priority is editorial, not a matchup score.
+ const claimById=new Map(RESEARCH1C.claims.map(x=>[x.id,x]));
+ const synthesisLabels={
+  finish:['Kết liễu','Giữ kỹ năng kết liễu cho lúc mục tiêu thực sự có thể chết; nếu chưa đạt điều kiện, đổi mục tiêu hoặc lùi an toàn.'],
+  delivery:['Gây sát thương','Kiểm tra cửa sổ chặn/né đòn hoặc vật thể bay đúng kỹ năng; đổi góc, mục tiêu hoặc giữ sát thương tới khi có đường truyền hợp lệ.'],
+  access:['Tiếp cận','Chỉ áp sát khi có góc và công cụ phòng thủ liên quan đã được xử lý; không ép lao qua vùng cản.'],
+  target:['Chọn mục tiêu','Kiểm tra khả năng chọn mục tiêu và vị trí trong/ngoài vùng; chờ hoặc đổi mục tiêu thay vì lao vào bằng mọi giá.'],
+  control:['Khống chế','Kiểm tra miễn/chặn CC và nguồn khóa còn lại trước khi nối kỹ năng; không coi một kỹ năng đã dùng là hết mọi nguy hiểm.'],
+  response:['Phòng thủ và ngoại lệ','Kiểm tra đúng kỹ năng, vị trí và thời điểm; giữ công cụ phản ứng phù hợp, không suy rộng thành miễn nhiễm cả bộ kỹ năng.'],
+  durability:['Cửa sổ chống chịu','Cân nhắc chờ giảm sát thương, khiên hoặc hồi phục; đổi mục tiêu nếu an toàn. Không tự phá core vì một cơ chế.'],
+  progression:['Ngưỡng sức mạnh','Kiểm tra cấp, tài nguyên, tiến hóa, trang bị hoặc tiến độ thực tế; không coi build dự kiến hay thời gian trận là đã đạt ngưỡng.'],
+  pressure:['Áp lực còn lại','Kiểm tra nguồn khóa, dive hoặc poke còn sẵn và tầm đồng đội; không mặc định thứ tự kỹ năng.']
+ };
+ const synthesize=(n,allies,enemies,combat,power,plan=null)=>{
+  const a=new Set(allies.filter(x=>profiles[x])),e=new Set(enemies.filter(x=>profiles[x]&&x!==n));
+  const known=x=>x===n||a.has(x)||e.has(x),groups=new Map(),seen=new Set(),kind=plan?.kind||null;
+  const classify=w=>{
+   if(w.family==='power')return 'progression';
+   const own=claimById.get(w.claimId)?.champion===n;
+   if(w.family==='survival'){
+    if(w.relation==='shared_death_zone'||w.relation==='death_prevention'&&w.side==='enemy')return 'finish';
+    if(w.side==='own')return 'response';
+    if(['untargetable_window','outside_zone_denial'].includes(w.relation))return 'target';
+    return 'durability';
+   }
+   if(w.family==='delivery')return !own&&['attack_denial','projectile_denial'].includes(w.relation)?'delivery':'response';
+   if(w.family==='access')return !own&&w.relation==='conditional_dash'?'access':'response';
+   if(w.claimId&&!w.family)return own?'response':'control';
+   return 'pressure';
+  };
+  const priority=g=>({finish:90,delivery:kind==='reset'||kind==='dps'?95:76,access:kind==='burst'||kind==='follow'?94:82,target:85,control:kind==='reset'||kind==='burst'?93:80,response:kind==='peel'||kind==='front'?92:64,durability:60,progression:45,pressure:70}[g]);
+  for(const w of [...combat,...power]){
+   if(!w?.id||seen.has(w.id)||!w.names?.length||!w.names.every(known))continue;
+   seen.add(w.id);const g=classify(w),entry=groups.get(g)||{id:g,label:synthesisLabels[g][0],action:synthesisLabels[g][1],priority:priority(g),names:[],checks:[],sources:[]};
+   const claim=claimById.get(w.claimId),abilities=(w.claimIds||[w.claimId]).map(id=>claimById.get(id)).filter(Boolean).map(x=>x.activation?.ability||({self_cc_immunity:'Ragnarok',self_spell_shield:'Spell Shield',magic_shield_cc_immunity:'Black Shield'}[x.activation?.kind])||x.champion);
+   const sourceIds=w.claimIds||[w.claimId].filter(Boolean);
+   const subject=w.side==='ally'?'Đồng minh ':w.side==='own'||claim?.champion===n?'Bản thân / tương tác ': '';
+   entry.names.push(...w.names.filter(x=>x!==n));entry.checks.push({id:w.id,label:subject+w.names.join(' + ')+(abilities.length?' · '+abilities.join(' / '):''),text:w.text,claimIds:sourceIds,sourceUrls:w.sourceUrls||[w.sourceUrl].filter(Boolean),progress:w.progress||'unknown'});
+   entry.sources.push(...(w.sourceUrls||[w.sourceUrl].filter(Boolean)));groups.set(g,entry);
+  }
+  const all=[...groups.values()].map(g=>({...g,names:[...new Set(g.names)].sort(),sources:[...new Set(g.sources)].sort(),checks:g.checks.sort((x,y)=>x.id.localeCompare(y.id))})).sort((x,y)=>y.priority-x.priority||x.id.localeCompare(y.id));
+  const primary=all.slice(0,2),additional=all.slice(2);
+  let setup='Chưa khóa build và nhiệm vụ của lựa chọn này; đánh giá góc vào, tầm đồng đội và vai trò thực tế trước khi commit.';
+  if(plan){
+   if(plan.executionConstraint)setup=plan.executionConstraint;
+   else if(kind==='reset')setup=plan.engage&&plan.engage!==n?'Theo nhịp setup của '+plan.engage+' nếu thực sự có góc và follow-up; không mở trước. Chỉ vào khi có mục tiêu tiếp cận được và cửa sổ takedown.':'Chưa có người mở phù hợp được xác nhận; không tự mở như tanker. Chờ setup, mục tiêu cô lập hoặc phản công có lợi.';
+   else if(['peel','front'].includes(kind)&&['defensive','space'].includes(plan.personal))setup='Giữ vị trí giữa threat và '+(plan.carry&&plan.carry!==n?plan.carry:'carry')+'; tạo khoảng trống hoặc phản mở, không nhận nhiệm vụ mở bằng mọi giá.';
+   else if(plan.personal==='primary'&&plan.engage===n)setup='Bạn là người mở dự kiến: chỉ mở khi có góc, tầm nhìn và đồng đội đủ tầm; không ép mở nếu điều kiện chưa đạt.';
+   else if(kind==='dps')setup='Duy trì sát thương lên mục tiêu an toàn trong tầm'+(plan.peel&&plan.peel!==n?', giữ khoảng cách nhận hỗ trợ từ '+plan.peel:'')+'; không vượt tuyến trước chỉ để chase carry.';
+   else if(kind==='poke')setup='Bào máu và kiểm soát wave trước; chỉ chuyển sang all-in nếu có lợi thế thực tế và đường lui.';
+   else if(kind==='burst')setup='Chờ mục tiêu cô lập hoặc mất phòng thủ, chọn góc có đường thoát; không nhận vai trò tanker chính.';
+   else if(plan.engage&&plan.engage!==n)setup='Theo nhịp '+plan.engage+' nếu có setup và đồng đội theo kịp; không suy ra kỹ năng đang sẵn.';
+   else setup='Chờ setup, quân số và tầm follow-up thực tế; nếu thiếu người mở bền vững, ưu tiên phản công hoặc bắt lẻ.';
+  }
+  const fallback=plan?.macroBranches?.[plan.macroBranches.length-1]?.action||'Nếu thiếu thông tin, quân số hoặc đường rút, không ép giao tranh; giữ wave, tầm nhìn hoặc đổi tài nguyên khi an toàn.';
+  return {scope:plan?(plan.coverage||'Dự kiến'):'Lựa chọn chưa khóa',setup,primary,additional,fallback,readiness:'unknown',note:'Đây là điều kiện cần kiểm tra trước trận, không xác nhận cooldown, tiến độ, vị trí hoặc kết quả. Phải kiểm tra cả điều kiện còn lại; ưu tiên hiển thị không phải cho phép bỏ qua.',rankEffect:'none'};
+ };
  const laneReady=(c,r)=>{const a=c.knownA||[],e=c.knownE||[];return r>=3?!!(a[3]&&a[4]&&e[3]&&e[4]):!!(a[r]&&e[r]);};
  const commit=(c,b,q)=>{
   const enemies=(c.enemyNames||c.e).filter(Boolean),out=[];
@@ -157,9 +214,12 @@ const INTELLIGENCE1C = (()=>{
  };
  if(JSON.stringify(RESEARCH1C.ontology.champions)!==JSON.stringify(NAMES)||JSON.stringify(RESEARCH1C.ontology.fields)!==JSON.stringify(fields)||JSON.stringify(RESEARCH1C.ontology.signals)!==JSON.stringify(Object.keys(TAG)))throw Error('Knowledge ontology differs from frozen runtime');
  const context=(c,b,q)=>({champion:c.n,patch,role:S.role,archetype:b.plan,knownRoles:LANES.map((name,r)=>({name,ally:c.knownA[r]||null,enemy:c.knownE[r]||null,matchupReady:laneReady(c,r)})),knownIdentities:{ally:c.allyNames,enemy:c.enemyNames},mission:q.kind,engageType:q.engageType||null,plannedItems:itemCapabilities1b(b),evidence:'E1 inherited; E2 conditional inference; no empirical calibration'});
- return {patch,fields,profiles,rules,infer,laneReady,commit,context,controlWindows,accessWindows,damageWindows,survivalWindows,powerWindows};
+ return {patch,fields,profiles,rules,infer,laneReady,commit,context,controlWindows,accessWindows,damageWindows,survivalWindows,powerWindows,synthesize};
 })();
 
 function claimUI1c(c){const enemies=(c.enemyNames||c.e).filter(Boolean),allies=(c.allyNames||c.a).filter(Boolean),claims=[...new Set([c.n,...enemies,...(enemies.length&&allies.includes('Kindred')?['Kindred']:[])])].filter(Boolean).flatMap(n=>INTELLIGENCE1C.profiles[n]?.fields.mechanics.claims||[]);return claims.length?`<details><summary>Evidence cơ chế · ${claims.length} ghi nhận</summary>${claims.map(x=>`<p class="caption"><b>${H(x.champion)} · ${H(x.level)}</b> · ${H(x.statement)} · <a href="${H(x.source.url)}" target="_blank" rel="noopener noreferrer">Nguồn</a><br><small>${H(x.origin)} · ${H(x.patchScope)}</small></p>`).join('')}</details>`:'';}
 
 function powerUI1c(q){const rows=q.powerWindows||[];return rows.length?panel('Ngưỡng sức mạnh · điều kiện',rows.map(x=>'<div class="rule"><b>'+H(x.names[0]+' · '+(x.side==='own'?'Bản thân':x.side==='ally'?'Đồng minh':'Đối thủ'))+'</b><p>'+H(x.text)+'</p><small>'+H('Cần kiểm tra: '+x.check+' · Chưa biết tiến độ thực tế')+' · <a href="'+H(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Nguồn</a></small></div>').join('')+'<small>Điều kiện trước trận; không dự đoán cấp, vàng, stack hoặc kết quả giao tranh.</small>'):'';}
+
+function synthesisText1c(s){return ['ƯU TIÊN TRƯỚC GIAO TRANH · '+s.scope,'1. Setup: '+s.setup,...s.primary.map((g,i)=>(i+2)+'. '+g.label+': '+g.action+' Kiểm tra: '+g.checks.map(x=>x.label).join('; ')),...(s.additional.length?['Điều kiện còn lại (không bỏ qua): '+s.additional.map(g=>g.label+' — '+g.checks.map(x=>x.label).join('; ')).join(' | ')]:[]),'Nếu chưa đạt: '+s.fallback,s.note].join('\n');}
+function synthesisUI1c(s){const group=g=>'<div class="rule"><b>'+H(g.label)+'</b><p>'+H(g.action)+'</p><small>'+H('Kiểm tra: '+g.checks.map(x=>x.label).join('; '))+'</small>'+(g.sources.length?'<p class="caption">'+g.sources.map((url,i)=>'<a href="'+H(url)+'" target="_blank" rel="noopener noreferrer">Nguồn '+(i+1)+'</a>').join(' · ')+'</p>':'')+'</div>';return '<div class="strategic115" data-synthesis1c><p class="gold"><b>Ưu tiên trước giao tranh</b></p><p>'+H(s.setup)+'</p>'+s.primary.map(group).join('')+(s.additional.length?'<details><summary>Điều kiện còn lại ('+s.additional.length+') · không bỏ qua</summary>'+s.additional.map(group).join('')+'</details>':'')+'<p class="warning"><b>Nếu chưa đạt:</b> '+H(s.fallback)+'</p><small>'+H(s.note)+'</small></div>';}

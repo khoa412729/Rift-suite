@@ -37,7 +37,7 @@
     {
       "id": "decision-consistency",
       "status": "PARTIAL",
-      "evidence": "Run 46358760013: 22 context, 23 control, 85 access, 103 delivery, 127 survival and 148 power controls pass; shared source-backed guidance in Draft/Build/Game Plan/export. Prior decisions preserved on named cases, broader independent efficacy benchmark open."
+      "evidence": "Run 46358760013: 22 context, 23 control, 85 access, 103 delivery, 127 survival and 148 power controls pass; shared source-backed guidance in Draft/Build/Game Plan/export. Prior decisions preserved on named cases, broader independent efficacy benchmark open. Checkpoint 12 candidate introduces shared conditional priority synthesis; full regression and fixed conflict controls pending."
     },
     {
       "id": "build-legality",
