@@ -52,7 +52,7 @@ class TimedCombat:
         return sorted(k for k,target in c.targets.items() if target.hp>0 and self._dist[k]<=self._reach)
 
     @transaction
-    def start(self,target,*,crit=False,secondary_crit=False):
+    def start(self,target,*,crit=False,secondary_crit=False,retarget=None):
         c=self._c
         c._alive()
         c._target(target)
@@ -62,8 +62,10 @@ class TimedCombat:
             raise ValueError("not ready or out of range")
         if c.yi.channeling or c.yi.untargetable:
             raise UnsupportedMechanic("Q/W active")
+        if retarget is not None and (not isinstance(retarget,str) or retarget not in c.targets or retarget==target):
+            raise ValueError("invalid retarget candidate")
         self._progress=Fraction(0)
-        self._pending=(target,crit,secondary_crit)
+        self._pending=(target,crit,secondary_crit,retarget)
         c.trace.append({"time_ms":c.yi.now,"kind":"windup_start","target":target})
 
     def _cancel(self,reason):
@@ -114,6 +116,10 @@ class TimedCombat:
         return self._c.grant_timed_shield(*args,**kwargs)
 
     @transaction
+    def grant_attack_guard(self,*args,**kwargs):
+        return self._c.grant_attack_guard(*args,**kwargs)
+
+    @transaction
     def takedown(self):
         self._c.takedown()
 
@@ -136,13 +142,16 @@ class TimedCombat:
             self._progress=min(Fraction(1),old_progress+(end-now)*rate)
             c.advance(end)
             if self._pending and self._progress>=self._windup:
-                target,crit,secondary=self._pending
+                target,crit,secondary,retarget=self._pending
                 if c.targets[target].hp<=0 or self._dist[target]>self._reach:
                     self._cancel("target_unavailable")
                 else:
                     self._pending=None
                     c.next_attack=end
-                    c.auto(target,crit_primary=crit,crit_secondary=secondary)
+                    # Explicit secondary candidate is eligible only within modeled attack reach.
+                    if retarget is not None and self._dist[retarget]>self._reach:
+                        retarget=None
+                    c.auto(target,crit_primary=crit,crit_secondary=secondary,retarget=retarget)
             if old_progress<1 and self._progress>=1 and self._pending is None:
                 # Natural recovery only; cancelled windup has its own event.
                 if not (c.trace and c.trace[-1].get("kind")=="windup_cancel" and c.trace[-1]["time_ms"]==end):

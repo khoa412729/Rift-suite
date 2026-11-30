@@ -247,12 +247,14 @@ class YiState:
         self.r_until = self.now + 7000
         self.emit("r_start", bonus_attack_speed=r_attack_speed_bonus(self.r_rank))
 
-    def landed_auto(self, target, *, resolve_hit=None):
+    def landed_auto(self, target, *, resolve_hit=None, secondary_retarget=None):
         """Resolved noncritical hit. No attack cadence, item procs, or hit validation."""
         if not isinstance(target, str) or not target:
             raise ValueError("target")
         if resolve_hit is not None and not callable(resolve_hit):
             raise ValueError("resolve_hit")
+        if secondary_retarget is not None and not callable(secondary_retarget):
+            raise ValueError("secondary_retarget")
         if self.untargetable or self.channeling:
             raise UnsupportedMechanic("auto while Q/W active not modeled")
         double = self.passive_stacks >= self.passive_threshold
@@ -271,6 +273,14 @@ class YiState:
                 self.emit("q_refund", amount_ms=refund, ready_at=self.ready_at["Q"],
                           policy="provisional_per_landed_hit")
             if resolve_hit is not None and not resolve_hit():
+                if double and not secondary and secondary_retarget is not None:
+                    alternative=secondary_retarget()
+                    if alternative is not None:
+                        if not isinstance(alternative,str) or not alternative or alternative==target:
+                            raise ValueError("invalid secondary retarget")
+                        self.emit("p_retarget",previous=target,target=alternative,policy="explicit_scenario_target")
+                        target=alternative
+                        continue
                 break
 
     def takedown(self):

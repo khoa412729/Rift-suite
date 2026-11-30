@@ -60,15 +60,17 @@ def _apply(t,a):
             args["critical_marks"]={k:tuple(v) for k,v in args["critical_marks"].items()}
         t.cast(**args)
     elif op=="attack":
-        keys(args,("target",),("crit","secondary_crit")); t.start(**args)
+        keys(args,("target",),("crit","secondary_crit","retarget")); t.start(**args)
     elif op=="distance":
         keys(args,("target","value")); t.distance(**args)
     elif op=="speed":
         keys(args,("value",)); t.speed(**args)
     elif op=="shield":
         keys(args,("target","name","amount","duration"),("kind",)); t.grant_timed_shield(**args)
+    elif op=="attack_guard":
+        keys(args,("target","kind","duration")); t.grant_attack_guard(**args)
     elif op=="incoming":
-        keys(args,("packet",),("origin","targeting","modifiers"))
+        keys(args,("packet",),("origin","targeting","modifiers","hit_kind"))
         args=dict(args)
         args["packet"]=construct(Damage,args["packet"])
         if "modifiers" in args: args["modifiers"]=construct(Modifiers,args["modifiers"])

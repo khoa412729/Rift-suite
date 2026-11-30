@@ -75,6 +75,7 @@ class Target:
     heal_multiplier: float = 1
     kind: str = "champion"
     timed_shields: list = field(default_factory=list,init=False)
+    attack_guards: dict = field(default_factory=dict,init=False)
     def __post_init__(self):
         nonnegative(self.max_hp,"max_hp")
         if self.max_hp == 0:
@@ -102,6 +103,8 @@ class Target:
         nonnegative(self.heal_multiplier,"heal_multiplier")
         if self.kind not in ("champion","monster","minion") or not isinstance(self.timed_shields,list):
             raise ValueError("target state")
+        if not isinstance(self.attack_guards,dict) or any(k not in ("dodge","block") or type(v) is not int or v<0 for k,v in self.attack_guards.items()):
+            raise ValueError("attack guard state")
         names=set()
         for pool in self.timed_shields:
             if not isinstance(pool,TimedShield):
@@ -395,12 +398,12 @@ class Combat:
             raise ValueError("Yi defeated")
 
     @atomic
-    def incoming(self,packet,*,origin="champion",targeting="targeted",modifiers=None):
+    def incoming(self,packet,*,origin="champion",targeting="targeted",modifiers=None,hit_kind="unspecified"):
         """Resolved incoming packet; targeting classification is supplied by caller."""
         self._alive()
         if self.self_target is None:
             raise ValueError("Yi health state required")
-        if (not isinstance(packet,Damage) or targeting not in ("targeted","persistent","area")
+        if (not isinstance(packet,Damage) or hit_kind not in ("unspecified","basic_attack","ability") or targeting not in ("targeted","persistent","area")
                 or not isinstance(origin,str) or not origin
                 or (modifiers is not None and not isinstance(modifiers,Modifiers))):
             raise ValueError("incoming packet, targeting, origin or modifiers")
@@ -410,6 +413,13 @@ class Combat:
                 self.trace.append({"time_ms":self.yi.now,"kind":"incoming_blocked",**result})
                 return result
             raise UnsupportedMechanic("Q persistent/area interaction not established")
+        guard=self._active_guard(self.self_target,self.yi.now)
+        if guard and hit_kind=="unspecified":
+            raise UnsupportedMechanic("explicit hit classification required during attack guard")
+        if guard and hit_kind=="basic_attack":
+            result={"blocked":True,"reason":"scenario_"+guard}
+            self.trace.append({"time_ms":self.yi.now,"kind":"incoming_blocked",**result,"status":"scenario_model"})
+            return result
         if self.yi.channeling or ((self.policy.documented_yi or self.policy.extended_yi) and self.yi.now < self.yi.w_guard_until):
             values={}
             for kind in ("physical","magic","true"):
@@ -436,6 +446,7 @@ class Combat:
         for t in [*self.targets.values(),self.self_target]:
             if t is not None:
                 t.timed_shields[:]=[s for s in t.timed_shields if s.expires>time_ms]
+                t.attack_guards={k:v for k,v in t.attack_guards.items() if v>time_ms}
 
     @atomic
     def grant_timed_shield(self,target,name,amount,duration,kind="all"):
@@ -448,25 +459,58 @@ class Combat:
         nonnegative(t.shield+sum(x.amount for x in t.timed_shields)+amount,"shield total")
         t.timed_shields.append(s)
 
+    @staticmethod
+    def _active_guard(target,now):
+        # Deterministic precedence is a scenario convention, not game proof.
+        return next((k for k in ("dodge","block") if target.attack_guards.get(k,0)>now),None)
+
+    @atomic
+    def grant_attack_guard(self,target,kind,duration):
+        t=self.self_target if target is None else self._target(target)
+        if t is None or t.hp<=0 or kind not in ("dodge","block") or type(duration) is not int or duration<=0:
+            raise ValueError("attack guard configuration")
+        if t.attack_guards.get(kind,0)>self.yi.now:
+            raise ValueError("duplicate active guard")
+        t.attack_guards[kind]=self.yi.now+duration
+        self.trace.append({"time_ms":self.yi.now,"kind":"attack_guard_start","target":target,
+                           "guard":kind,"expires":self.yi.now+duration,"status":"scenario_model"})
+
     def effective_attack_speed(self):
         bonus = r_attack_speed_bonus(self.yi.r_rank) * self.policy.attack_speed_ratio if self.yi.r_active else 0
         return min(self.policy.attack_speed_cap,self.policy.attack_speed+bonus)
 
     @atomic
-    def auto(self,target,*,crit_primary=False,crit_secondary=False):
+    def auto(self,target,*,crit_primary=False,crit_secondary=False,retarget=None):
         self._alive()
         self._target(target)
         if type(crit_primary) is not bool or type(crit_secondary) is not bool:
             raise ValueError("explicit boolean crit flags")
         if self.yi.now < self.next_attack:
             raise ValueError("attack cadence")
+        if self.yi.channeling or self.yi.untargetable:
+            raise UnsupportedMechanic("auto while Q/W active not modeled")
+        if retarget is not None and (not isinstance(retarget,str) or retarget not in self.targets or retarget==target):
+            raise ValueError("invalid retarget candidate")
+        current=target
         def resolve_hit():
             self._drain(crit_primary,crit_secondary)
-            return self.targets[target].hp > 0
+            return self.targets[current].hp > 0
+        def choose_secondary():
+            nonlocal current
+            if retarget is not None and self.targets[retarget].hp>0 and not self._active_guard(self.targets[retarget],self.yi.now):
+                current=retarget
+                return retarget
+            return None
         interval=1000/self.effective_attack_speed()
         if not isfinite(interval):
             raise ValueError("attack interval exceeds numeric range")
-        self.yi.landed_auto(target,resolve_hit=resolve_hit)
+        guard=self._active_guard(self.targets[target],self.yi.now)
+        if guard:
+            # Hypothesis: a prevented primary hit spends cadence, not stacks or landed-hit procs.
+            self.trace.append({"time_ms":self.yi.now,"kind":"attack_prevented","target":target,
+                               "reason":guard,"status":"scenario_model"})
+        else:
+            self.yi.landed_auto(target,resolve_hit=resolve_hit,secondary_retarget=choose_secondary)
         self.next_attack=self.yi.now+ceil(interval)
 
     @atomic
