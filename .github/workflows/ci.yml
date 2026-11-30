@@ -17,3 +17,4 @@ jobs:
       - run: python -m yilab.client_review quality/client_observations.json quality/client_reviews.json --attachments quality
       - run: python -m yilab.scenario examples/core_combo.json > /tmp/yi-scenario.json
       - run: python -m yilab.calibration quality/calibration_plans.json
+      - run: python -m yilab.acceptance

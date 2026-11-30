@@ -130,6 +130,60 @@
       "claims": [
         "E passive AD coefficient changed from 10% to 8%"
       ]
+    },
+    {
+      "id": "riot73a_scan",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "kind": "official_patch",
+      "patch": "7.3a",
+      "claims": [
+        "Text search for Master Yi returned no match; not a complete indirect/system balance audit."
+      ]
+    },
+    {
+      "id": "riot73b_scan",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "kind": "official_patch",
+      "patch": "7.3b",
+      "claims": [
+        "Text search for Master Yi returned no match; not a complete indirect/system balance audit."
+      ]
+    },
+    {
+      "id": "riot73c_scan",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3c/",
+      "kind": "official_patch",
+      "patch": "7.3c",
+      "claims": [
+        "Text search for Master Yi returned no match; not a complete indirect/system balance audit."
+      ]
+    },
+    {
+      "id": "riot73d_scan",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "kind": "official_patch",
+      "patch": "7.3d",
+      "claims": [
+        "Text search for Master Yi returned no match; not a complete indirect/system balance audit."
+      ]
+    },
+    {
+      "id": "riot73e_scan",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3e/",
+      "kind": "official_patch",
+      "patch": "7.3e",
+      "claims": [
+        "Text search for Master Yi returned no match; not a complete indirect/system balance audit."
+      ]
+    },
+    {
+      "id": "riot73f_scan",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+      "kind": "official_patch",
+      "patch": "7.3f",
+      "claims": [
+        "Text search for Master Yi returned no match; not a complete indirect/system balance audit."
+      ]
     }
   ],
   "cases": [
@@ -144,7 +198,13 @@
         "riot73g",
         "wrfire73g",
         "riot72c_mode",
-        "riot40c"
+        "riot40c",
+        "riot73a_scan",
+        "riot73b_scan",
+        "riot73c_scan",
+        "riot73d_scan",
+        "riot73e_scan",
+        "riot73f_scan"
       ],
       "procedure": "Compare ranked client level 1/15 stats and all ability ranks against source; record build and exact patch."
     },

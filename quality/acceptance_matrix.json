@@ -1,0 +1,337 @@
+{
+  "schema": 1,
+  "game": "Wild Rift",
+  "patch": "7.3g",
+  "mode": "ranked",
+  "scope": "initial required subcase checklist; not exhaustive, not certification",
+  "cases": [
+    {
+      "id": "B01.stats.stat_hp.1",
+      "measurement": "B01.stats",
+      "metric": "stat_hp",
+      "conditions": {
+        "level": 1,
+        "unmodified": true
+      }
+    },
+    {
+      "id": "B01.stats.stat_hp.2",
+      "measurement": "B01.stats",
+      "metric": "stat_hp",
+      "conditions": {
+        "level": 15,
+        "unmodified": true
+      }
+    },
+    {
+      "id": "B01.stats.stat_ad.1",
+      "measurement": "B01.stats",
+      "metric": "stat_ad",
+      "conditions": {
+        "level": 1,
+        "unmodified": true
+      }
+    },
+    {
+      "id": "B01.stats.stat_ad.2",
+      "measurement": "B01.stats",
+      "metric": "stat_ad",
+      "conditions": {
+        "level": 15,
+        "unmodified": true
+      }
+    },
+    {
+      "id": "B02.passive.primary_until_double.1",
+      "measurement": "B02.passive",
+      "metric": "primary_until_double",
+      "conditions": {
+        "case": "fresh_target"
+      }
+    },
+    {
+      "id": "B02.passive.secondary_hits.1",
+      "measurement": "B02.passive",
+      "metric": "secondary_hits",
+      "conditions": {
+        "case": "lethal_primary"
+      }
+    },
+    {
+      "id": "B02.passive.secondary_hits.2",
+      "measurement": "B02.passive",
+      "metric": "secondary_hits",
+      "conditions": {
+        "case": "retarget"
+      }
+    },
+    {
+      "id": "B02.q_refund.q_refund_ms.1",
+      "measurement": "B02.q_refund",
+      "metric": "q_refund_ms",
+      "conditions": {
+        "hit": "primary"
+      }
+    },
+    {
+      "id": "B02.q_refund.q_refund_ms.2",
+      "measurement": "B02.q_refund",
+      "metric": "q_refund_ms",
+      "conditions": {
+        "hit": "secondary"
+      }
+    },
+    {
+      "id": "B02.q_refund.q_refund_ms.3",
+      "measurement": "B02.q_refund",
+      "metric": "q_refund_ms",
+      "conditions": {
+        "hit": "cooldown_under_1s"
+      }
+    },
+    {
+      "id": "B02.e_reset.e_reset_hit_interval_ms.1",
+      "measurement": "B02.e_reset",
+      "metric": "e_reset_hit_interval_ms",
+      "conditions": {
+        "case": "E_reset"
+      }
+    },
+    {
+      "id": "B02.r_reset.q_takedown_refund_ms.1",
+      "measurement": "B02.r_reset",
+      "metric": "q_takedown_refund_ms",
+      "conditions": {
+        "r_learned": true
+      }
+    },
+    {
+      "id": "B02.r_reset.q_takedown_refund_ms.2",
+      "measurement": "B02.r_reset",
+      "metric": "q_takedown_refund_ms",
+      "conditions": {
+        "r_learned": false
+      }
+    },
+    {
+      "id": "B02.r_reset.w_takedown_refund_ms.1",
+      "measurement": "B02.r_reset",
+      "metric": "w_takedown_refund_ms",
+      "conditions": {
+        "r_learned": true
+      }
+    },
+    {
+      "id": "B02.r_reset.w_takedown_refund_ms.2",
+      "measurement": "B02.r_reset",
+      "metric": "w_takedown_refund_ms",
+      "conditions": {
+        "r_learned": false
+      }
+    },
+    {
+      "id": "B02.r_reset.e_takedown_refund_ms.1",
+      "measurement": "B02.r_reset",
+      "metric": "e_takedown_refund_ms",
+      "conditions": {
+        "r_learned": true
+      }
+    },
+    {
+      "id": "B02.r_reset.e_takedown_refund_ms.2",
+      "measurement": "B02.r_reset",
+      "metric": "e_takedown_refund_ms",
+      "conditions": {
+        "r_learned": false
+      }
+    },
+    {
+      "id": "B03.w_guard.incoming_hp_damage.1",
+      "measurement": "B03.w_guard",
+      "metric": "incoming_hp_damage",
+      "conditions": {
+        "elapsed_ms": 0,
+        "interrupted": false
+      }
+    },
+    {
+      "id": "B03.w_guard.incoming_hp_damage.2",
+      "measurement": "B03.w_guard",
+      "metric": "incoming_hp_damage",
+      "conditions": {
+        "elapsed_ms": 499,
+        "interrupted": true
+      }
+    },
+    {
+      "id": "B03.w_guard.incoming_hp_damage.3",
+      "measurement": "B03.w_guard",
+      "metric": "incoming_hp_damage",
+      "conditions": {
+        "elapsed_ms": 500,
+        "interrupted": false
+      }
+    },
+    {
+      "id": "B03.w_guard.incoming_hp_damage.4",
+      "measurement": "B03.w_guard",
+      "metric": "incoming_hp_damage",
+      "conditions": {
+        "elapsed_ms": 501,
+        "interrupted": true
+      }
+    },
+    {
+      "id": "B03.w_heal.w_tick_hp.1",
+      "measurement": "B03.w_heal",
+      "metric": "w_tick_hp",
+      "conditions": {
+        "rank": 1,
+        "missing_hp_pct": 25
+      }
+    },
+    {
+      "id": "B03.w_heal.w_tick_hp.2",
+      "measurement": "B03.w_heal",
+      "metric": "w_tick_hp",
+      "conditions": {
+        "rank": 1,
+        "missing_hp_pct": 75
+      }
+    },
+    {
+      "id": "B03.w_heal.w_tick_hp.3",
+      "measurement": "B03.w_heal",
+      "metric": "w_tick_hp",
+      "conditions": {
+        "rank": 4,
+        "missing_hp_pct": 25
+      }
+    },
+    {
+      "id": "B03.w_heal.w_tick_hp.4",
+      "measurement": "B03.w_heal",
+      "metric": "w_tick_hp",
+      "conditions": {
+        "rank": 4,
+        "missing_hp_pct": 75
+      }
+    },
+    {
+      "id": "B03.w_turret_true.incoming_hp_damage.1",
+      "measurement": "B03.w_turret_true",
+      "metric": "incoming_hp_damage",
+      "conditions": {
+        "origin": "turret",
+        "elapsed_ms": 0
+      }
+    },
+    {
+      "id": "B03.w_turret_true.incoming_hp_damage.2",
+      "measurement": "B03.w_turret_true",
+      "metric": "incoming_hp_damage",
+      "conditions": {
+        "origin": "turret",
+        "elapsed_ms": 500
+      }
+    },
+    {
+      "id": "B03.w_turret_true.incoming_hp_damage.3",
+      "measurement": "B03.w_turret_true",
+      "metric": "incoming_hp_damage",
+      "conditions": {
+        "origin": "champion",
+        "damage_kind": "true",
+        "elapsed_ms": 0
+      }
+    },
+    {
+      "id": "B04.proc_order.damage_sequence.1",
+      "measurement": "B04.proc_order",
+      "metric": "damage_sequence",
+      "conditions": {
+        "case": "AA_P_E_on_hit"
+      }
+    },
+    {
+      "id": "B04.proc_order.damage_sequence.2",
+      "measurement": "B04.proc_order",
+      "metric": "damage_sequence",
+      "conditions": {
+        "case": "Q_on_hit"
+      }
+    },
+    {
+      "id": "B04.proc_order.damage_sequence.3",
+      "measurement": "B04.proc_order",
+      "metric": "damage_sequence",
+      "conditions": {
+        "case": "lethal_primary_proc"
+      }
+    },
+    {
+      "id": "B04.timing.windup_ms.1",
+      "measurement": "B04.timing",
+      "metric": "windup_ms",
+      "conditions": {
+        "case": "constant_speed"
+      }
+    },
+    {
+      "id": "B04.timing.windup_ms.2",
+      "measurement": "B04.timing",
+      "metric": "windup_ms",
+      "conditions": {
+        "case": "speed_change"
+      }
+    },
+    {
+      "id": "B04.timing.natural_recovery_ms.1",
+      "measurement": "B04.timing",
+      "metric": "natural_recovery_ms",
+      "conditions": {
+        "case": "constant_speed"
+      }
+    },
+    {
+      "id": "B04.timing.natural_recovery_ms.2",
+      "measurement": "B04.timing",
+      "metric": "natural_recovery_ms",
+      "conditions": {
+        "case": "R_expiry"
+      }
+    },
+    {
+      "id": "B04.effects.shield_damage.1",
+      "measurement": "B04.effects",
+      "metric": "shield_damage",
+      "conditions": {
+        "case": "typed_priority"
+      }
+    },
+    {
+      "id": "B04.effects.shield_damage.2",
+      "measurement": "B04.effects",
+      "metric": "shield_damage",
+      "conditions": {
+        "case": "expiry_boundary"
+      }
+    },
+    {
+      "id": "B04.effects.healing.1",
+      "measurement": "B04.effects",
+      "metric": "healing",
+      "conditions": {
+        "case": "mixed_hit_vamp"
+      }
+    },
+    {
+      "id": "B04.effects.damage.1",
+      "measurement": "B04.effects",
+      "metric": "damage",
+      "conditions": {
+        "case": "modifier_stacking"
+      }
+    }
+  ]
+}
