@@ -656,6 +656,316 @@
       ],
       "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
       "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3-super-minion-hp",
+      "claim_id": "7.3-super-minion-hp",
+      "entity_id": "mechanic:super-minion",
+      "field": "minion.base_health",
+      "unit": "health",
+      "patch": "7.3",
+      "mode": "standard_balance",
+      "before": 800,
+      "after": 1100,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3-minion-xp-range",
+      "claim_id": "7.3-minion-xp-range",
+      "entity_id": "mechanic:lane-minions",
+      "field": "minion.xp_range",
+      "unit": "published_range_units",
+      "patch": "7.3",
+      "mode": "standard_balance",
+      "before": 8,
+      "after": 10,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3-outer-turret-hp",
+      "claim_id": "7.3-outer-turret-hp",
+      "entity_id": "map:outer-turret",
+      "field": "structure.health",
+      "unit": "health",
+      "patch": "7.3",
+      "mode": "standard_balance",
+      "before": 3000,
+      "after": 7000,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3-inner-turret-hp",
+      "claim_id": "7.3-inner-turret-hp",
+      "entity_id": "map:inner-turret",
+      "field": "structure.health",
+      "unit": "health",
+      "patch": "7.3",
+      "mode": "standard_balance",
+      "before": 3000,
+      "after": 4500,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3-inhibitor-turret-hp",
+      "claim_id": "7.3-inhibitor-turret-hp",
+      "entity_id": "map:inhibitor-turret",
+      "field": "structure.health",
+      "unit": "health",
+      "patch": "7.3",
+      "mode": "standard_balance",
+      "before": 3200,
+      "after": 4250,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3-ranked-platinum-diamond-bans",
+      "claim_id": "7.3-ranked-platinum-diamond-bans",
+      "entity_id": "game_rule:ranked-platinum-diamond",
+      "field": "draft.bans_per_team",
+      "unit": "bans",
+      "patch": "7.3",
+      "mode": "ranked",
+      "before": 3,
+      "after": 5,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3a-smite-burn",
+      "claim_id": "7.3a-smite-burn",
+      "entity_id": "spell:smite",
+      "field": "burn.base_damage_range",
+      "unit": "damage",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": [
+        30,
+        198
+      ],
+      "after": [
+        22,
+        162
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3a-nexus-hp",
+      "claim_id": "7.3a-nexus-hp",
+      "entity_id": "map:nexus",
+      "field": "structure.health",
+      "unit": "health",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 5500,
+      "after": 4000,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3a-plate-resist",
+      "claim_id": "7.3a-plate-resist",
+      "entity_id": "map:summoners-rift-turrets",
+      "field": "structure.plate_resistance",
+      "unit": "resistance",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 30,
+      "after": 20,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3a-plate-duration",
+      "claim_id": "7.3a-plate-duration",
+      "entity_id": "map:summoners-rift-turrets",
+      "field": "structure.plate_resistance_duration",
+      "unit": "seconds",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 20,
+      "after": 10,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3a-deaths-dance-price",
+      "claim_id": "7.3a-deaths-dance-price",
+      "entity_id": "item:deaths-dance",
+      "field": "price",
+      "unit": "gold",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 3200,
+      "after": 3300,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3b-electrocute-base",
+      "claim_id": "7.3b-electrocute-base",
+      "entity_id": "rune:electrocute",
+      "field": "damage.base_range",
+      "unit": "damage",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        40,
+        210
+      ],
+      "after": [
+        60,
+        210
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3b-cheap-shot-cd",
+      "claim_id": "7.3b-cheap-shot-cd",
+      "entity_id": "rune:cheap-shot",
+      "field": "cooldown",
+      "unit": "seconds",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 7,
+      "after": 5,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3b-grasp-dmg",
+      "claim_id": "7.3b-grasp-dmg",
+      "entity_id": "rune:grasp-of-the-undying",
+      "field": "damage.max_health_ratio",
+      "unit": "ratio",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 0.033,
+      "after": 0.03,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3b-grasp-health",
+      "claim_id": "7.3b-grasp-health",
+      "entity_id": "rune:grasp-of-the-undying",
+      "field": "stack.health_gain",
+      "unit": "health",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 10,
+      "after": 8,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3b-aery-shield",
+      "claim_id": "7.3b-aery-shield",
+      "entity_id": "rune:aery",
+      "field": "shield.base_range",
+      "unit": "health",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        25,
+        120
+      ],
+      "after": [
+        20,
+        100
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3b-crimson-raptor-hp",
+      "claim_id": "7.3b-crimson-raptor-hp",
+      "entity_id": "objective:crimson-raptor",
+      "field": "stats.base_health",
+      "unit": "health",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 1000,
+      "after": 1100,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3b-crimson-raptor-growth",
+      "claim_id": "7.3b-crimson-raptor-growth",
+      "entity_id": "objective:crimson-raptor",
+      "field": "stats.health_growth",
+      "unit": "health_per_level",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 110,
+      "after": 125,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3b-raptor-hp",
+      "claim_id": "7.3b-raptor-hp",
+      "entity_id": "objective:raptor",
+      "field": "stats.base_health",
+      "unit": "health",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 500,
+      "after": 550,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3b-raptor-growth",
+      "claim_id": "7.3b-raptor-growth",
+      "entity_id": "objective:raptor",
+      "field": "stats.health_growth",
+      "unit": "health_per_level",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 55,
+      "after": 65,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3b-yun-tal-price",
+      "claim_id": "7.3b-yun-tal-price",
+      "entity_id": "item:yun-tal-wildarrows",
+      "field": "price",
+      "unit": "gold",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 3100,
+      "after": 3000,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
+    },
+    {
+      "id": "7.3f-smite-burn",
+      "claim_id": "7.3f-smite-burn",
+      "entity_id": "spell:smite",
+      "field": "burn.base_damage_range",
+      "unit": "damage",
+      "patch": "7.3f",
+      "mode": "standard_balance",
+      "before": [
+        22,
+        162
+      ],
+      "after": [
+        18,
+        158
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+      "before_basis": "Publisher-reported preceding value; not an independently dated prior snapshot."
     }
   ]
 }

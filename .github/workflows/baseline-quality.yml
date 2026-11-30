@@ -19,6 +19,7 @@ jobs:
       - run: python -m tools.check_evidence
       - run: python -m tools.check_patches
       - run: python -m tools.check_research_batch
+      - run: python -m tools.research_lookup
       - run: python -m tools.build_reference --out out/rift-core-reference.zip
       - uses: actions/upload-artifact@v4
         with:

@@ -194,6 +194,38 @@
       "trigger.health_threshold": [
         "probability",
         "ratio"
+      ],
+      "damage.base_range": [
+        "range_pair",
+        "damage"
+      ],
+      "damage.bonus_ad_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "damage.ap_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "damage.max_health_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "stack.health_gain": [
+        "nonnegative",
+        "health"
+      ],
+      "shield.base_range": [
+        "range_pair",
+        "health"
+      ],
+      "shield.bonus_ad_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "shield.ap_ratio": [
+        "nonnegative",
+        "ratio"
       ]
     },
     "spell": {
@@ -232,6 +264,54 @@
       "smite.second_upgrade_stacks": [
         "integer",
         "stacks"
+      ],
+      "burn.base_damage_range": [
+        "range_pair",
+        "damage"
+      ],
+      "shield.amount_range": [
+        "range_pair",
+        "health"
+      ],
+      "effect.duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.damage_reduction": [
+        "probability",
+        "ratio"
+      ],
+      "effect.slow": [
+        "probability",
+        "ratio"
+      ],
+      "heal.amount_range": [
+        "range_pair",
+        "health"
+      ],
+      "damage.true_range": [
+        "range_pair",
+        "damage"
+      ],
+      "effect.healing_reduction": [
+        "probability",
+        "ratio"
+      ],
+      "effect.channel_time": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.initial_structure_only_time": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.cc_immunity_duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "charges": [
+        "integer",
+        "charges"
       ]
     },
     "mechanic": {
@@ -274,6 +354,38 @@
       "baron.reduction_vs_turrets_excluding_super": [
         "probability",
         "ratio"
+      ],
+      "minion.base_health": [
+        "nonnegative",
+        "health"
+      ],
+      "minion.champion_damage_multiplier": [
+        "nonnegative",
+        "ratio"
+      ],
+      "minion.structure_damage_multiplier": [
+        "nonnegative",
+        "ratio"
+      ],
+      "minion.ms_start": [
+        "nonnegative",
+        "seconds"
+      ],
+      "minion.ms_interval": [
+        "nonnegative",
+        "seconds"
+      ],
+      "minion.ms_gain": [
+        "nonnegative",
+        "movement_speed"
+      ],
+      "minion.ms_max_steps": [
+        "integer",
+        "stacks"
+      ],
+      "minion.xp_range": [
+        "nonnegative",
+        "published_range_units"
       ]
     },
     "objective": {
@@ -304,6 +416,14 @@
       "stats.level_range": [
         "range_pair",
         "levels"
+      ],
+      "stats.base_health": [
+        "nonnegative",
+        "health"
+      ],
+      "stats.health_growth": [
+        "nonnegative",
+        "health_per_level"
       ]
     },
     "map": {
@@ -314,6 +434,30 @@
       "rule": [
         "rule",
         "rule"
+      ],
+      "structure.health": [
+        "nonnegative",
+        "health"
+      ],
+      "structure.plate_thresholds": [
+        "descending_ratios",
+        "ratio"
+      ],
+      "structure.plate_gold": [
+        "integer",
+        "gold"
+      ],
+      "structure.plate_resistance": [
+        "nonnegative",
+        "resistance"
+      ],
+      "structure.plate_resistance_duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "structure.melee_damage_multiplier": [
+        "nonnegative",
+        "ratio"
       ]
     },
     "economy": {
@@ -350,6 +494,14 @@
       "team_size": [
         "integer",
         "players"
+      ],
+      "draft.bans_per_team": [
+        "integer",
+        "bans"
+      ],
+      "season.start_date": [
+        "date",
+        "date_utc"
       ]
     },
     "patch": {
@@ -360,6 +512,10 @@
       "change.rule": [
         "rule",
         "rule"
+      ],
+      "publication_date": [
+        "date",
+        "date_utc"
       ]
     },
     "ranked_stat": {

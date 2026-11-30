@@ -19,6 +19,15 @@
         "pocket-sylas-w-pre-g"
       ],
       "decision": "5% older tooltip and 6.5% patch note are not comparable at same patch/mode. Do not label disputed."
+    },
+    {
+      "id": "spell-cross-patch-unknown",
+      "kind": "scope_mismatch",
+      "claim_ids": [
+        "wrstats-7.3g-cleanse-effect-cc_immunity_duration",
+        "pocket-unknown-cleanse-effect-cc_immunity_duration"
+      ],
+      "decision": "Agreement in the numbers does not establish same patch, mode or independent upstream."
     }
   ],
   "source_policy": "Manual selection of minimal numeric facts and original summaries for reference only; no bulk acquisition, copied descriptions or canonical approval."

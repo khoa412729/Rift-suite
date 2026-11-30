@@ -41,6 +41,8 @@ def validate_field(record):
         require(isinstance(value,list) and len(value)==2 and all(nonnegative(x) for x in value) and value[0]<=value[1], "invalid range")
     elif kind == "hit_series":
         require(isinstance(value,list) and len(value)==4 and all(nonnegative(x) for x in value), "invalid hit sequence")
+    elif kind == "descending_ratios":
+        require(isinstance(value,list) and len(value)>0 and all(nonnegative(x) and x<=1 for x in value) and all(a>b for a,b in zip(value,value[1:])), "invalid descending ratio thresholds")
     elif kind == "rank_series":
         require(isinstance(value, list) and len(value) in (3,4) and all(nonnegative(x) for x in value), "invalid rank series")
     elif kind == "integer":

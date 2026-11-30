@@ -1,9 +1,8 @@
-# Bảng điều hành — Research batch A/B (30/11/2026)
-- Main và repo khác giữ nguyên. M1/M2/M3/M4/M5 đang triển khai.
-- R2: hai blocker quyền sử dụng và sao chép vẫn mở; dữ liệu gốc chưa nhập. 18 nguồn có đánh giá sơ bộ, không cấp quyền thu thập hàng loạt.
-- Kho nghiên cứu có 91 bản ghi tham chiếu, 44 thay đổi chọn lọc từ Riot 7.3d/7.3f/7.3g, cùng thông số lịch sử 7.3, 6 đối chiếu WRstats cùng upstream Riot, 6 dữ kiện thẻ trang bị và 1 tooltip Sylas cũ. Không xác nhận đầy đủ patch, Ranked hoặc client.
-- Tách chuẩn thường (standard_balance, không khẳng định Ranked), AAA ARAM, ARAM, và chế độ chưa biết. So sánh nguồn cùng patch/phạm vi; WRstats archive không là bằng chứng độc lập. Wild Rift Pocket tooltip 7.3f không ghi đè 7.3g.
-- Chuẩn 87 trường/12 nhóm; bổ sung dữ liệu theo cấp kỹ năng. Kiểm tra trước: 44/44 PASS tại 7c9985f9d16a40cf8ebe129f78786a8869e4343e, run 46440107660, gói tham chiếu nội bộ artifact 15389232349. Batch A: 52/52 PASS tại 97a1188a0efaa9ab503a8bf1f925811e3cd23bac, run 46442353246. Batch B: chờ kiểm tra commit mới.
-- Quy trình nộp thực nghiệm có kiểm tra cấu trúc; 0 quan sát thực tế, chưa phê duyệt độc lập. Bản chuẩn và phát hành BLOCKED.
+# Bảng điều hành — Research batch C (30/11/2026)
+- Main và repo phụ thuộc giữ nguyên. M1–M5 đang triển khai; hai blocker quyền và sao chép R2 chưa xử lý.
+- 167 bản ghi tham chiếu, 66 thay đổi được công bố; 126 trường/12 nhóm. Thêm Rune 7.3b, phép bổ trợ, lính, trụ, luật Ranked và ngày công bố patch. Không đồng nhất ngày công bố với triển khai.
+- WRstats ghi patch 7.3g nhưng khu vực/chế độ không rõ; Wild Rift Pocket danh sách phép chưa chốt patch. Không tự xác nhận Ranked hoặc độc lập.
+- Thêm truy vấn đúng patch/khu vực/chế độ; dữ liệu khác phạm vi chỉ trả về danh sách tham khảo, không có giá trị chuẩn.
+- CI trước: 56/56 ở e80c7d993908fbb4d827633b14e1d63e64c932ad, run 46442769041. Batch C chờ CI. 0 quan sát client, không có quyền nhập hàng loạt và không phát hành.
 ## Tiếp theo
-Kiểm tra CI batch B, mở rộng nghiên cứu các mốc trước đó và dữ liệu riêng từng nguồn; tăng độ phủ công thức, rune, bản đồ và phép bổ trợ; hoàn thiện đánh giá độc lập và hồ sơ quyền theo trường. Không tự nâng cấp bằng chứng hoặc đổi pin ứng dụng.
+Kiểm tra CI, nghiên cứu thống kê có thời gian/rank/role/sample rõ; mở rộng các cơ chế thực tế và đối chiếu độc lập; thiết lập phê duyệt thực nghiệm.

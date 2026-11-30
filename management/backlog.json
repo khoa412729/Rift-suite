@@ -129,6 +129,12 @@
           "run_id": 46442353246,
           "tests_passed": 52,
           "check": "Research batch A passed; 46 records, 32 reported changes, 40 scope groups, internal reference bundle."
+        },
+        {
+          "tested_commit": "e80c7d993908fbb4d827633b14e1d63e64c932ad",
+          "run_id": 46442769041,
+          "tests_passed": 56,
+          "check": "91 records, 44 reported changes, 85 groups; CI pass; release blocked."
         }
       ]
     },
@@ -177,6 +183,16 @@
           "run_id": 46442353246,
           "tests_passed": 52,
           "check": "Research batch A passed; 46 records, 32 reported changes, 40 scope groups, internal reference bundle."
+        },
+        {
+          "tested_commit": "e80c7d993908fbb4d827633b14e1d63e64c932ad",
+          "run_id": 46442769041,
+          "tests_passed": 56,
+          "check": "91 records, 44 reported changes, 85 groups; CI pass; release blocked."
+        },
+        {
+          "file": "tools/research_lookup.py",
+          "check": "Exact scope lookups never use prior/unknown patch as canonical."
         }
       ]
     },
@@ -204,6 +220,16 @@
         {
           "file": "knowledge/research.json",
           "check": "Batch B: 91 reference records; attack speed, jungle, Smite, Baron, Elder, turret and item updates. CI pending."
+        },
+        {
+          "tested_commit": "e80c7d993908fbb4d827633b14e1d63e64c932ad",
+          "run_id": 46442769041,
+          "tests_passed": 56,
+          "check": "91 records, 44 reported changes, 85 groups; CI pass; release blocked."
+        },
+        {
+          "file": "knowledge/research_summary.json",
+          "check": "Research C: 167 records, 66 reported changes, CI pending."
         }
       ]
     },
@@ -240,6 +266,12 @@
           "run_id": 46442353246,
           "tests_passed": 52,
           "check": "Research batch A passed; 46 records, 32 reported changes, 40 scope groups, internal reference bundle."
+        },
+        {
+          "tested_commit": "e80c7d993908fbb4d827633b14e1d63e64c932ad",
+          "run_id": 46442769041,
+          "tests_passed": 56,
+          "check": "91 records, 44 reported changes, 85 groups; CI pass; release blocked."
         }
       ]
     },
