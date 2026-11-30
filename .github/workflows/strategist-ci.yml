@@ -56,6 +56,14 @@ jobs:
       - name: Full sampled stress
         if: success() || failure()
         run: python dev/stress1163.py Rift_Strategist_v1c_internal.html
+      - name: Version-aware all-role and import compatibility
+        if: success() || failure()
+        run: python v1c/qa110_v1c.py Rift_Strategist_v1c_internal.html
+      - name: Ranking A/B and decision fixture regression
+        if: success() || failure()
+        run: |
+          mkdir -p qa/completion
+          python dev/qa_ranking_completion.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html
       - name: Retain current candidate test evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -66,4 +74,6 @@ jobs:
             /tmp/control-windows.json
             v1c/qa/intelligence.json
             Rift_Strategist_v11_0_6_3_stress_results.json
+            Rift_Strategist_v11_0_6_final_QA.json
+            qa/completion/
           if-no-files-found: warn

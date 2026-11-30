@@ -7,12 +7,12 @@
     {
       "id": "product-boundary",
       "status": "PARTIAL",
-      "evidence": "Packaging allowlist, route contract, network/active resource checks and nine controls passed in Actions run 46340608074; semantic admission and dynamic audit not fully certified."
+      "evidence": "Packaging, nine boundary controls, reproducible HTML and offline Chromium UI/data checks passed in current run 46342113010. Full semantic admission and dynamic audit not certified."
     },
     {
       "id": "protected-foundation",
       "status": "PASS",
-      "evidence": "core script blocks byte-identical; runtime BASE_META/FOUNDATION/KN115/EVIDENCE113 equal"
+      "evidence": "Protected Foundation verifier and runtime equality checks passed in run 46342113010."
     },
     {
       "id": "architecture",
@@ -22,42 +22,42 @@
     {
       "id": "roster-audit",
       "status": "PASS",
-      "evidence": "143x16 structural audit; no source-truth certification"
+      "evidence": "Structural audit: 143 x 16 fields and 7293 registry checks on current candidate. No full source-truth or decision-value certification."
     },
     {
       "id": "evidence",
-      "status": "OPEN",
-      "evidence": "17 inherited E1 preserved; 3 patch-labelled source-reviewed E3 claims with bounded activation. Field-level E0/E1 counts unchanged; native execution and full roster review open. Candidate CI pending."
+      "status": "PARTIAL",
+      "evidence": "17 inherited E1 preserved; three E3 patch-labelled source-reviewed claims with bounded activation; guidance is E2. 22 schema controls and 23 reviewed control-window controls passed in run 46342113010. Full roster source review, independent gameplay review and broader typed ingestion remain open."
     },
     {
       "id": "interaction-intelligence",
       "status": "PARTIAL",
-      "evidence": "Legacy fallback precedence unchanged; reviewed control-window guidance wired into three surfaces. Candidate controls pending; semantic and broader independent review open."
+      "evidence": "40612 pair contexts, 20663 predicate controls and 23 reviewed control-window controls passed in run 46342113010. Broader independent strategic review and exception validation remain open."
     },
     {
       "id": "decision-consistency",
       "status": "PARTIAL",
-      "evidence": "known flex fixture and regression PASS; not exhaustive strategic efficacy"
+      "evidence": "22 context controls and 23 reviewed control-window controls passed in run 46342113010; targeted integration only, not full strategic benchmark or efficacy validation."
     },
     {
       "id": "build-legality",
       "status": "PASS",
-      "evidence": "456 supported role-mode cases and 715 all-role scenarios; sampled stress"
+      "evidence": "456 supported role-mode scenarios, 3192 role-mode assertions and sampled stress passed in run 46342113010. 715 all-role coverage remains historical until rerun."
     },
     {
       "id": "uncertainty",
       "status": "PARTIAL",
-      "evidence": "Local matchup and resource lower-bound integration passed 22/22 targeted controls plus expanded QA on artifact 11d84e3bae82f88e02085ce42b86c7d3ff78f428e86f1e32e3f130c899f95ba1 (Actions 46341409334). Further flex/role audit remains open."
+      "evidence": "22 local matchup/resource/context controls passed again on current candidate; full uncertainty audit remains open."
     },
     {
       "id": "regression",
       "status": "PARTIAL",
-      "evidence": "12/16 unchanged historical suites; updated version harness PASS; 3 other historical failures retained; modern A/B PASS"
+      "evidence": "Historical 12/16 unchanged suites and three retained failures plus version harness pass remain distinct. Current expanded CI passed run 46342113010. Version-aware all-role and ranking A/B reruns added to next CI; results not yet claimed."
     },
     {
       "id": "stress",
       "status": "PASS",
-      "evidence": "5 seeds, 49457 assertions, zero failure"
+      "evidence": "5 seeds, 49457 assertions, zero assertion failures, current run 46342113010. Diagnostic counts retained including one permitted mana_on_manaless exception."
     },
     {
       "id": "compatibility",
@@ -67,8 +67,38 @@
     {
       "id": "reproducibility",
       "status": "PASS",
-      "evidence": "deterministic source build, input hashes preserved"
+      "evidence": "Canonical Python source build byte-compared to current HTML in run 46342113010."
     }
   ],
-  "evidenceScope": "artifactSha256 identifies the imported v1c checkpoint; new candidate QA is tracked by commit and artifact hash in Actions. Do not treat historical PASS entries as fresh results."
+  "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
+  "currentCandidate": {
+    "commit": "6bb57127bbd08dac7e8772f8a04beb95158bcc89",
+    "artifactSha256": "37356baa2fcd26b1c90875852c53d529f613d6f0b02a1afe551e959779a06ae8",
+    "actionsRun": 46342113010,
+    "actionsArtifactId": 15342796082,
+    "ciStatus": "PASS",
+    "verified": {
+      "boundaryControls": 9,
+      "researchSchemaControls": 22,
+      "decisionContextControls": 22,
+      "controlWindowControls": 23,
+      "registryChecks": 7293,
+      "pairContexts": 40612,
+      "predicateControls": 20663,
+      "supportedRoleModeScenarios": 456,
+      "roleModeAssertions": 3192,
+      "stressSeeds": 5,
+      "stressAssertions": 49457,
+      "stressFailures": 0
+    },
+    "scope": "Current artifact tested in Chromium CI. This is not native execution, independent strategic outcome validation or release acceptance. Stress diagnostics are retained; zero assertion failures does not mean zero strategic caveats."
+  },
+  "remaining": [
+    "Complete semantic product boundary audit",
+    "Consolidate remaining overrides and legacy fallbacks with behavioral parity",
+    "Full decision-value roster source review and broader typed evidence activation",
+    "Complete shared decision intelligence across Draft, Build and Game Plan",
+    "Independent benchmark fixtures, exception review and calibration where supported",
+    "Resolve retained historical regression failures and test native devices/file-origin"
+  ]
 }
