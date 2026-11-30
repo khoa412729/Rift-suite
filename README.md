@@ -39,3 +39,5 @@ M2.2b adds explicit `control` scenario action (blind, hard, attack_speed_slow, m
 M2.3: `defense` supports explicit untargetability, damage immunity and death floor; `control` adds root/silence/disarm/stun/airborne/polymorph; `shield` supports magic-only `blocks_control`. See M2 interactions documentation; no named champion behavior verified.
 
 M2.4: timed `ally_buff`, `ally_heal`, `cleanse`, `ally_hit` and `resistance_debuff` actions add generic allied synergy hypotheses. No automatic named champion mechanics; see docs/M2_INTERACTIONS.md.
+
+M2.5: finite ally_hit charges, timed attack_range/tenacity, periodic_heal, optional overheal shield, ally_zone and zone_distance. Synthetic combined example: `python -m yilab.scenario examples/multi_ally.json`. Zone membership is explicit distance, not autonomous movement; no champion-specific outcomes verified.

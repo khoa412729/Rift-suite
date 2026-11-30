@@ -77,6 +77,10 @@ def _apply(t,a):
         args=dict(args); args["packet"]=construct(Damage,args["packet"]); t.grant_ally_hit(**args)
     elif op=="resistance_debuff":
         keys(args,("target","name","kind","duration"),("flat","percent")); t.grant_resistance_debuff(**args)
+    elif op=="ally_zone":
+        keys(args,("name","kind","amount","duration","radius","distance")); t.grant_zone(**args)
+    elif op=="zone_distance":
+        keys(args,("name","distance")); t.zone_distance(**args)
     elif op=="ally_buff":
         keys(args,("name","kind","amount","duration")); t.grant_buff(**args)
     elif op=="ally_heal":

@@ -19,12 +19,12 @@ def transaction(method):
     def run(self,*args,**kwargs):
         self._c.validate_state()
         saved=checkpoint(self._c)
-        old=(self._progress,self._pending,dict(self._dist),dict(self._controls),dict(self._heals))
+        old=(self._progress,self._pending,dict(self._dist),dict(self._controls),dict(self._heals),dict(self._zones))
         try:
             return method(self,*args,**kwargs)
         except Exception:
             restore(self._c,saved)
-            self._progress,self._pending,self._dist,self._controls,self._heals=old
+            self._progress,self._pending,self._dist,self._controls,self._heals,self._zones=old
             raise
     return run
 
@@ -47,6 +47,7 @@ class TimedCombat:
         self._pending=None
         self._controls={}
         self._heals={}
+        self._zones={}
 
     def _active(self,kind):
         entry=self._controls.get(kind)
@@ -99,9 +100,52 @@ class TimedCombat:
         return self._c.grant_resistance_debuff(*args,**kwargs)
 
     @transaction
-    def grant_buff(self,*args,**kwargs):
-        self._c.grant_buff(*args,**kwargs)
+    def grant_buff(self,name,kind,amount,duration):
+        if isinstance(name,str) and name.startswith("zone:"):
+            raise ValueError("reserved zone buff prefix")
+        self._c.grant_buff(name,kind,amount,duration)
         self.effective_reach()
+
+    def _sync_zone(self,name):
+        c=self._c
+        expires,kind,amount,radius,distance=self._zones[name]
+        key="zone:"+name
+        inside=distance<=radius
+        active=key in c._buffs
+        if inside and not active:
+            c.grant_buff(key,kind,amount,expires-c.yi.now)
+            self.effective_reach()
+        elif active and not inside:
+            del c._buffs[key]
+            c.trace.append({"time_ms":c.yi.now,"kind":"zone_buff_removed","name":name,"status":"scenario_model"})
+        if inside!=active:
+            c.trace.append({"time_ms":c.yi.now,"kind":"zone_enter" if inside else "zone_exit","name":name,"status":"scenario_model"})
+
+    @transaction
+    def grant_zone(self,name,kind,amount,duration,radius,distance):
+        c=self._c
+        c._alive()
+        if not c.policy.extended_yi:
+            raise UnsupportedMechanic("zone requires extended profile")
+        if not isinstance(name,str) or not name or name in self._zones or kind not in ("ad","ap","attack_speed","movement_speed","damage_amp","attack_range","tenacity") or type(duration) is not int or duration<=0:
+            raise ValueError("zone configuration")
+        nonnegative(amount,"zone buff amount")
+        if kind=="tenacity" and amount>1:
+            raise ValueError("zone tenacity fraction")
+        nonnegative(radius,"zone radius")
+        nonnegative(distance,"zone distance")
+        self._zones[name]=(c.yi.now+duration,kind,amount,radius,distance)
+        c.trace.append({"time_ms":c.yi.now,"kind":"zone_start","name":name,"expires":c.yi.now+duration,"status":"scenario_model"})
+        self._sync_zone(name)
+
+    @transaction
+    def zone_distance(self,name,distance):
+        self._c._alive()
+        if not isinstance(name,str) or name not in self._zones:
+            raise ValueError("unknown active zone")
+        nonnegative(distance,"zone distance")
+        self._zones[name]=(*self._zones[name][:4],distance)
+        self._sync_zone(name)
 
     @transaction
     def ally_heal(self,amount,**kwargs):
@@ -160,7 +204,8 @@ class TimedCombat:
                          "effective_attack_speed":self._c.effective_attack_speed()*self._slow_multiplier("attack_speed_slow"),
                          "ally_movement_bonus":self._c._bonus("movement_speed",self._c.yi.now),
                          "effective_reach":self.effective_reach(),"tenacity":self._c.tenacity(self._c.yi.now),
-                         "periodic_heals":{k:{"next":v[0],"interval":v[1],"remaining":v[2],"amount":v[3]} for k,v in sorted(self._heals.items())}})
+                         "periodic_heals":{k:{"next":v[0],"interval":v[1],"remaining":v[2],"amount":v[3]} for k,v in sorted(self._heals.items())},
+                         "zones":{k:{"expires":v[0],"kind":v[1],"amount":v[2],"radius":v[3],"distance":v[4],"inside":v[4]<=v[3]} for k,v in sorted(self._zones.items())}})
 
     def effective_reach(self):
         return nonnegative(self._reach+self._c._bonus("attack_range",self._c.yi.now),"effective reach")
@@ -269,7 +314,7 @@ class TimedCombat:
             end=min(time_ms,c.yi.r_until) if c.yi.r_active and not (c.yi.channeling and c.yi.w_pause_effects) else time_ms
             if c.yi.channeling and c.yi.w_pause_effects:
                 end=min(end,c.yi.w_until)
-            expiry=[v[0] for v in self._controls.values() if v[0]>now]+[v[0] for v in c._buffs.values() if v[0]>now]+[v[0] for v in c._ally_hits.values() if v[0]>now]
+            expiry=[v[0] for v in self._controls.values() if v[0]>now]+[v[0] for v in c._buffs.values() if v[0]>now]+[v[0] for v in c._ally_hits.values() if v[0]>now]+[v[0] for v in self._zones.values() if v[0]>now]
             if expiry: end=min(end,min(expiry))
             if self._heals: end=min(end,min(v[0] for v in self._heals.values()))
             if self._pending:
@@ -282,6 +327,9 @@ class TimedCombat:
             for kind in sorted(k for k,v in self._controls.items() if v[0]<=end):
                 del self._controls[kind]
                 c.trace.append({"time_ms":end,"kind":"control_expire","control":kind,"status":"scenario_model"})
+            for name in sorted(k for k,v in self._zones.items() if v[0]<=end):
+                del self._zones[name]
+                c.trace.append({"time_ms":end,"kind":"zone_expire","name":name,"status":"scenario_model"})
             if self._heals: self._resolve_periodic_heals(end)
             if self._pending and self._progress>=self._windup:
                 target,crit,secondary,retarget=self._pending
