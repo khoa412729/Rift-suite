@@ -2,7 +2,7 @@
 import json
 import re
 from pathlib import Path
-from tools.field_types import validate_field
+from tools.field_types import validate_field, identifier
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -10,7 +10,7 @@ def require(ok, msg):
     if not ok:
         raise ValueError(msg)
 
-def validate_patch(data, claim_ids):
+def validate_patch(data, claims):
     require(data["schema"] == 1, "schema")
     versions = data["versions"]
     by_id = {v["id"]: v for v in versions}
@@ -28,10 +28,16 @@ def validate_patch(data, claim_ids):
         require(data["baseline"] in seen, "disconnected patch")
     seen = set()
     for c in data["changes"]:
-        require(set(c) == {"from_patch","to_patch","entity_id","domain","field","unit","before","after","claim_id"}, "change shape")
+        require(set(c) == {"from_patch","to_patch","entity_id","domain","field","unit","region","mode","before","after","claim_id"}, "change shape")
         require(c["to_patch"] in by_id and by_id[c["to_patch"]]["parent"] == c["from_patch"], "non-adjacent transition")
-        require(c["claim_id"] in claim_ids, "missing change claim")
-        key = tuple(c[k] for k in ("to_patch","entity_id","domain","field"))
+        require(c["claim_id"] in claims, "missing change claim")
+        claim = claims[c["claim_id"]]
+        require(identifier(c["entity_id"]) and c["entity_id"].split(":")[0] == c["domain"], "invalid change entity")
+        require(all(isinstance(c[k], str) and c[k].strip() and c[k] not in {"unknown","unspecified"} for k in ("region","mode")), "explicit change scope required")
+        require(all(claim.get(k) == c[k] for k in ("entity_id","domain","field","unit","region","mode")), "change evidence scope mismatch")
+        require(claim.get("patch") == c["to_patch"] and claim.get("value") == c["after"], "change evidence value or patch mismatch")
+        require(claim.get("verification_status") in {"documented","observed","reproduced"}, "change evidence status insufficient")
+        key = tuple(c[k] for k in ("to_patch","entity_id","domain","field","region","mode"))
         require(key not in seen, "duplicate change")
         seen.add(key)
         for k in ("before","after"):
@@ -42,7 +48,7 @@ def validate_patch(data, claim_ids):
 def main():
     data = json.loads((ROOT / "patches/lineage.json").read_text(encoding="utf-8"))
     claims = json.loads((ROOT / "knowledge/research.json").read_text(encoding="utf-8"))["records"]
-    print(json.dumps(validate_patch(data, {r["id"] for r in claims}), sort_keys=True))
+    print(json.dumps(validate_patch(data, {r["id"]:r for r in claims}), sort_keys=True))
 
 if __name__ == "__main__":
     main()

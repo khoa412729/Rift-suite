@@ -126,6 +126,10 @@
         {
           "file": "sources/rights_review.json",
           "check": "18/18 preliminary dispositions recorded; no blanket ingestion clearance; field-level provenance and rights remain unresolved."
+        },
+        {
+          "file": "sources/use_policy.json",
+          "check": "Field-level authorization template; no permission granted."
         }
       ],
       "blocker": "Source-specific access/rights and field-level upstream assessment not complete."
@@ -171,7 +175,12 @@
         "RC-005",
         "RC-007"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "file": "tools/build_reference.py",
+          "check": "Internal reference-only deterministic bundle and integrity checks; CI pending."
+        }
+      ]
     },
     {
       "id": "RC-010",
@@ -246,7 +255,7 @@
       "id": "RC-014",
       "milestone": "M2",
       "priority": "P1",
-      "status": "in_review",
+      "status": "done",
       "title": "Xây dựng quy trình nhận kết quả thử nghiệm",
       "acceptance": "Kiểm tra metadata, tệp đính kèm, trạng thái chưa duyệt và kiểm thử thực tế; không xác nhận client giả.",
       "dependencies": [],
@@ -256,6 +265,13 @@
         },
         {
           "file": "tools/check_evidence.py"
+        },
+        {
+          "tested_commit": "cb71676292b5d25181b38f83277048e286a9125a",
+          "run_id": 46439883063,
+          "tests_passed": 40,
+          "tests_total": 40,
+          "check": "Metadata/research/evidence intake/patch checks passed; no real client observations; release blocked."
         }
       ]
     },
@@ -273,6 +289,17 @@
         },
         {
           "file": "tools/check_patches.py"
+        },
+        {
+          "tested_commit": "cb71676292b5d25181b38f83277048e286a9125a",
+          "run_id": 46439883063,
+          "tests_passed": 40,
+          "tests_total": 40,
+          "check": "Metadata/research/evidence intake/patch checks passed; no real client observations; release blocked."
+        },
+        {
+          "file": "tools/check_patches.py",
+          "check": "Added exact scope and value matching; further CI pending."
         }
       ]
     }

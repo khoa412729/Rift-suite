@@ -79,6 +79,9 @@ class PatchTests(unittest.TestCase):
         self.data["versions"][1]["parent"]="7.2"
         with self.assertRaises(ValueError): validate_patch(self.data,set())
     def test_change(self):
-        self.data["changes"]=[dict(from_patch="7.3g",to_patch="7.4",entity_id="item:fixture",domain="item",field="price",unit="gold",before=100,after=200,claim_id="fixture")]
-        self.assertEqual(validate_patch(self.data,{"fixture"})["changes"],1)
+        self.data["changes"]=[dict(from_patch="7.3g",to_patch="7.4",entity_id="item:fixture",domain="item",field="price",unit="gold",region="test",mode="test",before=100,after=200,claim_id="fixture")]
+        claim=dict(entity_id="item:fixture",domain="item",field="price",unit="gold",region="test",mode="test",patch="7.4",value=200,verification_status="documented")
+        self.assertEqual(validate_patch(self.data,{"fixture":claim})["changes"],1)
+        for bad in (dict(claim,value=201),dict(claim,patch="7.3g"),dict(claim,region="other"),dict(claim,verification_status="inferred")):
+            with self.assertRaises(ValueError): validate_patch(self.data,{"fixture":bad})
         with self.assertRaises(ValueError): validate_patch(self.data,set())
