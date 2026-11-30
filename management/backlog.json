@@ -111,6 +111,18 @@
         {
           "file": "knowledge/fields.json",
           "check": "Typed draft vocabulary across 12 domains; fixture tests, new CI pending."
+        },
+        {
+          "tested_commit": "7c9985f9d16a40cf8ebe129f78786a8869e4343e",
+          "run_id": 46440107660,
+          "tests_passed": 44,
+          "tests_total": 44,
+          "artifact_id": 15389232349,
+          "check": "Verified CI logs and reference bundle; release blocked."
+        },
+        {
+          "file": "knowledge/fields.json",
+          "check": "Expanded typed vocabulary and rank-series validation; new CI pending."
         }
       ]
     },
@@ -149,6 +161,10 @@
         {
           "file": "tools/check_knowledge.py",
           "check": "Pilot conflict and same-upstream logic; synthetic comparison tests, no real multi-source factual conflict settled."
+        },
+        {
+          "file": "knowledge/comparison_audit.json",
+          "check": "Real mirror and cross-patch scope comparison; not independent verification."
         }
       ]
     },
@@ -156,13 +172,18 @@
       "id": "RC-008",
       "milestone": "M4",
       "priority": "P2",
-      "status": "open",
+      "status": "in_progress",
       "title": "Mở rộng cơ chế và nội dung",
       "acceptance": "Độ phủ đo theo nhóm; bất kỳ dữ liệu thiếu hoặc suy luận đều được gắn trạng thái.",
       "dependencies": [
         "RC-007"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "file": "knowledge/research.json",
+          "check": "46 reference-only records; selected changes, no client verified facts."
+        }
+      ]
     },
     {
       "id": "RC-009",
@@ -179,6 +200,18 @@
         {
           "file": "tools/build_reference.py",
           "check": "Internal reference-only deterministic bundle and integrity checks; CI pending."
+        },
+        {
+          "tested_commit": "7c9985f9d16a40cf8ebe129f78786a8869e4343e",
+          "run_id": 46440107660,
+          "tests_passed": 44,
+          "tests_total": 44,
+          "artifact_id": 15389232349,
+          "check": "Verified CI logs and reference bundle; release blocked."
+        },
+        {
+          "file": "patches/reported_changes.json",
+          "check": "32 publisher-reported changes in separate historical ledger, no baseline rewrite."
         }
       ]
     },
@@ -279,7 +312,7 @@
       "id": "RC-015",
       "milestone": "M5",
       "priority": "P1",
-      "status": "in_review",
+      "status": "done",
       "title": "Theo dõi chuỗi phiên bản và thay đổi",
       "acceptance": "Kiểm tra chuỗi phiên bản, nguồn và các thay đổi; dữ liệu mẫu không phải patch thật.",
       "dependencies": [],
@@ -300,6 +333,14 @@
         {
           "file": "tools/check_patches.py",
           "check": "Added exact scope and value matching; further CI pending."
+        },
+        {
+          "tested_commit": "7c9985f9d16a40cf8ebe129f78786a8869e4343e",
+          "run_id": 46440107660,
+          "tests_passed": 44,
+          "tests_total": 44,
+          "artifact_id": 15389232349,
+          "check": "Verified CI logs and reference bundle; release blocked."
         }
       ]
     }

@@ -44,7 +44,8 @@ def validate(record, registry, synthetic=False):
     require(record["evidence_kind"] == "synthetic" if synthetic else record["evidence_kind"] != "synthetic", "synthetic boundary")
     require(record["source_id"] in registry, "unknown source")
     source = registry[record["source_id"]]
-    require(record["upstream_identity"] == source["upstream_family"] or source["upstream_family"] in {"mixed_upstream", "unresolved"}, "upstream mismatch")
+    expected = source.get("locator_upstream_overrides", {}).get(record["source_locator"], source["upstream_family"])
+    require(record["upstream_identity"] == expected or (expected in {"mixed_upstream", "unresolved"} and record["upstream_identity"] in {"mixed_upstream", "unresolved"}), "upstream mismatch")
     require(record["source_locator"].startswith("https://") or synthetic, "source locator required")
     validate_field(record)
     if record["evidence_kind"] in {"client_observation", "reproduced_observation"}:
@@ -59,7 +60,10 @@ def compare(records):
         groups[key].append(r)
     results = []
     for key, rows in sorted(groups.items()):
-        values = {json.dumps(r["value"], sort_keys=True, allow_nan=False) for r in rows if r["value"] is not None}
+        values = []
+        for r in rows:
+            if r["value"] is not None and r["value"] not in values:
+                values.append(r["value"])
         families = {r["upstream_identity"] for r in rows if r["upstream_identity"] not in {"unresolved", "mixed_upstream"}}
         state = "disputed" if len(values) > 1 else "consistent_unverified" if values else "unknown"
         results.append({"scope": list(key), "claim_ids": sorted(r["id"] for r in rows), "known_upstream_families": len(families), "state": state, "canonical_value": None})

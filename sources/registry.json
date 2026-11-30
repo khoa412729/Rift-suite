@@ -105,12 +105,15 @@
       "url": "https://wrstats.app/en/items",
       "upstream_family": "wrstats",
       "scope": "Items, runes, spell and patch references",
-      "limitations": "Pages may carry different patch dates; inspect each record.",
+      "limitations": "Pages may carry different patch dates; inspect each record.; the 7.3g patch archive explicitly links the official Riot notes and is counted as the same upstream.",
       "status": "candidate",
       "ingestion": "not_started",
       "rights_review": "restricted",
       "access_review": "terms_page_retrieved_not_data_endpoint",
-      "review_ref": "sources/rights_review.json"
+      "review_ref": "sources/rights_review.json",
+      "locator_upstream_overrides": {
+        "https://wrstats.app/en/patches/7.3g": "riot"
+      }
     },
     {
       "id": "wildrifter",

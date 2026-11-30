@@ -28,6 +28,30 @@
       "stats.base_health": [
         "nonnegative",
         "health"
+      ],
+      "stats.base_armor": [
+        "nonnegative",
+        "armor"
+      ],
+      "stats.base_magic_resistance": [
+        "nonnegative",
+        "magic_resistance"
+      ],
+      "stats.armor_growth": [
+        "nonnegative",
+        "armor_per_level"
+      ],
+      "balance.damage_taken_multiplier": [
+        "nonnegative",
+        "ratio"
+      ],
+      "balance.damage_dealt_multiplier": [
+        "nonnegative",
+        "ratio"
+      ],
+      "balance.attack_speed_ratio_multiplier": [
+        "nonnegative",
+        "ratio"
       ]
     },
     "ability": {
@@ -54,6 +78,42 @@
       "effect.rule": [
         "rule",
         "rule"
+      ],
+      "cooldown.by_rank": [
+        "rank_series",
+        "seconds"
+      ],
+      "damage.base_by_rank": [
+        "rank_series",
+        "damage"
+      ],
+      "damage.bonus_attack_damage_by_rank": [
+        "rank_series",
+        "damage"
+      ],
+      "damage.armor_shred_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "damage.minion_multiplier": [
+        "nonnegative",
+        "ratio"
+      ],
+      "healing.bonus_health_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "healing.attack_damage_by_rank": [
+        "rank_series",
+        "ratio"
+      ],
+      "damage.attack_damage_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "shield.base_by_rank": [
+        "rank_series",
+        "health"
       ]
     },
     "item": {
@@ -76,6 +136,26 @@
       "recipe": [
         "ids",
         "entity_ids"
+      ],
+      "stats.ability_power": [
+        "nonnegative",
+        "ability_power"
+      ],
+      "effect.on_hit_healing": [
+        "nonnegative",
+        "health"
+      ],
+      "effect.attack_speed_granted": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.on_hit_magic_damage": [
+        "nonnegative",
+        "damage"
       ]
     },
     "rune": {
@@ -86,6 +166,10 @@
       "cooldown": [
         "nonnegative",
         "seconds"
+      ],
+      "trigger.health_threshold": [
+        "probability",
+        "ratio"
       ]
     },
     "spell": {
@@ -96,6 +180,14 @@
       "effect.rule": [
         "rule",
         "rule"
+      ],
+      "burn.bonus_armor_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "burn.bonus_magic_resistance_ratio": [
+        "nonnegative",
+        "ratio"
       ]
     },
     "mechanic": {
@@ -140,6 +232,14 @@
       "passive_gold_rate": [
         "nonnegative",
         "gold_per_second"
+      ],
+      "conservation.gold": [
+        "integer",
+        "gold"
+      ],
+      "conservation.gold_when_behind": [
+        "integer",
+        "gold"
       ]
     },
     "game_rule": {

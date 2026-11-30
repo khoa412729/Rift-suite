@@ -37,6 +37,8 @@ def validate_field(record):
         require(ok, "invalid date")
     elif kind == "nonnegative":
         require(nonnegative(value), "invalid nonnegative number")
+    elif kind == "rank_series":
+        require(isinstance(value, list) and len(value) in (3,4) and all(nonnegative(x) for x in value), "invalid rank series")
     elif kind == "integer":
         require(type(value) is int and value >= 0, "invalid integer")
     elif kind == "probability":

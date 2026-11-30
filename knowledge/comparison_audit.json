@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "as_of": "2026-11-30",
+  "observations": [
+    {
+      "id": "same-upstream",
+      "kind": "mirror",
+      "claim_ids": [
+        "7.3g-irelia-ad",
+        "mirror-irelia-ad"
+      ],
+      "decision": "Both refer to Riot's announcement, count as one upstream."
+    },
+    {
+      "id": "sylas-tooltip-age",
+      "kind": "scope_mismatch",
+      "claim_ids": [
+        "7.3g-sylas-w-heal",
+        "pocket-sylas-w-pre-g"
+      ],
+      "decision": "5% older tooltip and 6.5% patch note are not comparable at same patch/mode. Do not label disputed."
+    }
+  ],
+  "source_policy": "Manual selection of minimal numeric facts and original summaries for reference only; no bulk acquisition, copied descriptions or canonical approval."
+}

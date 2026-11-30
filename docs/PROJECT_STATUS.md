@@ -1,11 +1,9 @@
-# Bảng điều hành — 30/11/2026
-- M0 hoàn thành; M1, M2, M3 và phần nền M5 đang triển khai trên develop/m1. Main giữ nguyên.
-- M1: kiểm kê sâu R2 chỉ đọc; 175 trang bị, 172 có giá số, 140 có mô tả hiệu ứng dạng chuỗi; 52 rune đều có giá trị cấp cao nhất dạng văn bản; 653/715 slot chưa có công thức. Không suy ra độ phủ thực tế toàn game. Rek'Sai vẫn chỉ là thông báo ra mắt trong hồ sơ nghiên cứu.
-- M2: danh mục trường có kiểu và đơn vị cho 12 nhóm; công thức đơn giản và quy tắc hiệu ứng ở mức mô tả, không mô phỏng. Hồ sơ thử nghiệm kiểm tra patch, điều kiện, đo đạc và mã kiểm tra tệp; chưa có quan sát thật, chưa có cơ chế phê duyệt độc lập.
-- M3: 18/18 nguồn có đánh giá sơ bộ; 4 có điều kiện, 6 hạn chế, 8 chưa rõ. Không có quyền thu thập hàng loạt được xác lập.
-- M5: khởi tạo chuỗi phiên bản 7.3g kế thừa; kiểm tra liên kết và thay đổi trên dữ liệu mẫu. Chưa có lịch sử patch thực tế. Đã thêm ràng buộc phạm vi/giá trị bằng chứng và gói tham chiếu nội bộ tái lập, loại bỏ bản gốc R2 và quan sát thô; kiểm tra commit mới đang chờ.
-- Run 46438720560 ở commit 7af9eba61780c78ba8707ece123aaabd4e5230fd: 21/21 bài kiểm tra thành công. Đợt này thêm các kiểm tra trường dữ liệu, hồ sơ quan sát và chuỗi patch; run 46439883063 ở cb71676292b5d25181b38f83277048e286a9125a: 40/40 đạt, đã đọc nhật ký; không mở khóa phát hành.
-- Hai blocker quyền và sao chép R2 vẫn mở. Chưa sửa repo phụ thuộc, chưa phát hành, chưa có dữ liệu client xác minh.
-
+# Bảng điều hành — Research batch A (30/11/2026)
+- Main và repo khác giữ nguyên. M1/M2/M3/M4/M5 đang triển khai.
+- R2: hai blocker quyền sử dụng và sao chép vẫn mở; dữ liệu gốc chưa nhập. 18 nguồn có đánh giá sơ bộ, không cấp quyền thu thập hàng loạt.
+- Kho nghiên cứu có 46 bản ghi tham chiếu, 32 thay đổi chọn lọc từ Riot 7.3f/7.3g, 6 đối chiếu WRstats cùng upstream Riot, 6 dữ kiện thẻ trang bị và 1 tooltip Sylas cũ. Không xác nhận đầy đủ patch, Ranked hoặc client.
+- Tách chuẩn thường (standard_balance, không khẳng định Ranked), AAA ARAM, ARAM, và chế độ chưa biết. So sánh nguồn cùng patch/phạm vi; WRstats archive không là bằng chứng độc lập. Wild Rift Pocket tooltip 7.3f không ghi đè 7.3g.
+- Chuẩn 62 trường/12 nhóm; bổ sung dữ liệu theo cấp kỹ năng. Kiểm tra trước: 44/44 PASS tại 7c9985f9d16a40cf8ebe129f78786a8869e4343e, run 46440107660, gói tham chiếu nội bộ artifact 15389232349. Kiểm tra batch mới chưa xác nhận.
+- Quy trình nộp thực nghiệm có kiểm tra cấu trúc; 0 quan sát thực tế, chưa phê duyệt độc lập. Bản chuẩn và phát hành BLOCKED.
 ## Tiếp theo
-Kiểm tra CI của gói tham chiếu; mở rộng quy tắc chi tiết, hoàn thiện liên kết claim/patch và phê duyệt bằng chứng độc lập; thực hiện nghiên cứu nguồn ở mức từng trường; gói kiểm tra nội bộ có hash, không mở khóa phát hành.
+Kiểm tra CI batch này, mở rộng nghiên cứu các mốc trước đó và dữ liệu riêng từng nguồn; tăng độ phủ công thức, rune, bản đồ và phép bổ trợ; hoàn thiện đánh giá độc lập và hồ sơ quyền theo trường. Không tự nâng cấp bằng chứng hoặc đổi pin ứng dụng.
