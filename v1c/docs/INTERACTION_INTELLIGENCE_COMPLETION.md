@@ -72,3 +72,8 @@ Ten Ekko/Zed return-position/zone windows, one Warwick suppression/channel risk,
 ## Super Batch champion workstream
 
 120 new conditional champion relationships: resource-hit-check 28, attack-protection 42, area-control-follow 34, takedown-separation 16. 587 total, 1174 directed activations expected; 2 new role-invalid and 0 self candidates excluded. 81/100 intake admitted as conditional advice; 19 unresolved. Resource check explicitly abstains on actual refund/consumption. No score change or empirical promotion. Full CI pending; loadout and team workstreams follow in the same super batch.
+
+
+## Super Batch loadout and multi-champion workstreams
+
+21 loadout templates (8 item, 7 rune, 6 summoner spell), four multi-champion templates. Frozen item/rune data E1 with source URLs; spell description review WRstats 7.3g E3 only (https://wrstats.app/en/spells, inspected 2026-11-30), combined with scoped champion E3. Output E2, zero score effect. Only own planned item/rune or explicitly listed spell option; imported effect divergence abstains; no enemy loadout inference. Multi checks require own, known ally and known enemy, contradictory identities removed. Shared selected Draft/Build/Game Plan and export, no new product surface. Full CI pending. Earlier debt deferred, no release.

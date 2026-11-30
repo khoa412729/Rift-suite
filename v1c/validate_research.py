@@ -77,7 +77,35 @@ def validate(o,r,c):
         require(strings(x['labels']) and len(x['labels'])==2 and txt(x['adviceA']) and txt(x['adviceB']),'missing paired advice/ability labels')
     engine=r.get('mechanismEngine')
     generated=compile_mechanisms(engine,c['claims'],r.get('reviewedPairs',[]),o['champions']) if engine is not None else []
-    return {'ontology':o,'rules':r['rules'],'claims':c['claims'],'reviewedPairs':r.get('reviewedPairs',[]),'mechanismPairs':generated}
+    context=r.get('contextRules')
+    if context is not None:validate_context_rules(context,lookup)
+    return {'ontology':o,'rules':r['rules'],'claims':c['claims'],'reviewedPairs':r.get('reviewedPairs',[]),'mechanismPairs':generated,**({'contextRules':context} if context is not None else {})}
+
+def validate_context_rules(context,lookup):
+    def req(ok,msg):
+        if not ok:raise ValueError(msg)
+    def txt(v):return isinstance(v,str) and bool(v.strip())
+    def refs(v):
+        return isinstance(v,list) and bool(v) and len(set(v))==len(v) and all(k in lookup and lookup[k]['level']=='E3' and lookup[k]['patchScope']=='7.3g' for k in v)
+    req(set(context)=={'schema','patch','spellSource','loadout','multi'} and context['schema']==1 and context['patch']=='7.3g','context schema')
+    source=context['spellSource']
+    req(set(source)=={'url','level','reviewedOn','scope','spells'} and source['url']=='https://wrstats.app/en/spells' and source['level']=='E3' and txt(source['scope']),'context spell source')
+    datetime.date.fromisoformat(source['reviewedOn'])
+    req(source['spells']==['Barrier','Exhaust','Flash','Ghost','Heal','Smite'],'reviewed spell catalog')
+    frozen=json.loads(re.search(r'const FOUNDATION = (\{[^\n]+\});',(ROOT/'src/core_engine.js').read_text()).group(1))
+    catalogs={'item':frozen['items'],'rune':frozen['runes'],'spell':source['spells']}
+    ids=set()
+    def common(row,fields,placeholders):
+        req(set(row)==fields and re.fullmatch(r'1c-context-[a-z0-9-]+',row['id']) and row['id'] not in ids,'context identity or unsupported fields')
+        ids.add(row['id'])
+        req(txt(row['text']) and set(re.findall(r'\{(\w+)\}',row['text']))==placeholders,'context placeholders')
+    for row in context['loadout']:
+        common(row,{'id','type','asset','side','claims','text'},{'asset','name'})
+        req(row['type'] in catalogs and row['asset'] in catalogs[row['type']] and row['side'] in ('own','ally','enemy') and refs(row['claims']),'context asset or claim')
+        if row['type']=='item':req(txt(frozen['items'][row['asset']]['effect']) and frozen['items'][row['asset']]['source'] in frozen['sources'],'item reference lacks provenance')
+    for row in context['multi']:
+        common(row,{'id','own','ally','enemy','text'},{'own','ally','enemy'})
+        req(all(refs(row[k]) for k in ('own','ally','enemy')),'multi claims')
 
 if __name__=='__main__':
     d=load();print(f"Validated structure: {len(d['ontology']['champions'])} champions; {len(d['rules'])} rules; {len(d['claims'])} claims. No source truth certification.")

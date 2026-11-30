@@ -257,3 +257,39 @@ function synthesisUI1c(s){const group=g=>'<div class="rule"><b>'+H(g.label)+'</b
 function reviewedFieldNotes1c(c){const own=c.n,allies=(c.allyNames||c.a||[]).filter(Boolean),enemies=(c.enemyNames||c.e||[]).filter(Boolean);if(!INTELLIGENCE1C.profiles[own])return [];const a=new Set(allies),e=new Set(enemies);return RESEARCH1C.claims.filter(x=>x.decisionAdvice&&x.level==='E3').flatMap(x=>{const n=x.champion,side=n===own?'own':a.has(n)&&!e.has(n)?'ally':e.has(n)&&!a.has(n)?'enemy':null;return side?[{id:x.id,champion:n,field:x.field,side,text:x.decisionAdvice[side],sourceUrl:x.source.url,inputLevel:'E3',evidenceLevel:'E2',readiness:'unknown',rankEffect:'none'}]:[];});}
 function reviewedFieldUI1c(c){const rows=reviewedFieldNotes1c(c);return rows.length?'<details data-reviewed-field1c><summary>Lưu ý cơ chế đã đối chiếu · '+rows.length+'</summary>'+rows.map(x=>'<p class="caption"><b>'+H(x.champion+' · '+({own:'Bản thân',ally:'Đồng minh',enemy:'Đối thủ'}[x.side]))+'</b> · '+H(x.text)+' · <a href="'+H(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Nguồn</a></p>').join('')+'<small>Điều kiện cần kiểm tra; không xác nhận trạng thái trận hoặc thay đổi điểm pick.</small></details>':'';}
 function reviewedFieldText1c(c){const rows=reviewedFieldNotes1c(c);return rows.length?'LƯU Ý CƠ CHẾ ĐÃ ĐỐI CHIẾU: '+rows.map(x=>x.champion+' · '+({own:'Bản thân',ally:'Đồng minh',enemy:'Đối thủ'}[x.side])+': '+x.text+' ['+x.sourceUrl+']').join(' | '):'';}
+
+/* Scoped pre-game loadout and multi-champion checks. Never assume purchase, selection or readiness. */
+const CONTEXT_CLAIMS1c=new Map(RESEARCH1C.claims.map(x=>[x.id,x]));
+function contextWindows1c(c,b){
+ const spec=RESEARCH1C.contextRules;if(!spec||!c||!b||!INTELLIGENCE1C.profiles[c.n])return [];
+ const own=c.n,a=new Set((c.allyNames||c.a||[]).filter(n=>n!==own&&INTELLIGENCE1C.profiles[n])),e=new Set((c.enemyNames||c.e||[]).filter(n=>n!==own&&INTELLIGENCE1C.profiles[n]));
+ if((c.enemyNames||c.e||[]).includes(own))return [];
+ for(const n of [...a])if(e.has(n)){a.delete(n);e.delete(n);}
+ const eligible={own:new Set([own]),ally:a,enemy:e},match=(ids,side)=>ids.map(id=>CONTEXT_CLAIMS1c.get(id)).filter(x=>x&&eligible[side].has(x.champion));
+ const spells=new Set(String(b.spell||'').split(/[+/]/).map(x=>x.trim())),items=new Set(b.items||[]),runes=new Set([b.rune,...(b.minor||[])]),out=[];
+ const fmt=(s,vals)=>s.replace(/\{(\w+)\}/g,(_,k)=>vals[k]);
+ const links=rows=>[...new Set(rows.map(x=>x.source.url))];
+ for(const row of spec.loadout){
+  const n=row.asset,kind=row.type;let url,input;
+  if(kind==='item'){
+   const ref=FOUNDATION.items[n];if(!items.has(n)||!ref||KDB.items[n]?.effect!==ref.effect)continue;
+   url=FOUNDATION.sources[ref.source]?.url;input='E1 + E3';
+  }else if(kind==='rune'){
+   if(!runes.has(n)||KDB.runes[n]!==FOUNDATION.runes[n])continue;
+   url=FOUNDATION.sources.runes.url;input='E1 + E3';
+  }else{
+   if(!spells.has(n))continue;url=spec.spellSource.url;input='E3';
+  }
+  if(!url)continue;
+  for(const x of match(row.claims,row.side))out.push({id:row.id+'|'+x.id,type:kind,asset:n,side:row.side,names:[x.champion],text:fmt(row.text,{asset:n,name:x.champion}),claimIds:[x.id],sourceUrls:[...new Set([url,...links([x])])],inputLevel:input,evidenceLevel:'E2',rankEffect:'none',progress:'unknown',selection:kind==='spell'?'option_or_plan':'planned'});
+ }
+ for(const row of spec.multi){
+  const ownRows=match(row.own,'own'),allyRows=match(row.ally,'ally'),enemyRows=match(row.enemy,'enemy');
+  if(!ownRows.length||!allyRows.length||!enemyRows.length)continue;
+  const names=x=>[...new Set(x.map(y=>y.champion))].join(', '),all=[...ownRows,...allyRows,...enemyRows];
+  out.push({id:row.id,type:'team',side:'mixed',names:[...new Set(all.map(x=>x.champion))],text:fmt(row.text,{own,ally:names(allyRows),enemy:names(enemyRows)}),claimIds:[...new Set(all.map(x=>x.id))],sourceUrls:links(all),inputLevel:'E3',evidenceLevel:'E2',rankEffect:'none',progress:'unknown',selection:'conditional'});
+ }
+ return out;
+}
+function contextWindowsUI1c(c,b){const rows=contextWindows1c(c,b);return rows.length?'<details data-context-windows1c><summary>Trang bị, rune, phép & phối hợp · '+rows.length+'</summary><small>Dự kiến / lựa chọn, không xác nhận đã mua hoặc đang sẵn.</small>'+rows.map(x=>'<p class="caption">'+H(x.text)+' <small>'+H('E2 từ '+x.inputLevel)+' · '+x.sourceUrls.map((u,i)=>'<a href="'+H(u)+'" target="_blank" rel="noopener noreferrer">Nguồn '+(i+1)+'</a>').join(' · ')+'</small></p>').join('')+'</details>':'';}
+function contextWindowsText1c(c,b){const rows=contextWindows1c(c,b);return rows.length?'KIỂM TRA TRƯỚC TRẬN (dự kiến, không xác nhận trạng thái): '+rows.map(x=>'[E2 từ '+x.inputLevel+'] '+x.text+' ['+x.sourceUrls.join(' · ')+']').join(' | '):'';}

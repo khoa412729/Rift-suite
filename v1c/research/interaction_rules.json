@@ -3853,5 +3853,473 @@
         1
       ]
     }
+  },
+  "contextRules": {
+    "schema": 1,
+    "patch": "7.3g",
+    "spellSource": {
+      "url": "https://wrstats.app/en/spells",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "scope": "7.3g-labelled qualitative spell descriptions only; no client execution, exact exceptions or cooldown assumptions",
+      "spells": [
+        "Barrier",
+        "Exhaust",
+        "Flash",
+        "Ghost",
+        "Heal",
+        "Smite"
+      ]
+    },
+    "loadout": [
+      {
+        "id": "1c-context-mortal-heal",
+        "type": "item",
+        "asset": "Mortal Reminder",
+        "side": "enemy",
+        "claims": [
+          "review-73g-aatrox-survival",
+          "review-73g-swain-field-durability",
+          "review-73g-volibear-field-durability",
+          "review-73g-maokai-field-durability",
+          "review-73g-sona-field-synergy",
+          "review-73g-janna-access"
+        ],
+        "text": "Nếu đã mua {asset}, cần gây sát thương vật lý đủ điều kiện để áp dụng giảm hồi máu lên {name}; không coi mọi nguồn hồi phục bị khóa hoặc tự đổi core."
+      },
+      {
+        "id": "1c-context-morello-heal",
+        "type": "item",
+        "asset": "Morellonomicon",
+        "side": "enemy",
+        "claims": [
+          "review-73g-aatrox-survival",
+          "review-73g-swain-field-durability",
+          "review-73g-volibear-field-durability",
+          "review-73g-maokai-field-durability",
+          "review-73g-sona-field-synergy",
+          "review-73g-janna-access"
+        ],
+        "text": "Nếu đã mua {asset}, cần gây sát thương phép đủ điều kiện lên {name}; kiểm tra cửa sổ hồi phục, không mặc định hiệu ứng đang có."
+      },
+      {
+        "id": "1c-context-thornmail-heal",
+        "type": "item",
+        "asset": "Thornmail",
+        "side": "enemy",
+        "claims": [
+          "review-73g-aatrox-survival",
+          "review-73g-swain-field-durability",
+          "review-73g-volibear-field-durability",
+          "review-73g-maokai-field-durability",
+          "review-73g-sona-field-synergy",
+          "review-73g-janna-access"
+        ],
+        "text": "Nếu đã mua {asset}, kiểm tra điều kiện kích hoạt giảm hồi máu thực tế với {name}; không mặc định mọi kỹ năng hoặc mọi mục tiêu bị áp dụng."
+      },
+      {
+        "id": "1c-context-serpent-shield",
+        "type": "item",
+        "asset": "Serpent's Fang",
+        "side": "enemy",
+        "claims": [
+          "review-73g-sett-survival",
+          "review-73g-blitzcrank-field-durability",
+          "review-73g-sion-field-powercurve",
+          "review-73g-hwei-field-durability",
+          "review-73g-orianna-field-synergy",
+          "review-73g-rell-field-durability",
+          "review-73g-sona-field-synergy",
+          "review-73g-galio-field-durability"
+        ],
+        "text": "Nếu đã mua {asset}, kiểm tra thời điểm và mục tiêu tạo khiên của {name}; giảm khiên không đồng nghĩa bỏ qua miễn sát thương hay chống chết."
+      },
+      {
+        "id": "1c-context-frozen-auto",
+        "type": "item",
+        "asset": "Frozen Heart",
+        "side": "enemy",
+        "claims": [
+          "review-73g-kogmaw-field-damage",
+          "review-73g-vayne-field-damage",
+          "review-73g-lucian-field-mobility",
+          "review-73g-riven-field-damage",
+          "review-73g-twitch-field-damage",
+          "review-73g-lee-sin-field-resource",
+          "review-73g-ambessa-field-resource",
+          "review-73g-master-yi-delivery",
+          "review-73g-jhin-field-resource",
+          "review-73g-graves-field-resource",
+          "review-73g-varus-field-damage",
+          "review-73g-nasus-power",
+          "review-73g-maokai-field-durability",
+          "review-73g-kayle-power"
+        ],
+        "text": "Nếu đã mua {asset}, cần ở phạm vi aura phù hợp với {name}; giảm tốc đánh không vô hiệu mọi kỹ năng/on-hit hay xác nhận đòn bị chặn."
+      },
+      {
+        "id": "1c-context-bork-health",
+        "type": "item",
+        "asset": "Blade of the Ruined King",
+        "side": "enemy",
+        "claims": [
+          "review-73g-sion-field-powercurve",
+          "review-73g-chogath-field-powercurve",
+          "review-73g-ksante-field-durability"
+        ],
+        "text": "Nếu đã mua {asset}, hiệu quả theo máu hiện tại phụ thuộc vào đòn đánh đủ điều kiện lên {name}; không phải sát thương chuẩn, không suy ra bỏ qua khiên/né đòn."
+      },
+      {
+        "id": "1c-context-bork-gate",
+        "type": "item",
+        "asset": "Blade of the Ruined King",
+        "side": "enemy",
+        "claims": [
+          "review-73g-jax-delivery",
+          "review-73g-shen-delivery",
+          "review-73g-nilah-field-durability",
+          "review-73g-teemo-field-damage"
+        ],
+        "text": "Nếu đã mua {asset}, kiểm tra cửa sổ từ chối đòn của {name}; không suy ra on-hit được áp dụng khi đòn bị từ chối."
+      },
+      {
+        "id": "1c-context-cleaver-true",
+        "type": "item",
+        "asset": "Black Cleaver",
+        "side": "own",
+        "claims": [
+          "review-73g-fiora-field-damage",
+          "review-73g-velkoz-field-damage",
+          "review-73g-darius-field-teamfight",
+          "review-73g-chogath-field-powercurve"
+        ],
+        "text": "Nếu đã mua {asset}, phần giảm giáp chỉ hữu ích cho nguồn sát thương vật lý phù hợp của {name}/đội; không khuếch đại trực tiếp phần sát thương chuẩn."
+      },
+      {
+        "id": "1c-context-tempo-gate",
+        "type": "rune",
+        "asset": "Lethal Tempo",
+        "side": "enemy",
+        "claims": [
+          "review-73g-jax-delivery",
+          "review-73g-shen-delivery",
+          "review-73g-nilah-field-durability",
+          "review-73g-teemo-field-damage"
+        ],
+        "text": "Với rune dự kiến {asset}, kiểm tra đòn đủ điều kiện khi đối mặt {name}; không mặc định stack tăng hoặc còn đủ thời gian khi bị từ chối đòn."
+      },
+      {
+        "id": "1c-context-tempo-slow",
+        "type": "rune",
+        "asset": "Lethal Tempo",
+        "side": "enemy",
+        "claims": [
+          "review-73g-malphite-field-crowdcontrol"
+        ],
+        "text": "Với {asset} dự kiến, xét cửa sổ giảm tốc đánh từ {name}; không suy ra tốc đánh thực tế hoặc đạt trần stack."
+      },
+      {
+        "id": "1c-context-cheap-cc",
+        "type": "rune",
+        "asset": "Cheap Shot",
+        "side": "own",
+        "claims": [
+          "review-73g-kennen-field-crowdcontrol",
+          "review-73g-ryze-field-crowdcontrol",
+          "review-73g-xayah-field-crowdcontrol",
+          "review-73g-seraphine-field-crowdcontrol",
+          "review-73g-annie-field-resource",
+          "review-73g-fiddlesticks-field-crowdcontrol",
+          "review-73g-hecarim-field-crowdcontrol",
+          "review-73g-nautilus-field-crowdcontrol",
+          "review-73g-lissandra-field-durability",
+          "review-73g-soraka-field-crowdcontrol",
+          "review-73g-singed-field-crowdcontrol",
+          "review-73g-ashe-delivery"
+        ],
+        "text": "Với {asset} dự kiến, cần xác nhận {name} đã áp dụng hạn chế di chuyển/hành động phù hợp và gây sát thương đủ điều kiện; không mặc định mọi hiệu ứng CC kích rune."
+      },
+      {
+        "id": "1c-context-colossus-cc",
+        "type": "rune",
+        "asset": "Courage of the Colossus",
+        "side": "own",
+        "claims": [
+          "review-73g-kennen-field-crowdcontrol",
+          "review-73g-ryze-field-crowdcontrol",
+          "review-73g-xayah-field-crowdcontrol",
+          "review-73g-seraphine-field-crowdcontrol",
+          "review-73g-annie-field-resource",
+          "review-73g-fiddlesticks-field-crowdcontrol",
+          "review-73g-hecarim-field-crowdcontrol",
+          "review-73g-nautilus-field-crowdcontrol",
+          "review-73g-lissandra-field-durability",
+          "review-73g-soraka-field-crowdcontrol",
+          "review-73g-singed-field-crowdcontrol",
+          "review-73g-ashe-delivery"
+        ],
+        "text": "Với {asset} dự kiến, phân biệt slow với bất động đủ điều kiện của {name}; khiên rune không được coi đã kích hoạt."
+      },
+      {
+        "id": "1c-context-revitalize-heal",
+        "type": "rune",
+        "asset": "Revitalize",
+        "side": "own",
+        "claims": [
+          "review-73g-aatrox-survival",
+          "review-73g-swain-field-durability",
+          "review-73g-volibear-field-durability",
+          "review-73g-maokai-field-durability",
+          "review-73g-sona-field-synergy",
+          "review-73g-janna-access",
+          "review-73g-sett-survival",
+          "review-73g-blitzcrank-field-durability",
+          "review-73g-sion-field-powercurve",
+          "review-73g-hwei-field-durability",
+          "review-73g-orianna-field-synergy",
+          "review-73g-rell-field-durability",
+          "review-73g-galio-field-durability"
+        ],
+        "text": "Với {asset} dự kiến, xét hồi phục/khiên phù hợp của {name}; không suy ra lượng thực tế, hoặc cộng dồn mọi hiệu ứng."
+      },
+      {
+        "id": "1c-context-triumphtakedown",
+        "type": "rune",
+        "asset": "Triumph",
+        "side": "own",
+        "claims": [
+          "review-73g-ahri-field-mobility",
+          "review-73g-katarina-field-teamfight",
+          "review-73g-viego-field-teamfight",
+          "review-73g-jinx-field-teamfight",
+          "review-73g-tristana-field-mobility",
+          "review-73g-darius-field-teamfight",
+          "review-73g-draven-field-economy",
+          "review-73g-akshan-field-teamfight"
+        ],
+        "text": "Với {asset} dự kiến, phân biệt điều kiện takedown của rune và điều kiện riêng của {name}; không mặc định cả hai cùng kích hoạt."
+      },
+      {
+        "id": "1c-context-orb-execute",
+        "type": "rune",
+        "asset": "Nullifying Orb",
+        "side": "enemy",
+        "claims": [
+          "review-73g-pyke-field-economy",
+          "review-73g-urgot-field-teamfight"
+        ],
+        "text": "Với {asset} dự kiến, không coi khiên ở ngưỡng máu thấp bảo đảm tránh execute từ {name}; xác minh thứ tự kích hoạt."
+      },
+      {
+        "id": "1c-context-exhaust-attacks",
+        "type": "spell",
+        "asset": "Exhaust",
+        "side": "enemy",
+        "claims": [
+          "review-73g-kogmaw-field-damage",
+          "review-73g-vayne-field-damage",
+          "review-73g-lucian-field-mobility",
+          "review-73g-riven-field-damage",
+          "review-73g-twitch-field-damage",
+          "review-73g-lee-sin-field-resource",
+          "review-73g-ambessa-field-resource",
+          "review-73g-master-yi-delivery",
+          "review-73g-jhin-field-resource",
+          "review-73g-graves-field-resource",
+          "review-73g-varus-field-damage",
+          "review-73g-nasus-power",
+          "review-73g-maokai-field-durability",
+          "review-73g-kayle-power"
+        ],
+        "text": "Nếu chọn {asset}, giữ cho cửa sổ sát thương phù hợp của {name} trong tầm; không suy ra giảm toàn bộ thành phần sát thương hoặc đang sẵn."
+      },
+      {
+        "id": "1c-context-barrier-finish",
+        "type": "spell",
+        "asset": "Barrier",
+        "side": "enemy",
+        "claims": [
+          "review-73g-darius-field-teamfight",
+          "review-73g-pyke-field-economy",
+          "review-73g-urgot-field-teamfight",
+          "review-73g-chogath-field-powercurve"
+        ],
+        "text": "Nếu chọn {asset}, kiểm tra ngưỡng máu và thời điểm trước {name}; khiên không bảo đảm tránh execute hoặc kết liễu."
+      },
+      {
+        "id": "1c-context-flash-mobility",
+        "type": "spell",
+        "asset": "Flash",
+        "side": "enemy",
+        "claims": [
+          "review-73g-poppy-access",
+          "review-73g-taliyah-field-crowdcontrol",
+          "review-73g-vex-field-crowdcontrol"
+        ],
+        "text": "Nếu chọn {asset}, đây là đổi vị trí ngắn, không mặc định xử lý như dash; kiểm tra riêng cơ chế của {name}, đường đến và khả năng sử dụng."
+      },
+      {
+        "id": "1c-context-heal-protection",
+        "type": "spell",
+        "asset": "Heal",
+        "side": "ally",
+        "claims": [
+          "review-73g-braum-field-crowdcontrol",
+          "review-73g-sona-field-synergy",
+          "review-73g-orianna-field-synergy"
+        ],
+        "text": "Nếu chọn {asset}, phối hợp cửa sổ bảo kê với {name}; kiểm tra mục tiêu hồi phục, tầm và lần Heal gần đây; không giả định cộng dồn tối đa."
+      },
+      {
+        "id": "1c-context-ghost-cc",
+        "type": "spell",
+        "asset": "Ghost",
+        "side": "enemy",
+        "claims": [
+          "review-73g-kennen-field-crowdcontrol",
+          "review-73g-ryze-field-crowdcontrol",
+          "review-73g-xayah-field-crowdcontrol",
+          "review-73g-seraphine-field-crowdcontrol",
+          "review-73g-annie-field-resource",
+          "review-73g-fiddlesticks-field-crowdcontrol",
+          "review-73g-hecarim-field-crowdcontrol",
+          "review-73g-nautilus-field-crowdcontrol",
+          "review-73g-lissandra-field-durability",
+          "review-73g-soraka-field-crowdcontrol",
+          "review-73g-singed-field-crowdcontrol",
+          "review-73g-ashe-delivery"
+        ],
+        "text": "Nếu chọn {asset}, tốc chạy hỗ trợ vị trí nhưng không đồng nghĩa miễn khống chế từ {name}; kiểm tra đường thoát trước khi commit."
+      },
+      {
+        "id": "1c-context-smite-monster",
+        "type": "spell",
+        "asset": "Smite",
+        "side": "own",
+        "claims": [
+          "review-73g-nunu-amp-willump-field-damage",
+          "review-73g-chogath-field-powercurve"
+        ],
+        "text": "Nếu chọn {asset}, phối hợp kỹ năng ăn quái của {name} theo máu mục tiêu và mức Smite thực tế; không tự cộng ngưỡng hay cam kết secure."
+      }
+    ],
+    "multi": [
+      {
+        "id": "1c-context-team-protect-denial",
+        "own": [
+          "review-73g-kogmaw-field-damage",
+          "review-73g-vayne-field-damage",
+          "review-73g-lucian-field-mobility",
+          "review-73g-riven-field-damage",
+          "review-73g-twitch-field-damage",
+          "review-73g-lee-sin-field-resource",
+          "review-73g-ambessa-field-resource",
+          "review-73g-master-yi-delivery",
+          "review-73g-jhin-field-resource",
+          "review-73g-graves-field-resource",
+          "review-73g-varus-field-damage",
+          "review-73g-nasus-power",
+          "review-73g-maokai-field-durability",
+          "review-73g-kayle-power"
+        ],
+        "ally": [
+          "review-73g-braum-field-crowdcontrol",
+          "review-73g-sona-field-synergy",
+          "review-73g-orianna-field-synergy"
+        ],
+        "enemy": [
+          "review-73g-jax-delivery",
+          "review-73g-shen-delivery",
+          "review-73g-nilah-field-durability",
+          "review-73g-teemo-field-damage"
+        ],
+        "text": "{own} cần cửa sổ đòn đánh; phối hợp bảo kê từ {ally} nhưng kiểm tra cơ chế từ chối đòn của {enemy} trước khi commit. Bảo kê không làm mất hiệu lực né/chặn."
+      },
+      {
+        "id": "1c-context-team-reset-death",
+        "own": [
+          "review-73g-ahri-field-mobility",
+          "review-73g-katarina-field-teamfight",
+          "review-73g-viego-field-teamfight",
+          "review-73g-jinx-field-teamfight",
+          "review-73g-tristana-field-mobility",
+          "review-73g-darius-field-teamfight",
+          "review-73g-draven-field-economy",
+          "review-73g-akshan-field-teamfight"
+        ],
+        "ally": [
+          "review-73g-kennen-field-crowdcontrol",
+          "review-73g-ryze-field-crowdcontrol",
+          "review-73g-xayah-field-crowdcontrol",
+          "review-73g-seraphine-field-crowdcontrol",
+          "review-73g-annie-field-resource",
+          "review-73g-fiddlesticks-field-crowdcontrol",
+          "review-73g-hecarim-field-crowdcontrol",
+          "review-73g-nautilus-field-crowdcontrol",
+          "review-73g-lissandra-field-durability",
+          "review-73g-soraka-field-crowdcontrol",
+          "review-73g-singed-field-crowdcontrol",
+          "review-73g-ashe-delivery"
+        ],
+        "enemy": [
+          "review-73g-tryndamere-survival",
+          "review-73g-kindred-survival"
+        ],
+        "text": "{own} có điều kiện takedown riêng; chỉ nối setup của {ally} khi có mục tiêu hợp lệ và cửa sổ chống chết của {enemy} được xử lý. Không giả định reset hoặc takedown."
+      },
+      {
+        "id": "1c-context-team-magic-shield",
+        "own": [
+          "review-73g-brand-field-damage",
+          "review-73g-lillia-field-damage",
+          "review-73g-kogmaw-field-damage",
+          "review-73g-varus-field-damage",
+          "review-73g-lux-delivery",
+          "review-73g-kassadin-access"
+        ],
+        "ally": [
+          "review-73g-amumu-field-synergy"
+        ],
+        "enemy": [
+          "review-73g-galio-field-durability",
+          "review-73g-morgana-black-shield"
+        ],
+        "text": "{own} phối hợp nguồn hỗ trợ sát thương phép của {ally}; kiểm tra khiên phép của {enemy}, tầm và thời điểm. Không mặc định toàn bộ sát thương được chuyển thành sát thương chuẩn hoặc xuyên khiên."
+      },
+      {
+        "id": "1c-context-team-access",
+        "own": [
+          "review-73g-ahri-field-mobility",
+          "review-73g-diana-field-mobility",
+          "review-73g-irelia-field-mobility",
+          "review-73g-tristana-field-mobility",
+          "review-73g-gragas-field-mobility",
+          "review-73g-lucian-field-mobility",
+          "review-73g-zeri-field-mobility",
+          "review-73g-rakan-access"
+        ],
+        "ally": [
+          "review-73g-kennen-field-crowdcontrol",
+          "review-73g-ryze-field-crowdcontrol",
+          "review-73g-xayah-field-crowdcontrol",
+          "review-73g-seraphine-field-crowdcontrol",
+          "review-73g-annie-field-resource",
+          "review-73g-fiddlesticks-field-crowdcontrol",
+          "review-73g-hecarim-field-crowdcontrol",
+          "review-73g-nautilus-field-crowdcontrol",
+          "review-73g-lissandra-field-durability",
+          "review-73g-soraka-field-crowdcontrol",
+          "review-73g-singed-field-crowdcontrol",
+          "review-73g-ashe-delivery"
+        ],
+        "enemy": [
+          "review-73g-poppy-access",
+          "review-73g-taliyah-field-crowdcontrol",
+          "review-73g-vex-field-crowdcontrol",
+          "review-73g-singed-field-crowdcontrol"
+        ],
+        "text": "{own} chỉ tiếp cận sau setup đủ điều kiện của {ally} và khi có góc xử lý {enemy}. Không suy ra setup của đồng đội vô hiệu vùng chặn dash."
+      }
+    ]
   }
 }

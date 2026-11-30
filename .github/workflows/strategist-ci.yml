@@ -124,6 +124,11 @@ jobs:
           git show e04f162ebcd1f5bc95d00bade85fcbb7446cd6b7:v1c/qa/mechanism_engine_manifest.json > /tmp/v1c-prior-mechanism-manifest.json
           git show e04f162ebcd1f5bc95d00bade85fcbb7446cd6b7:Rift_Strategist_v1c_internal.html > /tmp/v1c-prior-mechanism.html
           python v1c/qa_reviewed_pairs.py /tmp/v1c-pre-reviewed-pairs.html Rift_Strategist_v1c_internal.html /tmp/v1c-prior-pair-rules.json /tmp/v1c-prior-mechanism-manifest.json /tmp/v1c-prior-mechanism.html
+      - name: Super batch context and exact previous pair preservation
+        if: success() || failure()
+        run: |
+          git show 62fcb3ddc3dabef178f806c040bbeb42198c7010:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-superbatch.html
+          python v1c/qa_superbatch.py /tmp/v1c-pre-superbatch.html Rift_Strategist_v1c_internal.html
       - name: Independent editorial decision quality audit (report, not release acceptance)
         if: success() || failure()
         run: |
@@ -182,6 +187,7 @@ jobs:
             /tmp/decision-quality.json
             /tmp/decision-quality-holdout.json
             /tmp/decision-quality-debt-diagnostics.json
+            /tmp/superbatch.json
             /tmp/historical-reconciliation.json
             /tmp/integrity.json
             /tmp/uncertainty.json
