@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "patch": "7.3g",
-  "checkpoint": "M1.5a profile and rollback",
+  "checkpoint": "M1.5b evidence ingestion",
   "status": "blocked",
   "entries": [
     {
@@ -112,7 +112,7 @@
       "status": "resolved",
       "description": "Structured evidence registry and strict release gate not yet implemented",
       "evidence": "docs/ROADMAP.md",
-      "resolution": "Structured source/case registry and strict fail-closed gate implemented and tested. Future client evidence ingestion remains a release dependency under B04; no current path to certify absent that validation.",
+      "resolution": "Strict evidence gate implemented and verified; client observation integrity ingestion added, independent review remains blocked under B04.",
       "verified_commit": "09e246be554d07cc76cfb57d2ceddb95958779ca",
       "verified_run": 46428939663
     },
@@ -146,7 +146,7 @@
       "status": "blocked",
       "description": "Live-client reference traces and patch-specific proc ordering",
       "evidence": "docs/M1_COMBAT.md",
-      "progress": "Client cases specified; no live traces supplied."
+      "progress": "Client ingestion structural validator and protocol implemented; 11 measurement groups, independent review required; no actual client recordings."
     }
   ]
 }

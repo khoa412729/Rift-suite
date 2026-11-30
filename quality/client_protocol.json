@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "game": "Wild Rift",
+  "patch": "7.3g",
+  "mode": "ranked",
+  "minimum_repetitions": 3,
+  "measurements": [
+    {
+      "id": "B01.stats",
+      "case": "C01",
+      "unit": "stat",
+      "setup": "Level 1 and 15, no items/runes changing measured stat; record selected stat and level."
+    },
+    {
+      "id": "B02.passive",
+      "case": "C02",
+      "unit": "count",
+      "setup": "Count attacks/hits and passive stacks on fresh target; repeat lethal primary and retarget separately."
+    },
+    {
+      "id": "B02.q_refund",
+      "case": "C02",
+      "unit": "ms",
+      "setup": "Measure cooldown difference with and without one normal or secondary hit."
+    },
+    {
+      "id": "B02.e_reset",
+      "case": "C02",
+      "unit": "ms",
+      "setup": "Compare attack interval with and without E reset."
+    },
+    {
+      "id": "B02.r_reset",
+      "case": "C02",
+      "unit": "ms",
+      "setup": "Measure each basic cooldown before and after champion takedown; include R learned/not learned."
+    },
+    {
+      "id": "B03.w_guard",
+      "case": "C03",
+      "unit": "hp",
+      "setup": "Compare identical damage packet before/after W interruption; record elapsed time and origin."
+    },
+    {
+      "id": "B03.w_heal",
+      "case": "C03",
+      "unit": "hp",
+      "setup": "Record individual heal tick across rank, AP and missing-health grid."
+    },
+    {
+      "id": "B03.w_turret_true",
+      "case": "C03",
+      "unit": "hp",
+      "setup": "Repeat turret and true damage with/without W at known timestamps."
+    },
+    {
+      "id": "B04.proc_order",
+      "case": "C04",
+      "unit": "sequence",
+      "setup": "Capture ordered AA/P/E/Q/item proc trace with item names, target HP and cooldown deltas."
+    },
+    {
+      "id": "B04.timing",
+      "case": "C04",
+      "unit": "ms",
+      "setup": "Record start/hit/recovery across attack speed changes and range boundaries."
+    },
+    {
+      "id": "B04.effects",
+      "case": "C04",
+      "unit": "hp",
+      "setup": "Measure typed/universal shield order, expiry, mixed damage vamp and modifier stacking."
+    }
+  ]
+}

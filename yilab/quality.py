@@ -19,13 +19,13 @@ def evaluate(debt,evidence):
     if {x["blocker"] for x in cases}!={f"B{i:02}" for i in range(1,5)} or len(cases)!=4:
         raise ValueError("missing client cases")
     if evidence.get("client_verified")!=0:
-        raise ValueError("client evidence ingestion not implemented; cannot certify")
+        raise ValueError("independent client evidence review not implemented; cannot certify")
     for case in cases:
         if case["status"] not in ("documented_partial","unverified") or not set(case["sources"])<=source_ids:
             raise ValueError("invalid evidence case")
     for e in entries:
         if e["type"]=="evidence" and e["status"]!="blocked":
-            raise ValueError("evidence blocker cannot close without validated client ingestion")
+            raise ValueError("evidence blocker cannot close without independent client review")
         if e["status"] not in ("resolved","fix_committed","partial","open","blocked"):
             raise ValueError("invalid debt status")
         if e["status"]=="resolved" and (not e.get("verified_commit") or not e.get("verified_run")):

@@ -13,3 +13,4 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python -m yilab summary
       - run: python -m yilab.quality --allow-blocked
+      - run: python -m yilab.client_evidence quality/client_observations.json --attachments quality

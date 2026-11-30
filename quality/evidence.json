@@ -74,6 +74,24 @@
         "W later mitigation .55/.60/.65/.70 and missing-health healing up to double",
         "E and R corroborate documented resets"
       ]
+    },
+    {
+      "id": "riot31",
+      "url": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-3-1/",
+      "kind": "official_patch",
+      "patch": "3.1",
+      "claims": [
+        "Q repeat damage and crit modifier"
+      ]
+    },
+    {
+      "id": "riot31a",
+      "url": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-3-1a/",
+      "kind": "official_patch",
+      "patch": "3.1a",
+      "claims": [
+        "Q repeated PvE bonus multiplier"
+      ]
     }
   ],
   "cases": [
@@ -96,7 +114,10 @@
       "status": "documented_partial",
       "sources": [
         "riot51",
-        "wrfire73g"
+        "wrfire73g",
+        "riot31",
+        "riot31a",
+        "riot70c"
       ],
       "procedure": "Measure P threshold, secondary retarget and Q refund under single/double hits; test E reset; compare Q/W/E cooldown before/after champion takedown with R learned."
     },
