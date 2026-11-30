@@ -420,6 +420,10 @@
           "run_id": 46448121785,
           "tests_passed": 96,
           "check": "355 records, 149 changes, 346 scope groups; quality inventory and reference bundle PASS."
+        },
+        {
+          "file": "patches/publications.json",
+          "check": "Eight publisher publication dates and linked source claims; history comparison; no live deployment or automatic carry-forward."
         }
       ]
     },

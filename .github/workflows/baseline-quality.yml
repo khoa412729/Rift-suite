@@ -22,6 +22,7 @@ jobs:
       - run: python -m tools.research_lookup
       - run: python -m tools.quality_inventory
       - run: python -m tools.check_reviews
+      - run: python -m tools.patch_history
       - run: python -m tools.build_reference --out out/rift-core-reference.zip
       - uses: actions/upload-artifact@v4
         with:
