@@ -377,11 +377,24 @@ class Combat:
         self.trace.append({"time_ms":self.yi.now,"kind":"ally_buff_start","name":name,"buff":kind,"amount":amount,"expires":self.yi.now+duration,"status":"scenario_model"})
 
     @atomic
-    def ally_heal(self,amount):
+    def ally_heal(self,amount,*,overheal_ratio=0,shield_name=None,shield_duration=None,shield_cap=None,source="ally_scenario"):
         self._alive()
         if self.self_target is None: raise ValueError("Yi health state required")
+        nonnegative(overheal_ratio,"overheal ratio")
+        if overheal_ratio>1: raise ValueError("overheal ratio exceeds one")
+        if overheal_ratio:
+            if not isinstance(shield_name,str) or not shield_name or type(shield_duration) is not int or shield_duration<=0:
+                raise ValueError("overheal shield identity and duration")
+            nonnegative(shield_cap,"overheal shield cap")
+        elif any(x is not None for x in (shield_name,shield_duration,shield_cap)):
+            raise ValueError("overheal parameters require positive ratio")
         result=self.self_target.heal(amount)
-        self.trace.append({"time_ms":self.yi.now,"kind":"heal","source":"ally_scenario",**result,"status":"scenario_model"})
+        self.trace.append({"time_ms":self.yi.now,"kind":"heal","source":source,**result,"status":"scenario_model"})
+        if overheal_ratio:
+            amount=min(shield_cap,result["unused"]*overheal_ratio)
+            if amount:
+                self.grant_timed_shield(None,shield_name,amount,shield_duration)
+                self.trace.append({"time_ms":self.yi.now,"kind":"overheal_shield","name":shield_name,"amount":amount,"status":"scenario_model"})
         return result
 
     def __post_init__(self):

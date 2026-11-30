@@ -19,12 +19,12 @@ def transaction(method):
     def run(self,*args,**kwargs):
         self._c.validate_state()
         saved=checkpoint(self._c)
-        old=(self._progress,self._pending,dict(self._dist),dict(self._controls))
+        old=(self._progress,self._pending,dict(self._dist),dict(self._controls),dict(self._heals))
         try:
             return method(self,*args,**kwargs)
         except Exception:
             restore(self._c,saved)
-            self._progress,self._pending,self._dist,self._controls=old
+            self._progress,self._pending,self._dist,self._controls,self._heals=old
             raise
     return run
 
@@ -46,6 +46,7 @@ class TimedCombat:
         self._progress=Fraction(1)
         self._pending=None
         self._controls={}
+        self._heals={}
 
     def _active(self,kind):
         entry=self._controls.get(kind)
@@ -99,11 +100,38 @@ class TimedCombat:
 
     @transaction
     def grant_buff(self,*args,**kwargs):
-        return self._c.grant_buff(*args,**kwargs)
+        self._c.grant_buff(*args,**kwargs)
+        self.effective_reach()
 
     @transaction
-    def ally_heal(self,amount):
-        return self._c.ally_heal(amount)
+    def ally_heal(self,amount,**kwargs):
+        return self._c.ally_heal(amount,**kwargs)
+
+    @transaction
+    def periodic_heal(self,name,amount,interval,ticks):
+        c=self._c
+        c._alive()
+        if c.self_target is None or not isinstance(name,str) or not name or name in self._heals:
+            raise ValueError("periodic heal recipient or identity")
+        nonnegative(amount,"periodic heal amount")
+        if type(interval) is not int or interval<=0 or type(ticks) is not int or not 1<=ticks<=1000:
+            raise ValueError("periodic heal interval or tick count")
+        self._heals[name]=(c.yi.now+interval,interval,ticks,amount)
+        c.trace.append({"time_ms":c.yi.now,"kind":"periodic_heal_start","name":name,"interval":interval,"ticks":ticks,"status":"scenario_model"})
+
+    def _resolve_periodic_heals(self,end):
+        c=self._c
+        for name,(due,interval,left,amount) in sorted(self._heals.items()):
+            if c.self_target.hp<=0:
+                del self._heals[name]
+                c.trace.append({"time_ms":end,"kind":"periodic_heal_cancel","name":name,"reason":"defeated","status":"scenario_model"})
+                continue
+            if due!=end: continue
+            c.ally_heal(amount,source="ally_periodic:"+name)
+            if left==1:
+                del self._heals[name]
+            else:
+                self._heals[name]=(due+interval,interval,left-1,amount)
 
     @transaction
     def cleanse(self,kinds):
@@ -131,7 +159,8 @@ class TimedCombat:
                          "target_resistances":{k:{"armor":v.reduced_resistance("armor",self._c.yi.now),"mr":v.reduced_resistance("mr",self._c.yi.now)} for k,v in self._c.targets.items()},
                          "effective_attack_speed":self._c.effective_attack_speed()*self._slow_multiplier("attack_speed_slow"),
                          "ally_movement_bonus":self._c._bonus("movement_speed",self._c.yi.now),
-                         "effective_reach":self.effective_reach(),"tenacity":self._c.tenacity(self._c.yi.now)})
+                         "effective_reach":self.effective_reach(),"tenacity":self._c.tenacity(self._c.yi.now),
+                         "periodic_heals":{k:{"next":v[0],"interval":v[1],"remaining":v[2],"amount":v[3]} for k,v in sorted(self._heals.items())}})
 
     def effective_reach(self):
         return nonnegative(self._reach+self._c._bonus("attack_range",self._c.yi.now),"effective reach")
@@ -206,6 +235,7 @@ class TimedCombat:
         result=self._c.incoming(packet,**kwargs)
         if self._c.self_target is not None and self._c.self_target.hp<=0:
             self._cancel("defeated")
+            self._resolve_periodic_heals(self._c.yi.now)
         return result
 
     @transaction
@@ -241,6 +271,7 @@ class TimedCombat:
                 end=min(end,c.yi.w_until)
             expiry=[v[0] for v in self._controls.values() if v[0]>now]+[v[0] for v in c._buffs.values() if v[0]>now]+[v[0] for v in c._ally_hits.values() if v[0]>now]
             if expiry: end=min(end,min(expiry))
+            if self._heals: end=min(end,min(v[0] for v in self._heals.values()))
             if self._pending:
                 end=min(end,now+max(1,ceil((self._windup-self._progress)/rate)))
             old_progress=self._progress
@@ -251,6 +282,7 @@ class TimedCombat:
             for kind in sorted(k for k,v in self._controls.items() if v[0]<=end):
                 del self._controls[kind]
                 c.trace.append({"time_ms":end,"kind":"control_expire","control":kind,"status":"scenario_model"})
+            if self._heals: self._resolve_periodic_heals(end)
             if self._pending and self._progress>=self._windup:
                 target,crit,secondary,retarget=self._pending
                 if c.targets[target].hp<=0 or self._dist[target]>self.effective_reach() or c.targets[target].defense("untargetable",end):
@@ -262,6 +294,8 @@ class TimedCombat:
                     if retarget is not None and self._dist[retarget]>self.effective_reach():
                         retarget=None
                     c.auto(target,crit_primary=crit,crit_secondary=secondary,retarget=retarget,blind=bool(self._active("blind")))
+                    if self._heals and c.self_target is not None and c.self_target.hp<=0:
+                        self._resolve_periodic_heals(end)
             if old_progress<1 and self._progress>=1 and self._pending is None:
                 # Natural recovery only; cancelled windup has its own event.
                 if not (c.trace and c.trace[-1].get("kind")=="windup_cancel" and c.trace[-1]["time_ms"]==end):
