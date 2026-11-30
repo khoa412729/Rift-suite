@@ -37,7 +37,7 @@
     {
       "id": "decision-consistency",
       "status": "PARTIAL",
-      "evidence": "Run 46388571569: 73 assignment assertions, 24/24 unchanged editorial hypotheses and prior synthesis suites pass. Gragas flex downgraded from primary to conditional both sides, reliable Nautilus alternative preserved; Jarvan tank/bruiser and Yi identity preserved. Shared UI/export conditions and macro fallback verified. Broader legacy conflict and independent human/outcome review open."
+      "evidence": "Run 46388571569: 73 assignment assertions, 24/24 unchanged editorial hypotheses and prior synthesis suites pass. Gragas flex downgraded from primary to conditional both sides, reliable Nautilus alternative preserved; Jarvan tank/bruiser and Yi identity preserved. Shared UI/export conditions and macro fallback verified. Broader legacy conflict and independent human/outcome review open. Checkpoint 18 full CI and 47 decision-context controls PASS; checkpoint 19 not yet accepted."
     },
     {
       "id": "build-legality",
@@ -47,7 +47,7 @@
     {
       "id": "uncertainty",
       "status": "PARTIAL",
-      "evidence": "Run 46388571569: all feasible ally role projections must qualify for primary engagement; mixed projections conditional, explicit role/build check and safe macro fallback. 14 named cases, 73 assertions, two intentional changes, actual own build determines eligibility, existing threat results preserved on named cases. Checkpoint 16 exact role-local comparator passes on frozen artifact; broader carry/peel and resource uncertainty open."
+      "evidence": "Run 46388571569: all feasible ally role projections must qualify for primary engagement; mixed projections conditional, explicit role/build check and safe macro fallback. 14 named cases, 73 assertions, two intentional changes, actual own build determines eligibility, existing threat results preserved on named cases. Checkpoint 16 exact role-local comparator passes on frozen artifact; broader carry/peel and resource uncertainty open. Checkpoint 18 run 46390568705: 47 decision-context controls; jointly guaranteed AP family threshold, uncertain 2–3 abstention and resource replacement verified. Carry/side/peel checkpoint 19 pending."
     },
     {
       "id": "regression",
@@ -72,15 +72,15 @@
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "225415d4c5582b7194da05a0f2d74509f0dc1ef2",
-    "artifactSha256": "ef387a9f99895bcfc05f0b5734fbb3352c07437b5e9fc1c995dff02eb58d8260",
-    "actionsRun": 46388571569,
-    "actionsArtifactId": 15361349180,
+    "commit": "2f5836cfb62ce2d79fddce122e57ff5180f7ddca",
+    "artifactSha256": "73827ebbf65c9d2021fd6788d778fb409078f56f692419ac73053ddc85bcc419",
+    "actionsRun": 46390568705,
+    "actionsArtifactId": 15362188679,
     "ciStatus": "PASS",
     "verified": {
       "boundaryControls": 9,
       "researchSchemaControls": 38,
-      "decisionContextControls": 22,
+      "decisionContextControls": 47,
       "controlWindowControls": 23,
       "registryChecks": 7293,
       "pairContexts": 40612,
@@ -130,7 +130,7 @@
       "assignmentConsistencyAssertions": 73,
       "assignmentChangedCases": 2
     },
-    "scope": "Checkpoint 17 role-dependent engagement eligibility verified; historical exact uncertainty comparator rerun on frozen checkpoint 16. Current named assignment, general regression, quality and desktop native suites pass. Not physical mobile or empirical outcome certification.",
+    "scope": "Checkpoint 18 joint role damage-family threshold verified; full workflow success, previous exact comparators retained on frozen artifacts. Counts for frozen comparators remain historical. Checkpoint 19 is separately pending, not represented by this verified candidate.",
     "historicalLifecycleComparator": {
       "assertions": 104,
       "artifactSha256": "3b8a150491c5f84a147d312898c28d2f82d966bd4e3d23a205eb654752a4f917",
@@ -210,5 +210,11 @@
     "qa115": "Independent Python projection of complete rows 40,612/40,612; original archived targeted expression PASS; 9,266 new fallback rows only in legacy gaps. Group-only old set expectation intentionally superseded.",
     "qa116": "Original archived rank expression: 65 contexts x 3 meta weights, identical vs immediate v1b DQ. Old historical baseline failure retained.",
     "nativeFileOrigin": "First run 6 pass, CSV retry test timed out after disclosure closed; corrected harness, final 11/11 actual desktop Linux Chromium file-origin checks including actual clipboard read/write, zero failed/blocked. Mobile physical device testing remains blocked."
+  },
+  "pendingCandidate": {
+    "commit": "a6fa14ca6b621c99caae3d38316f442865dacb36",
+    "actionsRun": 46391121504,
+    "status": "CI_IN_PROGRESS_AT_RECORDING",
+    "scope": "Checkpoint 19 carry/side/peel eligibility and assignment conflict controls; no acceptance or release gate promotion."
   }
 }
