@@ -64,6 +64,8 @@ def compare(records):
     groups = defaultdict(list)
     for r in records:
         key = tuple(r[k] for k in ("entity_id", "domain", "field", "unit", "patch", "region", "mode"))
+        if r["domain"] == "ranked_stat" and r["field"] == "snapshot":
+            key += (r["value"]["window"],)
         groups[key].append(r)
     results = []
     for key, rows in sorted(groups.items()):

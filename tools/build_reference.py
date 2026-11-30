@@ -11,7 +11,7 @@ FILES = (
     "baseline/r2_manifest.json","baseline/r2_coverage.json","baseline/r2_deep_audit.json",
     "sources/registry.json","sources/rights_review.json","sources/use_policy.json",
     "knowledge/contract.json","knowledge/fields.json","knowledge/research.json",
-    "patches/lineage.json","patches/reported_changes.json","knowledge/comparison_audit.json","knowledge/research_summary.json","docs/EVIDENCE_GUIDE.md","integration/consumer_contract.json",
+    "patches/lineage.json","patches/reported_changes.json","knowledge/comparison_audit.json","knowledge/research_summary.json","docs/EVIDENCE_GUIDE.md","integration/consumer_contract.json","knowledge/quality_audit.json",
 )
 MANIFEST = "bundle-manifest.json"
 

@@ -153,6 +153,12 @@
           "run_id": 46446958513,
           "tests_passed": 75,
           "check": "273 records, 111 reported changes; bundle passed; release blocked."
+        },
+        {
+          "tested_commit": "4451950bcfa01a19377af8c27b44b086d7d5b835",
+          "run_id": 46447408775,
+          "tests_passed": 82,
+          "check": "311 records, 149 reported changes, 305 scope groups, offline reader tests and bundle PASS. No downstream runtime tests."
         }
       ]
     },
@@ -233,6 +239,12 @@
           "run_id": 46446958513,
           "tests_passed": 75,
           "check": "273 records, 111 reported changes; bundle passed; release blocked."
+        },
+        {
+          "tested_commit": "4451950bcfa01a19377af8c27b44b086d7d5b835",
+          "run_id": 46447408775,
+          "tests_passed": 82,
+          "check": "311 records, 149 reported changes, 305 scope groups, offline reader tests and bundle PASS. No downstream runtime tests."
         }
       ]
     },
@@ -300,6 +312,12 @@
         {
           "file": "knowledge/research.json",
           "check": "Batch F adds 38 sourced changes for AP, AD, healing, mana, economy and item effects."
+        },
+        {
+          "tested_commit": "4451950bcfa01a19377af8c27b44b086d7d5b835",
+          "run_id": 46447408775,
+          "tests_passed": 82,
+          "check": "311 records, 149 reported changes, 305 scope groups, offline reader tests and bundle PASS. No downstream runtime tests."
         }
       ]
     },
@@ -360,6 +378,12 @@
           "run_id": 46446958513,
           "tests_passed": 75,
           "check": "273 records, 111 reported changes; bundle passed; release blocked."
+        },
+        {
+          "tested_commit": "4451950bcfa01a19377af8c27b44b086d7d5b835",
+          "run_id": 46447408775,
+          "tests_passed": 82,
+          "check": "311 records, 149 reported changes, 305 scope groups, offline reader tests and bundle PASS. No downstream runtime tests."
         }
       ]
     },
@@ -377,6 +401,12 @@
         {
           "file": "integration/consumer_contract.json",
           "check": "Read-only consumer audit of 3 pinned commits; offline reader pilot with synthetic/local bundle tests; no runtime tests or pin updates."
+        },
+        {
+          "tested_commit": "4451950bcfa01a19377af8c27b44b086d7d5b835",
+          "run_id": 46447408775,
+          "tests_passed": 82,
+          "check": "311 records, 149 reported changes, 305 scope groups, offline reader tests and bundle PASS. No downstream runtime tests."
         }
       ]
     },
@@ -494,6 +524,38 @@
           "tests_total": 44,
           "artifact_id": 15389232349,
           "check": "Verified CI logs and reference bundle; release blocked."
+        }
+      ]
+    },
+    {
+      "id": "RC-016",
+      "milestone": "M2",
+      "priority": "P1",
+      "status": "in_review",
+      "title": "Tiếp nhận phiếu đánh giá độc lập và ngăn tự xác nhận",
+      "acceptance": "Kiểm tra mã bản nộp, người đánh giá khác người nộp, điều kiện và kết quả; chưa tự nâng cấp bằng chứng.",
+      "dependencies": [
+        "RC-014"
+      ],
+      "evidence": [
+        {
+          "file": "tools/check_reviews.py",
+          "check": "Structural review receipts; no actual reviews; CI pending."
+        }
+      ]
+    },
+    {
+      "id": "RC-017",
+      "milestone": "M4",
+      "priority": "P1",
+      "status": "in_review",
+      "title": "Kiểm kê chất lượng và phạm vi kho nghiên cứu",
+      "acceptance": "Đo số bản ghi theo nguồn, phiên bản, khu vực, chế độ và định danh; phát hiện sai nguồn/patch và không suy ra bao phủ gameplay.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "file": "knowledge/quality_audit.json",
+          "check": "Measured from ledger; CI pending."
         }
       ]
     }
