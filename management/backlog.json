@@ -184,7 +184,7 @@
       "id": "RC-013",
       "milestone": "M1",
       "priority": "P1",
-      "status": "in_review",
+      "status": "done",
       "title": "Kiểm tra tự động hồ sơ nền dữ liệu",
       "acceptance": "Bộ kiểm tra và bài kiểm thử chạy thành công; phân biệt kiểm tra hồ sơ với quyền nhập và phát hành.",
       "dependencies": [],
@@ -194,6 +194,18 @@
         },
         {
           "file": "tests/test_baseline.py"
+        },
+        {
+          "tested_commit": "5d9d3950d1da551012b8cdad1bf599630b3eaf20",
+          "run_id": 46433717154,
+          "job_id": 141899960943,
+          "tests_passed": 7,
+          "tests_total": 7,
+          "metadata_check": "PASS",
+          "raw_copy": "BLOCKED",
+          "release": "BLOCKED",
+          "client_verification": "NOT_PERFORMED",
+          "url": "https://github.com/khoa412729/Rift-Core/actions/runs/46433717154"
         }
       ]
     }
