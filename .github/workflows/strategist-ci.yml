@@ -135,6 +135,11 @@ jobs:
       - name: Current role and build assignment consistency
         if: success() || failure()
         run: python v1c/qa_assignment_consistency.py /tmp/v1c-verified-uncertainty.html Rift_Strategist_v1c_internal.html
+      - name: Current carry peel and side assignment controls
+        if: success() || failure()
+        run: |
+          git show 2f5836cfb62ce2d79fddce122e57ff5180f7ddca:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-team-assignment.html
+          python v1c/qa_team_assignment.py /tmp/v1c-pre-team-assignment.html Rift_Strategist_v1c_internal.html
       - name: Retain current candidate test evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -155,6 +160,7 @@ jobs:
             /tmp/integrity.json
             /tmp/uncertainty.json
             /tmp/assignment-consistency.json
+            /tmp/team-assignment.json
             v1c/qa/coverage_contract.json
             v1c/qa/native_file.json
             v1c/qa/intelligence.json
