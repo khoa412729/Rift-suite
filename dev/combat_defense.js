@@ -36,7 +36,7 @@ function defense1047(snap,o,runes,db,observer=null,inventory=null){
  function activeCombat(){return startCombat!==null&&t-lastCombat<5-eps;}
  function ramp(){return has("Amaranth's Twinguard")&&activeCombat()&&t-startCombat>=5-eps;}
  function resists(light=0){let ar=snap.s.armor+light,mr=snap.s.mr+light;if(ramp()){ar+=.3*Math.max(0,ar-snap.base.armor);mr+=.3*Math.max(0,mr-snap.base.mr);}if(force>=4&&t<forceEnd-eps)mr+=70;if(t<persevereEnd-eps){ar+=lv(10,15);mr+=lv(10,15);}return {armor:ar,mr};}
- function effectiveResists(rs){return {armor:resist10b(rs.armor,cfg.armorPen,cfg.flatArmorPen),mr:resist10b(rs.mr,cfg.magicPen,cfg.flatMagicPen)};}
+ function effectiveResists(rs){return resolveResistancePair(rs.armor,rs.mr,cfg.armorPen,cfg.flatArmorPen,cfg.magicPen,cfg.flatMagicPen);}
  function tenacity(){const values=(inventory.itemRows.get('tenacity')??[]).map(row=>row.value);if(rune('Perseverance'))values.push(10);if(ramp())values.push(20);return 1-values.reduce((a,v)=>a*(1-Math.min(100,Math.max(0,v))/100),1);}
  function amp(){return (1+(snap.s.healShield||0)/100)*(has("Warmog's Armor")?1.3:1)*(rune('Revitalize')?(hp/max<.4?1.15:1.05):1);}
  function grant(name,raw,duration,type='all',decay=false,alreadyScaled=false,cap=Infinity){if(death!==null||raw<=0)return;let value=(alreadyScaled?raw:raw*amp())*(1-strongest(shieldDebuffs)/100);if(name==='Bloodthirster')value=Math.min(value,Math.max(0,cap-sum(shields.filter(x=>x.name===name),'value')));if(value<=eps)return;const shield={name,type,value,initial:value,start:t,end:t+duration,decay};shields.push(shield);tot.shieldGranted+=value;const eventId=log('shield',name,{raw,value,type,duration});if(observer)shieldRefs.set(shield,eventId);}

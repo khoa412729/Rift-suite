@@ -74,3 +74,16 @@ function projectCombatLedger(run){
   const attempts=(r?.manualAttacks??[]).map(e=>({...e,stream:'manual-aa',category:'attack-attempt',nativeEventId:attemptTrace.get(e.id)?.id??null,ccEventIds:attemptTrace.get(e.id)?.values.ccEventIds??null,rawEvent:e}));
   return {schema:3,causalityVersion:8,causalityScope:'native scheduler, casts, auto and periodic execution, selected effect and stack ancestry, defense links and pre-hit resolution stat samples; samples are not raw-formula input provenance; champion periodic application ancestry and other proc sub-effects incomplete',actions,defenseDispatches,deferred,persistent,stackTransitions,stackProcs,grain:'separate source streams; native engine dispatch order is authoritative within its stream, no cross-stream additive event count',traceAvailable:Array.isArray(r?.traceEvents),native,attempts,termination:r?.end?{time:r.end.time,targetKilled:r.killTime!=null,playerDied:r.defense?.deathTime!=null}:null,schedule,resources,outgoing,incoming};}
 
+
+// Validate recorded row identities, without inventing missing provenance for legacy exports.
+function auditCombatLedger(run){const l=projectCombatLedger(run),errors=[],counts={},native=new Map(),index=new Map();
+ for(const e of l.native){if(native.has(e.id))errors.push('duplicate native ID '+e.id);native.set(e.id,e);}
+ for(const [stream,rows,kind,key,idKey] of [['outgoing',l.outgoing,'packet','rowIndex','packetId'],['incoming',l.incoming,'defense-log','defenseIndex','nativeEventId'],['schedule',l.schedule,'schedule-dispatch','scheduleIndex','nativeEventId'],['resources',l.resources,'resource-log','resourceIndex','nativeEventId']]){
+  index.clear();for(const e of l.native.filter(v=>v.kind===kind)){const i=e.values[key];if(!Number.isInteger(i)||i<0||i>=rows.length)errors.push('invalid '+stream+' index '+i);if(index.has(i))errors.push('duplicate '+stream+' index '+i);index.set(i,e.id);}
+  let linked=0;for(const row of rows){const id=row[idKey];if(id==null)continue;linked++;if(index.get(row.index)!==id||native.get(id)?.kind!==kind)errors.push('invalid '+stream+' binding '+row.index);}
+  counts[stream]={total:rows.length,linked,unlinked:rows.length-linked};
+ }
+ const dispatchIds=new Set([...l.actions,...l.defenseDispatches].map(e=>e.id));
+ for(const e of [...l.outgoing,...l.incoming,...l.schedule,...l.resources])if(e.dispatchId!=null&&!dispatchIds.has(e.dispatchId))errors.push('unknown dispatch '+e.dispatchId);
+ return {status:errors.length?'FAIL':l.traceAvailable?'RECORDED':'LEGACY_UNTRACED',traceAvailable:l.traceAvailable,counts,errors};
+}

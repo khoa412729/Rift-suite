@@ -1,4 +1,10 @@
 // Ordered, read-only combat stat phases; callers supply current state explicitly.
+// Shared penetration stage. Legacy static valuation intentionally clamps signed targets first.
+function resolveResistancePair(armor,mr,armorPct,armorFlat,magicPct,magicFlat,policy='signed'){
+ if(policy==='legacy-clamp'){armor=Math.max(0,armor);mr=Math.max(0,mr);}
+ else if(policy!=='signed')throw Error('Unknown resistance policy');
+ return {armor:resist10b(armor,armorPct,armorFlat),mr:resist10b(mr,magicPct,magicFlat)};
+}
  const statChange=(audit,key,source,before,after)=>{if(audit&&Number.isFinite(before)&&Number.isFinite(after)&&before!==after)audit.push({key,source,before,after,delta:after-before});return after;};
  const statAdd=(audit,key,source,before,value)=>statChange(audit,key,source,before,before+value);
  const statMultiply=(audit,key,source,before,factor)=>statChange(audit,key,source,before,before*factor);
@@ -32,4 +38,4 @@
   return final;
  }
  function sampleCombatStats({stats,s,ownMax,ownPct,statStateRefs,resistStateRefs,ext,guin,lt,conq,cleave,light,dark},ar,mr){const modifiers=[],z=stats(modifiers);return {phase:'pre-hit-resolution',ad:z.ad,ap:z.ap,attackSpeed:z.as,crit:z.crit??s.crit,bonusAD:z.bad,bonusAS:z.bonusAS,maxHP:ownMax,ownHPPct:ownPct(),effectiveArmor:ar,effectiveMR:mr,modifiers,stateEventIds:{...statStateRefs,...resistStateRefs},stacks:{pd:ext.pd,blood:ext.blood,guin,lt,conq,cleave,light,dark}};}
- function resolveTargetResists({target,s,cleave,dyn,t,dark,expanded,ext,advanced,o,a2}){const ar=resist10b(target.armor*(target.armor>0?(1-.06*cleave)*(1-r8Shred(dyn,t,'physical'))*(dyn?.r7&&t<dyn.r7.shredUntil?.8:1)*(dyn?.r5&&t<dyn.r5.shredUntil?1-dyn.r5.shred:1):1),Math.min(100,s.armorPenPct+10*dark),s.flatArmorPen),mr=resist10b(target.mr*(target.mr>0?(1-r8Shred(dyn,t,'magic'))*(expanded?1-.075*ext.blood:1):1)-(advanced&&o.proximity&&t<=a2.fogEnd+1e-8?10:0),Math.min(100,s.magicPenPct+10*dark),s.flatMagicPen);return {armor:ar,mr};}
+ function resolveTargetResists({target,s,cleave,dyn,t,dark,expanded,ext,advanced,o,a2}){const armor=target.armor*(target.armor>0?(1-.06*cleave)*(1-r8Shred(dyn,t,'physical'))*(dyn?.r7&&t<dyn.r7.shredUntil?.8:1)*(dyn?.r5&&t<dyn.r5.shredUntil?1-dyn.r5.shred:1):1),mr=target.mr*(target.mr>0?(1-r8Shred(dyn,t,'magic'))*(expanded?1-.075*ext.blood:1):1)-(advanced&&o.proximity&&t<=a2.fogEnd+1e-8?10:0);return resolveResistancePair(armor,mr,Math.min(100,s.armorPenPct+10*dark),s.flatArmorPen,Math.min(100,s.magicPenPct+10*dark),s.flatMagicPen);}

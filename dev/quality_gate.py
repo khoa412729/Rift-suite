@@ -32,7 +32,7 @@ def evaluate(req,debt,src,results):
  gates=[]
  for r in req:
   state=dependency_status(r['suites']);gates.append({**r,'status':r['max_status'] if state=='PASS' else state})
- open_debt=[d['id'] for d in debt if d['blocks_release'] and d['disposition']=='OPEN'];external=[x['id'] for x in src['external_blockers'] if x['status']!='PASS'];status='FAIL' if any(x['status']=='FAIL' for x in gates) else 'BLOCKED' if any(x['status']!='PASS' for x in gates) or open_debt or external else 'PASS';return {'status':status,'gates':gates,'blocking_debt':open_debt,'external_blockers':external,'debt_evidence':[dict(d,evidence_status=dependency_status(d['suites'])) for d in debt]}
+ open_debt=[d['id'] for d in debt if d['blocks_release'] and d['disposition']=='OPEN'];external=[x['id'] for x in src['external_blockers'] if x['status']!='PASS'];mandatory=dependency_status(['build','focused','consolidation','completion','manual_stress','finalization','inherited','package']);status='FAIL' if mandatory=='FAIL' or any(x['status']=='FAIL' for x in gates) else 'BLOCKED' if mandatory!='PASS' or any(x['status']!='PASS' for x in gates) or open_debt or external else 'PASS';return {'status':status,'gates':gates,'blocking_debt':open_debt,'external_blockers':external,'debt_evidence':[dict(d,evidence_status=dependency_status(d['suites'])) for d in debt]}
 def include(p):
  r=p.relative_to(P);return p.is_file() and not any(x in ('__pycache__','.git') for x in r.parts) and r.as_posix() not in ('MANIFEST.json','qa/v11/legacy_compat.html') and p.suffix not in ('.pyc','.zip')
 def package(path,status):
