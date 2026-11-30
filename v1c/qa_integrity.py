@@ -36,14 +36,19 @@ with sync_playwright() as w:
                 cases.append({'mode':'quick','side':side,'role':role,'depth':0,'buildMode':mode,'picks':{side+str(role+1):{'n':n,'r':role},other+'1':{'n':'Jax','r':0},other+'2':{'n':'Kindred','r':1},other+'3':{'n':'Veigar','r':2}}})
         cases.append({'mode':'quick','side':side,'role':1,'depth':0,'picks':{},'pool':{'Master Yi':3,'Vi':2,'Jarvan IV':1},'onlyPool':True})
         cases.append({'mode':'quick','side':side,'role':1,'depth':0,'picks':{side+'2':{'n':'Master Yi','r':1}},'plans':{'Master Yi:1':'bruiser'}})
-        cases.append({'mode':'draft','side':side,'slot':5,'role':1,'depth':0,'picks':{'B1':{'n':'Shen','r':-1},'R1':{'n':'Malphite','r':-1},'R2':{'n':'Lee Sin','r':1}}})
+        cases.append({'mode':'draft','side':side,'slot':5,'role':1 if side=='B' else 2,'depth':0,'picks':{'B1':{'n':'Shen','r':-1},'R1':{'n':'Malphite','r':-1},'R2':{'n':'Lee Sin','r':1}}})
     fixture=json.loads((root/'qa/v1a_fixture_reference.json').read_text())['fixture']
     cases.extend([fixture,{**fixture,'buildMode':'base'}])
     full={'mode':'draft','side':'B','slot':2,'role':1,'depth':0,'picks':{'B1':{'n':'Garen','r':0},'B2':{'n':'Master Yi','r':1},'B3':{'n':'Ahri','r':2},'B4':{'n':'Ashe','r':3},'B5':{'n':'Nautilus','r':4},'R1':{'n':'Jax','r':0},'R2':{'n':'Kindred','r':1},'R3':{'n':'Veigar','r':2},'R4':{'n':'Ezreal','r':3},'R5':{'n':'Lulu','r':4}}}
     cases.append(full)
     cases.append({**full,'picks':{k:{**v,'r':-1} if k in ('B1','B5','R1','R5') else v for k,v in full['picks'].items()}})
     snapshot="""x=>{S=validateState({...cp(DEFAULT),...x});reindex();const d=stratDecision108(),k=S.mode==='quick'?S.side+(S.role+1):turn(S.picks),rows=k&&!S.picks[k]?draftCandidates106(S.picks,k):[];return {state:cp(S),d,brief:stratBrief(),rank:rows.map(x=>[x.n,x.rawScore,x.parts]),examples:rows.slice(0,3).map(x=>({detail:candidate115(x),html:pickExplanation106(x)})),bans:banDetails106()}}"""
+    # Red already recorded Lee Sin jungle; reserving an additional jungle role is invalid.
+    invalid={'mode':'draft','side':'R','slot':5,'role':1,'depth':0,'picks':{'B1':{'n':'Shen','r':-1},'R1':{'n':'Malphite','r':-1},'R2':{'n':'Lee Sin','r':1}}}
+    for page in pages:
+        ck(page.evaluate("""x=>{try{validateState({...cp(DEFAULT),...x});return false}catch(e){return e.message.includes('Không có phân bổ role hợp lệ')}}""",invalid),'duplicate reserved jungle rejected')
     for i,x in enumerate(cases):
+        print('INTEGRITY CASE',i,json.dumps({k:v for k,v in x.items() if k in ('mode','side','role','slot','picks','buildMode')},ensure_ascii=False),flush=True)
         left,right=[page.evaluate(snapshot,x) for page in pages]
         ck(left==right,'exact public decision and candidate parity '+str(i))
         for tab in ('draft','build','play','data'):
