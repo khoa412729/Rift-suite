@@ -7,7 +7,7 @@
     {
       "id": "product-boundary",
       "status": "PARTIAL",
-      "evidence": "Packaging, nine boundary controls, reproducible HTML and offline Chromium UI/data checks passed in current run 46342113010. Full semantic admission and dynamic audit not certified."
+      "evidence": "Packaging, nine boundary controls, reproducible HTML and offline Chromium UI/data checks passed in current run 46342113010. Full semantic admission and dynamic audit not certified. Run 46381348917: all four approved surfaces inspected across 30 named scenarios; no active external content or HTTP requests, source links only. Broader semantic admission and rare action paths not exhaustively certified."
     },
     {
       "id": "protected-foundation",
@@ -17,7 +17,7 @@
     {
       "id": "architecture",
       "status": "PARTIAL",
-      "evidence": "Six superseded bodies and ten wrapper assignments consolidated across checkpoints 02/06/07. Current run 46349627107: 49 exact decision contexts, 100 assertions; 104 runtime lifecycle assertions. Static scan found no direct named-function reassignment matching the scanned patterns; seven first-time initialization assignments remain. This is not a full reachability or dependency audit. Gate PARTIAL."
+      "evidence": "Six superseded bodies and ten wrapper assignments consolidated across checkpoints 02/06/07. Current run 46349627107: 49 exact decision contexts, 100 assertions; 104 runtime lifecycle assertions. Static scan found no direct named-function reassignment matching the scanned patterns; seven first-time initialization assignments remain. This is not a full reachability or dependency audit. Gate PARTIAL. Checkpoint 15 run 46381348917: removed redundant plan adjustment and repeated solver/context/mission work; 781/781 exact parity and integrity controls, 129 of 146 named functions observed, 17 not proven dead. Remaining architecture PARTIAL."
     },
     {
       "id": "roster-audit",
@@ -47,7 +47,7 @@
     {
       "id": "uncertainty",
       "status": "PARTIAL",
-      "evidence": "22 local matchup/resource/context controls passed again on current candidate; full uncertainty audit remains open."
+      "evidence": "22 local matchup/resource/context controls passed again on current candidate; full uncertainty audit remains open. Checkpoint 16 candidate fixes role-local threat priority under unrelated flex; independent assignment enumeration pending."
     },
     {
       "id": "regression",
@@ -72,10 +72,10 @@
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "9c67c14403b0b492afb5610a896048becc71dfd5",
-    "artifactSha256": "35dddd157686fa50a82e74e8c9bb3547ff5247f642b114b5758fcf036bbe090a",
-    "actionsRun": 46368440374,
-    "actionsArtifactId": 15353148050,
+    "commit": "21a25da6ed3840d0d97e1508c9744fb661772f87",
+    "artifactSha256": "49377652e52c036238e4da0fe7082c31922b4c3977f5ac4c4c5617eef0062ab3",
+    "actionsRun": 46381348917,
+    "actionsArtifactId": 15359280561,
     "ciStatus": "PASS",
     "verified": {
       "boundaryControls": 9,
@@ -118,9 +118,13 @@
       "archivedQA115Targeted": "PASS",
       "coverageUiControls": 11,
       "desktopFileOriginControls": 11,
-      "desktopFileOriginFailures": 0
+      "desktopFileOriginFailures": 0,
+      "integrityCases": 30,
+      "integrityAssertions": 781,
+      "inventoryFunctions": 146,
+      "observedFunctions": 129
     },
-    "scope": "Current product artifact unchanged from checkpoint 13; fresh full Chromium CI, actual desktop Linux file-origin and native storage/clipboard verified. Not physical mobile device certification or empirical strategic outcome validation.",
+    "scope": "Verified checkpoint 15; exact decision and DOM parity, current uncertainty candidate pending. Not native mobile or empirical outcome validation.",
     "historicalLifecycleComparator": {
       "assertions": 104,
       "artifactSha256": "3b8a150491c5f84a147d312898c28d2f82d966bd4e3d23a205eb654752a4f917",
