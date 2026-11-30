@@ -7,7 +7,7 @@
     {
       "id": "product-boundary",
       "status": "PARTIAL",
-      "evidence": "Packaging allowlist, route contract, static network/active resource checks and negative controls implemented; CI result pending, semantic admission and dynamic audit not certified."
+      "evidence": "Packaging allowlist, route contract, network/active resource checks and nine controls passed in Actions run 46340608074; semantic admission and dynamic audit not fully certified."
     },
     {
       "id": "protected-foundation",
@@ -17,7 +17,7 @@
     {
       "id": "architecture",
       "status": "PARTIAL",
-      "evidence": "20→14 textual override count; source separation, not full module isolation"
+      "evidence": "Three superseded function bodies consolidated (planFor, stratModeFor, stratRank). Remaining legacy dependencies and parity verification open; original 14 textual overrides were not a full reachability audit."
     },
     {
       "id": "roster-audit",
@@ -69,5 +69,6 @@
       "status": "PASS",
       "evidence": "deterministic source build, input hashes preserved"
     }
-  ]
+  ],
+  "evidenceScope": "artifactSha256 identifies the imported checkpoint; historical PASS entries are not certification of subsequent source changes. New candidate parity and smoke QA pending at this commit."
 }

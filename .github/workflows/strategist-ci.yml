@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -40,3 +42,7 @@ jobs:
           python dev/qa1162.py Rift_Strategist_v1c_internal.html
           python dev/qa1163.py Rift_Strategist_v1c_internal.html
           python dev/qa_contract_v1b.py Rift_Strategist_v1c_internal.html baseline/Rift_Strat_Data_Pack_7_3g_v11_0_1.json
+      - name: Consolidation checkpoint parity
+        run: |
+          git show f6c188bc43d8870a077b9d3b42b521f0f99ce8d4:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-consolidation.html
+          python v1c/qa_consolidation.py /tmp/v1c-pre-consolidation.html Rift_Strategist_v1c_internal.html

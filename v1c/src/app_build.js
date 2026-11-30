@@ -30,8 +30,6 @@ function choice105(n,r,a,e,mode='adaptive'){
  return {p:'tank',why:'Đội chưa có primary engage bền vững được bảo đảm theo các archetype/role có thể. Tank bổ sung nhiệm vụ mở; đánh đổi sát thương cá nhân. Không coi frontline phòng thủ là primary engage.',teamNeed:'primary-engage'};
 }
 
-planFor=function(n,r,a,e,mode='adaptive'){return choice105(n,r,a,e,mode).p;};
-stratModeFor=function(ac,ec,fixed){return S.buildMode==='adaptive'?'adaptive':'base';};
 
 function resourceItems111(n,items,quest,e,adaptive,fixed){if(!MANALESS.has(n))return '';const notes=[],auto=count(e,'auto'),ap=fixed?e.filter((x,r)=>x&&dmg(x,r)==='AP').length:0;
  for(let i=0;i<items.length;i++){const item=items[i];if(item===quest||!(KDB.items[item]?.stats?.mana>0))continue;const core=i<(quest?3:2);if(item==='Frozen Heart'&&!core&&adaptive&&auto>=3&&ap<3){notes.push('Frozen Heart: aura giảm tốc đánh có giá trị trước nhiều nguồn auto đã biết; mana không có giá trị. Chỉ giữ nếu thực tế cần đứng gần các nguồn auto.');continue;}
