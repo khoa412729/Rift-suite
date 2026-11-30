@@ -184,6 +184,24 @@
       "claims": [
         "Text search for Master Yi returned no match; not a complete indirect/system balance audit."
       ]
+    },
+    {
+      "id": "riot_yi_champion",
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/master-yi/",
+      "kind": "official_champion",
+      "patch": "unversioned_champion_page",
+      "claims": [
+        "Highlander has a passive cooldown reduction on takedown; page is not patch-specific. Rank-zero eligibility is not explicitly documented."
+      ]
+    },
+    {
+      "id": "liquipedia_p",
+      "url": "https://liquipedia.net/wildrift/Master_Yi",
+      "kind": "secondary",
+      "patch": "unconfirmed_current",
+      "claims": [
+        "Double Strike can select another nearby enemy after lethal primary; selection radius and priority unconfirmed."
+      ]
     }
   ],
   "cases": [
@@ -218,7 +236,9 @@
         "riot31",
         "riot31a",
         "riot70c",
-        "riot40c"
+        "riot40c",
+        "riot_yi_champion",
+        "liquipedia_p"
       ],
       "procedure": "Measure P threshold, secondary retarget and Q refund under single/double hits; test E reset; compare Q/W/E cooldown before/after champion takedown with R learned."
     },

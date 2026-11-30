@@ -287,6 +287,8 @@ class Combat:
             value=getattr(y,key)
             if type(value) is not int or value<0:
                 raise ValueError("invalid clock or counter: "+key)
+        if y.r_rank==0 and y.r_active:
+            raise ValueError("unlearned R cannot be active")
         if y.passive_stacks>y.passive_threshold:
             raise ValueError("invalid passive stacks")
         if y.passive_stacks and y.passive_until<=y.now:
@@ -511,13 +513,14 @@ class Combat:
         self.yi.takedown()
         fraction=self.policy.takedown_remaining_reduction
         if fraction is not None or self.policy.documented_yi:
-            fractions={slot:(fraction if fraction is not None else (.9 if slot=="W" else .7)) for slot in "QWE"}
+            # Explicit scenario hypothesis: Highlander's passive requires learning R.
+            fractions={slot:(0 if self.yi.r_rank==0 else (fraction if fraction is not None else (.9 if slot=="W" else .7))) for slot in "QWE"}
             before={slot:max(0,self.yi.ready_at[slot]-self.yi.now) for slot in fractions}
             for slot,rate in fractions.items():
                 # Round remaining milliseconds upward, correcting float representation near integers.
                 self.yi.ready_at[slot]=self.yi.now+ceil(before[slot]*(1-rate)-1e-9)
             after={slot:self.yi.ready_at[slot]-self.yi.now for slot in fractions}
-            self.yi.emit("scenario_takedown_reduction",fractions=fractions,before_ms=before,after_ms=after,policy="explicit_hypothesis" if fraction is not None else "documented_5.1")
+            self.yi.emit("scenario_takedown_reduction",fractions=fractions,before_ms=before,after_ms=after,r_learned=self.yi.r_rank>0,policy="unlearned_R_scenario" if self.yi.r_rank==0 else ("explicit_hypothesis" if fraction is not None else "documented_5.1"))
         self._drain()
 
     def summary(self):

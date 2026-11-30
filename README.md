@@ -29,3 +29,5 @@ Supported public integration: `from yilab.scenario import SimulationSession, run
 Evidence checklist: `python -m yilab.acceptance` (39 initial conditions; not exhaustive). All 12 registered software debts accepted within their documented scopes; four evidence blockers remain. M1 is not fully accepted for game accuracy or release.
 
 M2 research: `python -m yilab.champion_research` or `python -m yilab.champion_research --champion Jax`. Metadata is pinned and partial, questions are not outcomes.
+
+Parallel M1 remediation: `r_rank=0` models an unlearned ultimate, disables casting and (as an explicit hypothesis) its takedown refund. No client confirmation; P lethal-primary retarget remains unresolved.

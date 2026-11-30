@@ -17,7 +17,7 @@ def evaluate(debt,evidence):
     if len(source_ids)!=len(sources):
         raise ValueError("duplicate sources")
     for source in sources:
-        if source["kind"] not in ("official_patch","secondary") or not isinstance(source["url"],str) or not source["url"].startswith("https://") or not source.get("claims"):
+        if source["kind"] not in ("official_patch","official_champion","secondary") or not isinstance(source["url"],str) or not source["url"].startswith("https://") or not source.get("claims"):
             raise ValueError("invalid source metadata")
     cases=evidence["cases"]
     if {x["blocker"] for x in cases}!={f"B{i:02}" for i in range(1,5)} or len(cases)!=4:

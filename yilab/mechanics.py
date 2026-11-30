@@ -85,8 +85,10 @@ class YiState:
             nonnegative(getattr(self, name), name)
         if self.bonus_ad > self.total_ad:
             raise ValueError("bonus_ad exceeds total_ad")
-        for rank, count in ((self.q_rank, 4), (self.w_rank, 4), (self.e_rank, 4), (self.r_rank, 3)):
-            rank_value(tuple(range(count)), rank)
+        for rank in (self.q_rank,self.w_rank,self.e_rank):
+            rank_value((1,2,3,4),rank)
+        if type(self.r_rank) is not int or not 0<=self.r_rank<=3:
+            raise ValueError("invalid R rank")
         if type(self.passive_threshold) is not int or self.passive_threshold < 1:
             raise ValueError("passive_threshold")
 
@@ -239,6 +241,8 @@ class YiState:
         self.emit("e_start", resource_cost_status="unknown_assumed_zero")
 
     def cast_r(self):
+        if self.r_rank==0:
+            raise ValueError("R not learned")
         self._cast("R", rank_value((70000,65000,60000), self.r_rank), 100)
         self.r_until = self.now + 7000
         self.emit("r_start", bonus_attack_speed=r_attack_speed_bonus(self.r_rank))
