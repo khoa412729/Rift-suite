@@ -43,3 +43,5 @@ M2.4: timed `ally_buff`, `ally_heal`, `cleanse`, `ally_hit` and `resistance_debu
 M2.5: finite ally_hit charges, timed attack_range/tenacity, periodic_heal, optional overheal shield, ally_zone and zone_distance. Synthetic combined example: `python -m yilab.scenario examples/multi_ally.json`. Zone membership is explicit distance, not autonomous movement; no champion-specific outcomes verified.
 
 M2.6 mapping: `python -m yilab.champion_mapping` (or `--champion Jax`). Generic capability mapping only, no champion implementation or verified pair outcome.
+
+Generic mechanism regression pack: `python -m yilab.mechanism_fixtures`. Reports generic fixture associations only, no named champion results.

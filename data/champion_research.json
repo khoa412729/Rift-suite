@@ -990,7 +990,7 @@
     },
     {
       "champion": "Vi",
-      "slot": "W",
+      "slot": "P",
       "tags": [
         "armor_reduction",
         "stack_proc"
