@@ -2550,6 +2550,126 @@
           "ability": "Riftwalk",
           "detail": "sát thương phép khi đến điểm đáp"
         }
+      ],
+      "mundo_control": [
+        {
+          "claim": "review-73g-kennen-field-crowdcontrol",
+          "ability": "Mark of the Storm",
+          "detail": "stun khi đủ dấu"
+        },
+        {
+          "claim": "review-73g-ryze-field-crowdcontrol",
+          "ability": "Rune Prison",
+          "detail": "root khi có Flux"
+        },
+        {
+          "claim": "review-73g-xayah-field-crowdcontrol",
+          "ability": "Bladecaller",
+          "detail": "root khi đủ lông"
+        },
+        {
+          "claim": "review-73g-seraphine-field-crowdcontrol",
+          "ability": "Beat Drop",
+          "detail": "root hoặc stun khi đủ điều kiện"
+        },
+        {
+          "claim": "review-73g-annie-field-resource",
+          "ability": "Pyromania",
+          "detail": "stun khi đủ cộng dồn"
+        },
+        {
+          "claim": "review-73g-fiddlesticks-field-crowdcontrol",
+          "ability": "Terrify",
+          "detail": "fear khi đủ điều kiện"
+        },
+        {
+          "claim": "review-73g-hecarim-field-crowdcontrol",
+          "ability": "Onslaught of Shadows",
+          "detail": "fear tại điểm đáp"
+        },
+        {
+          "claim": "review-73g-nautilus-field-crowdcontrol",
+          "ability": "Staggering Blow",
+          "detail": "root từ đòn đủ điều kiện"
+        },
+        {
+          "claim": "review-73g-lissandra-field-durability",
+          "ability": "Frozen Tomb",
+          "detail": "stun khi dùng lên địch"
+        },
+        {
+          "claim": "review-73g-soraka-field-crowdcontrol",
+          "ability": "Equinox",
+          "detail": "root khi hết vùng"
+        },
+        {
+          "claim": "review-73g-singed-field-crowdcontrol",
+          "ability": "Fling / Mega Adhesive",
+          "detail": "root khi Fling vào keo"
+        },
+        {
+          "claim": "review-73g-ashe-delivery",
+          "ability": "Enchanted Crystal Arrow",
+          "detail": "stun khi projectile trúng"
+        }
+      ],
+      "mundo_passive": [
+        {
+          "claim": "review-73g-dr-mundo-field-durability",
+          "ability": "Goes Where He Pleases",
+          "detail": "chống lượt bất động đầu đủ điều kiện"
+        }
+      ],
+      "mel_invulnerability": [
+        {
+          "claim": "review-73g-mel-field-durability",
+          "ability": "Rebuttal",
+          "detail": "cửa sổ bất tử, khác phản projectile"
+        }
+      ],
+      "true_damage_review": [
+        {
+          "claim": "review-73g-fiora-field-damage",
+          "ability": "Duelist's Dance",
+          "detail": "Vital gây sát thương chuẩn theo máu tối đa"
+        },
+        {
+          "claim": "review-73g-velkoz-field-damage",
+          "ability": "Organic Deconstruction",
+          "detail": "sát thương chuẩn sau ba lần áp dụng kỹ năng"
+        },
+        {
+          "claim": "review-73g-darius-field-teamfight",
+          "ability": "Noxian Guillotine",
+          "detail": "sát thương chuẩn và reset nếu kết liễu"
+        },
+        {
+          "claim": "review-73g-chogath-field-powercurve",
+          "ability": "Feast",
+          "detail": "sát thương chuẩn và stack nếu kết liễu"
+        }
+      ],
+      "shield_review": [
+        {
+          "claim": "review-73g-sett-survival",
+          "ability": "Haymaker",
+          "detail": "khiên tiêu Grit và giảm dần"
+        },
+        {
+          "claim": "review-73g-blitzcrank-field-durability",
+          "ability": "Mana Barrier",
+          "detail": "khiên theo mana khi đạt ngưỡng máu"
+        },
+        {
+          "claim": "review-73g-sion-field-powercurve",
+          "ability": "Soul Furnace",
+          "detail": "khiên kích hoạt"
+        },
+        {
+          "claim": "review-73g-hwei-field-durability",
+          "ability": "Pool of Reflection",
+          "detail": "khiên từ Pool of Reflection"
+        }
       ]
     },
     "templates": [
@@ -2948,6 +3068,39 @@
         "groupB": "coordination",
         "adviceA": "Nếu {bAbility} đã khóa mục tiêu đủ lâu, chọn góc {aAbility} khi có bảo kê và đường rút. Không suy ra đủ toàn bộ thời lượng channel.",
         "adviceB": "Tạo {bDetail} khi có góc để {aName} channel {aAbility}; giữ công cụ phản ứng nếu địch có thể thoát hoặc áp sát."
+      },
+      {
+        "id": "mundo-first-control",
+        "a": "mundo_control",
+        "b": "mundo_passive",
+        "side": "enemy",
+        "relation": "first_immobilization",
+        "groupA": "control",
+        "groupB": "response",
+        "adviceA": "Trước {aAbility} ({aDetail}), kiểm tra {bAbility} của {bName}; nếu nội tại còn hiệu lực và khống chế đủ điều kiện, cần dự phòng lượt khóa tiếp theo. Không mặc định slow hoặc mọi hiệu ứng phụ bị từ chối.",
+        "adviceB": "Giữ vị trí khi {aName} có {aAbility}; {bAbility} chỉ có thể chống lượt bất động đủ điều kiện khi còn sẵn. Không coi nội tại là miễn CC liên tục; cân nhắc nhặt canister nếu an toàn."
+      },
+      {
+        "id": "lethal-invulnerability",
+        "a": "lethal",
+        "b": "mel_invulnerability",
+        "side": "enemy",
+        "relation": "invulnerability_finish",
+        "groupA": "finish",
+        "groupB": "response",
+        "adviceA": "Trước {aAbility}, kiểm tra cửa sổ bất tử của {bAbility} và điều kiện kết liễu. Không coi sát thương chuẩn, execute hay reset là bảo đảm xuyên bất tử; cơ chế chính xác chưa xác minh.",
+        "adviceB": "Cân {bAbility} với nhịp {aAbility}; không đánh đồng bất tử với phản projectile, cũng không mặc định đủ để chặn mọi execute. Kiểm tra thời điểm và điều kiện thực tế."
+      },
+      {
+        "id": "true-shield-window",
+        "a": "true_damage_review",
+        "b": "shield_review",
+        "side": "enemy",
+        "relation": "shield_damage_window",
+        "groupA": "finish",
+        "groupB": "durability",
+        "adviceA": "Trước {aAbility} ({aDetail}), kiểm tra máu và khiên từ {bAbility} ({bDetail}). Không đồng nhất sát thương chuẩn với bỏ qua mọi khiên; không suy ra đủ sát thương hoặc điều kiện kết liễu.",
+        "adviceB": "Khi {aName} có {aAbility}, kiểm tra {bAbility} và lượng khiên thực tế; không mặc định giáp/MR giảm thành phần sát thương chuẩn, hoặc khiên luôn cứu khỏi kết liễu."
       }
     ],
     "exclude": [

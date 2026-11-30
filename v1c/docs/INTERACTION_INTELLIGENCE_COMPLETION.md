@@ -57,3 +57,8 @@ Four existing generated winners retain original reciprocal advice and append exp
 ## P0 verified; P1 research intake
 
 CI 46431282247 PASS, artifact 15384148872, 12090 interaction checks, 40612 contexts, 828 activations, zero page errors or HTTP requests. Four delivery supplements verified as advice, not combat outcomes. P1 queue contains 100 candidate questions grounded in existing claim IDs; no new rule admission. Review source scope, identity overlap, eligibility and exceptions before compilation.
+
+
+## P1 first admission — 32 conditional relationships
+
+Admit 12 Mundo first-immobilization windows, four Mel invulnerability/finish windows and 16 true-damage/shield planning windows. Explicitly distinguish immobilization versus slow, invulnerability versus projectile reflection, true damage versus shield bypass, and unknown timing/execute eligibility. Existing E3 descriptions only, inference E2, no fresh source review or native combat assertion. Remaining 68 intake questions stay REVIEW_REQUIRED, including suppression removal, isolation classification, resource on-hit consequences and exact execute/shield behavior. No score change. 446 total rules, 892 ordered activations expected. CI pending.

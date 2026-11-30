@@ -2,10 +2,10 @@
   "schema": 2,
   "explicit": 122,
   "priorGenerated": 289,
-  "generated": 292,
-  "templates": 36,
-  "capabilities": 45,
-  "uniquePairSides": 411,
+  "generated": 324,
+  "templates": 39,
+  "capabilities": 50,
+  "uniquePairSides": 443,
   "multiPairSides": 3,
   "expected": [
     {
@@ -2343,6 +2343,262 @@
       "side": "ally",
       "relation": "channel_setup",
       "template": "channel-setup"
+    },
+    {
+      "id": "1c-mech-mundo-first-control-kennen-dr-mundo",
+      "a": "Kennen",
+      "b": "Dr. Mundo",
+      "side": "enemy",
+      "relation": "first_immobilization",
+      "template": "mundo-first-control"
+    },
+    {
+      "id": "1c-mech-mundo-first-control-ryze-dr-mundo",
+      "a": "Ryze",
+      "b": "Dr. Mundo",
+      "side": "enemy",
+      "relation": "first_immobilization",
+      "template": "mundo-first-control"
+    },
+    {
+      "id": "1c-mech-mundo-first-control-xayah-dr-mundo",
+      "a": "Xayah",
+      "b": "Dr. Mundo",
+      "side": "enemy",
+      "relation": "first_immobilization",
+      "template": "mundo-first-control"
+    },
+    {
+      "id": "1c-mech-mundo-first-control-seraphine-dr-mundo",
+      "a": "Seraphine",
+      "b": "Dr. Mundo",
+      "side": "enemy",
+      "relation": "first_immobilization",
+      "template": "mundo-first-control"
+    },
+    {
+      "id": "1c-mech-mundo-first-control-annie-dr-mundo",
+      "a": "Annie",
+      "b": "Dr. Mundo",
+      "side": "enemy",
+      "relation": "first_immobilization",
+      "template": "mundo-first-control"
+    },
+    {
+      "id": "1c-mech-mundo-first-control-fiddlesticks-dr-mundo",
+      "a": "Fiddlesticks",
+      "b": "Dr. Mundo",
+      "side": "enemy",
+      "relation": "first_immobilization",
+      "template": "mundo-first-control"
+    },
+    {
+      "id": "1c-mech-mundo-first-control-hecarim-dr-mundo",
+      "a": "Hecarim",
+      "b": "Dr. Mundo",
+      "side": "enemy",
+      "relation": "first_immobilization",
+      "template": "mundo-first-control"
+    },
+    {
+      "id": "1c-mech-mundo-first-control-nautilus-dr-mundo",
+      "a": "Nautilus",
+      "b": "Dr. Mundo",
+      "side": "enemy",
+      "relation": "first_immobilization",
+      "template": "mundo-first-control"
+    },
+    {
+      "id": "1c-mech-mundo-first-control-lissandra-dr-mundo",
+      "a": "Lissandra",
+      "b": "Dr. Mundo",
+      "side": "enemy",
+      "relation": "first_immobilization",
+      "template": "mundo-first-control"
+    },
+    {
+      "id": "1c-mech-mundo-first-control-soraka-dr-mundo",
+      "a": "Soraka",
+      "b": "Dr. Mundo",
+      "side": "enemy",
+      "relation": "first_immobilization",
+      "template": "mundo-first-control"
+    },
+    {
+      "id": "1c-mech-mundo-first-control-singed-dr-mundo",
+      "a": "Singed",
+      "b": "Dr. Mundo",
+      "side": "enemy",
+      "relation": "first_immobilization",
+      "template": "mundo-first-control"
+    },
+    {
+      "id": "1c-mech-mundo-first-control-ashe-dr-mundo",
+      "a": "Ashe",
+      "b": "Dr. Mundo",
+      "side": "enemy",
+      "relation": "first_immobilization",
+      "template": "mundo-first-control"
+    },
+    {
+      "id": "1c-mech-lethal-invulnerability-darius-mel",
+      "a": "Darius",
+      "b": "Mel",
+      "side": "enemy",
+      "relation": "invulnerability_finish",
+      "template": "lethal-invulnerability"
+    },
+    {
+      "id": "1c-mech-lethal-invulnerability-pyke-mel",
+      "a": "Pyke",
+      "b": "Mel",
+      "side": "enemy",
+      "relation": "invulnerability_finish",
+      "template": "lethal-invulnerability"
+    },
+    {
+      "id": "1c-mech-lethal-invulnerability-urgot-mel",
+      "a": "Urgot",
+      "b": "Mel",
+      "side": "enemy",
+      "relation": "invulnerability_finish",
+      "template": "lethal-invulnerability"
+    },
+    {
+      "id": "1c-mech-lethal-invulnerability-cho-gath-mel",
+      "a": "Cho'Gath",
+      "b": "Mel",
+      "side": "enemy",
+      "relation": "invulnerability_finish",
+      "template": "lethal-invulnerability"
+    },
+    {
+      "id": "1c-mech-true-shield-window-fiora-sett",
+      "a": "Fiora",
+      "b": "Sett",
+      "side": "enemy",
+      "relation": "shield_damage_window",
+      "template": "true-shield-window"
+    },
+    {
+      "id": "1c-mech-true-shield-window-fiora-blitzcrank",
+      "a": "Fiora",
+      "b": "Blitzcrank",
+      "side": "enemy",
+      "relation": "shield_damage_window",
+      "template": "true-shield-window"
+    },
+    {
+      "id": "1c-mech-true-shield-window-fiora-sion",
+      "a": "Fiora",
+      "b": "Sion",
+      "side": "enemy",
+      "relation": "shield_damage_window",
+      "template": "true-shield-window"
+    },
+    {
+      "id": "1c-mech-true-shield-window-fiora-hwei",
+      "a": "Fiora",
+      "b": "Hwei",
+      "side": "enemy",
+      "relation": "shield_damage_window",
+      "template": "true-shield-window"
+    },
+    {
+      "id": "1c-mech-true-shield-window-vel-koz-sett",
+      "a": "Vel'Koz",
+      "b": "Sett",
+      "side": "enemy",
+      "relation": "shield_damage_window",
+      "template": "true-shield-window"
+    },
+    {
+      "id": "1c-mech-true-shield-window-vel-koz-blitzcrank",
+      "a": "Vel'Koz",
+      "b": "Blitzcrank",
+      "side": "enemy",
+      "relation": "shield_damage_window",
+      "template": "true-shield-window"
+    },
+    {
+      "id": "1c-mech-true-shield-window-vel-koz-sion",
+      "a": "Vel'Koz",
+      "b": "Sion",
+      "side": "enemy",
+      "relation": "shield_damage_window",
+      "template": "true-shield-window"
+    },
+    {
+      "id": "1c-mech-true-shield-window-vel-koz-hwei",
+      "a": "Vel'Koz",
+      "b": "Hwei",
+      "side": "enemy",
+      "relation": "shield_damage_window",
+      "template": "true-shield-window"
+    },
+    {
+      "id": "1c-mech-true-shield-window-darius-sett",
+      "a": "Darius",
+      "b": "Sett",
+      "side": "enemy",
+      "relation": "shield_damage_window",
+      "template": "true-shield-window"
+    },
+    {
+      "id": "1c-mech-true-shield-window-darius-blitzcrank",
+      "a": "Darius",
+      "b": "Blitzcrank",
+      "side": "enemy",
+      "relation": "shield_damage_window",
+      "template": "true-shield-window"
+    },
+    {
+      "id": "1c-mech-true-shield-window-darius-sion",
+      "a": "Darius",
+      "b": "Sion",
+      "side": "enemy",
+      "relation": "shield_damage_window",
+      "template": "true-shield-window"
+    },
+    {
+      "id": "1c-mech-true-shield-window-darius-hwei",
+      "a": "Darius",
+      "b": "Hwei",
+      "side": "enemy",
+      "relation": "shield_damage_window",
+      "template": "true-shield-window"
+    },
+    {
+      "id": "1c-mech-true-shield-window-cho-gath-sett",
+      "a": "Cho'Gath",
+      "b": "Sett",
+      "side": "enemy",
+      "relation": "shield_damage_window",
+      "template": "true-shield-window"
+    },
+    {
+      "id": "1c-mech-true-shield-window-cho-gath-blitzcrank",
+      "a": "Cho'Gath",
+      "b": "Blitzcrank",
+      "side": "enemy",
+      "relation": "shield_damage_window",
+      "template": "true-shield-window"
+    },
+    {
+      "id": "1c-mech-true-shield-window-cho-gath-sion",
+      "a": "Cho'Gath",
+      "b": "Sion",
+      "side": "enemy",
+      "relation": "shield_damage_window",
+      "template": "true-shield-window"
+    },
+    {
+      "id": "1c-mech-true-shield-window-cho-gath-hwei",
+      "a": "Cho'Gath",
+      "b": "Hwei",
+      "side": "enemy",
+      "relation": "shield_damage_window",
+      "template": "true-shield-window"
     }
   ],
   "suppressed": [
