@@ -2713,6 +2713,77 @@
           "ability": "Fear Beyond Death",
           "detail": "execute nếu đạt ngưỡng và điều kiện dấu"
         }
+      ],
+      "attack_resource": [
+        {
+          "claim": "review-73g-lucian-field-mobility",
+          "ability": "Lightslinger",
+          "detail": "đòn kép sau kỹ năng"
+        },
+        {
+          "claim": "review-73g-riven-field-damage",
+          "ability": "Runic Blade",
+          "detail": "đòn đánh cường hóa"
+        },
+        {
+          "claim": "review-73g-lee-sin-field-resource",
+          "ability": "Flurry",
+          "detail": "đòn đánh hồi năng lượng"
+        },
+        {
+          "claim": "review-73g-ambessa-field-resource",
+          "ability": "Drakehound's Step",
+          "detail": "đòn đánh cường hóa hồi năng lượng"
+        },
+        {
+          "claim": "review-73g-jhin-field-resource",
+          "ability": "Whisper",
+          "detail": "đạn và đòn cuối"
+        },
+        {
+          "claim": "review-73g-graves-field-resource",
+          "ability": "New Destiny",
+          "detail": "đòn đánh và nhịp nạp"
+        },
+        {
+          "claim": "review-73g-maokai-field-durability",
+          "ability": "Sap Magic",
+          "detail": "đòn đánh hồi phục"
+        }
+      ],
+      "attack_protection": [
+        {
+          "claim": "review-73g-braum-field-crowdcontrol",
+          "ability": "Stand Behind Me / Glacial Fissure",
+          "detail": "tiếp cận đồng minh, tăng phòng thủ và phản mở"
+        },
+        {
+          "claim": "review-73g-sona-field-synergy",
+          "ability": "Aria of Perseverance",
+          "detail": "hồi máu và khiên theo điều kiện aura/mục tiêu"
+        },
+        {
+          "claim": "review-73g-orianna-field-synergy",
+          "ability": "Command: Protect",
+          "detail": "gắn Ball, phòng thủ và khiên nếu đúng tầm"
+        }
+      ],
+      "area_follow_damage": [
+        {
+          "claim": "review-73g-brand-field-damage",
+          "ability": "Blaze",
+          "detail": "sát thương theo thời gian và nổ trễ khi đủ điều kiện"
+        },
+        {
+          "claim": "review-73g-lillia-field-damage",
+          "ability": "Dream-Laden Bough",
+          "detail": "sát thương theo thời gian khi kỹ năng trúng"
+        },
+        {
+          "claim": "review-73g-zyra-field-macro",
+          "ability": "Deadly Spines / Grasping Roots",
+          "detail": "tạo cây và vùng áp lực nếu đủ điều kiện"
+        }
       ]
     },
     "templates": [
@@ -3188,6 +3259,50 @@
         "groupB": "durability",
         "adviceA": "Trước {aAbility} ({aDetail}), phân biệt máu hiện tại và khiên từ {bAbility} ({bDetail}); kiểm tra điều kiện dấu, ngưỡng và mục tiêu thực tế theo kỹ năng. Chưa xác minh cách khiên ảnh hưởng phép kiểm tra execute; không cam kết kết liễu.",
         "adviceB": "Đọc ngưỡng nguy hiểm của {aAbility} và điều kiện kích hoạt {bAbility}; không coi khiên là tăng máu hiện tại hoặc bảo đảm tránh execute. Quy tắc tương tác cụ thể chưa được xác minh."
+      },
+      {
+        "id": "resource-hit-check",
+        "a": "attack_resource",
+        "b": "attack_gate",
+        "side": "enemy",
+        "relation": "attack_resource_check",
+        "groupA": "delivery",
+        "groupB": "response",
+        "adviceA": "Nếu {bAbility} ({bDetail}) làm đòn của {aAbility} ({aDetail}) không đạt điều kiện, kiểm tra lại tài nguyên, đạn, hồi chiêu hoặc hiệu ứng cường hóa liên quan trước nhịp tiếp. Chưa xác minh đòn bị từ chối có tiêu hoặc hoàn tài nguyên hay không; không suy ra reset.",
+        "adviceB": "Khi {aName} phụ thuộc {aAbility} ({aDetail}), xét cửa sổ {bAbility} cho đòn đủ điều kiện; không mặc định phủ nhận hồi tài nguyên, đạn, cooldown hoặc mọi hiệu ứng on-hit."
+      },
+      {
+        "id": "attack-protection",
+        "a": "attack",
+        "b": "attack_protection",
+        "side": "ally",
+        "relation": "attack_protection_window",
+        "groupA": "coordination",
+        "groupB": "coordination",
+        "adviceA": "Với {aAbility} ({aDetail}), giữ vị trí có thể nhận {bAbility} của {bName} ({bDetail}) khi cần duy trì đòn đánh. Không coi bảo kê là miễn khống chế hay bảo đảm uptime.",
+        "adviceB": "Dùng {bAbility} ({bDetail}) để tạo khoảng trống cho {aName} sử dụng {aAbility} khi thực sự trong tầm. Không ép đuổi theo carry hoặc giả định đã có khiên/hồi phục."
+      },
+      {
+        "id": "area-control-follow",
+        "a": "eligible_cc",
+        "b": "area_follow_damage",
+        "side": "ally",
+        "relation": "area_damage_setup",
+        "groupA": "coordination",
+        "groupB": "coordination",
+        "adviceA": "Nếu {aAbility} ({aDetail}) đã khóa mục tiêu hợp lệ, phối hợp {bAbility} ({bDetail}) từ {bName} trong tầm. Không suy ra CC tự gây đủ stack, đủ thời lượng burn hoặc đảm bảo cây đánh đúng mục tiêu.",
+        "adviceB": "Chọn góc áp dụng {bAbility} ({bDetail}) sau khi {aAbility} của {aName} thực sự tạo cửa sổ. Không coi mọi slow là root hoặc toàn bộ sát thương sẽ trúng."
+      },
+      {
+        "id": "takedown-separation",
+        "a": "reset",
+        "b": "combat_separation",
+        "side": "enemy",
+        "relation": "takedown_separation",
+        "groupA": "finish",
+        "groupB": "response",
+        "adviceA": "Trước nhịp {aAbility} ({aDetail}), kiểm tra {bAbility} ({bDetail}) và khả năng tiếp cận mục tiêu/takedown trong giao tranh còn lại. Không coi tách giao tranh là chết hoặc chắc chắn kích hoạt reset, cash-in hay hồi sinh.",
+        "adviceB": "Nếu {bAbility} tách một mục tiêu hợp lệ, đánh giá lại đường tiếp cận của {aName} với {aAbility} ({aDetail}); không khẳng định tách giao tranh xóa stack, hủy reset hoặc ngăn mọi takedown."
       }
     ],
     "exclude": [

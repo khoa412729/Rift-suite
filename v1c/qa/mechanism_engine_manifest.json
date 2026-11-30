@@ -2,11 +2,11 @@
   "schema": 2,
   "explicit": 122,
   "priorGenerated": 289,
-  "generated": 345,
-  "templates": 43,
-  "capabilities": 54,
-  "uniquePairSides": 464,
-  "multiPairSides": 3,
+  "generated": 465,
+  "templates": 47,
+  "capabilities": 57,
+  "uniquePairSides": 556,
+  "multiPairSides": 31,
   "expected": [
     {
       "id": "1c-mech-attack-denial-master-yi-nilah",
@@ -2767,6 +2767,966 @@
       "side": "enemy",
       "relation": "execute_shield_check",
       "template": "execute-shield-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-lucian-jax",
+      "a": "Lucian",
+      "b": "Jax",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-lucian-shen",
+      "a": "Lucian",
+      "b": "Shen",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-lucian-nilah",
+      "a": "Lucian",
+      "b": "Nilah",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-lucian-teemo",
+      "a": "Lucian",
+      "b": "Teemo",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-riven-jax",
+      "a": "Riven",
+      "b": "Jax",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-riven-shen",
+      "a": "Riven",
+      "b": "Shen",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-riven-nilah",
+      "a": "Riven",
+      "b": "Nilah",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-riven-teemo",
+      "a": "Riven",
+      "b": "Teemo",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-lee-sin-jax",
+      "a": "Lee Sin",
+      "b": "Jax",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-lee-sin-shen",
+      "a": "Lee Sin",
+      "b": "Shen",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-lee-sin-nilah",
+      "a": "Lee Sin",
+      "b": "Nilah",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-lee-sin-teemo",
+      "a": "Lee Sin",
+      "b": "Teemo",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-ambessa-jax",
+      "a": "Ambessa",
+      "b": "Jax",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-ambessa-shen",
+      "a": "Ambessa",
+      "b": "Shen",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-ambessa-nilah",
+      "a": "Ambessa",
+      "b": "Nilah",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-ambessa-teemo",
+      "a": "Ambessa",
+      "b": "Teemo",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-jhin-jax",
+      "a": "Jhin",
+      "b": "Jax",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-jhin-shen",
+      "a": "Jhin",
+      "b": "Shen",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-jhin-nilah",
+      "a": "Jhin",
+      "b": "Nilah",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-jhin-teemo",
+      "a": "Jhin",
+      "b": "Teemo",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-graves-jax",
+      "a": "Graves",
+      "b": "Jax",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-graves-shen",
+      "a": "Graves",
+      "b": "Shen",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-graves-nilah",
+      "a": "Graves",
+      "b": "Nilah",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-graves-teemo",
+      "a": "Graves",
+      "b": "Teemo",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-maokai-jax",
+      "a": "Maokai",
+      "b": "Jax",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-maokai-shen",
+      "a": "Maokai",
+      "b": "Shen",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-maokai-nilah",
+      "a": "Maokai",
+      "b": "Nilah",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-resource-hit-check-maokai-teemo",
+      "a": "Maokai",
+      "b": "Teemo",
+      "side": "enemy",
+      "relation": "attack_resource_check",
+      "template": "resource-hit-check"
+    },
+    {
+      "id": "1c-mech-attack-protection-kog-maw-braum",
+      "a": "Kog'Maw",
+      "b": "Braum",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-kog-maw-sona",
+      "a": "Kog'Maw",
+      "b": "Sona",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-kog-maw-orianna",
+      "a": "Kog'Maw",
+      "b": "Orianna",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-vayne-braum",
+      "a": "Vayne",
+      "b": "Braum",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-vayne-sona",
+      "a": "Vayne",
+      "b": "Sona",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-vayne-orianna",
+      "a": "Vayne",
+      "b": "Orianna",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-lucian-braum",
+      "a": "Lucian",
+      "b": "Braum",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-lucian-sona",
+      "a": "Lucian",
+      "b": "Sona",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-lucian-orianna",
+      "a": "Lucian",
+      "b": "Orianna",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-riven-braum",
+      "a": "Riven",
+      "b": "Braum",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-riven-sona",
+      "a": "Riven",
+      "b": "Sona",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-riven-orianna",
+      "a": "Riven",
+      "b": "Orianna",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-twitch-braum",
+      "a": "Twitch",
+      "b": "Braum",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-twitch-sona",
+      "a": "Twitch",
+      "b": "Sona",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-twitch-orianna",
+      "a": "Twitch",
+      "b": "Orianna",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-lee-sin-braum",
+      "a": "Lee Sin",
+      "b": "Braum",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-lee-sin-sona",
+      "a": "Lee Sin",
+      "b": "Sona",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-lee-sin-orianna",
+      "a": "Lee Sin",
+      "b": "Orianna",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-ambessa-braum",
+      "a": "Ambessa",
+      "b": "Braum",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-ambessa-sona",
+      "a": "Ambessa",
+      "b": "Sona",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-ambessa-orianna",
+      "a": "Ambessa",
+      "b": "Orianna",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-master-yi-braum",
+      "a": "Master Yi",
+      "b": "Braum",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-master-yi-sona",
+      "a": "Master Yi",
+      "b": "Sona",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-master-yi-orianna",
+      "a": "Master Yi",
+      "b": "Orianna",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-jhin-braum",
+      "a": "Jhin",
+      "b": "Braum",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-jhin-sona",
+      "a": "Jhin",
+      "b": "Sona",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-jhin-orianna",
+      "a": "Jhin",
+      "b": "Orianna",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-graves-braum",
+      "a": "Graves",
+      "b": "Braum",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-graves-sona",
+      "a": "Graves",
+      "b": "Sona",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-graves-orianna",
+      "a": "Graves",
+      "b": "Orianna",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-varus-braum",
+      "a": "Varus",
+      "b": "Braum",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-varus-sona",
+      "a": "Varus",
+      "b": "Sona",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-varus-orianna",
+      "a": "Varus",
+      "b": "Orianna",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-nasus-braum",
+      "a": "Nasus",
+      "b": "Braum",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-nasus-sona",
+      "a": "Nasus",
+      "b": "Sona",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-nasus-orianna",
+      "a": "Nasus",
+      "b": "Orianna",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-maokai-braum",
+      "a": "Maokai",
+      "b": "Braum",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-maokai-sona",
+      "a": "Maokai",
+      "b": "Sona",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-maokai-orianna",
+      "a": "Maokai",
+      "b": "Orianna",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-kayle-braum",
+      "a": "Kayle",
+      "b": "Braum",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-kayle-sona",
+      "a": "Kayle",
+      "b": "Sona",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-attack-protection-kayle-orianna",
+      "a": "Kayle",
+      "b": "Orianna",
+      "side": "ally",
+      "relation": "attack_protection_window",
+      "template": "attack-protection"
+    },
+    {
+      "id": "1c-mech-area-control-follow-kennen-brand",
+      "a": "Kennen",
+      "b": "Brand",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-kennen-lillia",
+      "a": "Kennen",
+      "b": "Lillia",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-kennen-zyra",
+      "a": "Kennen",
+      "b": "Zyra",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-ryze-brand",
+      "a": "Ryze",
+      "b": "Brand",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-ryze-lillia",
+      "a": "Ryze",
+      "b": "Lillia",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-ryze-zyra",
+      "a": "Ryze",
+      "b": "Zyra",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-xayah-brand",
+      "a": "Xayah",
+      "b": "Brand",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-xayah-lillia",
+      "a": "Xayah",
+      "b": "Lillia",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-xayah-zyra",
+      "a": "Xayah",
+      "b": "Zyra",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-seraphine-brand",
+      "a": "Seraphine",
+      "b": "Brand",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-seraphine-lillia",
+      "a": "Seraphine",
+      "b": "Lillia",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-seraphine-zyra",
+      "a": "Seraphine",
+      "b": "Zyra",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-annie-brand",
+      "a": "Annie",
+      "b": "Brand",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-annie-lillia",
+      "a": "Annie",
+      "b": "Lillia",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-annie-zyra",
+      "a": "Annie",
+      "b": "Zyra",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-fiddlesticks-brand",
+      "a": "Fiddlesticks",
+      "b": "Brand",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-fiddlesticks-zyra",
+      "a": "Fiddlesticks",
+      "b": "Zyra",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-hecarim-brand",
+      "a": "Hecarim",
+      "b": "Brand",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-hecarim-zyra",
+      "a": "Hecarim",
+      "b": "Zyra",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-nautilus-brand",
+      "a": "Nautilus",
+      "b": "Brand",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-nautilus-lillia",
+      "a": "Nautilus",
+      "b": "Lillia",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-nautilus-zyra",
+      "a": "Nautilus",
+      "b": "Zyra",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-lissandra-brand",
+      "a": "Lissandra",
+      "b": "Brand",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-lissandra-lillia",
+      "a": "Lissandra",
+      "b": "Lillia",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-lissandra-zyra",
+      "a": "Lissandra",
+      "b": "Zyra",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-soraka-brand",
+      "a": "Soraka",
+      "b": "Brand",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-soraka-lillia",
+      "a": "Soraka",
+      "b": "Lillia",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-soraka-zyra",
+      "a": "Soraka",
+      "b": "Zyra",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-singed-brand",
+      "a": "Singed",
+      "b": "Brand",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-singed-lillia",
+      "a": "Singed",
+      "b": "Lillia",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-singed-zyra",
+      "a": "Singed",
+      "b": "Zyra",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-ashe-brand",
+      "a": "Ashe",
+      "b": "Brand",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-ashe-lillia",
+      "a": "Ashe",
+      "b": "Lillia",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-area-control-follow-ashe-zyra",
+      "a": "Ashe",
+      "b": "Zyra",
+      "side": "ally",
+      "relation": "area_damage_setup",
+      "template": "area-control-follow"
+    },
+    {
+      "id": "1c-mech-takedown-separation-ahri-norra",
+      "a": "Ahri",
+      "b": "Norra",
+      "side": "enemy",
+      "relation": "takedown_separation",
+      "template": "takedown-separation"
+    },
+    {
+      "id": "1c-mech-takedown-separation-ahri-mordekaiser",
+      "a": "Ahri",
+      "b": "Mordekaiser",
+      "side": "enemy",
+      "relation": "takedown_separation",
+      "template": "takedown-separation"
+    },
+    {
+      "id": "1c-mech-takedown-separation-katarina-norra",
+      "a": "Katarina",
+      "b": "Norra",
+      "side": "enemy",
+      "relation": "takedown_separation",
+      "template": "takedown-separation"
+    },
+    {
+      "id": "1c-mech-takedown-separation-katarina-mordekaiser",
+      "a": "Katarina",
+      "b": "Mordekaiser",
+      "side": "enemy",
+      "relation": "takedown_separation",
+      "template": "takedown-separation"
+    },
+    {
+      "id": "1c-mech-takedown-separation-viego-norra",
+      "a": "Viego",
+      "b": "Norra",
+      "side": "enemy",
+      "relation": "takedown_separation",
+      "template": "takedown-separation"
+    },
+    {
+      "id": "1c-mech-takedown-separation-viego-mordekaiser",
+      "a": "Viego",
+      "b": "Mordekaiser",
+      "side": "enemy",
+      "relation": "takedown_separation",
+      "template": "takedown-separation"
+    },
+    {
+      "id": "1c-mech-takedown-separation-jinx-norra",
+      "a": "Jinx",
+      "b": "Norra",
+      "side": "enemy",
+      "relation": "takedown_separation",
+      "template": "takedown-separation"
+    },
+    {
+      "id": "1c-mech-takedown-separation-jinx-mordekaiser",
+      "a": "Jinx",
+      "b": "Mordekaiser",
+      "side": "enemy",
+      "relation": "takedown_separation",
+      "template": "takedown-separation"
+    },
+    {
+      "id": "1c-mech-takedown-separation-tristana-norra",
+      "a": "Tristana",
+      "b": "Norra",
+      "side": "enemy",
+      "relation": "takedown_separation",
+      "template": "takedown-separation"
+    },
+    {
+      "id": "1c-mech-takedown-separation-tristana-mordekaiser",
+      "a": "Tristana",
+      "b": "Mordekaiser",
+      "side": "enemy",
+      "relation": "takedown_separation",
+      "template": "takedown-separation"
+    },
+    {
+      "id": "1c-mech-takedown-separation-darius-norra",
+      "a": "Darius",
+      "b": "Norra",
+      "side": "enemy",
+      "relation": "takedown_separation",
+      "template": "takedown-separation"
+    },
+    {
+      "id": "1c-mech-takedown-separation-darius-mordekaiser",
+      "a": "Darius",
+      "b": "Mordekaiser",
+      "side": "enemy",
+      "relation": "takedown_separation",
+      "template": "takedown-separation"
+    },
+    {
+      "id": "1c-mech-takedown-separation-draven-norra",
+      "a": "Draven",
+      "b": "Norra",
+      "side": "enemy",
+      "relation": "takedown_separation",
+      "template": "takedown-separation"
+    },
+    {
+      "id": "1c-mech-takedown-separation-draven-mordekaiser",
+      "a": "Draven",
+      "b": "Mordekaiser",
+      "side": "enemy",
+      "relation": "takedown_separation",
+      "template": "takedown-separation"
+    },
+    {
+      "id": "1c-mech-takedown-separation-akshan-norra",
+      "a": "Akshan",
+      "b": "Norra",
+      "side": "enemy",
+      "relation": "takedown_separation",
+      "template": "takedown-separation"
+    },
+    {
+      "id": "1c-mech-takedown-separation-akshan-mordekaiser",
+      "a": "Akshan",
+      "b": "Mordekaiser",
+      "side": "enemy",
+      "relation": "takedown_separation",
+      "template": "takedown-separation"
     }
   ],
   "suppressed": [
@@ -4343,6 +5303,6 @@
       ]
     }
   ],
-  "excludedRole": 4,
+  "excludedRole": 6,
   "excludedSelf": 1
 }

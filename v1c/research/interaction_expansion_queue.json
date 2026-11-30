@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "patch": "7.3g",
-  "scope": "Research candidates from existing scoped claims; not admitted interactions or source re-review. Existing relation overlap intentionally flagged. First admitted subset conditional E2 from existing descriptions, no new source review or combat certification. Second subset preserves position, suppression/separation, and uncertain execute/shield conditions.",
+  "scope": "Research candidates from existing scoped claims; not admitted interactions or source re-review. Existing relation overlap intentionally flagged. First admitted subset conditional E2 from existing descriptions, no new source review or combat certification. Second subset preserves position, suppression/separation, and uncertain execute/shield conditions. Third subset: attack/resource conditional checks; no proc/consumption semantics certified.",
   "count": 100,
   "rows": [
     {
@@ -651,8 +651,10 @@
         "https://www.wildriftfire.com/guide/jax"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-lucian-jax",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -676,8 +678,10 @@
         "https://www.wildriftfire.com/guide/shen"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-lucian-shen",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -701,8 +705,10 @@
         "https://www.wildriftfire.com/guide/nilah"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-lucian-nilah",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -726,8 +732,10 @@
         "https://www.wildriftfire.com/guide/teemo"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-lucian-teemo",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -751,8 +759,10 @@
         "https://www.wildriftfire.com/guide/jax"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-riven-jax",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -776,8 +786,10 @@
         "https://www.wildriftfire.com/guide/shen"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-riven-shen",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -801,8 +813,10 @@
         "https://www.wildriftfire.com/guide/nilah"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-riven-nilah",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -826,8 +840,10 @@
         "https://www.wildriftfire.com/guide/teemo"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-riven-teemo",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -851,8 +867,10 @@
         "https://www.wildriftfire.com/guide/jax"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-lee-sin-jax",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -876,8 +894,10 @@
         "https://www.wildriftfire.com/guide/shen"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-lee-sin-shen",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -901,8 +921,10 @@
         "https://www.wildriftfire.com/guide/nilah"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-lee-sin-nilah",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -926,8 +948,10 @@
         "https://www.wildriftfire.com/guide/teemo"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-lee-sin-teemo",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -951,8 +975,10 @@
         "https://www.wildriftfire.com/guide/jax"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-ambessa-jax",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -976,8 +1002,10 @@
         "https://www.wildriftfire.com/guide/shen"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-ambessa-shen",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -1001,8 +1029,10 @@
         "https://www.wildriftfire.com/guide/nilah"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-ambessa-nilah",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -1026,8 +1056,10 @@
         "https://www.wildriftfire.com/guide/teemo"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-ambessa-teemo",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -1051,8 +1083,10 @@
         "https://www.wildriftfire.com/guide/jax"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-jhin-jax",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -1076,8 +1110,10 @@
         "https://www.wildriftfire.com/guide/shen"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-jhin-shen",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -1101,8 +1137,10 @@
         "https://www.wildriftfire.com/guide/nilah"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-jhin-nilah",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -1126,8 +1164,10 @@
         "https://www.wildriftfire.com/guide/teemo"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-jhin-teemo",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -1151,8 +1191,10 @@
         "https://www.wildriftfire.com/guide/jax"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-graves-jax",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -1176,8 +1218,10 @@
         "https://www.wildriftfire.com/guide/shen"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-graves-shen",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -1201,8 +1245,10 @@
         "https://www.wildriftfire.com/guide/nilah"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-graves-nilah",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -1226,8 +1272,10 @@
         "https://www.wildriftfire.com/guide/teemo"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-graves-teemo",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -1251,8 +1299,10 @@
         "https://www.wildriftfire.com/guide/jax"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-maokai-jax",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -1276,8 +1326,10 @@
         "https://www.wildriftfire.com/guide/shen"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-maokai-shen",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -1301,8 +1353,10 @@
         "https://www.wildriftfire.com/guide/nilah"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-maokai-nilah",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "attack_resource_denial",
@@ -1326,8 +1380,10 @@
         "https://www.wildriftfire.com/guide/teemo"
       ],
       "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
-      "status": "REVIEW_REQUIRED",
-      "runtime": false
+      "status": "ADMITTED_E2_CONDITIONAL",
+      "runtime": true,
+      "ruleId": "1c-mech-resource-hit-check-maokai-teemo",
+      "disposition": "Strategic check only; actual consumption, refund and hit eligibility unresolved."
     },
     {
       "family": "lethal_invulnerability",

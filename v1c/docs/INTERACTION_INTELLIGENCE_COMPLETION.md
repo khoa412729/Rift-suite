@@ -67,3 +67,8 @@ Admit 12 Mundo first-immobilization windows, four Mel invulnerability/finish win
 ## P1 second admission — 21 conditional relationships
 
 Ten Ekko/Zed return-position/zone windows, one Warwick suppression/channel risk, two Norra/Mordekaiser separation/channel windows, and eight Pyke/Urgot execute/shield checks. Explicit non-equivalence and unknown timing/trigger behavior. Norra return-zone candidates withheld because affected enemy returns, not Norra. No claim that shielding bypasses or prevents execute; no native proc validation. 467 total, 934 directed activations expected; 53/100 intake admitted, 47 still pending. No rank effect. Prior CI pending at submission; current full CI required.
+
+
+## Super Batch champion workstream
+
+120 new conditional champion relationships: resource-hit-check 28, attack-protection 42, area-control-follow 34, takedown-separation 16. 587 total, 1174 directed activations expected; 2 new role-invalid and 0 self candidates excluded. 81/100 intake admitted as conditional advice; 19 unresolved. Resource check explicitly abstains on actual refund/consumption. No score change or empirical promotion. Full CI pending; loadout and team workstreams follow in the same super batch.
