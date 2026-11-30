@@ -93,6 +93,11 @@
           "run_id": 46438380499,
           "commit": "087c5d00f2d2f1e0520ff47d75af928dabfbfe51",
           "check": "20 tests ran; 1 error, invalid patch due to overescaped pattern; corrected next batch."
+        },
+        {
+          "run_id": 46438575297,
+          "commit": "676db20a1e931ac29ff784cf10dbbe0d5432486d",
+          "check": "21 tests ran; legacy missing-review test assumed pending list nonempty; revised to remove a reviewed entry and preserve negative check."
         }
       ]
     },

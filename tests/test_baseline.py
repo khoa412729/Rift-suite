@@ -23,7 +23,7 @@ class BaselineTests(unittest.TestCase):
             validate(*self.data)
 
     def test_missing_review(self):
-        self.data[3]["pending_ids"].pop()
+        self.data[3]["reviews"].pop()
         with self.assertRaises(ValueError):
             validate(*self.data)
 
