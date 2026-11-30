@@ -38,6 +38,43 @@
         "stat-yi-challenger-nov28"
       ],
       "decision": "Different rank brackets, source windows, patch context and dates; do not average or treat as same-scope contradictions."
+    },
+    {
+      "id": "bork-g-melee-conflict",
+      "kind": "same_scope_conflict",
+      "claim_ids": [
+        "card-g-bork-melee",
+        "wildrifter-g-bork-melee"
+      ],
+      "decision": "Same site-declared patch and unresolved mode/region: 8% vs 8.5%. Treat as reference conflict; no actual game scope or canonical selection."
+    },
+    {
+      "id": "bork-g-ranged-conflict",
+      "kind": "same_scope_conflict",
+      "claim_ids": [
+        "card-g-bork-ranged",
+        "wildrifter-g-bork-ranged"
+      ],
+      "decision": "6% vs 7%. Preserve both and verify actual client behavior."
+    },
+    {
+      "id": "lethal-g-internal-conflict",
+      "kind": "same_scope_conflict",
+      "claim_ids": [
+        "card-g-lethal-ranged-as",
+        "card-g-lethal-ranged-as-summary"
+      ],
+      "decision": "Same page's prose and summary disagree (4.8% vs 6.4%); not independent sources."
+    },
+    {
+      "id": "lethal-historical-v-tooltip",
+      "kind": "scope_mismatch",
+      "claim_ids": [
+        "7.3-lethal-melee-as",
+        "card-g-lethal-melee-as",
+        "pocket-unknown-lethal-melee-as"
+      ],
+      "decision": "Riot 7.3 vs site context 7.3g vs patch-unknown captured text. Requires actual patch/mode verification; cannot settle by recency."
     }
   ],
   "source_policy": "Manual selection of minimal numeric facts and original summaries for reference only; no bulk acquisition, copied descriptions or canonical approval."

@@ -13,7 +13,7 @@ ALLOWED=frozenset((
  "sources/registry.json","sources/rights_review.json","sources/use_policy.json",
  "knowledge/contract.json","knowledge/fields.json","knowledge/research.json",
  "patches/lineage.json","patches/reported_changes.json","knowledge/comparison_audit.json",
- "knowledge/research_summary.json","docs/EVIDENCE_GUIDE.md","integration/consumer_contract.json","knowledge/quality_audit.json",
+ "knowledge/research_summary.json","docs/EVIDENCE_GUIDE.md","integration/consumer_contract.json","knowledge/quality_audit.json","evidence/verification_queue.json",
 ))
 def require(ok,msg):
     if not ok:

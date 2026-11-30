@@ -1,13 +1,14 @@
 {
   "schema": 1,
   "as_of": "2026-11-30",
-  "records": 311,
+  "records": 355,
   "by_source": {
     "riftpatchnotes": 2,
     "riot_global": 261,
     "wildriftcore_external": 1,
-    "wrpocket": 15,
-    "wrstats": 32
+    "wildrifter": 2,
+    "wrpocket": 19,
+    "wrstats": 70
   },
   "by_mode": {
     "aaa_aram": 25,
@@ -15,12 +16,12 @@
     "legendary_ranked": 1,
     "ranked": 8,
     "standard_balance": 228,
-    "unspecified": 48
+    "unspecified": 92
   },
   "by_region": {
     "CN": 5,
     "global": 274,
-    "unspecified": 32
+    "unspecified": 76
   },
   "unique_entities_by_domain": {
     "champion": 24,
@@ -38,11 +39,11 @@
   },
   "target_patch": {
     "id": "7.3g",
-    "records": 79,
+    "records": 119,
     "ranked_global_exact": 0,
     "standard_balance_global": 29
   },
-  "unknown_patch": 10,
+  "unknown_patch": 14,
   "ranked_snapshots_missing_sample": 5,
   "client_verified": 0,
   "canonical_values": 0,
@@ -64,6 +65,9 @@
     ],
     "wildriftcore_external": [
       "wildriftcore.com"
+    ],
+    "wildrifter": [
+      "wildrifter.com"
     ]
   },
   "limitations": "Counts describe ledger scope and traceability only, not correctness, independence or gameplay coverage. Standard balance is not Ranked proof. No per-claim human re-review claimed."

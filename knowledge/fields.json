@@ -380,6 +380,10 @@
       "effect.gold_per_minute": [
         "nonnegative",
         "gold_per_minute"
+      ],
+      "stats.critical_chance": [
+        "probability",
+        "ratio"
       ]
     },
     "rune": {
@@ -510,6 +514,14 @@
           "removed",
           "introduced"
         ]
+      ],
+      "effect.full_stack_omnivamp_melee": [
+        "probability",
+        "ratio"
+      ],
+      "effect.full_stack_omnivamp_ranged": [
+        "probability",
+        "ratio"
       ]
     },
     "spell": {

@@ -33,6 +33,8 @@ def check(report,audit,ledger,registry):
         g=compare(rows)
         if o["kind"]=="mirror":
             require(len(g)==1 and g[0]["known_upstream_families"]==1 and g[0]["state"]=="consistent_unverified","mirror classification")
+        elif o["kind"]=="same_scope_conflict":
+            require(len(g)==1 and g[0]["state"]=="disputed" and g[0]["canonical_value"] is None,"conflict not preserved")
         elif o["kind"]=="scope_mismatch":
             require(len(g)>1,"scope not actually different")
         else:

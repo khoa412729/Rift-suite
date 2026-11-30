@@ -245,6 +245,10 @@
           "run_id": 46447408775,
           "tests_passed": 82,
           "check": "311 records, 149 reported changes, 305 scope groups, offline reader tests and bundle PASS. No downstream runtime tests."
+        },
+        {
+          "file": "knowledge/comparison_audit.json",
+          "check": "3 same-scope reference conflicts, 1 historical scope mismatch; no canonical selection."
         }
       ]
     },
@@ -318,6 +322,10 @@
           "run_id": 46447408775,
           "tests_passed": 82,
           "check": "311 records, 149 reported changes, 305 scope groups, offline reader tests and bundle PASS. No downstream runtime tests."
+        },
+        {
+          "file": "knowledge/research.json",
+          "check": "Batch H adds 44 current/unknown reference rows from three providers; preserve conflicts."
         }
       ]
     },
@@ -531,7 +539,7 @@
       "id": "RC-016",
       "milestone": "M2",
       "priority": "P1",
-      "status": "in_review",
+      "status": "done",
       "title": "Tiếp nhận phiếu đánh giá độc lập và ngăn tự xác nhận",
       "acceptance": "Kiểm tra mã bản nộp, người đánh giá khác người nộp, điều kiện và kết quả; chưa tự nâng cấp bằng chứng.",
       "dependencies": [
@@ -541,6 +549,12 @@
         {
           "file": "tools/check_reviews.py",
           "check": "Structural review receipts; no actual reviews; CI pending."
+        },
+        {
+          "tested_commit": "538e1994437a49a5b8fba199dc0bc1adec93c177",
+          "run_id": 46447730377,
+          "tests_passed": 92,
+          "check": "Quality inventory, review receipts, offline reference and 311 records passed; no real client review."
         }
       ]
     },
@@ -548,7 +562,7 @@
       "id": "RC-017",
       "milestone": "M4",
       "priority": "P1",
-      "status": "in_review",
+      "status": "done",
       "title": "Kiểm kê chất lượng và phạm vi kho nghiên cứu",
       "acceptance": "Đo số bản ghi theo nguồn, phiên bản, khu vực, chế độ và định danh; phát hiện sai nguồn/patch và không suy ra bao phủ gameplay.",
       "dependencies": [],
@@ -556,8 +570,33 @@
         {
           "file": "knowledge/quality_audit.json",
           "check": "Measured from ledger; CI pending."
+        },
+        {
+          "tested_commit": "538e1994437a49a5b8fba199dc0bc1adec93c177",
+          "run_id": 46447730377,
+          "tests_passed": 92,
+          "check": "Quality inventory, review receipts, offline reference and 311 records passed; no real client review."
         }
       ]
+    },
+    {
+      "id": "RC-018",
+      "milestone": "M4",
+      "priority": "P1",
+      "status": "blocked",
+      "title": "Xác minh Gươm Vô Danh và Lethal Tempo trong client",
+      "acceptance": "Thử nghiệm có dữ liệu gốc, lặp lại được, xác định patch và mode; phân biệt các giá trị mâu thuẫn.",
+      "dependencies": [
+        "RC-014",
+        "RC-016"
+      ],
+      "evidence": [
+        {
+          "file": "evidence/verification_queue.json",
+          "check": "Two explicit verification protocols, not executed."
+        }
+      ],
+      "blocker": "No authorized in-game observations or raw capture available."
     }
   ]
 }
