@@ -185,26 +185,34 @@ class Proc:
         if not isinstance(self.damage,Damage) or type(self.cooldown_ms) is not int or self.cooldown_ms < 0:
             raise ValueError("proc configuration")
 
+def checkpoint(c):
+    """Capture mutable state without copying append-only histories."""
+    yi=c.yi
+    state=deepcopy({f.name:getattr(yi,f.name) for f in fields(yi) if f.name!="events"})
+    targets=[*c.targets.values()]
+    if c.self_target is not None:
+        targets.append(c.self_target)
+    states=[(t,deepcopy(vars(t))) for t in targets]
+    adapter=(c.next_attack,c._cursor,dict(c._proc_ready),c.policy)
+    return state,states,len(yi.events),len(c.trace),adapter
+
+def restore(c, saved):
+    state,states,n_events,n_trace,adapter=saved
+    for k,v in state.items(): setattr(c.yi,k,v)
+    del c.yi.events[n_events:]
+    del c.trace[n_trace:]
+    for t,s in states:
+        vars(t).clear(); vars(t).update(s)
+    c.next_attack,c._cursor,c._proc_ready,c.policy=adapter
+
 def atomic(action):
     @wraps(action)
     def wrapped(self,*args,**kwargs):
-        # Snapshot bounded mutable state, not entire append-only history.
-        yi=self.yi
-        state=deepcopy({f.name:getattr(yi,f.name) for f in fields(yi) if f.name!="events"})
-        states=[(t,deepcopy(vars(t))) for t in self.targets.values()]
-        if self.self_target is not None:
-            states.append((self.self_target,deepcopy(vars(self.self_target))))
-        n_events,n_trace=len(yi.events),len(self.trace)
-        adapter=(self.next_attack,self._cursor,dict(self._proc_ready))
+        saved=checkpoint(self)
         try:
             return action(self,*args,**kwargs)
         except Exception:
-            for k,v in state.items(): setattr(yi,k,v)
-            del yi.events[n_events:]
-            del self.trace[n_trace:]
-            for t,s in states:
-                vars(t).clear(); vars(t).update(s)
-            self.next_attack,self._cursor,self._proc_ready=adapter
+            restore(self,saved)
             raise
     return wrapped
 
@@ -227,11 +235,11 @@ class Combat:
         if not isinstance(self.procs,(tuple,list)) or any(not isinstance(p,Proc) for p in self.procs):
             raise ValueError("proc configuration")
         self.procs=tuple(self.procs)
-        self.targets=dict(self.targets)
         if self.yi.now != 0 or self.yi.events:
             raise ValueError("fresh YiState required")
         if not isinstance(self.targets,dict) or not self.targets or any(not isinstance(k,str) or not k or not isinstance(v,Target) for k,v in self.targets.items()):
             raise ValueError("targets")
+        self.targets=dict(self.targets)
         if len({id(v) for v in self.targets.values()}) != len(self.targets):
             raise ValueError("targets must have distinct state")
         if self.self_target is not None and (not isinstance(self.self_target,Target) or any(self.self_target is t for t in self.targets.values())):
@@ -363,8 +371,11 @@ class Combat:
         def resolve_hit():
             self._drain(crit_primary,crit_secondary)
             return self.targets[target].hp > 0
+        interval=1000/self.effective_attack_speed()
+        if not isfinite(interval):
+            raise ValueError("attack interval exceeds numeric range")
         self.yi.landed_auto(target,resolve_hit=resolve_hit)
-        self.next_attack=self.yi.now+ceil(1000/self.effective_attack_speed())
+        self.next_attack=self.yi.now+ceil(interval)
 
     @atomic
     def cast(self,slot,*,marks=None):

@@ -4,18 +4,19 @@ from dataclasses import replace
 from fractions import Fraction
 from functools import wraps
 from math import ceil
-from .combat import Combat
+from .combat import Combat, checkpoint, restore
 from .mechanics import nonnegative, UnsupportedMechanic
 
 def transaction(method):
     @wraps(method)
     def run(self,*args,**kwargs):
-        old=deepcopy(vars(self))
+        saved=checkpoint(self._c)
+        old=(self._progress,self._pending,dict(self._dist))
         try:
             return method(self,*args,**kwargs)
         except Exception:
-            vars(self).clear()
-            vars(self).update(old)
+            restore(self._c,saved)
+            self._progress,self._pending,self._dist=old
             raise
     return run
 
@@ -98,6 +99,10 @@ class TimedCombat:
         if self._c.self_target is not None and self._c.self_target.hp<=0:
             self._cancel("defeated")
         return result
+
+    @transaction
+    def grant_timed_shield(self,*args,**kwargs):
+        return self._c.grant_timed_shield(*args,**kwargs)
 
     @transaction
     def takedown(self):
