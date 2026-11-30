@@ -49,6 +49,12 @@ with sync_playwright() as w:
   p.set_viewport_size({'width':width,'height':height})
   for v in ['builds','combat','knowledge','diagnostics']:
    go(p,v);ck(p.evaluate('document.documentElement.scrollWidth')<=width,f'no overflow {v} {width}x{height}')
+   if width==320:
+    ck(p.evaluate('''()=>[...document.querySelectorAll('.head,.rw-title,.rw-version')].every(e=>e.scrollWidth<=e.clientWidth+1)'''),f'compact header fits {v}')
+    wide=p.add_style_tag(content='body{font-family:monospace} .rw-version small{font-size:12px!important}')
+    try:
+     ck(p.evaluate('''()=>document.documentElement.scrollWidth<=320&&[...document.querySelectorAll('.head,.rw-title,.rw-version')].every(e=>e.scrollWidth<=e.clientWidth+1)'''),f'compact header fits wider font {v}')
+    finally:wide.evaluate('e=>e.remove()')
    if width==390:p.screenshot(path=str(QA/f'{v}_390.png'),full_page=True)
  go(p,'knowledge');ck(p.locator('#rw-audit-count').inner_text()=='227 / 227 records','full catalog audit');go(p,'diagnostics');act(p,'legacy-workspace');ck(p.locator('#labFormR3').count()==1,'legacy reachable');p.locator('#rw-back-main').click();ck(p.locator('.rw-root').count()==1 and p.evaluate('rwDraft.n==="Lux"'),'return keeps independent session');ck(not errors,'zero uncaught browser errors');b.close()
 r={'status':'PASS','assertions':len(checks),'checks':checks,'parity':240,'roster':roster,'stress':stress,'preset_outcomes':presets,'html_sha256':hashlib.sha256(H.read_bytes()).hexdigest()};(QA/'focused.json').write_text(json.dumps(r,indent=2,ensure_ascii=False));print(json.dumps({k:v for k,v in r.items() if k not in ['roster','checks']},ensure_ascii=False))
