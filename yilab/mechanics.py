@@ -77,6 +77,7 @@ class YiState:
     ready_at: dict = field(default_factory=lambda: dict.fromkeys("QWER", 0), init=False)
     events: list = field(default_factory=list, init=False)
     q_marks: dict = field(default_factory=dict, init=False)
+    q_profile_damage: dict = field(default_factory=dict, init=False)
 
     def __post_init__(self):
         for name in ("total_ad", "bonus_ad", "ap", "mana"):
@@ -130,9 +131,11 @@ class YiState:
             self.now = min(deadlines)
             if self.q_marks and self.q_until == self.now:
                 for target, marks in self.q_marks.items():
-                    self.emit("q_raw_damage", target=target, marks=marks,
-                              physical=q_raw(self.q_rank, self.total_ad, marks))
+                    amount=self.q_profile_damage[target] if target in self.q_profile_damage else q_raw(self.q_rank, self.total_ad, marks)
+                    self.emit("q_raw_damage", target=target, marks=marks, physical=amount,
+                              profile="extended_scenario" if target in self.q_profile_damage else "legacy")
                 self.q_marks.clear()
+                self.q_profile_damage.clear()
                 self.emit("q_end")
             if self.w_started is not None and self.w_started + (self.w_ticks + 1) * 500 == self.now:
                 self.w_ticks += 1
@@ -164,12 +167,24 @@ class YiState:
         self.emit("cast", slot=slot, mana_cost=cost,
                   cooldown_policy="provisional_start_on_cast")
 
-    def cast_q(self, marks):
+    def cast_q(self, marks, *, target_kinds=None, critical_marks=None):
         if not isinstance(marks, dict) or not marks or any(not isinstance(t, str) or not t or type(n) is not int or n < 1 for t, n in marks.items()) or sum(marks.values()) != 4:
             raise ValueError("explicit allocation of exactly four marks required")
+        profile={}
+        if target_kinds is not None or critical_marks is not None:
+            from .profile import q_documented
+            if not isinstance(target_kinds,dict) or set(target_kinds)!=set(marks):
+                raise ValueError("explicit target kinds required")
+            crits={} if critical_marks is None else critical_marks
+            if not isinstance(crits,dict) or not set(crits)<=set(marks):
+                raise ValueError("critical marks")
+            profile={target:q_documented(self.q_rank,self.total_ad,count,target_kind=target_kinds[target],
+                       critical_marks=crits.get(target,())) for target,count in marks.items()}
+            for amount in profile.values(): nonnegative(amount,"Q profile damage")
         self._cast("Q", rank_value((17000,16000,15000,14000), self.q_rank),
                    rank_value((55,60,65,70), self.q_rank))
         self.q_marks = dict(sorted(marks.items()))
+        self.q_profile_damage = profile
         self.q_until = self.now + 1000
         self.emit("q_start", marks=self.q_marks.copy())
 

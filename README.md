@@ -11,3 +11,5 @@ Strict gate: `python -m yilab.quality` (BLOCKED=2); candidate reporting: `python
 Timing API: `from yilab.timing import TimedCombat` (isolated scenario state, explicit distances and windup). See docs/M1_TIMING.md and docs/M1_EFFECTS.md for timed shields, modifier stacking and vamp policies. Remediation code passed CI at 09e246b (run 46428939663); strict release remains BLOCKED. See quality/debt.json for unresolved work.
 
 M1.5: source-linked formula helpers in `yilab.profile`; validate client submissions with `python -m yilab.client_evidence quality/client_observations.json --attachments quality`. Empty ledger is intentional. Structural validation does not certify authenticity; independent review still required.
+
+`Policy(extended_yi=True)` opts into Q target-kind and explicit critical-mark damage, dynamic W heal interpolation, and raw R movement bonus reporting. `Target(kind="monster")` or `kind="minion"` selects PvE Q damage. E passive remains a separate helper to prevent AD double-counting. These are scenario assumptions, not a verified patch implementation.

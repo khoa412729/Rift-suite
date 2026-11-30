@@ -73,6 +73,7 @@ class Target:
     hp: float | None = None
     shield: float = 0
     heal_multiplier: float = 1
+    kind: str = "champion"
     timed_shields: list = field(default_factory=list,init=False)
     def __post_init__(self):
         nonnegative(self.max_hp,"max_hp")
@@ -87,6 +88,8 @@ class Target:
             raise ValueError("hp exceeds max_hp")
         nonnegative(self.shield,"shield")
         nonnegative(self.heal_multiplier,"heal_multiplier")
+        if self.kind not in ("champion","monster","minion"):
+            raise ValueError("target kind")
 
     def receive(self, packet, modifiers=None, *, now=0):
         if not isinstance(packet,Damage) or (modifiers is not None and not isinstance(modifiers,Modifiers)):
@@ -158,6 +161,7 @@ class Policy:
     takedown_remaining_reduction: float | None = None
     w_attack_reset: bool = False
     documented_yi: bool = False
+    extended_yi: bool = False
     lifesteal: float = 0
     omnivamp: float = 0
     def __post_init__(self):
@@ -169,7 +173,7 @@ class Policy:
             nonnegative(self.takedown_remaining_reduction,"takedown_remaining_reduction")
             if self.takedown_remaining_reduction > 1:
                 raise ValueError("reduction exceeds 1")
-        if type(self.w_attack_reset) is not bool or type(self.documented_yi) is not bool:
+        if any(type(x) is not bool for x in (self.w_attack_reset,self.documented_yi,self.extended_yi)):
             raise ValueError("w_attack_reset")
 
 @dataclass(frozen=True)
@@ -275,8 +279,14 @@ class Combat:
             if event.kind == "q_raw_damage":
                 self._damage(event.time_ms,p["target"],Damage(physical=p["physical"]),"Q")
             elif event.kind == "w_minimum_heal_tick" and self.self_target is not None:
-                result=self.self_target.heal(p["amount"])
-                self.trace.append({"time_ms":event.time_ms,"kind":"heal","source":"W_minimum",
+                amount=p["amount"]
+                source="W_minimum"
+                if self.policy.extended_yi:
+                    from .profile import w_scaled_tick
+                    amount=w_scaled_tick(self.yi.w_rank,self.yi.ap,hp=self.self_target.hp,max_hp=self.self_target.max_hp)
+                    source="W_scaled_scenario"
+                result=self.self_target.heal(amount)
+                self.trace.append({"time_ms":event.time_ms,"kind":"heal","source":source,
                                    **result,"status":"scenario_model"})
             elif event.kind == "auto_hit":
                 target=p["target"]
@@ -331,6 +341,7 @@ class Combat:
         if self.self_target.hp == 0:
             self.yi.interrupt_w()
             self.yi.q_marks.clear()
+            self.yi.q_profile_damage.clear()
             self.yi.q_until=self.yi.e_until=self.yi.r_until=self.yi.w_guard_until=0
             self.yi.passive_stacks=0
             self.yi.emit("yi_defeated",policy="scenario_cancel_pending")
@@ -378,7 +389,7 @@ class Combat:
         self.next_attack=self.yi.now+ceil(interval)
 
     @atomic
-    def cast(self,slot,*,marks=None):
+    def cast(self,slot,*,marks=None,critical_marks=None):
         self._alive()
         if slot not in ("Q","W","E","R"):
             raise ValueError("slot")
@@ -387,9 +398,15 @@ class Combat:
                 raise ValueError("marks")
             for target in marks:
                 self._target(target)
-            self.yi.cast_q(marks)
+            if self.policy.extended_yi:
+                kinds={target:self.targets[target].kind for target in marks}
+                self.yi.cast_q(marks,target_kinds=kinds,critical_marks=critical_marks)
+            else:
+                if critical_marks is not None:
+                    raise ValueError("Q critical marks require extended profile")
+                self.yi.cast_q(marks)
         else:
-            if marks is not None:
+            if marks is not None or critical_marks is not None:
                 raise ValueError("marks only for Q")
             getattr(self.yi,"cast_"+slot.lower())()
         duration=self.yi.ready_at[slot]-self.yi.now
@@ -421,7 +438,9 @@ class Combat:
         self._drain()
 
     def summary(self):
-        return {"time_ms":self.yi.now,"targets":{k:v.hp for k,v in self.targets.items()},
+        from .profile import r_move_speed_bonus
+        return {"time_ms":self.yi.now,
+                "r_move_speed_bonus":r_move_speed_bonus(self.yi.r_rank) if self.policy.extended_yi and self.yi.r_active else None,"targets":{k:v.hp for k,v in self.targets.items()},
                 "yi_hp":self.self_target.hp if self.self_target is not None else None,
                 "damage":sum(x["actual"] for x in self.trace if x["kind"]=="damage"),
                 "shield_damage":sum(x["absorbed"] for x in self.trace if x["kind"]=="damage"),
