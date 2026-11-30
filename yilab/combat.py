@@ -1,6 +1,6 @@
 """Scenario-level combat adapter. Explicit assumptions; not a live-game oracle."""
 from copy import deepcopy
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from math import ceil, isfinite
 from functools import wraps
 from .mechanics import YiState, UnsupportedMechanic, nonnegative, r_attack_speed_bonus
@@ -141,7 +141,7 @@ def atomic(action):
     def wrapped(self,*args,**kwargs):
         # Snapshot bounded mutable state, not entire append-only history.
         yi=self.yi
-        state=deepcopy({k:v for k,v in vars(yi).items() if k!="events"})
+        state=deepcopy({f.name:getattr(yi,f.name) for f in fields(yi) if f.name!="events"})
         states=[(t,deepcopy(vars(t))) for t in self.targets.values()]
         if self.self_target is not None:
             states.append((self.self_target,deepcopy(vars(self.self_target))))
