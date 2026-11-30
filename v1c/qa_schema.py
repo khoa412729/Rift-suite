@@ -69,4 +69,8 @@ run('engine duplicate template',lambda a,b,d:b['mechanismEngine']['templates'].a
 run('engine base-first role order mismatch',lambda a,b,d:b['mechanismEngine']['roles']['Brand'].reverse())
 run('engine plausible but unsupported role',lambda a,b,d:b['mechanismEngine']['roles']['Garen'].append(4))
 run('engine unscoped exclusion',lambda a,b,d:b['mechanismEngine']['exclude'][0].pop())
+run('engine same relation distinct ability cannot be suppressed',lambda a,b,d:b['mechanismEngine']['capabilities']['attack'][0].update(ability='Synthetic different ability'))
+run('engine typed exclusion without supporting activation',lambda a,b,d:b['mechanismEngine']['exclude'].append(['enemy','Garen','Poppy','dash_gate']))
+run('engine typed exclusion cannot suppress other ability',lambda a,b,d:next(x for x in b['mechanismEngine']['capabilities']['attack'] if x['claim']=='review-73g-master-yi-delivery').update(ability='Alpha Strike'))
+run('engine typed exclusion wrong side',lambda a,b,d:b['mechanismEngine']['exclude'][0].__setitem__(0,'ally'))
 print(json.dumps({'checks':len(checks),'passed':checks,'scope':'structural validation only'},ensure_ascii=False,indent=2))

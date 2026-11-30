@@ -38,10 +38,28 @@ def compile_mechanisms(engine,claims,explicit,champions):
             c=lookup[row['claim']]
             req(c['level']=='E3' and c['patchScope']=='7.3g' and c['champion'] not in seen,'capability requires distinct scoped E3 claim')
             seen.add(c['champion'])
-    occupied={key(x['side'],lookup[x['a']]['champion'],lookup[x['b']]['champion'],x['relation']) for x in explicit}
+    # Pair/side/relation is a lookup bucket, not proof of semantic equivalence.
+    def identity(a,b,labels):
+        return frozenset(((a,labels[0]),(b,labels[1])))
+    occupied={key(x['side'],lookup[x['a']]['champion'],lookup[x['b']]['champion'],x['relation']):identity(x['a'],x['b'],x['labels']) for x in explicit}
+    typed_kinds={
+        'attack_denial':{frozenset(('attack_true_damage','attack_dodge')),frozenset(('attack_true_damage','attack_block_zone'))},
+        'dash_gate':{frozenset(('dash_entry','dash_stop'))},
+        'blink_exception':{frozenset(('blink','dash_stop'))},
+    }
+    typed={n:[] for n in roles}
+    for x in claims:
+        if x.get('activation',{}).get('ability') and x['level']=='E3' and x['patchScope']=='7.3g':
+            typed[x['champion']].append(x)
     for row in engine['exclude']:
         req(isinstance(row,list) and len(row)==4 and row[0] in ('ally','enemy') and row[1] in roles and row[2] in roles and row[1]!=row[2] and re.fullmatch(r'[a-z_]+',row[3]),'invalid typed-pair exclusion')
-        occupied.add(key(*row))
+        side,an,bn,relation=row
+        matches=[identity(a['id'],b['id'],[a['activation']['ability'],b['activation']['ability']])
+                 for a,b in product(typed[an],typed[bn])
+                 if frozenset((a['activation']['kind'],b['activation']['kind'])) in typed_kinds.get(relation,set())]
+        k=key(*row)
+        req(side=='enemy' and len(matches)==1 and k not in occupied,'exclusion lacks exact supported typed mechanism or conflicts with existing rule')
+        occupied[k]=matches[0]
     groups={'finish','delivery','access','target','control','response','durability','coordination'}
     fields={'aName','bName','aAbility','bAbility','aDetail','bDetail'}
     ids=set();template_ids=set();out=[]
@@ -56,8 +74,13 @@ def compile_mechanisms(engine,claims,explicit,champions):
             an,bn=lookup[a['claim']]['champion'],lookup[b['claim']]['champion']
             k=key(t['side'],an,bn,t['relation'])
             # Explicit/earlier rules override only the same relation, not the matchup.
-            if an==bn or k in occupied or not any(t['side']=='enemy' or i!=j for i,j in product(roles[an],roles[bn])):continue
-            occupied.add(k)
+            if an==bn:continue
+            semantic=identity(a['claim'],b['claim'],[a['ability'],b['ability']])
+            if k in occupied:
+                req(occupied[k]==semantic,'same relation contains distinct claim/ability identity; preserve separately before consolidation')
+                continue
+            if not any(t['side']=='enemy' or i!=j for i,j in product(roles[an],roles[bn])):continue
+            occupied[k]=semantic
             values=dict(aName=an,bName=bn,aAbility=a['ability'],bAbility=b['ability'],aDetail=a['detail'],bDetail=b['detail'])
             ident=f"1c-mech-{t['id']}-{slug(an)}-{slug(bn)}"
             req(ident not in ids,'duplicate generated rule id');ids.add(ident)

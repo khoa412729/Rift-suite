@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib,json,sys
 from playwright.sync_api import sync_playwright
 from validate_research import load
+from qa_semantic_suppression import audit_suppressions
 old,new=map(Path,sys.argv[1:3]);root=Path(__file__).resolve().parent
 prior=json.loads(Path(sys.argv[3]).read_text())['reviewedPairs']
 rules=json.loads((root/'research/interaction_rules.json').read_text())['reviewedPairs']
@@ -12,6 +13,7 @@ def ck(v,label):
     assert v,label
     checks.append(label)
 shim='<script>Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem(){return null},setItem(){},removeItem(){}}});</script>'
+for label in audit_suppressions(root):ck(True,label)
 # Independently specified membership and scope, not generated from the runtime.
 expected={}
 for name in ('kog','vayne'):
