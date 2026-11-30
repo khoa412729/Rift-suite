@@ -19,3 +19,11 @@
 - Record priority, status, dependency, blockers, verification evidence and next action. Recheck the repository after writes.
 - No downstream pin changes before compatibility checks and approval. No official release before all mandatory gates pass and owner approves.
 - Report by milestone, not invented percentage completion. An unknown test status is not a pass.
+
+## Throughput and continuation
+- Treat a generic "continue" as authorization to advance the current approved milestone through a coherent batch of ready work, not just one small task. Do not stop after planning, one commit, or a green check if further independent approved work can be completed safely in the same turn.
+- At entry, read HEAD, backlog, status, and CI in parallel where possible. Rank by dependency/impact; separate executable work, external blockers and owner-only decisions. Advance independent research, implementation, QA and evidence tracks concurrently where tools permit; never parallelize conflicting writes to the same branch or file.
+- Batch related file changes into one coherent commit where practical; use one read-back and consolidated test run for the integrated change. Record tested SHA and actual result. Avoid commits whose sole purpose is duplicating routine status already recorded in a durable report; combine status with the next substantive checkpoint when safe.
+- If a task is blocked, document the concrete missing evidence/permission and work on other ready tasks instead of ending the turn. Use synthetic fixtures and reference-only research when raw data reuse is unresolved; do not relax acceptance gates.
+- Limit repeated discovery calls, full-file output and polling: fetch only needed material, reuse identifiers, retrieve CI status while other useful work proceeds; if still pending, report it accurately. No claims of background execution between turns.
+- Finish the turn at a meaningful tested checkpoint or a genuine tool/time/dependency limit, with a concise Vietnamese report of outcomes, blockers and the next ready batch. No routine owner confirmation or repeated permission requests for in-scope work.
