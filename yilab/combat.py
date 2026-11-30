@@ -261,7 +261,7 @@ def checkpoint(c):
     if c.self_target is not None:
         targets.append(c.self_target)
     states=[(t,deepcopy(vars(t))) for t in targets]
-    adapter=(c.next_attack,c._cursor,dict(c._proc_ready),c.policy)
+    adapter=(c.next_attack,c._cursor,dict(c._proc_ready),c.policy,dict(c._buffs))
     return state,states,len(yi.events),len(c.trace),adapter
 
 def restore(c, saved):
@@ -271,7 +271,7 @@ def restore(c, saved):
     del c.trace[n_trace:]
     for t,s in states:
         vars(t).clear(); vars(t).update(s)
-    c.next_attack,c._cursor,c._proc_ready,c.policy=adapter
+    c.next_attack,c._cursor,c._proc_ready,c.policy,c._buffs=adapter
 
 def atomic(action):
     @wraps(action)
@@ -299,6 +299,40 @@ class Combat:
     trace: list = field(default_factory=list,init=False)
     _cursor: int = field(default=0,init=False)
     _proc_ready: dict = field(default_factory=dict,init=False)
+    _buffs: dict = field(default_factory=dict,init=False)
+
+    def _bonus(self,kind,time):
+        return sum(amount for expires,k,amount in self._buffs.values() if k==kind and expires>time)
+
+    def _buffed_stats(self,time):
+        ad=self._bonus("ad",time)
+        return (nonnegative(self.yi.total_ad+ad,"effective total AD"),
+                nonnegative(self.yi.bonus_ad+ad,"effective bonus AD"),
+                nonnegative(self.yi.ap+self._bonus("ap",time),"effective AP"))
+
+    def buff_snapshot(self):
+        return {name:{"expires":e,"kind":k,"amount":a} for name,(e,k,a) in sorted(self._buffs.items()) if e>self.yi.now}
+
+    @atomic
+    def grant_buff(self,name,kind,amount,duration):
+        self._alive()
+        if not self.policy.extended_yi:
+            raise UnsupportedMechanic("ally buffs require extended profile")
+        if not isinstance(name,str) or not name or kind not in ("ad","ap","attack_speed","movement_speed","damage_amp") or type(duration) is not int or duration<=0:
+            raise ValueError("buff configuration")
+        nonnegative(amount,"buff amount")
+        if name in self._buffs:
+            raise ValueError("duplicate active buff")
+        self._buffs[name]=(self.yi.now+duration,kind,amount)
+        self.trace.append({"time_ms":self.yi.now,"kind":"ally_buff_start","name":name,"buff":kind,"amount":amount,"expires":self.yi.now+duration,"status":"scenario_model"})
+
+    @atomic
+    def ally_heal(self,amount):
+        self._alive()
+        if self.self_target is None: raise ValueError("Yi health state required")
+        result=self.self_target.heal(amount)
+        self.trace.append({"time_ms":self.yi.now,"kind":"heal","source":"ally_scenario",**result,"status":"scenario_model"})
+        return result
 
     def __post_init__(self):
         if not isinstance(self.yi,YiState) or not isinstance(self.policy,Policy) or not isinstance(self.outgoing,Modifiers):
@@ -369,6 +403,15 @@ class Combat:
             raise ValueError("attack clock")
         if not isinstance(self.procs,tuple) or any(not isinstance(p,Proc) for p in self.procs) or len({p.name for p in self.procs})!=len(self.procs):
             raise ValueError("proc state")
+        if not isinstance(self._buffs,dict):
+            raise ValueError("buff state")
+        for name,entry in self._buffs.items():
+            if not isinstance(name,str) or not name or not isinstance(entry,tuple) or len(entry)!=3 or type(entry[0]) is not int or entry[0]<=y.now or entry[1] not in ("ad","ap","attack_speed","movement_speed","damage_amp"):
+                raise ValueError("buff state")
+            nonnegative(entry[2],"buff amount")
+        self._buffed_stats(y.now)
+        for kind in ("attack_speed","movement_speed","damage_amp"):
+            nonnegative(self._bonus(kind,y.now),"buff total")
         if not isinstance(self._proc_ready,dict) or not set(self._proc_ready)<={p.name for p in self.procs} or any(type(v) is not int or v<0 for v in self._proc_ready.values()):
             raise ValueError("proc cooldown state")
 
@@ -384,7 +427,9 @@ class Combat:
         if self.targets[target].defense("untargetable",time):
             self.trace.append({"time_ms":time,"kind":"damage_skipped","target":target,"source":source,"reason":"untargetable"})
             return
-        result=self.targets[target].receive(packet,self.outgoing,now=time)
+        amp=self._bonus("damage_amp",time)
+        outgoing=self.outgoing if not amp else stack_modifiers(self.outgoing,Modifiers(physical_multiplier=1+amp,magic_multiplier=1+amp,true_multiplier=1+amp))
+        result=self.targets[target].receive(packet,outgoing,now=time)
         self.trace.append({"time_ms":time,"kind":"damage","target":target,"source":source,"source_kind":source_kind,
                            "physical":packet.physical,"magic":packet.magic,"true":packet.true,
                            **result,"status":"scenario_model"})
@@ -407,7 +452,7 @@ class Combat:
                 source="W_minimum"
                 if self.policy.extended_yi:
                     from .profile import w_scaled_tick
-                    amount=w_scaled_tick(self.yi.w_rank,self.yi.ap,hp=self.self_target.hp,max_hp=self.self_target.max_hp)
+                    amount=w_scaled_tick(self.yi.w_rank,self._buffed_stats(event.time_ms)[2],hp=self.self_target.hp,max_hp=self.self_target.max_hp)
                     source="W_scaled_scenario"
                 result=self.self_target.heal(amount)
                 self.trace.append({"time_ms":event.time_ms,"kind":"heal","source":source,
@@ -483,6 +528,9 @@ class Combat:
     def advance(self,time_ms):
         self.yi.advance(time_ms)
         self._drain()
+        for name in sorted(k for k,v in self._buffs.items() if v[0]<=time_ms):
+            expiry=self._buffs.pop(name)[0]
+            self.trace.append({"time_ms":expiry,"kind":"ally_buff_expire","name":name,"status":"scenario_model"})
         for t in [*self.targets.values(),self.self_target]:
             if t is not None:
                 t.timed_shields[:]=[s for s in t.timed_shields if s.expires>time_ms]
@@ -547,7 +595,7 @@ class Combat:
 
     def effective_attack_speed(self):
         bonus = r_attack_speed_bonus(self.yi.r_rank) * self.policy.attack_speed_ratio if self.yi.r_active else 0
-        return min(self.policy.attack_speed_cap,self.policy.attack_speed+bonus)
+        return min(self.policy.attack_speed_cap,self.policy.attack_speed+bonus+self._bonus("attack_speed",self.yi.now)*self.policy.attack_speed_ratio)
 
     @atomic
     def auto(self,target,*,crit_primary=False,crit_secondary=False,retarget=None,blind=False):
@@ -583,7 +631,12 @@ class Combat:
             self.trace.append({"time_ms":self.yi.now,"kind":"attack_prevented","target":target,
                                "reason":guard,"status":"scenario_model"})
         else:
-            self.yi.landed_auto(target,resolve_hit=resolve_hit,secondary_retarget=choose_secondary)
+            old=(self.yi.total_ad,self.yi.bonus_ad,self.yi.ap)
+            try:
+                self.yi.total_ad,self.yi.bonus_ad,self.yi.ap=self._buffed_stats(self.yi.now)
+                self.yi.landed_auto(target,resolve_hit=resolve_hit,secondary_retarget=choose_secondary)
+            finally:
+                self.yi.total_ad,self.yi.bonus_ad,self.yi.ap=old
         self.next_attack=self.yi.now+ceil(interval)
         # Explicit batch policy: one fixed retaliation for each resolved basic hit,
         # after both strikes and synthetic procs; no recursive reflection.
@@ -612,7 +665,12 @@ class Combat:
                     raise ValueError("untargetable Q target")
             if self.policy.extended_yi:
                 kinds={target:self.targets[target].kind for target in marks}
-                self.yi.cast_q(marks,target_kinds=kinds,critical_marks=critical_marks)
+                old=self.yi.total_ad
+                try:
+                    self.yi.total_ad=self._buffed_stats(self.yi.now)[0]
+                    self.yi.cast_q(marks,target_kinds=kinds,critical_marks=critical_marks)
+                finally:
+                    self.yi.total_ad=old
             else:
                 if critical_marks is not None:
                     raise ValueError("Q critical marks require extended profile")

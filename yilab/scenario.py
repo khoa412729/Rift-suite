@@ -67,6 +67,12 @@ def _apply(t,a):
         keys(args,("value",)); t.speed(**args)
     elif op=="shield":
         keys(args,("target","name","amount","duration"),("kind","blocks_control")); t.grant_timed_shield(**args)
+    elif op=="ally_buff":
+        keys(args,("name","kind","amount","duration")); t.grant_buff(**args)
+    elif op=="ally_heal":
+        keys(args,("amount",)); t.ally_heal(**args)
+    elif op=="cleanse":
+        keys(args,("kinds",)); t.cleanse(**args)
     elif op=="retaliation":
         keys(args,("target","packet","duration"))
         t.grant_retaliation(args["target"],construct(Damage,args["packet"]),args["duration"])

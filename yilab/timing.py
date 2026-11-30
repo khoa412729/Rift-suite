@@ -84,6 +84,25 @@ class TimedCombat:
         if kind in CHANNEL_INTERRUPTS:
             c.interrupt_w()
 
+    @transaction
+    def grant_buff(self,*args,**kwargs):
+        return self._c.grant_buff(*args,**kwargs)
+
+    @transaction
+    def ally_heal(self,amount):
+        return self._c.ally_heal(amount)
+
+    @transaction
+    def cleanse(self,kinds):
+        c=self._c
+        c._alive()
+        allowed=CONTROL_KINDS-frozenset(("airborne",))
+        if not isinstance(kinds,list) or not kinds or any(not isinstance(k,str) or k not in allowed for k in kinds) or len(set(kinds))!=len(kinds):
+            raise ValueError("explicit supported cleanse kinds required")
+        removed=sorted(k for k in kinds if self._active(k))
+        for k in removed: del self._controls[k]
+        c.trace.append({"time_ms":c.yi.now,"kind":"ally_cleanse","removed":removed,"status":"scenario_model"})
+
     def snapshot(self):
         return deepcopy({"summary":self._c.summary(),"trace":self._c.trace,
                          "progress":float(self._progress),"pending":self._pending,
@@ -93,7 +112,10 @@ class TimedCombat:
                          "attack_speed_multiplier":self._slow_multiplier("attack_speed_slow"),
                          "movement_speed_multiplier":self._slow_multiplier("movement_slow"),
                          "movement_locked":self._any_active(("root","hard","stun","airborne")),
-                         "control_protected":bool(self._c.self_target and self._c.self_target.control_protected(self._c.yi.now))})
+                         "control_protected":bool(self._c.self_target and self._c.self_target.control_protected(self._c.yi.now)),
+                         "ally_buffs":self._c.buff_snapshot(),
+                         "effective_attack_speed":self._c.effective_attack_speed()*self._slow_multiplier("attack_speed_slow"),
+                         "ally_movement_bonus":self._c._bonus("movement_speed",self._c.yi.now)})
 
     def attackable_targets(self):
         c=self._c
@@ -198,7 +220,7 @@ class TimedCombat:
             end=min(time_ms,c.yi.r_until) if c.yi.r_active and not (c.yi.channeling and c.yi.w_pause_effects) else time_ms
             if c.yi.channeling and c.yi.w_pause_effects:
                 end=min(end,c.yi.w_until)
-            expiry=[v[0] for v in self._controls.values() if v[0]>now]
+            expiry=[v[0] for v in self._controls.values() if v[0]>now]+[v[0] for v in c._buffs.values() if v[0]>now]
             if expiry: end=min(end,min(expiry))
             if self._pending:
                 end=min(end,now+max(1,ceil((self._windup-self._progress)/rate)))
