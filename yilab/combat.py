@@ -80,6 +80,7 @@ class Target:
     timed_shields: list = field(default_factory=list,init=False)
     attack_guards: dict = field(default_factory=dict,init=False)
     defenses: dict = field(default_factory=dict,init=False)
+    retaliation: tuple | None = field(default=None,init=False)
 
     def defense(self,kind,now):
         effect=self.defenses.get(kind)
@@ -126,6 +127,11 @@ class Target:
                 if not 0<entry[1]<=self.max_hp: raise ValueError("death floor")
             elif entry[1] is not None:
                 raise ValueError("unexpected defense parameter")
+        if self.retaliation is not None:
+            if (not isinstance(self.retaliation,tuple) or len(self.retaliation)!=2
+                    or type(self.retaliation[0]) is not int or self.retaliation[0]<0
+                    or not isinstance(self.retaliation[1],Damage)):
+                raise ValueError("retaliation state")
         names=set()
         for pool in self.timed_shields:
             if not isinstance(pool,TimedShield):
@@ -482,6 +488,8 @@ class Combat:
                 t.timed_shields[:]=[s for s in t.timed_shields if s.expires>time_ms]
                 t.attack_guards={k:v for k,v in t.attack_guards.items() if v>time_ms}
                 t.defenses={k:v for k,v in t.defenses.items() if v[0]>time_ms}
+                if t.retaliation is not None and t.retaliation[0]<=time_ms:
+                    t.retaliation=None
 
     @atomic
     def grant_timed_shield(self,target,name,amount,duration,kind="all",blocks_control=False):
@@ -493,6 +501,17 @@ class Combat:
         s=TimedShield(name,amount,self.yi.now+duration,kind,blocks_control)
         nonnegative(t.shield+sum(x.amount for x in t.timed_shields)+amount,"shield total")
         t.timed_shields.append(s)
+
+    @atomic
+    def grant_retaliation(self,target,packet,duration):
+        t=self._target(target)
+        if self.self_target is None or not isinstance(packet,Damage) or type(duration) is not int or duration<=0:
+            raise ValueError("retaliation configuration")
+        if t.retaliation is not None and t.retaliation[0]>self.yi.now:
+            raise ValueError("overlapping retaliation")
+        t.retaliation=(self.yi.now+duration,packet)
+        self.trace.append({"time_ms":self.yi.now,"kind":"retaliation_start","target":target,
+                           "expires":self.yi.now+duration,"status":"scenario_model"})
 
     @atomic
     def grant_defense(self,target,kind,duration,floor=None):
@@ -557,6 +576,7 @@ class Combat:
         interval=1000/self.effective_attack_speed()
         if not isfinite(interval):
             raise ValueError("attack interval exceeds numeric range")
+        trace_start=len(self.trace)
         guard="blind" if blind else self._active_guard(self.targets[target],self.yi.now)
         if guard:
             # Hypothesis: a prevented primary hit spends cadence, not stacks or landed-hit procs.
@@ -565,6 +585,18 @@ class Combat:
         else:
             self.yi.landed_auto(target,resolve_hit=resolve_hit,secondary_retarget=choose_secondary)
         self.next_attack=self.yi.now+ceil(interval)
+        # Explicit batch policy: one fixed retaliation for each resolved basic hit,
+        # after both strikes and synthetic procs; no recursive reflection.
+        landed=[row["target"] for row in self.trace[trace_start:]
+                if row["kind"]=="damage" and row.get("source_kind") in ("primary_auto","secondary_auto")]
+        for name in landed:
+            effect=self.targets[name].retaliation
+            if effect is None or effect[0]<=self.yi.now:
+                continue
+            if self.self_target is None or self.self_target.hp<=0:
+                break
+            self.trace.append({"time_ms":self.yi.now,"kind":"retaliation","source_target":name,"status":"scenario_model"})
+            self.incoming(effect[1],origin="retaliation",hit_kind="ability")
 
     @atomic
     def cast(self,slot,*,marks=None,critical_marks=None):

@@ -172,6 +172,10 @@ class TimedCombat:
         return self._c.grant_timed_shield(*args,**kwargs)
 
     @transaction
+    def grant_retaliation(self,*args,**kwargs):
+        return self._c.grant_retaliation(*args,**kwargs)
+
+    @transaction
     def grant_defense(self,*args,**kwargs):
         return self._c.grant_defense(*args,**kwargs)
 

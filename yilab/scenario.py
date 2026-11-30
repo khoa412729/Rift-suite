@@ -67,6 +67,9 @@ def _apply(t,a):
         keys(args,("value",)); t.speed(**args)
     elif op=="shield":
         keys(args,("target","name","amount","duration"),("kind","blocks_control")); t.grant_timed_shield(**args)
+    elif op=="retaliation":
+        keys(args,("target","packet","duration"))
+        t.grant_retaliation(args["target"],construct(Damage,args["packet"]),args["duration"])
     elif op=="defense":
         keys(args,("target","kind","duration"),("floor",)); t.grant_defense(**args)
     elif op=="control":
