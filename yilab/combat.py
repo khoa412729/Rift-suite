@@ -60,10 +60,13 @@ class TimedShield:
     amount: float
     expires: int
     kind: str = "all"
+    blocks_control: bool = False
     def __post_init__(self):
         nonnegative(self.amount,"shield")
         if not isinstance(self.name,str) or not self.name or self.kind not in ("physical","magic","all") or type(self.expires) is not int or self.expires<0:
             raise ValueError("shield configuration")
+        if type(self.blocks_control) is not bool or (self.blocks_control and self.kind!="magic"):
+            raise ValueError("control shield must be magic")
 
 @dataclass
 class Target:
@@ -76,6 +79,14 @@ class Target:
     kind: str = "champion"
     timed_shields: list = field(default_factory=list,init=False)
     attack_guards: dict = field(default_factory=dict,init=False)
+    defenses: dict = field(default_factory=dict,init=False)
+
+    def defense(self,kind,now):
+        effect=self.defenses.get(kind)
+        return effect if effect is not None and effect[0]>now else None
+
+    def control_protected(self,now):
+        return any(s.blocks_control and s.amount>0 and s.expires>now for s in self.timed_shields)
     def __post_init__(self):
         nonnegative(self.max_hp,"max_hp")
         if self.max_hp == 0:
@@ -105,6 +116,16 @@ class Target:
             raise ValueError("target state")
         if not isinstance(self.attack_guards,dict) or any(k not in ("dodge","block") or type(v) is not int or v<0 for k,v in self.attack_guards.items()):
             raise ValueError("attack guard state")
+        if not isinstance(self.defenses,dict):
+            raise ValueError("defense state")
+        for key,entry in self.defenses.items():
+            if key not in ("untargetable","damage_immunity","death_floor") or not isinstance(entry,tuple) or len(entry)!=2 or type(entry[0]) is not int or entry[0]<0:
+                raise ValueError("defense state")
+            if key=="death_floor":
+                nonnegative(entry[1],"death floor")
+                if not 0<entry[1]<=self.max_hp: raise ValueError("death floor")
+            elif entry[1] is not None:
+                raise ValueError("unexpected defense parameter")
         names=set()
         for pool in self.timed_shields:
             if not isinstance(pool,TimedShield):
@@ -133,8 +154,16 @@ class Target:
         pools.sort(key=lambda s:(s.kind=="all",s.expires,s.name))
         hp,shield=self.hp,self.shield
         absorbed=0
+        prevented=0
         actual_by_type={}
+        immunity=self.defense("damage_immunity",now)
+        floor=self.defense("death_floor",now)
+        minimum=min(hp,floor[1]) if floor else 0
         for kind,value in amounts.items():
+            if immunity:
+                prevented+=value
+                actual_by_type[kind]=0
+                continue
             if hp>0:
                 for pool in pools:
                     if pool.kind in (kind,"all"):
@@ -146,7 +175,9 @@ class Target:
                 shield-=take
                 value-=take
                 absorbed+=take
-            actual_by_type[kind]=min(hp,value)
+            actual_by_type[kind]=min(max(0,hp-minimum),value)
+            if floor and hp>0:
+                prevented+=max(0,value-actual_by_type[kind])
             hp-=actual_by_type[kind]
         pools=[s for s in pools if s.amount>0]
         remaining_shield=shield+sum(s.amount for s in pools)
@@ -154,7 +185,7 @@ class Target:
         actual=sum(actual_by_type.values())
         self.hp,self.shield,self.timed_shields=hp,shield,pools
         return {"mitigated":mitigated,"actual":actual,"absorbed":absorbed,
-                "actual_by_type":actual_by_type,"overkill":max(0,mitigated-absorbed-actual),
+                "actual_by_type":actual_by_type,"overkill":max(0,mitigated-absorbed-actual-prevented),"prevented":prevented,
                 "remaining_hp":hp,"remaining_shield":remaining_shield,
                 "effective_armor":armor,"effective_mr":mr}
 
@@ -344,6 +375,9 @@ class Combat:
         if self.targets[target].hp <= 0:
             self.trace.append({"time_ms":time,"kind":"damage_skipped","target":target,"source":source,"reason":"defeated"})
             return
+        if self.targets[target].defense("untargetable",time):
+            self.trace.append({"time_ms":time,"kind":"damage_skipped","target":target,"source":source,"reason":"untargetable"})
+            return
         result=self.targets[target].receive(packet,self.outgoing,now=time)
         self.trace.append({"time_ms":time,"kind":"damage","target":target,"source":source,"source_kind":source_kind,
                            "physical":packet.physical,"magic":packet.magic,"true":packet.true,
@@ -407,7 +441,7 @@ class Combat:
                 or not isinstance(origin,str) or not origin
                 or (modifiers is not None and not isinstance(modifiers,Modifiers))):
             raise ValueError("incoming packet, targeting, origin or modifiers")
-        if self.yi.untargetable:
+        if self.yi.untargetable or self.self_target.defense("untargetable",self.yi.now):
             if targeting == "targeted":
                 result={"blocked":True,"reason":"scenario_untargetable"}
                 self.trace.append({"time_ms":self.yi.now,"kind":"incoming_blocked",**result})
@@ -420,7 +454,7 @@ class Combat:
             result={"blocked":True,"reason":"scenario_"+guard}
             self.trace.append({"time_ms":self.yi.now,"kind":"incoming_blocked",**result,"status":"scenario_model"})
             return result
-        if self.yi.channeling or ((self.policy.documented_yi or self.policy.extended_yi) and self.yi.now < self.yi.w_guard_until):
+        if not self.self_target.defense("damage_immunity",self.yi.now) and (self.yi.channeling or ((self.policy.documented_yi or self.policy.extended_yi) and self.yi.now < self.yi.w_guard_until)):
             values={}
             for kind in ("physical","magic","true"):
                 amount=getattr(packet,kind)
@@ -447,17 +481,34 @@ class Combat:
             if t is not None:
                 t.timed_shields[:]=[s for s in t.timed_shields if s.expires>time_ms]
                 t.attack_guards={k:v for k,v in t.attack_guards.items() if v>time_ms}
+                t.defenses={k:v for k,v in t.defenses.items() if v[0]>time_ms}
 
     @atomic
-    def grant_timed_shield(self,target,name,amount,duration,kind="all"):
+    def grant_timed_shield(self,target,name,amount,duration,kind="all",blocks_control=False):
         t=self.self_target if target is None else self._target(target)
         if t is None or t.hp<=0 or type(duration) is not int or duration<=0:
             raise ValueError("recipient or duration")
         if any(s.name==name for s in t.timed_shields):
             raise ValueError("duplicate active shield")
-        s=TimedShield(name,amount,self.yi.now+duration,kind)
+        s=TimedShield(name,amount,self.yi.now+duration,kind,blocks_control)
         nonnegative(t.shield+sum(x.amount for x in t.timed_shields)+amount,"shield total")
         t.timed_shields.append(s)
+
+    @atomic
+    def grant_defense(self,target,kind,duration,floor=None):
+        t=self.self_target if target is None else self._target(target)
+        if t is None or t.hp<=0 or kind not in ("untargetable","damage_immunity","death_floor") or type(duration) is not int or duration<=0:
+            raise ValueError("defense configuration")
+        if t.defense(kind,self.yi.now):
+            raise ValueError("overlapping defense")
+        if kind=="death_floor":
+            nonnegative(floor,"death floor")
+            if not 0<floor<=t.max_hp: raise ValueError("death floor")
+        elif floor is not None:
+            raise ValueError("floor only for death prevention")
+        t.defenses[kind]=(self.yi.now+duration,floor)
+        self.trace.append({"time_ms":self.yi.now,"kind":"defense_start","target":target,"defense":kind,
+                           "expires":self.yi.now+duration,"floor":floor,"status":"scenario_model"})
 
     @staticmethod
     def _active_guard(target,now):
@@ -483,6 +534,8 @@ class Combat:
     def auto(self,target,*,crit_primary=False,crit_secondary=False,retarget=None,blind=False):
         self._alive()
         self._target(target)
+        if self.targets[target].defense("untargetable",self.yi.now):
+            raise ValueError("untargetable attack target")
         if any(type(x) is not bool for x in (crit_primary,crit_secondary,blind)):
             raise ValueError("explicit boolean crit flags")
         if self.yi.now < self.next_attack:
@@ -497,7 +550,7 @@ class Combat:
             return self.targets[current].hp > 0
         def choose_secondary():
             nonlocal current
-            if retarget is not None and self.targets[retarget].hp>0 and not self._active_guard(self.targets[retarget],self.yi.now):
+            if retarget is not None and self.targets[retarget].hp>0 and not self._active_guard(self.targets[retarget],self.yi.now) and not self.targets[retarget].defense("untargetable",self.yi.now):
                 current=retarget
                 return retarget
             return None
@@ -523,6 +576,8 @@ class Combat:
                 raise ValueError("marks")
             for target in marks:
                 self._target(target)
+                if self.targets[target].defense("untargetable",self.yi.now):
+                    raise ValueError("untargetable Q target")
             if self.policy.extended_yi:
                 kinds={target:self.targets[target].kind for target in marks}
                 self.yi.cast_q(marks,target_kinds=kinds,critical_marks=critical_marks)

@@ -66,7 +66,9 @@ def _apply(t,a):
     elif op=="speed":
         keys(args,("value",)); t.speed(**args)
     elif op=="shield":
-        keys(args,("target","name","amount","duration"),("kind",)); t.grant_timed_shield(**args)
+        keys(args,("target","name","amount","duration"),("kind","blocks_control")); t.grant_timed_shield(**args)
+    elif op=="defense":
+        keys(args,("target","kind","duration"),("floor",)); t.grant_defense(**args)
     elif op=="control":
         keys(args,("kind","duration"),("reduction",)); t.control(**args)
     elif op=="attack_guard":

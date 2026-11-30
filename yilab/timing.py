@@ -83,13 +83,15 @@ class TimedCombat:
         c=self._c
         if self._active("hard") or self._progress<1 or self._pending or c.yi.channeling or c.yi.untargetable or (c.self_target is not None and c.self_target.hp<=0):
             return []
-        return sorted(k for k,target in c.targets.items() if target.hp>0 and self._dist[k]<=self._reach)
+        return sorted(k for k,target in c.targets.items() if target.hp>0 and self._dist[k]<=self._reach and not target.defense("untargetable",c.yi.now))
 
     @transaction
     def start(self,target,*,crit=False,secondary_crit=False,retarget=None):
         c=self._c
         c._alive()
         c._target(target)
+        if c.targets[target].defense("untargetable",c.yi.now):
+            raise ValueError("untargetable attack target")
         if type(crit) is not bool or type(secondary_crit) is not bool:
             raise ValueError("crit flags")
         if self._active("hard") or self._progress<1 or self._pending or self._dist[target]>self._reach:
@@ -152,6 +154,10 @@ class TimedCombat:
         return self._c.grant_timed_shield(*args,**kwargs)
 
     @transaction
+    def grant_defense(self,*args,**kwargs):
+        return self._c.grant_defense(*args,**kwargs)
+
+    @transaction
     def grant_attack_guard(self,*args,**kwargs):
         return self._c.grant_attack_guard(*args,**kwargs)
 
@@ -184,7 +190,7 @@ class TimedCombat:
                 c.trace.append({"time_ms":end,"kind":"control_expire","control":kind,"status":"scenario_model"})
             if self._pending and self._progress>=self._windup:
                 target,crit,secondary,retarget=self._pending
-                if c.targets[target].hp<=0 or self._dist[target]>self._reach:
+                if c.targets[target].hp<=0 or self._dist[target]>self._reach or c.targets[target].defense("untargetable",end):
                     self._cancel("target_unavailable")
                 else:
                     self._pending=None
