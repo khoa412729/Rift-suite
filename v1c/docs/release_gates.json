@@ -12,7 +12,7 @@
     {
       "id": "protected-foundation",
       "status": "PASS",
-      "evidence": "Protected Foundation verifier and runtime equality passed in current run 46349627107."
+      "evidence": "Protected foundation verifier and runtime equality passed on run 46350699389."
     },
     {
       "id": "architecture",
@@ -27,22 +27,22 @@
     {
       "id": "evidence",
       "status": "PARTIAL",
-      "evidence": "17 inherited E1, 9 reviewed E3 mechanics including 6 target-access ability records; candidate validation pending. No whole-field promotion. Native execution and full roster review open."
+      "evidence": "17 inherited E1 and nine E3 patch-labelled source-reviewed ability claims; six new named target-access records, 26 schema controls and 85 target-access assertions PASS in run 46350699389. Whole-field evidence levels not promoted. Native pair interaction execution and broader roster audit open."
     },
     {
       "id": "interaction-intelligence",
       "status": "PARTIAL",
-      "evidence": "Target-access advice uses two reviewed ability records with explicit dash, blink, unstoppable and knockback distinctions; no weights. Candidate benchmark pending."
+      "evidence": "Current run 46350699389: 40612 baseline relation contexts plus 85 named target-access assertions; eight named defensive/mobility pairs, both perspectives, conditional advice and exceptions, dual provenance. No empirical effect claim or ranking weight."
     },
     {
       "id": "decision-consistency",
       "status": "PARTIAL",
-      "evidence": "Shared target-access advice across Draft, Build, Game Plan and export; candidate QA pending. Broad independent strategic efficacy benchmark remains open."
+      "evidence": "Current run 46350699389: 22 context, 23 control-window and 85 target-access checks passed, shared guidance across Draft, Build, Game Plan and export. Full benchmark and efficacy review remain open."
     },
     {
       "id": "build-legality",
       "status": "PASS",
-      "evidence": "715 all-role scenarios, 456 supported role-mode scenarios and stress passed on current run 46349627107."
+      "evidence": "715 all-role scenarios, 456 supported role-mode scenarios, fixed target-access build/order/mission parity and sampled stress passed on run 46350699389."
     },
     {
       "id": "uncertainty",
@@ -52,12 +52,12 @@
     {
       "id": "regression",
       "status": "PARTIAL",
-      "evidence": "Current run 46349627107: 715 all-role scenarios, 195 ranking contexts, 25953 ranking assertions, zero ranking differences vs v1b; 49 exact decision/ban/lookahead/brief contexts and 104 lifecycle assertions. Historical QA112/115/116 failure contracts remain to reconcile."
+      "evidence": "Current run 46350699389: 715 all-role scenarios, 195 ranking contexts unchanged vs v1b, 25953 ranking assertions, 49 exact historical decision contexts, 104 lifecycle checks and 85 new target-access assertions. Historical QA112/115/116 contracts still unresolved."
     },
     {
       "id": "stress",
       "status": "PASS",
-      "evidence": "Five seeds, 49457 assertions, zero assertion failures on current run 46349627107; diagnostics retained."
+      "evidence": "Five sampled seeds, 49457 assertions, zero assertion failures on run 46350699389. Diagnostics retained."
     },
     {
       "id": "compatibility",
@@ -67,19 +67,19 @@
     {
       "id": "reproducibility",
       "status": "PASS",
-      "evidence": "Canonical source build byte-compared with candidate HTML in current run 46349627107."
+      "evidence": "Canonical source build byte-compared with candidate on run 46350699389."
     }
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "052010d206baa3780fe70ae1d92df9e51b1c3a1d",
-    "artifactSha256": "a3d5a01ea0fb9a343db1a4bfcbcd49392350b569b05c7e364f4103304a39cd5d",
-    "actionsRun": 46349627107,
-    "actionsArtifactId": 15345183784,
+    "commit": "9594142f3958aa5ee520fba4002f7262e0b24565",
+    "artifactSha256": "3b8a150491c5f84a147d312898c28d2f82d966bd4e3d23a205eb654752a4f917",
+    "actionsRun": 46350699389,
+    "actionsArtifactId": 15345514931,
     "ciStatus": "PASS",
     "verified": {
       "boundaryControls": 9,
-      "researchSchemaControls": 22,
+      "researchSchemaControls": 26,
       "decisionContextControls": 22,
       "controlWindowControls": 23,
       "registryChecks": 7293,
@@ -100,7 +100,9 @@
       "rankingChangedTop1": 0,
       "draftConsolidationContexts": 49,
       "draftConsolidationAssertions": 100,
-      "runtimeLifecycleAssertions": 104
+      "runtimeLifecycleAssertions": 104,
+      "accessWindowAssertions": 85,
+      "reviewedAbilityClaims": 9
     },
     "scope": "Current artifact tested in Chromium CI. This is not native execution, independent strategic outcome validation or release acceptance. Stress diagnostics are retained; zero assertion failures does not mean zero strategic caveats."
   },
