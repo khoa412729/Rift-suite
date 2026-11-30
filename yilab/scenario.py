@@ -2,11 +2,12 @@
 import argparse
 import hashlib
 import json
+from copy import deepcopy
 from dataclasses import fields
 from pathlib import Path
 from .combat import Combat, Damage, Modifiers, Policy, Proc, Target
 from .mechanics import YiState, PATCH
-from .timing import TimedCombat
+from .timing import TimedCombat, transaction
 
 PROFILES={"legacy":(False,False),"documented":(True,False),"extended":(True,True)}
 
@@ -21,7 +22,7 @@ def construct(cls,obj,exclude=()):
     keys(obj,(),[f.name for f in fields(cls) if f.init and f.name not in exclude])
     return cls(**obj)
 
-def run_scenario(spec):
+def _build(spec):
     keys(spec,("schema","game","patch","mode","profile","yi","targets","distances","actions"),
          ("self_target","policy","procs","outgoing","windup","reach"))
     if type(spec["schema"]) is not int or spec["schema"]!=1 or (spec["game"],spec["patch"],spec["mode"])!=("Wild Rift",PATCH,"ranked"):
@@ -43,43 +44,77 @@ def run_scenario(spec):
              construct(Target,spec["self_target"]) if spec.get("self_target") is not None else None,
              construct(Modifiers,spec.get("outgoing",{})))
     t=TimedCombat(c,distances=spec["distances"],windup=spec.get("windup",.3),reach=spec.get("reach",175))
+    return t
+
+@transaction
+def _apply(t,a):
+    keys(a,("at","action"),("args",))
+    t.advance(a["at"])
+    op=a["action"]; args=a.get("args",{})
+    if op=="cast":
+        keys(args,("slot",),("marks","critical_marks"))
+        args=dict(args)
+        if "critical_marks" in args:
+            if not isinstance(args["critical_marks"],dict) or any(not isinstance(v,list) for v in args["critical_marks"].values()):
+                raise ValueError("critical marks must be arrays")
+            args["critical_marks"]={k:tuple(v) for k,v in args["critical_marks"].items()}
+        t.cast(**args)
+    elif op=="attack":
+        keys(args,("target",),("crit","secondary_crit")); t.start(**args)
+    elif op=="distance":
+        keys(args,("target","value")); t.distance(**args)
+    elif op=="speed":
+        keys(args,("value",)); t.speed(**args)
+    elif op=="shield":
+        keys(args,("target","name","amount","duration"),("kind",)); t.grant_timed_shield(**args)
+    elif op=="incoming":
+        keys(args,("packet",),("origin","targeting","modifiers"))
+        args=dict(args)
+        args["packet"]=construct(Damage,args["packet"])
+        if "modifiers" in args: args["modifiers"]=construct(Modifiers,args["modifiers"])
+        t.incoming(**args)
+    elif op in ("cancel","interrupt_w","takedown","advance"):
+        keys(args,())
+        if op=="cancel": t.cancel()
+        elif op=="interrupt_w": t.interrupt_w()
+        elif op=="takedown": t.takedown()
+    else:
+        raise ValueError("unknown action")
+    t._c.validate_state()
+
+class SimulationSession:
+    """Supported interactive API; detached inputs/outputs, atomic timestamped actions.
+
+    Not a security sandbox against deliberate Python private-attribute introspection.
+    """
+    __slots__=("__timed",)
+
+    def __init__(self,config):
+        keys(config,("schema","game","patch","mode","profile","yi","targets","distances"),
+             ("self_target","policy","procs","outgoing","windup","reach"))
+        spec=deepcopy(config)
+        spec["actions"]=[]
+        self.__timed=_build(spec)
+
+    def apply(self,action):
+        # Advancing time and acting are one transaction, including all pending hits.
+        _apply(self.__timed,deepcopy(action))
+
+    def snapshot(self):
+        return self.__timed.snapshot()
+
+def run_scenario(spec):
+    if not isinstance(spec,dict) or not isinstance(spec.get("actions"),list):
+        raise ValueError("scenario actions")
+    config={k:v for k,v in spec.items() if k!="actions"}
+    session=SimulationSession(config)
     for i,a in enumerate(spec["actions"]):
         try:
-            keys(a,("at","action"),("args",))
-            t.advance(a["at"])
-            op=a["action"]; args=a.get("args",{})
-            if op=="cast":
-                keys(args,("slot",),("marks","critical_marks"))
-                args=dict(args)
-                if "critical_marks" in args:
-                    if not isinstance(args["critical_marks"],dict) or any(not isinstance(v,list) for v in args["critical_marks"].values()):
-                        raise ValueError("critical marks must be arrays")
-                    args["critical_marks"]={k:tuple(v) for k,v in args["critical_marks"].items()}
-                t.cast(**args)
-            elif op=="attack":
-                keys(args,("target",),("crit","secondary_crit")); t.start(**args)
-            elif op=="distance":
-                keys(args,("target","value")); t.distance(**args)
-            elif op=="speed":
-                keys(args,("value",)); t.speed(**args)
-            elif op=="shield":
-                keys(args,("target","name","amount","duration"),("kind",)); t.grant_timed_shield(**args)
-            elif op=="incoming":
-                keys(args,("packet",),("origin","targeting","modifiers"))
-                args=dict(args)
-                args["packet"]=construct(Damage,args["packet"])
-                if "modifiers" in args: args["modifiers"]=construct(Modifiers,args["modifiers"])
-                t.incoming(**args)
-            elif op in ("cancel","interrupt_w","takedown","advance"):
-                keys(args,())
-                if op=="cancel": t.cancel()
-                elif op=="interrupt_w": t.interrupt_w()
-                elif op=="takedown": t.takedown()
-            else:
-                raise ValueError("unknown action")
+            session.apply(a)
         except (ValueError,TypeError,KeyError,OverflowError) as exc:
             raise ValueError(f"action {i}: {exc}") from exc
-    result=t.snapshot()
+    name=spec["profile"]
+    result=session.snapshot()
     return {"schema":1,"game":"Wild Rift","patch":PATCH,"mode":"ranked","profile":name,
             "input_sha256":hashlib.sha256(canonical(spec).encode()).hexdigest(),
             "status":"scenario_model","client_verified":False,"result":result,

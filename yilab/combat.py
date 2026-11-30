@@ -239,7 +239,9 @@ def atomic(action):
         self.validate_state()
         saved=checkpoint(self)
         try:
-            return action(self,*args,**kwargs)
+            result=action(self,*args,**kwargs)
+            self.validate_state()
+            return result
         except Exception:
             restore(self,saved)
             raise

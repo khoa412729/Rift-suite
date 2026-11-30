@@ -121,6 +121,15 @@
       "claims": [
         "AAA ARAM section only: Q added AP scaling; W AP scaling increased. Exclude both from Ranked profile."
       ]
+    },
+    {
+      "id": "riot40c",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-0c/",
+      "kind": "official_patch",
+      "patch": "4.0c",
+      "claims": [
+        "E passive AD coefficient changed from 10% to 8%"
+      ]
     }
   ],
   "cases": [
@@ -134,7 +143,8 @@
         "riot73",
         "riot73g",
         "wrfire73g",
-        "riot72c_mode"
+        "riot72c_mode",
+        "riot40c"
       ],
       "procedure": "Compare ranked client level 1/15 stats and all ability ranks against source; record build and exact patch."
     },
@@ -147,7 +157,8 @@
         "wrfire73g",
         "riot31",
         "riot31a",
-        "riot70c"
+        "riot70c",
+        "riot40c"
       ],
       "procedure": "Measure P threshold, secondary retarget and Q refund under single/double hits; test E reset; compare Q/W/E cooldown before/after champion takedown with R learned."
     },
