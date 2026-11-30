@@ -26,7 +26,8 @@ def validate(o,r,c):
         require(type(x['priority']) is int and 0<=x['priority']<=40,'fallback rule priority must stay bounded')
         require(txt(x['providerAdvice']) and txt(x['targetAdvice']),'missing conditional advice')
         require(set(x)<= {'id','side','provider','target','anyTarget','priority','providerAdvice','targetAdvice'},'unrecognized rule property (weights not allowed)')
-    require(unique(ids),'duplicate rule id'); ids=[]
+    require(unique(ids),'duplicate rule id'); ids=[]; activated=set()
+    activation_scopes={'self_cc_immunity':'self','self_spell_shield':'self','magic_shield_cc_immunity':'self_or_ally'}
     for x in c['claims']:
         require(txt(x['id']) and re.fullmatch(r'[a-z0-9-]+',x['id']) is not None,'claim id');ids.append(x['id'])
         require(x['champion'] in o['champions'] and x['field'] in o['fields'],'unknown champion/field')
@@ -38,7 +39,14 @@ def validate(o,r,c):
             require(x['patchScope']=='7.3g' and txt(x.get('reviewMethod')) and txt(x.get('reviewer')),'E3/E4 needs patch-specific review method and reviewer')
         if x['level']=='E4':
             require(type(x.get('sampleSize')) is int and x['sampleSize']>0 and txt(x.get('protocol')) and txt(x.get('limitations')),'E4 needs sample, protocol and limitations')
-        require(set(x)<= {'id','champion','field','statement','level','patchScope','origin','reviewedOn','source','reviewMethod','reviewer','sampleSize','protocol','limitations'},'unrecognized claim property (no automatic rank weight)')
+        require(set(x)<= {'id','champion','field','statement','level','patchScope','origin','reviewedOn','source','reviewMethod','reviewer','sampleSize','protocol','limitations','activation'},'unrecognized claim property (no automatic rank weight)')
+        if 'activation' in x:
+            a=x['activation']
+            require(isinstance(a,dict) and set(a)=={'kind','scope'},'invalid typed activation')
+            require(x['level']=='E3' and x['patchScope']=='7.3g' and x['field']=='mechanics' and txt(x.get('limitations')),'activation requires reviewed patch-scoped mechanic and limits')
+            require(a['kind'] in activation_scopes and a['scope']==activation_scopes[a['kind']],'unknown activation kind or incompatible scope')
+            require(x['champion'] not in activated,'duplicate or conflicting active control-window claim')
+            activated.add(x['champion'])
     require(unique(ids),'duplicate claim id')
     return {'ontology':o,'rules':r['rules'],'claims':c['claims']}
 

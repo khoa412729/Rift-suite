@@ -40,6 +40,21 @@ const INTELLIGENCE1C = (()=>{
    const old=byPair.get(key);if(!old||Number(row.kind==='risk')>Number(old.kind==='risk')||(row.kind===old.kind&&row.priority>old.priority))byPair.set(key,row);
   }return [...byPair.values()];
  };
+ // Reviewed control-window claims activate conditional advice, never ranking weights or inferred cooldown state.
+ const activeControl=RESEARCH1C.claims.filter(x=>x.activation&&x.level==='E3');
+ const controlWindows=(n,enemies)=>{
+  if(!profiles[n])return [];const known=[...new Set(enemies)].filter(x=>x!==n&&profiles[x]),rows=[];
+  const labels={
+   self_cc_immunity:{against:'Nếu Ragnarok đang hoạt động, đừng phụ thuộc vào CC để chặn Olaf; giữ khoảng cách, đổi mục tiêu hoặc giữ khóa tới khi cửa sổ miễn CC kết thúc.',own:'Giữ Ragnarok cho nhịp CC nguy hiểm; miễn CC không phải miễn sát thương. Không mặc định duy trì được cửa sổ nếu mất tiếp xúc.'},
+   self_spell_shield:{against:'Nếu Spell Shield còn sẵn, câu hoặc chờ cửa sổ chặn phép hết trước khi dùng kỹ năng khóa chính; không giả định mọi kỹ năng đều bị chặn.',own:'Giữ Spell Shield cho kỹ năng nguy hiểm có thể chặn, không coi khiên là miễn cả chuỗi CC.'},
+   magic_shield_cc_immunity:{against:'Nếu Black Shield còn trên mục tiêu, đợi hết hoặc phá khiên bằng sát thương phép phù hợp trước khi nối CC; không coi mọi đồng minh đều miễn CC.',own:'Giữ Black Shield cho bản thân hoặc đồng minh thực sự bị đe dọa; miễn CC chỉ tồn tại khi khiên còn nguyên, không phải chống mọi sát thương.'}
+  };
+  const row=(x,names,text)=>({id:'1c-control-'+x.champion.toLowerCase(),names,text,evidenceLevel:'E2',inputLevel:'E3',claimId:x.id,sourceUrl:x.source.url,rankEffect:'none'});
+  const self=activeControl.find(x=>x.champion===n),lock=known.filter(x=>signal(x,'lock')||signal(x,'engage'));
+  if(self&&lock.length)rows.push(row(self,[n,...lock.slice(0,2)],labels[self.activation.kind].own));
+  if(signal(n,'lock')||signal(n,'engage'))for(const x of activeControl)if(known.includes(x.champion))rows.push(row(x,[x.champion],labels[x.activation.kind].against));
+  return rows.slice(0,2);
+ };
  const laneReady=(c,r)=>{const a=c.knownA||[],e=c.knownE||[];return r>=3?!!(a[3]&&a[4]&&e[3]&&e[4]):!!(a[r]&&e[r]);};
  const commit=(c,b,q)=>{
   const enemies=(c.enemyNames||c.e).filter(Boolean),out=[];
@@ -48,11 +63,11 @@ const INTELLIGENCE1C = (()=>{
   const opener=dive.find(n=>lock.some(x=>x!==n));const follow=lock.find(n=>n!==opener);
   if(['dps','peel','poke','control'].includes(q.kind)&&opener&&follow&&!q.commitRules.some(x=>x.names.includes(opener)&&x.names.includes(follow)))out.push({id:'1c-dive-lock',names:[opener,follow],text:'Nếu nguồn áp sát mở và nguồn khóa khác đủ tầm, có thể nối áp lực lên backline. Giữ công cụ phòng thủ cho lượt vào, tránh đứng cô lập; không suy ra cooldown hoặc thứ tự kỹ năng.',evidenceLevel:'E2',inputLevel:'E1'});
   if(!out.length&&poke.length>=2&&['front','follow','peel'].includes(q.kind))out.push({id:'1c-poke-window',names:poke.slice(0,3),text:'Nếu bị bào máu trước objective, ưu tiên reset và wave; chỉ mở khi carry đủ tầm và còn máu. Không giả định đội đã mất máu.',evidenceLevel:'E2',inputLevel:'E1'});
-  return out.slice(0,2);
+  return [...out.slice(0,2),...controlWindows(c.n,enemies)];
  };
  if(JSON.stringify(RESEARCH1C.ontology.champions)!==JSON.stringify(NAMES)||JSON.stringify(RESEARCH1C.ontology.fields)!==JSON.stringify(fields)||JSON.stringify(RESEARCH1C.ontology.signals)!==JSON.stringify(Object.keys(TAG)))throw Error('Knowledge ontology differs from frozen runtime');
  const context=(c,b,q)=>({champion:c.n,patch,role:S.role,archetype:b.plan,knownRoles:LANES.map((name,r)=>({name,ally:c.knownA[r]||null,enemy:c.knownE[r]||null,matchupReady:laneReady(c,r)})),knownIdentities:{ally:c.allyNames,enemy:c.enemyNames},mission:q.kind,engageType:q.engageType||null,plannedItems:itemCapabilities1b(b),evidence:'E1 inherited; E2 conditional inference; no empirical calibration'});
- return {patch,fields,profiles,rules,infer,laneReady,commit,context};
+ return {patch,fields,profiles,rules,infer,laneReady,commit,context,controlWindows};
 })();
 
 function claimUI1c(c){const claims=[c.n,...(c.enemyNames||c.e)].filter(Boolean).flatMap(n=>INTELLIGENCE1C.profiles[n]?.fields.mechanics.claims||[]);return claims.length?`<details><summary>Evidence cơ chế · ${claims.length} ghi nhận</summary>${claims.map(x=>`<p class="caption"><b>${H(x.champion)} · ${H(x.level)}</b> · ${H(x.statement)} · <a href="${H(x.source.url)}" target="_blank" rel="noopener noreferrer">Nguồn</a><br><small>${H(x.origin)} · ${H(x.patchScope)}</small></p>`).join('')}</details>`:'';}

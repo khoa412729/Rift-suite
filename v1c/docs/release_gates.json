@@ -27,12 +27,12 @@
     {
       "id": "evidence",
       "status": "OPEN",
-      "evidence": "1502 E1, 786 E0; 17 inherited claims, no fresh E3/E4"
+      "evidence": "17 inherited E1 preserved; 3 patch-labelled source-reviewed E3 claims with bounded activation. Field-level E0/E1 counts unchanged; native execution and full roster review open. Candidate CI pending."
     },
     {
       "id": "interaction-intelligence",
       "status": "PARTIAL",
-      "evidence": "six conditional fallback rules; software predicate tests PASS; semantic review open"
+      "evidence": "Legacy fallback precedence unchanged; reviewed control-window guidance wired into three surfaces. Candidate controls pending; semantic and broader independent review open."
     },
     {
       "id": "decision-consistency",
@@ -47,7 +47,7 @@
     {
       "id": "uncertainty",
       "status": "PARTIAL",
-      "evidence": "Known-role header and resource AP threshold integrated across Build/Game Plan; candidate CI pending. No role certainty or measured damage share inferred."
+      "evidence": "Local matchup and resource lower-bound integration passed 22/22 targeted controls plus expanded QA on artifact 11d84e3bae82f88e02085ce42b86c7d3ff78f428e86f1e32e3f130c899f95ba1 (Actions 46341409334). Further flex/role audit remains open."
     },
     {
       "id": "regression",

@@ -46,6 +46,10 @@ jobs:
         run: |
           set -o pipefail
           python v1c/qa_decision_context.py Rift_Strategist_v1c_internal.html | tee /tmp/decision-context.json
+      - name: Reviewed control-window decision controls
+        run: |
+          set -o pipefail
+          python v1c/qa_control_windows.py Rift_Strategist_v1c_internal.html | tee /tmp/control-windows.json
       - name: Intelligence and all-role regression
         if: success() || failure()
         run: python v1c/qa_intelligence.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html
@@ -59,6 +63,7 @@ jobs:
           name: v1c-qa-${{ github.sha }}
           path: |
             /tmp/decision-context.json
+            /tmp/control-windows.json
             v1c/qa/intelligence.json
             Rift_Strategist_v11_0_6_3_stress_results.json
           if-no-files-found: warn
