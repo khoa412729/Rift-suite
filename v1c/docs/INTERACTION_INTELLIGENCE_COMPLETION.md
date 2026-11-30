@@ -52,3 +52,8 @@ Run 46428632627 SUCCESS, job 141882096128, artifact 15384851424, commit `487bd5d
 ## Conditional delivery consolidation candidate
 
 Four existing generated winners retain original reciprocal advice and append explicit attack-linked magic / Blight application versus detonation and source-position conditions. No new relationship count or E3 claim; proc and exact zone behavior remain unverified. Frozen suppression ledger remains historical evidence. Prior generated parity permits only four exact advice suffixes; all runtime view, provenance, rank and membership checks retained. Candidate CI pending.
+
+
+## P0 verified; P1 research intake
+
+CI 46431282247 PASS, artifact 15384148872, 12090 interaction checks, 40612 contexts, 828 activations, zero page errors or HTTP requests. Four delivery supplements verified as advice, not combat outcomes. P1 queue contains 100 candidate questions grounded in existing claim IDs; no new rule admission. Review source scope, identity overlap, eligibility and exceptions before compilation.

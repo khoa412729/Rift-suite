@@ -1,0 +1,2423 @@
+{
+  "schema": 1,
+  "patch": "7.3g",
+  "scope": "Research candidates from existing scoped claims; not admitted interactions or source re-review. Existing relation overlap intentionally flagged.",
+  "count": 100,
+  "rows": [
+    {
+      "family": "immobilization_passive",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-kennen-field-crowdcontrol",
+        "ability": "Mark of the Storm",
+        "detail": "stun khi đủ dấu"
+      },
+      "b": {
+        "claim": "review-73g-dr-mundo-field-durability",
+        "ability": "Goes Where He Pleases"
+      },
+      "champions": [
+        "Kennen",
+        "Dr. Mundo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/kennen",
+        "https://www.wildriftfire.com/guide/dr-mundo"
+      ],
+      "question": "First eligible immobilization may be resisted; passive availability and exact effect eligibility unknown.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "immobilization_passive",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-ryze-field-crowdcontrol",
+        "ability": "Rune Prison",
+        "detail": "root khi có Flux"
+      },
+      "b": {
+        "claim": "review-73g-dr-mundo-field-durability",
+        "ability": "Goes Where He Pleases"
+      },
+      "champions": [
+        "Ryze",
+        "Dr. Mundo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/ryze",
+        "https://www.wildriftfire.com/guide/dr-mundo"
+      ],
+      "question": "First eligible immobilization may be resisted; passive availability and exact effect eligibility unknown.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "immobilization_passive",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-xayah-field-crowdcontrol",
+        "ability": "Bladecaller",
+        "detail": "root khi đủ lông"
+      },
+      "b": {
+        "claim": "review-73g-dr-mundo-field-durability",
+        "ability": "Goes Where He Pleases"
+      },
+      "champions": [
+        "Xayah",
+        "Dr. Mundo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/xayah",
+        "https://www.wildriftfire.com/guide/dr-mundo"
+      ],
+      "question": "First eligible immobilization may be resisted; passive availability and exact effect eligibility unknown.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "immobilization_passive",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-seraphine-field-crowdcontrol",
+        "ability": "Beat Drop",
+        "detail": "root hoặc stun khi đủ điều kiện"
+      },
+      "b": {
+        "claim": "review-73g-dr-mundo-field-durability",
+        "ability": "Goes Where He Pleases"
+      },
+      "champions": [
+        "Seraphine",
+        "Dr. Mundo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/seraphine",
+        "https://www.wildriftfire.com/guide/dr-mundo"
+      ],
+      "question": "First eligible immobilization may be resisted; passive availability and exact effect eligibility unknown.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "immobilization_passive",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-annie-field-resource",
+        "ability": "Pyromania",
+        "detail": "stun khi đủ cộng dồn"
+      },
+      "b": {
+        "claim": "review-73g-dr-mundo-field-durability",
+        "ability": "Goes Where He Pleases"
+      },
+      "champions": [
+        "Annie",
+        "Dr. Mundo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/annie",
+        "https://www.wildriftfire.com/guide/dr-mundo"
+      ],
+      "question": "First eligible immobilization may be resisted; passive availability and exact effect eligibility unknown.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "immobilization_passive",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-fiddlesticks-field-crowdcontrol",
+        "ability": "Terrify",
+        "detail": "fear khi đủ điều kiện"
+      },
+      "b": {
+        "claim": "review-73g-dr-mundo-field-durability",
+        "ability": "Goes Where He Pleases"
+      },
+      "champions": [
+        "Fiddlesticks",
+        "Dr. Mundo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/fiddlesticks",
+        "https://www.wildriftfire.com/guide/dr-mundo"
+      ],
+      "question": "First eligible immobilization may be resisted; passive availability and exact effect eligibility unknown.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "immobilization_passive",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-hecarim-field-crowdcontrol",
+        "ability": "Onslaught of Shadows",
+        "detail": "fear tại điểm đáp"
+      },
+      "b": {
+        "claim": "review-73g-dr-mundo-field-durability",
+        "ability": "Goes Where He Pleases"
+      },
+      "champions": [
+        "Hecarim",
+        "Dr. Mundo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/hecarim",
+        "https://www.wildriftfire.com/guide/dr-mundo"
+      ],
+      "question": "First eligible immobilization may be resisted; passive availability and exact effect eligibility unknown.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "immobilization_passive",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-nautilus-field-crowdcontrol",
+        "ability": "Staggering Blow",
+        "detail": "root từ đòn đủ điều kiện"
+      },
+      "b": {
+        "claim": "review-73g-dr-mundo-field-durability",
+        "ability": "Goes Where He Pleases"
+      },
+      "champions": [
+        "Nautilus",
+        "Dr. Mundo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/nautilus",
+        "https://www.wildriftfire.com/guide/dr-mundo"
+      ],
+      "question": "First eligible immobilization may be resisted; passive availability and exact effect eligibility unknown.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "immobilization_passive",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-lissandra-field-durability",
+        "ability": "Frozen Tomb",
+        "detail": "stun khi dùng lên địch"
+      },
+      "b": {
+        "claim": "review-73g-dr-mundo-field-durability",
+        "ability": "Goes Where He Pleases"
+      },
+      "champions": [
+        "Lissandra",
+        "Dr. Mundo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/lissandra",
+        "https://www.wildriftfire.com/guide/dr-mundo"
+      ],
+      "question": "First eligible immobilization may be resisted; passive availability and exact effect eligibility unknown.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "immobilization_passive",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-soraka-field-crowdcontrol",
+        "ability": "Equinox",
+        "detail": "root khi hết vùng"
+      },
+      "b": {
+        "claim": "review-73g-dr-mundo-field-durability",
+        "ability": "Goes Where He Pleases"
+      },
+      "champions": [
+        "Soraka",
+        "Dr. Mundo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/soraka",
+        "https://www.wildriftfire.com/guide/dr-mundo"
+      ],
+      "question": "First eligible immobilization may be resisted; passive availability and exact effect eligibility unknown.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "immobilization_passive",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-singed-field-crowdcontrol",
+        "ability": "Fling / Mega Adhesive",
+        "detail": "root khi Fling vào keo"
+      },
+      "b": {
+        "claim": "review-73g-dr-mundo-field-durability",
+        "ability": "Goes Where He Pleases"
+      },
+      "champions": [
+        "Singed",
+        "Dr. Mundo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/singed",
+        "https://www.wildriftfire.com/guide/dr-mundo"
+      ],
+      "question": "First eligible immobilization may be resisted; passive availability and exact effect eligibility unknown.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "immobilization_passive",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-ashe-delivery",
+        "ability": "Enchanted Crystal Arrow",
+        "detail": "stun khi projectile trúng"
+      },
+      "b": {
+        "claim": "review-73g-dr-mundo-field-durability",
+        "ability": "Goes Where He Pleases"
+      },
+      "champions": [
+        "Ashe",
+        "Dr. Mundo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/ashe",
+        "https://www.wildriftfire.com/guide/dr-mundo"
+      ],
+      "question": "First eligible immobilization may be resisted; passive availability and exact effect eligibility unknown.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "suppression_cleanse_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-warwick-field-crowdcontrol",
+        "ability": "Infinite Duress"
+      },
+      "b": {
+        "claim": "review-73g-milio-field-crowdcontrol",
+        "ability": "Breath of Life",
+        "detail": "đồng đội trong tầm và hiệu ứng đủ điều kiện"
+      },
+      "champions": [
+        "Warwick",
+        "Milio"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/warwick",
+        "https://www.wildriftfire.com/guide/milio"
+      ],
+      "question": "Suppression is distinct; verify each removal or immunity interaction before runtime admission.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "suppression_cleanse_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-warwick-field-crowdcontrol",
+        "ability": "Infinite Duress"
+      },
+      "b": {
+        "claim": "review-73g-alistar-survival",
+        "ability": "Unbreakable Will",
+        "detail": "giải CC lúc kích hoạt, không miễn mọi CC sau đó"
+      },
+      "champions": [
+        "Warwick",
+        "Alistar"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/warwick",
+        "https://www.wildriftfire.com/guide/alistar"
+      ],
+      "question": "Suppression is distinct; verify each removal or immunity interaction before runtime admission.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "suppression_cleanse_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-warwick-field-crowdcontrol",
+        "ability": "Infinite Duress"
+      },
+      "b": {
+        "claim": "review-73g-rengar-field-resource",
+        "ability": "Battle Roar cường hóa",
+        "detail": "cần đủ Ferocity và chọn W cường hóa"
+      },
+      "champions": [
+        "Warwick",
+        "Rengar"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/warwick",
+        "https://www.wildriftfire.com/guide/rengar"
+      ],
+      "question": "Suppression is distinct; verify each removal or immunity interaction before runtime admission.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "suppression_cleanse_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-warwick-field-crowdcontrol",
+        "ability": "Infinite Duress"
+      },
+      "b": {
+        "claim": "review-73g-olaf-ragnarok",
+        "ability": "Ragnarok",
+        "detail": "miễn CC đang hiệu lực"
+      },
+      "champions": [
+        "Warwick",
+        "Olaf"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/warwick",
+        "https://www.wildriftfire.com/guide/olaf"
+      ],
+      "question": "Suppression is distinct; verify each removal or immunity interaction before runtime admission.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "suppression_cleanse_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-warwick-field-crowdcontrol",
+        "ability": "Infinite Duress"
+      },
+      "b": {
+        "claim": "review-73g-morgana-black-shield",
+        "ability": "Black Shield",
+        "detail": "khiên trên đúng mục tiêu còn nguyên"
+      },
+      "champions": [
+        "Warwick",
+        "Morgana"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/warwick",
+        "https://www.wildriftfire.com/guide/morgana"
+      ],
+      "question": "Suppression is distinct; verify each removal or immunity interaction before runtime admission.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "channel_suppression",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-miss-fortune-field-teamfight",
+        "ability": "Bullet Time",
+        "detail": "cần duy trì channel trong góc an toàn"
+      },
+      "b": {
+        "claim": "review-73g-warwick-field-crowdcontrol",
+        "ability": "Infinite Duress"
+      },
+      "champions": [
+        "Miss Fortune",
+        "Warwick"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/miss-fortune",
+        "https://www.wildriftfire.com/guide/warwick"
+      ],
+      "question": "Check channel interruption or separation independently; no automatic equivalence.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "channel_suppression",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-miss-fortune-field-teamfight",
+        "ability": "Bullet Time",
+        "detail": "cần duy trì channel trong góc an toàn"
+      },
+      "b": {
+        "claim": "review-73g-norra-field-crowdcontrol",
+        "ability": "Journey to Nowhere"
+      },
+      "champions": [
+        "Miss Fortune",
+        "Norra"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/miss-fortune",
+        "https://www.wildriftfire.com/guide/norra"
+      ],
+      "question": "Check channel interruption or separation independently; no automatic equivalence.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "channel_suppression",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-miss-fortune-field-teamfight",
+        "ability": "Bullet Time",
+        "detail": "cần duy trì channel trong góc an toàn"
+      },
+      "b": {
+        "claim": "review-73g-mordekaiser-field-teamfight",
+        "ability": "Realm of Death"
+      },
+      "champions": [
+        "Miss Fortune",
+        "Mordekaiser"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/miss-fortune",
+        "https://www.wildriftfire.com/guide/mordekaiser"
+      ],
+      "question": "Check channel interruption or separation independently; no automatic equivalence.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "isolation_support",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-khazix-field-damage",
+        "ability": "Taste Their Fear"
+      },
+      "b": {
+        "claim": "review-73g-yuumi-field-mobility",
+        "ability": "You and Me"
+      },
+      "champions": [
+        "Kha'Zix",
+        "Yuumi"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/khazix",
+        "https://www.wildriftfire.com/guide/yuumi"
+      ],
+      "question": "Verify isolation eligibility of attached champions, decoys, summons and realm; no assumed classification.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "isolation_support",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-khazix-field-damage",
+        "ability": "Taste Their Fear"
+      },
+      "b": {
+        "claim": "review-73g-wukong-field-mobility",
+        "ability": "Warrior's Trickster"
+      },
+      "champions": [
+        "Kha'Zix",
+        "Wukong"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/khazix",
+        "https://www.wildriftfire.com/guide/wukong"
+      ],
+      "question": "Verify isolation eligibility of attached champions, decoys, summons and realm; no assumed classification.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "isolation_support",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-khazix-field-damage",
+        "ability": "Taste Their Fear"
+      },
+      "b": {
+        "claim": "review-73g-heimerdinger-field-macro",
+        "ability": "H-28G Evolution Turret"
+      },
+      "champions": [
+        "Kha'Zix",
+        "Heimerdinger"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/khazix",
+        "https://www.wildriftfire.com/guide/heimerdinger"
+      ],
+      "question": "Verify isolation eligibility of attached champions, decoys, summons and realm; no assumed classification.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "isolation_support",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-khazix-field-damage",
+        "ability": "Taste Their Fear"
+      },
+      "b": {
+        "claim": "review-73g-zyra-field-macro",
+        "ability": "Deadly Spines / Grasping Roots"
+      },
+      "champions": [
+        "Kha'Zix",
+        "Zyra"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/khazix",
+        "https://www.wildriftfire.com/guide/zyra"
+      ],
+      "question": "Verify isolation eligibility of attached champions, decoys, summons and realm; no assumed classification.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "isolation_support",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-khazix-field-damage",
+        "ability": "Taste Their Fear"
+      },
+      "b": {
+        "claim": "review-73g-mordekaiser-field-teamfight",
+        "ability": "Realm of Death"
+      },
+      "champions": [
+        "Kha'Zix",
+        "Mordekaiser"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/khazix",
+        "https://www.wildriftfire.com/guide/mordekaiser"
+      ],
+      "question": "Verify isolation eligibility of attached champions, decoys, summons and realm; no assumed classification.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-lucian-field-mobility",
+        "ability": "Lightslinger",
+        "detail": "đòn kép sau kỹ năng"
+      },
+      "b": {
+        "claim": "review-73g-jax-delivery",
+        "ability": "Counter Strike",
+        "detail": "né đòn đủ điều kiện"
+      },
+      "champions": [
+        "Lucian",
+        "Jax"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/lucian",
+        "https://www.wildriftfire.com/guide/jax"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-lucian-field-mobility",
+        "ability": "Lightslinger",
+        "detail": "đòn kép sau kỹ năng"
+      },
+      "b": {
+        "claim": "review-73g-shen-delivery",
+        "ability": "Spirit's Refuge",
+        "detail": "chặn đòn trong vùng"
+      },
+      "champions": [
+        "Lucian",
+        "Shen"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/lucian",
+        "https://www.wildriftfire.com/guide/shen"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-lucian-field-mobility",
+        "ability": "Lightslinger",
+        "detail": "đòn kép sau kỹ năng"
+      },
+      "b": {
+        "claim": "review-73g-nilah-field-durability",
+        "ability": "Jubilant Veil",
+        "detail": "né đòn đủ điều kiện, không phải đòn trụ"
+      },
+      "champions": [
+        "Lucian",
+        "Nilah"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/lucian",
+        "https://www.wildriftfire.com/guide/nilah"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-lucian-field-mobility",
+        "ability": "Lightslinger",
+        "detail": "đòn kép sau kỹ năng"
+      },
+      "b": {
+        "claim": "review-73g-teemo-field-damage",
+        "ability": "Blinding Dart",
+        "detail": "làm đòn đủ điều kiện bị mù"
+      },
+      "champions": [
+        "Lucian",
+        "Teemo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/lucian",
+        "https://www.wildriftfire.com/guide/teemo"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-riven-field-damage",
+        "ability": "Runic Blade",
+        "detail": "đòn đánh cường hóa"
+      },
+      "b": {
+        "claim": "review-73g-jax-delivery",
+        "ability": "Counter Strike",
+        "detail": "né đòn đủ điều kiện"
+      },
+      "champions": [
+        "Riven",
+        "Jax"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/riven",
+        "https://www.wildriftfire.com/guide/jax"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-riven-field-damage",
+        "ability": "Runic Blade",
+        "detail": "đòn đánh cường hóa"
+      },
+      "b": {
+        "claim": "review-73g-shen-delivery",
+        "ability": "Spirit's Refuge",
+        "detail": "chặn đòn trong vùng"
+      },
+      "champions": [
+        "Riven",
+        "Shen"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/riven",
+        "https://www.wildriftfire.com/guide/shen"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-riven-field-damage",
+        "ability": "Runic Blade",
+        "detail": "đòn đánh cường hóa"
+      },
+      "b": {
+        "claim": "review-73g-nilah-field-durability",
+        "ability": "Jubilant Veil",
+        "detail": "né đòn đủ điều kiện, không phải đòn trụ"
+      },
+      "champions": [
+        "Riven",
+        "Nilah"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/riven",
+        "https://www.wildriftfire.com/guide/nilah"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-riven-field-damage",
+        "ability": "Runic Blade",
+        "detail": "đòn đánh cường hóa"
+      },
+      "b": {
+        "claim": "review-73g-teemo-field-damage",
+        "ability": "Blinding Dart",
+        "detail": "làm đòn đủ điều kiện bị mù"
+      },
+      "champions": [
+        "Riven",
+        "Teemo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/riven",
+        "https://www.wildriftfire.com/guide/teemo"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-lee-sin-field-resource",
+        "ability": "Flurry",
+        "detail": "đòn đánh hồi năng lượng"
+      },
+      "b": {
+        "claim": "review-73g-jax-delivery",
+        "ability": "Counter Strike",
+        "detail": "né đòn đủ điều kiện"
+      },
+      "champions": [
+        "Lee Sin",
+        "Jax"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/lee-sin",
+        "https://www.wildriftfire.com/guide/jax"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-lee-sin-field-resource",
+        "ability": "Flurry",
+        "detail": "đòn đánh hồi năng lượng"
+      },
+      "b": {
+        "claim": "review-73g-shen-delivery",
+        "ability": "Spirit's Refuge",
+        "detail": "chặn đòn trong vùng"
+      },
+      "champions": [
+        "Lee Sin",
+        "Shen"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/lee-sin",
+        "https://www.wildriftfire.com/guide/shen"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-lee-sin-field-resource",
+        "ability": "Flurry",
+        "detail": "đòn đánh hồi năng lượng"
+      },
+      "b": {
+        "claim": "review-73g-nilah-field-durability",
+        "ability": "Jubilant Veil",
+        "detail": "né đòn đủ điều kiện, không phải đòn trụ"
+      },
+      "champions": [
+        "Lee Sin",
+        "Nilah"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/lee-sin",
+        "https://www.wildriftfire.com/guide/nilah"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-lee-sin-field-resource",
+        "ability": "Flurry",
+        "detail": "đòn đánh hồi năng lượng"
+      },
+      "b": {
+        "claim": "review-73g-teemo-field-damage",
+        "ability": "Blinding Dart",
+        "detail": "làm đòn đủ điều kiện bị mù"
+      },
+      "champions": [
+        "Lee Sin",
+        "Teemo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/lee-sin",
+        "https://www.wildriftfire.com/guide/teemo"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-ambessa-field-resource",
+        "ability": "Drakehound's Step",
+        "detail": "đòn đánh cường hóa hồi năng lượng"
+      },
+      "b": {
+        "claim": "review-73g-jax-delivery",
+        "ability": "Counter Strike",
+        "detail": "né đòn đủ điều kiện"
+      },
+      "champions": [
+        "Ambessa",
+        "Jax"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/ambessa",
+        "https://www.wildriftfire.com/guide/jax"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-ambessa-field-resource",
+        "ability": "Drakehound's Step",
+        "detail": "đòn đánh cường hóa hồi năng lượng"
+      },
+      "b": {
+        "claim": "review-73g-shen-delivery",
+        "ability": "Spirit's Refuge",
+        "detail": "chặn đòn trong vùng"
+      },
+      "champions": [
+        "Ambessa",
+        "Shen"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/ambessa",
+        "https://www.wildriftfire.com/guide/shen"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-ambessa-field-resource",
+        "ability": "Drakehound's Step",
+        "detail": "đòn đánh cường hóa hồi năng lượng"
+      },
+      "b": {
+        "claim": "review-73g-nilah-field-durability",
+        "ability": "Jubilant Veil",
+        "detail": "né đòn đủ điều kiện, không phải đòn trụ"
+      },
+      "champions": [
+        "Ambessa",
+        "Nilah"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/ambessa",
+        "https://www.wildriftfire.com/guide/nilah"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-ambessa-field-resource",
+        "ability": "Drakehound's Step",
+        "detail": "đòn đánh cường hóa hồi năng lượng"
+      },
+      "b": {
+        "claim": "review-73g-teemo-field-damage",
+        "ability": "Blinding Dart",
+        "detail": "làm đòn đủ điều kiện bị mù"
+      },
+      "champions": [
+        "Ambessa",
+        "Teemo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/ambessa",
+        "https://www.wildriftfire.com/guide/teemo"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-jhin-field-resource",
+        "ability": "Whisper",
+        "detail": "đạn và đòn cuối"
+      },
+      "b": {
+        "claim": "review-73g-jax-delivery",
+        "ability": "Counter Strike",
+        "detail": "né đòn đủ điều kiện"
+      },
+      "champions": [
+        "Jhin",
+        "Jax"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/jhin",
+        "https://www.wildriftfire.com/guide/jax"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-jhin-field-resource",
+        "ability": "Whisper",
+        "detail": "đạn và đòn cuối"
+      },
+      "b": {
+        "claim": "review-73g-shen-delivery",
+        "ability": "Spirit's Refuge",
+        "detail": "chặn đòn trong vùng"
+      },
+      "champions": [
+        "Jhin",
+        "Shen"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/jhin",
+        "https://www.wildriftfire.com/guide/shen"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-jhin-field-resource",
+        "ability": "Whisper",
+        "detail": "đạn và đòn cuối"
+      },
+      "b": {
+        "claim": "review-73g-nilah-field-durability",
+        "ability": "Jubilant Veil",
+        "detail": "né đòn đủ điều kiện, không phải đòn trụ"
+      },
+      "champions": [
+        "Jhin",
+        "Nilah"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/jhin",
+        "https://www.wildriftfire.com/guide/nilah"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-jhin-field-resource",
+        "ability": "Whisper",
+        "detail": "đạn và đòn cuối"
+      },
+      "b": {
+        "claim": "review-73g-teemo-field-damage",
+        "ability": "Blinding Dart",
+        "detail": "làm đòn đủ điều kiện bị mù"
+      },
+      "champions": [
+        "Jhin",
+        "Teemo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/jhin",
+        "https://www.wildriftfire.com/guide/teemo"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-graves-field-resource",
+        "ability": "New Destiny",
+        "detail": "đòn đánh và nhịp nạp"
+      },
+      "b": {
+        "claim": "review-73g-jax-delivery",
+        "ability": "Counter Strike",
+        "detail": "né đòn đủ điều kiện"
+      },
+      "champions": [
+        "Graves",
+        "Jax"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/graves",
+        "https://www.wildriftfire.com/guide/jax"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-graves-field-resource",
+        "ability": "New Destiny",
+        "detail": "đòn đánh và nhịp nạp"
+      },
+      "b": {
+        "claim": "review-73g-shen-delivery",
+        "ability": "Spirit's Refuge",
+        "detail": "chặn đòn trong vùng"
+      },
+      "champions": [
+        "Graves",
+        "Shen"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/graves",
+        "https://www.wildriftfire.com/guide/shen"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-graves-field-resource",
+        "ability": "New Destiny",
+        "detail": "đòn đánh và nhịp nạp"
+      },
+      "b": {
+        "claim": "review-73g-nilah-field-durability",
+        "ability": "Jubilant Veil",
+        "detail": "né đòn đủ điều kiện, không phải đòn trụ"
+      },
+      "champions": [
+        "Graves",
+        "Nilah"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/graves",
+        "https://www.wildriftfire.com/guide/nilah"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-graves-field-resource",
+        "ability": "New Destiny",
+        "detail": "đòn đánh và nhịp nạp"
+      },
+      "b": {
+        "claim": "review-73g-teemo-field-damage",
+        "ability": "Blinding Dart",
+        "detail": "làm đòn đủ điều kiện bị mù"
+      },
+      "champions": [
+        "Graves",
+        "Teemo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/graves",
+        "https://www.wildriftfire.com/guide/teemo"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-maokai-field-durability",
+        "ability": "Sap Magic",
+        "detail": "đòn đánh hồi phục"
+      },
+      "b": {
+        "claim": "review-73g-jax-delivery",
+        "ability": "Counter Strike",
+        "detail": "né đòn đủ điều kiện"
+      },
+      "champions": [
+        "Maokai",
+        "Jax"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/maokai",
+        "https://www.wildriftfire.com/guide/jax"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-maokai-field-durability",
+        "ability": "Sap Magic",
+        "detail": "đòn đánh hồi phục"
+      },
+      "b": {
+        "claim": "review-73g-shen-delivery",
+        "ability": "Spirit's Refuge",
+        "detail": "chặn đòn trong vùng"
+      },
+      "champions": [
+        "Maokai",
+        "Shen"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/maokai",
+        "https://www.wildriftfire.com/guide/shen"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-maokai-field-durability",
+        "ability": "Sap Magic",
+        "detail": "đòn đánh hồi phục"
+      },
+      "b": {
+        "claim": "review-73g-nilah-field-durability",
+        "ability": "Jubilant Veil",
+        "detail": "né đòn đủ điều kiện, không phải đòn trụ"
+      },
+      "champions": [
+        "Maokai",
+        "Nilah"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/maokai",
+        "https://www.wildriftfire.com/guide/nilah"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "attack_resource_denial",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-maokai-field-durability",
+        "ability": "Sap Magic",
+        "detail": "đòn đánh hồi phục"
+      },
+      "b": {
+        "claim": "review-73g-teemo-field-damage",
+        "ability": "Blinding Dart",
+        "detail": "làm đòn đủ điều kiện bị mù"
+      },
+      "champions": [
+        "Maokai",
+        "Teemo"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/maokai",
+        "https://www.wildriftfire.com/guide/teemo"
+      ],
+      "question": "Existing attack denial relation; investigate resource restoration, ammo or cooldown consequences separately; no assumed on-hit result.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "lethal_invulnerability",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-darius-field-teamfight",
+        "ability": "Noxian Guillotine",
+        "detail": "sát thương chuẩn và reset nếu kết liễu"
+      },
+      "b": {
+        "claim": "review-73g-mel-field-durability",
+        "ability": "Rebuttal"
+      },
+      "champions": [
+        "Darius",
+        "Mel"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/darius",
+        "https://www.wildriftfire.com/guide/mel"
+      ],
+      "question": "Verify invulnerability and temporary removal versus execute; distinguish targeting and death prevention.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "lethal_invulnerability",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-darius-field-teamfight",
+        "ability": "Noxian Guillotine",
+        "detail": "sát thương chuẩn và reset nếu kết liễu"
+      },
+      "b": {
+        "claim": "review-73g-norra-field-crowdcontrol",
+        "ability": "Journey to Nowhere"
+      },
+      "champions": [
+        "Darius",
+        "Norra"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/darius",
+        "https://www.wildriftfire.com/guide/norra"
+      ],
+      "question": "Verify invulnerability and temporary removal versus execute; distinguish targeting and death prevention.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "lethal_invulnerability",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-pyke-field-economy",
+        "ability": "Death from Below",
+        "detail": "execute nếu đủ ngưỡng"
+      },
+      "b": {
+        "claim": "review-73g-mel-field-durability",
+        "ability": "Rebuttal"
+      },
+      "champions": [
+        "Pyke",
+        "Mel"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/pyke",
+        "https://www.wildriftfire.com/guide/mel"
+      ],
+      "question": "Verify invulnerability and temporary removal versus execute; distinguish targeting and death prevention.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "lethal_invulnerability",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-pyke-field-economy",
+        "ability": "Death from Below",
+        "detail": "execute nếu đủ ngưỡng"
+      },
+      "b": {
+        "claim": "review-73g-norra-field-crowdcontrol",
+        "ability": "Journey to Nowhere"
+      },
+      "champions": [
+        "Pyke",
+        "Norra"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/pyke",
+        "https://www.wildriftfire.com/guide/norra"
+      ],
+      "question": "Verify invulnerability and temporary removal versus execute; distinguish targeting and death prevention.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "lethal_invulnerability",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-urgot-field-teamfight",
+        "ability": "Fear Beyond Death",
+        "detail": "execute nếu đạt ngưỡng và điều kiện dấu"
+      },
+      "b": {
+        "claim": "review-73g-mel-field-durability",
+        "ability": "Rebuttal"
+      },
+      "champions": [
+        "Urgot",
+        "Mel"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/urgot",
+        "https://www.wildriftfire.com/guide/mel"
+      ],
+      "question": "Verify invulnerability and temporary removal versus execute; distinguish targeting and death prevention.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "lethal_invulnerability",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-urgot-field-teamfight",
+        "ability": "Fear Beyond Death",
+        "detail": "execute nếu đạt ngưỡng và điều kiện dấu"
+      },
+      "b": {
+        "claim": "review-73g-norra-field-crowdcontrol",
+        "ability": "Journey to Nowhere"
+      },
+      "champions": [
+        "Urgot",
+        "Norra"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/urgot",
+        "https://www.wildriftfire.com/guide/norra"
+      ],
+      "question": "Verify invulnerability and temporary removal versus execute; distinguish targeting and death prevention.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "lethal_invulnerability",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-chogath-field-powercurve",
+        "ability": "Feast",
+        "detail": "sát thương chuẩn và stack nếu kết liễu"
+      },
+      "b": {
+        "claim": "review-73g-mel-field-durability",
+        "ability": "Rebuttal"
+      },
+      "champions": [
+        "Cho'Gath",
+        "Mel"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/chogath",
+        "https://www.wildriftfire.com/guide/mel"
+      ],
+      "question": "Verify invulnerability and temporary removal versus execute; distinguish targeting and death prevention.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "lethal_invulnerability",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-chogath-field-powercurve",
+        "ability": "Feast",
+        "detail": "sát thương chuẩn và stack nếu kết liễu"
+      },
+      "b": {
+        "claim": "review-73g-norra-field-crowdcontrol",
+        "ability": "Journey to Nowhere"
+      },
+      "champions": [
+        "Cho'Gath",
+        "Norra"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/chogath",
+        "https://www.wildriftfire.com/guide/norra"
+      ],
+      "question": "Verify invulnerability and temporary removal versus execute; distinguish targeting and death prevention.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "return_zone_extra",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-ekko-field-durability",
+        "ability": "Chronobreak"
+      },
+      "b": {
+        "claim": "review-73g-caitlyn-field-macro",
+        "ability": "Yordle Snap Trap",
+        "detail": "vị trí đặt và thời gian bẫy kích hoạt"
+      },
+      "champions": [
+        "Ekko",
+        "Caitlyn"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/ekko",
+        "https://www.wildriftfire.com/guide/caitlyn"
+      ],
+      "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "return_zone_extra",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-ekko-field-durability",
+        "ability": "Chronobreak"
+      },
+      "b": {
+        "claim": "review-73g-heimerdinger-field-macro",
+        "ability": "H-28G Evolution Turret",
+        "detail": "vùng trụ và đường kỹ năng nạp trụ"
+      },
+      "champions": [
+        "Ekko",
+        "Heimerdinger"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/ekko",
+        "https://www.wildriftfire.com/guide/heimerdinger"
+      ],
+      "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "return_zone_extra",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-ekko-field-durability",
+        "ability": "Chronobreak"
+      },
+      "b": {
+        "claim": "review-73g-zyra-field-macro",
+        "ability": "Deadly Spines / Grasping Roots",
+        "detail": "vùng cây khi tạo được"
+      },
+      "champions": [
+        "Ekko",
+        "Zyra"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/ekko",
+        "https://www.wildriftfire.com/guide/zyra"
+      ],
+      "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "return_zone_extra",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-ekko-field-durability",
+        "ability": "Chronobreak"
+      },
+      "b": {
+        "claim": "review-73g-soraka-field-crowdcontrol",
+        "ability": "Equinox",
+        "detail": "silence trong vùng và root nếu còn ở lúc kết thúc"
+      },
+      "champions": [
+        "Ekko",
+        "Soraka"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/ekko",
+        "https://www.wildriftfire.com/guide/soraka"
+      ],
+      "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "return_zone_extra",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-ekko-field-durability",
+        "ability": "Chronobreak"
+      },
+      "b": {
+        "claim": "review-73g-taliyah-field-crowdcontrol",
+        "ability": "Unraveled Earth",
+        "detail": "vùng đá, không tự suy ra đường trở về bị stun"
+      },
+      "champions": [
+        "Ekko",
+        "Taliyah"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/ekko",
+        "https://www.wildriftfire.com/guide/taliyah"
+      ],
+      "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "return_zone_extra",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-zed-field-mobility",
+        "ability": "Living Shadow / Death Mark"
+      },
+      "b": {
+        "claim": "review-73g-caitlyn-field-macro",
+        "ability": "Yordle Snap Trap",
+        "detail": "vị trí đặt và thời gian bẫy kích hoạt"
+      },
+      "champions": [
+        "Zed",
+        "Caitlyn"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/zed",
+        "https://www.wildriftfire.com/guide/caitlyn"
+      ],
+      "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "return_zone_extra",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-zed-field-mobility",
+        "ability": "Living Shadow / Death Mark"
+      },
+      "b": {
+        "claim": "review-73g-heimerdinger-field-macro",
+        "ability": "H-28G Evolution Turret",
+        "detail": "vùng trụ và đường kỹ năng nạp trụ"
+      },
+      "champions": [
+        "Zed",
+        "Heimerdinger"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/zed",
+        "https://www.wildriftfire.com/guide/heimerdinger"
+      ],
+      "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "return_zone_extra",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-zed-field-mobility",
+        "ability": "Living Shadow / Death Mark"
+      },
+      "b": {
+        "claim": "review-73g-zyra-field-macro",
+        "ability": "Deadly Spines / Grasping Roots",
+        "detail": "vùng cây khi tạo được"
+      },
+      "champions": [
+        "Zed",
+        "Zyra"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/zed",
+        "https://www.wildriftfire.com/guide/zyra"
+      ],
+      "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "return_zone_extra",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-zed-field-mobility",
+        "ability": "Living Shadow / Death Mark"
+      },
+      "b": {
+        "claim": "review-73g-soraka-field-crowdcontrol",
+        "ability": "Equinox",
+        "detail": "silence trong vùng và root nếu còn ở lúc kết thúc"
+      },
+      "champions": [
+        "Zed",
+        "Soraka"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/zed",
+        "https://www.wildriftfire.com/guide/soraka"
+      ],
+      "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "return_zone_extra",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-zed-field-mobility",
+        "ability": "Living Shadow / Death Mark"
+      },
+      "b": {
+        "claim": "review-73g-taliyah-field-crowdcontrol",
+        "ability": "Unraveled Earth",
+        "detail": "vùng đá, không tự suy ra đường trở về bị stun"
+      },
+      "champions": [
+        "Zed",
+        "Taliyah"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/zed",
+        "https://www.wildriftfire.com/guide/taliyah"
+      ],
+      "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "return_zone_extra",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-norra-field-crowdcontrol",
+        "ability": "Journey to Nowhere"
+      },
+      "b": {
+        "claim": "review-73g-caitlyn-field-macro",
+        "ability": "Yordle Snap Trap",
+        "detail": "vị trí đặt và thời gian bẫy kích hoạt"
+      },
+      "champions": [
+        "Norra",
+        "Caitlyn"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/norra",
+        "https://www.wildriftfire.com/guide/caitlyn"
+      ],
+      "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "return_zone_extra",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-norra-field-crowdcontrol",
+        "ability": "Journey to Nowhere"
+      },
+      "b": {
+        "claim": "review-73g-heimerdinger-field-macro",
+        "ability": "H-28G Evolution Turret",
+        "detail": "vùng trụ và đường kỹ năng nạp trụ"
+      },
+      "champions": [
+        "Norra",
+        "Heimerdinger"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/norra",
+        "https://www.wildriftfire.com/guide/heimerdinger"
+      ],
+      "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "return_zone_extra",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-norra-field-crowdcontrol",
+        "ability": "Journey to Nowhere"
+      },
+      "b": {
+        "claim": "review-73g-zyra-field-macro",
+        "ability": "Deadly Spines / Grasping Roots",
+        "detail": "vùng cây khi tạo được"
+      },
+      "champions": [
+        "Norra",
+        "Zyra"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/norra",
+        "https://www.wildriftfire.com/guide/zyra"
+      ],
+      "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "return_zone_extra",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-norra-field-crowdcontrol",
+        "ability": "Journey to Nowhere"
+      },
+      "b": {
+        "claim": "review-73g-soraka-field-crowdcontrol",
+        "ability": "Equinox",
+        "detail": "silence trong vùng và root nếu còn ở lúc kết thúc"
+      },
+      "champions": [
+        "Norra",
+        "Soraka"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/norra",
+        "https://www.wildriftfire.com/guide/soraka"
+      ],
+      "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "return_zone_extra",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-norra-field-crowdcontrol",
+        "ability": "Journey to Nowhere"
+      },
+      "b": {
+        "claim": "review-73g-taliyah-field-crowdcontrol",
+        "ability": "Unraveled Earth",
+        "detail": "vùng đá, không tự suy ra đường trở về bị stun"
+      },
+      "champions": [
+        "Norra",
+        "Taliyah"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/norra",
+        "https://www.wildriftfire.com/guide/taliyah"
+      ],
+      "question": "Check actual return location, timing and zone eligibility; Zed swap is optional, not forced.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-fiora-field-damage",
+        "ability": "Duelist's Dance"
+      },
+      "b": {
+        "claim": "review-73g-sett-survival",
+        "ability": "Haymaker"
+      },
+      "champions": [
+        "Fiora",
+        "Sett"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/fiora",
+        "https://www.wildriftfire.com/guide/sett"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-fiora-field-damage",
+        "ability": "Duelist's Dance"
+      },
+      "b": {
+        "claim": "review-73g-blitzcrank-field-durability",
+        "ability": "Mana Barrier"
+      },
+      "champions": [
+        "Fiora",
+        "Blitzcrank"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/fiora",
+        "https://www.wildriftfire.com/guide/blitzcrank"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-fiora-field-damage",
+        "ability": "Duelist's Dance"
+      },
+      "b": {
+        "claim": "review-73g-sion-field-powercurve",
+        "ability": "Soul Furnace"
+      },
+      "champions": [
+        "Fiora",
+        "Sion"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/fiora",
+        "https://www.wildriftfire.com/guide/sion"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-fiora-field-damage",
+        "ability": "Duelist's Dance"
+      },
+      "b": {
+        "claim": "review-73g-hwei-field-durability",
+        "ability": "Pool of Reflection"
+      },
+      "champions": [
+        "Fiora",
+        "Hwei"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/fiora",
+        "https://www.wildriftfire.com/guide/hwei"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-velkoz-field-damage",
+        "ability": "Organic Deconstruction"
+      },
+      "b": {
+        "claim": "review-73g-sett-survival",
+        "ability": "Haymaker"
+      },
+      "champions": [
+        "Vel'Koz",
+        "Sett"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/velkoz",
+        "https://www.wildriftfire.com/guide/sett"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-velkoz-field-damage",
+        "ability": "Organic Deconstruction"
+      },
+      "b": {
+        "claim": "review-73g-blitzcrank-field-durability",
+        "ability": "Mana Barrier"
+      },
+      "champions": [
+        "Vel'Koz",
+        "Blitzcrank"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/velkoz",
+        "https://www.wildriftfire.com/guide/blitzcrank"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-velkoz-field-damage",
+        "ability": "Organic Deconstruction"
+      },
+      "b": {
+        "claim": "review-73g-sion-field-powercurve",
+        "ability": "Soul Furnace"
+      },
+      "champions": [
+        "Vel'Koz",
+        "Sion"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/velkoz",
+        "https://www.wildriftfire.com/guide/sion"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-velkoz-field-damage",
+        "ability": "Organic Deconstruction"
+      },
+      "b": {
+        "claim": "review-73g-hwei-field-durability",
+        "ability": "Pool of Reflection"
+      },
+      "champions": [
+        "Vel'Koz",
+        "Hwei"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/velkoz",
+        "https://www.wildriftfire.com/guide/hwei"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-darius-field-teamfight",
+        "ability": "Noxian Guillotine",
+        "detail": "sát thương chuẩn và reset nếu kết liễu"
+      },
+      "b": {
+        "claim": "review-73g-sett-survival",
+        "ability": "Haymaker"
+      },
+      "champions": [
+        "Darius",
+        "Sett"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/darius",
+        "https://www.wildriftfire.com/guide/sett"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-darius-field-teamfight",
+        "ability": "Noxian Guillotine",
+        "detail": "sát thương chuẩn và reset nếu kết liễu"
+      },
+      "b": {
+        "claim": "review-73g-blitzcrank-field-durability",
+        "ability": "Mana Barrier"
+      },
+      "champions": [
+        "Darius",
+        "Blitzcrank"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/darius",
+        "https://www.wildriftfire.com/guide/blitzcrank"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-darius-field-teamfight",
+        "ability": "Noxian Guillotine",
+        "detail": "sát thương chuẩn và reset nếu kết liễu"
+      },
+      "b": {
+        "claim": "review-73g-sion-field-powercurve",
+        "ability": "Soul Furnace"
+      },
+      "champions": [
+        "Darius",
+        "Sion"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/darius",
+        "https://www.wildriftfire.com/guide/sion"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-darius-field-teamfight",
+        "ability": "Noxian Guillotine",
+        "detail": "sát thương chuẩn và reset nếu kết liễu"
+      },
+      "b": {
+        "claim": "review-73g-hwei-field-durability",
+        "ability": "Pool of Reflection"
+      },
+      "champions": [
+        "Darius",
+        "Hwei"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/darius",
+        "https://www.wildriftfire.com/guide/hwei"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-pyke-field-economy",
+        "ability": "Death from Below",
+        "detail": "execute nếu đủ ngưỡng"
+      },
+      "b": {
+        "claim": "review-73g-sett-survival",
+        "ability": "Haymaker"
+      },
+      "champions": [
+        "Pyke",
+        "Sett"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/pyke",
+        "https://www.wildriftfire.com/guide/sett"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-pyke-field-economy",
+        "ability": "Death from Below",
+        "detail": "execute nếu đủ ngưỡng"
+      },
+      "b": {
+        "claim": "review-73g-blitzcrank-field-durability",
+        "ability": "Mana Barrier"
+      },
+      "champions": [
+        "Pyke",
+        "Blitzcrank"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/pyke",
+        "https://www.wildriftfire.com/guide/blitzcrank"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-pyke-field-economy",
+        "ability": "Death from Below",
+        "detail": "execute nếu đủ ngưỡng"
+      },
+      "b": {
+        "claim": "review-73g-sion-field-powercurve",
+        "ability": "Soul Furnace"
+      },
+      "champions": [
+        "Pyke",
+        "Sion"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/pyke",
+        "https://www.wildriftfire.com/guide/sion"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-pyke-field-economy",
+        "ability": "Death from Below",
+        "detail": "execute nếu đủ ngưỡng"
+      },
+      "b": {
+        "claim": "review-73g-hwei-field-durability",
+        "ability": "Pool of Reflection"
+      },
+      "champions": [
+        "Pyke",
+        "Hwei"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/pyke",
+        "https://www.wildriftfire.com/guide/hwei"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-urgot-field-teamfight",
+        "ability": "Fear Beyond Death",
+        "detail": "execute nếu đạt ngưỡng và điều kiện dấu"
+      },
+      "b": {
+        "claim": "review-73g-sett-survival",
+        "ability": "Haymaker"
+      },
+      "champions": [
+        "Urgot",
+        "Sett"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/urgot",
+        "https://www.wildriftfire.com/guide/sett"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-urgot-field-teamfight",
+        "ability": "Fear Beyond Death",
+        "detail": "execute nếu đạt ngưỡng và điều kiện dấu"
+      },
+      "b": {
+        "claim": "review-73g-blitzcrank-field-durability",
+        "ability": "Mana Barrier"
+      },
+      "champions": [
+        "Urgot",
+        "Blitzcrank"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/urgot",
+        "https://www.wildriftfire.com/guide/blitzcrank"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-urgot-field-teamfight",
+        "ability": "Fear Beyond Death",
+        "detail": "execute nếu đạt ngưỡng và điều kiện dấu"
+      },
+      "b": {
+        "claim": "review-73g-sion-field-powercurve",
+        "ability": "Soul Furnace"
+      },
+      "champions": [
+        "Urgot",
+        "Sion"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/urgot",
+        "https://www.wildriftfire.com/guide/sion"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-urgot-field-teamfight",
+        "ability": "Fear Beyond Death",
+        "detail": "execute nếu đạt ngưỡng và điều kiện dấu"
+      },
+      "b": {
+        "claim": "review-73g-hwei-field-durability",
+        "ability": "Pool of Reflection"
+      },
+      "champions": [
+        "Urgot",
+        "Hwei"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/urgot",
+        "https://www.wildriftfire.com/guide/hwei"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-chogath-field-powercurve",
+        "ability": "Feast",
+        "detail": "sát thương chuẩn và stack nếu kết liễu"
+      },
+      "b": {
+        "claim": "review-73g-sett-survival",
+        "ability": "Haymaker"
+      },
+      "champions": [
+        "Cho'Gath",
+        "Sett"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/chogath",
+        "https://www.wildriftfire.com/guide/sett"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-chogath-field-powercurve",
+        "ability": "Feast",
+        "detail": "sát thương chuẩn và stack nếu kết liễu"
+      },
+      "b": {
+        "claim": "review-73g-blitzcrank-field-durability",
+        "ability": "Mana Barrier"
+      },
+      "champions": [
+        "Cho'Gath",
+        "Blitzcrank"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/chogath",
+        "https://www.wildriftfire.com/guide/blitzcrank"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-chogath-field-powercurve",
+        "ability": "Feast",
+        "detail": "sát thương chuẩn và stack nếu kết liễu"
+      },
+      "b": {
+        "claim": "review-73g-sion-field-powercurve",
+        "ability": "Soul Furnace"
+      },
+      "champions": [
+        "Cho'Gath",
+        "Sion"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/chogath",
+        "https://www.wildriftfire.com/guide/sion"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    },
+    {
+      "family": "shield_damage_review",
+      "side": "enemy",
+      "a": {
+        "claim": "review-73g-chogath-field-powercurve",
+        "ability": "Feast",
+        "detail": "sát thương chuẩn và stack nếu kết liễu"
+      },
+      "b": {
+        "claim": "review-73g-hwei-field-durability",
+        "ability": "Pool of Reflection"
+      },
+      "champions": [
+        "Cho'Gath",
+        "Hwei"
+      ],
+      "sourceUrls": [
+        "https://www.wildriftfire.com/guide/chogath",
+        "https://www.wildriftfire.com/guide/hwei"
+      ],
+      "question": "Verify damage versus shields and execute thresholds independently; no blanket true damage bypass.",
+      "status": "REVIEW_REQUIRED",
+      "runtime": false
+    }
+  ]
+}
