@@ -141,7 +141,7 @@
     ],
     "damage_over_time": [
       "periodic_damage",
-      "gap"
+      "partial"
     ],
     "attack_range_buff": [
       "stat_buff",

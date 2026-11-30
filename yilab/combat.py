@@ -684,6 +684,14 @@ class Combat:
         t.timed_shields.append(s)
 
     @atomic
+    def periodic_hit(self,target,packet,name):
+        self._alive()
+        self._target(target)
+        if not isinstance(packet,Damage) or not isinstance(name,str) or not name:
+            raise ValueError("periodic packet")
+        self._damage(self.yi.now,target,packet,name,source_kind="periodic_scenario")
+
+    @atomic
     def grant_spell_shield(self,target,duration):
         t=self.self_target if target is None else self._target(target)
         if t is None or t.hp<=0 or type(duration) is not int or duration<=0 or t.spell_shield_until>self.yi.now:

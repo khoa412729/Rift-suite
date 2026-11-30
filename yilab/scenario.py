@@ -85,6 +85,9 @@ def _apply(t,a):
         keys(args,("name","kind","amount","duration")); t.grant_buff(**args)
     elif op=="ally_heal":
         keys(args,("amount",),("overheal_ratio","shield_name","shield_duration","shield_cap")); t.ally_heal(**args)
+    elif op=="periodic_damage":
+        keys(args,("name","target","packet","interval","ticks"))
+        args=dict(args); args["packet"]=construct(Damage,args["packet"]); t.periodic_damage(**args)
     elif op=="periodic_heal":
         keys(args,("name","amount","interval","ticks")); t.periodic_heal(**args)
     elif op=="cleanse":
