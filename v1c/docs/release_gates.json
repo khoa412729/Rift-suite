@@ -127,5 +127,24 @@
     "Complete shared decision intelligence across Draft, Build and Game Plan",
     "Independent benchmark fixtures, exception review and calibration where supported",
     "Resolve retained historical regression failures and test native devices/file-origin"
-  ]
+  ],
+  "decisionQualityAudit": {
+    "fixtureCommit": "39236aaf7bc17af9ba2b3982d867c2a7939babfe",
+    "fixtureSha256": "acf6e6b69f91e43b9fd1ffc17babe38066dfad130015512f6ae6c37e40538aae",
+    "firstRun": 46365037733,
+    "firstArtifactId": 15351284691,
+    "baseline": {
+      "PASS": 22,
+      "NA": 2
+    },
+    "candidate": {
+      "PASS": 23,
+      "FAIL": 1
+    },
+    "status": "NOT_MET",
+    "failedCases": [
+      "M07"
+    ],
+    "note": "First audit result preserved. Bounded control classification repair pending fresh verification; no empirical efficacy or release acceptance."
+  }
 }

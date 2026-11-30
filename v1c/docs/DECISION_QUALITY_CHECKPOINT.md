@@ -1,3 +1,14 @@
 # Checkpoint 13 — Independent editorial decision quality audit
 
 Base 254f725379745529088d9e362d2a396a8221579d (CI 46362070408 PASS). Before executing, freeze 24 qualitative case hypotheses in qa/decision_quality_cases.json; criteria authored from champion mechanics and strategic intent, not measured outputs. This is independent of the production formulas, NOT independent human or match-outcome validation. Compare v1b and current artifact on both sides, 0/30 meta weight for rank tests, equal comfort, legal candidate sets, full raw score decomposition retained. Relative specialist gain rather than compulsory top rank. Plan cases use explicit expected actions/archetypes/absence and v1c-only criteria are not scored on v1b. Failures reported in full, invalid fixtures distinguishable. Report mode intentionally does not fail software CI on semantic findings; release gate remains open and --enforce exists for quality acceptance. No product changes. No new rank weights or balance claims. All existing tests retained. No release.
+
+## First audit — observed before repair
+
+- Frozen fixture commit 39236aaf7bc17af9ba2b3982d867c2a7939babfe; fixture SHA-256 acf6e6b69f91e43b9fd1ffc17babe38066dfad130015512f6ae6c37e40538aae.
+- Actions 46365037733 completed successfully as a software/report run; qualityStatus NOT_MET, baseline v1b 22 PASS + 2 NA, v1c 23 PASS + 1 FAIL, zero INVALID. Artifact 15351284691 retains full report and exact input hashes. Product hash cc924245eb06889ab64d585acf735adc15c2784dea6a1a5bc78aa47a44c4882f.
+- M07 failed on both teams: the Veigar/Lulu multi-lock warning existed in pressure; it was not missing, but not explicitly classified under control. Delivery (Jax) and finish (Kindred) priorities were present. No evidence of wrong score or empirical win rate.
+- The original 22 comparable cases pass in both versions; the two new-only hypotheses yielded one pass, one fail. Poppy/Rakan and Jax/Yi relative specialist gains pass, but neither specialist outranks Garen in those selected partial contexts. This is not proof that either should be ranked first; do not fabricate calibration.
+
+## Bounded repair — awaiting verification
+
+Classify inherited explicit multi-lock rows as control rather than generic pressure, retaining original text and absence of reviewed source. Distinguish inherited vs reviewed control in editorial priority; a general multi-lock signal must not displace both named direct denial and lethal windows. Group priority is the maximum of constituent row priorities, independent of iteration order. Generic poke/dive pressure remains separate. Original 24 quality cases unchanged. Added named regression and mixed provenance/order controls to synthesis QA. No changes to ranking, builds, research claims or protected foundation. No release; broader quality/legacy/empirical/native gates remain open.

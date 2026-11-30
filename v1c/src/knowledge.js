@@ -173,12 +173,15 @@ const INTELLIGENCE1C = (()=>{
    if(w.family==='delivery')return !own&&['attack_denial','projectile_denial'].includes(w.relation)?'delivery':'response';
    if(w.family==='access')return !own&&w.relation==='conditional_dash'?'access':'response';
    if(w.claimId&&!w.family)return own?'response':'control';
+   // Name the inherited multi-lock condition without promoting it to reviewed evidence.
+   if(['1c-lock-chain','nautilus-ahri','nautilus-rammus'].includes(w.id))return 'control';
    return 'pressure';
   };
-  const priority=g=>({finish:90,delivery:kind==='reset'||kind==='dps'?95:76,access:kind==='burst'||kind==='follow'?94:82,target:85,control:kind==='reset'||kind==='burst'?93:80,response:kind==='peel'||kind==='front'?92:64,durability:60,progression:45,pressure:70}[g]);
+  const priority=(g,w)=>({finish:90,delivery:kind==='reset'||kind==='dps'?95:76,access:kind==='burst'||kind==='follow'?94:82,target:85,control:w.inputLevel==='E3'?(kind==='reset'||kind==='burst'?93:80):(kind==='reset'||kind==='burst'?84:74),response:kind==='peel'||kind==='front'?92:64,durability:60,progression:45,pressure:70}[g]);
   for(const w of [...combat,...power]){
    if(!w?.id||seen.has(w.id)||!w.names?.length||!w.names.every(known))continue;
-   seen.add(w.id);const g=classify(w),entry=groups.get(g)||{id:g,label:synthesisLabels[g][0],action:synthesisLabels[g][1],priority:priority(g),names:[],checks:[],sources:[]};
+   seen.add(w.id);const g=classify(w),entry=groups.get(g)||{id:g,label:synthesisLabels[g][0],action:synthesisLabels[g][1],priority:priority(g,w),names:[],checks:[],sources:[]};
+   entry.priority=Math.max(entry.priority,priority(g,w));
    const claim=claimById.get(w.claimId),abilities=(w.claimIds||[w.claimId]).map(id=>claimById.get(id)).filter(Boolean).map(x=>x.activation?.ability||({self_cc_immunity:'Ragnarok',self_spell_shield:'Spell Shield',magic_shield_cc_immunity:'Black Shield'}[x.activation?.kind])||x.champion);
    const sourceIds=w.claimIds||[w.claimId].filter(Boolean);
    const subject=w.side==='ally'?'Đồng minh ':w.side==='own'||claim?.champion===n?'Bản thân / tương tác ': '';
