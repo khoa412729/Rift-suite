@@ -17,7 +17,7 @@
     {
       "id": "architecture",
       "status": "PARTIAL",
-      "evidence": "Three superseded functions consolidated; 33/33 behavioral parity on artifact 58ec0ed2a443b16e4a178e3c0d023c8a8581c78ecf188cef77de425e56aaee98, Actions run 46340880288. Remaining override/dependency audit open."
+      "evidence": "Previous 33-case parity verified; three superseded Draft definitions and three reassignment wrappers consolidated in candidate, new exact parity CI pending. Remaining legacy wrappers/dependencies not yet certified."
     },
     {
       "id": "roster-audit",
@@ -42,7 +42,7 @@
     {
       "id": "build-legality",
       "status": "PASS",
-      "evidence": "456 supported role-mode scenarios, 3192 role-mode assertions and sampled stress passed in run 46342113010. 715 all-role coverage remains historical until rerun."
+      "evidence": "715 all-role scenarios and 456 supported role-mode scenarios plus sampled stress passed in run 46342469615 on preceding verified artifact."
     },
     {
       "id": "uncertainty",
@@ -52,7 +52,7 @@
     {
       "id": "regression",
       "status": "PARTIAL",
-      "evidence": "Historical 12/16 unchanged suites and three retained failures plus version harness pass remain distinct. Current expanded CI passed run 46342113010. Version-aware all-role and ranking A/B reruns added to next CI; results not yet claimed."
+      "evidence": "Latest verified run 46342469615: 715 all-role scenarios, 195 ranking contexts, 25953 ranking assertions, no ranking differences vs v1b. Historical QA112/115/116 failures retained until their distinct contracts are reconciled."
     },
     {
       "id": "stress",
@@ -72,10 +72,10 @@
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "6bb57127bbd08dac7e8772f8a04beb95158bcc89",
+    "commit": "104cf5df7931a2c30a2138e0cb6fa110510a9d71",
     "artifactSha256": "37356baa2fcd26b1c90875852c53d529f613d6f0b02a1afe551e959779a06ae8",
-    "actionsRun": 46342113010,
-    "actionsArtifactId": 15342796082,
+    "actionsRun": 46342469615,
+    "actionsArtifactId": 15342881094,
     "ciStatus": "PASS",
     "verified": {
       "boundaryControls": 9,
@@ -89,7 +89,15 @@
       "roleModeAssertions": 3192,
       "stressSeeds": 5,
       "stressAssertions": 49457,
-      "stressFailures": 0
+      "stressFailures": 0,
+      "allRoleScenarios": 715,
+      "allRoleAssertions": 7167,
+      "allRoleUiChecks": 59,
+      "rankingContexts": 195,
+      "rankingAssertions": 25953,
+      "rankingRows": 8586,
+      "rankingDiffContexts": 0,
+      "rankingChangedTop1": 0
     },
     "scope": "Current artifact tested in Chromium CI. This is not native execution, independent strategic outcome validation or release acceptance. Stress diagnostics are retained; zero assertion failures does not mean zero strategic caveats."
   },
