@@ -26,7 +26,7 @@ class AllyBuffTest(unittest.TestCase):
         self.assertEqual(extract(r,"windup_ms"),200)
     def test_buff_stack_and_cap(self):
         r=run([buff(0,"as1","attack_speed",1,500),buff(0,"as2","attack_speed",1,1000)])
-        self.assertEqual(r["effective_attack_speed"],2.5)
+        self.assertEqual(r["effective_attack_speed"],3.0)
         self.assertEqual(len(r["ally_buffs"]),2)
     def test_amplification_at_impact(self):
         r=run([buff(0,"amp","damage_amp",.2,1500),buff(0,"amp2","damage_amp",.3,1500),a(0,"cast",slot="Q",marks={"a":4}),a(1000,"advance")])

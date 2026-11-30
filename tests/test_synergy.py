@@ -49,7 +49,7 @@ class SynergyTest(unittest.TestCase):
         with self.assertRaises(ValueError):s.apply(shred(100,"bad","armor",500,0,1.1))
         self.assertEqual(s.snapshot(),before)
     def test_rollback_on_ally_packet_overflow(self):
-        s=SimulationSession(cfg());s.apply(a(0,"ally_hit",name="bad",packet={"physical":1e308,"true":1e308},duration=1000))
+        s=SimulationSession(cfg());s.apply(a(0,"ally_hit",name="bad",packet={"physical":1e308,"magic":1e308,"true":1e308},duration=1000))
         s.apply(a(0,"attack",target="a"));before=s.snapshot()
         with self.assertRaises(ValueError):s.apply(a(300,"advance"))
         self.assertEqual(s.snapshot(),before)

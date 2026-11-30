@@ -123,6 +123,41 @@
       "id": "m23_wr_morgana",
       "url": "https://wiki.leagueoflegends.com/en-us/WR%3AMorgana",
       "scope": "secondary Wild Rift champion page, patch unconfirmed"
+    },
+    {
+      "id": "m24_nami",
+      "url": "https://www.wildriftfire.com/guide/nami",
+      "scope": "secondary 7.3g label"
+    },
+    {
+      "id": "m24_nunu",
+      "url": "https://www.wildriftfire.com/guide/nunu-amp-willump",
+      "scope": "secondary 7.3g label"
+    },
+    {
+      "id": "m24_jarvan",
+      "url": "https://liquipedia.net/wildrift/Jarvan_IV",
+      "scope": "secondary page, patch unconfirmed"
+    },
+    {
+      "id": "m24_milio",
+      "url": "https://www.wildriftfire.com/guide/milio",
+      "scope": "secondary 7.3g label"
+    },
+    {
+      "id": "m24_soraka",
+      "url": "https://www.wr-meta.com/37-soraka.html",
+      "scope": "secondary 7.3g label"
+    },
+    {
+      "id": "m24_corki",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "scope": "official patch 7.3"
+    },
+    {
+      "id": "m24_rakan",
+      "url": "https://liquipedia.net/wildrift/Rakan",
+      "scope": "secondary page, patch unconfirmed"
     }
   ],
   "seeds": [
@@ -350,6 +385,219 @@
           "P": "Does Pix follow both Double Strike hits?",
           "W": "Does the shield absorb damage before or after Meditate reduction?",
           "E": "What is the ordering of Pix damage and Wuju Style?"
+        }
+      }
+    },
+    {
+      "champion": "Nami",
+      "slot": "E",
+      "tags": [
+        "ally_hit",
+        "limited_charges"
+      ],
+      "sources": [
+        "m24_nami"
+      ],
+      "claim": "Source describes three empowered attacks within a time window.",
+      "questions": {
+        "ally": {
+          "P": "Does Double Strike consume one or two charges?",
+          "Q": "Can Alpha Strike consume an empowered attack?",
+          "E": "What is the packet order with Wuju Style?"
+        }
+      }
+    },
+    {
+      "champion": "Nami",
+      "slot": "P",
+      "tags": [
+        "movement_speed_buff"
+      ],
+      "sources": [
+        "m24_nami"
+      ],
+      "claim": "Abilities touching allies grant movement speed.",
+      "questions": {
+        "ally": {
+          "R": "How does the movement bonus stack with Highlander?"
+        }
+      }
+    },
+    {
+      "champion": "Nunu & Willump",
+      "slot": "P",
+      "tags": [
+        "attack_speed_buff",
+        "conditional_ally_selection"
+      ],
+      "sources": [
+        "m24_nunu"
+      ],
+      "claim": "A nearby ally selected by attack speed shares a bonus.",
+      "questions": {
+        "ally": {
+          "P": "Which attack speed value determines the selected ally?",
+          "R": "Does Highlander change ally selection or buff magnitude?"
+        }
+      }
+    },
+    {
+      "champion": "Jarvan IV",
+      "slot": "E",
+      "tags": [
+        "attack_speed_buff",
+        "zone"
+      ],
+      "sources": [
+        "m24_jarvan"
+      ],
+      "claim": "The flag shares attack-speed benefit with nearby allies.",
+      "questions": {
+        "ally": {
+          "P": "When does the shared attack speed expire as Yi exits the area?",
+          "R": "How does the flag stack with Highlander and the cap?"
+        }
+      }
+    },
+    {
+      "champion": "Jarvan IV",
+      "slot": "Q",
+      "tags": [
+        "armor_reduction"
+      ],
+      "sources": [
+        "m24_jarvan"
+      ],
+      "claim": "Dragon Strike applies armor reduction.",
+      "questions": {
+        "ally": {
+          "P": "How does reduced armor change both physical strikes?",
+          "E": "Does the armor reduction leave Wuju Style true damage unchanged?"
+        }
+      }
+    },
+    {
+      "champion": "Milio",
+      "slot": "P",
+      "tags": [
+        "ally_hit",
+        "limited_charges",
+        "damage_over_time"
+      ],
+      "sources": [
+        "m24_milio"
+      ],
+      "claim": "Ability contact empowers the ally's next attack with damage and a burn.",
+      "questions": {
+        "ally": {
+          "P": "Does Double Strike consume the effect once or twice?",
+          "Q": "Can Alpha Strike trigger the empowered attack?"
+        }
+      }
+    },
+    {
+      "champion": "Milio",
+      "slot": "W",
+      "tags": [
+        "attack_range_buff",
+        "ally_heal"
+      ],
+      "sources": [
+        "m24_milio"
+      ],
+      "claim": "The campfire tether increases range and heals over time.",
+      "questions": {
+        "ally": {
+          "P": "How does increased range affect the second strike retarget eligibility?",
+          "W": "How do campfire ticks combine with Meditate?"
+        }
+      }
+    },
+    {
+      "champion": "Milio",
+      "slot": "R",
+      "tags": [
+        "ally_cleanse",
+        "ally_heal",
+        "tenacity"
+      ],
+      "sources": [
+        "m24_milio"
+      ],
+      "claim": "The ultimate removes selected controls, heals and grants tenacity; airborne effects excluded.",
+      "questions": {
+        "ally": {
+          "W": "Can cleansing allow a new Meditate after interruption?",
+          "R": "How do tenacity and Highlander interact?"
+        }
+      }
+    },
+    {
+      "champion": "Soraka",
+      "slot": "W",
+      "tags": [
+        "ally_heal",
+        "overheal_shield"
+      ],
+      "sources": [
+        "m24_soraka"
+      ],
+      "claim": "Source describes healing an ally and converting excess healing into a shield.",
+      "questions": {
+        "ally": {
+          "W": "How does healing and excess shield interact with Meditate ticks?",
+          "R": "How does the extra shield affect survival during Highlander?"
+        }
+      }
+    },
+    {
+      "champion": "Corki",
+      "slot": "E",
+      "tags": [
+        "armor_reduction",
+        "magic_resistance_reduction"
+      ],
+      "sources": [
+        "m24_corki"
+      ],
+      "claim": "Official 7.3 changed the armor and magic resistance reduction values.",
+      "questions": {
+        "ally": {
+          "P": "What is the effect of successive reduction stacks on physical hits?",
+          "E": "Does the resistance debuff affect Wuju Style or only other damage?"
+        }
+      }
+    },
+    {
+      "champion": "Rakan",
+      "slot": "Q",
+      "tags": [
+        "ally_heal"
+      ],
+      "sources": [
+        "m24_rakan"
+      ],
+      "claim": "A qualifying feather hit enables nearby allied healing.",
+      "questions": {
+        "ally": {
+          "W": "How does delayed allied healing combine with W ticks?"
+        }
+      }
+    },
+    {
+      "champion": "Rakan",
+      "slot": "E",
+      "tags": [
+        "ally_shield"
+      ],
+      "sources": [
+        "m24_rakan"
+      ],
+      "claim": "Battle Dance shields an allied target.",
+      "questions": {
+        "ally": {
+          "W": "How does the shield interact with Meditate damage reduction?",
+          "R": "Does the shield remain through Highlander extension?"
         }
       }
     }

@@ -33,6 +33,11 @@ def _build(spec):
     documented,extended=PROFILES[name]
     policy=spec.get("policy",{})
     keys(policy,(),[f.name for f in fields(Policy) if f.name not in ("documented_yi","extended_yi")])
+    policy=dict(policy)
+    # Riot 7.3 global baseline; legacy retains prior synthetic defaults.
+    if documented:
+        policy.setdefault("attack_speed_cap",3.0)
+        policy.setdefault("crit_multiplier",2.0)
     if not isinstance(spec["targets"],dict) or not isinstance(spec["actions"],list):
         raise ValueError("targets or actions")
     procs=[]

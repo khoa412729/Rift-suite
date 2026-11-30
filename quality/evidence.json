@@ -51,7 +51,8 @@
       "patch": "7.3",
       "claims": [
         "HP growth 130",
-        "AS ratio/base .679, bonus .18, growth .018"
+        "AS ratio/base .679, bonus .18, growth .018",
+        "System base critical strike damage 175% to 200%; attack speed cap 2.5 to 3 attacks/s"
       ]
     },
     {
