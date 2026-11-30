@@ -13,14 +13,14 @@ freezeCore(FOUNDATION);'''
 common='\n'+freeze+'\nconst LAB_IDENTITY=Object.freeze('+json.dumps(ident,separators=(',',':'))+');\nconst RESEARCH_AUDIT=freezeCore('+json.dumps(audit,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+');\nconst RUNE_LAYOUT=freezeCore('+json.dumps(json.loads(layout.read_text()),ensure_ascii=False,separators=(',',':'))+');\n'+(D/'research_api.js').read_text()+'\n'
 css=(D/'workspace.css').read_text(); shell=(D/'shell.html').read_text().replace('RESEARCH WORKSPACE / V10.4.7','RESEARCH WORKSPACE / V1.1').replace('<title>Rift Laboratory 10.4.7</title>','<title>Rift Laboratory v1.1</title>').replace('</head>','<style id="research-rebuild">'+css+'</style></head>')
 # Compatibility harness is not the distributed primary runtime. It preserves legacy test surfaces.
-compat=engine+common+(D/'workspace_compat.js').read_text()+'\n'+(D/'product.js').read_text()+'\nrender();\n'
+compat=engine+common+(D/'workspace_compat.js').read_text()+'\n'+(D/'product.js').read_text()+'\n'+(D/'product_experience.js').read_text()+'\nrender();\n'
 (Q/'legacy_compat.html').write_text(shell.replace('</body>','<script>'+compat+'</script></body>'))
 # Prune historical event registrations before app code is appended. The compatibility harness is not pruned.
 with tempfile.TemporaryDirectory() as t:
  t=Path(t);(t/'engine.js').write_text(engine)
  # first prune only UI wiring, with product dependency references appended for conservative reachability
  # pruner needs distinguish new UI statements: add a sentinel and preserve subsequent statements
- full=engine+'\n/* PRODUCT_BOUNDARY */\n'+common+(D/'workspace.js').read_text()+'\n'+(D/'product.js').read_text()+'\nrender();\n'
+ full=engine+'\n/* PRODUCT_BOUNDARY */\n'+common+(D/'workspace.js').read_text()+'\n'+(D/'product.js').read_text()+'\n'+(D/'product_experience.js').read_text()+'\nrender();\n'
  (t/'full.js').write_text(full)
  subprocess.run(['node',str(D/'prune_runtime.cjs'),str(t/'full.js'),str(t/'clean.js'),str(Q/'pruned_symbols.json')],check=True,env={**os.environ,'NODE_PATH':os.environ.get('NODE_PATH') or subprocess.check_output(['npm','root','-g'],text=True).strip()})
  clean=(t/'clean.js').read_text()
