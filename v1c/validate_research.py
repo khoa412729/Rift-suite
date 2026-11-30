@@ -29,6 +29,8 @@ def validate(o,r,c):
     require(unique(ids),'duplicate rule id'); ids=[]; activated=set()
     activation_scopes={'self_cc_immunity':'self','self_spell_shield':'self','magic_shield_cc_immunity':'self_or_ally'}
     access_abilities={'Poppy':('dash_stop','nearby_enemies','Steadfast Presence'),'Rakan':('dash_entry','self','Grand Entrance'),'Ezreal':('blink','self','Arcane Shift'),'Kassadin':('blink','self','Riftwalk'),'Nocturne':('unstoppable_entry','self','Paranoia'),'Janna':('knockback_peel','nearby_enemies','Monsoon')}
+    delivery_abilities={'Jax':('attack_dodge','self','Counter Strike'),'Shen':('attack_block_zone','self_or_ally',"Spirit's Refuge"),'Master Yi':('attack_true_damage','self','Wuju Style'),'Yasuo':('projectile_wall','wall','Wind Wall'),'Ashe':('traveling_projectile','enemy','Enchanted Crystal Arrow'),'Lux':('beam_spell','enemy','Final Spark')}
+    typed_abilities={**access_abilities,**delivery_abilities}
     for x in c['claims']:
         require(txt(x['id']) and re.fullmatch(r'[a-z0-9-]+',x['id']) is not None,'claim id');ids.append(x['id'])
         require(x['champion'] in o['champions'] and x['field'] in o['fields'],'unknown champion/field')
@@ -46,7 +48,7 @@ def validate(o,r,c):
             require(isinstance(a,dict) and set(a) in ({'kind','scope'},{'kind','scope','ability'}),'invalid typed activation')
             require(x['level']=='E3' and x['patchScope']=='7.3g' and x['field']=='mechanics' and txt(x.get('limitations')),'activation requires reviewed patch-scoped mechanic and limits')
             if 'ability' in a:
-                require(access_abilities.get(x['champion'])==(a['kind'],a['scope'],a['ability']),'unapproved access ability/kind/scope')
+                require(typed_abilities.get(x['champion'])==(a['kind'],a['scope'],a['ability']),'unapproved typed ability/kind/scope')
             else:
                 require(a['kind'] in activation_scopes and a['scope']==activation_scopes[a['kind']],'unknown activation kind or incompatible scope')
             require(x['champion'] not in activated,'duplicate or conflicting active mechanic claim')

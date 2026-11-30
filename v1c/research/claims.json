@@ -460,6 +460,144 @@
         "scope": "nearby_enemies",
         "ability": "Monsoon"
       }
+    },
+    {
+      "id": "review-73g-jax-delivery",
+      "champion": "Jax",
+      "field": "mechanics",
+      "statement": "Counter Strike dodges incoming eligible attacks and reduces incoming champion damage; the 6.1b change extends dodge to abilities with on-hit effects.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c damage-delivery mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/jax",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide"
+      },
+      "reviewMethod": "Read patch-labelled ability description; distinguish attack, projectile and beam; Jax patch 6.1b history and Lux Wild Rift wiki cross-check; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Does not establish invulnerability, that every ability is dodged, or exact Alpha Strike treatment. Counter Strike can end early and stun nearby enemies.",
+      "activation": {
+        "kind": "attack_dodge",
+        "scope": "self",
+        "ability": "Counter Strike"
+      }
+    },
+    {
+      "id": "review-73g-shen-delivery",
+      "champion": "Shen",
+      "field": "mechanics",
+      "statement": "Spirit's Refuge creates a protective zone that blocks enemy basic attacks, including effects classified as attacks.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c damage-delivery mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/shen",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide"
+      },
+      "reviewMethod": "Read patch-labelled ability description; distinguish attack, projectile and beam; Jax patch 6.1b history and Lux Wild Rift wiki cross-check; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Protection requires being in the zone; no blanket spell or damage immunity. Individual ability classifications not exhaustively tested.",
+      "activation": {
+        "kind": "attack_block_zone",
+        "scope": "self_or_ally",
+        "ability": "Spirit's Refuge"
+      }
+    },
+    {
+      "id": "review-73g-master-yi-delivery",
+      "champion": "Master Yi",
+      "field": "mechanics",
+      "statement": "Activating Wuju Style adds true damage to attacks for a limited window.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c damage-delivery mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/master-yi",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide"
+      },
+      "reviewMethod": "Read patch-labelled ability description; distinguish attack, projectile and beam; Jax patch 6.1b history and Lux Wild Rift wiki cross-check; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "True damage does not establish a hit if the underlying attack is denied. No claim about Alpha Strike, specific on-hit item interactions, DPS, or exact immunity duration.",
+      "activation": {
+        "kind": "attack_true_damage",
+        "scope": "self",
+        "ability": "Wuju Style"
+      }
+    },
+    {
+      "id": "review-73g-yasuo-delivery",
+      "champion": "Yasuo",
+      "field": "mechanics",
+      "statement": "Wind Wall blocks opposing projectiles that encounter the wall.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c damage-delivery mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/yasuo",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide"
+      },
+      "reviewMethod": "Read patch-labelled ability description; distinguish attack, projectile and beam; Jax patch 6.1b history and Lux Wild Rift wiki cross-check; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "No assumption that every ranged spell, beam, attack or angle is blocked. Actual collision and timing untested.",
+      "activation": {
+        "kind": "projectile_wall",
+        "scope": "wall",
+        "ability": "Wind Wall"
+      }
+    },
+    {
+      "id": "review-73g-ashe-delivery",
+      "champion": "Ashe",
+      "field": "mechanics",
+      "statement": "Enchanted Crystal Arrow travels toward its target and stuns the first enemy champion it hits.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c damage-delivery mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/ashe",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide"
+      },
+      "reviewMethod": "Read patch-labelled ability description; distinguish attack, projectile and beam; Jax patch 6.1b history and Lux Wild Rift wiki cross-check; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the ultimate is classified here, not all Ashe abilities or attacks. No guarantee of hit or collision.",
+      "activation": {
+        "kind": "traveling_projectile",
+        "scope": "enemy",
+        "ability": "Enchanted Crystal Arrow"
+      }
+    },
+    {
+      "id": "review-73g-lux-delivery",
+      "champion": "Lux",
+      "field": "mechanics",
+      "statement": "Final Spark deals magic damage in a line using a beam of light rather than a traveling projectile.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c damage-delivery mechanism review; inherited records preserved",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/lux",
+        "kind": "secondary-provider",
+        "access": "Ability description visible on patch 7.3g-labelled champion guide"
+      },
+      "reviewMethod": "Read patch-labelled ability description; distinguish attack, projectile and beam; Jax patch 6.1b history and Lux Wild Rift wiki cross-check; no native interaction test",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only Final Spark is classified here; do not extend this exception to Light Binding, Lucent Singularity, auto attacks or other champions. Pair interaction not tested in-game.",
+      "activation": {
+        "kind": "beam_spell",
+        "scope": "enemy",
+        "ability": "Final Spark"
+      }
     }
   ]
 }

@@ -56,7 +56,10 @@ const INTELLIGENCE1C = (()=>{
   return rows.slice(0,2);
  };
  // Typed, ability-scoped access advice: two reviewed descriptions, conditional inference, no ranking effect.
- const activeAccess=new Map(RESEARCH1C.claims.filter(x=>x.level==='E3'&&x.activation?.ability).map(x=>[x.champion,x]));
+ const reviewedAbilities=new Map(RESEARCH1C.claims.filter(x=>x.level==='E3'&&x.activation?.ability).map(x=>[x.champion,x]));
+ const reviewedPair=(family,def,source,other,relation,priority,text)=>({id:'1c-'+family+'-'+def.champion.toLowerCase().replaceAll(' ','-')+'-'+source.champion.toLowerCase().replaceAll(' ','-'),family,relation,priority,names:[other],text,evidenceLevel:'E2',inputLevel:'E3',claimId:def.id,claimIds:[def.id,source.id],sourceUrl:def.source.url,sourceUrls:[def.source.url,source.source.url],rankEffect:'none'});
+ const sortWindows=rows=>rows.sort((a,b)=>b.priority-a.priority||a.id.localeCompare(b.id)).slice(0,3);
+ const activeAccess=new Map([...reviewedAbilities].filter(([n,x])=>['dash_stop','knockback_peel','dash_entry','blink','unstoppable_entry'].includes(x.activation.kind)));
  const accessWindows=(n,enemies)=>{
   const own=activeAccess.get(n);if(!own)return [];
   const rows=[];
@@ -76,9 +79,35 @@ const INTELLIGENCE1C = (()=>{
     if(d.kind==='dash_stop')advice=protect?'Grand Entrance là cú dash của Rakan. Giữ Steadfast Presence khi Rakan có góc lao qua vùng bảo kê; khả năng chặn phụ thuộc vị trí, thời điểm và điều kiện kỹ năng.':'Nếu Steadfast Presence còn sẵn, tránh dùng Grand Entrance qua vùng của Poppy; câu W hoặc đổi góc, giữ đường rút. Không coi mọi lần lao vào đều bị chặn.';
     else advice=protect?'Nếu Rakan dùng Grand Entrance vào tầm, giữ Monsoon để tách hắn khỏi carry khi có góc phù hợp. Không giả định luôn ngắt được cú lao hoặc hất tung.':'Nếu Monsoon còn sẵn, không ép Grand Entrance khi đồng đội chưa theo kịp; câu công cụ đẩy lùi hoặc đổi góc, giữ đường rút.';
    }
-   rows.push({id:'1c-access-'+def.champion.toLowerCase()+'-'+move.champion.toLowerCase(),family:'access',relation,priority,names:[other],text:advice,evidenceLevel:'E2',inputLevel:'E3',claimId:def.id,claimIds:[def.id,move.id],sourceUrl:def.source.url,sourceUrls:[def.source.url,move.source.url],rankEffect:'none'});
+   rows.push(reviewedPair('access',def,move,other,relation,priority,advice));
   }
-  return rows.sort((a,b)=>b.priority-a.priority||a.id.localeCompare(b.id)).slice(0,3);
+  return sortWindows(rows);
+ };
+ // Damage delivery is scoped to a named ability, not the champion's entire kit.
+ const damageWindows=(n,enemies)=>{
+  const own=reviewedAbilities.get(n);if(!own)return [];
+  const rows=[];
+  for(const other of [...new Set(enemies)].sort()){
+   if(other===n)continue;const foe=reviewedAbilities.get(other);if(!foe)continue;
+   const pair=[own,foe],def=pair.find(x=>['attack_dodge','attack_block_zone','projectile_wall'].includes(x.activation.kind)),source=pair.find(x=>['attack_true_damage','traveling_projectile','beam_spell'].includes(x.activation.kind));if(!def||!source)continue;
+   const d=def.activation,s=source.activation,protect=def.champion===n;let relation,priority,advice;
+   if(s.kind==='attack_true_damage'&&d.kind!=='projectile_wall'){
+    relation='attack_denial';priority=3;
+    if(d.kind==='attack_dodge')advice=protect?'Giữ Counter Strike cho nhịp Master Yi đánh với Wuju Style. Sát thương chuẩn không bảo đảm đòn đánh trúng; né đòn hợp lệ và giữ khoảng cách cho cú stun, không coi E là miễn mọi sát thương.':'Nếu Counter Strike còn hoạt động, đừng tiêu cửa sổ Wuju Style vào các đòn bị né; lùi khỏi stun, đổi mục tiêu hoặc đánh tiếp sau E. Không suy ra Alpha Strike chắc chắn xuyên E.';
+    else advice=protect?"Giữ Spirit's Refuge cho mục tiêu đang bị Master Yi đánh; đòn đánh bị chặn không bảo đảm truyền Wuju Style. Chỉ bảo vệ trong vùng, không mặc định miễn kỹ năng.":"Nếu mục tiêu ở trong Spirit's Refuge, đừng phí Wuju Style vào đòn bị chặn; đổi mục tiêu hoặc chờ vùng hết. Không coi vùng này là miễn mọi kỹ năng.";
+   }else if(s.kind==='traveling_projectile'&&d.kind==='projectile_wall'){
+    relation='projectile_denial';priority=3;
+    advice=protect?'Giữ Wind Wall trên đường bay của Enchanted Crystal Arrow nếu có thể che mục tiêu; không mặc định tường luôn ở đúng góc hoặc đã sẵn sàng.':'Enchanted Crystal Arrow phụ thuộc đường bay; nếu Wind Wall còn sẵn, đổi góc hoặc chờ tường hết trước khi dùng R mở giao tranh. Không mặc định mọi kỹ năng của Ashe bị chặn.';
+   }else if(s.kind==='beam_spell'&&d.kind==='projectile_wall'){
+    relation='beam_exception';priority=4;
+    advice=protect?'Final Spark là tia sát thương, không dựa vào vật thể bay đi qua Wind Wall. Đừng dùng W như lá chắn cho R Lux; né đường tia, giữ W cho kỹ năng dạng vật thể bay phù hợp.':'Final Spark là tia sáng, không đồng nhất với vật thể bay bị Wind Wall chặn. Vẫn cần góc trúng và an toàn; ngoại lệ này không áp dụng cho toàn bộ bộ kỹ năng Lux.';
+   }else if((s.kind==='beam_spell'||s.kind==='traveling_projectile')&&d.kind!=='projectile_wall'){
+    relation='spell_exception';priority=2;
+    advice=protect?s.ability+' không được phân loại là đòn đánh trong ghi nhận này. Không dựa riêng vào '+d.ability+' để tránh kỹ năng; ưu tiên né đường tác động và giữ công cụ phòng thủ cho đòn đánh đủ điều kiện.':s.ability+' là kỹ năng gây tác động riêng, không suy ra bị '+d.ability+' vô hiệu chỉ vì đối thủ chặn đòn đánh. Vẫn kiểm tra giảm sát thương, vị trí và hiệu ứng khác.';
+   }else continue;
+   rows.push(reviewedPair('delivery',def,source,other,relation,priority,advice));
+  }
+  return sortWindows(rows);
  };
  const laneReady=(c,r)=>{const a=c.knownA||[],e=c.knownE||[];return r>=3?!!(a[3]&&a[4]&&e[3]&&e[4]):!!(a[r]&&e[r]);};
  const commit=(c,b,q)=>{
@@ -88,11 +117,11 @@ const INTELLIGENCE1C = (()=>{
   const opener=dive.find(n=>lock.some(x=>x!==n));const follow=lock.find(n=>n!==opener);
   if(['dps','peel','poke','control'].includes(q.kind)&&opener&&follow&&!q.commitRules.some(x=>x.names.includes(opener)&&x.names.includes(follow)))out.push({id:'1c-dive-lock',names:[opener,follow],text:'Nếu nguồn áp sát mở và nguồn khóa khác đủ tầm, có thể nối áp lực lên backline. Giữ công cụ phòng thủ cho lượt vào, tránh đứng cô lập; không suy ra cooldown hoặc thứ tự kỹ năng.',evidenceLevel:'E2',inputLevel:'E1'});
   if(!out.length&&poke.length>=2&&['front','follow','peel'].includes(q.kind))out.push({id:'1c-poke-window',names:poke.slice(0,3),text:'Nếu bị bào máu trước objective, ưu tiên reset và wave; chỉ mở khi carry đủ tầm và còn máu. Không giả định đội đã mất máu.',evidenceLevel:'E2',inputLevel:'E1'});
-  return [...out.slice(0,2),...controlWindows(c.n,enemies),...accessWindows(c.n,enemies)];
+  return [...out.slice(0,2),...controlWindows(c.n,enemies),...accessWindows(c.n,enemies),...damageWindows(c.n,enemies)];
  };
  if(JSON.stringify(RESEARCH1C.ontology.champions)!==JSON.stringify(NAMES)||JSON.stringify(RESEARCH1C.ontology.fields)!==JSON.stringify(fields)||JSON.stringify(RESEARCH1C.ontology.signals)!==JSON.stringify(Object.keys(TAG)))throw Error('Knowledge ontology differs from frozen runtime');
  const context=(c,b,q)=>({champion:c.n,patch,role:S.role,archetype:b.plan,knownRoles:LANES.map((name,r)=>({name,ally:c.knownA[r]||null,enemy:c.knownE[r]||null,matchupReady:laneReady(c,r)})),knownIdentities:{ally:c.allyNames,enemy:c.enemyNames},mission:q.kind,engageType:q.engageType||null,plannedItems:itemCapabilities1b(b),evidence:'E1 inherited; E2 conditional inference; no empirical calibration'});
- return {patch,fields,profiles,rules,infer,laneReady,commit,context,controlWindows,accessWindows};
+ return {patch,fields,profiles,rules,infer,laneReady,commit,context,controlWindows,accessWindows,damageWindows};
 })();
 
 function claimUI1c(c){const claims=[c.n,...(c.enemyNames||c.e)].filter(Boolean).flatMap(n=>INTELLIGENCE1C.profiles[n]?.fields.mechanics.claims||[]);return claims.length?`<details><summary>Evidence cơ chế · ${claims.length} ghi nhận</summary>${claims.map(x=>`<p class="caption"><b>${H(x.champion)} · ${H(x.level)}</b> · ${H(x.statement)} · <a href="${H(x.source.url)}" target="_blank" rel="noopener noreferrer">Nguồn</a><br><small>${H(x.origin)} · ${H(x.patchScope)}</small></p>`).join('')}</details>`:'';}
