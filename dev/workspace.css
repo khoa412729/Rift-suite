@@ -27,3 +27,6 @@ body.rw-active{--rw-bg:#0b111a;--rw-panel:#121d2b;--rw-border:#2a3b4e;--rw-muted
 }
 /* Product completion: compact comparison, explicit action plan and bounded event inspector. */
 .rl-subpanel{border:1px solid var(--rw-border);background:#101e2a;border-radius:8px;padding:12px;margin:8px 0 12px}.rl-subpanel h3{margin:0 0 8px}.rl-plan{display:flex;flex-wrap:wrap;gap:6px}.rl-plan-chip{border:1px solid #3c5769;background:#132b38;padding:6px 9px;border-radius:6px;font-size:12px;overflow-wrap:anywhere;max-width:100%}.rl-plan-chip strong{color:#a3e6d5;margin-right:5px}.rl-event-id{display:block;color:var(--rw-muted);font-size:11px;overflow-wrap:anywhere}.rl-event-json{white-space:pre-wrap;overflow-wrap:anywhere;max-width:36ch;max-height:250px;overflow:auto;font-size:11px}.rw-root #rw-event-content table{min-width:460px}.rw-root #rw-event-content td{vertical-align:top}.rw-root #rw-event-content .rw-tools span{font-size:12px;color:var(--rw-muted)}
+
+/* Knowledge record detail and keyboard focus */
+.rl-audit-detail{margin:.5rem 0;min-width:0;max-width:30rem}.rl-audit-detail dt{font-weight:600;margin-top:.4rem}.rl-audit-detail dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.rw-root a:focus-visible{outline:2px solid currentColor;outline-offset:3px}.rl-event-id{overflow-wrap:anywhere}
