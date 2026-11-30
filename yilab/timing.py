@@ -12,6 +12,7 @@ ATTACK_DISABLED=frozenset(("hard","stun","airborne","polymorph","disarm"))
 CAST_DISABLED=frozenset(("hard","stun","airborne","polymorph","silence"))
 CHANNEL_INTERRUPTS=CAST_DISABLED
 CONTROL_KINDS=ATTACK_DISABLED|CAST_DISABLED|frozenset(("root","blind","attack_speed_slow","movement_slow"))
+TENACITY_ELIGIBLE=CONTROL_KINDS-frozenset(("hard","airborne"))
 
 def transaction(method):
     @wraps(method)
@@ -76,9 +77,13 @@ class TimedCombat:
             return
         if self._active(kind):
             raise ValueError("overlapping same-kind control not modeled")
+        original=duration
+        if kind in TENACITY_ELIGIBLE:
+            # Duration is snapshotted on application, not dynamically rescaled.
+            duration=max(1,ceil(duration*(1-c.tenacity(c.yi.now))-1e-9))
         self._controls[kind]=(c.yi.now+duration,reduction)
         c.trace.append({"time_ms":c.yi.now,"kind":"control_start","control":kind,
-                        "expires":c.yi.now+duration,"reduction":reduction,"status":"scenario_model"})
+                        "expires":c.yi.now+duration,"reduction":reduction,"original_duration":original,"effective_duration":duration,"status":"scenario_model"})
         if kind in ATTACK_DISABLED:
             self._cancel("hard_control" if kind=="hard" else kind)
         if kind in CHANNEL_INTERRUPTS:
@@ -122,16 +127,20 @@ class TimedCombat:
                          "movement_locked":self._any_active(("root","hard","stun","airborne")),
                          "control_protected":bool(self._c.self_target and self._c.self_target.control_protected(self._c.yi.now)),
                          "ally_buffs":self._c.buff_snapshot(),
-                         "ally_hits":{k:{"expires":v[0],"trigger":v[1]} for k,v in sorted(self._c._ally_hits.items())},
+                         "ally_hits":{k:{"expires":v[0],"trigger":v[1],"charges":v[3]} for k,v in sorted(self._c._ally_hits.items())},
                          "target_resistances":{k:{"armor":v.reduced_resistance("armor",self._c.yi.now),"mr":v.reduced_resistance("mr",self._c.yi.now)} for k,v in self._c.targets.items()},
                          "effective_attack_speed":self._c.effective_attack_speed()*self._slow_multiplier("attack_speed_slow"),
-                         "ally_movement_bonus":self._c._bonus("movement_speed",self._c.yi.now)})
+                         "ally_movement_bonus":self._c._bonus("movement_speed",self._c.yi.now),
+                         "effective_reach":self.effective_reach(),"tenacity":self._c.tenacity(self._c.yi.now)})
+
+    def effective_reach(self):
+        return nonnegative(self._reach+self._c._bonus("attack_range",self._c.yi.now),"effective reach")
 
     def attackable_targets(self):
         c=self._c
         if self._any_active(ATTACK_DISABLED) or self._progress<1 or self._pending or c.yi.channeling or c.yi.untargetable or (c.self_target is not None and c.self_target.hp<=0):
             return []
-        return sorted(k for k,target in c.targets.items() if target.hp>0 and self._dist[k]<=self._reach and not target.defense("untargetable",c.yi.now))
+        return sorted(k for k,target in c.targets.items() if target.hp>0 and self._dist[k]<=self.effective_reach() and not target.defense("untargetable",c.yi.now))
 
     @transaction
     def start(self,target,*,crit=False,secondary_crit=False,retarget=None):
@@ -142,7 +151,7 @@ class TimedCombat:
             raise ValueError("untargetable attack target")
         if type(crit) is not bool or type(secondary_crit) is not bool:
             raise ValueError("crit flags")
-        if self._any_active(ATTACK_DISABLED) or self._progress<1 or self._pending or self._dist[target]>self._reach:
+        if self._any_active(ATTACK_DISABLED) or self._progress<1 or self._pending or self._dist[target]>self.effective_reach():
             raise ValueError("not ready or out of range")
         if c.yi.channeling or c.yi.untargetable:
             raise UnsupportedMechanic("Q/W active")
@@ -244,13 +253,13 @@ class TimedCombat:
                 c.trace.append({"time_ms":end,"kind":"control_expire","control":kind,"status":"scenario_model"})
             if self._pending and self._progress>=self._windup:
                 target,crit,secondary,retarget=self._pending
-                if c.targets[target].hp<=0 or self._dist[target]>self._reach or c.targets[target].defense("untargetable",end):
+                if c.targets[target].hp<=0 or self._dist[target]>self.effective_reach() or c.targets[target].defense("untargetable",end):
                     self._cancel("target_unavailable")
                 else:
                     self._pending=None
                     c.next_attack=end
                     # Explicit secondary candidate is eligible only within modeled attack reach.
-                    if retarget is not None and self._dist[retarget]>self._reach:
+                    if retarget is not None and self._dist[retarget]>self.effective_reach():
                         retarget=None
                     c.auto(target,crit_primary=crit,crit_secondary=secondary,retarget=retarget,blind=bool(self._active("blind")))
             if old_progress<1 and self._progress>=1 and self._pending is None:

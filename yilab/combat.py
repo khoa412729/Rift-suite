@@ -321,14 +321,16 @@ class Combat:
     _ally_hits: dict = field(default_factory=dict,init=False)
 
     @atomic
-    def grant_ally_hit(self,name,packet,duration,trigger="on_hit"):
+    def grant_ally_hit(self,name,packet,duration,trigger="on_hit",charges=None):
         self._alive()
         if not isinstance(name,str) or not name or not isinstance(packet,Damage) or type(duration) is not int or duration<=0 or trigger not in ("on_hit","on_attack"):
             raise ValueError("ally hit configuration")
         if name in self._ally_hits or any(p.name==name for p in self.procs):
             raise ValueError("duplicate proc name")
-        self._ally_hits[name]=(self.yi.now+duration,trigger,packet)
-        self.trace.append({"time_ms":self.yi.now,"kind":"ally_hit_start","name":name,"trigger":trigger,"expires":self.yi.now+duration,"status":"scenario_model"})
+        if charges is not None and (type(charges) is not int or charges<=0):
+            raise ValueError("positive integer charges required")
+        self._ally_hits[name]=(self.yi.now+duration,trigger,packet,charges)
+        self.trace.append({"time_ms":self.yi.now,"kind":"ally_hit_start","name":name,"trigger":trigger,"charges":charges,"expires":self.yi.now+duration,"status":"scenario_model"})
 
     @atomic
     def grant_resistance_debuff(self,target,name,kind,duration,flat=0,percent=0):
@@ -353,6 +355,9 @@ class Combat:
                 nonnegative(self.yi.bonus_ad+ad,"effective bonus AD"),
                 nonnegative(self.yi.ap+self._bonus("ap",time),"effective AP"))
 
+    def tenacity(self,time):
+        return 1-prod(1-a for e,k,a in self._buffs.values() if k=="tenacity" and e>time)
+
     def buff_snapshot(self):
         return {name:{"expires":e,"kind":k,"amount":a} for name,(e,k,a) in sorted(self._buffs.items()) if e>self.yi.now}
 
@@ -361,9 +366,11 @@ class Combat:
         self._alive()
         if not self.policy.extended_yi:
             raise UnsupportedMechanic("ally buffs require extended profile")
-        if not isinstance(name,str) or not name or kind not in ("ad","ap","attack_speed","movement_speed","damage_amp") or type(duration) is not int or duration<=0:
+        if not isinstance(name,str) or not name or kind not in ("ad","ap","attack_speed","movement_speed","damage_amp","attack_range","tenacity") or type(duration) is not int or duration<=0:
             raise ValueError("buff configuration")
         nonnegative(amount,"buff amount")
+        if kind=="tenacity" and amount>1:
+            raise ValueError("tenacity fraction exceeds one")
         if name in self._buffs:
             raise ValueError("duplicate active buff")
         self._buffs[name]=(self.yi.now+duration,kind,amount)
@@ -449,18 +456,19 @@ class Combat:
         if not isinstance(self._ally_hits,dict):
             raise ValueError("ally hit state")
         for name,entry in self._ally_hits.items():
-            if not isinstance(name,str) or not name or not isinstance(entry,tuple) or len(entry)!=3 or type(entry[0]) is not int or entry[0]<=y.now or entry[1] not in ("on_hit","on_attack") or not isinstance(entry[2],Damage):
+            if not isinstance(name,str) or not name or not isinstance(entry,tuple) or len(entry)!=4 or type(entry[0]) is not int or entry[0]<=y.now or entry[1] not in ("on_hit","on_attack") or not isinstance(entry[2],Damage) or (entry[3] is not None and (type(entry[3]) is not int or entry[3]<=0)):
                 raise ValueError("ally hit state")
         if set(self._ally_hits)&{p.name for p in self.procs}:
             raise ValueError("duplicate proc name")
         if not isinstance(self._buffs,dict):
             raise ValueError("buff state")
         for name,entry in self._buffs.items():
-            if not isinstance(name,str) or not name or not isinstance(entry,tuple) or len(entry)!=3 or type(entry[0]) is not int or entry[0]<=y.now or entry[1] not in ("ad","ap","attack_speed","movement_speed","damage_amp"):
+            if not isinstance(name,str) or not name or not isinstance(entry,tuple) or len(entry)!=3 or type(entry[0]) is not int or entry[0]<=y.now or entry[1] not in ("ad","ap","attack_speed","movement_speed","damage_amp","attack_range","tenacity"):
                 raise ValueError("buff state")
             nonnegative(entry[2],"buff amount")
+            if entry[1]=="tenacity" and entry[2]>1: raise ValueError("tenacity fraction")
         self._buffed_stats(y.now)
-        for kind in ("attack_speed","movement_speed","damage_amp"):
+        for kind in ("attack_speed","movement_speed","damage_amp","attack_range"):
             nonnegative(self._bonus(kind,y.now),"buff total")
         if not isinstance(self._proc_ready,dict) or not set(self._proc_ready)<={p.name for p in self.procs} or any(type(v) is not int or v<0 for v in self._proc_ready.values()):
             raise ValueError("proc cooldown state")
@@ -526,12 +534,19 @@ class Combat:
                         continue
                     self._proc_ready[proc.name]=event.time_ms+proc.cooldown_ms
                     self._damage(event.time_ms,target,proc.damage,proc.name,source_kind="synthetic_proc")
-                for name,(expires,trigger,packet) in sorted(self._ally_hits.items()):
+                for name,(expires,trigger,packet,charges) in sorted(self._ally_hits.items()):
                     if self.targets[target].hp<=0:
                         break
                     if expires<=event.time_ms or (secondary and trigger=="on_attack"):
                         continue
                     self._damage(event.time_ms,target,packet,name,source_kind="ally_proc")
+                    if charges is not None:
+                        remaining=charges-1
+                        self.trace.append({"time_ms":event.time_ms,"kind":"ally_charge_used","name":name,"remaining":remaining,"status":"scenario_model"})
+                        if remaining:
+                            self._ally_hits[name]=(expires,trigger,packet,remaining)
+                        else:
+                            del self._ally_hits[name]
         self._cursor=len(self.yi.events)
 
     def _alive(self):

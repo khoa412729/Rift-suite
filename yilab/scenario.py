@@ -73,7 +73,7 @@ def _apply(t,a):
     elif op=="shield":
         keys(args,("target","name","amount","duration"),("kind","blocks_control")); t.grant_timed_shield(**args)
     elif op=="ally_hit":
-        keys(args,("name","packet","duration"),("trigger",))
+        keys(args,("name","packet","duration"),("trigger","charges"))
         args=dict(args); args["packet"]=construct(Damage,args["packet"]); t.grant_ally_hit(**args)
     elif op=="resistance_debuff":
         keys(args,("target","name","kind","duration"),("flat","percent")); t.grant_resistance_debuff(**args)
