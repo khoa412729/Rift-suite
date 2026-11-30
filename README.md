@@ -37,3 +37,5 @@ M2.2 scenario actions: `attack_guard` (target/null for Yi, dodge/block, duration
 M2.2b adds explicit `control` scenario action (blind, hard, attack_speed_slow, movement_slow); generic hypotheses with source-backed research questions, not automatic champion skill simulation.
 
 M2.3: `defense` supports explicit untargetability, damage immunity and death floor; `control` adds root/silence/disarm/stun/airborne/polymorph; `shield` supports magic-only `blocks_control`. See M2 interactions documentation; no named champion behavior verified.
+
+M2.4: timed `ally_buff`, `ally_heal`, `cleanse`, `ally_hit` and `resistance_debuff` actions add generic allied synergy hypotheses. No automatic named champion mechanics; see docs/M2_INTERACTIONS.md.

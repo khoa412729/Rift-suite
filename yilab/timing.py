@@ -85,6 +85,14 @@ class TimedCombat:
             c.interrupt_w()
 
     @transaction
+    def grant_ally_hit(self,*args,**kwargs):
+        return self._c.grant_ally_hit(*args,**kwargs)
+
+    @transaction
+    def grant_resistance_debuff(self,*args,**kwargs):
+        return self._c.grant_resistance_debuff(*args,**kwargs)
+
+    @transaction
     def grant_buff(self,*args,**kwargs):
         return self._c.grant_buff(*args,**kwargs)
 
@@ -114,6 +122,8 @@ class TimedCombat:
                          "movement_locked":self._any_active(("root","hard","stun","airborne")),
                          "control_protected":bool(self._c.self_target and self._c.self_target.control_protected(self._c.yi.now)),
                          "ally_buffs":self._c.buff_snapshot(),
+                         "ally_hits":{k:{"expires":v[0],"trigger":v[1]} for k,v in sorted(self._c._ally_hits.items())},
+                         "target_resistances":{k:{"armor":v.reduced_resistance("armor",self._c.yi.now),"mr":v.reduced_resistance("mr",self._c.yi.now)} for k,v in self._c.targets.items()},
                          "effective_attack_speed":self._c.effective_attack_speed()*self._slow_multiplier("attack_speed_slow"),
                          "ally_movement_bonus":self._c._bonus("movement_speed",self._c.yi.now)})
 
@@ -220,7 +230,7 @@ class TimedCombat:
             end=min(time_ms,c.yi.r_until) if c.yi.r_active and not (c.yi.channeling and c.yi.w_pause_effects) else time_ms
             if c.yi.channeling and c.yi.w_pause_effects:
                 end=min(end,c.yi.w_until)
-            expiry=[v[0] for v in self._controls.values() if v[0]>now]+[v[0] for v in c._buffs.values() if v[0]>now]
+            expiry=[v[0] for v in self._controls.values() if v[0]>now]+[v[0] for v in c._buffs.values() if v[0]>now]+[v[0] for v in c._ally_hits.values() if v[0]>now]
             if expiry: end=min(end,min(expiry))
             if self._pending:
                 end=min(end,now+max(1,ceil((self._windup-self._progress)/rate)))

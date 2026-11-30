@@ -81,6 +81,15 @@ class Target:
     attack_guards: dict = field(default_factory=dict,init=False)
     defenses: dict = field(default_factory=dict,init=False)
     retaliation: tuple | None = field(default=None,init=False)
+    resistance_debuffs: dict = field(default_factory=dict,init=False)
+
+    def reduced_resistance(self,kind,now):
+        base=self.armor if kind=="armor" else self.mr
+        active=[(flat,pct) for expires,k,flat,pct in self.resistance_debuffs.values() if k==kind and expires>now]
+        # Explicit scenario: flat reduction then multiplicative percent reduction;
+        # flat reduction may create negative resistance, percent applies only above zero.
+        reduced=finite(base-sum(flat for flat,_ in active),"reduced resistance")
+        return reduced*prod(1-pct for _,pct in active) if reduced>0 else reduced
 
     def defense(self,kind,now):
         effect=self.defenses.get(kind)
@@ -132,6 +141,13 @@ class Target:
                     or type(self.retaliation[0]) is not int or self.retaliation[0]<0
                     or not isinstance(self.retaliation[1],Damage)):
                 raise ValueError("retaliation state")
+        if not isinstance(self.resistance_debuffs,dict):
+            raise ValueError("resistance debuff state")
+        for name,entry in self.resistance_debuffs.items():
+            if not isinstance(name,str) or not name or not isinstance(entry,tuple) or len(entry)!=4 or type(entry[0]) is not int or entry[0]<0 or entry[1] not in ("armor","mr"):
+                raise ValueError("resistance debuff state")
+            nonnegative(entry[2],"flat reduction")
+            if nonnegative(entry[3],"percent reduction")>1: raise ValueError("percent reduction")
         names=set()
         for pool in self.timed_shields:
             if not isinstance(pool,TimedShield):
@@ -147,8 +163,10 @@ class Target:
         if not isinstance(packet,Damage) or (modifiers is not None and not isinstance(modifiers,Modifiers)):
             raise ValueError("damage packet or modifiers")
         m = modifiers if modifiers is not None else Modifiers()
-        armor = effective_resistance(self.armor,m.armor_pen_pct,m.armor_pen_flat)
-        mr = effective_resistance(self.mr,m.magic_pen_pct,m.magic_pen_flat)
+        if type(now) is not int or now<0:
+            raise ValueError("time")
+        armor = effective_resistance(self.reduced_resistance("armor",now),m.armor_pen_pct,m.armor_pen_flat)
+        mr = effective_resistance(self.reduced_resistance("mr",now),m.magic_pen_pct,m.magic_pen_flat)
         amounts={"physical":packet.physical*m.physical_multiplier*resistance_multiplier(armor),
                  "magic":packet.magic*m.magic_multiplier*resistance_multiplier(mr),
                  "true":packet.true*m.true_multiplier}
@@ -261,7 +279,7 @@ def checkpoint(c):
     if c.self_target is not None:
         targets.append(c.self_target)
     states=[(t,deepcopy(vars(t))) for t in targets]
-    adapter=(c.next_attack,c._cursor,dict(c._proc_ready),c.policy,dict(c._buffs))
+    adapter=(c.next_attack,c._cursor,dict(c._proc_ready),c.policy,dict(c._buffs),dict(c._ally_hits))
     return state,states,len(yi.events),len(c.trace),adapter
 
 def restore(c, saved):
@@ -271,7 +289,7 @@ def restore(c, saved):
     del c.trace[n_trace:]
     for t,s in states:
         vars(t).clear(); vars(t).update(s)
-    c.next_attack,c._cursor,c._proc_ready,c.policy,c._buffs=adapter
+    c.next_attack,c._cursor,c._proc_ready,c.policy,c._buffs,c._ally_hits=adapter
 
 def atomic(action):
     @wraps(action)
@@ -300,6 +318,31 @@ class Combat:
     _cursor: int = field(default=0,init=False)
     _proc_ready: dict = field(default_factory=dict,init=False)
     _buffs: dict = field(default_factory=dict,init=False)
+    _ally_hits: dict = field(default_factory=dict,init=False)
+
+    @atomic
+    def grant_ally_hit(self,name,packet,duration,trigger="on_hit"):
+        self._alive()
+        if not isinstance(name,str) or not name or not isinstance(packet,Damage) or type(duration) is not int or duration<=0 or trigger not in ("on_hit","on_attack"):
+            raise ValueError("ally hit configuration")
+        if name in self._ally_hits or any(p.name==name for p in self.procs):
+            raise ValueError("duplicate proc name")
+        self._ally_hits[name]=(self.yi.now+duration,trigger,packet)
+        self.trace.append({"time_ms":self.yi.now,"kind":"ally_hit_start","name":name,"trigger":trigger,"expires":self.yi.now+duration,"status":"scenario_model"})
+
+    @atomic
+    def grant_resistance_debuff(self,target,name,kind,duration,flat=0,percent=0):
+        t=self._target(target)
+        if not isinstance(name,str) or not name or kind not in ("armor","mr") or type(duration) is not int or duration<=0:
+            raise ValueError("resistance debuff configuration")
+        nonnegative(flat,"flat reduction")
+        if nonnegative(percent,"percent reduction")>1:
+            raise ValueError("percent reduction")
+        if name in t.resistance_debuffs:
+            raise ValueError("duplicate resistance debuff")
+        t.resistance_debuffs[name]=(self.yi.now+duration,kind,flat,percent)
+        t.reduced_resistance(kind,self.yi.now)
+        self.trace.append({"time_ms":self.yi.now,"kind":"resistance_debuff_start","target":target,"name":name,"resistance":kind,"flat":flat,"percent":percent,"expires":self.yi.now+duration,"status":"scenario_model"})
 
     def _bonus(self,kind,time):
         return sum(amount for expires,k,amount in self._buffs.values() if k==kind and expires>time)
@@ -403,6 +446,13 @@ class Combat:
             raise ValueError("attack clock")
         if not isinstance(self.procs,tuple) or any(not isinstance(p,Proc) for p in self.procs) or len({p.name for p in self.procs})!=len(self.procs):
             raise ValueError("proc state")
+        if not isinstance(self._ally_hits,dict):
+            raise ValueError("ally hit state")
+        for name,entry in self._ally_hits.items():
+            if not isinstance(name,str) or not name or not isinstance(entry,tuple) or len(entry)!=3 or type(entry[0]) is not int or entry[0]<=y.now or entry[1] not in ("on_hit","on_attack") or not isinstance(entry[2],Damage):
+                raise ValueError("ally hit state")
+        if set(self._ally_hits)&{p.name for p in self.procs}:
+            raise ValueError("duplicate proc name")
         if not isinstance(self._buffs,dict):
             raise ValueError("buff state")
         for name,entry in self._buffs.items():
@@ -476,6 +526,12 @@ class Combat:
                         continue
                     self._proc_ready[proc.name]=event.time_ms+proc.cooldown_ms
                     self._damage(event.time_ms,target,proc.damage,proc.name,source_kind="synthetic_proc")
+                for name,(expires,trigger,packet) in sorted(self._ally_hits.items()):
+                    if self.targets[target].hp<=0:
+                        break
+                    if expires<=event.time_ms or (secondary and trigger=="on_attack"):
+                        continue
+                    self._damage(event.time_ms,target,packet,name,source_kind="ally_proc")
         self._cursor=len(self.yi.events)
 
     def _alive(self):
@@ -531,8 +587,12 @@ class Combat:
         for name in sorted(k for k,v in self._buffs.items() if v[0]<=time_ms):
             expiry=self._buffs.pop(name)[0]
             self.trace.append({"time_ms":expiry,"kind":"ally_buff_expire","name":name,"status":"scenario_model"})
+        for name in sorted(k for k,v in self._ally_hits.items() if v[0]<=time_ms):
+            expiry=self._ally_hits.pop(name)[0]
+            self.trace.append({"time_ms":expiry,"kind":"ally_hit_expire","name":name,"status":"scenario_model"})
         for t in [*self.targets.values(),self.self_target]:
             if t is not None:
+                t.resistance_debuffs={k:v for k,v in t.resistance_debuffs.items() if v[0]>time_ms}
                 t.timed_shields[:]=[s for s in t.timed_shields if s.expires>time_ms]
                 t.attack_guards={k:v for k,v in t.attack_guards.items() if v>time_ms}
                 t.defenses={k:v for k,v in t.defenses.items() if v[0]>time_ms}
