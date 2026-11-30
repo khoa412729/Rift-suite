@@ -15,4 +15,8 @@ for rr,dd,ss in [(req[:-1]+[{**req[-1],'id':'OTHER'}],debt,src),(req,debt+[debt[
  try:validate_registry_ids(rr,dd,ss)
  except ValueError:ck(True,'malformed registry rejected')
  else:raise AssertionError('malformed registry accepted')
+for rr,dd,ss in [(req,debt,{**src,'external_blockers':[dict(x,requirement='UX') if x['id']=='EXT-CLIENT' else x for x in src['external_blockers']]}),(req,[dict(x,blocks_release=False) if x['id']=='TD-14' else x for x in debt],src)]:
+ try:validate_registry_ids(rr,dd,ss)
+ except ValueError:ck(True,'release blocker scope cannot silently drift')
+ else:raise AssertionError('release blocker scope drift accepted')
 print(f'{checks} policy assertions PASS')

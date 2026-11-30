@@ -15,6 +15,8 @@ def validate_registry_ids(req,debt,src):
  check({d['id'] for d in debt}=={f'TD-{i:02}' for i in range(1,26)} and len(debt)==25,'debt IDs')
  external=src['external_blockers'];check(len(external)==4 and {x['id'] for x in external}=={'EXT-ASSETS','EXT-RUNES','EXT-NATIVE','EXT-CLIENT'},'external blocker IDs')
  check(all(x['status'] in ('BLOCKED','PASS') for x in external),'invalid external status')
+ check({x['id']:x['requirement'] for x in external}=={'EXT-ASSETS':'PICKERS','EXT-RUNES':'PICKERS','EXT-NATIVE':'QA','EXT-CLIENT':'QA'},'external blocker requirement mapping')
+ check(all(d['blocks_release'] for d in debt if d['id'] in ('TD-10','TD-14','TD-15','TD-25')),'required release debt flag')
  check(all(type(d['blocks_release']) is bool and d['disposition'] in ('OPEN','CLOSED','CONTROLLED','RETAIN','ARCHIVED') for d in debt),'invalid debt disposition')
 def registry():
  req=load(Q/'requirements.json')['requirements'];debt=load(Q/'debt.json')['items'];suites=load(Q/'regression.json')['suites'];src=load(Q/'sources.json')

@@ -100,5 +100,12 @@ function auditCombatLedger(run){const l=projectCombatLedger(run),errors=[],count
   for(const id of v.ccEventIds??[])ref(e,id,'defense-log',x=>x.values.defenseKind==='cc');for(const x of v.shieldAbsorptions??[])ref(e,x.grantEventId,'defense-log',y=>y.values.defenseKind==='shield');
   const state=v.resolution?.statSample?.stateEventIds??{};for(const [key,id] of Object.entries(state))ref(e,id,'stack-transition',x=>x.values.stateKey===key);
  }
- return {causalLinks,status:errors.length?'FAIL':l.traceAvailable?'RECORDED':'LEGACY_UNTRACED',traceAvailable:l.traceAvailable,counts,errors};
+ // A complete current run must not silently lose recorded rows or terminal outcomes.
+ const complete=l.traceAvailable&&run?.result?.status==='partial';
+ const outcomes=new Map(),requests=new Map(),scheduled=new Map(l.native.filter(e=>e.kind==='schedule-dispatch').map(e=>[e.values.scheduleIndex,e]));
+ for(const e of l.native){const v=e.values??{};if(e.kind==='schedule-result'){const d=scheduled.get(v.scheduleIndex);if(outcomes.has(v.scheduleIndex)||!d||d.actionId!==e.actionId||positions.get(d.id)>=positions.get(e.id)||!['executed','skipped'].includes(v.status))errors.push('invalid schedule outcome '+e.id);outcomes.set(v.scheduleIndex,e);}if(e.kind==='manual-aa-attempt'){if(requests.has(v.requestId)||!['executed','blocked'].includes(v.status))errors.push('invalid manual attempt '+e.id);requests.set(v.requestId,e);}}
+ const attemptsById=new Map();for(const a of l.attempts){if(attemptsById.has(a.id))errors.push('duplicate manual request '+a.id);attemptsById.set(a.id,a);const e=requests.get(a.id);if(e&&(e.values.status!==a.status||e.values.reason!==a.reason))errors.push('manual outcome mismatch '+a.id);if(complete&&['executed','blocked'].includes(a.status)&&!e)errors.push('missing manual outcome '+a.id);}
+ for(const id of requests.keys())if(!attemptsById.has(id))errors.push('unknown manual request '+id);
+ if(complete){for(const stream of ['outgoing','incoming','resources'])if(counts[stream].unlinked)errors.push('missing native '+stream+' rows');for(const i of scheduled.keys())if(!outcomes.has(i))errors.push('missing schedule outcome '+i);}
+ return {causalLinks,outcomeAudit:{scheduleDispatched:scheduled.size,scheduleOutcomes:outcomes.size,manualRecorded:requests.size,manualRequested:l.attempts.length},status:errors.length?'FAIL':l.traceAvailable?'RECORDED':'LEGACY_UNTRACED',traceAvailable:l.traceAvailable,counts,errors};
 }
