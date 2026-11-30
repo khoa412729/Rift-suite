@@ -36,3 +36,8 @@ class UnlearnedRTest(unittest.TestCase):
         c=Combat(YiState(100,40,r_rank=0),{"a":Target(1000)},Policy(takedown_remaining_reduction=.5))
         c.cast("E"); before=dict(c.yi.ready_at); c.takedown()
         self.assertEqual(c.yi.ready_at,before)
+    def test_learned_ready_slots_not_rewritten(self):
+        c=Combat(YiState(100,40),{"a":Target(1000)},Policy(documented_yi=True))
+        c.advance(1000); before=dict(c.yi.ready_at); c.takedown()
+        self.assertEqual(c.yi.ready_at,before)
+        self.assertEqual(extract({"trace":c.trace},"w_takedown_refund_ms"),0)

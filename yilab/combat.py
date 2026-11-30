@@ -518,8 +518,9 @@ class Combat:
             before={slot:max(0,self.yi.ready_at[slot]-self.yi.now) for slot in fractions}
             for slot,rate in fractions.items():
                 # Round remaining milliseconds upward, correcting float representation near integers.
-                self.yi.ready_at[slot]=self.yi.now+ceil(before[slot]*(1-rate)-1e-9)
-            after={slot:self.yi.ready_at[slot]-self.yi.now for slot in fractions}
+                if before[slot]>0 and rate>0:
+                    self.yi.ready_at[slot]=self.yi.now+ceil(before[slot]*(1-rate)-1e-9)
+            after={slot:max(0,self.yi.ready_at[slot]-self.yi.now) for slot in fractions}
             self.yi.emit("scenario_takedown_reduction",fractions=fractions,before_ms=before,after_ms=after,r_learned=self.yi.r_rank>0,policy="unlearned_R_scenario" if self.yi.r_rank==0 else ("explicit_hypothesis" if fraction is not None else "documented_5.1"))
         self._drain()
 
