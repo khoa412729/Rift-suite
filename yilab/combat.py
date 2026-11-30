@@ -2,6 +2,7 @@
 from copy import deepcopy
 from dataclasses import dataclass, field
 from math import ceil, isfinite
+from functools import wraps
 from .mechanics import YiState, UnsupportedMechanic, nonnegative, r_attack_speed_bonus
 
 def finite(value, name):
@@ -109,6 +110,7 @@ class Policy:
     # No default reset coefficient: upstream does not establish it.
     takedown_remaining_reduction: float | None = None
     w_attack_reset: bool = False
+    documented_yi: bool = False
     def __post_init__(self):
         for k in ("attack_speed","attack_speed_ratio","attack_speed_cap","crit_multiplier","haste"):
             nonnegative(getattr(self,k),k)
@@ -118,7 +120,7 @@ class Policy:
             nonnegative(self.takedown_remaining_reduction,"takedown_remaining_reduction")
             if self.takedown_remaining_reduction > 1:
                 raise ValueError("reduction exceeds 1")
-        if type(self.w_attack_reset) is not bool:
+        if type(self.w_attack_reset) is not bool or type(self.documented_yi) is not bool:
             raise ValueError("w_attack_reset")
 
 @dataclass(frozen=True)
@@ -133,6 +135,29 @@ class Proc:
             raise ValueError("proc identity")
         if not isinstance(self.damage,Damage) or type(self.cooldown_ms) is not int or self.cooldown_ms < 0:
             raise ValueError("proc configuration")
+
+def atomic(action):
+    @wraps(action)
+    def wrapped(self,*args,**kwargs):
+        # Snapshot bounded mutable state, not entire append-only history.
+        yi=self.yi
+        state=deepcopy({k:v for k,v in vars(yi).items() if k!="events"})
+        states=[(t,deepcopy(vars(t))) for t in self.targets.values()]
+        if self.self_target is not None:
+            states.append((self.self_target,deepcopy(vars(self.self_target))))
+        n_events,n_trace=len(yi.events),len(self.trace)
+        adapter=(self.next_attack,self._cursor,dict(self._proc_ready))
+        try:
+            return action(self,*args,**kwargs)
+        except Exception:
+            for k,v in state.items(): setattr(yi,k,v)
+            del yi.events[n_events:]
+            del self.trace[n_trace:]
+            for t,s in states:
+                vars(t).clear(); vars(t).update(s)
+            self.next_attack,self._cursor,self._proc_ready=adapter
+            raise
+    return wrapped
 
 @dataclass
 class Combat:
@@ -153,6 +178,7 @@ class Combat:
         if not isinstance(self.procs,(tuple,list)) or any(not isinstance(p,Proc) for p in self.procs):
             raise ValueError("proc configuration")
         self.procs=tuple(self.procs)
+        self.targets=dict(self.targets)
         if self.yi.now != 0 or self.yi.events:
             raise ValueError("fresh YiState required")
         if not isinstance(self.targets,dict) or not self.targets or any(not isinstance(k,str) or not k or not isinstance(v,Target) for k,v in self.targets.items()):
@@ -213,6 +239,7 @@ class Combat:
         if self.self_target is not None and self.self_target.hp <= 0:
             raise ValueError("Yi defeated")
 
+    @atomic
     def incoming(self,packet,*,origin="champion",targeting="targeted",modifiers=None):
         """Resolved incoming packet; targeting classification is supplied by caller."""
         self._alive()
@@ -228,11 +255,11 @@ class Combat:
                 self.trace.append({"time_ms":self.yi.now,"kind":"incoming_blocked",**result})
                 return result
             raise UnsupportedMechanic("Q persistent/area interaction not established")
-        if self.yi.channeling:
+        if self.yi.channeling or (self.policy.documented_yi and self.yi.now < self.yi.w_guard_until):
             values={}
             for kind in ("physical","magic","true"):
                 amount=getattr(packet,kind)
-                reduction=self.yi.w_reduction(damage_kind=kind,origin=origin) if amount else 0
+                reduction=self.yi.w_reduction(damage_kind=kind,origin=origin,documented=self.policy.documented_yi) if amount else 0
                 values[kind]=amount*(1-reduction)
             packet=Damage(**values)
         result=self.self_target.receive(packet,modifiers)
@@ -240,12 +267,13 @@ class Combat:
         if self.self_target.hp == 0:
             self.yi.interrupt_w()
             self.yi.q_marks.clear()
-            self.yi.q_until=self.yi.e_until=self.yi.r_until=0
+            self.yi.q_until=self.yi.e_until=self.yi.r_until=self.yi.w_guard_until=0
             self.yi.passive_stacks=0
             self.yi.emit("yi_defeated",policy="scenario_cancel_pending")
             self._drain()
         return result
 
+    @atomic
     def advance(self,time_ms):
         self.yi.advance(time_ms)
         self._drain()
@@ -254,6 +282,7 @@ class Combat:
         bonus = r_attack_speed_bonus(self.yi.r_rank) * self.policy.attack_speed_ratio if self.yi.r_active else 0
         return min(self.policy.attack_speed_cap,self.policy.attack_speed+bonus)
 
+    @atomic
     def auto(self,target,*,crit_primary=False,crit_secondary=False):
         self._alive()
         self._target(target)
@@ -267,6 +296,7 @@ class Combat:
         self.yi.landed_auto(target,resolve_hit=resolve_hit)
         self.next_attack=self.yi.now+ceil(1000/self.effective_attack_speed())
 
+    @atomic
     def cast(self,slot,*,marks=None):
         self._alive()
         if slot not in ("Q","W","E","R"):
@@ -284,25 +314,29 @@ class Combat:
         duration=self.yi.ready_at[slot]-self.yi.now
         self.yi.ready_at[slot]=self.yi.now+ceil(duration*100/(100+self.policy.haste))
         self.yi.emit("scenario_cooldown",slot=slot,ready_at=self.yi.ready_at[slot])
-        if slot=="W" and self.policy.w_attack_reset:
+        if (slot=="W" and self.policy.w_attack_reset) or (slot=="E" and self.policy.documented_yi):
             self.next_attack=self.yi.now
-            self.yi.emit("scenario_attack_reset",policy="explicit_hypothesis")
+            self.yi.emit("scenario_attack_reset",slot=slot,policy="documented_5.1" if slot=="E" else "explicit_hypothesis")
         self._drain()
 
+    @atomic
     def interrupt_w(self):
         result=self.yi.interrupt_w()
         self._drain()
         return result
 
+    @atomic
     def takedown(self):
         self._alive()
         self.yi.takedown()
         fraction=self.policy.takedown_remaining_reduction
-        if fraction is not None:
-            for slot in "QWE":
+        if fraction is not None or self.policy.documented_yi:
+            fractions={slot:(fraction if fraction is not None else (.9 if slot=="W" else .7)) for slot in "QWE"}
+            for slot,rate in fractions.items():
                 remaining=max(0,self.yi.ready_at[slot]-self.yi.now)
-                self.yi.ready_at[slot]=self.yi.now+ceil(remaining*(1-fraction))
-            self.yi.emit("scenario_takedown_reduction",fraction=fraction,policy="explicit_hypothesis")
+                # Round remaining milliseconds upward, correcting float representation near integers.
+                self.yi.ready_at[slot]=self.yi.now+ceil(remaining*(1-rate)-1e-9)
+            self.yi.emit("scenario_takedown_reduction",fractions=fractions,policy="explicit_hypothesis" if fraction is not None else "documented_5.1")
         self._drain()
 
     def summary(self):

@@ -70,6 +70,7 @@ class YiState:
     q_until: int = field(default=0, init=False)
     w_started: Optional[int] = field(default=None, init=False)
     w_until: int = field(default=0, init=False)
+    w_guard_until: int = field(default=0, init=False)
     w_ticks: int = field(default=0, init=False)
     e_until: int = field(default=0, init=False)
     r_until: int = field(default=0, init=False)
@@ -175,6 +176,7 @@ class YiState:
     def cast_w(self):
         self._cast("W", 25000, 50)
         self.w_started, self.w_until, self.w_ticks = self.now, self.now + 4000, 0
+        self.w_guard_until = self.now + 500
         self.emit("w_start")
 
     def interrupt_w(self):
@@ -184,15 +186,18 @@ class YiState:
         self.emit("w_end", reason="interrupted")
         return True
 
-    def w_reduction(self, *, damage_kind, origin):
-        """Only ordinary champion physical/magic first-window case is modeled."""
-        if not self.channeling:
+    def w_reduction(self, *, damage_kind, origin, documented=False):
+        """Ordinary champion physical/magic; other damage origins remain open."""
+        guard = documented and self.now < self.w_guard_until
+        if not self.channeling and not guard:
             return 0.0
         if origin != "champion" or damage_kind not in ("physical", "magic"):
             raise UnsupportedMechanic("W damage type or origin not modeled")
-        if self.now - self.w_started >= 500:
-            raise UnsupportedMechanic("W later reduction not established")
-        return .90
+        if guard or self.now - self.w_started < 500:
+            return .90
+        if documented:
+            return rank_value((.55,.60,.65,.70),self.w_rank)
+        raise UnsupportedMechanic("W later reduction not established")
 
     def cast_e(self):
         # Null inherited cost is not proof of zero; no modeled resource debit.

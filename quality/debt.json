@@ -1,71 +1,88 @@
 {
   "schema": 1,
   "patch": "7.3g",
-  "checkpoint": "M1.3 debt remediation",
+  "checkpoint": "M1.4 quality and evidence",
   "status": "candidate_pending_ci",
   "entries": [
     {
       "id": "D01",
       "type": "software",
-      "status": "fix_committed",
+      "status": "resolved",
       "description": "W first tick regression expected stale HP",
-      "evidence": "tests/test_defense.py"
+      "evidence": "tests/test_defense.py",
+      "verified_commit": "69c54fff980c660b6ec5b7c06eacb6bb0d0928a6",
+      "verified_run": 46427023415
     },
     {
       "id": "D02",
       "type": "software",
-      "status": "fix_committed",
+      "status": "resolved",
       "description": "Q cooldown refund trace reported 1000 when actual less",
-      "evidence": "tests/test_debt.py"
+      "evidence": "tests/test_debt.py",
+      "verified_commit": "69c54fff980c660b6ec5b7c06eacb6bb0d0928a6",
+      "verified_run": 46427023415
     },
     {
       "id": "D03",
       "type": "software",
-      "status": "fix_committed",
+      "status": "resolved",
       "description": "Invalid combat configuration and packet types accepted or failed inconsistently",
-      "evidence": "tests/test_debt.py"
+      "evidence": "tests/test_debt.py",
+      "verified_commit": "69c54fff980c660b6ec5b7c06eacb6bb0d0928a6",
+      "verified_run": 46427023415
     },
     {
       "id": "D04",
       "type": "software",
-      "status": "fix_committed",
+      "status": "resolved",
       "description": "Overflow in target damage/heal/shield could poison state",
-      "evidence": "tests/test_debt.py"
+      "evidence": "tests/test_debt.py",
+      "verified_commit": "69c54fff980c660b6ec5b7c06eacb6bb0d0928a6",
+      "verified_run": 46427023415
     },
     {
       "id": "D05",
       "type": "software",
-      "status": "fix_committed",
+      "status": "resolved",
       "description": "Nested trace payload shared with mutable core event",
-      "evidence": "tests/test_debt.py"
+      "evidence": "tests/test_debt.py",
+      "verified_commit": "69c54fff980c660b6ec5b7c06eacb6bb0d0928a6",
+      "verified_run": 46427023415
     },
     {
       "id": "D06",
       "type": "software",
-      "status": "fix_committed",
+      "status": "resolved",
       "description": "Summary omitted shield damage, incoming HP damage and healing",
-      "evidence": "tests/test_debt.py"
+      "evidence": "tests/test_debt.py",
+      "verified_commit": "69c54fff980c660b6ec5b7c06eacb6bb0d0928a6",
+      "verified_run": 46427023415
     },
     {
       "id": "D07",
       "type": "software",
-      "status": "fix_committed",
+      "status": "resolved",
       "description": "Historical docs presented obsolete combat limitations as current",
-      "evidence": "docs/M1_COMBAT.md"
+      "evidence": "docs/M1_COMBAT.md",
+      "verified_commit": "69c54fff980c660b6ec5b7c06eacb6bb0d0928a6",
+      "verified_run": 46427023415
     },
     {
       "id": "D08",
       "type": "software",
-      "status": "fix_committed",
+      "status": "resolved",
       "description": "Invalid hit callback could mutate passive before failing",
-      "evidence": "tests/test_debt.py"
+      "evidence": "tests/test_debt.py",
+      "verified_commit": "69c54fff980c660b6ec5b7c06eacb6bb0d0928a6",
+      "verified_run": 46427023415
     },
     {
       "id": "D09",
       "type": "software",
-      "status": "open",
+      "status": "partial",
       "description": "Combat action transaction safety for extreme inputs and public mutable state",
-      "evidence": "yilab/combat.py"
+      "evidence": "yilab/combat.py",
+      "resolution": "Atomic rollback for Combat public actions, bounded state snapshot; public mutable legacy state still exposed."
     },
     {
       "id": "D10",
@@ -84,37 +101,42 @@
     {
       "id": "D12",
       "type": "software",
-      "status": "open",
+      "status": "fix_committed",
       "description": "Structured evidence registry and strict release gate not yet implemented",
-      "evidence": "docs/ROADMAP.md"
+      "evidence": "docs/ROADMAP.md",
+      "resolution": "Structured evidence registry, validation and strict gate with blocked exit."
     },
     {
       "id": "B01",
       "type": "evidence",
       "status": "blocked",
       "description": "Reconcile inherited legacy formula and stats to target patch",
-      "evidence": "data/catalog.json"
+      "evidence": "data/catalog.json",
+      "progress": "Official patch values for Q/E/AS/HP growth checked; current secondary source agrees on core values. Full patch chain and remaining stats not reconciled."
     },
     {
       "id": "B02",
       "type": "evidence",
       "status": "blocked",
       "description": "Exact P threshold/retarget, Q refund/cooldown/targeting, E cost and R reset/extension rules",
-      "evidence": "docs/M1_CORE.md"
+      "evidence": "docs/M1_CORE.md",
+      "progress": "Documented E reset and R takedown reductions implemented opt-in; P/Q exact event semantics and E resource/retarget remain."
     },
     {
       "id": "B03",
       "type": "evidence",
       "status": "blocked",
       "description": "W later mitigation, missing HP scaling, turret and true damage, reset timing",
-      "evidence": "docs/M1_DEFENSE.md"
+      "evidence": "docs/M1_DEFENSE.md",
+      "progress": "W post-interruption initial mitigation and later rank-based reduction implemented opt-in; heal curve/turret/true damage remain."
     },
     {
       "id": "B04",
       "type": "evidence",
       "status": "blocked",
       "description": "Live-client reference traces and patch-specific proc ordering",
-      "evidence": "docs/M1_COMBAT.md"
+      "evidence": "docs/M1_COMBAT.md",
+      "progress": "Client cases specified; no live traces supplied."
     }
   ]
 }

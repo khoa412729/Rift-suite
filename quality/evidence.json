@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "patch": "7.3g",
+  "game": "Wild Rift",
+  "mode": "ranked",
+  "sources": [
+    {
+      "id": "riot51",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1/",
+      "kind": "official_patch",
+      "patch": "5.1",
+      "claims": [
+        "E attack reset",
+        "R remaining basic cooldown reductions Q/E 70%, W 90%",
+        "W initial 90% mitigation for 500ms"
+      ]
+    },
+    {
+      "id": "riot51b",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1b/",
+      "kind": "official_patch",
+      "patch": "5.1b",
+      "claims": [
+        "W initial mitigation persists after interruption"
+      ]
+    },
+    {
+      "id": "riot70",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+      "kind": "official_patch",
+      "patch": "7.0",
+      "claims": [
+        "E 30/35/40/45 + 25% bonus AD"
+      ]
+    },
+    {
+      "id": "riot70c",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0c/",
+      "kind": "official_patch",
+      "patch": "7.0c",
+      "claims": [
+        "Q cooldown 17/16/15/14",
+        "Q base 20/60/100/140",
+        "Q monster/minion bonus 105/135/165/195"
+      ]
+    },
+    {
+      "id": "riot73",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "kind": "official_patch",
+      "patch": "7.3",
+      "claims": [
+        "HP growth 130",
+        "AS ratio/base .679, bonus .18, growth .018"
+      ]
+    },
+    {
+      "id": "riot73g",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+      "kind": "official_patch",
+      "patch": "7.3g",
+      "claims": [
+        "Yi 105% to 100% damage taken change belongs to non-ranked mode section; do not import to ranked"
+      ]
+    },
+    {
+      "id": "wrfire73g",
+      "url": "https://www.wildriftfire.com/guide/master-yi",
+      "kind": "secondary",
+      "patch": "7.3g",
+      "claims": [
+        "P fourth auto double",
+        "Q repeat .25, refund 1s, crit bonus .6",
+        "W later mitigation .55/.60/.65/.70 and missing-health healing up to double",
+        "E and R corroborate documented resets"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "C01",
+      "blocker": "B01",
+      "status": "documented_partial",
+      "sources": [
+        "riot70",
+        "riot70c",
+        "riot73",
+        "riot73g",
+        "wrfire73g"
+      ],
+      "procedure": "Compare ranked client level 1/15 stats and all ability ranks against source; record build and exact patch."
+    },
+    {
+      "id": "C02",
+      "blocker": "B02",
+      "status": "documented_partial",
+      "sources": [
+        "riot51",
+        "wrfire73g"
+      ],
+      "procedure": "Measure P threshold, secondary retarget and Q refund under single/double hits; test E reset; compare Q/W/E cooldown before/after champion takedown with R learned."
+    },
+    {
+      "id": "C03",
+      "blocker": "B03",
+      "status": "documented_partial",
+      "sources": [
+        "riot51",
+        "riot51b",
+        "wrfire73g"
+      ],
+      "procedure": "Measure W damage at 0/499/500/501ms and after interrupt; repeat turret/true damage, rank and missing-HP grid; record healing and attack timer."
+    },
+    {
+      "id": "C04",
+      "blocker": "B04",
+      "status": "unverified",
+      "sources": [],
+      "procedure": "Capture client traces with P/E/Q and Rageblade/other on-hit; compare ordering, secondary hit, death and cooldown deltas. At least three repeated observations per setup."
+    }
+  ],
+  "client_verified": 0
+}
