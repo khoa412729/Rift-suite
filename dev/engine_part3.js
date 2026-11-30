@@ -1169,8 +1169,40 @@ function mechanism1044(snap,target,runes=[],opts={},db=KDB){
  const defense=defOn?defense1047(snap,o,runes,db):null;
  if(defense)out.notes.push(...DEF_NOTES);
  function ownPct(){return defense?defense.hpPct():o.ownHP;}
- function stats(){const focus=rune('Absolute Focus')&&ownPct()>70?1:0;let ad=s.ad+(defense&&has("Sterak's Gage")?.5*base.ad:0)+r8AD(dyn,t)+r7AD(dyn,t,s.ad)+r6AD(dyn,t,o.level)+(vayne&&o.championUltRank&&t<[8,10,12][o.championUltRank-1]?[40,50,60][o.championUltRank-1]:0)+(o.adaptiveMagic?0:conq*lv(3,5)+focus*lv(2,18));if(expanded&&has("Overlord's Bloodmail"))ad=(ad+.025*Math.max(0,ownMax-base.hp))*(1+.09*Math.min(1,(100-ownPct())/70));const ap=(apBase+(dyn?.r5&&snap.n==='Veigar'?dyn.r5.stacks:0)+(o.adaptiveMagic?conq*lv(5,8.33)+focus*lv(3.3,30):0))*apMult*(expanded&&has('Blackfire Torch')&&t<ext.blackEnd+1e-8?1.04:1);const extra=(expanded&&has('Phantom Dancer')&&t<ext.pdUntil?ext.pd*6:0)+r8AS(dyn,t)+r7AS(dyn,t)+r6AS(dyn,t,o.level)+(dyn?dyn.ezStacks*13+(dyn.flurry>0?40:0):0)+(yi&&o.championUltRank&&t<7?[30,60,90][o.championUltRank-1]:0)+guin*8+lt*(o.source==='riot'?(o.ranged?6.4:8):(o.ranged?4.8:6))+(rune('Legend: Alacrity')?3+1.5*o.legend:0);const as=attackSpeed10(snap.n,o.level,s.as+extra,db),z={ad,ap,bad:Math.max(0,ad-base.ad),as:as?.value??0,bonusAS:(as?.bonus??0)*100};return dyn?.r9?r9Stats(dyn,t,z,as,staticAS,s.as+extra,s.crit,o.level,db,base):z;}
- if(o.inspectInitial===true){const z=stats();return {status:'initial-state',combat:{ad:z.ad,ap:z.ap,attackSpeed:staticAS?z.as:null,crit:z.crit??s.crit,hp:ownMax,armor:s.armor,mr:s.mr,flatMagicPen:s.flatMagicPen},omitted,notes:out.notes,scheduledActions:dyn?.stages.length??sequence?.stages?.length??0};}
+ // Ordered stat phases shared by combat execution and optional starting-state provenance.
+ const statChange=(audit,key,source,before,after)=>{if(audit&&Number.isFinite(before)&&Number.isFinite(after)&&before!==after)audit.push({key,source,before,after,delta:after-before});return after;};
+ const statAdd=(audit,key,source,before,value)=>statChange(audit,key,source,before,before+value);
+ const statMultiply=(audit,key,source,before,factor)=>statChange(audit,key,source,before,before*factor);
+ function stats(audit=null){const focus=rune('Absolute Focus')&&ownPct()>70?1:0;
+  let ad=s.ad;
+  ad=statAdd(audit,'ad',"Sterak's Gage · defense model",ad,defense&&has("Sterak's Gage")?.5*base.ad:0);
+  ad=statAdd(audit,'ad','R8 champion AD state',ad,r8AD(dyn,t));
+  ad=statAdd(audit,'ad','R7 champion AD state',ad,r7AD(dyn,t,s.ad));
+  ad=statAdd(audit,'ad','R6 champion AD state',ad,r6AD(dyn,t,o.level));
+  ad=statAdd(audit,'ad','Legacy Vayne R',ad,vayne&&o.championUltRank&&t<[8,10,12][o.championUltRank-1]?[40,50,60][o.championUltRank-1]:0);
+  ad=statAdd(audit,'ad','Conqueror / Absolute Focus',ad,o.adaptiveMagic?0:conq*lv(3,5)+focus*lv(2,18));
+  if(expanded&&has("Overlord's Bloodmail")){ad=statAdd(audit,'ad',"Overlord's Bloodmail · bonus HP",ad,.025*Math.max(0,ownMax-base.hp));ad=statMultiply(audit,'ad',"Overlord's Bloodmail · missing HP",ad,1+.09*Math.min(1,(100-ownPct())/70));}
+  let ap=statChange(audit,'ap','Riftmaker · bonus HP',snap.s.ap,apBase);
+  ap=statAdd(audit,'ap','Veigar · initial / accumulated stacks',ap,dyn?.r5&&snap.n==='Veigar'?dyn.r5.stacks:0);
+  ap=statAdd(audit,'ap','Conqueror / Absolute Focus',ap,o.adaptiveMagic?conq*lv(5,8.33)+focus*lv(3.3,30):0);
+  ap=statMultiply(audit,'ap',"Rabadon's Deathcap",ap,apMult);
+  ap=statMultiply(audit,'ap','Blackfire Torch · active burn',ap,expanded&&has('Blackfire Torch')&&t<ext.blackEnd+1e-8?1.04:1);
+  let extra=statChange(audit,'extraAS','Phantom Dancer',0,expanded&&has('Phantom Dancer')&&t<ext.pdUntil?ext.pd*6:0);
+  extra=statAdd(audit,'extraAS','R8 champion AS state',extra,r8AS(dyn,t));
+  extra=statAdd(audit,'extraAS','R7 champion AS state',extra,r7AS(dyn,t));
+  extra=statAdd(audit,'extraAS','R6 champion AS state',extra,r6AS(dyn,t,o.level));
+  extra=statAdd(audit,'extraAS','Ezreal / Lee Sin state',extra,dyn?dyn.ezStacks*13+(dyn.flurry>0?40:0):0);
+  extra=statAdd(audit,'extraAS','Legacy Master Yi R',extra,yi&&o.championUltRank&&t<7?[30,60,90][o.championUltRank-1]:0);
+  extra=statAdd(audit,'extraAS',"Guinsoo's Rageblade",extra,guin*8);
+  extra=statAdd(audit,'extraAS','Lethal Tempo',extra,lt*(o.source==='riot'?(o.ranged?6.4:8):(o.ranged?4.8:6)));
+  extra=statAdd(audit,'extraAS','Legend: Alacrity',extra,rune('Legend: Alacrity')?3+1.5*o.legend:0);
+  const as=attackSpeed10(snap.n,o.level,s.as+extra,db),z={ad,ap,bad:Math.max(0,ad-base.ad),as:as?.value??0,bonusAS:(as?.bonus??0)*100};
+  if(staticAS&&as)statChange(audit,'attackSpeed','Generic AS model / cap',staticAS.value,as.value);
+  const final=dyn?.r9?r9Stats(dyn,t,z,as,staticAS,s.as+extra,s.crit,o.level,db,base):z;
+  if(dyn?.r9){statChange(audit,'ad',snap.n+' · special conversion',z.ad,final.ad);if(staticAS&&as)statChange(audit,'attackSpeed',snap.n+' · special conversion',z.as,final.as);statChange(audit,'crit',snap.n+' · special conversion / cap',s.crit,final.crit);}
+  return final;
+ }
+ if(o.inspectInitial===true){const modifierTrace=[],z=stats(modifierTrace);statChange(modifierTrace,'flatMagicPen','Infinity Orb · overlay fallback',snap.s.flatMagicPen,s.flatMagicPen);return {status:'initial-state',combat:{ad:z.ad,ap:z.ap,attackSpeed:staticAS?z.as:null,crit:z.crit??s.crit,hp:ownMax,armor:s.armor,mr:s.mr,flatMagicPen:s.flatMagicPen},modifierTrace,omitted,notes:out.notes,scheduledActions:dyn?.stages.length??sequence?.stages?.length??0};}
  function state(){return {hp,guin,lt,conq,cleave,light,dark,as:stats().as,antiHeal,antiShield,armor:s.armor+light*lv(5,8),mr:s.mr+light*lv(5,8)};}
  function expire(){if(expanded){if(t>=ext.pdUntil)ext.pd=0;if(t>=ext.bloodUntil)ext.blood=0;if(t-ext.lastPrimary>=5){ext.empActive=false;ext.empStacks=0;}}if(t>=champExpiry)champStacks=0;if(t>=cleaveExp)cleave=0;if(t>=lightExp)light=0;if(t>=darkExp)dark=0;if(t>=ltExp)lt=0;if(t>=conqExp)conq=0;if(t>=healExp)antiHeal=0;if(t>=shieldExp)antiShield=0;}
  function record(name,kind,raw,damage=0,effective=0,ability=false){const row={t:+t.toFixed(2),name,kind,raw,damage,effective,...state()};out.rows.push(row);emit('packet',name,{rowIndex:out.rows.length-1,damageKind:kind,ability,origin:packetOrigin,raw,damage,effective});const b=out.bySource[name]??={count:0,damage:0,raw:0,effective:0,healing:0};b.count++;b.damage+=damage;b.effective+=effective;if(kind==='heal')b.healing+=raw;else b.raw+=raw;}
@@ -1456,7 +1488,7 @@ function labRunR3(cfg,items,db=KDB){
  const target={hp:cfg.hp,armor:cfg.armor,mr:cfg.mr};if(![cfg.hp,cfg.armor,cfg.mr,cfg.seconds,cfg.uptime].every(Number.isFinite)||cfg.hp<1||cfg.hp>1000000||cfg.armor< -500||cfg.armor>2000||cfg.mr< -500||cfg.mr>2000)throw Error('Target stats không hợp lệ.');
  if(!Array.isArray(cfg.runes)||cfg.runes.some(x=>!Object.hasOwn(MECH1044.runes,x)&&!(cfg.itemOverlay&&Object.hasOwn(RUNE1046,x))&&!(cfg.advancedOverlay&&Object.hasOwn(R2_RUNE,x))&&!(cfg.defEnabled&&Object.hasOwn(DEF_RUNES,x)))||cfg.runes.filter(x=>KEYSTONES.has(x)).length>1||cfg.runes.length>5)throw Error('Chọn tối đa 1 keystone + 4 proc minor; không phải full rune page.');
  const snap=labInventoryR3(cfg.n,items,cfg.level,target,cfg.budget,db),o={level:cfg.level,seconds:cfg.seconds,uptime:cfg.mode==='script'?0:cfg.uptime,castInterval:0,ranged:cfg.ranged,adaptiveMagic:cfg.magic,allowTemplate:cfg.allowTemplate,championMode:cfg.adapter&&cfg.mode==='auto',championRank:cfg.rank,championUltRank:cfg.ultRank,itemOverlay:cfg.itemOverlay===true,advancedOverlay:cfg.advancedOverlay===true,energyStart:cfg.energyStart,fleetStart:cfg.fleetStart,attackCharge:cfg.attackCharge,moveChargePerSec:cfg.moveChargePerSec,fleetCastCharge:cfg.fleetCastCharge,firstInitiative:cfg.firstInitiative,shojinTrue:cfg.shojinTrue,targetHP:cfg.targetHPPct??100,ownHP:cfg.ownHPPct??100,proximity:cfg.proximity??true};
- if(cfg.inspectInitial===true)o.inspectInitial=true;if(cfg.traceEvents===true)o.traceEvents=true;if(cfg.manualAttacks!==undefined&&cfg.inspectInitial!==true){o.manualAttacks=validateManualAttacks(cfg.manualAttacks,cfg.seconds);o.uptime=100;}
+ if(cfg.inspectInitial===true)o.inspectInitial=true;if(cfg.traceEvents===true)o.traceEvents=true;if(cfg.manualAttacks!==undefined){if(cfg.inspectInitial!==true)o.manualAttacks=validateManualAttacks(cfg.manualAttacks,cfg.seconds);o.uptime=100;}
  if(cfg.defEnabled)o.defense={events:defParse1047(cfg.defText||''),enemyAS:cfg.defAS,enemyAuto:cfg.defAuto,armorPen:cfg.defPen,magicPen:cfg.defMPen,flatArmorPen:cfg.defFlat,flatMagicPen:cfg.defMFlat,regen:cfg.defRegen,omnivamp:cfg.defVamp};
  if(cfg.mode!=='auto'||(cfg.dynamic&&LAB_R9.profiles[cfg.n]&&!cfg.adapter)||(cfg.inspectInitial===true&&cfg.dynamic&&R9_PROFILES[cfg.n]&&cfg.inspectEmpty===true)){const seq={actions:cfg.mode==='auto'?[]:cfg.actions,allowBaseline:cfg.allowBaseline,manaPct:cfg.manaPct};if(cfg.dynamic)o.sequenceR4={...seq,revision:9,initialStacks:cfg.initialStacks??0,regen:cfg.regen,ammo:cfg.ammo,corkiCost:cfg.corkiCost};else o.sequenceR3=seq;}
  const r=mechanism1044(snap,target,cfg.runes,o,db);return {snap,result:r};
