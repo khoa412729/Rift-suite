@@ -92,6 +92,11 @@ def _apply(t,a):
         keys(args,("name","amount","interval","ticks")); t.periodic_heal(**args)
     elif op=="cleanse":
         keys(args,("kinds",)); t.cleanse(**args)
+    elif op=="stack_mark":
+        keys(args,("target","name","threshold","packet","duration"),("initial","trigger"))
+        args=dict(args); args["packet"]=construct(Damage,args["packet"]); t.grant_stack_mark(**args)
+    elif op=="resistance_buff":
+        keys(args,("target","name","kind","amount","duration")); t.grant_resistance_buff(**args)
     elif op=="spell_shield":
         keys(args,("target","duration")); t.grant_spell_shield(**args)
     elif op=="directional":

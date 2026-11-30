@@ -45,7 +45,7 @@ def extract(result,metric,index=0):
                 for r in trace if r.get("event")=="scenario_takedown_reduction"]
     elif metric=="damage_sequence":
         # E is part of the AA/P packet, not a proven separate ordered proc.
-        values=[[("proc:"+r["source"] if r["source_kind"]=="synthetic_proc" else "ally:"+r["source"] if r["source_kind"]=="ally_proc" else
+        values=[[("proc:"+r["source"] if r["source_kind"]=="synthetic_proc" else "ally:"+r["source"] if r["source_kind"]=="ally_proc" else "stack:"+r["source"] if r["source_kind"]=="stack_proc" else "periodic:"+r["source"] if r["source_kind"]=="periodic_scenario" else
                   r["source"]+("+E" if r["source_kind"] in ("primary_auto","secondary_auto") and r["true"]>0 else ""))
                  for r in trace if r["kind"]=="damage"]]
         require(bool(values[0]),"no damage events")

@@ -84,12 +84,14 @@ class Target:
     resistance_debuffs: dict = field(default_factory=dict,init=False)
     spell_shield_until: int = field(default=0,init=False)
     directional_guard: tuple | None = field(default=None,init=False)
+    stack_marks: dict = field(default_factory=dict,init=False)
+    resistance_buffs: dict = field(default_factory=dict,init=False)
 
     def directional(self,now):
         return self.directional_guard if self.directional_guard and self.directional_guard[0]>now else None
 
     def reduced_resistance(self,kind,now):
-        base=self.armor if kind=="armor" else self.mr
+        base=(self.armor if kind=="armor" else self.mr)+sum(amount for expires,k,amount in self.resistance_buffs.values() if k==kind and expires>now)
         active=[(flat,pct) for expires,k,flat,pct in self.resistance_debuffs.values() if k==kind and expires>now]
         # Explicit scenario: flat reduction then multiplicative percent reduction;
         # flat reduction may create negative resistance, percent applies only above zero.
@@ -131,6 +133,18 @@ class Target:
             raise ValueError("target state")
         if not isinstance(self.attack_guards,dict) or any(k not in ("dodge","block") or type(v) is not int or v<0 for k,v in self.attack_guards.items()):
             raise ValueError("attack guard state")
+        if not isinstance(self.stack_marks,dict) or not isinstance(self.resistance_buffs,dict):
+            raise ValueError("stack or resistance buff state")
+        for name,entry in self.stack_marks.items():
+            if not isinstance(name,str) or not name or not isinstance(entry,tuple) or len(entry)!=5:
+                raise ValueError("stack mark state")
+            expires,threshold,count,trigger,packet=entry
+            if type(expires) is not int or expires<0 or type(threshold) is not int or threshold<1 or type(count) is not int or not 0<=count<threshold or trigger not in ("on_hit","on_attack") or not isinstance(packet,Damage):
+                raise ValueError("stack mark state")
+        for name,entry in self.resistance_buffs.items():
+            if not isinstance(name,str) or not name or not isinstance(entry,tuple) or len(entry)!=3 or type(entry[0]) is not int or entry[0]<0 or entry[1] not in ("armor","mr"):
+                raise ValueError("resistance buff state")
+            nonnegative(entry[2],"resistance bonus")
         if type(self.spell_shield_until) is not int or self.spell_shield_until<0:
             raise ValueError("spell shield state")
         if self.directional_guard is not None:
@@ -585,6 +599,17 @@ class Combat:
                             self._ally_hits[name]=(expires,trigger,packet,remaining)
                         else:
                             del self._ally_hits[name]
+                for name,(expires,threshold,count,trigger,packet) in sorted(self.targets[target].stack_marks.items()):
+                    if self.targets[target].hp<=0:
+                        break
+                    if expires<=event.time_ms or (secondary and trigger=="on_attack"):
+                        continue
+                    count+=1
+                    self.trace.append({"time_ms":event.time_ms,"kind":"stack_mark_progress","target":target,"name":name,"count":count,"threshold":threshold,"status":"scenario_model"})
+                    if count==threshold:
+                        self._damage(event.time_ms,target,packet,name,source_kind="stack_proc")
+                        count=0
+                    self.targets[target].stack_marks[name]=(expires,threshold,count,trigger,packet)
         self._cursor=len(self.yi.events)
 
     def _alive(self):
@@ -662,6 +687,8 @@ class Combat:
         for t in [*self.targets.values(),self.self_target]:
             if t is not None:
                 t.resistance_debuffs={k:v for k,v in t.resistance_debuffs.items() if v[0]>time_ms}
+                t.resistance_buffs={k:v for k,v in t.resistance_buffs.items() if v[0]>time_ms}
+                t.stack_marks={k:v for k,v in t.stack_marks.items() if v[0]>time_ms}
                 if t.spell_shield_until<=time_ms:
                     t.spell_shield_until=0
                 if t.directional_guard and t.directional_guard[0]<=time_ms:
@@ -682,6 +709,25 @@ class Combat:
         s=TimedShield(name,amount,self.yi.now+duration,kind,blocks_control)
         nonnegative(t.shield+sum(x.amount for x in t.timed_shields)+amount,"shield total")
         t.timed_shields.append(s)
+
+    @atomic
+    def grant_stack_mark(self,target,name,threshold,packet,duration,initial=0,trigger="on_hit"):
+        self._alive()
+        t=self._target(target)
+        if not isinstance(name,str) or not name or name in t.stack_marks or not isinstance(packet,Damage) or type(duration) is not int or duration<=0 or type(threshold) is not int or threshold<1 or type(initial) is not int or not 0<=initial<threshold or trigger not in ("on_hit","on_attack"):
+            raise ValueError("stack mark configuration")
+        t.stack_marks[name]=(self.yi.now+duration,threshold,initial,trigger,packet)
+        self.trace.append({"time_ms":self.yi.now,"kind":"stack_mark_start","target":target,"name":name,"threshold":threshold,"initial":initial,"expires":self.yi.now+duration,"status":"scenario_model"})
+
+    @atomic
+    def grant_resistance_buff(self,target,name,kind,amount,duration):
+        t=self.self_target if target is None else self._target(target)
+        if t is None or t.hp<=0 or not isinstance(name,str) or not name or name in t.resistance_buffs or kind not in ("armor","mr") or type(duration) is not int or duration<=0:
+            raise ValueError("resistance buff configuration")
+        nonnegative(amount,"resistance bonus")
+        t.resistance_buffs[name]=(self.yi.now+duration,kind,amount)
+        t.reduced_resistance(kind,self.yi.now)
+        self.trace.append({"time_ms":self.yi.now,"kind":"resistance_buff_start","target":target,"name":name,"resistance":kind,"amount":amount,"expires":self.yi.now+duration,"status":"scenario_model"})
 
     @atomic
     def periodic_hit(self,target,packet,name):

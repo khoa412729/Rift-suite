@@ -169,7 +169,7 @@
     ],
     "resistance_buff": [
       "resistance_buff",
-      "gap"
+      "generic"
     ],
     "parry": [
       "parry",
@@ -181,7 +181,7 @@
     ],
     "ally_stack_proc": [
       "stack_proc",
-      "gap"
+      "partial"
     ],
     "stun": [
       "control",
@@ -261,7 +261,7 @@
     ],
     "stack_proc": [
       "stack_proc",
-      "gap"
+      "partial"
     ],
     "root": [
       "control",

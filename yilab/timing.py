@@ -180,6 +180,15 @@ class TimedCombat:
         self._dots[name]=(c.yi.now+interval,interval,ticks,target,packet)
         c.trace.append({"time_ms":c.yi.now,"kind":"periodic_damage_start","name":name,"target":target,"ticks":ticks,"interval":interval,"status":"scenario_model"})
 
+    def _cancel_defeated_dots(self,end):
+        c=self._c
+        for name,entry in sorted(self._dots.items()):
+            target=entry[3]
+            recipient=c.self_target if target is None else c.targets[target]
+            if recipient.hp<=0 or (c.self_target is not None and c.self_target.hp<=0):
+                del self._dots[name]
+                c.trace.append({"time_ms":end,"kind":"periodic_damage_cancel","name":name,"reason":"defeated","status":"scenario_model"})
+
     def _resolve_periodic_damage(self,end):
         c=self._c
         for name,(due,interval,left,target,packet) in sorted(self._dots.items()):
@@ -200,13 +209,7 @@ class TimedCombat:
                 self._dots[name]=(due+interval,interval,left-1,target,packet)
             if c.self_target is not None and c.self_target.hp<=0:
                 self._cancel("defeated")
-        # Defeat cancels remaining schedules under this bounded scenario policy.
-        for name,entry in list(self._dots.items()):
-            target=entry[3]
-            recipient=c.self_target if target is None else c.targets[target]
-            if recipient.hp<=0 or (c.self_target is not None and c.self_target.hp<=0):
-                del self._dots[name]
-                c.trace.append({"time_ms":end,"kind":"periodic_damage_cancel","name":name,"reason":"defeated","status":"scenario_model"})
+        self._cancel_defeated_dots(end)
 
     def _resolve_periodic_heals(self,end):
         c=self._c
@@ -246,6 +249,8 @@ class TimedCombat:
                          "ally_buffs":self._c.buff_snapshot(),
                          "ally_hits":{k:{"expires":v[0],"trigger":v[1],"charges":v[3]} for k,v in sorted(self._c._ally_hits.items())},
                          "target_resistances":{k:{"armor":v.reduced_resistance("armor",self._c.yi.now),"mr":v.reduced_resistance("mr",self._c.yi.now)} for k,v in self._c.targets.items()},
+                         "yi_resistances":{k:self._c.self_target.reduced_resistance(k,self._c.yi.now) for k in ("armor","mr")} if self._c.self_target else None,
+                         "stack_marks":{k:{name:{"expires":v[0],"threshold":v[1],"count":v[2],"trigger":v[3]} for name,v in sorted(target.stack_marks.items())} for k,target in self._c.targets.items()},
                          "effective_attack_speed":self._c.effective_attack_speed()*self._slow_multiplier("attack_speed_slow"),
                          "ally_movement_bonus":self._c._bonus("movement_speed",self._c.yi.now),
                          "effective_reach":self.effective_reach(),"tenacity":self._c.tenacity(self._c.yi.now),
@@ -335,6 +340,14 @@ class TimedCombat:
         return self._c.grant_timed_shield(*args,**kwargs)
 
     @transaction
+    def grant_stack_mark(self,*args,**kwargs):
+        return self._c.grant_stack_mark(*args,**kwargs)
+
+    @transaction
+    def grant_resistance_buff(self,*args,**kwargs):
+        return self._c.grant_resistance_buff(*args,**kwargs)
+
+    @transaction
     def grant_spell_shield(self,*args,**kwargs):
         return self._c.grant_spell_shield(*args,**kwargs)
 
@@ -376,7 +389,9 @@ class TimedCombat:
             expiry=[v[0] for v in self._controls.values() if v[0]>now]+[v[0] for v in c._buffs.values() if v[0]>now]+[v[0] for v in c._ally_hits.values() if v[0]>now]+[v[0] for v in self._zones.values() if v[0]>now]
             if expiry: end=min(end,min(expiry))
             if self._heals: end=min(end,min(v[0] for v in self._heals.values()))
-            if self._dots: end=min(end,min(v[0] for v in self._dots.values()))
+            if self._dots:
+                end=min(end,min(v[0] for v in self._dots.values()))
+                if c.yi.untargetable: end=min(end,c.yi.q_until)
             if self._pending:
                 end=min(end,now+max(1,ceil((self._windup-self._progress)/rate)))
             old_progress=self._progress
@@ -403,9 +418,9 @@ class TimedCombat:
                     if retarget is not None and self._dist[retarget]>self.effective_reach():
                         retarget=None
                     c.auto(target,crit_primary=crit,crit_secondary=secondary,retarget=retarget,blind=bool(self._active("blind")))
+                    if self._dots: self._cancel_defeated_dots(end)
                     if c.self_target is not None and c.self_target.hp<=0:
                         if self._heals: self._resolve_periodic_heals(end)
-                        if self._dots: self._resolve_periodic_damage(end)
             if old_progress<1 and self._progress>=1 and self._pending is None:
                 # Natural recovery only; cancelled windup has its own event.
                 if not (c.trace and c.trace[-1].get("kind")=="windup_cancel" and c.trace[-1]["time_ms"]==end):
