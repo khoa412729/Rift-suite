@@ -82,6 +82,11 @@ class Target:
     defenses: dict = field(default_factory=dict,init=False)
     retaliation: tuple | None = field(default=None,init=False)
     resistance_debuffs: dict = field(default_factory=dict,init=False)
+    spell_shield_until: int = field(default=0,init=False)
+    directional_guard: tuple | None = field(default=None,init=False)
+
+    def directional(self,now):
+        return self.directional_guard if self.directional_guard and self.directional_guard[0]>now else None
 
     def reduced_resistance(self,kind,now):
         base=self.armor if kind=="armor" else self.mr
@@ -126,6 +131,14 @@ class Target:
             raise ValueError("target state")
         if not isinstance(self.attack_guards,dict) or any(k not in ("dodge","block") or type(v) is not int or v<0 for k,v in self.attack_guards.items()):
             raise ValueError("attack guard state")
+        if type(self.spell_shield_until) is not int or self.spell_shield_until<0:
+            raise ValueError("spell shield state")
+        if self.directional_guard is not None:
+            g=self.directional_guard
+            if not isinstance(g,tuple) or len(g)!=3 or type(g[0]) is not int or g[0]<0 or g[2] not in ("front","rear",None):
+                raise ValueError("directional guard state")
+            if nonnegative(g[1],"directional reduction")>1:
+                raise ValueError("directional reduction")
         if not isinstance(self.defenses,dict):
             raise ValueError("defense state")
         for key,entry in self.defenses.items():
@@ -498,9 +511,21 @@ class Combat:
         if self.targets[target].defense("untargetable",time):
             self.trace.append({"time_ms":time,"kind":"damage_skipped","target":target,"source":source,"reason":"untargetable"})
             return
+        recipient=self.targets[target]
+        if source=="Q" and source_kind=="ability" and recipient.spell_shield_until>time:
+            recipient.spell_shield_until=0
+            self.trace.append({"time_ms":time,"kind":"spell_shield_consumed","target":target,"source":source,"status":"scenario_model"})
+            return
         amp=self._bonus("damage_amp",time)
         outgoing=self.outgoing if not amp else stack_modifiers(self.outgoing,Modifiers(physical_multiplier=1+amp,magic_multiplier=1+amp,true_multiplier=1+amp))
-        result=self.targets[target].receive(packet,outgoing,now=time)
+        guard=recipient.directional(time)
+        if guard:
+            if guard[2] is None:
+                raise UnsupportedMechanic("explicit outgoing source side required")
+            if guard[2]=="front":
+                factor=1-guard[1]
+                outgoing=stack_modifiers(outgoing,Modifiers(physical_multiplier=factor,magic_multiplier=factor,true_multiplier=factor))
+        result=recipient.receive(packet,outgoing,now=time)
         self.trace.append({"time_ms":time,"kind":"damage","target":target,"source":source,"source_kind":source_kind,
                            "physical":packet.physical,"magic":packet.magic,"true":packet.true,
                            **result,"status":"scenario_model"})
@@ -567,12 +592,12 @@ class Combat:
             raise ValueError("Yi defeated")
 
     @atomic
-    def incoming(self,packet,*,origin="champion",targeting="targeted",modifiers=None,hit_kind="unspecified"):
+    def incoming(self,packet,*,origin="champion",targeting="targeted",modifiers=None,hit_kind="unspecified",source_side=None):
         """Resolved incoming packet; targeting classification is supplied by caller."""
         self._alive()
         if self.self_target is None:
             raise ValueError("Yi health state required")
-        if (not isinstance(packet,Damage) or hit_kind not in ("unspecified","basic_attack","ability") or targeting not in ("targeted","persistent","area")
+        if (not isinstance(packet,Damage) or source_side not in (None,"front","rear") or hit_kind not in ("unspecified","basic_attack","ability") or targeting not in ("targeted","persistent","area")
                 or not isinstance(origin,str) or not origin
                 or (modifiers is not None and not isinstance(modifiers,Modifiers))):
             raise ValueError("incoming packet, targeting, origin or modifiers")
@@ -589,6 +614,22 @@ class Combat:
             result={"blocked":True,"reason":"scenario_"+guard}
             self.trace.append({"time_ms":self.yi.now,"kind":"incoming_blocked",**result,"status":"scenario_model"})
             return result
+        if self.self_target.spell_shield_until>self.yi.now and origin!="turret":
+            if hit_kind=="unspecified":
+                raise UnsupportedMechanic("explicit incoming hit kind required for spell shield")
+            if hit_kind=="ability":
+                self.self_target.spell_shield_until=0
+                result={"blocked":True,"reason":"scenario_spell_shield"}
+                self.trace.append({"time_ms":self.yi.now,"kind":"spell_shield_consumed","target":None,"source":origin,"status":"scenario_model"})
+                return result
+        directional=self.self_target.directional(self.yi.now)
+        if directional and origin!="turret":
+            side=source_side if source_side is not None else directional[2]
+            if side is None:
+                raise UnsupportedMechanic("explicit incoming source side required")
+            if side=="front":
+                factor=1-directional[1]
+                packet=Damage(physical=packet.physical*factor,magic=packet.magic*factor,true=packet.true*factor)
         if not self.self_target.defense("damage_immunity",self.yi.now) and (self.yi.channeling or ((self.policy.documented_yi or self.policy.extended_yi) and self.yi.now < self.yi.w_guard_until)):
             values={}
             for kind in ("physical","magic","true"):
@@ -621,6 +662,10 @@ class Combat:
         for t in [*self.targets.values(),self.self_target]:
             if t is not None:
                 t.resistance_debuffs={k:v for k,v in t.resistance_debuffs.items() if v[0]>time_ms}
+                if t.spell_shield_until<=time_ms:
+                    t.spell_shield_until=0
+                if t.directional_guard and t.directional_guard[0]<=time_ms:
+                    t.directional_guard=None
                 t.timed_shields[:]=[s for s in t.timed_shields if s.expires>time_ms]
                 t.attack_guards={k:v for k,v in t.attack_guards.items() if v>time_ms}
                 t.defenses={k:v for k,v in t.defenses.items() if v[0]>time_ms}
@@ -637,6 +682,34 @@ class Combat:
         s=TimedShield(name,amount,self.yi.now+duration,kind,blocks_control)
         nonnegative(t.shield+sum(x.amount for x in t.timed_shields)+amount,"shield total")
         t.timed_shields.append(s)
+
+    @atomic
+    def grant_spell_shield(self,target,duration):
+        t=self.self_target if target is None else self._target(target)
+        if t is None or t.hp<=0 or type(duration) is not int or duration<=0 or t.spell_shield_until>self.yi.now:
+            raise ValueError("spell shield configuration")
+        t.spell_shield_until=self.yi.now+duration
+        self.trace.append({"time_ms":self.yi.now,"kind":"spell_shield_start","target":target,"expires":t.spell_shield_until,"status":"scenario_model"})
+
+    @atomic
+    def grant_directional(self,target,duration,reduction,source_side=None):
+        t=self.self_target if target is None else self._target(target)
+        if t is None or t.hp<=0 or type(duration) is not int or duration<=0 or source_side not in (None,"front","rear") or t.directional(self.yi.now):
+            raise ValueError("directional configuration")
+        if nonnegative(reduction,"directional reduction")>1:
+            raise ValueError("directional reduction")
+        if target is not None and source_side is None:
+            raise ValueError("outgoing source side required")
+        t.directional_guard=(self.yi.now+duration,reduction,source_side)
+        self.trace.append({"time_ms":self.yi.now,"kind":"directional_start","target":target,"expires":self.yi.now+duration,"reduction":reduction,"side":source_side,"status":"scenario_model"})
+
+    @atomic
+    def directional_side(self,target,source_side):
+        t=self.self_target if target is None else self._target(target)
+        if t is None or t.hp<=0 or source_side not in ("front","rear") or not t.directional(self.yi.now):
+            raise ValueError("directional side configuration")
+        t.directional_guard=(*t.directional_guard[:2],source_side)
+        self.trace.append({"time_ms":self.yi.now,"kind":"directional_side","target":target,"side":source_side,"status":"scenario_model"})
 
     @atomic
     def grant_retaliation(self,target,packet,duration):

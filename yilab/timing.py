@@ -288,6 +288,18 @@ class TimedCombat:
         return self._c.grant_timed_shield(*args,**kwargs)
 
     @transaction
+    def grant_spell_shield(self,*args,**kwargs):
+        return self._c.grant_spell_shield(*args,**kwargs)
+
+    @transaction
+    def grant_directional(self,*args,**kwargs):
+        return self._c.grant_directional(*args,**kwargs)
+
+    @transaction
+    def directional_side(self,*args,**kwargs):
+        return self._c.directional_side(*args,**kwargs)
+
+    @transaction
     def grant_retaliation(self,*args,**kwargs):
         return self._c.grant_retaliation(*args,**kwargs)
 

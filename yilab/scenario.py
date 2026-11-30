@@ -89,6 +89,12 @@ def _apply(t,a):
         keys(args,("name","amount","interval","ticks")); t.periodic_heal(**args)
     elif op=="cleanse":
         keys(args,("kinds",)); t.cleanse(**args)
+    elif op=="spell_shield":
+        keys(args,("target","duration")); t.grant_spell_shield(**args)
+    elif op=="directional":
+        keys(args,("target","duration","reduction"),("source_side",)); t.grant_directional(**args)
+    elif op=="directional_side":
+        keys(args,("target","source_side")); t.directional_side(**args)
     elif op=="retaliation":
         keys(args,("target","packet","duration"))
         t.grant_retaliation(args["target"],construct(Damage,args["packet"]),args["duration"])
@@ -99,7 +105,7 @@ def _apply(t,a):
     elif op=="attack_guard":
         keys(args,("target","kind","duration")); t.grant_attack_guard(**args)
     elif op=="incoming":
-        keys(args,("packet",),("origin","targeting","modifiers","hit_kind"))
+        keys(args,("packet",),("origin","targeting","modifiers","hit_kind","source_side"))
         args=dict(args)
         args["packet"]=construct(Damage,args["packet"])
         if "modifiers" in args: args["modifiers"]=construct(Modifiers,args["modifiers"])

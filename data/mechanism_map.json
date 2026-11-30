@@ -177,7 +177,7 @@
     ],
     "directional_damage_block": [
       "directional_defense",
-      "gap"
+      "partial"
     ],
     "ally_stack_proc": [
       "stack_proc",
@@ -193,7 +193,7 @@
     ],
     "directional_damage_reduction": [
       "directional_defense",
-      "gap"
+      "partial"
     ],
     "first_hit_negation": [
       "first_hit_negation",
@@ -201,7 +201,7 @@
     ],
     "spell_shield": [
       "spell_shield",
-      "gap"
+      "partial"
     ],
     "self_heal": [
       "heal",
