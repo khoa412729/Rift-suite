@@ -20,3 +20,4 @@ jobs:
       - run: python -m yilab.acceptance
       - run: python -m yilab.champion_research
       - run: python -m yilab.scenario examples/multi_ally.json > /tmp/yi-multi-ally.json
+      - run: python -m yilab.champion_mapping

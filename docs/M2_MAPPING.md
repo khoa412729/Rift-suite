@@ -1,0 +1,3 @@
+# M2.6a mechanism mapping
+
+All 720 catalog slots receive an explicit research state. Structured inherited components/CC are mapped only when inherited skill name matches. Curated source tags retain separate origin and source IDs. Unknown descriptors are gaps; missing metadata is not mechanic absence. Generic means a synthetic engine action exists for this family, partial means incomplete semantics, gap means unsupported. No automatic role/applicability inference from inherited damage/shield/heal tags. Family counts overlap; never add them as unique slot counts. The original 7225 candidate IDs and outcomes are unchanged. No client verification.

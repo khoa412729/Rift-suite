@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "patch": "7.3g",
+  "mode": "ranked",
+  "tags": {
+    "component:physical": [
+      "incoming_damage",
+      "generic"
+    ],
+    "component:magic": [
+      "incoming_damage",
+      "generic"
+    ],
+    "component:true": [
+      "true_damage",
+      "partial"
+    ],
+    "component:shield": [
+      "shield",
+      "partial"
+    ],
+    "component:heal": [
+      "heal",
+      "partial"
+    ],
+    "component:statAD": [
+      "stat_buff",
+      "partial"
+    ],
+    "cc:airborne": [
+      "control",
+      "partial"
+    ],
+    "cc:silence": [
+      "control",
+      "generic"
+    ],
+    "cc:stun": [
+      "control",
+      "generic"
+    ],
+    "cc:root": [
+      "control",
+      "partial"
+    ],
+    "attack_dodge": [
+      "attack_prevention",
+      "generic"
+    ],
+    "on_hit_dodge": [
+      "on_hit_classification",
+      "gap"
+    ],
+    "attack_block": [
+      "attack_prevention",
+      "generic"
+    ],
+    "protective_zone": [
+      "protective_zone",
+      "gap"
+    ],
+    "movement_slow": [
+      "slow",
+      "partial"
+    ],
+    "attack_speed_slow": [
+      "slow",
+      "generic"
+    ],
+    "blind": [
+      "attack_prevention",
+      "generic"
+    ],
+    "untargetable": [
+      "untargetability",
+      "generic"
+    ],
+    "death_prevention": [
+      "death_floor",
+      "generic"
+    ],
+    "damage_immunity": [
+      "damage_immunity",
+      "generic"
+    ],
+    "ally_protection": [
+      "shield",
+      "partial"
+    ],
+    "magic_shield": [
+      "shield",
+      "generic"
+    ],
+    "control_immunity": [
+      "control_shield",
+      "partial"
+    ],
+    "polymorph": [
+      "control",
+      "partial"
+    ],
+    "movement_speed_buff": [
+      "stat_buff",
+      "partial"
+    ],
+    "ally_shield": [
+      "shield",
+      "generic"
+    ],
+    "bonus_attack_effect": [
+      "ally_hit",
+      "partial"
+    ],
+    "ally_hit": [
+      "ally_hit",
+      "generic"
+    ],
+    "limited_charges": [
+      "ally_hit",
+      "generic"
+    ],
+    "conditional_ally_selection": [
+      "target_selection",
+      "gap"
+    ],
+    "attack_speed_buff": [
+      "stat_buff",
+      "generic"
+    ],
+    "zone": [
+      "stat_zone",
+      "partial"
+    ],
+    "armor_reduction": [
+      "resistance_reduction",
+      "generic"
+    ],
+    "magic_resistance_reduction": [
+      "resistance_reduction",
+      "generic"
+    ],
+    "damage_over_time": [
+      "periodic_damage",
+      "gap"
+    ],
+    "attack_range_buff": [
+      "stat_buff",
+      "generic"
+    ],
+    "ally_heal": [
+      "heal",
+      "generic"
+    ],
+    "ally_cleanse": [
+      "cleanse",
+      "partial"
+    ],
+    "tenacity": [
+      "tenacity",
+      "partial"
+    ],
+    "overheal_shield": [
+      "overheal_shield",
+      "generic"
+    ]
+  }
+}
