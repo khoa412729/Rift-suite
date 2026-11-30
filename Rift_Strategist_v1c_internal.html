@@ -732,11 +732,15 @@ function assignments111(c,b,ap){const kind=roleKind107(c,b),eligible=engageAssig
  const all=(p,pred)=>p.roleProfiles.every(pred),mixed=(p,pred)=>p.roleProfiles.some(pred)&&!all(p,pred);
  const stableSide=eligible.filter(p=>all(p,x=>carryClass(x)==='side')).sort((a,b)=>b.v.side-a.v.side||b.v.dps-a.v.dps||a.n.localeCompare(b.n));
  const fight=eligible.filter(p=>all(p,x=>carryClass(x)==='fight')).sort((a,b)=>Number(all(b,x=>x.r===3))-Number(all(a,x=>x.r===3))||b.v.dps+b.resource-a.v.dps-a.resource||a.n.localeCompare(b.n));
- const carry=fight[0]?.n||null,peel=eligible.filter(p=>p.n!==carry&&all(p,x=>x.v.peel>=45)).sort((a,b)=>b.v.peel-a.v.peel||a.n.localeCompare(b.n))[0]?.n||null;
- const sideCarry=stableSide.find(p=>p.n!==engage&&p.n!==peel)?.n||null;
+ // Side capability is not an exclusive duty: if multiple stable side candidates are known,
+ // reserve one available damage dealer for grouping rather than sending every DPS away.
+ const reserve=!fight.length&&stableSide.length>=2?stableSide.filter(p=>p.n!==engage).sort((a,b)=>b.v.dps+b.resource-a.v.dps-a.resource||a.n.localeCompare(b.n))[0]:null;
+ const carry=fight[0]?.n||reserve?.n||null,peel=eligible.filter(p=>p.n!==carry&&all(p,x=>x.v.peel>=45)).sort((a,b)=>b.v.peel-a.v.peel||a.n.localeCompare(b.n))[0]?.n||null;
+ const sideCarry=stableSide.find(p=>p.n!==carry&&p.n!==engage&&p.n!==peel)?.n||null;
  const uncertain=eligible.filter(p=>mixed(p,x=>carryClass(x)==='fight')||mixed(p,x=>carryClass(x)==='side')||mixed(p,x=>x.v.peel>=45)).map(p=>p.n);
  const conflicting=stableSide.filter(p=>p.n===engage||p.n===peel).map(p=>p.n);
  const assignmentNotes=[];
+ if(reserve)assignmentNotes.push(reserve.n+' là nguồn DPS hội quân dự phòng vì chưa có fight carry chuyên trách; chỉ chia side khi nhóm còn lại đủ sát thương, vị trí và quân số. Không mặc định ưu tiên toàn bộ tài nguyên.');
  if(uncertain.length)assignmentNotes.push('Chưa cố định nhiệm vụ carry/side/peel cho '+uncertain.join(', ')+'; xác nhận role và build thực tế.');
  if(conflicting.length)assignmentNotes.push('Không mặc định '+conflicting.join(', ')+' đi side xa khi còn nhiệm vụ mở hoặc bảo kê.');
  if(engage&&engage===peel)assignmentNotes.push(engage+' đang kiêm mở và peel: giữ công cụ phản mở khi carry còn bị đe dọa; không mặc định làm được cả hai cùng lúc.');

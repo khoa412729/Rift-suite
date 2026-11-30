@@ -49,6 +49,30 @@ with sync_playwright() as w:
         x=fixture(s,[('Fiora',0),('Lee Sin',1),('Ahri',2),('Jinx',3),('Lulu',4)])
         d=run(x,s+' Fiora fixed')
         ck(d['side']=='Fiora' and d['carry']=='Jinx' and d['peel']=='Lulu',s+' stable complementary assignments')
+    # H18 remediation: reserve one of multiple known side-capable damage sources for grouping.
+    # Independent named expected outcomes; original 14 cases above remain unmodified.
+    for s in ('B','R'):
+        other='R' if s=='B' else 'B'
+        def partial(allies):
+            return {'mode':'quick','side':s,'role':0,'depth':0,'buildMode':'base','picks':{
+                **{s+str(r+1):{'n':n,'r':r} for r,n in allies.items()},
+                **{other+str(r+1):{'n':n,'r':r} for r,n in {0:'Garen',1:'Vi',2:'Ahri'}.items()}}}
+        x=partial({0:'Fiora',1:'Lee Sin',2:'Yasuo'})
+        d=run(x,s+' multiple side damage sources')
+        ck(d['carry'] in ('Fiora','Yasuo') and d['side'] in ('Fiora','Yasuo') and d['side']!=d['carry'],s+' reserve distinct grouping DPS')
+        ck(any('hội quân dự phòng' in n and 'Không mặc định ưu tiên toàn bộ tài nguyên' in n for n in d['notes']),s+' conditional fallback not guaranteed resource allocation')
+        ck(all(n in d['brief'] for n in d['notes']),s+' reserve disclosure export')
+        texts=[]
+        for tab in ('draft','build','play'):
+            p.evaluate('(t)=>{S.tab=t;render()}',tab)
+            texts.append(p.locator('[data-synthesis1c]').inner_text())
+        ck(texts[0]==texts[1]==texts[2] and 'hội quân dự phòng' in texts[0],s+' shared fallback disclosure')
+        x=partial({0:'Fiora',1:'Lee Sin'})
+        d=run(x,s+' one known side candidate')
+        ck(d['carry'] is None and d['side']=='Fiora' and not any('hội quân dự phòng' in n for n in d['notes']),s+' no invented fight carry from one specialist')
+        x=partial({0:'Fiora',1:'Lee Sin',2:'Yasuo',3:'Jinx'})
+        d=run(x,s+' actual fight carry added')
+        ck(d['carry']=='Jinx' and d['side'] in ('Fiora','Yasuo') and not any('hội quân dự phòng' in n for n in d['notes']),s+' real fight carry takes priority')
     ck(not errors,'no JS errors');ck(not requests,'offline');browser.close()
 result={'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'cases':len(records),'checks':len(checks),'passed':checks,'records':records,'pageErrors':errors,'httpRequests':requests}
 Path('/tmp/team-assignment.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
