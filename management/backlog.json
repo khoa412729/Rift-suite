@@ -34,9 +34,13 @@
         {
           "source_commit": "395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b",
           "check": "Both original bytes and SHA-256 matched pinned checksums; source tree examined; preliminary terms review saved."
+        },
+        {
+          "file": "baseline/owner_authorization.json",
+          "check": "Owner permission recorded; both repos private; external rights not waived."
         }
       ],
-      "blocker": "Mixed-source reuse permission unresolved."
+      "blocker": "Third-party mixed-source duplication/distribution rights unresolved; owner-side authorization received, internal read-in-place allowed."
     },
     {
       "id": "RC-003",
@@ -52,9 +56,13 @@
         {
           "file": "baseline/r2_manifest.json",
           "check": "Immutable references retained; original files not duplicated."
+        },
+        {
+          "file": "tools/r2_local_reader.py",
+          "check": "Alternative internal read-in-place loader; no original file committed. Raw materialization acceptance not met."
         }
       ],
-      "blocker": "RC-002 rights review."
+      "blocker": "Raw duplicate not necessary for internal usage; separate read-in-place route implemented, raw copy still restricted pending external rights."
     },
     {
       "id": "RC-004",
@@ -63,9 +71,7 @@
       "status": "in_progress",
       "title": "Đo độ phủ và dữ liệu còn thiếu",
       "acceptance": "Báo cáo có mẫu số, trường thiếu và trạng thái bằng chứng.",
-      "dependencies": [
-        "RC-003"
-      ],
+      "dependencies": [],
       "evidence": [
         {
           "file": "baseline/r2_coverage.json",
@@ -78,9 +84,13 @@
         {
           "file": "knowledge/field_presence.json",
           "check": "Measured field vocabulary presence at any and target patch, not entity coverage; independent of R2 import."
+        },
+        {
+          "file": "baseline/r2_structural_audit.json",
+          "check": "Re-read pinned blobs, counted structure and execution statuses; no raw data duplication."
         }
       ],
-      "blocker": "Complete coverage of all domains and remaining evidence statuses after authorized access."
+      "blocker": "No internal access blocker; comprehensive audit and field provenance mapping still in progress."
     },
     {
       "id": "RC-005",
@@ -655,6 +665,28 @@
         }
       ],
       "blocker": "No authorized in-game observations or raw capture available."
+    },
+    {
+      "id": "RC-019",
+      "milestone": "M1",
+      "priority": "P1",
+      "status": "in_review",
+      "title": "Sử dụng R2 trực tiếp từ nguồn riêng tư đã ghim",
+      "acceptance": "Ghi quyền owner, kiểm tra nguyên trạng bytes/hash/blob, đọc tại chỗ không sao chép, kiểm kê cấu trúc. CI fixture và đọc nguồn thật phân biệt rõ.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "file": "baseline/owner_authorization.json"
+        },
+        {
+          "file": "baseline/r2_structural_audit.json",
+          "check": "Both actual source files retrieved by immutable commit; blob IDs verified via GitHub response; structural aggregate computed."
+        },
+        {
+          "file": "tools/r2_local_reader.py",
+          "check": "Local reader implementation; fixture tests pending; not yet run on actual checkout."
+        }
+      ]
     }
   ]
 }

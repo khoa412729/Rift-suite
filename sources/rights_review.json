@@ -124,6 +124,6 @@
     "repository": "khoa412729/Rift-Laboratory",
     "commit": "395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b",
     "observation": "No license/terms/copyright filename found in source tree; inherited bundle references several restricted or unreviewed providers.",
-    "decision": "Retain immutable reference and aggregate audit only; do not duplicate original files or redistribute until rights scope is resolved."
+    "decision": "Owner authorizes internal R2 work; use the existing private originals in place with verified pins. Mixed-source raw duplication and distribution not cleared."
   }
 }

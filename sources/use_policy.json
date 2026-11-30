@@ -4,7 +4,8 @@
   "allowed": [
     "source links and original factual research summaries within applicable conditions",
     "aggregate read-only audit of already accessible project data",
-    "synthetic fixtures"
+    "synthetic fixtures",
+    "owner-authorized internal read-in-place and adapter validation against already accessible private R2 originals; no additional redistribution"
   ],
   "not_authorized": [
     "bulk ingestion",
@@ -25,5 +26,6 @@
     "review_date"
   ],
   "field_approvals": [],
-  "notes": "No field-specific bulk reuse authorization has been established. A source review is not a license."
+  "notes": "No field-specific bulk reuse authorization has been established. A source review is not a license. Owner permission no longer limits internal R2 work. Third-party bulk reuse and public redistribution remain distinct.",
+  "owner_authorization": "baseline/owner_authorization.json"
 }

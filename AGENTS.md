@@ -27,3 +27,6 @@
 - If a task is blocked, document the concrete missing evidence/permission and work on other ready tasks instead of ending the turn. Use synthetic fixtures and reference-only research when raw data reuse is unresolved; do not relax acceptance gates.
 - Limit repeated discovery calls, full-file output and polling: fetch only needed material, reuse identifiers, retrieve CI status while other useful work proceeds; if still pending, report it accurately. No claims of background execution between turns.
 - Finish the turn at a meaningful tested checkpoint or a genuine tool/time/dependency limit, with a concise Vietnamese report of outcomes, blockers and the next ready batch. No routine owner confirmation or repeated permission requests for in-scope work.
+
+## R2 owner authorization (2026-11-30)
+- Owner has authorized internal R2 project operations. Use original private pinned files in place; do not require further routine owner permission. Third-party rights, canonical evidence and release gates remain separate.
