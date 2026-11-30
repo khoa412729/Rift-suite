@@ -91,7 +91,29 @@ class Target:
         if self.kind not in ("champion","monster","minion"):
             raise ValueError("target kind")
 
+    def validate_state(self):
+        # Validate without normalizing or mutating caller-supplied legacy state.
+        nonnegative(self.max_hp,"max_hp")
+        nonnegative(self.hp,"hp")
+        if self.max_hp==0 or self.hp>self.max_hp:
+            raise ValueError("invalid health state")
+        finite(self.armor,"armor"); finite(self.mr,"mr")
+        nonnegative(self.shield,"shield")
+        nonnegative(self.heal_multiplier,"heal_multiplier")
+        if self.kind not in ("champion","monster","minion") or not isinstance(self.timed_shields,list):
+            raise ValueError("target state")
+        names=set()
+        for pool in self.timed_shields:
+            if not isinstance(pool,TimedShield):
+                raise ValueError("shield state")
+            pool.__post_init__()
+            if pool.name in names:
+                raise ValueError("duplicate shield name")
+            names.add(pool.name)
+        nonnegative(self.shield+sum(x.amount for x in self.timed_shields),"shield total")
+
     def receive(self, packet, modifiers=None, *, now=0):
+        self.validate_state()
         if not isinstance(packet,Damage) or (modifiers is not None and not isinstance(modifiers,Modifiers)):
             raise ValueError("damage packet or modifiers")
         m = modifiers if modifiers is not None else Modifiers()
@@ -134,6 +156,7 @@ class Target:
                 "effective_armor":armor,"effective_mr":mr}
 
     def heal(self, amount):
+        self.validate_state()
         nonnegative(amount,"heal amount")
         effective=amount*self.heal_multiplier
         nonnegative(effective,"effective healing")
@@ -142,11 +165,12 @@ class Target:
         return {"actual":actual,"unused":effective-actual,"remaining_hp":self.hp}
 
     def grant_shield(self, amount):
+        self.validate_state()
         nonnegative(amount,"shield amount")
         if self.hp <= 0:
             raise ValueError("defeated recipient")
         total=self.shield+amount
-        nonnegative(total,"total shield")
+        nonnegative(total+sum(x.amount for x in self.timed_shields),"total shield")
         self.shield=total
         return self.shield
 
@@ -212,6 +236,7 @@ def restore(c, saved):
 def atomic(action):
     @wraps(action)
     def wrapped(self,*args,**kwargs):
+        self.validate_state()
         saved=checkpoint(self)
         try:
             return action(self,*args,**kwargs)
@@ -251,12 +276,57 @@ class Combat:
         if len({p.name for p in self.procs}) != len(self.procs):
             raise ValueError("duplicate proc names")
 
+    def validate_state(self):
+        if not isinstance(self.yi,YiState) or not isinstance(self.policy,Policy) or not isinstance(self.outgoing,Modifiers):
+            raise ValueError("combat configuration")
+        self.yi.__post_init__()
+        y=self.yi
+        for key in ("now","passive_stacks","passive_until","q_until","w_until","w_guard_until","w_ticks","e_until","r_until"):
+            value=getattr(y,key)
+            if type(value) is not int or value<0:
+                raise ValueError("invalid clock or counter: "+key)
+        if y.passive_stacks>y.passive_threshold:
+            raise ValueError("invalid passive stacks")
+        if y.passive_stacks and y.passive_until<=y.now:
+            raise ValueError("expired passive state")
+        if not isinstance(y.ready_at,dict) or set(y.ready_at)!=set("QWER") or any(type(v) is not int or v<0 for v in y.ready_at.values()):
+            raise ValueError("cooldown state")
+        if not isinstance(y.events,list) or not isinstance(self.trace,list) or type(self._cursor) is not int or self._cursor!=len(y.events):
+            raise ValueError("unconsumed or invalid core history")
+        if not isinstance(self.targets,dict) or not self.targets or any(not isinstance(k,str) or not k or not isinstance(v,Target) for k,v in self.targets.items()):
+            raise ValueError("target state")
+        targets=list(self.targets.values())
+        if self.self_target is not None:
+            if not isinstance(self.self_target,Target): raise ValueError("Yi health state")
+            targets.append(self.self_target)
+        if len({id(v) for v in targets})!=len(targets):
+            raise ValueError("aliased target state")
+        for target in targets: target.validate_state()
+        if not isinstance(y.q_marks,dict) or not isinstance(y.q_profile_damage,dict):
+            raise ValueError("Q state")
+        if y.q_marks:
+            if y.q_until<=y.now or any(k not in self.targets or type(v) is not int or v<1 for k,v in y.q_marks.items()) or sum(y.q_marks.values())!=4:
+                raise ValueError("pending Q state")
+        elif y.q_until>y.now:
+            raise ValueError("Q window without pending marks")
+        if y.q_profile_damage and set(y.q_profile_damage)!=set(y.q_marks):
+            raise ValueError("Q profile state")
+        for value in y.q_profile_damage.values(): nonnegative(value,"Q profile")
+        if y.w_started is not None and (type(y.w_started) is not int or not 0<=y.w_started<=y.now<y.w_until or not 0<=y.w_ticks<8):
+            raise ValueError("W channel state")
+        if type(self.next_attack) is not int or self.next_attack<0:
+            raise ValueError("attack clock")
+        if not isinstance(self.procs,tuple) or any(not isinstance(p,Proc) for p in self.procs) or len({p.name for p in self.procs})!=len(self.procs):
+            raise ValueError("proc state")
+        if not isinstance(self._proc_ready,dict) or not set(self._proc_ready)<={p.name for p in self.procs} or any(type(v) is not int or v<0 for v in self._proc_ready.values()):
+            raise ValueError("proc cooldown state")
+
     def _target(self, name):
         if not isinstance(name,str) or name not in self.targets or self.targets[name].hp <= 0:
             raise ValueError("unknown or defeated target")
         return self.targets[name]
 
-    def _damage(self, time, target, packet, source):
+    def _damage(self, time, target, packet, source, *, lifesteal_eligible=False):
         if self.targets[target].hp <= 0:
             self.trace.append({"time_ms":time,"kind":"damage_skipped","target":target,"source":source,"reason":"defeated"})
             return
@@ -266,7 +336,7 @@ class Combat:
                            **result,"status":"scenario_model"})
         if self.self_target is not None and self.self_target.hp>0:
             heal=result["actual"]*self.policy.omnivamp
-            if source in ("AA","P"):
+            if lifesteal_eligible:
                 heal+=result["actual_by_type"]["physical"]*self.policy.lifesteal
             if heal:
                 healed=self.self_target.heal(heal)
@@ -297,7 +367,7 @@ class Combat:
                 crit=crit_secondary if secondary else crit_primary
                 multiplier=self.policy.crit_multiplier if crit else 1
                 # Base damage first; proc damage in declared order. No recursive proc.
-                self._damage(event.time_ms,target,Damage(physical=p["physical"]*multiplier,true=p["true"]),"P" if secondary else "AA")
+                self._damage(event.time_ms,target,Damage(physical=p["physical"]*multiplier,true=p["true"]),"P" if secondary else "AA",lifesteal_eligible=True)
                 for proc in self.procs:
                     if self.targets[target].hp <= 0:
                         break

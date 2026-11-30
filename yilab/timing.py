@@ -10,6 +10,7 @@ from .mechanics import nonnegative, UnsupportedMechanic
 def transaction(method):
     @wraps(method)
     def run(self,*args,**kwargs):
+        self._c.validate_state()
         saved=checkpoint(self._c)
         old=(self._progress,self._pending,dict(self._dist))
         try:
@@ -26,7 +27,8 @@ class TimedCombat:
             raise ValueError("fresh combat required")
         nonnegative(windup,"windup")
         nonnegative(reach,"reach")
-        if not 0<windup<=1 or set(distances)!=set(combat.targets):
+        combat.validate_state()
+        if not isinstance(distances,dict) or not 0<windup<=1 or set(distances)!=set(combat.targets):
             raise ValueError("windup or distances")
         for value in distances.values():
             nonnegative(value,"distance")
@@ -40,7 +42,14 @@ class TimedCombat:
     def snapshot(self):
         return deepcopy({"summary":self._c.summary(),"trace":self._c.trace,
                          "progress":float(self._progress),"pending":self._pending,
-                         "ready":self._progress>=1,"cooldowns":self._c.yi.ready_at})
+                         "ready":self._progress>=1,"cooldowns":self._c.yi.ready_at,
+                         "attackable_targets":self.attackable_targets()})
+
+    def attackable_targets(self):
+        c=self._c
+        if self._progress<1 or self._pending or c.yi.channeling or c.yi.untargetable or (c.self_target is not None and c.self_target.hp<=0):
+            return []
+        return sorted(k for k,target in c.targets.items() if target.hp>0 and self._dist[k]<=self._reach)
 
     @transaction
     def start(self,target,*,crit=False,secondary_crit=False):

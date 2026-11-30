@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "patch": "7.3g",
-  "checkpoint": "M1.5d extended W scenario",
+  "checkpoint": "M1.6a hardening",
   "status": "blocked",
   "entries": [
     {
@@ -82,7 +82,7 @@
       "status": "partial",
       "description": "Combat action transaction safety for extreme inputs and public mutable state",
       "evidence": "yilab/combat.py",
-      "resolution": "Bounded checkpoint now shared by Combat and TimedCombat; histories not copied during transactions; legacy mutable API remains supported only as low-level scenario interface.",
+      "resolution": "Bounded checkpoint now shared by Combat and TimedCombat; histories not copied during transactions; legacy mutable API remains supported only as low-level scenario interface. Public action boundaries reject corrupted legacy state and unconsumed core events; bounded rollback retained. Valid external mutations remain a low-level compatibility limitation.",
       "verified_commit": "09e246be554d07cc76cfb57d2ceddb95958779ca",
       "verified_run": 46428939663
     },
@@ -92,7 +92,7 @@
       "status": "partial",
       "description": "Attack cadence lacks windup, dynamic AS rescheduling and range",
       "evidence": "yilab/combat.py",
-      "resolution": "Windup, recovery, dynamic AS progress, range at start/hit and explicit cancel modeled; actual game animation calibration pending.",
+      "resolution": "Windup, recovery, dynamic AS progress, range at start/hit and explicit cancel modeled; actual game animation calibration pending. Added explicit attackable-target query and partition-invariant timing regression.",
       "verified_commit": "09e246be554d07cc76cfb57d2ceddb95958779ca",
       "verified_run": 46428939663
     },
@@ -102,7 +102,7 @@
       "status": "partial",
       "description": "Shield expiry/typed priority, stacking modifiers and lifesteal not implemented",
       "evidence": "docs/M1_DEFENSE.md",
-      "resolution": "Typed timed shields, deterministic composition and physical/omnivamp attribution implemented under explicit scenario policy; game-specific shield/vamp/stacking order remains to reconcile.",
+      "resolution": "Typed timed shields, deterministic composition and physical/omnivamp attribution implemented under explicit scenario policy; game-specific shield/vamp/stacking order remains to reconcile. Fixed lifesteal attribution independent of proc display name; conservation tested over 300 deterministic mixed-damage cases.",
       "verified_commit": "09e246be554d07cc76cfb57d2ceddb95958779ca",
       "verified_run": 46428939663
     },
