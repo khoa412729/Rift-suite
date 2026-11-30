@@ -1,0 +1,7 @@
+# M1.3 — Defensive pipeline and hit lifecycle
+
+Adds optional Yi health, universal shields, capped healing, configurable healing multiplier, percentage then flat penetration (floored at zero for nonnegative resistance), per-damage-type modifiers, and incoming packet resolution. Incoming targeting classification is caller supplied: targeted packets blocked during Q under a scenario policy; persistent and area interactions explicitly unsupported. W only handles inherited first-window ordinary champion physical/magic mitigation, rejecting unsupported mixed packets atomically. W applies minimum tick healing, not actual missing-HP scaling.
+
+Corrects adapter/core feedback: process each landed hit before issuing the secondary hit, so a primary or its synthetic proc killing a target cancels the secondary, its passive stack and refund. This is a declared scenario policy; real retargeting remains unverified. Death cancels pending modeled effects and prevents actions, not a full respawn system.
+
+Shield is one additive universal pool with no expiry or typed priority. No automatic takedown, damage modifier stacking, armor reduction, omnivamp, typed shields, invulnerability, W later mitigation, healing formula reconciliation or animation timing. No client validation. All numeric policies are scenario assumptions except inherited baseline values, which themselves remain unverified for 7.3g. M1 remains open. The 10,630 candidate records remain unreviewed.

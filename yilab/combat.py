@@ -21,12 +21,34 @@ class Damage:
         for kind in ("physical","magic","true"):
             nonnegative(getattr(self,kind),kind)
 
+@dataclass(frozen=True)
+class Modifiers:
+    """Scenario parameters; order is a declared model, not verified game rules."""
+    armor_pen_pct: float = 0
+    armor_pen_flat: float = 0
+    magic_pen_pct: float = 0
+    magic_pen_flat: float = 0
+    physical_multiplier: float = 1
+    magic_multiplier: float = 1
+    true_multiplier: float = 1
+    def __post_init__(self):
+        for name in self.__dataclass_fields__:
+            nonnegative(getattr(self,name),name)
+        if self.armor_pen_pct > 1 or self.magic_pen_pct > 1:
+            raise ValueError("percent penetration exceeds 1")
+
+def effective_resistance(base, percent, flat):
+    # Penetration cannot push nonnegative resistance below zero in this policy.
+    return max(0,base*(1-percent)-flat) if base >= 0 else base
+
 @dataclass
 class Target:
     max_hp: float
     armor: float = 0
     mr: float = 0
     hp: float | None = None
+    shield: float = 0
+    heal_multiplier: float = 1
     def __post_init__(self):
         nonnegative(self.max_hp,"max_hp")
         if self.max_hp == 0:
@@ -38,13 +60,37 @@ class Target:
         nonnegative(self.hp,"hp")
         if self.hp > self.max_hp:
             raise ValueError("hp exceeds max_hp")
+        nonnegative(self.shield,"shield")
+        nonnegative(self.heal_multiplier,"heal_multiplier")
 
-    def receive(self, packet):
-        mitigated = (packet.physical * resistance_multiplier(self.armor)
-                     + packet.magic * resistance_multiplier(self.mr) + packet.true)
-        actual = min(self.hp, mitigated)
+    def receive(self, packet, modifiers=None):
+        m = modifiers or Modifiers()
+        armor = effective_resistance(self.armor,m.armor_pen_pct,m.armor_pen_flat)
+        mr = effective_resistance(self.mr,m.magic_pen_pct,m.magic_pen_flat)
+        mitigated = (packet.physical*m.physical_multiplier*resistance_multiplier(armor)
+                     + packet.magic*m.magic_multiplier*resistance_multiplier(mr)
+                     + packet.true*m.true_multiplier)
+        absorbed = min(self.shield,mitigated) if self.hp > 0 else 0
+        self.shield -= absorbed
+        actual = min(self.hp,mitigated-absorbed)
         self.hp -= actual
-        return {"mitigated":mitigated,"actual":actual,"overkill":mitigated-actual,"remaining_hp":self.hp}
+        return {"mitigated":mitigated,"actual":actual,"absorbed":absorbed,
+                "overkill":mitigated-absorbed-actual,"remaining_hp":self.hp,
+                "remaining_shield":self.shield,"effective_armor":armor,"effective_mr":mr}
+
+    def heal(self, amount):
+        nonnegative(amount,"heal amount")
+        effective=amount*self.heal_multiplier
+        actual=min(self.max_hp-self.hp,effective) if self.hp > 0 else 0
+        self.hp+=actual
+        return {"actual":actual,"unused":effective-actual,"remaining_hp":self.hp}
+
+    def grant_shield(self, amount):
+        nonnegative(amount,"shield amount")
+        if self.hp <= 0:
+            raise ValueError("defeated recipient")
+        self.shield+=amount
+        return self.shield
 
 @dataclass(frozen=True)
 class Policy:
@@ -87,6 +133,8 @@ class Combat:
     targets: dict[str, Target]
     policy: Policy = field(default_factory=Policy)
     procs: tuple[Proc,...] = ()
+    self_target: Target | None = None
+    outgoing: Modifiers = field(default_factory=Modifiers)
     next_attack: int = field(default=0,init=False)
     trace: list = field(default_factory=list,init=False)
     _cursor: int = field(default=0,init=False)
@@ -99,6 +147,8 @@ class Combat:
             raise ValueError("targets")
         if len({id(v) for v in self.targets.values()}) != len(self.targets):
             raise ValueError("targets must have distinct state")
+        if self.self_target is not None and (not isinstance(self.self_target,Target) or any(self.self_target is t for t in self.targets.values())):
+            raise ValueError("distinct Yi health state required")
         if len({p.name for p in self.procs}) != len(self.procs):
             raise ValueError("duplicate proc names")
 
@@ -111,7 +161,7 @@ class Combat:
         if self.targets[target].hp <= 0:
             self.trace.append({"time_ms":time,"kind":"damage_skipped","target":target,"source":source,"reason":"defeated"})
             return
-        result=self.targets[target].receive(packet)
+        result=self.targets[target].receive(packet,self.outgoing)
         self.trace.append({"time_ms":time,"kind":"damage","target":target,"source":source,
                            "physical":packet.physical,"magic":packet.magic,"true":packet.true,
                            **result,"status":"scenario_model"})
@@ -122,6 +172,10 @@ class Combat:
             self.trace.append({"time_ms":event.time_ms,"kind":"core_event","event":event.kind,"payload":dict(p)})
             if event.kind == "q_raw_damage":
                 self._damage(event.time_ms,p["target"],Damage(physical=p["physical"]),"Q")
+            elif event.kind == "w_minimum_heal_tick" and self.self_target is not None:
+                result=self.self_target.heal(p["amount"])
+                self.trace.append({"time_ms":event.time_ms,"kind":"heal","source":"W_minimum",
+                                   **result,"status":"scenario_model"})
             elif event.kind == "auto_hit":
                 target=p["target"]
                 if self.targets[target].hp <= 0:
@@ -143,6 +197,41 @@ class Combat:
                     self._damage(event.time_ms,target,proc.damage,proc.name)
         self._cursor=len(self.yi.events)
 
+    def _alive(self):
+        if self.self_target is not None and self.self_target.hp <= 0:
+            raise ValueError("Yi defeated")
+
+    def incoming(self,packet,*,origin="champion",targeting="targeted",modifiers=None):
+        """Resolved incoming packet; targeting classification is supplied by caller."""
+        self._alive()
+        if self.self_target is None:
+            raise ValueError("Yi health state required")
+        if not isinstance(packet,Damage) or targeting not in ("targeted","persistent","area"):
+            raise ValueError("incoming packet or targeting")
+        if self.yi.untargetable:
+            if targeting == "targeted":
+                result={"blocked":True,"reason":"scenario_untargetable"}
+                self.trace.append({"time_ms":self.yi.now,"kind":"incoming_blocked",**result})
+                return result
+            raise UnsupportedMechanic("Q persistent/area interaction not established")
+        if self.yi.channeling:
+            values={}
+            for kind in ("physical","magic","true"):
+                amount=getattr(packet,kind)
+                reduction=self.yi.w_reduction(damage_kind=kind,origin=origin) if amount else 0
+                values[kind]=amount*(1-reduction)
+            packet=Damage(**values)
+        result=self.self_target.receive(packet,modifiers)
+        self.trace.append({"time_ms":self.yi.now,"kind":"incoming",**result,"status":"scenario_model"})
+        if self.self_target.hp == 0:
+            self.yi.interrupt_w()
+            self.yi.q_marks.clear()
+            self.yi.q_until=self.yi.e_until=self.yi.r_until=0
+            self.yi.passive_stacks=0
+            self.yi.emit("yi_defeated",policy="scenario_cancel_pending")
+            self._drain()
+        return result
+
     def advance(self,time_ms):
         self.yi.advance(time_ms)
         self._drain()
@@ -152,16 +241,20 @@ class Combat:
         return min(self.policy.attack_speed_cap,self.policy.attack_speed+bonus)
 
     def auto(self,target,*,crit_primary=False,crit_secondary=False):
+        self._alive()
         self._target(target)
         if type(crit_primary) is not bool or type(crit_secondary) is not bool:
             raise ValueError("explicit boolean crit flags")
         if self.yi.now < self.next_attack:
             raise ValueError("attack cadence")
-        self.yi.landed_auto(target)
+        def resolve_hit():
+            self._drain(crit_primary,crit_secondary)
+            return self.targets[target].hp > 0
+        self.yi.landed_auto(target,resolve_hit=resolve_hit)
         self.next_attack=self.yi.now+ceil(1000/self.effective_attack_speed())
-        self._drain(crit_primary,crit_secondary)
 
     def cast(self,slot,*,marks=None):
+        self._alive()
         if slot not in ("Q","W","E","R"):
             raise ValueError("slot")
         if slot == "Q":
@@ -188,6 +281,7 @@ class Combat:
         return result
 
     def takedown(self):
+        self._alive()
         self.yi.takedown()
         fraction=self.policy.takedown_remaining_reduction
         if fraction is not None:
@@ -199,5 +293,6 @@ class Combat:
 
     def summary(self):
         return {"time_ms":self.yi.now,"targets":{k:v.hp for k,v in self.targets.items()},
+                "yi_hp":self.self_target.hp if self.self_target is not None else None,
                 "damage":sum(x["actual"] for x in self.trace if x["kind"]=="damage"),
                 "status":"scenario_model","client_verified":False}

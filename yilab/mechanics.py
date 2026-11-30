@@ -205,16 +205,18 @@ class YiState:
         self.r_until = self.now + 7000
         self.emit("r_start", bonus_attack_speed=r_attack_speed_bonus(self.r_rank))
 
-    def landed_auto(self, target):
+    def landed_auto(self, target, *, resolve_hit=None):
         """Resolved noncritical hit. No attack cadence, item procs, or hit validation."""
         if not isinstance(target, str) or not target:
             raise ValueError("target")
         if self.untargetable or self.channeling:
             raise UnsupportedMechanic("auto while Q/W active not modeled")
         double = self.passive_stacks >= self.passive_threshold
-        self.passive_stacks = 1 if double else self.passive_stacks + 1
+        self.passive_stacks = 0 if double else self.passive_stacks + 1
         self.passive_until = self.now + 4000
         for secondary in ([False, True] if double else [False]):
+            if secondary:
+                self.passive_stacks = 1
             self.emit("auto_hit", target=target, secondary=secondary,
                       physical=p_raw(self.total_ad) if secondary else self.total_ad,
                       true=e_raw(self.e_rank, self.bonus_ad) if self.e_active else 0,
@@ -223,6 +225,8 @@ class YiState:
                 self.ready_at["Q"] = max(self.now, self.ready_at["Q"] - 1000)
                 self.emit("q_refund", amount_ms=1000, ready_at=self.ready_at["Q"],
                           policy="provisional_per_landed_hit")
+            if resolve_hit is not None and not resolve_hit():
+                break
 
     def takedown(self):
         if self.r_active:
