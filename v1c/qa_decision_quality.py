@@ -10,6 +10,7 @@ from playwright.sync_api import sync_playwright
 parser=argparse.ArgumentParser()
 parser.add_argument('baseline',type=Path);parser.add_argument('candidate',type=Path)
 parser.add_argument('--enforce',action='store_true')
+parser.add_argument('--trace',action='store_true',help='Record exact rank contribution changes without changing scoring or acceptance')
 parser.add_argument('--fixture',type=Path,default=Path(__file__).parent/'qa'/'decision_quality_cases.json')
 parser.add_argument('--out',type=Path,default=Path('/tmp/decision-quality.json'))
 args=parser.parse_args()
@@ -19,8 +20,27 @@ ids=[c['id'] for c in fixture['cases']]
 if not ids or len(ids)!=len(set(ids)):raise ValueError('Empty fixture or duplicate case IDs')
 errors=[];requests=[];records=[]
 shim='<script>Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem(){return null},setItem(){},removeItem(){}}});</script>'
-rank_js="""x=>{const other=opp(x.side),picks={};for(const [r,n] of Object.entries(x.a))picks[x.side+(+r+1)]={n,r:+r};for(const [r,n] of Object.entries(x.e))picks[other+(+r+1)]={n,r:+r};S=validateState({...cp(DEFAULT),mode:'quick',side:x.side,role:x.r,depth:0,weight:x.weight,picks,pool:{},bans:[],onlyPool:false,plans:{}});reindex();if(JSON.stringify(S.picks)!==JSON.stringify(picks))throw Error('state changed during validation');const rs=draftCandidates106(S.picks,x.side+(x.r+1));const pick=n=>{const i=rs.findIndex(z=>z.n===n);if(i<0)throw Error('candidate not legal: '+n);const z=rs[i];return {name:n,rank:i+1,raw:z.rawScore,kind:z.kind,groups:z.groups,parts:z.parts}};return {subject:pick(x.subject),comparison:pick(x.comparison),top5:rs.slice(0,5).map(z=>z.n),count:rs.length}}"""
+rank_js="""x=>{const other=opp(x.side),picks={};for(const [r,n] of Object.entries(x.a))picks[x.side+(+r+1)]={n,r:+r};for(const [r,n] of Object.entries(x.e))picks[other+(+r+1)]={n,r:+r};S=validateState({...cp(DEFAULT),mode:'quick',side:x.side,role:x.r,depth:0,weight:x.weight,picks,pool:{},bans:[],onlyPool:false,plans:{}});reindex();if(JSON.stringify(S.picks)!==JSON.stringify(picks))throw Error('state changed during validation');const rs=draftCandidates106(S.picks,x.side+(x.r+1));const pick=n=>{const i=rs.findIndex(z=>z.n===n);if(i<0)throw Error('candidate not legal: '+n);const z=rs[i];return {name:n,rank:i+1,raw:z.rawScore,kind:z.kind,groups:z.groups,parts:z.parts,reasons:z.reasons||[],fit:z.fit,meta:z.meta,coverage:z.coverage,blindExposure:z.blindExposure,danger:(z.danger||[]).slice(0,3),profile:z.profile?{k:z.profile.k,p:z.profile.p,v:z.profile.v,mix:z.profile.mix}:null}};return {subject:pick(x.subject),comparison:pick(x.comparison),top5:rs.slice(0,5).map(z=>z.n),count:rs.length}}"""
 plan_js="""x=>{const other=opp(x.side),picks={[x.side+(x.r+1)]:{n:x.n,r:x.r}};for(const [r,n] of Object.entries(x.a))picks[x.side+(+r+1)]={n,r:+r};for(const [r,n] of Object.entries(x.e))picks[other+(+r+1)]={n,r:+r};S=validateState({...cp(DEFAULT),mode:'quick',side:x.side,role:x.r,depth:0,picks,plans:x.plans||{},buildMode:'adaptive',weight:30});reindex();if(JSON.stringify(S.picks)!==JSON.stringify(picks))throw Error('state changed during validation');const d=stratDecision108();if(!d)throw Error('no decision');return {c:d.c,b:d.b,q:d.q,alerts:d.alerts,itemCapabilities:d.itemCapabilities||[],brief:stratBrief(),order:d.order}}"""
+# Audit raw score contributions independently of the runtime calculation.
+def trace_rank(control,test,weight):
+    w=weight/100
+    names=('subject','comparison')
+    def delta(getter):
+        return (getter(test['subject'])-getter(test['comparison']))-(getter(control['subject'])-getter(control['comparison']))
+    samples=[z[k] for z in (control,test) for k in names]
+    partkeys=sorted({key for z in samples for key in z['parts']})
+    groupkeys=sorted({key for z in samples for key in z['groups']})
+    for z in samples:
+        if abs(sum(z['parts'].values())-z['raw'])>1e-7:raise ValueError('Raw score does not reconcile: '+z['name'])
+        if abs(sum(z['groups'].values())-z['fit'])>1e-7:raise ValueError('Fit groups do not reconcile: '+z['name'])
+        if abs(z['parts']['utility']-(w*z['meta']+(1-w)*z['fit']))>1e-7:raise ValueError('Utility does not reconcile: '+z['name'])
+    parts={k:delta(lambda z:z['parts'].get(k,0)) for k in partkeys}
+    groups={k:(1-w)*delta(lambda z:z['groups'].get(k,0)) for k in groupkeys}
+    meta=w*delta(lambda z:z['meta'])
+    gain=delta(lambda z:z['raw'])
+    if abs(sum(parts.values())-gain)>1e-7 or abs(sum(groups.values())+meta-parts['utility'])>1e-7:raise ValueError('Contribution delta does not reconcile')
+    return {'relativeGain':gain,'partDeltas':parts,'utilityGroupDeltas':groups,'metaDelta':meta,'residual':gain-sum(parts.values())}
 missing=object()
 def get(d,path):
     for key in path.split('.'):
@@ -60,7 +80,7 @@ with sync_playwright() as w:
                             margin=lambda z:z['subject']['raw']-z['comparison']['raw']
                             gain=margin(test)-margin(control)
                             status='PASS' if (margin(test)>1e-8 if case['criterion']=='subject_ahead' else gain>1e-8) else 'FAIL'
-                            results.append({'side':side,'weight':weight,'status':status,'control':control,'test':test,'controlMargin':margin(control),'testMargin':margin(test),'relativeGain':gain})
+                            results.append({'side':side,'weight':weight,'status':status,'control':control,'test':test,'controlMargin':margin(control),'testMargin':margin(test),'relativeGain':gain,**({'trace':trace_rank(control,test,weight)} if args.trace and version=='v1c' else {})})
                         except Exception as exc:results.append({'side':side,'weight':weight,'status':'INVALID','error':str(exc)})
                 else:
                     try:
@@ -85,6 +105,8 @@ print(json.dumps({k:v for k,v in report.items() if k!='records'},ensure_ascii=Fa
 for row in records:
     v=row['versions']['v1c'];print(row['id'],row['category'],row['versions']['v1b']['status'],'->',v['status'])
     if row['type']=='rank':
+        if args.trace:
+            print(json.dumps({'case':row['id'],'trace':[{'side':x['side'],'weight':x['weight'],**x['trace']} for x in v['results'] if 'trace' in x]},ensure_ascii=False))
         print(json.dumps([{'side':x['side'],'weight':x['weight'],'status':x['status'],'margin':x.get('testMargin'),'gain':x.get('relativeGain'),'error':x.get('error')} for x in v['results']],ensure_ascii=False))
     else:
         for x in v['results']:

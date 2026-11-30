@@ -32,12 +32,12 @@
     {
       "id": "interaction-intelligence",
       "status": "PARTIAL",
-      "evidence": "Run 46365930918: prior 40612 pair contexts, 85 access, 103 delivery, 127 survival, 148 power and 115 synthesis controls. Inherited multi-lock explicit control grouping with separate provenance and conditional priority. No empirical calibration."
+      "evidence": "Run 46365930918: prior 40612 pair contexts, 85 access, 103 delivery, 127 survival, 148 power and 115 synthesis controls. Inherited multi-lock explicit control grouping with separate provenance and conditional priority. No empirical calibration. Checkpoint 21 run 46393906365: full CI PASS, H11/H18 resolved, 20 assignment cases / 82 controls; remaining ranking hypotheses H02/H04/H05 open."
     },
     {
       "id": "decision-consistency",
       "status": "PARTIAL",
-      "evidence": "Run 46388571569: 73 assignment assertions, 24/24 unchanged editorial hypotheses and prior synthesis suites pass. Gragas flex downgraded from primary to conditional both sides, reliable Nautilus alternative preserved; Jarvan tank/bruiser and Yi identity preserved. Shared UI/export conditions and macro fallback verified. Broader legacy conflict and independent human/outcome review open. Checkpoint 18 full CI and 47 decision-context controls PASS; checkpoint 19 not yet accepted. Checkpoint 19 run 46391121504: 14 team assignment scenarios, 58 controls PASS; remaining independent strategic validation open."
+      "evidence": "Run 46388571569: 73 assignment assertions, 24/24 unchanged editorial hypotheses and prior synthesis suites pass. Gragas flex downgraded from primary to conditional both sides, reliable Nautilus alternative preserved; Jarvan tank/bruiser and Yi identity preserved. Shared UI/export conditions and macro fallback verified. Broader legacy conflict and independent human/outcome review open. Checkpoint 18 full CI and 47 decision-context controls PASS; checkpoint 19 not yet accepted. Checkpoint 19 run 46391121504: 14 team assignment scenarios, 58 controls PASS; remaining independent strategic validation open. Checkpoint 21 run 46393906365: full CI PASS, H11/H18 resolved, 20 assignment cases / 82 controls; remaining ranking hypotheses H02/H04/H05 open."
     },
     {
       "id": "build-legality",
@@ -47,7 +47,7 @@
     {
       "id": "uncertainty",
       "status": "PARTIAL",
-      "evidence": "Run 46388571569: all feasible ally role projections must qualify for primary engagement; mixed projections conditional, explicit role/build check and safe macro fallback. 14 named cases, 73 assertions, two intentional changes, actual own build determines eligibility, existing threat results preserved on named cases. Checkpoint 16 exact role-local comparator passes on frozen artifact; broader carry/peel and resource uncertainty open. Checkpoint 18 run 46390568705: 47 decision-context controls; jointly guaranteed AP family threshold, uncertain 2–3 abstention and resource replacement verified. Carry/side/peel checkpoint 19 pending. Checkpoint 19 run 46391121504: 14 team assignment scenarios, 58 controls PASS; remaining independent strategic validation open."
+      "evidence": "Run 46388571569: all feasible ally role projections must qualify for primary engagement; mixed projections conditional, explicit role/build check and safe macro fallback. 14 named cases, 73 assertions, two intentional changes, actual own build determines eligibility, existing threat results preserved on named cases. Checkpoint 16 exact role-local comparator passes on frozen artifact; broader carry/peel and resource uncertainty open. Checkpoint 18 run 46390568705: 47 decision-context controls; jointly guaranteed AP family threshold, uncertain 2–3 abstention and resource replacement verified. Carry/side/peel checkpoint 19 pending. Checkpoint 19 run 46391121504: 14 team assignment scenarios, 58 controls PASS; remaining independent strategic validation open. Checkpoint 21 run 46393906365: full CI PASS, H11/H18 resolved, 20 assignment cases / 82 controls; remaining ranking hypotheses H02/H04/H05 open."
     },
     {
       "id": "regression",
@@ -72,10 +72,10 @@
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "a6fa14ca6b621c99caae3d38316f442865dacb36",
-    "artifactSha256": "35c75a7d10cda95176c017e0cdba7008f082d21e896b6d2308c9c9a238ea7d49",
-    "actionsRun": 46391121504,
-    "actionsArtifactId": 15365505312,
+    "commit": "50339bcad58b5a467d7fbc970b200b7ad58f981e",
+    "artifactSha256": "eb2023b8848d8dff1f30ed9e7484561f5bf237ef3ed00c5229666d8e84bd0b37",
+    "actionsRun": 46393906365,
+    "actionsArtifactId": 15364184084,
     "ciStatus": "PASS",
     "verified": {
       "boundaryControls": 9,
@@ -129,10 +129,10 @@
       "assignmentConsistencyCases": 14,
       "assignmentConsistencyAssertions": 73,
       "assignmentChangedCases": 2,
-      "teamAssignmentCases": 14,
-      "teamAssignmentAssertions": 58
+      "teamAssignmentCases": 20,
+      "teamAssignmentAssertions": 82
     },
-    "scope": "Checkpoint 19 full workflow verified; frozen comparators remain historical. Checkpoint 20 extends evaluation only; runtime unchanged.",
+    "scope": "Checkpoint 21 full CI PASS. 24 original editorial hypotheses PASS, holdout 15 PASS / 3 FAIL; no scoring change. Frozen comparators remain historical.",
     "historicalLifecycleComparator": {
       "assertions": 104,
       "artifactSha256": "3b8a150491c5f84a147d312898c28d2f82d966bd4e3d23a205eb654752a4f917",
@@ -245,12 +245,26 @@
       "H04": 0,
       "H05": -11.12
     },
-    "notes": "Full CI SUCCESS means report valid, not hypotheses met. H11 and H18 runtime remediation in checkpoint 21; other ranking hypotheses remain open without empirical evidence. Original fixtures unchanged after admission correction."
+    "notes": "Full CI SUCCESS means report valid, not hypotheses met. H11 and H18 runtime remediation in checkpoint 21; other ranking hypotheses remain open without empirical evidence. Original fixtures unchanged after admission correction.",
+    "latestRun": 46393906365,
+    "latestArtifactId": 15364184084,
+    "latestCandidate": {
+      "PASS": 15,
+      "FAIL": 3,
+      "INVALID": 0
+    },
+    "remainingCases": [
+      "H02",
+      "H04",
+      "H05"
+    ],
+    "resolvedCases": [
+      "H11",
+      "H18"
+    ]
   },
-  "pendingCandidate": {
-    "commit": "a8f147ada4c4a07840d54caa78cb0f4f7020a0ef",
-    "actionsRun": 46393665206,
-    "status": "CI_IN_PROGRESS_AT_RECORDING",
-    "scope": "Checkpoint 21 grouping DPS repair; access retention subsequently amended in same checkpoint; new CI required."
+  "rankScoringAudit": {
+    "status": "TRACE_PENDING",
+    "scope": "Exact raw score and group contribution delta decomposition across all 14 rank hypotheses, both sides and meta weights. No scoring changes; fixture preflight on 42 cases."
   }
 }
