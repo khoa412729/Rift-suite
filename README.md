@@ -33,3 +33,5 @@ M2 research: `python -m yilab.champion_research` or `python -m yilab.champion_re
 Parallel M1 remediation: `r_rank=0` models an unlearned ultimate, disables casting and (as an explicit hypothesis) its takedown refund. No client confirmation; P lethal-primary retarget remains unresolved.
 
 M2.2 scenario actions: `attack_guard` (target/null for Yi, dodge/block, duration), explicit incoming `hit_kind`, optional attack `retarget`. These are generic hypotheses, not champion-specific verified interactions. See docs/M2_INTERACTIONS.md.
+
+M2.2b adds explicit `control` scenario action (blind, hard, attack_speed_slow, movement_slow); generic hypotheses with source-backed research questions, not automatic champion skill simulation.

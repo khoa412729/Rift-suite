@@ -480,10 +480,10 @@ class Combat:
         return min(self.policy.attack_speed_cap,self.policy.attack_speed+bonus)
 
     @atomic
-    def auto(self,target,*,crit_primary=False,crit_secondary=False,retarget=None):
+    def auto(self,target,*,crit_primary=False,crit_secondary=False,retarget=None,blind=False):
         self._alive()
         self._target(target)
-        if type(crit_primary) is not bool or type(crit_secondary) is not bool:
+        if any(type(x) is not bool for x in (crit_primary,crit_secondary,blind)):
             raise ValueError("explicit boolean crit flags")
         if self.yi.now < self.next_attack:
             raise ValueError("attack cadence")
@@ -504,7 +504,7 @@ class Combat:
         interval=1000/self.effective_attack_speed()
         if not isfinite(interval):
             raise ValueError("attack interval exceeds numeric range")
-        guard=self._active_guard(self.targets[target],self.yi.now)
+        guard="blind" if blind else self._active_guard(self.targets[target],self.yi.now)
         if guard:
             # Hypothesis: a prevented primary hit spends cadence, not stacks or landed-hit procs.
             self.trace.append({"time_ms":self.yi.now,"kind":"attack_prevented","target":target,

@@ -12,12 +12,12 @@ def transaction(method):
     def run(self,*args,**kwargs):
         self._c.validate_state()
         saved=checkpoint(self._c)
-        old=(self._progress,self._pending,dict(self._dist))
+        old=(self._progress,self._pending,dict(self._dist),dict(self._controls))
         try:
             return method(self,*args,**kwargs)
         except Exception:
             restore(self._c,saved)
-            self._progress,self._pending,self._dist=old
+            self._progress,self._pending,self._dist,self._controls=old
             raise
     return run
 
@@ -38,16 +38,50 @@ class TimedCombat:
         self._reach=reach
         self._progress=Fraction(1)
         self._pending=None
+        self._controls={}
+
+    def _active(self,kind):
+        entry=self._controls.get(kind)
+        return entry if entry is not None and entry[0]>self._c.yi.now else None
+
+    def _slow_multiplier(self,kind):
+        entry=self._active(kind)
+        return 1-entry[1] if entry and not self._c.yi.r_active else 1
+
+    @transaction
+    def control(self,kind,duration,reduction=None):
+        c=self._c
+        c._alive()
+        if kind not in ("hard","blind","attack_speed_slow","movement_slow") or type(duration) is not int or duration<=0:
+            raise ValueError("control configuration")
+        if c.yi.untargetable:
+            raise UnsupportedMechanic("control application during Q not established")
+        if kind.endswith("_slow"):
+            nonnegative(reduction,"slow reduction")
+            if reduction>=1: raise ValueError("slow reduction must be below one")
+        elif reduction is not None:
+            raise ValueError("reduction only for slows")
+        if self._active(kind):
+            raise ValueError("overlapping same-kind control not modeled")
+        self._controls[kind]=(c.yi.now+duration,reduction)
+        c.trace.append({"time_ms":c.yi.now,"kind":"control_start","control":kind,
+                        "expires":c.yi.now+duration,"reduction":reduction,"status":"scenario_model"})
+        if kind=="hard":
+            self._cancel("hard_control")
+            c.interrupt_w()
 
     def snapshot(self):
         return deepcopy({"summary":self._c.summary(),"trace":self._c.trace,
                          "progress":float(self._progress),"pending":self._pending,
                          "ready":self._progress>=1,"cooldowns":self._c.yi.ready_at,
-                         "attackable_targets":self.attackable_targets()})
+                         "attackable_targets":self.attackable_targets(),
+                         "controls":{k:{"expires":v[0],"reduction":v[1]} for k,v in self._controls.items() if self._active(k)},
+                         "attack_speed_multiplier":self._slow_multiplier("attack_speed_slow"),
+                         "movement_speed_multiplier":self._slow_multiplier("movement_slow")})
 
     def attackable_targets(self):
         c=self._c
-        if self._progress<1 or self._pending or c.yi.channeling or c.yi.untargetable or (c.self_target is not None and c.self_target.hp<=0):
+        if self._active("hard") or self._progress<1 or self._pending or c.yi.channeling or c.yi.untargetable or (c.self_target is not None and c.self_target.hp<=0):
             return []
         return sorted(k for k,target in c.targets.items() if target.hp>0 and self._dist[k]<=self._reach)
 
@@ -58,7 +92,7 @@ class TimedCombat:
         c._target(target)
         if type(crit) is not bool or type(secondary_crit) is not bool:
             raise ValueError("crit flags")
-        if self._progress<1 or self._pending or self._dist[target]>self._reach:
+        if self._active("hard") or self._progress<1 or self._pending or self._dist[target]>self._reach:
             raise ValueError("not ready or out of range")
         if c.yi.channeling or c.yi.untargetable:
             raise UnsupportedMechanic("Q/W active")
@@ -93,6 +127,8 @@ class TimedCombat:
     @transaction
     def cast(self,slot,**kwargs):
         c=self._c
+        if self._active("hard"):
+            raise UnsupportedMechanic("casting during hard control not modeled")
         c.cast(slot,**kwargs)
         reset=(slot=="E" and c.policy.documented_yi) or (slot=="W" and (c.policy.w_attack_reset or c.policy.extended_yi))
         if reset or slot in ("Q","W"):
@@ -130,10 +166,12 @@ class TimedCombat:
             raise ValueError("time")
         while c.yi.now<time_ms:
             now=c.yi.now
-            rate=Fraction(str(c.effective_attack_speed()))/1000
+            rate=Fraction(str(c.effective_attack_speed()))*Fraction(str(self._slow_multiplier("attack_speed_slow")))/1000
             end=min(time_ms,c.yi.r_until) if c.yi.r_active and not (c.yi.channeling and c.yi.w_pause_effects) else time_ms
             if c.yi.channeling and c.yi.w_pause_effects:
                 end=min(end,c.yi.w_until)
+            expiry=[v[0] for v in self._controls.values() if v[0]>now]
+            if expiry: end=min(end,min(expiry))
             if self._pending:
                 end=min(end,now+max(1,ceil((self._windup-self._progress)/rate)))
             old_progress=self._progress
@@ -141,6 +179,9 @@ class TimedCombat:
                 end=min(end,now+max(1,ceil((1-old_progress)/rate)))
             self._progress=min(Fraction(1),old_progress+(end-now)*rate)
             c.advance(end)
+            for kind in sorted(k for k,v in self._controls.items() if v[0]<=end):
+                del self._controls[kind]
+                c.trace.append({"time_ms":end,"kind":"control_expire","control":kind,"status":"scenario_model"})
             if self._pending and self._progress>=self._windup:
                 target,crit,secondary,retarget=self._pending
                 if c.targets[target].hp<=0 or self._dist[target]>self._reach:
@@ -151,7 +192,7 @@ class TimedCombat:
                     # Explicit secondary candidate is eligible only within modeled attack reach.
                     if retarget is not None and self._dist[retarget]>self._reach:
                         retarget=None
-                    c.auto(target,crit_primary=crit,crit_secondary=secondary,retarget=retarget)
+                    c.auto(target,crit_primary=crit,crit_secondary=secondary,retarget=retarget,blind=bool(self._active("blind")))
             if old_progress<1 and self._progress>=1 and self._pending is None:
                 # Natural recovery only; cancelled windup has its own event.
                 if not (c.trace and c.trace[-1].get("kind")=="windup_cancel" and c.trace[-1]["time_ms"]==end):

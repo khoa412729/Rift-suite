@@ -38,6 +38,81 @@
       "id": "riot_yi",
       "url": "https://wildrift.leagueoflegends.com/en-us/champions/master-yi/",
       "scope": "official champion page, unversioned"
+    },
+    {
+      "id": "m22_teemo_q_0",
+      "url": "https://www.wildriftfire.com/guide/teemo",
+      "scope": "secondary 7.3g label"
+    },
+    {
+      "id": "m22_teemo_q_1",
+      "url": "https://liquipedia.net/wildrift/Teemo",
+      "scope": "secondary page, patch unconfirmed"
+    },
+    {
+      "id": "m22_fizz_e_0",
+      "url": "https://www.wildriftfire.com/guide/fizz",
+      "scope": "secondary 7.3g label"
+    },
+    {
+      "id": "m22_fizz_e_1",
+      "url": "https://liquipedia.net/wildrift/Fizz",
+      "scope": "secondary page, patch unconfirmed"
+    },
+    {
+      "id": "m22_vladimir_w_0",
+      "url": "https://www.wildriftfire.com/guide/vladimir",
+      "scope": "secondary 7.3g label"
+    },
+    {
+      "id": "m22_tryndamere_r_0",
+      "url": "https://www.wildriftfire.com/guide/tryndamere",
+      "scope": "secondary 7.3g label"
+    },
+    {
+      "id": "m22_tryndamere_r_1",
+      "url": "https://liquipedia.net/wildrift/Tryndamere",
+      "scope": "secondary page, patch unconfirmed"
+    },
+    {
+      "id": "m22_kayle_r_0",
+      "url": "https://www.wildriftfire.com/guide/kayle",
+      "scope": "secondary 7.3g label"
+    },
+    {
+      "id": "m22_kayle_r_1",
+      "url": "https://liquipedia.net/wildrift/Kayle",
+      "scope": "secondary page, patch unconfirmed"
+    },
+    {
+      "id": "m22_morgana_e_0",
+      "url": "https://www.wildriftfire.com/guide/morgana",
+      "scope": "secondary 7.3g label"
+    },
+    {
+      "id": "m22_morgana_e_1",
+      "url": "https://liquipedia.net/wildrift/Morgana",
+      "scope": "secondary page, patch unconfirmed"
+    },
+    {
+      "id": "m22_lulu_w_0",
+      "url": "https://www.wildriftfire.com/guide/lulu",
+      "scope": "secondary 7.3g label"
+    },
+    {
+      "id": "m22_lulu_w_1",
+      "url": "https://wiki.leagueoflegends.com/en-us/Types_of_Crowd_Control_%28Wild_Rift%29",
+      "scope": "secondary page, patch unconfirmed"
+    },
+    {
+      "id": "m22_lulu_e_0",
+      "url": "https://www.wildriftfire.com/guide/lulu",
+      "scope": "secondary 7.3g label"
+    },
+    {
+      "id": "m22_lulu_e_1",
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/lulu/",
+      "scope": "official champion page, unversioned"
     }
   ],
   "seeds": [
@@ -101,6 +176,168 @@
         "enemy": {
           "R": "Test Wither applied before and during R, including attack-speed reduction and expiration.",
           "P": "Measure cadence outside and inside R."
+        }
+      }
+    },
+    {
+      "champion": "Teemo",
+      "slot": "Q",
+      "tags": [
+        "blind"
+      ],
+      "sources": [
+        "m22_teemo_q_0",
+        "m22_teemo_q_1"
+      ],
+      "claim": "Blinding Dart can cause basic attacks to miss and deny on-hit effects.",
+      "questions": {
+        "enemy": {
+          "P": "Does blindness preserve or consume Double Strike stacks?",
+          "E": "Does a missed attack apply Wuju Style true damage?",
+          "Q": "Does blindness affect Alpha Strike damage?"
+        }
+      }
+    },
+    {
+      "champion": "Fizz",
+      "slot": "E",
+      "tags": [
+        "untargetable"
+      ],
+      "sources": [
+        "m22_fizz_e_0",
+        "m22_fizz_e_1"
+      ],
+      "claim": "Playful/Trickster includes an untargetable state.",
+      "questions": {
+        "enemy": {
+          "P": "What happens if Fizz becomes untargetable before the second strike?",
+          "Q": "What happens to allocated marks when Fizz becomes untargetable?"
+        }
+      }
+    },
+    {
+      "champion": "Vladimir",
+      "slot": "W",
+      "tags": [
+        "untargetable"
+      ],
+      "sources": [
+        "m22_vladimir_w_0"
+      ],
+      "claim": "Sanguine Pool makes Vladimir untargetable.",
+      "questions": {
+        "enemy": {
+          "P": "Can the second strike resolve after pool begins?",
+          "Q": "Do marks persist through Sanguine Pool?"
+        }
+      }
+    },
+    {
+      "champion": "Tryndamere",
+      "slot": "R",
+      "tags": [
+        "death_prevention"
+      ],
+      "sources": [
+        "m22_tryndamere_r_0",
+        "m22_tryndamere_r_1"
+      ],
+      "claim": "Undying Rage prevents lethal health loss for a window; distinguish death prevention from damage immunity.",
+      "questions": {
+        "enemy": {
+          "P": "Does lethal primary damage during Undying Rage permit the second hit?",
+          "E": "How does true damage interact with the health floor?",
+          "R": "Does a prevented death trigger Highlander takedown effects?"
+        }
+      }
+    },
+    {
+      "champion": "Kayle",
+      "slot": "R",
+      "tags": [
+        "damage_immunity",
+        "ally_protection"
+      ],
+      "sources": [
+        "m22_kayle_r_0",
+        "m22_kayle_r_1"
+      ],
+      "claim": "Divine Judgment provides temporary invulnerability to Kayle or a selected ally.",
+      "questions": {
+        "enemy": {
+          "P": "Do immune targets still grant passive stacks and hit-trigger effects?",
+          "E": "Is the true damage prevented?",
+          "Q": "Do Alpha Strike marks remain during invulnerability?"
+        },
+        "ally": {
+          "W": "Can Yi channel Meditate while invulnerable?",
+          "R": "How does protection change effective survival during Highlander?"
+        }
+      }
+    },
+    {
+      "champion": "Morgana",
+      "slot": "E",
+      "tags": [
+        "magic_shield",
+        "control_immunity"
+      ],
+      "sources": [
+        "m22_morgana_e_0",
+        "m22_morgana_e_1"
+      ],
+      "claim": "Black Shield absorbs magic damage and grants control protection while intact.",
+      "questions": {
+        "ally": {
+          "W": "Can Black Shield prevent control that would interrupt Meditate?",
+          "R": "Which non-slow controls are blocked while R is active?"
+        },
+        "enemy": {
+          "E": "Does Wuju Style interact with the magic-only shield?"
+        }
+      }
+    },
+    {
+      "champion": "Lulu",
+      "slot": "W",
+      "tags": [
+        "polymorph",
+        "movement_speed_buff"
+      ],
+      "sources": [
+        "m22_lulu_w_0",
+        "m22_lulu_w_1"
+      ],
+      "claim": "Whimsy can polymorph enemies or enhance ally mobility.",
+      "questions": {
+        "enemy": {
+          "P": "Does polymorph interrupt an attack windup?",
+          "W": "Does polymorph interrupt Meditate?",
+          "R": "Does Highlander negate any component of polymorph?"
+        },
+        "ally": {
+          "R": "How does the ally speed buff combine with Highlander?"
+        }
+      }
+    },
+    {
+      "champion": "Lulu",
+      "slot": "E",
+      "tags": [
+        "ally_shield",
+        "bonus_attack_effect"
+      ],
+      "sources": [
+        "m22_lulu_e_0",
+        "m22_lulu_e_1"
+      ],
+      "claim": "Help, Pix! can grant an allied champion a shield.",
+      "questions": {
+        "ally": {
+          "P": "Does Pix follow both Double Strike hits?",
+          "W": "Does the shield absorb damage before or after Meditate reduction?",
+          "E": "What is the ordering of Pix damage and Wuju Style?"
         }
       }
     }
