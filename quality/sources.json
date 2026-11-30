@@ -1213,11 +1213,11 @@
       "id": "EXT-RUNES",
       "requirement": "PICKERS",
       "status": "BLOCKED",
-      "reason": "Owner reports Inspire row 3, consistent with secondary references listing Sorcery row 3; Riot 7.1 states Resolve row 3. Pinned layout unchanged pending exact patch/region and authorized migration.",
+      "reason": "Owner explicitly corrected Nimbus Cloak to Sorcery row 3. Runtime applies this provisional placement; Riot 7.1 Resolve row 3 conflict and exact patch/region/client capture remain unresolved. Pinned historical layout unchanged.",
       "owner_report": {
         "date": "2026-11-30",
         "rune": "Nimbus Cloak",
-        "tree_reported": "Inspire",
+        "tree_reported": "Sorcery",
         "row": 3,
         "patch": null,
         "region": null,
@@ -1229,7 +1229,8 @@
           "https://wildrifter.com/en/runes",
           "https://liquipedia.net/wildrift/Nimbus_Cloak"
         ],
-        "note": "Secondary sources use Sorcery or older Inspiration terminology. Do not equate localized tree names or treat user report as captured client evidence without verification."
+        "note": "Owner corrected earlier branch wording to Sorcery. Use for provisional runtime placement only; no captured client evidence, no release waiver.",
+        "runtime_policy": "PROVISIONAL_LAYOUT_OVERRIDE"
       }
     },
     {
