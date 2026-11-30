@@ -1,0 +1,35 @@
+name: Core snapshot projection pilot
+on:
+  push:
+    branches: [develop/core-snapshot-pilot]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  projection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node dev/qa_core_projection.cjs
+      - run: python dev/qa_quality_gate.py
+      - run: npm install -g typescript@5.8.3
+      - name: Compare generated runtime with original source build
+        shell: bash
+        run: |
+          set -euo pipefail
+          python dev/build.py
+          sha256sum Rift_Laboratory_v1_1_preview.html qa/v11/legacy_compat.html > "$RUNNER_TEMP/pilot.sha"
+          git show 395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b:dev/engine_part2.js > dev/engine_part2.js
+          git show 395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b:dev/build.py > dev/build.py
+          python dev/build.py
+          sha256sum -c "$RUNNER_TEMP/pilot.sha"
+          cat "$RUNNER_TEMP/pilot.sha"

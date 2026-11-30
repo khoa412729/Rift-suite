@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "source_commit": "395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b",
+  "source_engine_blob": "bfde303ed8bc73870126b500be36f018fb543b6d",
+  "source_sha256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1",
+  "legacy_literal_utf16_units": 189773,
+  "projection_json_utf16_units": 29985,
+  "exact_reconstruction": "PASS_IN_CONNECTOR",
+  "sections": {
+    "sources": {
+      "embedded": 54,
+      "pinned": 215,
+      "changed_shared": 0,
+      "pinned_only": 161
+    },
+    "stats": {
+      "embedded": 144,
+      "pinned": 144,
+      "changed_shared": 4,
+      "pinned_only": 0
+    },
+    "abilities": {
+      "embedded": 144,
+      "pinned": 144,
+      "changed_shared": 2,
+      "pinned_only": 0
+    },
+    "items": {
+      "embedded": 147,
+      "pinned": 175,
+      "changed_shared": 88,
+      "pinned_only": 28
+    },
+    "runes": {
+      "embedded": 52,
+      "pinned": 52,
+      "changed_shared": 0,
+      "pinned_only": 0
+    },
+    "combat": {
+      "embedded": 10,
+      "pinned": 10,
+      "changed_shared": 5,
+      "pinned_only": 0
+    }
+  },
+  "limitations": "Raw initial FOUNDATION differs from R2; existing engine_part3 applies historical overlays before freeze. Exact reconstruction preserves original engine source, not a new gameplay model or proof of runtime parity."
+}

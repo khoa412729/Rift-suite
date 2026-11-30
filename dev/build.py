@@ -2,7 +2,7 @@ from pathlib import Path
 import hashlib,json,re,subprocess,tempfile,os
 P=Path(__file__).resolve().parent.parent; D=P/'dev'; S=P/'source';Q=P/'qa/v11';Q.mkdir(parents=True,exist_ok=True)
 sha=lambda b:hashlib.sha256(b).hexdigest()
-engine='\n'.join((D/f'engine_part{i}.js').read_text() for i in range(1,4))
+engine='\n'.join([(D/'engine_part1.js').read_text(),subprocess.check_output(['node',str(D/'core_projection.cjs')],cwd=P,text=True),(D/'engine_part3.js').read_text()])
 audit=json.loads((S/'Rift_Laboratory_v10_4_7_Item_Rune_Audit.json').read_text())
 core=P/'core/Rift_Data_Pack_7_3g_v10_4_5_R2.json'
 layout=S/'rune_layout_7_3g.json'

@@ -9,3 +9,5 @@
 - Preserve fresh evidence, immutable hashes, parity, reproducible builds and all required suites. Do not lower acceptance caps, edit pins, or suppress blockers to obtain a green check.
 - No release or production deployment until the strict gate reports PASS. Candidate tags are checkpoints, not certified releases.
 - Keep the current directory layout: tests and build tools resolve paths relative to the repository. Changes to structure require tested migration.
+
+- Core snapshot pilot branch only: regenerate the prior embedded FOUNDATION exactly from the existing pinned R2 and a Lab-only compatibility delta. Do not change canonical data, pins or release eligibility.
