@@ -43,13 +43,15 @@ def evaluate(req,debt,src,results):
  open_debt=[d['id'] for d in debt if d['blocks_release'] and d['disposition']=='OPEN'];external=[x['id'] for x in src['external_blockers'] if x['status']!='PASS'];mandatory=dependency_status(['build','focused','consolidation','completion','manual_stress','finalization','inherited','package']);status='FAIL' if mandatory=='FAIL' or any(x['status']=='FAIL' for x in gates) else 'BLOCKED' if mandatory!='PASS' or any(x['status']!='PASS' for x in gates) or open_debt or external else 'PASS';return {'status':status,'gates':gates,'blocking_debt':open_debt,'external_blockers':external,'debt_evidence':[dict(d,evidence_status=dependency_status(d['suites'])) for d in debt]}
 def include(p):
  r=p.relative_to(P);return p.is_file() and not any(x in ('__pycache__','.git') for x in r.parts) and r.as_posix() not in ('MANIFEST.json','qa/v11/legacy_compat.html') and p.suffix not in ('.pyc','.zip')
+def verify_archive_members(names,expected):
+ check(len(names)==len(set(names)),'duplicate archive member');check(set(names)==set(expected),'zip file set mismatch')
 def package(path,status):
  files={f.relative_to(P).as_posix():{'sha256':sha(f),'bytes':f.stat().st_size} for f in sorted(P.rglob('*')) if include(f)};dump(P/'MANIFEST.json',{'schema':1,'checkpoint':'v1.1 Finalization Candidate','release_status':status,'files':files})
  with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
   for name in sorted([*files,'MANIFEST.json']):
    i=zipfile.ZipInfo(name,(2026,11,30,0,0,0));i.compress_type=zipfile.ZIP_DEFLATED;i.external_attr=0o644<<16;z.writestr(i,(P/name).read_bytes(),compresslevel=9)
  with zipfile.ZipFile(path) as z:
-  check(z.testzip() is None,'CRC failure');check(set(z.namelist())==set(files)|{'MANIFEST.json'},'zip file set mismatch');check(all(hashlib.sha256(z.read(n)).hexdigest()==v['sha256'] and len(z.read(n))==v['bytes'] for n,v in files.items()),'zip SHA mismatch');check(z.read(H.name)==H.read_bytes(),'standalone mismatch');return len(files)
+  check(z.testzip() is None,'CRC failure');verify_archive_members(z.namelist(),set(files)|{'MANIFEST.json'});check(all(hashlib.sha256(z.read(n)).hexdigest()==v['sha256'] and len(z.read(n))==v['bytes'] for n,v in files.items()),'zip SHA mismatch');check(z.read(H.name)==H.read_bytes(),'standalone mismatch');return len(files)
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,default=P.parent/'Rift_Laboratory_v1_1_finalization.zip');ap.add_argument('--allow-blocked',action='store_true',help='return zero for a verified but blocked candidate, never for failed tests');args=ap.parse_args();O.mkdir(parents=True,exist_ok=True);report=O/'release_gate.json';report.unlink(missing_ok=True);args.out.unlink(missing_ok=True);results={}
  try:

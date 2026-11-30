@@ -1,6 +1,6 @@
 """Pure gate policy tests, no browser or fabricated production evidence."""
 import copy
-from quality_gate import registry,evaluate,verify_pins,validate_registry_ids
+from quality_gate import registry,evaluate,verify_pins,validate_registry_ids,verify_archive_members
 req,debt,suites,src=registry();verify_pins();checks=0
 def ck(v,n):
  global checks
@@ -19,4 +19,9 @@ for rr,dd,ss in [(req,debt,{**src,'external_blockers':[dict(x,requirement='UX') 
  try:validate_registry_ids(rr,dd,ss)
  except ValueError:ck(True,'release blocker scope cannot silently drift')
  else:raise AssertionError('release blocker scope drift accepted')
+verify_archive_members(['a','MANIFEST.json'],{'a','MANIFEST.json'});ck(True,'exact archive membership')
+for names in (['a','a','MANIFEST.json'],['a'],['a','MANIFEST.json','extra']):
+ try:verify_archive_members(names,{'a','MANIFEST.json'})
+ except ValueError:ck(True,'reject invalid archive membership')
+ else:raise AssertionError('invalid archive accepted')
 print(f'{checks} policy assertions PASS')

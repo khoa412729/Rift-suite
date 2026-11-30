@@ -82,6 +82,13 @@ function auditCombatLedger(run){const l=projectCombatLedger(run),errors=[],count
   index.clear();for(const e of l.native.filter(v=>v.kind===kind)){const i=e.values[key];if(!Number.isInteger(i)||i<0||i>=rows.length)errors.push('invalid '+stream+' index '+i);if(index.has(i))errors.push('duplicate '+stream+' index '+i);index.set(i,e.id);}
   let linked=0;for(const row of rows){const id=row[idKey];if(id==null)continue;linked++;if(index.get(row.index)!==id||native.get(id)?.kind!==kind)errors.push('invalid '+stream+' binding '+row.index);}
   counts[stream]={total:rows.length,linked,unlinked:rows.length-linked};
+  // Check the duplicated native payload against its actual source row, not just its index.
+  for(const row of rows){const e=native.get(row[idKey]);if(!e)continue;const v=e.values,raw=row.rawEvent;
+   if(stream==='outgoing'&&(e.source!==raw.name||e.t!==raw.t||v.damageKind!==raw.kind||v.raw!==raw.raw||v.damage!==raw.damage||v.effective!==raw.effective))errors.push('packet payload mismatch '+row.index);
+   if(stream==='incoming'&&(e.source!==raw.name||e.t!==raw.t||v.defenseKind!==raw.kind))errors.push('defense payload mismatch '+row.index);
+   if(stream==='resources'&&(v.logKind!==raw.kind||v.action!==(raw.detail?.action??null)))errors.push('resource payload mismatch '+row.index);
+   if(stream==='schedule'&&v.eventKind!==raw.kind)errors.push('schedule payload mismatch '+row.index);
+  }
  }
  const dispatchIds=new Set([...l.actions,...l.defenseDispatches].map(e=>e.id));
  for(const e of [...l.outgoing,...l.incoming,...l.schedule,...l.resources])if(e.dispatchId!=null&&!dispatchIds.has(e.dispatchId))errors.push('unknown dispatch '+e.dispatchId);
@@ -102,6 +109,7 @@ function auditCombatLedger(run){const l=projectCombatLedger(run),errors=[],count
  }
  // A complete current run must not silently lose recorded rows or terminal outcomes.
  const complete=l.traceAvailable&&run?.result?.status==='partial';
+ if(run?.result?.status==='partial'&&run.result.options?.traceEvents===true&&!l.traceAvailable)errors.push('requested trace absent');
  const outcomes=new Map(),requests=new Map(),scheduled=new Map(l.native.filter(e=>e.kind==='schedule-dispatch').map(e=>[e.values.scheduleIndex,e]));
  for(const e of l.native){const v=e.values??{};if(e.kind==='schedule-result'){const d=scheduled.get(v.scheduleIndex);if(outcomes.has(v.scheduleIndex)||!d||d.actionId!==e.actionId||positions.get(d.id)>=positions.get(e.id)||!['executed','skipped'].includes(v.status))errors.push('invalid schedule outcome '+e.id);outcomes.set(v.scheduleIndex,e);}if(e.kind==='manual-aa-attempt'){if(requests.has(v.requestId)||!['executed','blocked'].includes(v.status))errors.push('invalid manual attempt '+e.id);requests.set(v.requestId,e);}}
  const attemptsById=new Map();for(const a of l.attempts){if(attemptsById.has(a.id))errors.push('duplicate manual request '+a.id);attemptsById.set(a.id,a);const e=requests.get(a.id);if(e&&(e.values.status!==a.status||e.values.reason!==a.reason))errors.push('manual outcome mismatch '+a.id);if(complete&&['executed','blocked'].includes(a.status)&&!e)errors.push('missing manual outcome '+a.id);}
