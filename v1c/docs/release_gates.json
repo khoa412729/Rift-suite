@@ -32,7 +32,7 @@
     {
       "id": "interaction-intelligence",
       "status": "PARTIAL",
-      "evidence": "Run 46365930918: prior 40612 pair contexts, 85 access, 103 delivery, 127 survival, 148 power and 115 synthesis controls. Inherited multi-lock explicit control grouping with separate provenance and conditional priority. No empirical calibration. Checkpoint 21 run 46393906365: full CI PASS, H11/H18 resolved, 20 assignment cases / 82 controls; remaining ranking hypotheses H02/H04/H05 open. 22 new two-claim pair rules awaiting CI; no empirical calibration. Batch A run 46405309133 PASS: 22 pairs, 536 controls, 40612 contexts, 44 directed activations. Batch B adds 100 pairs pending CI. Batch B run 46406289441 PASS: 122 pairs, 2948 controls. Mechanism Engine compiles 153 additional conditional pairs from 32 capability groups and 22 templates, pending CI."
+      "evidence": "Run 46365930918: prior 40612 pair contexts, 85 access, 103 delivery, 127 survival, 148 power and 115 synthesis controls. Inherited multi-lock explicit control grouping with separate provenance and conditional priority. No empirical calibration. Checkpoint 21 run 46393906365: full CI PASS, H11/H18 resolved, 20 assignment cases / 82 controls; remaining ranking hypotheses H02/H04/H05 open. 22 new two-claim pair rules awaiting CI; no empirical calibration. Batch A run 46405309133 PASS: 22 pairs, 536 controls, 40612 contexts, 44 directed activations. Batch B adds 100 pairs pending CI. Batch B run 46406289441 PASS: 122 pairs, 2948 controls. Mechanism Engine compiles 153 additional conditional pairs from 32 capability groups and 22 templates, pending CI. Engine run 46407972169 failed role-order audit; 20 order differences, zero membership differences in independent source reconstruction. Engine 2 corrects catalog order and adds 136 rules, pending CI."
     },
     {
       "id": "decision-consistency",
@@ -324,14 +324,22 @@
         "orderedContexts": 40612,
         "orderedActivations": 244
       },
+      "priorFailed": {
+        "batch": "Mechanism Engine 1",
+        "commit": "de1af0d39cac49327b43c7ef6c7616db4f5c419b",
+        "run": 46407972169,
+        "reason": "Role order comparison: 20 champions BASE_META-first versus sorted union, all role memberships equal; other CI steps passed."
+      },
       "pending": {
-        "batch": "Mechanism Engine",
-        "capabilities": 32,
-        "templates": 22,
-        "newGeneratedPairs": 153,
-        "totalPairs": 275,
-        "expectedOrderedActivations": 550,
-        "scope": "Build-time compile, explicit overrides, role legality, conditional advice and exhaustive QA. No new E3 or weights; pending CI."
+        "batch": "Mechanism Engine 2",
+        "capabilities": 45,
+        "templates": 36,
+        "priorGenerated": 153,
+        "newGeneratedPairs": 136,
+        "totalGenerated": 289,
+        "totalPairs": 411,
+        "expectedOrderedActivations": 822,
+        "scope": "Correct catalog ordering, fail-fast role admission, preserve all prior generated rows; expand conditional pair mechanisms, cumulative QA pending."
       }
     },
     "strategicDecision": {

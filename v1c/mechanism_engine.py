@@ -3,6 +3,21 @@ No live state, score weights, name-based capability inference or empirical certi
 """
 import re
 from itertools import product
+from pathlib import Path
+def catalog_role_map(champions):
+    """Mirror frozen BASE_META-first, EXTRA-second role membership and ordering."""
+    source=(Path(__file__).resolve().parent/'src/core_data.js').read_text()
+    raw=re.search(r'const RAW=\[([\s\S]*?)\];',source)
+    extra=re.search(r'const EXTRA=\{([\s\S]*?)\};',source)
+    if not raw or not extra:raise ValueError('protected catalog shape changed')
+    blocks=re.findall(r'`([^`]+)`',raw.group(1))
+    extra_rows=dict(re.findall(r'(\w+):`([^`]+)`',extra.group(1)))
+    lanes=('Baron','Jungle','Mid','ADC','Support')
+    if len(blocks)!=5 or set(extra_rows)!=set(lanes):raise ValueError('protected role shape changed')
+    base=[{row.split(',')[0] for row in block.split(';')} for block in blocks]
+    extras=[set(extra_rows[lane].split('|')) for lane in lanes]
+    return {n:list(dict.fromkeys([i for i,v in enumerate(base) if n in v]+[i for i,v in enumerate(extras) if n in v])) for n in champions}
+
 def compile_mechanisms(engine,claims,explicit,champions):
     def req(ok,msg):
         if not ok:raise ValueError(msg)
@@ -13,6 +28,7 @@ def compile_mechanisms(engine,claims,explicit,champions):
     lookup={x['id']:x for x in claims}
     roles=engine['roles'];req(set(roles)==set(champions),'engine roster roles')
     req(all(isinstance(v,list) and v and len(v)==len(set(v)) and all(type(i)==int and 0<=i<5 for i in v) for v in roles.values()),'engine role format')
+    req(roles==catalog_role_map(champions),'engine role ordering or membership differs from protected catalog')
     caps=engine['capabilities'];req(isinstance(caps,dict) and bool(caps),'engine capabilities')
     for name,rows in caps.items():
         req(re.fullmatch(r'[a-z_]+',name) and isinstance(rows,list) and rows,'invalid capability')

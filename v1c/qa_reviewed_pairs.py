@@ -43,10 +43,12 @@ ck(manifest['priorPairs']==22 and manifest['newPairs']==100 and manifest['expect
 generated=load()['mechanismPairs']
 engine=json.loads((root/'research/interaction_rules.json').read_text())['mechanismEngine']
 frozen=json.loads((root/'qa/mechanism_engine_manifest.json').read_text())
-ck(frozen['explicit']==122 and frozen['generated']==len(generated)==153,'153 additional compiled rules')
-ck(frozen['templates']==len(engine['templates'])==22 and frozen['capabilities']==len(engine['capabilities'])==32,'capability/template inventory')
+ck(frozen['explicit']==122 and frozen['priorGenerated']==153 and frozen['generated']==len(generated)==289,'289 generated rules, 136 additional')
+prior_engine=json.loads(Path(sys.argv[4]).read_text())
+ck(prior_engine['generated']==153 and frozen['expected'][:153]==prior_engine['expected'],'all prior generated membership retained')
+ck(frozen['templates']==len(engine['templates'])==36 and frozen['capabilities']==len(engine['capabilities'])==45,'capability/template inventory')
 ck(frozen['expected']==[{'id':x['id'],'a':claims[x['a']]['champion'],'b':claims[x['b']]['champion'],'side':x['side'],'relation':x['relation'],'template':x['template']} for x in generated],'frozen compiled membership')
-ck(len({(x['side'],*sorted((claims[x['a']]['champion'],claims[x['b']]['champion']))) for x in rules+generated})==275,'no duplicated champion pair/side')
+ck(len({(x['side'],*sorted((claims[x['a']]['champion'],claims[x['b']]['champion']))) for x in rules+generated})==411,'no duplicated champion pair/side')
 ck(load()['reviewedPairs']==rules,'explicit rule values preserved')
 rules=rules+generated
 with sync_playwright() as w:
@@ -64,7 +66,7 @@ with sync_playwright() as w:
     for x in rules:
         n,m=claims[x['a']]['champion'],claims[x['b']]['champion']
         want.extend([[n,m,x['side'],x['id']],[m,n,x['side'],x['id']]])
-    ck(actual['count']==143*142*2 and len(want)==550 and sorted(actual['out'])==sorted(want),'40612 ordered contexts; 550 scoped activations only')
+    ck(actual['count']==143*142*2 and len(want)==822 and sorted(actual['out'])==sorted(want),'40612 ordered contexts; 822 scoped activations only')
     script="""x=>{S=validateState({...cp(DEFAULT),...x});reindex();const d=stratDecision108(),q={...d.q};delete q.synthesis;q.commitRules=q.commitRules.filter(z=>z.family!=='reviewed_pair');return {b:d.b,order:d.order,q,alerts:d.alerts,rows:d.q.commitRules.filter(z=>z.family==='reviewed_pair'),s:d.q.synthesis,brief:stratBrief(),build:own115(d).build}}"""
     # Named explicit role selection, independently checked against the frozen catalog.
     for x in rules:
@@ -130,6 +132,11 @@ with sync_playwright() as w:
     ck(p.evaluate("INTELLIGENCE1C.reviewedPairWindows('Lux',[],['Mel']).some(z=>z.relation==='beam_exception'&&z.text.includes('invulnerability'))"),'beam and invulnerability distinct')
     ck(not p.evaluate("INTELLIGENCE1C.reviewedPairWindows('Lux',[],['Mel']).some(z=>z.relation==='projectile_denial')"),'no false beam reflection')
     ck(not p.evaluate("INTELLIGENCE1C.reviewedPairWindows('Master Yi',[],['Jax']).some(z=>z.template)"),'existing typed pair not duplicated')
+    ck(p.evaluate("INTELLIGENCE1C.reviewedPairWindows('Miss Fortune',[],['Janna']).some(z=>z.relation==='channel_displacement')"),'channel displacement condition')
+    ck(p.evaluate("INTELLIGENCE1C.reviewedPairWindows('Yone',[],['Caitlyn']).some(z=>z.relation==='return_position')"),'return location not assumed dash')
+    ck(p.evaluate("INTELLIGENCE1C.reviewedPairWindows('Corki',['Lux'],[]).some(z=>z.relation==='resist_followup')"),'magic shred only eligible damage')
+    ck(not p.evaluate("INTELLIGENCE1C.reviewedPairWindows('Corki',['Vayne'],[]).some(z=>z.relation==='resist_followup')"),'no unsupported true damage amplification')
+    ck(p.evaluate("INTELLIGENCE1C.reviewedPairWindows('Katarina',[],['Zilean']).some(z=>z.relation==='revive_reset'&&z.text.includes('Không suy ra'))"),'revival does not assert reset semantics')
     ck(not errors,'no JavaScript errors');ck(not requests,'offline');b.close()
 report={'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'baselineSha256':hashlib.sha256(old.read_bytes()).hexdigest(),'pairs':len(rules),'explicitPairs':122,'generatedPairs':len(generated),'capabilities':len(engine['capabilities']),'templates':len(engine['templates']),'orderedContexts':actual['count'],'orderedActivations':len(actual['out']),'checks':len(checks),'passed':checks,'scope':'Conditional pair inference from two existing reviewed descriptions; not live combat testing or empirical score calibration.','pageErrors':errors,'httpRequests':requests}
 Path('/tmp/reviewed-pairs.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')

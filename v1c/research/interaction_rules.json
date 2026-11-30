@@ -2294,6 +2294,262 @@
           "ability": "Chronoshift",
           "detail": "hồi sinh trì hoãn khi dấu còn hiệu lực lúc nhận sát thương chí tử"
         }
+      ],
+      "spell_block": [
+        {
+          "claim": "review-73g-sivir-spell-shield",
+          "ability": "Spell Shield",
+          "detail": "cửa sổ chặn một kỹ năng đủ điều kiện"
+        }
+      ],
+      "cc_cleanse_self": [
+        {
+          "claim": "review-73g-alistar-survival",
+          "ability": "Unbreakable Will",
+          "detail": "giải CC lúc kích hoạt, không miễn mọi CC sau đó"
+        },
+        {
+          "claim": "review-73g-rengar-field-resource",
+          "ability": "Battle Roar cường hóa",
+          "detail": "cần đủ Ferocity và chọn W cường hóa"
+        }
+      ],
+      "channel": [
+        {
+          "claim": "review-73g-miss-fortune-field-teamfight",
+          "ability": "Bullet Time",
+          "detail": "cần duy trì channel trong góc an toàn"
+        }
+      ],
+      "displacement": [
+        {
+          "claim": "review-73g-janna-access",
+          "ability": "Monsoon",
+          "detail": "đẩy lùi mục tiêu gần"
+        },
+        {
+          "claim": "review-73g-braum-field-crowdcontrol",
+          "ability": "Glacial Fissure",
+          "detail": "hất tung khi trúng"
+        },
+        {
+          "claim": "review-73g-rakan-access",
+          "ability": "Grand Entrance",
+          "detail": "hất tung tại điểm đáp"
+        },
+        {
+          "claim": "review-73g-skarner-field-crowdcontrol",
+          "ability": "Impale",
+          "detail": "kéo mục tiêu trúng theo hướng di chuyển"
+        },
+        {
+          "claim": "review-73g-kalista-field-synergy",
+          "ability": "Fate's Call",
+          "detail": "hất tung nếu người liên kết lao trúng"
+        },
+        {
+          "claim": "review-73g-lulu-field-crowdcontrol",
+          "ability": "Wild Growth",
+          "detail": "hất tung gần đồng minh được cường hóa"
+        }
+      ],
+      "resist_shred": [
+        {
+          "claim": "review-73g-corki-field-synergy",
+          "ability": "Gatling Gun",
+          "detail": "giảm giáp và MR khi mục tiêu bị tác động"
+        }
+      ],
+      "mark_support": [
+        {
+          "claim": "review-73g-leona-field-synergy",
+          "ability": "Sunlight",
+          "detail": "đồng đội gây sát thương để tiêu dấu"
+        }
+      ],
+      "return_point": [
+        {
+          "claim": "review-73g-yone-field-mobility",
+          "ability": "Soul Unbound",
+          "detail": "trở về vị trí thân khi hết hiệu lực hoặc tái kích hoạt"
+        },
+        {
+          "claim": "review-73g-zoe-field-mobility",
+          "ability": "Portal Jump",
+          "detail": "trở về điểm xuất phát sau cửa sổ ngắn"
+        }
+      ],
+      "zone_setup": [
+        {
+          "claim": "review-73g-caitlyn-field-macro",
+          "ability": "Yordle Snap Trap",
+          "detail": "vị trí đặt và thời gian bẫy kích hoạt"
+        },
+        {
+          "claim": "review-73g-heimerdinger-field-macro",
+          "ability": "H-28G Evolution Turret",
+          "detail": "vùng trụ và đường kỹ năng nạp trụ"
+        },
+        {
+          "claim": "review-73g-zyra-field-macro",
+          "ability": "Deadly Spines / Grasping Roots",
+          "detail": "vùng cây khi tạo được"
+        },
+        {
+          "claim": "review-73g-soraka-field-crowdcontrol",
+          "ability": "Equinox",
+          "detail": "silence trong vùng và root nếu còn ở lúc kết thúc"
+        },
+        {
+          "claim": "review-73g-taliyah-field-crowdcontrol",
+          "ability": "Unraveled Earth",
+          "detail": "vùng đá, không tự suy ra đường trở về bị stun"
+        }
+      ],
+      "ranged_attack": [
+        {
+          "claim": "review-73g-kogmaw-field-damage",
+          "ability": "Bio-Arcane Barrage",
+          "detail": "sát thương phép theo máu từ đòn đánh"
+        },
+        {
+          "claim": "review-73g-vayne-field-damage",
+          "ability": "Silver Bolts",
+          "detail": "nhịp đánh cùng mục tiêu"
+        },
+        {
+          "claim": "review-73g-lucian-field-mobility",
+          "ability": "Lightslinger",
+          "detail": "đòn kép sau kỹ năng"
+        },
+        {
+          "claim": "review-73g-twitch-field-damage",
+          "ability": "Deadly Venom",
+          "detail": "đòn đánh tích độc"
+        },
+        {
+          "claim": "review-73g-jhin-field-resource",
+          "ability": "Whisper",
+          "detail": "đạn và đòn cuối"
+        },
+        {
+          "claim": "review-73g-graves-field-resource",
+          "ability": "New Destiny",
+          "detail": "đòn đánh và nhịp nạp"
+        },
+        {
+          "claim": "review-73g-varus-field-damage",
+          "ability": "Blighted Quiver",
+          "detail": "đòn đánh tích Blight"
+        },
+        {
+          "claim": "review-73g-kayle-power",
+          "ability": "Divine Ascent",
+          "detail": "đòn đánh theo ngưỡng cấp"
+        }
+      ],
+      "ally_magic_shield": [
+        {
+          "claim": "review-73g-galio-field-durability",
+          "ability": "Hero's Entrance",
+          "detail": "khiên phép cho đồng đội gần mục tiêu được chọn; cần điểm đáp hợp lệ"
+        }
+      ],
+      "peel_push": [
+        {
+          "claim": "review-73g-janna-access",
+          "ability": "Monsoon",
+          "detail": "đẩy lùi địch đủ điều kiện trong tầm khi kích hoạt"
+        }
+      ],
+      "spell_cc": [
+        {
+          "claim": "review-73g-kennen-field-crowdcontrol",
+          "ability": "Mark of the Storm",
+          "detail": "stun khi đủ dấu"
+        },
+        {
+          "claim": "review-73g-ryze-field-crowdcontrol",
+          "ability": "Rune Prison",
+          "detail": "root khi có Flux"
+        },
+        {
+          "claim": "review-73g-xayah-field-crowdcontrol",
+          "ability": "Bladecaller",
+          "detail": "root khi đủ lông"
+        },
+        {
+          "claim": "review-73g-seraphine-field-crowdcontrol",
+          "ability": "Beat Drop",
+          "detail": "root hoặc stun khi đủ điều kiện"
+        },
+        {
+          "claim": "review-73g-annie-field-resource",
+          "ability": "Pyromania",
+          "detail": "stun khi đủ cộng dồn"
+        },
+        {
+          "claim": "review-73g-fiddlesticks-field-crowdcontrol",
+          "ability": "Terrify",
+          "detail": "fear khi đủ điều kiện"
+        },
+        {
+          "claim": "review-73g-hecarim-field-crowdcontrol",
+          "ability": "Onslaught of Shadows",
+          "detail": "fear tại điểm đáp"
+        },
+        {
+          "claim": "review-73g-lissandra-field-durability",
+          "ability": "Frozen Tomb",
+          "detail": "stun khi dùng lên địch"
+        },
+        {
+          "claim": "review-73g-soraka-field-crowdcontrol",
+          "ability": "Equinox",
+          "detail": "root khi hết vùng"
+        },
+        {
+          "claim": "review-73g-singed-field-crowdcontrol",
+          "ability": "Fling / Mega Adhesive",
+          "detail": "root khi Fling vào keo"
+        },
+        {
+          "claim": "review-73g-ashe-delivery",
+          "ability": "Enchanted Crystal Arrow",
+          "detail": "stun khi projectile trúng"
+        }
+      ],
+      "target_mark_damage": [
+        {
+          "claim": "review-73g-brand-field-damage",
+          "ability": "Blaze",
+          "detail": "sát thương phép theo máu"
+        },
+        {
+          "claim": "review-73g-lillia-field-damage",
+          "ability": "Dream-Laden Bough",
+          "detail": "sát thương phép theo máu"
+        },
+        {
+          "claim": "review-73g-kogmaw-field-damage",
+          "ability": "Bio-Arcane Barrage",
+          "detail": "sát thương phép thêm trên đòn đánh"
+        },
+        {
+          "claim": "review-73g-varus-field-damage",
+          "ability": "Blighted Quiver",
+          "detail": "sát thương phép khi tiêu Blight"
+        },
+        {
+          "claim": "review-73g-lux-delivery",
+          "ability": "Final Spark",
+          "detail": "tia sát thương phép"
+        },
+        {
+          "claim": "review-73g-kassadin-access",
+          "ability": "Riftwalk",
+          "detail": "sát thương phép khi đến điểm đáp"
+        }
       ]
     },
     "templates": [
@@ -2538,6 +2794,160 @@
         "groupB": "response",
         "adviceA": "Nếu {bAbility} còn dấu trên mục tiêu, {aAbility} có thể kích hoạt cửa sổ hồi sinh thay vì loại mục tiêu khỏi giao tranh lâu dài. Không suy ra reset hay vàng chắc chắn; kiểm tra lúc trở lại.",
         "adviceB": "Giữ {bAbility} cho mục tiêu có nguy cơ từ {aAbility}; chuẩn bị bảo kê sau hồi sinh, không coi mục tiêu miễn mọi hiệu ứng."
+      },
+      {
+        "id": "spell-block",
+        "a": "spell_cc",
+        "b": "spell_block",
+        "side": "enemy",
+        "relation": "single_spell_block",
+        "groupA": "control",
+        "groupB": "response",
+        "adviceA": "Nếu {bAbility} còn {bDetail}, không phụ thuộc vào {aAbility} ({aDetail}) để khóa mục tiêu chắc chắn. Kiểm tra kỹ năng thực sự bị chặn, không coi toàn bộ combo mất tác dụng.",
+        "adviceB": "Giữ {bAbility} cho kỹ năng nguy hiểm từ {aAbility} của {aName} khi đủ điều kiện chặn; một lần chặn không phải miễn chuỗi CC."
+      },
+      {
+        "id": "self-cleanse",
+        "a": "eligible_cc",
+        "b": "cc_cleanse_self",
+        "side": "enemy",
+        "relation": "self_cleanse",
+        "groupA": "control",
+        "groupB": "response",
+        "adviceA": "Kiểm tra {bAbility} ({bDetail}) trước khi dựa vào {aAbility} ({aDetail}) để giữ mục tiêu. Nếu công cụ giải đã dùng, đánh giá lại cửa sổ khóa; không mặc định mọi hiệu ứng đều giải được.",
+        "adviceB": "Giữ {bAbility} đúng nhịp {aAbility} khi đủ điều kiện giải. {bDetail}; không coi mình miễn CC suốt pha."
+      },
+      {
+        "id": "channel-control",
+        "a": "channel",
+        "b": "eligible_cc",
+        "side": "enemy",
+        "relation": "channel_risk",
+        "groupA": "control",
+        "groupB": "response",
+        "adviceA": "Trước {aAbility}, kiểm tra {bAbility} ({bDetail}) và khả năng ngắt channel theo hiệu ứng thực tế; ưu tiên góc ngoài tầm khóa. Không mặc định mọi slow hoặc hiệu ứng đều ngắt R.",
+        "adviceB": "Nếu {aName} đang channel {aAbility}, cân nhắc {bAbility} khi {bDetail} thực sự tạo hiệu ứng ngắt hợp lệ. Không lao vào vùng R khi thiếu góc."
+      },
+      {
+        "id": "channel-displacement",
+        "a": "channel",
+        "b": "displacement",
+        "side": "enemy",
+        "relation": "channel_displacement",
+        "groupA": "control",
+        "groupB": "response",
+        "adviceA": "Kiểm tra {bAbility} ({bDetail}) trước khi channel {aAbility}; giữ khoảng cách khỏi công cụ displacement có thể làm mất nhịp R. Không dựa vào việc mọi lần dùng kỹ năng đều trúng.",
+        "adviceB": "Giữ {bAbility} cho góc ngắt {aAbility} nếu đủ tầm và mục tiêu thực sự bị displacement phù hợp; ưu tiên sống và bảo kê hơn ép ngắt."
+      },
+      {
+        "id": "shred-magic",
+        "a": "resist_shred",
+        "b": "magic_source",
+        "side": "ally",
+        "relation": "resist_followup",
+        "groupA": "coordination",
+        "groupB": "coordination",
+        "adviceA": "Nếu {aAbility} đã giảm MR của mục tiêu, phối hợp phần sát thương phép từ {bAbility}; không tính phần sát thương chuẩn là được tăng do giảm MR.",
+        "adviceB": "Nếu mục tiêu thực sự bị giảm MR từ {aAbility}, khai thác phần sát thương phép của {bAbility} khi đủ tầm. Không suy ra mọi nguồn sát thương cùng được tăng."
+      },
+      {
+        "id": "sunlight-attack",
+        "a": "mark_support",
+        "b": "attack",
+        "side": "ally",
+        "relation": "mark_followup",
+        "groupA": "coordination",
+        "groupB": "coordination",
+        "adviceA": "Đặt {aAbility} khi {bName} có góc gây sát thương bằng {bAbility}; tiêu dấu chỉ khi điều kiện trúng thực sự đạt. Không ép đổi mạng để kích dấu.",
+        "adviceB": "Nếu mục tiêu có dấu {aAbility}, chọn nhịp {bAbility} khi đủ tầm và an toàn; không mặc định dấu luôn còn hoặc mọi hiệu ứng phụ đều kích riêng."
+      },
+      {
+        "id": "sunlight-magic",
+        "a": "mark_support",
+        "b": "target_mark_damage",
+        "side": "ally",
+        "relation": "mark_followup",
+        "groupA": "coordination",
+        "groupB": "coordination",
+        "adviceA": "Phối hợp {aAbility} với sát thương phép từ {bAbility} nếu mục tiêu còn dấu và đồng minh thực sự trúng; không coi mọi tick đều kích một dấu mới.",
+        "adviceB": "Nếu mục tiêu còn {aAbility}, nối {bAbility} khi đường kỹ năng hợp lệ; không giả định toàn bộ tick đều kích dấu."
+      },
+      {
+        "id": "revive-reset",
+        "a": "reset",
+        "b": "revive",
+        "side": "enemy",
+        "relation": "revive_reset",
+        "groupA": "finish",
+        "groupB": "response",
+        "adviceA": "Nếu {bAbility} còn dấu trên mục tiêu, phân biệt việc hạ mục tiêu tạm thời và loại khỏi giao tranh lâu dài. Không suy ra điều kiện {aAbility} ({aDetail}) chắc chắn kích hoặc không kích; kiểm tra hiệu ứng thực tế.",
+        "adviceB": "Dùng {bAbility} bảo vệ mục tiêu bị đe dọa bởi {aAbility}; chuẩn bị bảo kê sau hồi sinh, không mặc định chặn mọi reset hoặc vàng thưởng."
+      },
+      {
+        "id": "return-zone",
+        "a": "return_point",
+        "b": "zone_setup",
+        "side": "enemy",
+        "relation": "return_position",
+        "groupA": "target",
+        "groupB": "response",
+        "adviceA": "Đọc điểm trở về của {aAbility}; kiểm tra vùng {bAbility} ({bDetail}) và chuẩn bị góc an toàn sau khi trở lại. Không suy ra di chuyển trở về chắc chắn bị ngắt.",
+        "adviceB": "Nếu biết điểm trở về của {aAbility}, cân nhắc đặt {bAbility} vào vị trí hợp lệ và thời điểm tương ứng; không mặc định trúng hay chặn được việc trở về."
+      },
+      {
+        "id": "outside-attacks",
+        "a": "ranged_attack",
+        "b": "range_gate",
+        "side": "enemy",
+        "relation": "outside_zone",
+        "groupA": "target",
+        "groupB": "response",
+        "adviceA": "Kiểm tra vị trí tương đối với vùng {bAbility} ({bDetail}) trước khi dùng {aAbility}; đổi mục tiêu hoặc chờ nếu đòn từ ngoài vùng bị từ chối. Không coi mọi nguồn sát thương đều bị chặn.",
+        "adviceB": "Căn {bAbility} cho nhịp {aAbility} từ {aName}; kiểm tra ai đang trong/ngoài vùng, không mặc định miễn sát thương từ mọi vị trí."
+      },
+      {
+        "id": "outside-magic",
+        "a": "magic_source",
+        "b": "range_gate",
+        "side": "enemy",
+        "relation": "outside_zone",
+        "groupA": "target",
+        "groupB": "response",
+        "adviceA": "Kiểm tra nguồn sát thương {aAbility} và vị trí so với {bAbility}; không tự suy ra sát thương từ ngoài vùng sẽ trúng. Đổi góc hoặc mục tiêu an toàn, không ép bước vào vùng.",
+        "adviceB": "Đọc vị trí nguồn {aAbility} khi dùng {bAbility}; chỉ dựa vào bảo vệ nếu điều kiện nguồn ngoài vùng thực sự phù hợp, không mặc định chặn mọi hiệu ứng."
+      },
+      {
+        "id": "galio-entry",
+        "a": "ally_magic_shield",
+        "b": "entry",
+        "side": "ally",
+        "relation": "magic_peel_entry",
+        "groupA": "coordination",
+        "groupB": "coordination",
+        "adviceA": "Nếu {bName} là mục tiêu phù hợp cho {aAbility}, kiểm tra {bAbility}, vị trí đáp, nguy cơ burst phép và tầm đồng đội; không coi khiên là bảo đảm sống.",
+        "adviceB": "Chỉ phối hợp {bAbility} với {aAbility} khi Galio thực sự có thể tới và điểm đáp an toàn; khiên phép không bảo vệ khỏi mọi sát thương."
+      },
+      {
+        "id": "peel-entry",
+        "a": "entry",
+        "b": "peel_push",
+        "side": "enemy",
+        "relation": "peel_displacement",
+        "groupA": "access",
+        "groupB": "response",
+        "adviceA": "Trước {aAbility}, kiểm tra {bAbility} ({bDetail}) và tầm phản mở ở điểm đến. Không mặc định dash đang di chuyển bị ngắt hoặc đối thủ không thể đẩy sau khi đến.",
+        "adviceB": "Giữ {bAbility} cho nhịp {aAbility} nếu {aName} thực sự vào vùng đẩy; không mặc định hủy mọi dạng lao, blink hoặc trạng thái không thể ngắt."
+      },
+      {
+        "id": "channel-setup",
+        "a": "channel",
+        "b": "eligible_cc",
+        "side": "ally",
+        "relation": "channel_setup",
+        "groupA": "coordination",
+        "groupB": "coordination",
+        "adviceA": "Nếu {bAbility} đã khóa mục tiêu đủ lâu, chọn góc {aAbility} khi có bảo kê và đường rút. Không suy ra đủ toàn bộ thời lượng channel.",
+        "adviceB": "Tạo {bDetail} khi có góc để {aName} channel {aAbility}; giữ công cụ phản ứng nếu địch có thể thoát hoặc áp sát."
       }
     ],
     "exclude": [
@@ -2605,8 +3015,8 @@
         2
       ],
       "Aurora": [
-        0,
-        2
+        2,
+        0
       ],
       "Bard": [
         4
@@ -2615,9 +3025,9 @@
         4
       ],
       "Brand": [
-        1,
         2,
-        4
+        4,
+        1
       ],
       "Braum": [
         4
@@ -2634,8 +3044,8 @@
         1
       ],
       "Corki": [
-        2,
-        3
+        3,
+        2
       ],
       "Darius": [
         0,
@@ -2660,8 +3070,8 @@
         1
       ],
       "Ezreal": [
-        2,
-        3
+        3,
+        2
       ],
       "Fiddlesticks": [
         1
@@ -2690,8 +3100,8 @@
         4
       ],
       "Graves": [
-        0,
-        1
+        1,
+        0
       ],
       "Gwen": [
         0,
@@ -2701,8 +3111,8 @@
         1
       ],
       "Heimerdinger": [
-        0,
         2,
+        0,
         4
       ],
       "Hwei": [
@@ -2717,8 +3127,8 @@
         4
       ],
       "Jarvan IV": [
-        0,
         1,
+        0,
         4
       ],
       "Jax": [
@@ -2747,8 +3157,8 @@
         3
       ],
       "Karma": [
-        2,
-        4
+        4,
+        2
       ],
       "Kassadin": [
         2
@@ -2789,8 +3199,8 @@
         2
       ],
       "Lucian": [
-        2,
-        3
+        3,
+        2
       ],
       "Lulu": [
         4
@@ -2804,9 +3214,9 @@
         4
       ],
       "Maokai": [
+        4,
         0,
-        1,
-        4
+        1
       ],
       "Master Yi": [
         1
@@ -2824,9 +3234,9 @@
         0
       ],
       "Morgana": [
-        1,
         2,
-        4
+        4,
+        1
       ],
       "Nami": [
         4
@@ -2866,8 +3276,8 @@
         4
       ],
       "Pantheon": [
-        0,
         1,
+        0,
         2,
         4
       ],
@@ -2892,8 +3302,8 @@
         0
       ],
       "Rengar": [
-        0,
-        1
+        1,
+        0
       ],
       "Riven": [
         0,
@@ -2903,20 +3313,20 @@
         0
       ],
       "Ryze": [
-        0,
-        2
+        2,
+        0
       ],
       "Samira": [
         3
       ],
       "Senna": [
-        3,
-        4
+        4,
+        3
       ],
       "Seraphine": [
+        4,
         2,
-        3,
-        4
+        3
       ],
       "Sett": [
         0,
@@ -2940,8 +3350,8 @@
         3
       ],
       "Skarner": [
-        0,
-        1
+        1,
+        0
       ],
       "Smolder": [
         0,
@@ -2954,9 +3364,9 @@
         4
       ],
       "Swain": [
-        0,
         2,
-        4
+        4,
+        0
       ],
       "Sylas": [
         0,
@@ -3032,8 +3442,8 @@
         1
       ],
       "Warwick": [
-        0,
-        1
+        1,
+        0
       ],
       "Wukong": [
         0,
@@ -3078,9 +3488,9 @@
         2
       ],
       "Zyra": [
-        1,
         2,
-        4
+        4,
+        1
       ]
     }
   }
