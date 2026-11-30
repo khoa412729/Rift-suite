@@ -1,0 +1,242 @@
+"""Partial inherited Wild Rift Yi model. All times are integer milliseconds.
+
+Damage is raw before defenses. No unsupported game behavior is inferred.
+The caller supplies resolved hit events, total AD, and explicit targets.
+"""
+from dataclasses import dataclass, field
+from math import isfinite
+from typing import Optional
+
+PATCH = "7.3g"
+MODEL_STATUS = "modeled_partial"
+SLOTS = ("P", "Q", "W", "E", "R")
+
+class UnsupportedMechanic(ValueError):
+    pass
+
+def nonnegative(value, name):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value) or value < 0:
+        raise ValueError(name)
+    return value
+
+def rank_value(values, rank):
+    if type(rank) is not int or not 1 <= rank <= len(values):
+        raise ValueError("invalid rank")
+    return values[rank - 1]
+
+def q_raw(rank, total_ad, marks=1):
+    """One target, 1–4 marks, no critical strikes or external procs."""
+    if type(marks) is not int or not 1 <= marks <= 4:
+        raise ValueError("marks")
+    primary = rank_value((20, 60, 100, 140), rank) + .6 * nonnegative(total_ad, "total_ad")
+    return primary * (1 + .25 * (marks - 1))
+
+def p_raw(total_ad):
+    return .5 * nonnegative(total_ad, "total_ad")
+
+def e_raw(rank, bonus_ad):
+    return rank_value((30, 35, 40, 45), rank) + .25 * nonnegative(bonus_ad, "bonus_ad")
+
+def w_minimum_tick(rank, ap):
+    """Inherited lower-bound formula only, not actual missing-HP-scaled heal."""
+    return rank_value((20, 30, 40, 50), rank) + .125 * nonnegative(ap, "ap")
+
+def r_attack_speed_bonus(rank):
+    return rank_value((.30, .60, .90), rank)
+
+@dataclass(frozen=True)
+class Event:
+    time_ms: int
+    kind: str
+    payload: dict = field(default_factory=dict)
+    status: str = MODEL_STATUS
+
+@dataclass
+class YiState:
+    total_ad: float
+    bonus_ad: float
+    ap: float = 0
+    mana: float = 1000
+    q_rank: int = 1
+    w_rank: int = 1
+    e_rank: int = 1
+    r_rank: int = 1
+    # Hypothesis: 3 prior stacks, fourth primary hit triggers, secondary grants 1.
+    # Explicitly configurable for evidence-driven correction.
+    passive_threshold: int = 3
+    now: int = field(default=0, init=False)
+    passive_stacks: int = field(default=0, init=False)
+    passive_until: int = field(default=0, init=False)
+    q_until: int = field(default=0, init=False)
+    w_started: Optional[int] = field(default=None, init=False)
+    w_until: int = field(default=0, init=False)
+    w_ticks: int = field(default=0, init=False)
+    e_until: int = field(default=0, init=False)
+    r_until: int = field(default=0, init=False)
+    ready_at: dict = field(default_factory=lambda: dict.fromkeys("QWER", 0), init=False)
+    events: list = field(default_factory=list, init=False)
+    q_marks: dict = field(default_factory=dict, init=False)
+
+    def __post_init__(self):
+        for name in ("total_ad", "bonus_ad", "ap", "mana"):
+            nonnegative(getattr(self, name), name)
+        if self.bonus_ad > self.total_ad:
+            raise ValueError("bonus_ad exceeds total_ad")
+        for rank, count in ((self.q_rank, 4), (self.w_rank, 4), (self.e_rank, 4), (self.r_rank, 3)):
+            rank_value(tuple(range(count)), rank)
+        if type(self.passive_threshold) is not int or self.passive_threshold < 1:
+            raise ValueError("passive_threshold")
+
+    def emit(self, kind, **payload):
+        event = Event(self.now, kind, payload)
+        self.events.append(event)
+        return event
+
+    @property
+    def untargetable(self):
+        return self.now < self.q_until
+
+    @property
+    def channeling(self):
+        return self.w_started is not None and self.now < self.w_until
+
+    @property
+    def e_active(self):
+        return self.now < self.e_until
+
+    @property
+    def r_active(self):
+        return self.now < self.r_until
+
+    def advance(self, time_ms):
+        if type(time_ms) is not int or time_ms < self.now:
+            raise ValueError("time must be monotonic integer milliseconds")
+        # Resolve scheduled events chronologically, then the caller's event.
+        while True:
+            deadlines = []
+            if self.q_marks:
+                deadlines.append(self.q_until)
+            if self.w_started is not None:
+                deadlines.append(self.w_started + (self.w_ticks + 1) * 500)
+            if self.passive_stacks:
+                deadlines.append(self.passive_until)
+            if self.e_until > self.now:
+                deadlines.append(self.e_until)
+            if self.r_until > self.now:
+                deadlines.append(self.r_until)
+            if not deadlines or min(deadlines) > time_ms:
+                break
+            self.now = min(deadlines)
+            if self.q_marks and self.q_until == self.now:
+                for target, marks in self.q_marks.items():
+                    self.emit("q_raw_damage", target=target, marks=marks,
+                              physical=q_raw(self.q_rank, self.total_ad, marks))
+                self.q_marks.clear()
+                self.emit("q_end")
+            if self.w_started is not None and self.w_started + (self.w_ticks + 1) * 500 == self.now:
+                self.w_ticks += 1
+                self.emit("w_minimum_heal_tick", amount=w_minimum_tick(self.w_rank, self.ap),
+                          lower_bound=True)
+                if self.now == self.w_until:
+                    self.w_started = None
+                    self.emit("w_end", reason="completed")
+            if self.passive_stacks and self.passive_until == self.now:
+                self.passive_stacks = 0
+                self.emit("p_expire")
+            if self.e_until == self.now and self.e_until:
+                self.e_until = 0
+                self.emit("e_end")
+            if self.r_until == self.now and self.r_until:
+                self.r_until = 0
+                self.emit("r_end")
+        self.now = time_ms
+
+    def _cast(self, slot, cooldown_ms, cost):
+        if self.untargetable or self.channeling:
+            raise UnsupportedMechanic("cast while Q/W active not modeled")
+        if self.now < self.ready_at[slot]:
+            raise ValueError("cooldown")
+        if self.mana < cost:
+            raise ValueError("mana")
+        self.mana -= cost
+        self.ready_at[slot] = self.now + cooldown_ms
+        self.emit("cast", slot=slot, mana_cost=cost,
+                  cooldown_policy="provisional_start_on_cast")
+
+    def cast_q(self, marks):
+        if not isinstance(marks, dict) or not marks or any(not isinstance(t, str) or not t or type(n) is not int or n < 1 for t, n in marks.items()) or sum(marks.values()) != 4:
+            raise ValueError("explicit allocation of exactly four marks required")
+        self._cast("Q", rank_value((17000,16000,15000,14000), self.q_rank),
+                   rank_value((55,60,65,70), self.q_rank))
+        self.q_marks = dict(sorted(marks.items()))
+        self.q_until = self.now + 1000
+        self.emit("q_start", marks=self.q_marks.copy())
+
+    def cast_w(self):
+        self._cast("W", 25000, 50)
+        self.w_started, self.w_until, self.w_ticks = self.now, self.now + 4000, 0
+        self.emit("w_start")
+
+    def interrupt_w(self):
+        if not self.channeling:
+            return False
+        self.w_started = None
+        self.emit("w_end", reason="interrupted")
+        return True
+
+    def w_reduction(self, *, damage_kind, origin):
+        """Only ordinary champion physical/magic first-window case is modeled."""
+        if not self.channeling:
+            return 0.0
+        if origin != "champion" or damage_kind not in ("physical", "magic"):
+            raise UnsupportedMechanic("W damage type or origin not modeled")
+        if self.now - self.w_started >= 500:
+            raise UnsupportedMechanic("W later reduction not established")
+        return .90
+
+    def cast_e(self):
+        # Null inherited cost is not proof of zero; no modeled resource debit.
+        self._cast("E", rank_value((17000,16000,15000,14000), self.e_rank), 0)
+        self.e_until = self.now + 5000
+        self.emit("e_start", resource_cost_status="unknown_assumed_zero")
+
+    def cast_r(self):
+        self._cast("R", rank_value((70000,65000,60000), self.r_rank), 100)
+        self.r_until = self.now + 7000
+        self.emit("r_start", bonus_attack_speed=r_attack_speed_bonus(self.r_rank))
+
+    def landed_auto(self, target):
+        """Resolved noncritical hit. No attack cadence, item procs, or hit validation."""
+        if not isinstance(target, str) or not target:
+            raise ValueError("target")
+        if self.untargetable or self.channeling:
+            raise UnsupportedMechanic("auto while Q/W active not modeled")
+        double = self.passive_stacks >= self.passive_threshold
+        self.passive_stacks = 1 if double else self.passive_stacks + 1
+        self.passive_until = self.now + 4000
+        for secondary in ([False, True] if double else [False]):
+            self.emit("auto_hit", target=target, secondary=secondary,
+                      physical=p_raw(self.total_ad) if secondary else self.total_ad,
+                      true=e_raw(self.e_rank, self.bonus_ad) if self.e_active else 0,
+                      on_hit_candidate=True)
+            if self.ready_at["Q"] > self.now:
+                self.ready_at["Q"] = max(self.now, self.ready_at["Q"] - 1000)
+                self.emit("q_refund", amount_ms=1000, ready_at=self.ready_at["Q"],
+                          policy="provisional_per_landed_hit")
+
+    def takedown(self):
+        if self.r_active:
+            self.r_until += 7000
+            self.emit("r_extend", until_ms=self.r_until, policy="provisional_additive")
+        self.emit("takedown", basic_cooldown_reset="unmodeled")
+
+    def crowd_control(self, kind):
+        if kind not in ("slow", "hard"):
+            raise UnsupportedMechanic("specific CC behavior not modeled")
+        if self.untargetable:
+            raise UnsupportedMechanic("Q does not imply immunity to all CC")
+        if kind == "slow":
+            self.emit("cc", kind_name=kind, outcome="immune" if self.r_active else "unmodeled")
+        else:
+            self.emit("cc", kind_name=kind, outcome="not_immune", duration="unmodeled")
+            # Caller must explicitly interrupt W for an interrupting CC.
