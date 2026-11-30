@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "patch": "7.3g",
-  "checkpoint": "M1.4 quality and evidence",
-  "status": "candidate_pending_ci",
+  "checkpoint": "M1.4d remediation verified",
+  "status": "blocked",
   "entries": [
     {
       "id": "D01",
@@ -82,7 +82,9 @@
       "status": "partial",
       "description": "Combat action transaction safety for extreme inputs and public mutable state",
       "evidence": "yilab/combat.py",
-      "resolution": "Rollback default fields verified in run 46428631586; isolated TimedCombat snapshots implemented; legacy state remains mutable, full-copy facade needs profiling."
+      "resolution": "Rollback default fields verified in run 46428631586; isolated TimedCombat snapshots implemented; legacy state remains mutable, full-copy facade needs profiling.",
+      "verified_commit": "09e246be554d07cc76cfb57d2ceddb95958779ca",
+      "verified_run": 46428939663
     },
     {
       "id": "D10",
@@ -90,7 +92,9 @@
       "status": "partial",
       "description": "Attack cadence lacks windup, dynamic AS rescheduling and range",
       "evidence": "yilab/combat.py",
-      "resolution": "Windup, recovery, dynamic AS progress, range at start/hit and explicit cancel modeled; actual game animation calibration pending."
+      "resolution": "Windup, recovery, dynamic AS progress, range at start/hit and explicit cancel modeled; actual game animation calibration pending.",
+      "verified_commit": "09e246be554d07cc76cfb57d2ceddb95958779ca",
+      "verified_run": 46428939663
     },
     {
       "id": "D11",
@@ -98,15 +102,19 @@
       "status": "partial",
       "description": "Shield expiry/typed priority, stacking modifiers and lifesteal not implemented",
       "evidence": "docs/M1_DEFENSE.md",
-      "resolution": "Typed timed shields, deterministic composition and physical/omnivamp attribution implemented under explicit scenario policy; game-specific shield/vamp/stacking order remains to reconcile."
+      "resolution": "Typed timed shields, deterministic composition and physical/omnivamp attribution implemented under explicit scenario policy; game-specific shield/vamp/stacking order remains to reconcile.",
+      "verified_commit": "09e246be554d07cc76cfb57d2ceddb95958779ca",
+      "verified_run": 46428939663
     },
     {
       "id": "D12",
       "type": "software",
-      "status": "fix_committed",
+      "status": "resolved",
       "description": "Structured evidence registry and strict release gate not yet implemented",
       "evidence": "docs/ROADMAP.md",
-      "resolution": "Structured evidence registry, validation and strict gate with blocked exit."
+      "resolution": "Structured source/case registry and strict fail-closed gate implemented and tested. Future client evidence ingestion remains a release dependency under B04; no current path to certify absent that validation.",
+      "verified_commit": "09e246be554d07cc76cfb57d2ceddb95958779ca",
+      "verified_run": 46428939663
     },
     {
       "id": "B01",

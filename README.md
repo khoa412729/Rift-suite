@@ -7,3 +7,5 @@ Run with Python 3.11+: `python -m unittest discover -s tests -v`, `python -m yil
 See quality/debt.json for tracked defects and external evidence blockers. See docs/ROADMAP.md, docs/M1_CORE.md, docs/M1_COMBAT.md, docs/M1_DEFENSE.md and AGENTS.md. Source blobs are recorded in data/catalog.json. Current catalog is inherited, not a claim of full live-patch coverage.
 
 Strict gate: `python -m yilab.quality` (BLOCKED=2); candidate reporting: `python -m yilab.quality --allow-blocked`. Evidence registry: quality/evidence.json. `Policy(documented_yi=True)` opts into documented E reset, differentiated R takedown cooldown reduction, and W guard/late mitigation; legacy scenario defaults remain for compatibility. No client verification.
+
+Timing API: `from yilab.timing import TimedCombat` (isolated scenario state, explicit distances and windup). See docs/M1_TIMING.md and docs/M1_EFFECTS.md for timed shields, modifier stacking and vamp policies. Remediation code passed CI at 09e246b (run 46428939663); strict release remains BLOCKED. See quality/debt.json for unresolved work.
