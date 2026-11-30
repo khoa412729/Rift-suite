@@ -4,7 +4,7 @@ v1b DQ baseline, NOT an obsolete earlier score function. No measured strategic e
 """
 from pathlib import Path
 from collections import Counter
-import hashlib, io, json, zipfile, sys
+import ast, hashlib, io, json, zipfile, sys
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parent.parent
 old,new=map(Path,sys.argv[1:3])
@@ -24,7 +24,21 @@ def inspect_zip(data,scope='',depth=0):
             elif depth<2 and base.endswith('.zip') and z.getinfo(name).file_size<35_000_000:
                 inspect_zip(z.read(name),scope+name+'!/',depth+1)
 inspect_zip(payload)
-for x in recovered:print('RECOVERED',x['path'],x['sha256'],'\n'+x['source'])
+for x in recovered:print('RECOVERED',x['path'],x['sha256'])
+# Select the exact v1b archived legacy comparator source, not a rewritten replica.
+def archived(name):
+    matches=[x for x in recovered if x['path']=='dev/legacy_regression/'+name]
+    assert len(matches)==1,'missing original comparator '+name
+    return ast.parse(matches[0]['source'])
+def literal_assignment(name,variable):
+    matches=[node.value.value for node in ast.walk(archived(name)) if isinstance(node,ast.Assign) and isinstance(node.value,ast.Constant) and isinstance(node.value.value,str) and any(isinstance(t,ast.Name) and t.id==variable for t in node.targets)]
+    assert len(matches)==1,'missing original JS '+name+' '+variable
+    return matches[0]
+original_js={'qa112':literal_assignment('qa112.py','js'),'qa116':literal_assignment('qa116.py','ranking')}
+# Recover the original QA115 targeted JS expression without altering its assertions.
+targets=[node.value.args[0].value for node in ast.walk(archived('qa115.py')) if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='targeted' for t in node.targets) and isinstance(node.value,ast.Call) and isinstance(node.value.args[0],ast.Constant)]
+assert len(targets)==1,'missing QA115 targeted expression'
+historical_runs={}
 errors=[];requests=[];failures=[];counts=Counter();rank_diffs=[]
 shim='<script>Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem(){return null},setItem(){},removeItem(){}}});</script>'
 matrix_js="""()=>{const out={};for(const n of NAMES)for(const o of NAMES){if(n===o)continue;for(const side of ['ally','enemy']){const a=side==='ally'?[n,o]:[n],e=side==='enemy'?[o]:[];out[JSON.stringify([n,o,side])]={exact:strategicEvidence113(n,a,e),rows:interactions115(n,a,e)};}}return out}"""
@@ -86,8 +100,19 @@ with sync_playwright() as w:
         left,right=[page.evaluate(snapshot,f) for page in pages]
         counts['rankSnapshots']+=1;counts['rankRows']+=len(right['rows']);counts['banRows']+=len(right['bans'])
         if left!=right:rank_diffs.append({'index':i,'fixture':f,'baseline':left,'candidate':right})
+    for name,js in original_js.items():
+        left,right=[page.evaluate(js) for page in pages]
+        historical_runs[name]={'identical':left==right,'contexts':len(right if name=='qa112' else right['out']),'baseline':left,'candidate':right}
+        if left!=right:rank_diffs.append({'index':name,'baseline':left,'candidate':right})
+    # Original positive/negative targeted QA115 also runs on the current candidate.
+    # Its current-target assertions may reveal a semantic regression; never discard the result.
+    try:
+        z=p.evaluate(targets[0])
+        historical_runs['qa115_targeted']={'status':'PASS','actual':z}
+    except Exception as exc:
+        historical_runs['qa115_targeted']={'status':'FAIL','error':str(exc)}
     browser.close()
-report={'sha256':sha(new.read_bytes()),'baselineSha256':sha(old.read_bytes()),'archiveSha256':sha(payload),'recoveredScripts':recovered,'counts':dict(counts),'pairFailures':failures,'rankingDiffs':rank_diffs,'pageErrors':errors,'httpRequests':requests,'scope':'Independent projection of exact/group/fallback eligibility and precedence from frozen baseline inputs; 40 new rank/ban snapshots vs immediate v1b DQ. Historical raw logs remain unchanged, not a claim old exact contracts passed.'}
+report={'sha256':sha(new.read_bytes()),'baselineSha256':sha(old.read_bytes()),'archiveSha256':sha(payload),'recoveredScripts':recovered,'historicalRuns':historical_runs,'counts':dict(counts),'pairFailures':failures,'rankingDiffs':rank_diffs,'pageErrors':errors,'httpRequests':requests,'scope':'Independent projection of exact/group/fallback eligibility and precedence from frozen baseline inputs; 40 new rank/ban snapshots vs immediate v1b DQ. Historical raw logs remain unchanged, not a claim old exact contracts passed.'}
 out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
-print(json.dumps({**report,'recoveredScripts':[{k:v for k,v in x.items() if k!='source'} for x in recovered],'pairFailures':failures[:5],'rankingDiffs':[x['index'] for x in rank_diffs]},ensure_ascii=False))
-if failures or rank_diffs or errors or requests:raise SystemExit(1)
+print(json.dumps({**report,'recoveredScripts':[{k:v for k,v in x.items() if k!='source'} for x in recovered],'pairFailures':failures[:5],'rankingDiffs':[x['index'] for x in rank_diffs],'historicalRuns':{k:{a:b for a,b in v.items() if a not in ('baseline','candidate','actual')} for k,v in historical_runs.items()}},ensure_ascii=False))
+if failures or rank_diffs or errors or requests or historical_runs['qa115_targeted']['status']!='PASS':raise SystemExit(1)
