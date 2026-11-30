@@ -5,6 +5,8 @@ function resolveResistancePair(armor,mr,armorPct,armorFlat,magicPct,magicFlat,po
  else if(policy!=='signed')throw Error('Unknown resistance policy');
  return {armor:resist10b(armor,armorPct,armorFlat),mr:resist10b(mr,magicPct,magicFlat)};
 }
+// Opening modifiers are resolved once from the inventory snapshot and explicit overlay policy.
+function resolveOpeningStatModifiers(s,base,has,expanded,db){const stats={...s};if(expanded&&has('Infinity Orb')&&!db.items['Infinity Orb']?.stats?.flatMagicPen)stats.flatMagicPen+=15;if(has('Riftmaker'))stats.ap+=.02*Math.max(0,stats.hp-base.hp);return {stats,apBase:stats.ap,apMult:has("Rabadon's Deathcap")?1.3:1};}
 // Defense phases consume raw contributions; no additive shortcut for tenacity.
 function resolveTenacity(rows,perseverance,ramped){const values=rows.map(row=>row.value);if(perseverance)values.push(10);if(ramped)values.push(20);return 1-values.reduce((a,v)=>a*(1-Math.min(100,Math.max(0,v))/100),1);}
 function resolveHealShieldMultiplier(stat,warmog,revitalize,hpFraction){return (1+(stat||0)/100)*(warmog?1.3:1)*(revitalize?(hpFraction<.4?1.15:1.05):1);}

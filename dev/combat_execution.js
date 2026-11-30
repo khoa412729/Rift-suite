@@ -17,16 +17,17 @@ function mechanism1044(snap,target,runes=[],opts={},db=KDB,inventory=null){
  const out={status:'partial',options:o,damage:0,raw:0,effective:0,healing:0,healthGain:0,attacks:0,casts:0,phantoms:0,duskHits:0,rows:[],bySource:{},omitted,notes:[...MECH1044.assumptions],end:null,killTime:null};
  const events=createCombatEvents({enabled:o.traceEvents===true,now:()=>t,timeline:(dyn??sequence)?.timeline,dynamic:dyn,getDefense:()=>defense});
  const {trace,emit,nextId,beginSchedule,endSchedule,runCastAttempt,runPeriodic,applyPersistent,tickPersistent,finishPersistent,enqueueTrace,runDeferred,statTransition,stackTransition,resistTransition,stackProc,resistStateRefs,statStateRefs,withDefensePacket,defenseObserver}=events;
- let packetOrigin=null,cometTrace=null,stormTrace=null,combatStartPacketId=null,liandryTrace=null,blackfireTrace=null,fogTrace=null,electroRefs=[],ltRefs=[];
- function periodicDamage(source,kind,raw,ability=false){if(hp>0&&raw>0)return runPeriodic(source,t,()=>dmg(source,kind,raw,ability));return dmg(source,kind,raw,ability);}
+ let packetOrigin=null,cometTrace=null,stormTrace=null,combatStartPacketId=null,liandryTrace=null,blackfireTrace=null,fogTrace=null,electroRefs=[],ltRefs=[],r6Trace=null;
+ // Keep trace-only handles outside champion model state and serialized sequence results.
+ if(trace&&dyn?.r6)dyn.traceR6={apply:(source,next,end)=>{r6Trace=applyPersistent(r6Trace,source,next,end);},finish:source=>{r6Trace=finishPersistent(r6Trace,source);}};
+ function periodicDamage(source,kind,raw,ability=false,r6Due=null){if(hp>0&&raw>0)return r6Due!==null&&r6Trace?tickPersistent(r6Trace,source,r6Due,()=>dmg(source,kind,raw,ability)):runPeriodic(source,t,()=>dmg(source,kind,raw,ability));return dmg(source,kind,raw,ability);}
  const requests=manual?.map((time,i)=>({id:'request:'+i,time,status:'pending',reason:null}))??null;
  if(requests){out.manualAttacks=requests;out.notes.push('Manual AA attempts use the same 50ms scheduler, AS credit, cast lockout, incoming CC and ammo. A blocked attempt is not retried. No automatic attacks in manual mode.');}
  if(!['ad','ap','hp','as','crit','armorPenPct','flatArmorPen','magicPenPct','flatMagicPen'].every(k=>Number.isFinite(s[k])&&s[k]>=0)||!Number.isFinite(base.ad)||!Number.isFinite(base.hp))throw Error('Snapshot stats không hợp lệ');
  if(snap.partials?.length)out.notes.push('Stats chưa đầy đủ: '+snap.partials.join(', '));
  if(MECH_SPECIAL1044.has(snap.n)&&!o.allowTemplate&&!o.championMode&&!dyn?.r9&&o.uptime>0){out.status='unavailable';out.notes.push('Tướng có cơ chế auto đặc thù. Bật template nếu muốn kiểm tra proc trang bị độc lập, không phải DPS tướng.');return out;}
  const staticAS=attackSpeed10(snap.n,o.level,s.as,db);if(!staticAS&&o.uptime>0){out.status='unavailable';out.notes.push('Thiếu AS profile; đặt uptime 0 để thử chuỗi cast.');return out;}
- if(expanded&&has('Infinity Orb')&&!db.items['Infinity Orb']?.stats?.flatMagicPen)s.flatMagicPen+=15;if(has('Riftmaker'))s.ap+=.02*Math.max(0,s.hp-base.hp);
- const apMult=has("Rabadon's Deathcap")?1.3:1;const apBase=s.ap;
+ const opening=resolveOpeningStatModifiers(s,base,has,expanded,db);Object.assign(s,opening.stats);const {apBase,apMult}=opening;
  let hp=target.hp*o.targetHP/100,ownMax=s.hp,cleave=0,cleaveExp=-1,light=0,dark=0,lightExp=-1,darkExp=-1,termNext=0,guin=0,guinCount=0,lt=0,ltExp=-1,conq=0,conqExp=-1,kraken=0,spellReady=0,armed=-1,heartReady=2.5,scorchReady=0,cheapReady=0,electroReady=0,electroHits=[],burnNext=Infinity,burnEnd=-1,antiHeal=0,healExp=-1,antiShield=0,shieldExp=-1,combatStart=null,attackCredit=1,nextCast=0,t=0,queue=[],despairNext=Infinity;
  const stormPacketRefs=new WeakMap();
  const a2={energy:advanced&&['Rapid Firecannon','Stormrazor','Statikk Shiv'].some(has)?o.energyStart:0,fleet:advanced&&rune('Fleet Footwork')?o.fleetStart:0,energyProcs:0,fleetProcs:0,fleetRefund:0,itemArmed:false,skyReady:0,skyProcs:0,hydraReady:0,stormReady:0,stormAt:null,stormTriggers:0,stormWindow:[],stormDeathGold:0,firstReady:0,firstEnd:-1,firstGold:0,firstBonus:0,firstTriggers:0,joltReady:0,shojin:0,shojinEnd:-1,shojinLocks:{},shojinAmp:{direct:0,passive:0,auxiliary:0,rawBonus:0,events:[]},fogEnd:-1,fogNext:null,fogRoots:[]};if(advanced)out.notes.push(...R2_NOTES);

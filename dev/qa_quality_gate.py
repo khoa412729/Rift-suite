@@ -1,7 +1,7 @@
 """Pure gate policy tests, no browser or fabricated production evidence."""
 import copy, tempfile, hashlib
 from pathlib import Path
-from quality_gate import registry,evaluate,verify_pins,validate_registry_ids,verify_archive_members,verify_suite_artifacts
+from quality_gate import registry,evaluate,verify_pins,validate_registry_ids,verify_archive_members,verify_suite_artifacts,verify_control_logs
 req,debt,suites,src=registry();verify_pins();checks=0
 def ck(v,n):
  global checks
@@ -37,4 +37,11 @@ with tempfile.TemporaryDirectory() as t:
  try:verify_suite_artifacts(root,r,['focused'],'other')
  except ValueError:ck(True,'suite runtime mismatch rejected')
  else:raise AssertionError('wrong suite runtime accepted')
+with tempfile.TemporaryDirectory() as t:
+ root=Path(t);(root/'log').write_bytes(b'log');r={'policy':{'status':'PASS','log':'log','log_sha256':hashlib.sha256(b'log').hexdigest()}}
+ verify_control_logs(root,r);ck(True,'control log intact')
+ (root/'log').write_bytes(b'corrupt')
+ try:verify_control_logs(root,r)
+ except ValueError:ck(True,'changed control log rejected')
+ else:raise AssertionError('changed control log accepted')
 print(f'{checks} policy assertions PASS')
