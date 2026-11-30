@@ -70,6 +70,12 @@ jobs:
           set -o pipefail
           git show 104cf5df7931a2c30a2138e0cb6fa110510a9d71:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-draft-consolidation.html
           python v1c/qa_draft_consolidation.py /tmp/v1c-pre-draft-consolidation.html Rift_Strategist_v1c_internal.html | tee /tmp/draft-consolidation.json
+      - name: Runtime lifecycle and guided picker parity
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          git show 14c4d239aa3f8351585e8afb43bc7b5f576357a3:Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-lifecycle.html
+          python v1c/qa_lifecycle.py /tmp/v1c-pre-lifecycle.html Rift_Strategist_v1c_internal.html | tee /tmp/lifecycle.json
       - name: Retain current candidate test evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -79,6 +85,7 @@ jobs:
             /tmp/decision-context.json
             /tmp/control-windows.json
             /tmp/draft-consolidation.json
+            /tmp/lifecycle.json
             v1c/qa/intelligence.json
             Rift_Strategist_v11_0_6_3_stress_results.json
             Rift_Strategist_v11_0_6_final_QA.json

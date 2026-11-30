@@ -1,0 +1,5 @@
+# Checkpoint 07 — Runtime lifecycle consolidation
+
+Base 14c4d239aa3f8351585e8afb43bc7b5f576357a3, Actions 46348097959 PASS. Consolidate the effective behavior of render, renderDraft, quick, commitPicker8, closePicker8 into their existing definitions. Remove seven override assignments (two quick, two renderDraft, render, commitPicker8, closePicker8), the comp5Panel alias and the unused empty quickBrief7 body. Retain the public quickBrief7 forwarder for export and existing tests. Quick controls now directly compute the own-pick requirement; no HTML postprocessing. Preserve navigation, mobile layout, draft edits, guided input, cancellation, storage, decision frame and partial draft availability.
+
+New QA compares actual UI/state/brief snapshots before and after real picker actions, navigation, and S-draft editing. No intended decision logic or core/data changes. Existing ranking, stress and decision parity must also pass. Architecture remains PARTIAL; static reachability and other legacy helper cleanup still require review. No release.

@@ -17,7 +17,7 @@
     {
       "id": "architecture",
       "status": "PARTIAL",
-      "evidence": "Six superseded function bodies removed across checkpoints 02 and 06 (planFor, stratModeFor, stratRank, cand5, recommend, banRank), plus three wrappers in checkpoint 06. Historical 33/33 parity, fresh 49/49 contexts and 100/100 assertions in run 46347871964; remaining UI wrappers, legacy fallbacks and dependency/reachability audit open."
+      "evidence": "Six superseded function bodies removed across checkpoints 02 and 06 (planFor, stratModeFor, stratRank, cand5, recommend, banRank), plus three wrappers in checkpoint 06. Historical 33/33 parity, fresh 49/49 contexts and 100/100 assertions in run 46347871964; remaining UI wrappers, legacy fallbacks and dependency/reachability audit open. Checkpoint 07 consolidates render, Draft/Quick views, picker lifecycle, composition and export aliases; UI parity CI pending. No full reachability audit claimed."
     },
     {
       "id": "roster-audit",
