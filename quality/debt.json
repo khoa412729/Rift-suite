@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "patch": "7.3g",
-  "checkpoint": "M1.8b trace and inherited stat comparison",
+  "checkpoint": "M1.8c software debt acceptance",
   "status": "blocked",
   "entries": [
     {
@@ -82,29 +82,29 @@
       "status": "partial",
       "description": "Combat action transaction safety for extreme inputs and public mutable state",
       "evidence": "yilab/combat.py",
-      "resolution": "Bounded checkpoint now shared by Combat and TimedCombat; histories not copied during transactions; legacy mutable API remains supported only as low-level scenario interface. Public action boundaries reject corrupted legacy state and unconsumed core events; bounded rollback retained. Valid external mutations remain a low-level compatibility limitation. Added detached, fresh JSON scenario runner with strict named profile/action allowlist and deterministic hashes; legacy direct object API remains mutable.",
+      "resolution": "Bounded checkpoint now shared by Combat and TimedCombat; histories not copied during transactions; legacy mutable API remains supported only as low-level scenario interface. Public action boundaries reject corrupted legacy state and unconsumed core events; bounded rollback retained. Valid external mutations remain a low-level compatibility limitation. Added detached, fresh JSON scenario runner with strict named profile/action allowlist and deterministic hashes; legacy direct object API remains mutable. W scheduled-event invariants reject inconsistent tick counters, deadlines and orphaned pause flags. Valid external legacy mutations remain unsupported; still partial.",
       "verified_commit": "09e246be554d07cc76cfb57d2ceddb95958779ca",
       "verified_run": 46428939663
     },
     {
       "id": "D10",
       "type": "software",
-      "status": "partial",
+      "status": "resolved",
       "description": "Attack cadence lacks windup, dynamic AS rescheduling and range",
       "evidence": "yilab/combat.py",
-      "resolution": "Windup, recovery, dynamic AS progress, range at start/hit and explicit cancel modeled; actual game animation calibration pending. Added explicit attackable-target query and partition-invariant timing regression. Replay API exposes explicit time, speed, range, reset and cancel actions for regression. Natural attack-cycle readiness is emitted at the modeled boundary, independent of requested final time.",
-      "verified_commit": "09e246be554d07cc76cfb57d2ceddb95958779ca",
-      "verified_run": 46428939663
+      "resolution": "Windup, recovery, dynamic AS progress, range at start/hit and explicit cancel modeled; actual game animation calibration pending. Added explicit attackable-target query and partition-invariant timing regression. Replay API exposes explicit time, speed, range, reset and cancel actions for regression. Natural attack-cycle readiness is emitted at the modeled boundary, independent of requested final time. Software acceptance: windup, recovery, dynamic speed, range/cancel and event-derived metrics implemented and regression-tested. Client animation calibration remains explicitly required by B04.",
+      "verified_commit": "8b928fece0db1969d8707ab1fb4355768835902c",
+      "verified_run": 46433737297
     },
     {
       "id": "D11",
       "type": "software",
-      "status": "partial",
+      "status": "resolved",
       "description": "Shield expiry/typed priority, stacking modifiers and lifesteal not implemented",
       "evidence": "docs/M1_DEFENSE.md",
-      "resolution": "Typed timed shields, deterministic composition and physical/omnivamp attribution implemented under explicit scenario policy; game-specific shield/vamp/stacking order remains to reconcile. Fixed lifesteal attribution independent of proc display name; conservation tested over 300 deterministic mixed-damage cases.",
-      "verified_commit": "09e246be554d07cc76cfb57d2ceddb95958779ca",
-      "verified_run": 46428939663
+      "resolution": "Typed timed shields, deterministic composition and physical/omnivamp attribution implemented under explicit scenario policy; game-specific shield/vamp/stacking order remains to reconcile. Fixed lifesteal attribution independent of proc display name; conservation tested over 300 deterministic mixed-damage cases. Software acceptance: typed/universal shields, expiry, modifier composition, mixed-hit vamp and conservation regressions implemented. Actual shield priority/stacking/vamp rules remain explicitly required by B04.",
+      "verified_commit": "8b928fece0db1969d8707ab1fb4355768835902c",
+      "verified_run": 46433737297
     },
     {
       "id": "D12",
@@ -146,7 +146,7 @@
       "status": "blocked",
       "description": "Live-client reference traces and patch-specific proc ordering",
       "evidence": "docs/M1_COMBAT.md",
-      "progress": "Client ingestion structural validator and protocol implemented; 11 measurement groups, independent review required; no actual client recordings. Review ledger now binds observation hashes, rejects same collector/reviewer, checks attestations and reports per-condition reviewed groups. Identity and recording authenticity require human verification; no observations or reviews supplied. Replayable scenario inputs and result hashes available for later comparison to reviewed recordings. Numeric diagnostic comparator reruns a hash-bound scenario against a complete reviewed observation group, with matching units, conditions and explicit tolerance rationale. Actual observations, semantic condition mapping, tolerances and reviewer authenticity still require independent evidence. Measurement-specific summary allowlist prevents unrelated same-unit comparisons and caller-supplied final-clock timing comparisons. Four of eleven measurement groups have numeric summary adapters; other groups still need dedicated trace/stat extractors. Trace extractors added for passive, Q refund, E reset, takedown reductions, windup/recovery and packet-level proc sequence; pending calibration integration. All 11 measurement groups now have at least one diagnostic adapter, including exact packet-level sequence and inherited baseline stats; condition subcases and separate E proc order remain unsupported."
+      "progress": "Client ingestion structural validator and protocol implemented; 11 measurement groups, independent review required; no actual client recordings. Review ledger now binds observation hashes, rejects same collector/reviewer, checks attestations and reports per-condition reviewed groups. Identity and recording authenticity require human verification; no observations or reviews supplied. Replayable scenario inputs and result hashes available for later comparison to reviewed recordings. Numeric diagnostic comparator reruns a hash-bound scenario against a complete reviewed observation group, with matching units, conditions and explicit tolerance rationale. Actual observations, semantic condition mapping, tolerances and reviewer authenticity still require independent evidence. Measurement-specific summary allowlist prevents unrelated same-unit comparisons and caller-supplied final-clock timing comparisons. Four of eleven measurement groups have numeric summary adapters; other groups still need dedicated trace/stat extractors. Trace extractors added for passive, Q refund, E reset, takedown reductions, windup/recovery and packet-level proc sequence; pending calibration integration. All 11 measurement groups now have at least one diagnostic adapter, including exact packet-level sequence and inherited baseline stats; condition subcases and separate E proc order remain unsupported. Release dependency explicitly retains D10 client animation/attack-range calibration and D11 real shield priority, modifier stacking and vamp semantics. Closing software implementation debt does not close evidence or certify behavior."
     }
   ]
 }

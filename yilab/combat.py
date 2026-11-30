@@ -312,8 +312,15 @@ class Combat:
         if y.q_profile_damage and set(y.q_profile_damage)!=set(y.q_marks):
             raise ValueError("Q profile state")
         for value in y.q_profile_damage.values(): nonnegative(value,"Q profile")
-        if y.w_started is not None and (type(y.w_started) is not int or not 0<=y.w_started<=y.now<y.w_until or not 0<=y.w_ticks<8):
-            raise ValueError("W channel state")
+        if type(y.w_pause_effects) is not bool or y.w_ticks>8:
+            raise ValueError("W counter or pause state")
+        if y.w_started is not None:
+            if (type(y.w_started) is not int or not 0<=y.w_started<=y.now<y.w_until
+                    or y.w_until!=y.w_started+4000 or y.w_guard_until!=y.w_started+500
+                    or y.w_ticks!=(y.now-y.w_started)//500 or y.w_ticks>=8 or y.q_marks):
+                raise ValueError("W channel state")
+        elif y.w_pause_effects:
+            raise ValueError("W pause without channel")
         if type(self.next_attack) is not int or self.next_attack<0:
             raise ValueError("attack clock")
         if not isinstance(self.procs,tuple) or any(not isinstance(p,Proc) for p in self.procs) or len({p.name for p in self.procs})!=len(self.procs):
