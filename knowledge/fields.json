@@ -72,6 +72,18 @@
       "balance.ability_cooldown_multiplier": [
         "nonnegative",
         "ratio"
+      ],
+      "stats.magic_resistance_growth": [
+        "nonnegative",
+        "magic_resistance_per_level"
+      ],
+      "stats.health_regen_growth": [
+        "nonnegative",
+        "health_regen_per_level"
+      ],
+      "stats.base_movement_speed": [
+        "nonnegative",
+        "movement_speed"
       ]
     },
     "ability": {
@@ -205,6 +217,134 @@
       ],
       "buff.attack_speed_range": [
         "range_pair",
+        "ratio"
+      ],
+      "healing.missing_health_by_rank": [
+        "rank_series",
+        "ratio"
+      ],
+      "crit.standard_multiplier": [
+        "nonnegative",
+        "ratio"
+      ],
+      "crit.chance_per_fury": [
+        "probability",
+        "ratio"
+      ],
+      "crit.chance_per_fury_range": [
+        "range_pair",
+        "ratio"
+      ],
+      "damage.missing_health_ratio_range": [
+        "range_pair",
+        "ratio"
+      ],
+      "damage.target_max_health_by_rank": [
+        "rank_series",
+        "ratio"
+      ],
+      "damage.bonus_ad_ratio_by_rank": [
+        "rank_series",
+        "ratio"
+      ],
+      "damage.ap_ratio_by_rank": [
+        "rank_series",
+        "ratio"
+      ],
+      "damage.lost_health_multiplier_by_rank": [
+        "rank_series",
+        "ratio"
+      ],
+      "shield.initial_base_by_rank": [
+        "rank_series",
+        "health"
+      ],
+      "shield.maximum_base_by_rank": [
+        "rank_series",
+        "health"
+      ],
+      "shield.initial_ap_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "shield.maximum_ap_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "damage.passive_base_by_rank": [
+        "rank_series",
+        "damage"
+      ],
+      "damage.active_base_by_rank": [
+        "rank_series",
+        "damage"
+      ],
+      "buff.ad_per_stack": [
+        "nonnegative",
+        "damage"
+      ],
+      "shield.base_range": [
+        "range_pair",
+        "health"
+      ],
+      "buff.armor_ratio_by_rank": [
+        "rank_series",
+        "ratio"
+      ],
+      "damage.armor_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "buff.attack_speed_by_rank": [
+        "rank_series",
+        "ratio"
+      ],
+      "damage.monster_multiplier": [
+        "nonnegative",
+        "ratio"
+      ],
+      "shield.max_health_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "damage.first_attack_base_by_rank": [
+        "rank_series",
+        "damage"
+      ],
+      "damage.first_attack_armor_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "buff.resistance_by_rank": [
+        "rank_series",
+        "resistance"
+      ],
+      "damage.crit_bonus_ratio_range": [
+        "range_pair",
+        "ratio"
+      ],
+      "damage.crit_multiplier_range": [
+        "range_pair",
+        "ratio"
+      ],
+      "damage.crit_stats_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "damage.crit_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "range.published": [
+        "nonnegative",
+        "published_range_units"
+      ],
+      "damage.initial_ad_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "damage.secondary_ad_ratio": [
+        "nonnegative",
         "ratio"
       ]
     },
@@ -383,6 +523,26 @@
       ],
       "stats.critical_chance": [
         "probability",
+        "ratio"
+      ],
+      "effect.trigger_health_threshold": [
+        "nonnegative",
+        "health"
+      ],
+      "effect.energized_stacks_per_attack": [
+        "integer",
+        "stacks"
+      ],
+      "effect.heal_shield_power_per_stack": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.normal_crit_multiplier": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.true_damage_ratio": [
+        "nonnegative",
         "ratio"
       ]
     },

@@ -159,6 +159,12 @@
           "run_id": 46447408775,
           "tests_passed": 82,
           "check": "311 records, 149 reported changes, 305 scope groups, offline reader tests and bundle PASS. No downstream runtime tests."
+        },
+        {
+          "tested_commit": "96c635e01990fa042f04f650db65fe7567b4f5a4",
+          "run_id": 46448121785,
+          "tests_passed": 96,
+          "check": "355 records, 149 changes, 346 scope groups; quality inventory and reference bundle PASS."
         }
       ]
     },
@@ -249,6 +255,12 @@
         {
           "file": "knowledge/comparison_audit.json",
           "check": "3 same-scope reference conflicts, 1 historical scope mismatch; no canonical selection."
+        },
+        {
+          "tested_commit": "96c635e01990fa042f04f650db65fe7567b4f5a4",
+          "run_id": 46448121785,
+          "tests_passed": 96,
+          "check": "355 records, 149 changes, 346 scope groups; quality inventory and reference bundle PASS."
         }
       ]
     },
@@ -326,6 +338,16 @@
         {
           "file": "knowledge/research.json",
           "check": "Batch H adds 44 current/unknown reference rows from three providers; preserve conflicts."
+        },
+        {
+          "tested_commit": "96c635e01990fa042f04f650db65fe7567b4f5a4",
+          "run_id": 46448121785,
+          "tests_passed": 96,
+          "check": "355 records, 149 changes, 346 scope groups; quality inventory and reference bundle PASS."
+        },
+        {
+          "file": "knowledge/research.json",
+          "check": "Batch I: +103 historical numeric changes from 7.3a/b/d. Hwei variants distinct, no current carry-forward; CI pending."
         }
       ]
     },
@@ -392,6 +414,12 @@
           "run_id": 46447408775,
           "tests_passed": 82,
           "check": "311 records, 149 reported changes, 305 scope groups, offline reader tests and bundle PASS. No downstream runtime tests."
+        },
+        {
+          "tested_commit": "96c635e01990fa042f04f650db65fe7567b4f5a4",
+          "run_id": 46448121785,
+          "tests_passed": 96,
+          "check": "355 records, 149 changes, 346 scope groups; quality inventory and reference bundle PASS."
         }
       ]
     },

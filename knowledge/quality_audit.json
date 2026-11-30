@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "as_of": "2026-11-30",
-  "records": 355,
+  "records": 458,
   "by_source": {
     "riftpatchnotes": 2,
-    "riot_global": 261,
+    "riot_global": 364,
     "wildriftcore_external": 1,
     "wildrifter": 2,
     "wrpocket": 19,
@@ -15,18 +15,18 @@
     "aram": 1,
     "legendary_ranked": 1,
     "ranked": 8,
-    "standard_balance": 228,
+    "standard_balance": 331,
     "unspecified": 92
   },
   "by_region": {
     "CN": 5,
-    "global": 274,
+    "global": 377,
     "unspecified": 76
   },
   "unique_entities_by_domain": {
-    "champion": 24,
-    "ability": 22,
-    "item": 31,
+    "champion": 32,
+    "ability": 66,
+    "item": 37,
     "rune": 11,
     "spell": 9,
     "mechanic": 10,

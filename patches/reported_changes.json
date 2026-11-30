@@ -2249,6 +2249,1669 @@
       "after": 45,
       "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
       "before_basis": "Publisher-reported preceding value, not independently dated."
+    },
+    {
+      "id": "7.3a-hwei-p-base",
+      "claim_id": "7.3a-hwei-p-base",
+      "entity_id": "ability:hwei-p",
+      "field": "damage.base_range",
+      "unit": "damage",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": [
+        33,
+        333
+      ],
+      "after": [
+        40,
+        285
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-hwei-p-ap",
+      "claim_id": "7.3a-hwei-p-ap",
+      "entity_id": "ability:hwei-p",
+      "field": "damage.ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 0.33,
+      "after": 0.3,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-hwei-qq-base",
+      "claim_id": "7.3a-hwei-qq-base",
+      "entity_id": "ability:hwei-qq",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": [
+        50,
+        90,
+        130,
+        170
+      ],
+      "after": [
+        50,
+        85,
+        120,
+        155
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-hwei-qq-ap",
+      "claim_id": "7.3a-hwei-qq-ap",
+      "entity_id": "ability:hwei-qq",
+      "field": "damage.ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 0.75,
+      "after": 0.7,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-hwei-qw-lost-hp",
+      "claim_id": "7.3a-hwei-qw-lost-hp",
+      "entity_id": "ability:hwei-qw",
+      "field": "damage.lost_health_multiplier_by_rank",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": [
+        1.5,
+        2,
+        2.5,
+        3
+      ],
+      "after": [
+        1,
+        1.5,
+        2,
+        2.5
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-hwei-r-explosion-base",
+      "claim_id": "7.3a-hwei-r-explosion-base",
+      "entity_id": "ability:hwei-r",
+      "field": "damage.secondary_base_by_rank",
+      "unit": "damage",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": [
+        250,
+        350,
+        450
+      ],
+      "after": [
+        200,
+        300,
+        400
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-hwei-r-explosion-ap",
+      "claim_id": "7.3a-hwei-r-explosion-ap",
+      "entity_id": "ability:hwei-r",
+      "field": "damage.secondary_ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 0.75,
+      "after": 0.7,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-samira-hp-growth",
+      "claim_id": "7.3a-samira-hp-growth",
+      "entity_id": "champion:samira",
+      "field": "stats.health_growth",
+      "unit": "health_per_level",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 128,
+      "after": 136,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-samira-armor-growth",
+      "claim_id": "7.3a-samira-armor-growth",
+      "entity_id": "champion:samira",
+      "field": "stats.armor_growth",
+      "unit": "armor_per_level",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 5,
+      "after": 5.5,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-samira-mr-growth",
+      "claim_id": "7.3a-samira-mr-growth",
+      "entity_id": "champion:samira",
+      "field": "stats.magic_resistance_growth",
+      "unit": "magic_resistance_per_level",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 1.4,
+      "after": 2,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-samira-q-ad",
+      "claim_id": "7.3a-samira-q-ad",
+      "entity_id": "ability:samira-q",
+      "field": "damage.attack_damage_ratio",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 1.1,
+      "after": 1.25,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-samira-r-ad",
+      "claim_id": "7.3a-samira-r-ad",
+      "entity_id": "ability:samira-r",
+      "field": "damage.attack_damage_ratio",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 0.4,
+      "after": 0.5,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-rammus-armor",
+      "claim_id": "7.3a-rammus-armor",
+      "entity_id": "champion:rammus",
+      "field": "stats.base_armor",
+      "unit": "armor",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 45,
+      "after": 40,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-rammus-w-armor",
+      "claim_id": "7.3a-rammus-w-armor",
+      "entity_id": "ability:rammus-w",
+      "field": "buff.armor_ratio_by_rank",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": [
+        0.45,
+        0.5,
+        0.55,
+        0.6
+      ],
+      "after": [
+        0.3,
+        0.4,
+        0.5,
+        0.6
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-malphite-e-armor",
+      "claim_id": "7.3a-malphite-e-armor",
+      "entity_id": "ability:malphite-e",
+      "field": "damage.armor_ratio",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 0.45,
+      "after": 0.4,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-malphite-r-cd",
+      "claim_id": "7.3a-malphite-r-cd",
+      "entity_id": "ability:malphite-r",
+      "field": "cooldown.by_rank",
+      "unit": "seconds",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": [
+        75,
+        70,
+        65
+      ],
+      "after": [
+        85,
+        80,
+        75
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-tristana-q-as",
+      "claim_id": "7.3a-tristana-q-as",
+      "entity_id": "ability:tristana-q",
+      "field": "buff.attack_speed_by_rank",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": [
+        0.5,
+        0.75,
+        1,
+        1.25
+      ],
+      "after": [
+        0.6,
+        0.8,
+        1,
+        1.2
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-tristana-w-cd",
+      "claim_id": "7.3a-tristana-w-cd",
+      "entity_id": "ability:tristana-w",
+      "field": "cooldown.by_rank",
+      "unit": "seconds",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": [
+        22,
+        20,
+        18,
+        16
+      ],
+      "after": [
+        20,
+        18,
+        16,
+        14
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-draven-q-bad",
+      "claim_id": "7.3a-draven-q-bad",
+      "entity_id": "ability:draven-q",
+      "field": "damage.bonus_ad_ratio_by_rank",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": [
+        0.8,
+        0.9,
+        1,
+        1.1
+      ],
+      "after": [
+        0.9,
+        1,
+        1.1,
+        1.2
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-draven-w-as",
+      "claim_id": "7.3a-draven-w-as",
+      "entity_id": "ability:draven-w",
+      "field": "buff.attack_speed_by_rank",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": [
+        0.2,
+        0.25,
+        0.3,
+        0.35
+      ],
+      "after": [
+        0.25,
+        0.3,
+        0.35,
+        0.4
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-draven-r-bad",
+      "claim_id": "7.3a-draven-r-bad",
+      "entity_id": "ability:draven-r",
+      "field": "damage.bonus_ad_ratio",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 1.3,
+      "after": 1.5,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-caitlyn-as-growth",
+      "claim_id": "7.3a-caitlyn-as-growth",
+      "entity_id": "champion:caitlyn",
+      "field": "stats.attack_speed_growth",
+      "unit": "ratio_per_level",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 0.04,
+      "after": 0.025,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-senna-as-ratio",
+      "claim_id": "7.3a-senna-as-ratio",
+      "entity_id": "champion:senna",
+      "field": "stats.attack_speed_ratio",
+      "unit": "attacks_per_second",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 0.4,
+      "after": 0.3,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-senna-base-as",
+      "claim_id": "7.3a-senna-base-as",
+      "entity_id": "champion:senna",
+      "field": "stats.base_attack_speed",
+      "unit": "attacks_per_second",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 0.4,
+      "after": 0.3,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-senna-base-bonus-as",
+      "claim_id": "7.3a-senna-base-bonus-as",
+      "entity_id": "champion:senna",
+      "field": "stats.base_bonus_attack_speed",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 0.6,
+      "after": 1.1,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-senna-as-growth",
+      "claim_id": "7.3a-senna-as-growth",
+      "entity_id": "champion:senna",
+      "field": "stats.attack_speed_growth",
+      "unit": "ratio_per_level",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 0.05,
+      "after": 0.025,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-syndra-w-ap",
+      "claim_id": "7.3a-syndra-w-ap",
+      "entity_id": "ability:syndra-w",
+      "field": "damage.ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 0.6,
+      "after": 0.5,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-viego-q-passive",
+      "claim_id": "7.3a-viego-q-passive",
+      "entity_id": "ability:viego-q",
+      "field": "damage.percent_by_rank",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": [
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ],
+      "after": [
+        0.03,
+        0.04,
+        0.05,
+        0.06
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-viego-q-crit",
+      "claim_id": "7.3a-viego-q-crit",
+      "entity_id": "ability:viego-q",
+      "field": "damage.crit_ratio",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 0.8,
+      "after": 0.85,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-viego-r-crit",
+      "claim_id": "7.3a-viego-r-crit",
+      "entity_id": "ability:viego-r",
+      "field": "damage.crit_stats_ratio",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 0.5,
+      "after": 0.7,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-yun-tal-as",
+      "claim_id": "7.3a-yun-tal-as",
+      "entity_id": "item:yun-tal-wildarrows",
+      "field": "stats.attack_speed_bonus",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 0.25,
+      "after": 0.35,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-yun-tal-flurry-as",
+      "claim_id": "7.3a-yun-tal-flurry-as",
+      "entity_id": "item:yun-tal-wildarrows",
+      "field": "effect.attack_speed_granted",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 0.25,
+      "after": 0.35,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-yun-tal-flurry-cd",
+      "claim_id": "7.3a-yun-tal-flurry-cd",
+      "entity_id": "item:yun-tal-wildarrows",
+      "field": "effect.cooldown",
+      "unit": "seconds",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 20,
+      "after": 25,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-circlet-harmony",
+      "claim_id": "7.3a-circlet-harmony",
+      "entity_id": "item:whispering-circlet",
+      "field": "effect.heal_shield_power_per_stack",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 0.005,
+      "after": 0.0025,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3a-diadem-harmony",
+      "claim_id": "7.3a-diadem-harmony",
+      "entity_id": "item:diadem-of-songs",
+      "field": "effect.heal_shield_power_per_stack",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "mode": "standard_balance",
+      "before": 0.005,
+      "after": 0.0025,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-volibear-w-ad",
+      "claim_id": "7.3b-volibear-w-ad",
+      "entity_id": "ability:volibear-w",
+      "field": "damage.attack_damage_ratio",
+      "unit": "ratio",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 1,
+      "after": 1.1,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-volibear-w-heal",
+      "claim_id": "7.3b-volibear-w-heal",
+      "entity_id": "ability:volibear-w",
+      "field": "healing.missing_health_by_rank",
+      "unit": "ratio",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        0.05,
+        0.06,
+        0.07,
+        0.08
+      ],
+      "after": [
+        0.05,
+        0.08,
+        0.11,
+        0.14
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-jhin-p-crit",
+      "claim_id": "7.3b-jhin-p-crit",
+      "entity_id": "ability:jhin-p",
+      "field": "crit.standard_multiplier",
+      "unit": "ratio",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 0.8,
+      "after": 0.85,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-jhin-p-missing",
+      "claim_id": "7.3b-jhin-p-missing",
+      "entity_id": "ability:jhin-p",
+      "field": "damage.missing_health_ratio_range",
+      "unit": "ratio",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        0.11,
+        0.25
+      ],
+      "after": [
+        0.115,
+        0.25
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-tryndamere-e-base",
+      "claim_id": "7.3b-tryndamere-e-base",
+      "entity_id": "ability:tryndamere-e",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        80,
+        120,
+        160,
+        200
+      ],
+      "after": [
+        80,
+        130,
+        180,
+        230
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-tryndamere-e-bad",
+      "claim_id": "7.3b-tryndamere-e-bad",
+      "entity_id": "ability:tryndamere-e",
+      "field": "damage.bonus_ad_ratio",
+      "unit": "ratio",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 1,
+      "after": 1.1,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-hwei-p-base",
+      "claim_id": "7.3b-hwei-p-base",
+      "entity_id": "ability:hwei-p",
+      "field": "damage.base_range",
+      "unit": "damage",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        40,
+        285
+      ],
+      "after": [
+        30,
+        280
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-hwei-p-ap",
+      "claim_id": "7.3b-hwei-p-ap",
+      "entity_id": "ability:hwei-p",
+      "field": "damage.ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 0.3,
+      "after": 0.25,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-hwei-ww-shield-initial",
+      "claim_id": "7.3b-hwei-ww-shield-initial",
+      "entity_id": "ability:hwei-ww",
+      "field": "shield.initial_base_by_rank",
+      "unit": "health",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        60,
+        80,
+        100,
+        120
+      ],
+      "after": [
+        50,
+        70,
+        90,
+        110
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-hwei-ww-shield-initial-ap",
+      "claim_id": "7.3b-hwei-ww-shield-initial-ap",
+      "entity_id": "ability:hwei-ww",
+      "field": "shield.initial_ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 0.35,
+      "after": 0.3,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-hwei-ww-shield-max",
+      "claim_id": "7.3b-hwei-ww-shield-max",
+      "entity_id": "ability:hwei-ww",
+      "field": "shield.maximum_base_by_rank",
+      "unit": "health",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        108,
+        128,
+        148,
+        168
+      ],
+      "after": [
+        98,
+        118,
+        138,
+        158
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-hwei-ww-shield-max-ap",
+      "claim_id": "7.3b-hwei-ww-shield-max-ap",
+      "entity_id": "ability:hwei-ww",
+      "field": "shield.maximum_ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 0.71,
+      "after": 0.6,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-hwei-we-base",
+      "claim_id": "7.3b-hwei-we-base",
+      "entity_id": "ability:hwei-we",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        30,
+        40,
+        50,
+        60
+      ],
+      "after": [
+        20,
+        30,
+        40,
+        50
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-hwei-ee-range",
+      "claim_id": "7.3b-hwei-ee-range",
+      "entity_id": "ability:hwei-ee",
+      "field": "range.published",
+      "unit": "published_range_units",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 7.5,
+      "after": 7,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-hwei-ee-base",
+      "claim_id": "7.3b-hwei-ee-base",
+      "entity_id": "ability:hwei-ee",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        70,
+        120,
+        170,
+        220
+      ],
+      "after": [
+        60,
+        110,
+        160,
+        210
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-hwei-ee-ap",
+      "claim_id": "7.3b-hwei-ee-ap",
+      "entity_id": "ability:hwei-ee",
+      "field": "damage.ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 0.7,
+      "after": 0.6,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-nocturne-hp-growth",
+      "claim_id": "7.3b-nocturne-hp-growth",
+      "entity_id": "champion:nocturne",
+      "field": "stats.health_growth",
+      "unit": "health_per_level",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 134,
+      "after": 128,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-nocturne-q-ad",
+      "claim_id": "7.3b-nocturne-q-ad",
+      "entity_id": "ability:nocturne-q",
+      "field": "buff.bonus_ad_by_rank",
+      "unit": "damage",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        20,
+        30,
+        40,
+        50
+      ],
+      "after": [
+        10,
+        25,
+        40,
+        55
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-nocturne-q-base",
+      "claim_id": "7.3b-nocturne-q-base",
+      "entity_id": "ability:nocturne-q",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        70,
+        125,
+        180,
+        235
+      ],
+      "after": [
+        60,
+        115,
+        170,
+        225
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-nocturne-r-cd",
+      "claim_id": "7.3b-nocturne-r-cd",
+      "entity_id": "ability:nocturne-r",
+      "field": "cooldown.by_rank",
+      "unit": "seconds",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        110,
+        90,
+        70
+      ],
+      "after": [
+        120,
+        100,
+        80
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-yunara-q-passive",
+      "claim_id": "7.3b-yunara-q-passive",
+      "entity_id": "ability:yunara-q",
+      "field": "damage.passive_base_by_rank",
+      "unit": "damage",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        10,
+        15,
+        20,
+        25
+      ],
+      "after": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-yunara-q-active",
+      "claim_id": "7.3b-yunara-q-active",
+      "entity_id": "ability:yunara-q",
+      "field": "damage.active_base_by_rank",
+      "unit": "damage",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        10,
+        15,
+        20,
+        25
+      ],
+      "after": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-yunara-r-cd",
+      "claim_id": "7.3b-yunara-r-cd",
+      "entity_id": "ability:yunara-r",
+      "field": "cooldown.by_rank",
+      "unit": "seconds",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        70,
+        60,
+        50
+      ],
+      "after": [
+        70,
+        65,
+        60
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-senna-p-crit",
+      "claim_id": "7.3b-senna-p-crit",
+      "entity_id": "ability:senna-p",
+      "field": "crit.standard_multiplier",
+      "unit": "ratio",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 0.9,
+      "after": 0.8,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-senna-p-ad",
+      "claim_id": "7.3b-senna-p-ad",
+      "entity_id": "ability:senna-p",
+      "field": "buff.ad_per_stack",
+      "unit": "damage",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 1.25,
+      "after": 0.9,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-senna-q-base",
+      "claim_id": "7.3b-senna-q-base",
+      "entity_id": "ability:senna-q",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        50,
+        80,
+        110,
+        140
+      ],
+      "after": [
+        30,
+        60,
+        90,
+        120
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-yasuo-p-crit",
+      "claim_id": "7.3b-yasuo-p-crit",
+      "entity_id": "ability:yasuo-p",
+      "field": "crit.standard_multiplier",
+      "unit": "ratio",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 0.9,
+      "after": 0.95,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-yasuo-p-shield",
+      "claim_id": "7.3b-yasuo-p-shield",
+      "entity_id": "ability:yasuo-p",
+      "field": "shield.base_range",
+      "unit": "health",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": [
+        77,
+        529
+      ],
+      "after": [
+        77,
+        630
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-youmuu-price",
+      "claim_id": "7.3b-youmuu-price",
+      "entity_id": "item:youmuus-ghostblade",
+      "field": "price",
+      "unit": "gold",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 3000,
+      "after": 2900,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-locket-price",
+      "claim_id": "7.3b-locket-price",
+      "entity_id": "item:locket-of-the-iron-solari",
+      "field": "price",
+      "unit": "gold",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 2600,
+      "after": 2500,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-locket-health",
+      "claim_id": "7.3b-locket-health",
+      "entity_id": "item:locket-of-the-iron-solari",
+      "field": "stats.health",
+      "unit": "health",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 200,
+      "after": 300,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-thornmail-price",
+      "claim_id": "7.3b-thornmail-price",
+      "entity_id": "item:thornmail",
+      "field": "price",
+      "unit": "gold",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 2700,
+      "after": 2850,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-warmog-threshold",
+      "claim_id": "7.3b-warmog-threshold",
+      "entity_id": "item:warmogs-armor",
+      "field": "effect.trigger_health_threshold",
+      "unit": "health",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 900,
+      "after": 1250,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-statikk-price",
+      "claim_id": "7.3b-statikk-price",
+      "entity_id": "item:statikk-shiv",
+      "field": "price",
+      "unit": "gold",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 3000,
+      "after": 2900,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3b-statikk-energized",
+      "claim_id": "7.3b-statikk-energized",
+      "entity_id": "item:statikk-shiv",
+      "field": "effect.energized_stacks_per_attack",
+      "unit": "stacks",
+      "patch": "7.3b",
+      "mode": "standard_balance",
+      "before": 5,
+      "after": 7,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-shyvana-health-growth",
+      "claim_id": "7.3d-shyvana-health-growth",
+      "entity_id": "champion:shyvana",
+      "field": "stats.health_growth",
+      "unit": "health_per_level",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 120,
+      "after": 130,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-shyvana-regen-growth",
+      "claim_id": "7.3d-shyvana-regen-growth",
+      "entity_id": "champion:shyvana",
+      "field": "stats.health_regen_growth",
+      "unit": "health_regen_per_level",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 9,
+      "after": 12,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-shyvana-as-growth",
+      "claim_id": "7.3d-shyvana-as-growth",
+      "entity_id": "champion:shyvana",
+      "field": "stats.attack_speed_growth",
+      "unit": "ratio_per_level",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.012,
+      "after": 0.024,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-shyvana-q-cd",
+      "claim_id": "7.3d-shyvana-q-cd",
+      "entity_id": "ability:shyvana-q",
+      "field": "cooldown.by_rank",
+      "unit": "seconds",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": [
+        8.5,
+        7.5,
+        6.5,
+        5.5
+      ],
+      "after": [
+        7,
+        6.5,
+        6,
+        5.5
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-shyvana-w-cd",
+      "claim_id": "7.3d-shyvana-w-cd",
+      "entity_id": "ability:shyvana-w",
+      "field": "cooldown.by_rank",
+      "unit": "seconds",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": [
+        13,
+        12,
+        11,
+        10
+      ],
+      "after": [
+        12,
+        11,
+        10,
+        9
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-shyvana-e-cd",
+      "claim_id": "7.3d-shyvana-e-cd",
+      "entity_id": "ability:shyvana-e",
+      "field": "cooldown.by_rank",
+      "unit": "seconds",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": [
+        11,
+        10,
+        9,
+        8
+      ],
+      "after": [
+        10,
+        9,
+        8,
+        7
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-shyvana-e-ad",
+      "claim_id": "7.3d-shyvana-e-ad",
+      "entity_id": "ability:shyvana-e",
+      "field": "damage.initial_ad_ratio",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.3,
+      "after": 0.5,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-shyvana-e-ap",
+      "claim_id": "7.3d-shyvana-e-ap",
+      "entity_id": "ability:shyvana-e",
+      "field": "damage.initial_ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.4,
+      "after": 0.8,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-shyvana-e-detonation-ad",
+      "claim_id": "7.3d-shyvana-e-detonation-ad",
+      "entity_id": "ability:shyvana-e",
+      "field": "damage.secondary_ad_ratio",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.5,
+      "after": 1,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-shyvana-e-detonation-ap",
+      "claim_id": "7.3d-shyvana-e-detonation-ap",
+      "entity_id": "ability:shyvana-e",
+      "field": "damage.secondary_ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.7,
+      "after": 1,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-camille-as-growth",
+      "claim_id": "7.3d-camille-as-growth",
+      "entity_id": "champion:camille",
+      "field": "stats.attack_speed_growth",
+      "unit": "ratio_per_level",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.016,
+      "after": 0.028,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-malphite-p-shield",
+      "claim_id": "7.3d-malphite-p-shield",
+      "entity_id": "ability:malphite-p",
+      "field": "shield.max_health_ratio",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.11,
+      "after": 0.1,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-malphite-w-first",
+      "claim_id": "7.3d-malphite-w-first",
+      "entity_id": "ability:malphite-w",
+      "field": "damage.first_attack_base_by_rank",
+      "unit": "damage",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": [
+        40,
+        60,
+        80,
+        100
+      ],
+      "after": [
+        30,
+        45,
+        60,
+        75
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-malphite-w-first-armor",
+      "claim_id": "7.3d-malphite-w-first-armor",
+      "entity_id": "ability:malphite-w",
+      "field": "damage.first_attack_armor_ratio",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.3,
+      "after": 0.2,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-ekko-p-monster",
+      "claim_id": "7.3d-ekko-p-monster",
+      "entity_id": "ability:ekko-p",
+      "field": "damage.monster_multiplier",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 1.2,
+      "after": 1.1,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-ekko-q-monster",
+      "claim_id": "7.3d-ekko-q-monster",
+      "entity_id": "ability:ekko-q",
+      "field": "damage.monster_multiplier",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 1.15,
+      "after": 1,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-lee-sin-as-growth",
+      "claim_id": "7.3d-lee-sin-as-growth",
+      "entity_id": "champion:lee-sin",
+      "field": "stats.attack_speed_growth",
+      "unit": "ratio_per_level",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.02,
+      "after": 0.04,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-lee-sin-r-base",
+      "claim_id": "7.3d-lee-sin-r-base",
+      "entity_id": "ability:lee-sin-r",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": [
+        125,
+        350,
+        575
+      ],
+      "after": [
+        150,
+        375,
+        600
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-akali-as-growth",
+      "claim_id": "7.3d-akali-as-growth",
+      "entity_id": "champion:akali",
+      "field": "stats.attack_speed_growth",
+      "unit": "ratio_per_level",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.02,
+      "after": 0.04,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-akali-base-armor",
+      "claim_id": "7.3d-akali-base-armor",
+      "entity_id": "champion:akali",
+      "field": "stats.base_armor",
+      "unit": "armor",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 34,
+      "after": 37,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-nasus-ad",
+      "claim_id": "7.3d-nasus-ad",
+      "entity_id": "champion:nasus",
+      "field": "stats.base_attack_damage",
+      "unit": "damage",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 58,
+      "after": 62,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-nasus-e-base",
+      "claim_id": "7.3d-nasus-e-base",
+      "entity_id": "ability:nasus-e",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": [
+        55,
+        110,
+        165,
+        220
+      ],
+      "after": [
+        50,
+        90,
+        130,
+        170
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-nasus-r-resist",
+      "claim_id": "7.3d-nasus-r-resist",
+      "entity_id": "ability:nasus-r",
+      "field": "buff.resistance_by_rank",
+      "unit": "resistance",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": [
+        40,
+        50,
+        60
+      ],
+      "after": [
+        40,
+        55,
+        70
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-samira-q-ad",
+      "claim_id": "7.3d-samira-q-ad",
+      "entity_id": "ability:samira-q",
+      "field": "damage.attack_damage_ratio",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 1.25,
+      "after": 1.15,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-samira-r-ad",
+      "claim_id": "7.3d-samira-r-ad",
+      "entity_id": "ability:samira-r",
+      "field": "damage.attack_damage_ratio",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.5,
+      "after": 0.45,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-ashe-p-bonus",
+      "claim_id": "7.3d-ashe-p-bonus",
+      "entity_id": "ability:ashe-p",
+      "field": "damage.crit_bonus_ratio_range",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": [
+        0,
+        1.3
+      ],
+      "after": [
+        0,
+        1.235
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-miss-fortune-p-bonus",
+      "claim_id": "7.3d-miss-fortune-p-bonus",
+      "entity_id": "ability:miss-fortune-p",
+      "field": "damage.attack_damage_ratio",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.4,
+      "after": 0.5,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-miss-fortune-r-crit",
+      "claim_id": "7.3d-miss-fortune-r-crit",
+      "entity_id": "ability:miss-fortune-r",
+      "field": "damage.crit_multiplier_range",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": [
+        1.3,
+        1.39
+      ],
+      "after": [
+        1.35,
+        1.455
+      ],
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-singed-hp",
+      "claim_id": "7.3d-singed-hp",
+      "entity_id": "champion:singed",
+      "field": "stats.base_health",
+      "unit": "health",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 690,
+      "after": 660,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-singed-ms",
+      "claim_id": "7.3d-singed-ms",
+      "entity_id": "champion:singed",
+      "field": "stats.base_movement_speed",
+      "unit": "movement_speed",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 355,
+      "after": 350,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-singed-e-cd",
+      "claim_id": "7.3d-singed-e-cd",
+      "entity_id": "ability:singed-e",
+      "field": "cooldown",
+      "unit": "seconds",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 12,
+      "after": 13,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-fiendhunter-crit",
+      "claim_id": "7.3d-fiendhunter-crit",
+      "entity_id": "item:fiendhunter-bolts",
+      "field": "effect.normal_crit_multiplier",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.8,
+      "after": 0.85,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3d-fiendhunter-true",
+      "claim_id": "7.3d-fiendhunter-true",
+      "entity_id": "item:fiendhunter-bolts",
+      "field": "effect.true_damage_ratio",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "mode": "standard_balance",
+      "before": 0.15,
+      "after": 0.175,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
     }
   ]
 }
