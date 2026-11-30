@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "reviewed_at": "2026-11-30",
+  "scope": "Preliminary policy review, not legal clearance. No automated collection or wholesale copy authorized by this record.",
+  "reviews": [
+    {
+      "id": "riot_global",
+      "url": "https://www.riotgames.com/en/legal",
+      "status": "conditional",
+      "action": "Review intended fan-project use and applicable developer policies, attribution and any permissions before distribution; no blanket data license."
+    },
+    {
+      "id": "liquipedia_wr",
+      "url": "https://liquipedia.net/api-terms-of-use",
+      "status": "conditional",
+      "action": "Search result reports CC BY-SA 3.0; direct API terms page returned 403. Confirm current API conditions and applicable text license; attribution/share-alike and separate media rights required.",
+      "secondary": "https://liquipedia.net/commons/Help:Reusing_and_remixing_Liquipedia_content"
+    },
+    {
+      "id": "wrstats",
+      "url": "https://wrstats.app/en/legal/terms",
+      "status": "restricted",
+      "action": "Personal reading and linked quotation; no automated bulk collection or wholesale republication without permission."
+    },
+    {
+      "id": "wildriftfire",
+      "url": "https://www.wildriftfire.com/user-agreement",
+      "status": "restricted",
+      "action": "Personal noncommercial use; no copying or distribution beyond stated exceptions without written consent."
+    },
+    {
+      "id": "wildrifter",
+      "url": "https://wildrifter.com/terms",
+      "status": "restricted",
+      "action": "Links and limited quotation allowed; bulk automated collection, redistribution and competing data products require permission under stated terms."
+    }
+  ],
+  "pending_ids": [
+    "tencent_cn",
+    "client_observations",
+    "wildrift_tools",
+    "riftpatchnotes",
+    "wrpocket",
+    "wrstat",
+    "hub_game",
+    "timlindeijer",
+    "ry2x",
+    "wrchina",
+    "wildriftmeta",
+    "community_reports",
+    "leagueoflegends_wiki"
+  ],
+  "inherited": {
+    "repository": "khoa412729/Rift-Laboratory",
+    "commit": "395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b",
+    "observation": "No license/terms/copyright filename found in source tree; inherited bundle references several restricted or unreviewed providers.",
+    "decision": "Retain immutable reference and aggregate audit only; do not duplicate original files or redistribute until rights scope is resolved."
+  }
+}

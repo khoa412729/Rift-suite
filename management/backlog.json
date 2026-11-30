@@ -26,35 +26,53 @@
       "id": "RC-002",
       "milestone": "M1",
       "priority": "P0",
-      "status": "open",
+      "status": "blocked",
       "title": "Kiểm tra quyền và nguồn Core R2",
       "acceptance": "Ghi nguồn bất biến, quyền sử dụng, mã kiểm tra hai tệp và hạn chế.",
       "dependencies": [],
-      "evidence": []
+      "evidence": [
+        {
+          "source_commit": "395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b",
+          "check": "Both original bytes and SHA-256 matched pinned checksums; source tree examined; preliminary terms review saved."
+        }
+      ],
+      "blocker": "Mixed-source reuse permission unresolved."
     },
     {
       "id": "RC-003",
       "milestone": "M1",
       "priority": "P1",
-      "status": "open",
+      "status": "blocked",
       "title": "Nhập Core R2 nguyên trạng",
       "acceptance": "Hai tệp được bảo toàn byte và SHA-256; ghi rõ patch và provenance.",
       "dependencies": [
         "RC-002"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "file": "baseline/r2_manifest.json",
+          "check": "Immutable references retained; original files not duplicated."
+        }
+      ],
+      "blocker": "RC-002 rights review."
     },
     {
       "id": "RC-004",
       "milestone": "M1",
       "priority": "P1",
-      "status": "open",
+      "status": "in_progress",
       "title": "Đo độ phủ và dữ liệu còn thiếu",
       "acceptance": "Báo cáo có mẫu số, trường thiếu và trạng thái bằng chứng.",
       "dependencies": [
         "RC-003"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "file": "baseline/r2_coverage.json",
+          "check": "Direct read-only audit of both originals; roster mismatch identified."
+        }
+      ],
+      "blocker": "Complete coverage of all domains and remaining evidence statuses after authorized access."
     },
     {
       "id": "RC-005",
@@ -72,11 +90,17 @@
       "id": "RC-006",
       "milestone": "M3",
       "priority": "P0",
-      "status": "open",
+      "status": "in_progress",
       "title": "Đánh giá 17 nguồn ứng viên",
       "acceptance": "Mỗi nguồn có tình trạng truy cập, quyền sử dụng, phạm vi và upstream; nguồn chưa rõ bị hạn chế nhập.",
       "dependencies": [],
-      "evidence": []
+      "evidence": [
+        {
+          "file": "sources/rights_review.json",
+          "check": "5 preliminary policy reviews; 13 pending including newly identified wiki source."
+        }
+      ],
+      "blocker": "Full access, upstream and rights review pending."
     },
     {
       "id": "RC-007",
@@ -140,6 +164,38 @@
         "RC-010"
       ],
       "evidence": []
+    },
+    {
+      "id": "RC-012",
+      "milestone": "M1",
+      "priority": "P1",
+      "status": "open",
+      "title": "Đối chiếu danh sách tướng và xử lý chênh lệch Rek'Sai",
+      "acceptance": "Xác định phạm vi, patch, nguồn, trạng thái của cả hai danh sách; không tự thêm hoặc xóa tướng khi thiếu bằng chứng.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "file": "baseline/r2_coverage.json",
+          "conflict": "R2-ROSTER-01"
+        }
+      ]
+    },
+    {
+      "id": "RC-013",
+      "milestone": "M1",
+      "priority": "P1",
+      "status": "in_review",
+      "title": "Kiểm tra tự động hồ sơ nền dữ liệu",
+      "acceptance": "Bộ kiểm tra và bài kiểm thử chạy thành công; phân biệt kiểm tra hồ sơ với quyền nhập và phát hành.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "file": "tools/check_baseline.py"
+        },
+        {
+          "file": "tests/test_baseline.py"
+        }
+      ]
     }
   ]
 }

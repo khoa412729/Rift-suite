@@ -1,27 +1,19 @@
-# Bảng điều hành — 30/11/2026
+# Bảng điều hành — M1 (30/11/2026)
 
-## Tình trạng
-- M0: hoàn thành khởi động và kiểm tra tài liệu; chưa phải nghiệm thu phát hành sản phẩm.
-- M1–M7: chưa triển khai trong Rift Core.
-- Danh mục nguồn: 17 mục; tất cả đang ở trạng thái ứng viên, chưa nhập dữ liệu.
-- Core R2: hai tệp đã biết nằm ở Rift Laboratory; chưa chuyển vào Rift Core.
-- Kiểm thử tự động, CI, phát hành: chưa thiết lập/kiểm chứng; không có kết quả PASS.
-- Không có thay đổi ở các repository phụ thuộc trong đợt này.
-
-## Bằng chứng kiểm tra M0
-- Commit `5f335c6e090003995910fa03e80f0db76b24392f`: đọc lại 6 tệp; 11 mã công việc duy nhất, các phụ thuộc hợp lệ; 17 mã nguồn duy nhất. Đã đối chiếu HEAD. Đây là kiểm tra tài liệu và cấu trúc, không phải kết quả CI.
+- M0 hoàn thành. M1 đang triển khai trên develop/m1; main chưa thay đổi.
+- Đã chốt hai tệp Core R2 từ Rift Laboratory tại commit 395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b. Cả hai mã SHA-256 và dung lượng tính lại đều trùng bản ghim.
+- Đã kiểm kê trực tiếp: 143 tướng/715 slot trong Champion Knowledge, 144 tướng trong Data Pack, 175 bản ghi đồ, 52 bản ghi rune, 215 tham chiếu nguồn. Rek'Sai chỉ có trong Data Pack; Hwei/Sylas thiếu tốc độ đánh cơ bản; 62 slot có thành phần công thức. Không suy ra độ phủ toàn game.
+- Đã mở rộng danh mục 18 nguồn và xem xét sơ bộ điều khoản 5 nguồn. 13 nguồn chưa xem xét. Quyền sao chép nguyên gói R2 chưa xác định, do vậy chỉ lưu tham chiếu bất biến và số liệu kiểm kê, chưa sao chép tệp gốc.
+- Đã viết kiểm tra hồ sơ và 7 bài kiểm thử. Chưa ghi nhận kết quả CI của commit này. Không có bản phát hành hoặc kiểm chứng client.
 
 ## Ưu tiên tiếp theo
-1. Chốt nguồn và kiểm tra quyền sử dụng dữ liệu kế thừa; lấy phiên bản nguồn bất biến và đối chiếu mã kiểm tra.
-2. Nhập hai tệp Core R2 nguyên trạng nếu quyền và truy xuất nguồn cho phép.
-3. Lập bảng thống kê dữ liệu đã có, thiếu, chưa xác minh và mâu thuẫn.
-4. Thiết lập kiểm tra tự động, sau đó chuẩn hóa dữ liệu theo M2.
+1. Kiểm tra kết quả tự động và ghi nhận đúng commit.
+2. Xem xét nguồn/điều khoản còn lại; xác định hướng dùng dữ kiện tối thiểu, trích dẫn, thực nghiệm và phần nội dung được phép tái sử dụng.
+3. Xác minh Rek'Sai, Hwei, Sylas và các vùng dữ liệu thiếu; tiếp tục chuẩn hóa bằng dữ liệu mẫu tự tạo, không sao chép nguồn chưa được phép.
+4. Chỉ nhập bản gốc khi có căn cứ phù hợp; không thay đổi các repo phụ thuộc.
 
-## Rủi ro chính
-- Nguồn bên thứ ba chưa được kiểm tra đầy đủ về quyền sử dụng, khả năng truy cập, độ mới, phạm vi và tính độc lập.
-- Core R2 thiếu nhiều công thức; bản kế thừa không đồng nghĩa với bản patch mới nhất.
-- Chưa có bằng chứng thử nghiệm trực tiếp trong client được tiếp nhận.
-- Tích hợp sớm có thể phá baseline các ứng dụng hiện hữu.
-
-## Báo cáo với chủ dự án
-Mỗi đợt: đã làm gì, tác dụng, bằng chứng kiểm tra, việc còn lại, vướng mắc, bước kế tiếp và quyết định lớn cần owner. Không báo phần trăm chung khi chưa có mẫu số đáng tin. Công việc chỉ được thực hiện khi có lượt tương tác hoặc cơ chế tự động được thiết lập rõ ràng.
+## Tài liệu
+- baseline/r2_manifest.json: địa chỉ nguồn bất biến và mã kiểm tra.
+- baseline/r2_coverage.json: số liệu kiểm kê và mâu thuẫn.
+- sources/rights_review.json: hạn chế sử dụng và việc còn lại.
+- management/backlog.json: trạng thái từng đầu việc.
