@@ -27,7 +27,7 @@
     {
       "id": "evidence",
       "status": "PARTIAL",
-      "evidence": "17 inherited E1 and 29 source-reviewed E3 ability records retained. No new ability claims in checkpoint 12; no native execution or full roster review. Run 46361759410 passed. Batch A run 46396938698: 41 scoped E3 claims across 40 champions, 139 controls PASS; 782 cells lack baseline and scoped review. Batch B adds 24 claims pending CI; no field-wide promotion. Batch B run 46400175416: 65 scoped E3 claims across 64 champions; 547 controls PASS; 772 cells lack baseline and scoped review. Batch C adds 36 claims pending CI; no field-wide promotion. Batch C 46402567890 failed the roster QA fixture, other steps passed; fixed neutral fixture in D. Batch D adds 43 scoped claims, candidate covers all 143 champions at least once, pending CI. No field-wide promotion. Batch D run 46403500962 PASS: 143/143 champions with at least one scoped E3 claim, 144 claims, 2011 checks, 749 uncovered cells. Depth remains open. Cumulative roster QA generalized for multiple notes; frozen 161 claim parity and synthetic multiple-note control; pending CI. Verified cumulative 2357 roster controls on run 46443801453; 749 missing cells unchanged. Depth E candidate appends 26 distinct previously E0 cells with scoped E3 descriptions from inspected 7.3g-labelled guides; expected 723 remaining, not whole-field promotion; pending QA."
+      "evidence": "17 inherited E1 and 29 source-reviewed E3 ability records retained. No new ability claims in checkpoint 12; no native execution or full roster review. Run 46361759410 passed. Batch A run 46396938698: 41 scoped E3 claims across 40 champions, 139 controls PASS; 782 cells lack baseline and scoped review. Batch B adds 24 claims pending CI; no field-wide promotion. Batch B run 46400175416: 65 scoped E3 claims across 64 champions; 547 controls PASS; 772 cells lack baseline and scoped review. Batch C adds 36 claims pending CI; no field-wide promotion. Batch C 46402567890 failed the roster QA fixture, other steps passed; fixed neutral fixture in D. Batch D adds 43 scoped claims, candidate covers all 143 champions at least once, pending CI. No field-wide promotion. Batch D run 46403500962 PASS: 143/143 champions with at least one scoped E3 claim, 144 claims, 2011 checks, 749 uncovered cells. Depth remains open. Cumulative roster QA generalized for multiple notes; frozen 161 claim parity and synthetic multiple-note control; pending CI. Verified cumulative 2357 roster controls on run 46443801453; 749 missing cells unchanged. Depth E candidate appends 26 distinct previously E0 cells with scoped E3 descriptions from inspected 7.3g-labelled guides; expected 723 remaining, not whole-field promotion; pending QA. Batch E verified CI 46448472064, 26 actual gaps addressed; batch F appends 39 reviewed descriptions, expected 684 remaining, pending CI."
     },
     {
       "id": "interaction-intelligence",
@@ -37,7 +37,7 @@
     {
       "id": "decision-consistency",
       "status": "PARTIAL",
-      "evidence": "Run 46388571569: 73 assignment assertions, 24/24 unchanged editorial hypotheses and prior synthesis suites pass. Gragas flex downgraded from primary to conditional both sides, reliable Nautilus alternative preserved; Jarvan tank/bruiser and Yi identity preserved. Shared UI/export conditions and macro fallback verified. Broader legacy conflict and independent human/outcome review open. Checkpoint 18 full CI and 47 decision-context controls PASS; checkpoint 19 not yet accepted. Checkpoint 19 run 46391121504: 14 team assignment scenarios, 58 controls PASS; remaining independent strategic validation open. Checkpoint 21 run 46393906365: full CI PASS, H11/H18 resolved, 20 assignment cases / 82 controls; remaining ranking hypotheses H02/H04/H05 open. Eight single-slot diagnostic cases added without changing original hypotheses or ranking; pending CI. Eight single-slot diagnostics verified; original 39/42 editorial hypotheses remain. Candidate source-backed own-mechanic disclosure implemented; pending exact ranking and UI QA. Four qualitative specialist context templates for magic protection, anti-dive, frontline damage and attack denial; independent historical scoring hypotheses unchanged, pending QA."
+      "evidence": "Run 46388571569: 73 assignment assertions, 24/24 unchanged editorial hypotheses and prior synthesis suites pass. Gragas flex downgraded from primary to conditional both sides, reliable Nautilus alternative preserved; Jarvan tank/bruiser and Yi identity preserved. Shared UI/export conditions and macro fallback verified. Broader legacy conflict and independent human/outcome review open. Checkpoint 18 full CI and 47 decision-context controls PASS; checkpoint 19 not yet accepted. Checkpoint 19 run 46391121504: 14 team assignment scenarios, 58 controls PASS; remaining independent strategic validation open. Checkpoint 21 run 46393906365: full CI PASS, H11/H18 resolved, 20 assignment cases / 82 controls; remaining ranking hypotheses H02/H04/H05 open. Eight single-slot diagnostic cases added without changing original hypotheses or ranking; pending CI. Eight single-slot diagnostics verified; original 39/42 editorial hypotheses remain. Candidate source-backed own-mechanic disclosure implemented; pending exact ranking and UI QA. Four qualitative specialist context templates for magic protection, anti-dive, frontline damage and attack denial; independent historical scoring hypotheses unchanged, pending QA. Batch E verified 2437 controls; batch F adds four contextual specialist trade-offs with exact old rank and rule preservation; no calibration, pending CI."
     },
     {
       "id": "build-legality",
@@ -72,10 +72,10 @@
   ],
   "evidenceScope": "Top-level artifactSha256 is the imported v1c checkpoint (historical). currentCandidate identifies the latest verified product artifact. Evidence from older commits is explicitly distinguished. All gates must pass before release.",
   "currentCandidate": {
-    "commit": "bd431035c6b7d365bfab5fe11e735dcc10960798",
-    "artifactSha256": "f785235da9d087fe016aee8c38c80d4f0222510baa57240199f724325da3ee5f",
-    "actionsRun": 46446633540,
-    "actionsArtifactId": 15391289772,
+    "commit": "79e2119dcfa37142af80b4efb77ec87faccb0173",
+    "artifactSha256": "0b0fa290df6dcb8878ccb5db7aa0858bd55874133a3bf14f46e17b9c1e565825",
+    "actionsRun": 46448472064,
+    "actionsArtifactId": 15394245311,
     "ciStatus": "PASS",
     "verified": {
       "interactionPairs": 587,
@@ -87,17 +87,19 @@
       "capabilities": 57,
       "templates": 47,
       "sameRelationSuppressions": 131,
-      "sourceReviewedClaims": 144,
+      "sourceReviewedClaims": 170,
       "sourceReviewedChampions": 143,
-      "championIntelligenceChecks": 2357,
-      "remainingNoBaselineOrReview": 749,
+      "championIntelligenceChecks": 2877,
+      "remainingNoBaselineOrReview": 723,
       "loadoutTemplates": 21,
       "loadoutAssociations": 141,
       "multiChampionTemplates": 4,
       "superBatchChecks": 459,
-      "debtConsolidationChecks": 439
+      "debtConsolidationChecks": 439,
+      "specialistTemplates": 4,
+      "depthSpecialistChecks": 2437
     },
-    "scope": "Verified debt consolidation; 439 new QA checks. Subsequent knowledge-depth candidate pending.",
+    "scope": "Depth batch E verified; 26 scoped claims, four specialist templates. Batch F candidate pending.",
     "historicalLifecycleComparator": {
       "assertions": 104,
       "artifactSha256": "3b8a150491c5f84a147d312898c28d2f82d966bd4e3d23a205eb654752a4f917",
@@ -336,14 +338,14 @@
       "baselineCells": 2288,
       "baselineMissing": 786,
       "latestVerified": {
-        "batch": "D cumulative QA",
-        "commit": "1f4f1160e3ba3613726fd783ce790aa3de77e72c",
-        "run": 46443801453,
-        "claims": 144,
+        "batch": "E",
+        "commit": "79e2119dcfa37142af80b4efb77ec87faccb0173",
+        "run": 46448472064,
+        "claims": 170,
         "champions": 143,
-        "scopedCells": 143,
-        "remainingNoBaselineOrReview": 749,
-        "checks": 2357
+        "scopedCells": 169,
+        "remainingNoBaselineOrReview": 723,
+        "checks": 2877
       },
       "priorFailed": {
         "batch": "C",

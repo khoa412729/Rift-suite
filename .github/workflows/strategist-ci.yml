@@ -137,7 +137,10 @@ jobs:
           python v1c/qa_debt_consolidation.py /tmp/v1c-pre-debt-consolidation.html /tmp/v1c-verified-debt-consolidation.html
       - name: Knowledge depth and specialist tradeoff parity
         if: success() || failure()
-        run: python v1c/qa_depth_specialist.py /tmp/v1c-verified-debt-consolidation.html Rift_Strategist_v1c_internal.html
+        run: |
+          git show 79e2119dcfa37142af80b4efb77ec87faccb0173:v1c/research/claims.json > /tmp/v1c-depth-e-claims.json
+          git show 79e2119dcfa37142af80b4efb77ec87faccb0173:v1c/research/interaction_rules.json > /tmp/v1c-depth-e-rules.json
+          python v1c/qa_depth_specialist.py /tmp/v1c-verified-debt-consolidation.html Rift_Strategist_v1c_internal.html /tmp/v1c-depth-e-claims.json /tmp/v1c-depth-e-rules.json
       - name: Independent editorial decision quality audit (report, not release acceptance)
         if: success() || failure()
         run: |

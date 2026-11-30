@@ -21,7 +21,13 @@ with sync_playwright() as w:
     pre=a.evaluate('RESEARCH1C');post=p.evaluate('RESEARCH1C')
     prior=pre['claims'];newclaims=post['claims'][len(prior):]
     ck(len(prior)==161 and post['claims'][:161]==prior,'historical claims exact')
-    ck(len(newclaims)==26 and len({(x['champion'],x['field']) for x in newclaims})==26,'26 new unique scoped fields')
+    ck(len(newclaims)==65 and len({(x['champion'],x['field']) for x in newclaims})==65,'cumulative unique scoped fields')
+    verified=json.loads(Path(sys.argv[3]).read_text())['claims']
+    verified_rules=json.loads(Path(sys.argv[4]).read_text())['contextRules']
+    ck(len(verified)==187 and post['claims'][:187]==verified,'verified batch E exact prefix')
+    ck(len(post['claims'][187:])==39,'batch F append count')
+    ck(len(verified_rules['specialists'])==4 and post['contextRules']['specialists'][:4]==verified_rules['specialists'],'previous specialist rules exact prefix')
+    ck(len(post['contextRules']['specialists'])==8,'cumulative specialist count')
     for key in ('ontology','rules','reviewedPairs','mechanismPairs'):
         ck(pre[key]==post[key],key+' unchanged')
     ck({k:v for k,v in post['contextRules'].items() if k!='specialists'}==pre['contextRules'],'previous contextual rules exact')
@@ -32,7 +38,7 @@ with sync_playwright() as w:
         ck(cur['level']=='E0' and cur['claims']==base['claims']+[x],'scoped review not baseline promotion '+x['id'])
     old_missing=sum(v['level']=='E0' and not any(x['level']=='E3' for x in v['claims']) for n in oldprofiles.values() for v in n['fields'].values())
     new_missing=sum(v['level']=='E0' and not any(x['level']=='E3' for x in v['claims']) for n in profiles.values() for v in n['fields'].values())
-    ck(old_missing==749 and new_missing==723,'26 actual gaps addressed, not field-wide verified')
+    ck(old_missing==749 and new_missing==684,'cumulative actual gaps addressed, not field-wide verified')
     for n,profile in profiles.items():
         for f,cell in profile['fields'].items():
             ck({k:v for k,v in cell.items() if k!='claims'}=={k:v for k,v in oldprofiles[n]['fields'][f].items() if k!='claims'},n+' '+f+' baseline exact')
@@ -64,8 +70,22 @@ with sync_playwright() as w:
         for tab in ('draft','build','play'):
             p.evaluate("t=>{S.tab=t;render()}",tab);el=p.locator('[data-context-windows1c]')
             ck(el.count()==1 and all(x['text'] in el.text_content() for x in result['rows']),side+' '+tab+' both trade-offs retained')
+    # Current legal selected examples: independent real contexts, not synthetic combat outcomes.
+    fixtures=[('Master Yi',1,{0:'Nasus',1:'Rammus'},{'1c-context-specialist-yi-wither','1c-context-specialist-yi-hit-cycle'}),('Renekton',0,{0:'Sett'},{'1c-context-specialist-renekton-shield'}),('Graves',1,{0:'Fiora'},{'1c-context-specialist-graves-armor'})]
+    for side in ('B','R'):
+        other='R' if side=='B' else 'B'
+        for n,r,enemies,expected in fixtures:
+            picks={side+str(r+1):{'n':n,'r':r}}
+            picks.update({other+str(i+1):{'n':x,'r':i} for i,x in enemies.items()})
+            state={'mode':'quick','side':side,'role':r,'depth':0,'picks':picks}
+            result=p.evaluate("""x=>{S=validateState({...cp(DEFAULT),...x});reindex();if(JSON.stringify(S.picks)!==JSON.stringify(x.picks))throw Error('fixture not retained');const d=stratDecision108();return {rows:specialistWindows1c(d.c),brief:stratBrief()}}""",state)
+            ck({z['id'] for z in result['rows']}==expected,side+' '+n+' exact specialist scope')
+            ck(all(z['text'] in result['brief'] and all(u in result['brief'] for u in z['sourceUrls']) for z in result['rows']),side+' '+n+' briefing all trade-offs')
+            for tab in ('draft','build','play'):
+                p.evaluate("t=>{S.tab=t;render()}",tab);el=p.locator('[data-context-windows1c]')
+                ck(el.count()==1 and all(z['text'] in el.text_content() for z in result['rows']),side+' '+n+' '+tab+' all scoped trade-offs')
     ck(not errors and not requests,'offline no page errors')
     browser.close()
-report={'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'checks':len(checks),'newScopedClaims':len(newclaims),'remainingNoBaselineOrReview':new_missing,'specialistTemplates':len(post['contextRules']['specialists']),'scope':'Scoped source review and qualitative decision support; no numeric calibration or live combat certification.','pageErrors':errors,'httpRequests':requests}
+report={'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'checks':len(checks),'newScopedClaims':len(newclaims),'batchFClaims':len(newclaims)-26,'remainingNoBaselineOrReview':new_missing,'specialistTemplates':len(post['contextRules']['specialists']),'scope':'Scoped source review and qualitative decision support; no numeric calibration or live combat certification.','pageErrors':errors,'httpRequests':requests}
 Path('/tmp/depth-specialist.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(report,ensure_ascii=False))

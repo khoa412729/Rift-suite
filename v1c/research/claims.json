@@ -4163,6 +4163,903 @@
         "ally": "Giữ địch tại góc bẫy đã kích hoạt nếu đủ tầm; không ép chase qua vùng khác.",
         "enemy": "Kiểm tra bẫy đã lên hay chưa, tránh đường bẫy; không suy rộng sang mọi dạng đổi vị trí."
       }
+    },
+    {
+      "id": "review-73g-depth-f-yi-meditate",
+      "champion": "Master Yi",
+      "field": "durability",
+      "statement": "Meditate channels healing and damage reduction, with a stronger opening mitigation window that persists through early interruption.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/master-yi",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Canh W với nhịp sát thương nguy hiểm; không coi toàn bộ channel có mức giảm sát thương ban đầu.",
+        "ally": "Cho Yi góc dùng W an toàn rồi đánh giá lại khả năng vào; không giả định W miễn khống chế.",
+        "enemy": "Phân biệt nhịp giảm sát thương đầu W với phần còn lại; không mặc định ngắt channel xóa ngay cửa sổ đầu."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-yi-alpha",
+      "champion": "Master Yi",
+      "field": "mobility",
+      "statement": "Alpha Strike briefly removes Yi from targetability while striking eligible enemies; it is not an ordinary free-direction dash.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/master-yi",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Giữ Q cho cửa sổ tiếp cận hoặc né kỹ năng phù hợp; không coi Q là miễn mọi sát thương hay công cụ thoát tự do.",
+        "ally": "Đợi Yi xuất hiện ở vị trí hợp lệ rồi nối hỗ trợ; không giả định Q cho phép chọn mọi điểm đáp.",
+        "enemy": "Đánh giá lại mục tiêu và vị trí sau Q; không tự áp dụng quy tắc chặn dash cho Q."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-yi-alpha-cooldown",
+      "champion": "Master Yi",
+      "field": "resource",
+      "statement": "Attack hits shorten Alpha Strike's cooldown; Highlander passively reduces remaining basic-ability cooldowns on takedown, with a distinct reduction for Meditate.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/master-yi",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Tính nhịp đánh và takedown đủ điều kiện trước khi cam kết Q lần sau; không mặc định Q hồi ngay.",
+        "ally": "Tạo cửa sổ đánh an toàn cho Yi; không ép dive chỉ vì dự kiến có reset.",
+        "enemy": "Từ chối cửa sổ đánh hoặc takedown nếu hợp lý; kiểm tra hồi chiêu thực tế thay vì đếm reset chắc chắn."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-yi-highlander",
+      "champion": "Master Yi",
+      "field": "crowdControl",
+      "statement": "Highlander grants movement and attack speed plus immunity to slows during its active window.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/master-yi",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Dùng R khi cần duy trì tiếp cận, nhưng vẫn giữ phương án đối phó root, stun hoặc áp chế.",
+        "ally": "Không coi Yi bật R là miễn toàn bộ khống chế; giữ setup và bảo kê cần thiết.",
+        "enemy": "Khi Yi có R, không dựa hoàn toàn vào slow di chuyển; kiểm tra công cụ khóa phù hợp."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-nasus-vamp-r",
+      "champion": "Nasus",
+      "field": "durability",
+      "statement": "Soul Eater provides physical vamp; Fury of the Sands temporarily increases health and defensive stats.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/nasus",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Chọn trade theo khả năng gây sát thương và cửa sổ R; không giả định vamp hồi đủ máu.",
+        "ally": "Tính vị trí và thời điểm Nasus có R thật trước khi giao nhiệm vụ tuyến trước.",
+        "enemy": "Xem cửa sổ R và hồi phục trước khi dồn sát thương; không coi Nasus đã dùng R nếu chưa quan sát."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-nasus-wither",
+      "champion": "Nasus",
+      "field": "crowdControl",
+      "statement": "Wither applies movement-speed and attack-speed penalties, with movement slow intensifying over its duration.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/nasus",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Dành W cho mục tiêu cần hạn chế chạy hoặc đánh; phân biệt hai loại giảm tốc.",
+        "ally": "Nối kỹ năng khi W thực sự tác dụng; không xem Wither là root hoặc stun.",
+        "enemy": "Kiểm tra riêng tốc chạy và tốc đánh khi bị W; không mặc định chống slow di chuyển giải cả hai."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-nasus-spell-budget",
+      "champion": "Nasus",
+      "field": "resource",
+      "statement": "Siphoning Strike, Wither, Spirit Fire and Fury of the Sands have separate mana costs; W, E and R require more mana than Q.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/nasus",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Giữ mana cho W/R trước mục tiêu lớn; không tiêu hết vào E dọn wave.",
+        "ally": "Không gọi Nasus nối cả W/E/R nếu chưa biết tài nguyên thật.",
+        "enemy": "Quan sát mana trước khi ép giao tranh; không suy ra đối thủ hết kỹ năng từ một lần E."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-nasus-spirit-fire",
+      "champion": "Nasus",
+      "field": "synergy",
+      "statement": "Spirit Fire creates a persistent damaging area that reduces armor on affected targets.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/nasus",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Đặt E ở nơi đồng đội vật lý thực sự có thể đánh; không coi giảm giáp là tăng sát thương chuẩn.",
+        "ally": "Tận dụng giảm giáp với nguồn vật lý phù hợp khi mục tiêu còn trong vùng; không mặc định áp dụng toàn đội địch.",
+        "enemy": "Ra khỏi vùng E nếu có thể trước nhịp sát thương vật lý tiếp theo; không coi giáp đã bị giảm nếu ngoài vùng."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-renekton-cull",
+      "champion": "Renekton",
+      "field": "durability",
+      "statement": "Cull the Meek heals according to enemies hit, with an enhanced Fury version and a healing cap.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/renekton",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Canh Q khi có mục tiêu hợp lệ và đủ Fury nếu cần hồi; không đổi máu dựa trên lượng hồi chưa có.",
+        "ally": "Tạo góc Q nhiều mục tiêu phù hợp khi cần giúp Renekton giữ tuyến; không coi hồi phục là vô hạn.",
+        "enemy": "Không đứng thành cụm dễ cho Q hồi; xem Fury và mục tiêu trước khi dồn sát thương."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-renekton-dice",
+      "champion": "Renekton",
+      "field": "mobility",
+      "statement": "Slice and Dice enables a second dash only after the first dash hits an enemy.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/renekton",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Dùng E1 có mục tiêu nếu cần giữ E2 để rút; không mặc định có lần hai khi E1 trượt.",
+        "ally": "Chỉ nối theo E2 nếu điều kiện E1 đã đạt và Renekton còn góc.",
+        "enemy": "Đọc E1 có chạm mục tiêu không trước khi đuổi; không giả định E2 luôn sẵn."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-renekton-ruthless",
+      "champion": "Renekton",
+      "field": "crowdControl",
+      "statement": "Ruthless Predator empowers an attack with a stun; its enhanced Fury version lengthens the stun and clears target shields.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/renekton",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Giữ Fury cho W nếu cần khóa hoặc xử lý khiên; kiểm tra đòn đủ điều kiện, không coi W thường phá khiên.",
+        "ally": "Nối sát thương sau khi W thực sự trúng; phân biệt W thường với W cường hóa.",
+        "enemy": "Kiểm tra Fury trước khi dựa vào khiên hoặc đứng trong tầm W; không coi mọi W đều xóa khiên."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-renekton-armor",
+      "champion": "Renekton",
+      "field": "synergy",
+      "statement": "An enhanced second cast of Slice and Dice reduces armor of enemies struck.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/renekton",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Dùng E2 cường hóa khi đội có thể tận dụng giảm giáp và đường rút vẫn an toàn.",
+        "ally": "Nguồn vật lý có thể phối hợp sau E2 cường hóa trúng; không mặc định hiệu ứng từ E1.",
+        "enemy": "Kiểm tra E2 và Fury trước khi đánh giá giáp; hiệu ứng không bảo đảm mọi đòn kế tiếp trúng."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-trynd-bloodlust",
+      "champion": "Tryndamere",
+      "field": "durability",
+      "statement": "Bloodlust consumes accumulated Fury for healing and grants more passive attack damage as health falls.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/tryndamere",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Cân nhắc giữ Fury cho crit hay dùng Q để hồi; không mặc định thấp máu có thể sống nếu thiếu R.",
+        "ally": "Không ép Trynd tiếp tục khi chưa biết Fury, Q và R thật.",
+        "enemy": "Kiểm tra lựa chọn hồi máu của Trynd và trạng thái R trước nhịp kết liễu."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-trynd-spin",
+      "champion": "Tryndamere",
+      "field": "mobility",
+      "statement": "Spinning Slash is a dash whose cooldown is reduced by critical hits, with a larger reduction against champions.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/tryndamere",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Giữ E cho đường rút nếu chưa có đủ cửa sổ đánh để hồi; không mặc định crit tiếp theo.",
+        "ally": "Đợi góc E và mục tiêu hợp lệ trước khi nối; không dựa vào reset cố định.",
+        "enemy": "Theo dõi khả năng đánh chí mạng để đánh giá E tiếp theo; không coi E đã dùng là hết cơ động."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-trynd-shout",
+      "champion": "Tryndamere",
+      "field": "crowdControl",
+      "statement": "Mocking Shout reduces nearby champions' attack damage and additionally slows targets moving away from Tryndamere.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/tryndamere",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Canh W theo hướng di chuyển và nguồn vật lý; không coi slow áp dụng bất kể hướng.",
+        "ally": "Nối áp lực khi W thực sự hạn chế mục tiêu; không xem W là khóa cứng.",
+        "enemy": "Đọc hướng di chuyển và giảm AD riêng biệt; không mặc định slow đã kích hoạt trên mọi mục tiêu."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-trynd-fury-rank",
+      "champion": "Tryndamere",
+      "field": "powerCurve",
+      "statement": "Battle Fury grants critical chance from current Fury and its attack-speed benefit increases with ultimate rank.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/tryndamere",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Xét cấp R và Fury hiện tại thay vì đánh giá sức mạnh bằng thời gian trận đơn thuần.",
+        "ally": "Đợi ngưỡng kỹ năng và tài nguyên thực tế trước khi giao nhiệm vụ đánh kéo dài.",
+        "enemy": "Không suy ra Trynd luôn đạt crit tối đa chỉ vì cấp cao; xem Fury."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-trynd-crit-conversion",
+      "champion": "Tryndamere",
+      "field": "economy",
+      "statement": "Battle Fury converts critical chance exceeding the normal cap into attack damage.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/tryndamere",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Tính cả Fury và cơ chế đổi crit dư khi cân nhắc build; không tự đổi core hoặc cam kết món tối ưu.",
+        "ally": "Đừng coi mọi crit dư đều vô ích hay có giá trị như nhau; xem build thực tế.",
+        "enemy": "Đánh giá trang bị và Fury của Trynd thay vì suy ra crit dư không có tác dụng."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-sett-facebreaker",
+      "champion": "Sett",
+      "field": "crowdControl",
+      "statement": "Facebreaker pulls and slows enemies; it stuns only when it catches at least one enemy on both sides.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/sett",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Tìm góc có mục tiêu hai phía nếu cần stun; không coi E trúng một phía là stun bảo đảm.",
+        "ally": "Nối sát thương theo E thực sự kéo hoặc stun; tránh dựa vào thời lượng chưa xác nhận.",
+        "enemy": "Tránh tạo góc hai phía quanh Sett; phân biệt kéo/slow với stun."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-sett-show-stopper",
+      "champion": "Sett",
+      "field": "mobility",
+      "statement": "The Show Stopper carries a suppressed enemy champion forward to a landing area, damaging and slowing nearby enemies.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/sett",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Chọn hướng R và điểm đáp còn đồng đội theo được; không coi R là dash tự do hoặc chỉ đổi vị trí bản thân.",
+        "ally": "Đọc điểm đáp R thật trước khi dùng kỹ năng vùng; không mặc định mọi địch bị áp chế.",
+        "enemy": "Giữ khoảng cách với điểm đáp khả dĩ; phân biệt mục tiêu bị mang đi với người chỉ chịu vùng tác động."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-shen-stand-united",
+      "champion": "Shen",
+      "field": "mobility",
+      "statement": "Stand United grants an allied shield during a channel and teleports Shen to that ally only when the channel completes.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/shen",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Chọn đồng minh và điểm đáp an toàn; không bỏ vị trí hiện tại nếu R chưa thực sự hoàn tất.",
+        "ally": "Giữ đường lùi đến lúc Shen đến; không coi có khiên là Shen đã đứng cạnh.",
+        "enemy": "Kiểm tra channel và điểm đến; không mặc định dịch chuyển đã hoàn thành chỉ vì thấy khiên."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-kennen-storm-resist",
+      "champion": "Kennen",
+      "field": "durability",
+      "statement": "Slicing Maelstrom temporarily adds armor and magic resistance while the storm is active.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/kennen",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Đánh giá chống chịu trong cửa sổ R riêng với ngoài R; không coi kháng thêm là miễn burst.",
+        "ally": "Nối theo Kennen khi có góc R thực sự; không giao nhiệm vụ chịu sát thương kéo dài sau R.",
+        "enemy": "Cân nhắc thời điểm dồn sát thương quanh R; không coi phần kháng thêm chặn sát thương chuẩn."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-kennen-rank",
+      "champion": "Kennen",
+      "field": "powerCurve",
+      "statement": "Slicing Maelstrom's listed cooldown and temporary resistances improve with ultimate rank.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/kennen",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Dùng cấp R và hồi chiêu thật để chọn thời điểm giao tranh; không quy đổi thành spike theo phút.",
+        "ally": "Xác nhận R có sẵn thay vì chỉ dựa vào cấp của Kennen.",
+        "enemy": "Xem cấp và lần R gần nhất nếu có thông tin; không đoán chắc hồi chiêu."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-viego-healing",
+      "champion": "Viego",
+      "field": "durability",
+      "statement": "The Blade of the Ruined King ability's passive grants conditional healing from its follow-up double attack after ability damage.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/viego",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Duy trì điều kiện kỹ năng trúng rồi đòn theo sau nếu cần hồi; không coi đánh hụt vẫn hồi.",
+        "ally": "Tạo khoảng trống để Viego thực hiện đòn theo sau hợp lệ; không giả định hồi đủ để tái vào.",
+        "enemy": "Hạn chế nhịp đòn theo sau nếu an toàn; không suy ra lượng hồi từ một lần tung kỹ năng."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-viego-spectral",
+      "champion": "Viego",
+      "field": "crowdControl",
+      "statement": "Spectral Maw charges while slowing Viego, then dashes and stuns the first enemy hit, with stun duration tied to charge.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/viego",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Chọn góc W không bị mục tiêu khác che; cân nhắc thời gian charge và đường rút.",
+        "ally": "Nối sát thương theo mục tiêu thực sự trúng W, không coi mọi mục tiêu trên đường đều stun.",
+        "enemy": "Giữ vật cản hoặc đổi góc nếu phù hợp; không coi Viego charge là mục tiêu đã bị khóa."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-viego-mist",
+      "champion": "Viego",
+      "field": "macro",
+      "statement": "Harrowed Path spreads mist along terrain and grants camouflage, movement speed and attack speed inside its area.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/viego",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Dùng E chọn đường di chuyển quanh địa hình và góc đánh; không xem camouflage là không thể bị chọn.",
+        "ally": "Đọc vùng E để hỗ trợ góc vào; không giả định đã có tầm nhìn đối thủ hoặc Viego vẫn ở trong sương.",
+        "enemy": "Theo dõi vùng sương và giữ khoảng cách; không mặc định không thấy Viego nghĩa là an toàn."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-kayn-rhaast-heal",
+      "champion": "Kayn",
+      "field": "durability",
+      "statement": "Rhaast's Umbral Trespass grants an untargetability window and heals based on the target's maximum health when infestation ends.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/kayn",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Chỉ xét hồi phục R này khi đã xác nhận dạng Rhaast và mục tiêu hợp lệ; không giả định mọi dạng giống nhau.",
+        "ally": "Đợi Kayn ra khỏi R ở góc phù hợp; không coi untargetable là đã thoát toàn bộ nguy hiểm.",
+        "enemy": "Kiểm tra dạng và vị trí Kayn rời R; không áp dụng hồi phục Rhaast cho Shadow Assassin."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-kayn-rhaast-terrain",
+      "champion": "Kayn",
+      "field": "mobility",
+      "statement": "Rhaast's Shadow Step permits terrain traversal and can end early on immobilization or prolonged time outside terrain or champion combat.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/kayn",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Khi đã là Rhaast, chừa lối ra và tính điều kiện kết thúc E; không coi đi xuyên tường là dash hay miễn CC.",
+        "ally": "Phối hợp theo đường E khả dĩ, không giả định Kayn có thể xuyên địa hình mãi.",
+        "enemy": "Theo dõi lối ra; kiểm tra khóa đủ điều kiện thay vì áp dụng mọi quy tắc chặn dash."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-kayn-form-w",
+      "champion": "Kayn",
+      "field": "crowdControl",
+      "statement": "Rhaast's Blade's Reach knocks targets airborne and slows them; Shadow Assassin's described Blade's Reach slows without that knock-up.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/kayn",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Xác nhận dạng trước khi dùng W như setup hất tung; không coi W hai dạng giống nhau.",
+        "ally": "Chỉ nối combo cần airborne nếu dạng và W trúng đủ điều kiện.",
+        "enemy": "Đọc dạng Kayn để phân biệt slow với hất tung; không suy ra dạng từ build dự kiến."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-kayn-rhaast-mana",
+      "champion": "Kayn",
+      "field": "resource",
+      "statement": "Rhaast's Shadow Step and Umbral Trespass each consume mana, with the listed ultimate cost higher than Shadow Step.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/kayn",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Giữ mana cho E/R nếu nhiệm vụ cần vào và rút; không coi biến dạng loại bỏ chi phí.",
+        "ally": "Kiểm tra dạng và mana thật trước khi gọi Kayn nối E rồi R.",
+        "enemy": "Bào tài nguyên nếu hợp lý nhưng không suy ra R không dùng được chỉ vì đã thấy E."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-khazix-spike-heal",
+      "champion": "Kha'Zix",
+      "field": "durability",
+      "statement": "Void Spike heals Kha'Zix only when he is within its explosion.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/khazix",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Chọn vị trí W nếu cần hồi; không coi bắn tầm xa tự hồi máu.",
+        "ally": "Không giả định Kha đã hồi từ W nếu đứng ngoài vùng nổ.",
+        "enemy": "Kiểm tra vị trí Kha so với vụ nổ trước khi tính hồi phục."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-khazix-evolved-w",
+      "champion": "Kha'Zix",
+      "field": "crowdControl",
+      "statement": "Evolved Spike Racks adds projectiles and applies reveal and slow to enemies hit.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/khazix",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Chỉ dùng logic W tiến hóa khi đã xác nhận tiến hóa; slow không phải root.",
+        "ally": "Nối kỹ năng khi W tiến hóa thực sự trúng và mục tiêu còn trong tầm.",
+        "enemy": "Đọc tiến hóa và tránh góc nhiều gai; không coi W thường có toàn bộ hiệu ứng tiến hóa."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-khazix-evolutions",
+      "champion": "Kha'Zix",
+      "field": "powerCurve",
+      "statement": "Each rank of Void Assault enables one ability evolution, changing the applicable ability's properties.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/khazix",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Chọn kế hoạch theo tiến hóa thực tế, không giả định đã tiến hóa Q/W/E cùng lúc.",
+        "ally": "Phối hợp theo kỹ năng đã tiến hóa; không gọi Kha reset nhảy chỉ vì có R.",
+        "enemy": "Xác định tiến hóa nếu có thông tin, tránh suy ra công cụ chưa mở khóa."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-khazix-q-refund",
+      "champion": "Kha'Zix",
+      "field": "resource",
+      "statement": "Evolved Reaper Claws refunds part of Taste Their Fear's cooldown against isolated targets.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/khazix",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Chỉ tính giảm hồi Q khi đã tiến hóa và mục tiêu thực sự cô lập; không mặc định đủ điều kiện.",
+        "ally": "Giữ góc bắt lẻ nếu hợp lý; không giả định Kha có Q tiếp theo khi mục tiêu đã hội quân.",
+        "enemy": "Đánh giá cô lập và tiến hóa riêng; không mặc định Q hồi nhanh với mọi mục tiêu."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-graves-true-grit",
+      "champion": "Graves",
+      "field": "durability",
+      "statement": "Quickdraw grants temporary stacking armor, with extra stacks when dashing toward an enemy champion and conditional refreshes.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/graves",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Giữ stack giáp theo nhịp E và gây sát thương phù hợp; không coi giáp tăng là kháng phép.",
+        "ally": "Tính Graves có giáp thực tế trước khi để anh ta chịu tuyến trước; không coi stack là cố định.",
+        "enemy": "Đọc stack giáp và loại sát thương; không coi sát thương phép hoặc chuẩn bị giảm trực tiếp bởi giáp."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-graves-recoil",
+      "champion": "Graves",
+      "field": "mobility",
+      "statement": "Collateral Damage produces recoil displacement of Graves after firing its projectile.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/graves",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Chừa góc lùi khi dùng R; không coi recoil là dash tự chọn mọi hướng hay xác nhận thoát CC.",
+        "ally": "Đọc vị trí sau recoil trước khi nối kỹ năng; không mặc định Graves đứng nguyên.",
+        "enemy": "Theo dõi hướng bắn và điểm lùi; không đánh đồng recoil với dash của E."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-graves-smoke-slow",
+      "champion": "Graves",
+      "field": "crowdControl",
+      "statement": "Smoke Screen applies a short slow on initial impact and restricts vision from within the persistent smoke.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/graves",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Canh W để hạn chế tầm nhìn và nhịp di chuyển, không coi là stun hoặc áp chế.",
+        "ally": "Nối theo góc W thực tế; không giả định mọi địch trong sương bị khóa di chuyển.",
+        "enemy": "Ra khỏi vùng sương nếu an toàn; phân biệt mất tầm nhìn với không thể dùng kỹ năng."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-graves-terrain-q",
+      "champion": "Graves",
+      "field": "macro",
+      "statement": "End of the Line detonates sooner when its projectile strikes terrain.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/graves",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Chọn góc Q quanh tường khi clear hoặc tranh đường hẹp; không giả định địa hình luôn đủ gần.",
+        "ally": "Tận dụng góc hẹp nếu Q có đường va thật; không ép giao tranh chỉ vì có tường.",
+        "enemy": "Tránh góc sát địa hình nếu Graves có Q phù hợp; không coi mọi Q nổ ngay."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-lee-safeguard",
+      "champion": "Lee Sin",
+      "field": "durability",
+      "statement": "Safeguard shields Lee Sin if an enemy is near the destination; Iron Will grants temporary empowered attacks with omnivamp.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/lee-sin",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Chọn điểm W theo điều kiện khiên và nhịp đánh tiếp theo; không mặc định mọi W thoát đều có khiên.",
+        "ally": "Không giao Lee chịu sát thương dựa vào khiên chưa kích; chờ điểm đáp và mục tiêu phù hợp.",
+        "enemy": "Phân biệt W đổi vị trí với khiên có điều kiện; không mặc định Lee có hồi phục nếu không đánh."
+      }
+    },
+    {
+      "id": "review-73g-depth-f-lee-dragons-rage",
+      "champion": "Lee Sin",
+      "field": "crowdControl",
+      "statement": "Dragon's Rage knocks its target back; enemies struck by the displaced target are knocked airborne.",
+      "level": "E3",
+      "reviewedOn": "2026-11-30",
+      "patchScope": "7.3g",
+      "origin": "v1c Champion Intelligence depth batch F; scoped description review",
+      "source": {
+        "url": "https://www.wildriftfire.com/guide/lee-sin",
+        "kind": "secondary-provider",
+        "access": "Patch 7.3g-labelled guide; named ability description inspected 2026-11-30"
+      },
+      "reviewMethod": "Qualitative paraphrase of current provider ability description; no client execution or numerical combat certification",
+      "reviewer": "ChatGPT automated source review",
+      "limitations": "Only the named mechanic reviewed; actual resource, item, position, cooldown and combat outcome unknown. No whole-field promotion or ranking effect.",
+      "decisionAdvice": {
+        "own": "Chọn góc R theo đường đẩy và vị trí địch; không coi mọi mục tiêu quanh đích đều bị hất.",
+        "ally": "Nối kỹ năng theo đường va thật; không mặc định R hất tung toàn đội.",
+        "enemy": "Tránh đứng thẳng hàng sau mục tiêu có nguy cơ bị đá; kiểm tra vị trí Lee và hướng đẩy."
+      }
     }
   ]
 }

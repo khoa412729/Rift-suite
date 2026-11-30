@@ -4370,6 +4370,48 @@
           "review-73g-teemo-field-damage"
         ],
         "text": "Kog'Maw phải cân lợi thế đánh frontline với cơ chế phản hoặc từ chối đòn của {enemy}. Kiểm tra trạng thái cụ thể, ưu tiên mục tiêu an toàn hoặc chờ cửa sổ; không xóa counter chỉ vì địch nhiều máu."
+      },
+      {
+        "id": "1c-context-specialist-yi-wither",
+        "own": "review-73g-depth-f-yi-highlander",
+        "enemy": [
+          "review-73g-depth-f-nasus-wither"
+        ],
+        "text": "Yi có miễn slow di chuyển trong Highlander trước {enemy}, nhưng Wither còn tác động tốc đánh. Chưa xác minh chính xác cách xử lý thành phần giảm tốc đánh khi R đang bật; không coi miễn slow là miễn toàn bộ W."
+      },
+      {
+        "id": "1c-context-specialist-yi-hit-cycle",
+        "own": "review-73g-depth-f-yi-alpha-cooldown",
+        "enemy": [
+          "review-73g-jax-delivery",
+          "review-73g-shen-delivery",
+          "review-73g-nilah-field-durability",
+          "review-73g-teemo-field-damage",
+          "review-73g-rammus-field-durability"
+        ],
+        "text": "Yi cần nhịp đòn đủ điều kiện và takedown cho hồi chiêu. Trước {enemy}, kiểm tra đòn bị né/chặn/mù hoặc phản sát thương; không suy ra hoàn Q, tiêu đòn hay hồi chiêu chính xác nếu đòn bị từ chối."
+      },
+      {
+        "id": "1c-context-specialist-renekton-shield",
+        "own": "review-73g-depth-f-renekton-ruthless",
+        "enemy": [
+          "review-73g-sett-survival",
+          "review-73g-blitzcrank-field-durability",
+          "review-73g-depth-camille-adaptive",
+          "review-73g-hwei-field-durability"
+        ],
+        "text": "Renekton có lựa chọn W cường hóa để xử lý khiên từ {enemy} nếu Fury, đòn trúng và khiên đủ điều kiện. Không mặc định W thường xóa khiên, W bỏ qua miễn sát thương hay mọi khiên được tạo cùng lúc."
+      },
+      {
+        "id": "1c-context-specialist-graves-armor",
+        "own": "review-73g-depth-f-graves-true-grit",
+        "enemy": [
+          "review-73g-master-yi-delivery",
+          "review-73g-vayne-field-damage",
+          "review-73g-fiora-field-damage",
+          "review-73g-sett-survival"
+        ],
+        "text": "Giáp tích từ Quickdraw giúp Graves trước nguồn vật lý phù hợp, không trực tiếp giảm sát thương chuẩn của {enemy}. Không coi đủ stack hoặc mọi thành phần sát thương của đối thủ đều là chuẩn."
       }
     ]
   }
