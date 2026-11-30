@@ -1,7 +1,7 @@
 """Scenario-level combat adapter. Explicit assumptions; not a live-game oracle."""
 from copy import deepcopy
 from dataclasses import dataclass, field, fields
-from math import ceil, isfinite
+from math import ceil, isfinite, prod
 from functools import wraps
 from .mechanics import YiState, UnsupportedMechanic, nonnegative, r_attack_speed_bonus
 
@@ -43,6 +43,28 @@ def effective_resistance(base, percent, flat):
     # Penetration cannot push nonnegative resistance below zero in this policy.
     return max(0,base*(1-percent)-flat) if base >= 0 else base
 
+def stack_modifiers(*mods):
+    if any(not isinstance(m,Modifiers) for m in mods):
+        raise ValueError("modifier type")
+    return Modifiers(armor_pen_pct=1-prod(1-m.armor_pen_pct for m in mods),
+                     armor_pen_flat=sum(m.armor_pen_flat for m in mods),
+                     magic_pen_pct=1-prod(1-m.magic_pen_pct for m in mods),
+                     magic_pen_flat=sum(m.magic_pen_flat for m in mods),
+                     physical_multiplier=prod(m.physical_multiplier for m in mods),
+                     magic_multiplier=prod(m.magic_multiplier for m in mods),
+                     true_multiplier=prod(m.true_multiplier for m in mods))
+
+@dataclass
+class TimedShield:
+    name: str
+    amount: float
+    expires: int
+    kind: str = "all"
+    def __post_init__(self):
+        nonnegative(self.amount,"shield")
+        if not isinstance(self.name,str) or not self.name or self.kind not in ("physical","magic","all") or type(self.expires) is not int or self.expires<0:
+            raise ValueError("shield configuration")
+
 @dataclass
 class Target:
     max_hp: float
@@ -51,6 +73,7 @@ class Target:
     hp: float | None = None
     shield: float = 0
     heal_multiplier: float = 1
+    timed_shields: list = field(default_factory=list,init=False)
     def __post_init__(self):
         nonnegative(self.max_hp,"max_hp")
         if self.max_hp == 0:
@@ -65,23 +88,47 @@ class Target:
         nonnegative(self.shield,"shield")
         nonnegative(self.heal_multiplier,"heal_multiplier")
 
-    def receive(self, packet, modifiers=None):
+    def receive(self, packet, modifiers=None, *, now=0):
         if not isinstance(packet,Damage) or (modifiers is not None and not isinstance(modifiers,Modifiers)):
             raise ValueError("damage packet or modifiers")
         m = modifiers if modifiers is not None else Modifiers()
         armor = effective_resistance(self.armor,m.armor_pen_pct,m.armor_pen_flat)
         mr = effective_resistance(self.mr,m.magic_pen_pct,m.magic_pen_flat)
-        mitigated = (packet.physical*m.physical_multiplier*resistance_multiplier(armor)
-                     + packet.magic*m.magic_multiplier*resistance_multiplier(mr)
-                     + packet.true*m.true_multiplier)
+        amounts={"physical":packet.physical*m.physical_multiplier*resistance_multiplier(armor),
+                 "magic":packet.magic*m.magic_multiplier*resistance_multiplier(mr),
+                 "true":packet.true*m.true_multiplier}
+        mitigated=sum(amounts.values())
         nonnegative(mitigated,"mitigated damage")
-        absorbed = min(self.shield,mitigated) if self.hp > 0 else 0
-        self.shield -= absorbed
-        actual = min(self.hp,mitigated-absorbed)
-        self.hp -= actual
+        if type(now) is not int or now<0:
+            raise ValueError("time")
+        pools=deepcopy([s for s in self.timed_shields if s.expires>now and s.amount>0])
+        pools.sort(key=lambda s:(s.kind=="all",s.expires,s.name))
+        hp,shield=self.hp,self.shield
+        absorbed=0
+        actual_by_type={}
+        for kind,value in amounts.items():
+            if hp>0:
+                for pool in pools:
+                    if pool.kind in (kind,"all"):
+                        take=min(pool.amount,value)
+                        pool.amount-=take
+                        value-=take
+                        absorbed+=take
+                take=min(shield,value)
+                shield-=take
+                value-=take
+                absorbed+=take
+            actual_by_type[kind]=min(hp,value)
+            hp-=actual_by_type[kind]
+        pools=[s for s in pools if s.amount>0]
+        remaining_shield=shield+sum(s.amount for s in pools)
+        nonnegative(remaining_shield,"remaining shield")
+        actual=sum(actual_by_type.values())
+        self.hp,self.shield,self.timed_shields=hp,shield,pools
         return {"mitigated":mitigated,"actual":actual,"absorbed":absorbed,
-                "overkill":mitigated-absorbed-actual,"remaining_hp":self.hp,
-                "remaining_shield":self.shield,"effective_armor":armor,"effective_mr":mr}
+                "actual_by_type":actual_by_type,"overkill":max(0,mitigated-absorbed-actual),
+                "remaining_hp":hp,"remaining_shield":remaining_shield,
+                "effective_armor":armor,"effective_mr":mr}
 
     def heal(self, amount):
         nonnegative(amount,"heal amount")
@@ -111,8 +158,10 @@ class Policy:
     takedown_remaining_reduction: float | None = None
     w_attack_reset: bool = False
     documented_yi: bool = False
+    lifesteal: float = 0
+    omnivamp: float = 0
     def __post_init__(self):
-        for k in ("attack_speed","attack_speed_ratio","attack_speed_cap","crit_multiplier","haste"):
+        for k in ("attack_speed","attack_speed_ratio","attack_speed_cap","crit_multiplier","haste","lifesteal","omnivamp"):
             nonnegative(getattr(self,k),k)
         if self.attack_speed <= 0 or self.attack_speed_cap <= 0 or self.crit_multiplier < 1:
             raise ValueError("invalid attack speed or crit policy")
@@ -199,10 +248,17 @@ class Combat:
         if self.targets[target].hp <= 0:
             self.trace.append({"time_ms":time,"kind":"damage_skipped","target":target,"source":source,"reason":"defeated"})
             return
-        result=self.targets[target].receive(packet,self.outgoing)
+        result=self.targets[target].receive(packet,self.outgoing,now=time)
         self.trace.append({"time_ms":time,"kind":"damage","target":target,"source":source,
                            "physical":packet.physical,"magic":packet.magic,"true":packet.true,
                            **result,"status":"scenario_model"})
+        if self.self_target is not None and self.self_target.hp>0:
+            heal=result["actual"]*self.policy.omnivamp
+            if source in ("AA","P"):
+                heal+=result["actual_by_type"]["physical"]*self.policy.lifesteal
+            if heal:
+                healed=self.self_target.heal(heal)
+                self.trace.append({"time_ms":time,"kind":"heal","source":"scenario_vamp",**healed,"status":"scenario_model"})
 
     def _drain(self, crit_primary=False, crit_secondary=False):
         for event in self.yi.events[self._cursor:]:
@@ -262,7 +318,7 @@ class Combat:
                 reduction=self.yi.w_reduction(damage_kind=kind,origin=origin,documented=self.policy.documented_yi) if amount else 0
                 values[kind]=amount*(1-reduction)
             packet=Damage(**values)
-        result=self.self_target.receive(packet,modifiers)
+        result=self.self_target.receive(packet,modifiers,now=self.yi.now)
         self.trace.append({"time_ms":self.yi.now,"kind":"incoming",**result,"status":"scenario_model"})
         if self.self_target.hp == 0:
             self.yi.interrupt_w()
@@ -277,6 +333,20 @@ class Combat:
     def advance(self,time_ms):
         self.yi.advance(time_ms)
         self._drain()
+        for t in [*self.targets.values(),self.self_target]:
+            if t is not None:
+                t.timed_shields[:]=[s for s in t.timed_shields if s.expires>time_ms]
+
+    @atomic
+    def grant_timed_shield(self,target,name,amount,duration,kind="all"):
+        t=self.self_target if target is None else self._target(target)
+        if t is None or t.hp<=0 or type(duration) is not int or duration<=0:
+            raise ValueError("recipient or duration")
+        if any(s.name==name for s in t.timed_shields):
+            raise ValueError("duplicate active shield")
+        s=TimedShield(name,amount,self.yi.now+duration,kind)
+        nonnegative(t.shield+sum(x.amount for x in t.timed_shields)+amount,"shield total")
+        t.timed_shields.append(s)
 
     def effective_attack_speed(self):
         bonus = r_attack_speed_bonus(self.yi.r_rank) * self.policy.attack_speed_ratio if self.yi.r_active else 0

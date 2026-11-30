@@ -95,9 +95,10 @@
     {
       "id": "D11",
       "type": "software",
-      "status": "open",
+      "status": "partial",
       "description": "Shield expiry/typed priority, stacking modifiers and lifesteal not implemented",
-      "evidence": "docs/M1_DEFENSE.md"
+      "evidence": "docs/M1_DEFENSE.md",
+      "resolution": "Typed timed shields, deterministic composition and physical/omnivamp attribution implemented under explicit scenario policy; game-specific shield/vamp/stacking order remains to reconcile."
     },
     {
       "id": "D12",
