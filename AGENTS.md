@@ -1,6 +1,6 @@
 # Rift Laboratory — development contract
 
-- Scope: Laboratory only. Do not modify Rift Strategist or Rift Strategy.
+- Root-level product paths are Laboratory. For `rift-core/` and `strategy/`, follow the respective module's `AGENTS.md`; cross-module changes require explicit scope and validation. Do not conflate Laboratory's pinned `core/` with the shared `rift-core/` module.
 - Current checkpoint: v1.1 Finalization Candidate, release BLOCKED. Read the Context Transfer Document and `quality/requirements.json`, `quality/debt.json`, `quality/sources.json`, `quality/pins.json` and `qa/quality/release_gate.json` before implementing changes.
 - Preserve Core R2 and Ranked 7.3g, and the Foundation baseline. Do not change pinned inputs without explicit authorization. Preserve engine behavior except for an explicitly scoped, tested change.
 - Work in milestone-sized changes; do not invent coverage, verification or functionality. Distinguish partial model, baseline, assumptions, conflicts and client-confirmed behavior.

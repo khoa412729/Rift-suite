@@ -1,0 +1,2474 @@
+{
+  "sha256": "2be78e51173e5d627d894066493b4e3ef575319879bfe0322746ade0d8195b33",
+  "batches": [
+    {
+      "seed": 17,
+      "checks": 9876,
+      "failures": [],
+      "counts": {
+        "front_no_engage_or_peel": 6,
+        "conditional_follow_opener": 9,
+        "conditional_win": 15
+      },
+      "samples": {
+        "front_no_engage_or_peel": [
+          {
+            "teams": [
+              [
+                "Kalista",
+                "Graves",
+                "Twisted Fate",
+                "Jhin",
+                "Sett"
+              ],
+              [
+                "Akali",
+                "Aatrox",
+                "Irelia",
+                "Senna",
+                "Thresh"
+              ]
+            ],
+            "side": "B",
+            "r": 4,
+            "n": "Sett",
+            "mission": "Space creator: giữ tuyến trước hoặc tạo áp lực vị trí; không mặc định là người mở giao tranh."
+          },
+          {
+            "teams": [
+              [
+                "Gwen",
+                "Twitch",
+                "Aurelion Sol",
+                "Sivir",
+                "Seraphine"
+              ],
+              [
+                "Yasuo",
+                "Dr. Mundo",
+                "Veigar",
+                "Varus",
+                "Senna"
+              ]
+            ],
+            "side": "R",
+            "r": 1,
+            "n": "Dr. Mundo",
+            "mission": "Space creator: giữ tuyến trước hoặc tạo áp lực vị trí; không mặc định là người mở giao tranh."
+          },
+          {
+            "teams": [
+              [
+                "Gnar",
+                "Hecarim",
+                "Taliyah",
+                "Yasuo",
+                "Swain"
+              ],
+              [
+                "Dr. Mundo",
+                "Brand",
+                "Zoe",
+                "Vayne",
+                "Vel'Koz"
+              ]
+            ],
+            "side": "R",
+            "r": 0,
+            "n": "Dr. Mundo",
+            "mission": "Space creator: giữ tuyến trước hoặc tạo áp lực vị trí; không mặc định là người mở giao tranh."
+          },
+          {
+            "teams": [
+              [
+                "Renekton",
+                "Talon",
+                "Brand",
+                "Yasuo",
+                "Sett"
+              ],
+              [
+                "Jarvan IV",
+                "Poppy",
+                "Taliyah",
+                "Twitch",
+                "Janna"
+              ]
+            ],
+            "side": "B",
+            "r": 4,
+            "n": "Sett",
+            "mission": "Space creator: giữ tuyến trước hoặc tạo áp lực vị trí; không mặc định là người mở giao tranh."
+          }
+        ],
+        "conditional_follow_opener": [
+          {
+            "teams": [
+              [
+                "Camille",
+                "Lillia",
+                "Fizz",
+                "Sivir",
+                "Thresh"
+              ],
+              [
+                "Tryndamere",
+                "Poppy",
+                "Vex",
+                "Smolder",
+                "Seraphine"
+              ]
+            ],
+            "side": "B",
+            "r": 0,
+            "n": "Camille",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish. Sau khi mở, giữ khoảng trống cho Sivir."
+          },
+          {
+            "teams": [
+              [
+                "Aatrox",
+                "Kha'Zix",
+                "Irelia",
+                "Nilah",
+                "Heimerdinger"
+              ],
+              [
+                "Wukong",
+                "Nidalee",
+                "Viktor",
+                "Miss Fortune",
+                "Pantheon"
+              ]
+            ],
+            "side": "R",
+            "r": 0,
+            "n": "Wukong",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish. Sau khi mở, giữ khoảng trống cho Viktor."
+          },
+          {
+            "teams": [
+              [
+                "",
+                "",
+                "",
+                "Nilah",
+                ""
+              ],
+              [
+                "Wukong",
+                "Nidalee",
+                "Viktor",
+                "",
+                ""
+              ]
+            ],
+            "side": "R",
+            "r": 0,
+            "n": "Wukong",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish. Sau khi mở, giữ khoảng trống cho Viktor."
+          },
+          {
+            "teams": [
+              [
+                "Gnar",
+                "Hecarim",
+                "Taliyah",
+                "Yasuo",
+                "Swain"
+              ],
+              [
+                "Dr. Mundo",
+                "Brand",
+                "Zoe",
+                "Vayne",
+                "Vel'Koz"
+              ]
+            ],
+            "side": "B",
+            "r": 0,
+            "n": "Gnar",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish. Sau khi mở, giữ khoảng trống cho Yasuo."
+          }
+        ],
+        "conditional_win": [
+          {
+            "teams": [
+              [
+                "Aatrox",
+                "Kha'Zix",
+                "Irelia",
+                "Nilah",
+                "Heimerdinger"
+              ],
+              [
+                "Wukong",
+                "Nidalee",
+                "Viktor",
+                "Miss Fortune",
+                "Pantheon"
+              ]
+            ],
+            "side": "R",
+            "r": 0,
+            "n": "Wukong",
+            "style": "Wombo combo"
+          },
+          {
+            "teams": [
+              [
+                "Aatrox",
+                "Kha'Zix",
+                "Irelia",
+                "Nilah",
+                "Heimerdinger"
+              ],
+              [
+                "Wukong",
+                "Nidalee",
+                "Viktor",
+                "Miss Fortune",
+                "Pantheon"
+              ]
+            ],
+            "side": "R",
+            "r": 1,
+            "n": "Nidalee",
+            "style": "Wombo combo"
+          },
+          {
+            "teams": [
+              [
+                "Aatrox",
+                "Kha'Zix",
+                "Irelia",
+                "Nilah",
+                "Heimerdinger"
+              ],
+              [
+                "Wukong",
+                "Nidalee",
+                "Viktor",
+                "Miss Fortune",
+                "Pantheon"
+              ]
+            ],
+            "side": "R",
+            "r": 2,
+            "n": "Viktor",
+            "style": "Wombo combo"
+          },
+          {
+            "teams": [
+              [
+                "Aatrox",
+                "Kha'Zix",
+                "Irelia",
+                "Nilah",
+                "Heimerdinger"
+              ],
+              [
+                "Wukong",
+                "Nidalee",
+                "Viktor",
+                "Miss Fortune",
+                "Pantheon"
+              ]
+            ],
+            "side": "R",
+            "r": 3,
+            "n": "Miss Fortune",
+            "style": "Wombo combo"
+          }
+        ]
+      },
+      "full": 300,
+      "partial": 30,
+      "rankCases": 30,
+      "rowsTested": 1281,
+      "sdraft": 40,
+      "coverage": [
+        "Graves|0",
+        "Twitch|1",
+        "Kennen|2",
+        "Jinx|3",
+        "Seraphine|4",
+        "Jax|0",
+        "Rengar|1",
+        "Ezreal|2",
+        "Corki|3",
+        "Ornn|4",
+        "Cho'Gath|0",
+        "Amumu|1",
+        "Akshan|2",
+        "Smolder|3",
+        "Karma|4",
+        "Yone|0",
+        "Viego|1",
+        "Fizz|2",
+        "Vayne|3",
+        "Soraka|4",
+        "Poppy|0",
+        "Aatrox|1",
+        "Taliyah|2",
+        "Sivir|3",
+        "Pyke|4",
+        "Shen|0",
+        "Morgana|1",
+        "Annie|2",
+        "Kai'Sa|3",
+        "Thresh|4",
+        "K'Santé|0",
+        "Nocturne|1",
+        "Norra|2",
+        "Amumu|4",
+        "Nasus|0",
+        "Brand|1",
+        "Katarina|2",
+        "Kalista|3",
+        "Lulu|4",
+        "Wukong|0",
+        "Poppy|1",
+        "Nilah|3",
+        "Galio|4",
+        "Diana|1",
+        "Xayah|3",
+        "Ambessa|0",
+        "Kayn|1",
+        "Zyra|2",
+        "Akshan|3",
+        "Hwei|4",
+        "Jayce|0",
+        "Kha'Zix|1",
+        "Ziggs|2",
+        "Senna|3",
+        "Janna|4",
+        "Kalista|0",
+        "Graves|1",
+        "Twisted Fate|2",
+        "Jhin|3",
+        "Sett|4",
+        "Akali|0",
+        "Irelia|2",
+        "Kindred|1",
+        "Mel|2",
+        "Heimerdinger|0",
+        "Tristana|3",
+        "Gragas|4",
+        "Sion|0",
+        "Nilah|1",
+        "Pantheon|2",
+        "Kog'Maw|3",
+        "Skarner|1",
+        "Seraphine|2",
+        "Rumble|0",
+        "Tryndamere|1",
+        "Orianna|2",
+        "Smolder|0",
+        "Riven|1",
+        "Vex|2",
+        "Lucian|3",
+        "Maokai|0",
+        "Lissandra|2",
+        "Blitzcrank|4",
+        "Swain|0",
+        "Sylas|1",
+        "Heimerdinger|2",
+        "Varus|3",
+        "Sona|4",
+        "Master Yi|1",
+        "Zyra|4",
+        "Vladimir|0",
+        "Miss Fortune|3",
+        "Malphite|4",
+        "Camille|0",
+        "Lillia|1",
+        "Tryndamere|0",
+        "Shen|1",
+        "Zoe|2",
+        "Ezreal|3",
+        "Lux|4",
+        "Zed|1",
+        "Viktor|2",
+        "Yasuo|3",
+        "Gwen|0",
+        "Aurelion Sol|2",
+        "Yasuo|0",
+        "Dr. Mundo|1",
+        "Veigar|2",
+        "Senna|4",
+        "Aatrox|0",
+        "Heimerdinger|4",
+        "Nidalee|1",
+        "Pantheon|4",
+        "Gnar|0",
+        "Hecarim|1",
+        "Swain|4",
+        "Dr. Mundo|0",
+        "Vel'Koz|4",
+        "Renekton|0",
+        "Talon|1",
+        "Brand|2",
+        "Jarvan IV|0",
+        "Twitch|3",
+        "Darius|0",
+        "Morgana|4",
+        "Milio|4",
+        "Urgot|0",
+        "Yasuo|2",
+        "Zilean|4",
+        "Volibear|1",
+        "Fiora|0",
+        "Olaf|1",
+        "Sylas|2",
+        "Samira|3",
+        "Kennen|0",
+        "Gragas|1",
+        "Brand|4",
+        "Sylas|0",
+        "Rakan|4",
+        "Ryze|0",
+        "Warwick|1",
+        "Corki|2",
+        "Zed|2",
+        "Draven|3",
+        "Yone|1",
+        "Volibear|0",
+        "Xin Zhao|1",
+        "Wukong|1",
+        "Swain|2",
+        "Kayle|0",
+        "Yunara|3",
+        "Aurora|0",
+        "Nautilus|4",
+        "Ekko|2",
+        "Caitlyn|3",
+        "Bard|4",
+        "Gwen|1",
+        "Diana|2",
+        "Skarner|0",
+        "Ryze|2",
+        "Kayle|2",
+        "Shen|4",
+        "K'Santé|1",
+        "Warwick|0",
+        "Jarvan IV|1",
+        "Singed|0",
+        "Yone|2"
+      ],
+      "builds": {
+        "crit": 52,
+        "onhit": 33,
+        "apassassin": 15,
+        "enchanter": 20,
+        "duelist": 15,
+        "adassassin": 13,
+        "skilladc": 10,
+        "tanksp": 27,
+        "tank": 25,
+        "fighter": 37,
+        "control": 36,
+        "pyke": 2,
+        "mage": 17,
+        "apfighter": 11,
+        "magesp": 16,
+        "senna": 1
+      },
+      "ranks": {
+        "Shen": 7,
+        "Rammus": 2,
+        "Orianna": 3,
+        "Ezreal": 3,
+        "Braum": 5,
+        "Nautilus": 1,
+        "Galio": 3,
+        "Malphite": 1,
+        "Smolder": 3,
+        "Amumu": 2
+      },
+      "decisionMs": {
+        "n": 330,
+        "p50": 1.7000000000698492,
+        "p95": 6.5,
+        "max": 24.699999999953434
+      },
+      "rankMs": {
+        "n": 30,
+        "p50": 8.199999999953434,
+        "p95": 27.900000000023283,
+        "max": 54.09999999997672
+      },
+      "briefChars": {
+        "n": 330,
+        "p50": 3459,
+        "p95": 3984,
+        "max": 4383
+      }
+    },
+    {
+      "seed": 73,
+      "checks": 9880,
+      "failures": [],
+      "counts": {
+        "front_no_engage_or_peel": 4,
+        "conditional_win": 10,
+        "conditional_follow_opener": 4
+      },
+      "samples": {
+        "front_no_engage_or_peel": [
+          {
+            "teams": [
+              [
+                "K'Santé",
+                "Master Yi",
+                "Corki",
+                "Varus",
+                "Pyke"
+              ],
+              [
+                "Ryze",
+                "Cho'Gath",
+                "Ekko",
+                "Yasuo",
+                "Sona"
+              ]
+            ],
+            "side": "B",
+            "r": 0,
+            "n": "K'Santé",
+            "mission": "Space creator: giữ tuyến trước hoặc tạo áp lực vị trí; không mặc định là người mở giao tranh."
+          },
+          {
+            "teams": [
+              [
+                "Ryze",
+                "Viego",
+                "Aurelion Sol",
+                "Miss Fortune",
+                "Sett"
+              ],
+              [
+                "Heimerdinger",
+                "Fizz",
+                "Lissandra",
+                "Ezreal",
+                "Amumu"
+              ]
+            ],
+            "side": "B",
+            "r": 4,
+            "n": "Sett",
+            "mission": "Space creator: giữ tuyến trước hoặc tạo áp lực vị trí; không mặc định là người mở giao tranh."
+          },
+          {
+            "teams": [
+              [
+                "Yasuo",
+                "Fizz",
+                "Hwei",
+                "Senna",
+                "Sett"
+              ],
+              [
+                "Skarner",
+                "Lillia",
+                "Twisted Fate",
+                "Corki",
+                "Malphite"
+              ]
+            ],
+            "side": "B",
+            "r": 4,
+            "n": "Sett",
+            "mission": "Space creator: giữ tuyến trước hoặc tạo áp lực vị trí; không mặc định là người mở giao tranh."
+          },
+          {
+            "teams": [
+              [
+                "Irelia",
+                "Nocturne",
+                "Heimerdinger",
+                "Varus",
+                "Nautilus"
+              ],
+              [
+                "Cho'Gath",
+                "Twitch",
+                "Zoe",
+                "Zeri",
+                "Brand"
+              ]
+            ],
+            "side": "R",
+            "r": 0,
+            "n": "Cho'Gath",
+            "mission": "Space creator: giữ tuyến trước hoặc tạo áp lực vị trí; không mặc định là người mở giao tranh."
+          }
+        ],
+        "conditional_win": [
+          {
+            "teams": [
+              [
+                "Urgot",
+                "Fiddlesticks",
+                "Kennen",
+                "Seraphine",
+                "Nami"
+              ],
+              [
+                "Akali",
+                "Camille",
+                "Annie",
+                "Caitlyn",
+                "Soraka"
+              ]
+            ],
+            "side": "B",
+            "r": 0,
+            "n": "Urgot",
+            "style": "Wombo combo"
+          },
+          {
+            "teams": [
+              [
+                "Urgot",
+                "Fiddlesticks",
+                "Kennen",
+                "Seraphine",
+                "Nami"
+              ],
+              [
+                "Akali",
+                "Camille",
+                "Annie",
+                "Caitlyn",
+                "Soraka"
+              ]
+            ],
+            "side": "B",
+            "r": 1,
+            "n": "Fiddlesticks",
+            "style": "Wombo combo"
+          },
+          {
+            "teams": [
+              [
+                "Urgot",
+                "Fiddlesticks",
+                "Kennen",
+                "Seraphine",
+                "Nami"
+              ],
+              [
+                "Akali",
+                "Camille",
+                "Annie",
+                "Caitlyn",
+                "Soraka"
+              ]
+            ],
+            "side": "B",
+            "r": 2,
+            "n": "Kennen",
+            "style": "Wombo combo"
+          },
+          {
+            "teams": [
+              [
+                "Urgot",
+                "Fiddlesticks",
+                "Kennen",
+                "Seraphine",
+                "Nami"
+              ],
+              [
+                "Akali",
+                "Camille",
+                "Annie",
+                "Caitlyn",
+                "Soraka"
+              ]
+            ],
+            "side": "B",
+            "r": 3,
+            "n": "Seraphine",
+            "style": "Wombo combo"
+          }
+        ],
+        "conditional_follow_opener": [
+          {
+            "teams": [
+              [
+                "Urgot",
+                "Fiddlesticks",
+                "Kennen",
+                "Seraphine",
+                "Nami"
+              ],
+              [
+                "Akali",
+                "Camille",
+                "Annie",
+                "Caitlyn",
+                "Soraka"
+              ]
+            ],
+            "side": "R",
+            "r": 1,
+            "n": "Camille",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish. Sau khi mở, giữ khoảng trống cho Caitlyn."
+          },
+          {
+            "teams": [
+              [
+                "Dr. Mundo",
+                "Twitch",
+                "Yasuo",
+                "Sivir",
+                "Gragas"
+              ],
+              [
+                "Singed",
+                "Nocturne",
+                "Akali",
+                "Xayah",
+                "Hwei"
+              ]
+            ],
+            "side": "R",
+            "r": 1,
+            "n": "Nocturne",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish. Sau khi mở, giữ khoảng trống cho Xayah."
+          },
+          {
+            "teams": [
+              [
+                "Olaf",
+                "Vi",
+                "Sylas",
+                "Vayne",
+                "Rell"
+              ],
+              [
+                "Singed",
+                "Hecarim",
+                "Ryze",
+                "Seraphine",
+                "Brand"
+              ]
+            ],
+            "side": "R",
+            "r": 1,
+            "n": "Hecarim",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish. Sau khi mở, giữ khoảng trống cho Ryze."
+          },
+          {
+            "teams": [
+              [
+                "Olaf",
+                "Vi",
+                "",
+                "Vayne",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                "Seraphine",
+                "Brand"
+              ]
+            ],
+            "side": "B",
+            "r": 1,
+            "n": "Vi",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish. Sau khi mở, giữ khoảng trống cho Vayne."
+          }
+        ]
+      },
+      "full": 300,
+      "partial": 30,
+      "rankCases": 30,
+      "rowsTested": 1284,
+      "sdraft": 40,
+      "coverage": [
+        "Gwen|0",
+        "Warwick|1",
+        "Vel'Koz|2",
+        "Kalista|3",
+        "Amumu|4",
+        "Garen|0",
+        "Tryndamere|1",
+        "Lux|2",
+        "Sivir|3",
+        "Shen|4",
+        "Kennen|0",
+        "Dr. Mundo|1",
+        "Ahri|2",
+        "Samira|3",
+        "Rell|4",
+        "Ornn|0",
+        "Graves|1",
+        "Sylas|2",
+        "Corki|3",
+        "Sett|4",
+        "Poppy|1",
+        "Vladimir|2",
+        "Varus|3",
+        "Jarvan IV|4",
+        "Sion|0",
+        "Gragas|1",
+        "Zed|2",
+        "Twitch|3",
+        "Maokai|4",
+        "Caitlyn|3",
+        "Seraphine|4",
+        "Volibear|1",
+        "Ziggs|2",
+        "Smolder|3",
+        "K'Santé|0",
+        "Master Yi|1",
+        "Corki|2",
+        "Pyke|4",
+        "Ryze|0",
+        "Cho'Gath|1",
+        "Ekko|2",
+        "Yasuo|3",
+        "Sona|4",
+        "Viego|1",
+        "Aurelion Sol|2",
+        "Miss Fortune|3",
+        "Heimerdinger|0",
+        "Fizz|1",
+        "Lissandra|2",
+        "Ezreal|3",
+        "Maokai|0",
+        "Gragas|2",
+        "Ashe|3",
+        "Janna|4",
+        "Fiora|0",
+        "Morgana|1",
+        "Teemo|2",
+        "Draven|3",
+        "Yone|0",
+        "Evelynn|1",
+        "Senna|3",
+        "Galio|4",
+        "Tryndamere|0",
+        "Jax|1",
+        "Kayle|2",
+        "Jinx|3",
+        "Heimerdinger|4",
+        "Jayce|0",
+        "Milio|4",
+        "Malphite|0",
+        "Nidalee|1",
+        "Akali|2",
+        "Olaf|0",
+        "Kayn|1",
+        "Akshan|3",
+        "Morgana|4",
+        "Shen|0",
+        "Katarina|2",
+        "Jhin|3",
+        "Nautilus|4",
+        "Teemo|0",
+        "Lucian|3",
+        "Zyra|4",
+        "Nasus|0",
+        "Lillia|1",
+        "Ezreal|2",
+        "Zilean|4",
+        "Poppy|0",
+        "Riven|1",
+        "Viktor|2",
+        "Kai'Sa|3",
+        "Sett|0",
+        "Skarner|1",
+        "Irelia|2",
+        "Taliyah|2",
+        "Pantheon|4",
+        "Lee Sin|1",
+        "Hwei|4",
+        "Shyvana|1",
+        "Kennen|2",
+        "Ornn|4",
+        "Cho'Gath|0",
+        "Rammus|1",
+        "Vayne|3",
+        "Alistar|4",
+        "Urgot|0",
+        "Fiddlesticks|1",
+        "Seraphine|3",
+        "Nami|4",
+        "Akali|0",
+        "Camille|1",
+        "Annie|2",
+        "Soraka|4",
+        "Dr. Mundo|0",
+        "Twitch|1",
+        "Yasuo|2",
+        "Gragas|4",
+        "Singed|0",
+        "Nocturne|1",
+        "Xayah|3",
+        "Mel|2",
+        "Nilah|3",
+        "Rakan|4",
+        "Brand|1",
+        "Poppy|4",
+        "Yasuo|0",
+        "Hwei|2",
+        "Skarner|0",
+        "Twisted Fate|2",
+        "Malphite|4",
+        "Graves|0",
+        "Rengar|1",
+        "Nilah|1",
+        "Morgana|2",
+        "Talon|1",
+        "Syndra|2",
+        "Bard|4",
+        "Wukong|0",
+        "Jayce|2",
+        "Akshan|0",
+        "Heimerdinger|2",
+        "Renekton|0",
+        "Sylas|1",
+        "Karma|4",
+        "Kayle|0",
+        "Kindred|1",
+        "Pantheon|2",
+        "Irelia|0",
+        "Zoe|2",
+        "Zeri|3",
+        "Brand|4",
+        "Vladimir|0",
+        "Xin Zhao|1",
+        "Senna|4",
+        "Ekko|1",
+        "Hecarim|1",
+        "Yunara|3",
+        "Vi|1",
+        "Ryze|2",
+        "Orianna|2",
+        "Veigar|2",
+        "Lux|4",
+        "Yone|2",
+        "Jax|0",
+        "Akshan|2",
+        "Veigar|4"
+      ],
+      "builds": {
+        "apfighter": 17,
+        "fighter": 35,
+        "control": 35,
+        "onhit": 29,
+        "tanksp": 32,
+        "crit": 41,
+        "mage": 11,
+        "apassassin": 26,
+        "tank": 31,
+        "skilladc": 14,
+        "adassassin": 14,
+        "enchanter": 16,
+        "pyke": 5,
+        "duelist": 11,
+        "magesp": 12,
+        "senna": 1
+      },
+      "ranks": {
+        "Shen": 9,
+        "Rammus": 1,
+        "Orianna": 4,
+        "Ezreal": 3,
+        "Smolder": 2,
+        "Braum": 4,
+        "Seraphine": 1,
+        "Amumu": 1,
+        "Galio": 1,
+        "Ashe": 1,
+        "Teemo": 1,
+        "Skarner": 1,
+        "Gragas": 1
+      },
+      "decisionMs": {
+        "n": 330,
+        "p50": 1,
+        "p95": 2.699999999953434,
+        "max": 10.300000000046566
+      },
+      "rankMs": {
+        "n": 30,
+        "p50": 3.800000000046566,
+        "p95": 13.099999999976717,
+        "max": 25.29999999993015
+      },
+      "briefChars": {
+        "n": 330,
+        "p50": 3480,
+        "p95": 4001,
+        "max": 4337
+      }
+    },
+    {
+      "seed": 110,
+      "checks": 9918,
+      "failures": [],
+      "counts": {
+        "conditional_follow_opener": 8,
+        "mana_on_manaless": 1,
+        "front_no_engage_or_peel": 2,
+        "conditional_win": 10
+      },
+      "samples": {
+        "conditional_follow_opener": [
+          {
+            "teams": [
+              [
+                "Malphite",
+                "Xin Zhao",
+                "Diana",
+                "Samira",
+                "Lux"
+              ],
+              [
+                "Nasus",
+                "Nocturne",
+                "Karma",
+                "Nilah",
+                "Shen"
+              ]
+            ],
+            "side": "R",
+            "r": 1,
+            "n": "Nocturne",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish. Sau khi mở, giữ khoảng trống cho Nilah."
+          },
+          {
+            "teams": [
+              [
+                "Ryze",
+                "Kha'Zix",
+                "Hwei",
+                "Varus",
+                "Maokai"
+              ],
+              [
+                "Gnar",
+                "Wukong",
+                "Ekko",
+                "Akshan",
+                "Janna"
+              ]
+            ],
+            "side": "R",
+            "r": 1,
+            "n": "Wukong",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish."
+          },
+          {
+            "teams": [
+              [
+                "Wukong",
+                "Gwen",
+                "Orianna",
+                "Jinx",
+                "Milio"
+              ],
+              [
+                "Irelia",
+                "Master Yi",
+                "Seraphine",
+                "Ashe",
+                "Hwei"
+              ]
+            ],
+            "side": "B",
+            "r": 0,
+            "n": "Wukong",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish. Sau khi mở, giữ khoảng trống cho Jinx."
+          },
+          {
+            "teams": [
+              [
+                "Teemo",
+                "Camille",
+                "Annie",
+                "Akshan",
+                "Yuumi"
+              ],
+              [
+                "Graves",
+                "Viego",
+                "Lissandra",
+                "Zeri",
+                "Vel'Koz"
+              ]
+            ],
+            "side": "B",
+            "r": 1,
+            "n": "Camille",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish. Sau khi mở, giữ khoảng trống cho Teemo."
+          }
+        ],
+        "mana_on_manaless": [
+          {
+            "teams": [
+              [
+                "Volibear",
+                "Xin Zhao",
+                "Lucian",
+                "Ashe",
+                "Gragas"
+              ],
+              [
+                "Shen",
+                "Kha'Zix",
+                "Vel'Koz",
+                "Samira",
+                "Amumu"
+              ]
+            ],
+            "side": "R",
+            "r": 0,
+            "n": "Shen",
+            "items": [
+              "Frozen Heart"
+            ],
+            "build": [
+              "Heartsteel",
+              "Sunfire Aegis",
+              "Unending Despair",
+              "Amaranth's Twinguard",
+              "Frozen Heart"
+            ]
+          }
+        ],
+        "front_no_engage_or_peel": [
+          {
+            "teams": [
+              [
+                "Maokai",
+                "Rengar",
+                "Lux",
+                "Smolder",
+                "Vel'Koz"
+              ],
+              [
+                "Kalista",
+                "Volibear",
+                "Syndra",
+                "Lucian",
+                "Brand"
+              ]
+            ],
+            "side": "R",
+            "r": 1,
+            "n": "Volibear",
+            "mission": "Space creator: giữ tuyến trước hoặc tạo áp lực vị trí; không mặc định là người mở giao tranh."
+          },
+          {
+            "teams": [
+              [
+                "Kayle",
+                "Kha'Zix",
+                "Galio",
+                "Tristana",
+                "Jarvan IV"
+              ],
+              [
+                "Singed",
+                "Lillia",
+                "Katarina",
+                "Xayah",
+                "Sett"
+              ]
+            ],
+            "side": "R",
+            "r": 4,
+            "n": "Sett",
+            "mission": "Space creator: giữ tuyến trước hoặc tạo áp lực vị trí; không mặc định là người mở giao tranh."
+          }
+        ],
+        "conditional_win": [
+          {
+            "teams": [
+              [
+                "Ryze",
+                "Kha'Zix",
+                "Hwei",
+                "Varus",
+                "Maokai"
+              ],
+              [
+                "Gnar",
+                "Wukong",
+                "Ekko",
+                "Akshan",
+                "Janna"
+              ]
+            ],
+            "side": "R",
+            "r": 0,
+            "n": "Gnar",
+            "style": "Wombo combo"
+          },
+          {
+            "teams": [
+              [
+                "Ryze",
+                "Kha'Zix",
+                "Hwei",
+                "Varus",
+                "Maokai"
+              ],
+              [
+                "Gnar",
+                "Wukong",
+                "Ekko",
+                "Akshan",
+                "Janna"
+              ]
+            ],
+            "side": "R",
+            "r": 1,
+            "n": "Wukong",
+            "style": "Wombo combo"
+          },
+          {
+            "teams": [
+              [
+                "Ryze",
+                "Kha'Zix",
+                "Hwei",
+                "Varus",
+                "Maokai"
+              ],
+              [
+                "Gnar",
+                "Wukong",
+                "Ekko",
+                "Akshan",
+                "Janna"
+              ]
+            ],
+            "side": "R",
+            "r": 2,
+            "n": "Ekko",
+            "style": "Wombo combo"
+          },
+          {
+            "teams": [
+              [
+                "Ryze",
+                "Kha'Zix",
+                "Hwei",
+                "Varus",
+                "Maokai"
+              ],
+              [
+                "Gnar",
+                "Wukong",
+                "Ekko",
+                "Akshan",
+                "Janna"
+              ]
+            ],
+            "side": "R",
+            "r": 3,
+            "n": "Akshan",
+            "style": "Wombo combo"
+          }
+        ]
+      },
+      "full": 300,
+      "partial": 30,
+      "rankCases": 30,
+      "rowsTested": 1295,
+      "sdraft": 40,
+      "coverage": [
+        "Heimerdinger|0",
+        "Gragas|1",
+        "Brand|2",
+        "Tristana|3",
+        "Seraphine|4",
+        "Urgot|0",
+        "Sylas|1",
+        "Kayle|2",
+        "Lucian|3",
+        "Vel'Koz|4",
+        "Garen|0",
+        "Evelynn|1",
+        "Yasuo|2",
+        "Ashe|3",
+        "Karma|4",
+        "Malphite|0",
+        "Aatrox|1",
+        "Ryze|2",
+        "Kalista|3",
+        "Soraka|4",
+        "Gwen|0",
+        "Skarner|1",
+        "Hwei|2",
+        "Yunara|3",
+        "Blitzcrank|4",
+        "Aatrox|0",
+        "Graves|1",
+        "Lucian|2",
+        "Xayah|3",
+        "Rell|4",
+        "Xin Zhao|1",
+        "Diana|2",
+        "Samira|3",
+        "Lux|4",
+        "Nasus|0",
+        "Nocturne|1",
+        "Karma|2",
+        "Nilah|3",
+        "Shen|4",
+        "Volibear|1",
+        "Kennen|2",
+        "Senna|3",
+        "Bard|4",
+        "Pantheon|0",
+        "Lee Sin|1",
+        "Ekko|2",
+        "Sivir|3",
+        "Thresh|4",
+        "Volibear|0",
+        "Gragas|4",
+        "Shen|0",
+        "Kha'Zix|1",
+        "Vel'Koz|2",
+        "Amumu|4",
+        "Olaf|0",
+        "Master Yi|1",
+        "Smolder|3",
+        "Maokai|4",
+        "K'Santé|1",
+        "Kog'Maw|3",
+        "Morgana|4",
+        "Vayne|0",
+        "Pantheon|2",
+        "Varus|3",
+        "Graves|0",
+        "Rammus|1",
+        "Heimerdinger|2",
+        "Draven|3",
+        "Hwei|4",
+        "Rengar|0",
+        "Jax|1",
+        "Yone|2",
+        "Vladimir|0",
+        "Morgana|1",
+        "Viktor|2",
+        "Zeri|3",
+        "Yasuo|0",
+        "Nidalee|1",
+        "Vex|2",
+        "Swain|4",
+        "Irelia|0",
+        "Brand|1",
+        "Morgana|2",
+        "Corki|3",
+        "Darius|0",
+        "Vi|1",
+        "Swain|2",
+        "Kai'Sa|3",
+        "Akshan|2",
+        "Twitch|3",
+        "Leona|4",
+        "Maokai|0",
+        "Rengar|1",
+        "Lux|2",
+        "Kalista|0",
+        "Syndra|2",
+        "Brand|4",
+        "Skarner|0",
+        "Yone|1",
+        "Yasuo|3",
+        "Milio|4",
+        "Ryze|0",
+        "Gnar|0",
+        "Wukong|1",
+        "Akshan|3",
+        "Janna|4",
+        "Gwen|1",
+        "Mel|2",
+        "Veigar|4",
+        "Ambessa|0",
+        "Zyra|2",
+        "Warwick|1",
+        "Lissandra|2",
+        "Jinx|3",
+        "Singed|0",
+        "Nilah|1",
+        "Caitlyn|3",
+        "Nami|4",
+        "Wukong|0",
+        "Orianna|2",
+        "Seraphine|2",
+        "Pantheon|1",
+        "Norra|2",
+        "Heimerdinger|4",
+        "Kindred|1",
+        "Ahri|2",
+        "Akali|2",
+        "Pyke|4",
+        "Corki|2",
+        "Braum|4",
+        "Teemo|0",
+        "Camille|1",
+        "Annie|2",
+        "Yuumi|4",
+        "Viego|1",
+        "Kayle|0",
+        "Galio|2",
+        "Jarvan IV|4",
+        "Lillia|1",
+        "Katarina|2",
+        "Sett|4",
+        "Cho'Gath|1",
+        "Jayce|0",
+        "Rumble|0",
+        "Riven|0",
+        "Aurelion Sol|2",
+        "Zed|2",
+        "Ezreal|3",
+        "Ekko|1",
+        "Alistar|4",
+        "Sett|0",
+        "Ornn|4",
+        "Camille|0",
+        "Seraphine|3",
+        "Malphite|4",
+        "Tryndamere|0",
+        "Sona|4",
+        "Gragas|0",
+        "Maokai|1",
+        "Irelia|2",
+        "Teemo|2",
+        "Akshan|0",
+        "Shyvana|1"
+      ],
+      "builds": {
+        "control": 46,
+        "tank": 22,
+        "crit": 49,
+        "enchanter": 21,
+        "fighter": 46,
+        "apassassin": 11,
+        "apfighter": 13,
+        "magesp": 21,
+        "onhit": 34,
+        "tanksp": 23,
+        "adassassin": 13,
+        "duelist": 11,
+        "skilladc": 6,
+        "mage": 13,
+        "pyke": 1
+      },
+      "ranks": {
+        "Shen": 7,
+        "Galio": 4,
+        "Ezreal": 5,
+        "Braum": 4,
+        "Amumu": 2,
+        "Rammus": 1,
+        "Teemo": 1,
+        "Gragas": 1,
+        "Thresh": 1,
+        "Gwen": 1,
+        "Smolder": 1,
+        "Malphite": 1,
+        "Orianna": 1
+      },
+      "decisionMs": {
+        "n": 330,
+        "p50": 1,
+        "p95": 2.199999999953434,
+        "max": 7
+      },
+      "rankMs": {
+        "n": 30,
+        "p50": 3.700000000069849,
+        "p95": 13.900000000023283,
+        "max": 17.5
+      },
+      "briefChars": {
+        "n": 330,
+        "p50": 3543,
+        "p95": 4039,
+        "max": 4293
+      }
+    },
+    {
+      "seed": 2026,
+      "checks": 9879,
+      "failures": [],
+      "counts": {
+        "front_no_engage_or_peel": 3,
+        "conditional_win": 15,
+        "conditional_follow_opener": 9
+      },
+      "samples": {
+        "front_no_engage_or_peel": [
+          {
+            "teams": [
+              [
+                "Singed",
+                "Dr. Mundo",
+                "Aurora",
+                "Akshan",
+                "Senna"
+              ],
+              [
+                "Graves",
+                "Zyra",
+                "Kennen",
+                "Smolder",
+                "Yuumi"
+              ]
+            ],
+            "side": "B",
+            "r": 1,
+            "n": "Dr. Mundo",
+            "mission": "Space creator: giữ tuyến trước hoặc tạo áp lực vị trí; không mặc định là người mở giao tranh."
+          },
+          {
+            "teams": [
+              [
+                "",
+                "Cho'Gath",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            ],
+            "side": "B",
+            "r": 1,
+            "n": "Cho'Gath",
+            "mission": "Space creator: giữ tuyến trước hoặc tạo áp lực vị trí; không mặc định là người mở giao tranh."
+          },
+          {
+            "teams": [
+              [
+                "Jax",
+                "Volibear",
+                "Zoe",
+                "Miss Fortune",
+                "Pantheon"
+              ],
+              [
+                "Kennen",
+                "Master Yi",
+                "Norra",
+                "Draven",
+                "Amumu"
+              ]
+            ],
+            "side": "B",
+            "r": 1,
+            "n": "Volibear",
+            "mission": "Space creator: giữ tuyến trước hoặc tạo áp lực vị trí; không mặc định là người mở giao tranh."
+          }
+        ],
+        "conditional_win": [
+          {
+            "teams": [
+              [
+                "Rengar",
+                "Wukong",
+                "Morgana",
+                "Seraphine",
+                "Poppy"
+              ],
+              [
+                "Gwen",
+                "Darius",
+                "Lux",
+                "Senna",
+                "Thresh"
+              ]
+            ],
+            "side": "B",
+            "r": 0,
+            "n": "Rengar",
+            "style": "Wombo combo"
+          },
+          {
+            "teams": [
+              [
+                "Rengar",
+                "Wukong",
+                "Morgana",
+                "Seraphine",
+                "Poppy"
+              ],
+              [
+                "Gwen",
+                "Darius",
+                "Lux",
+                "Senna",
+                "Thresh"
+              ]
+            ],
+            "side": "B",
+            "r": 1,
+            "n": "Wukong",
+            "style": "Wombo combo"
+          },
+          {
+            "teams": [
+              [
+                "Rengar",
+                "Wukong",
+                "Morgana",
+                "Seraphine",
+                "Poppy"
+              ],
+              [
+                "Gwen",
+                "Darius",
+                "Lux",
+                "Senna",
+                "Thresh"
+              ]
+            ],
+            "side": "B",
+            "r": 2,
+            "n": "Morgana",
+            "style": "Wombo combo"
+          },
+          {
+            "teams": [
+              [
+                "Rengar",
+                "Wukong",
+                "Morgana",
+                "Seraphine",
+                "Poppy"
+              ],
+              [
+                "Gwen",
+                "Darius",
+                "Lux",
+                "Senna",
+                "Thresh"
+              ]
+            ],
+            "side": "B",
+            "r": 3,
+            "n": "Seraphine",
+            "style": "Wombo combo"
+          }
+        ],
+        "conditional_follow_opener": [
+          {
+            "teams": [
+              [
+                "Rengar",
+                "Wukong",
+                "Morgana",
+                "Seraphine",
+                "Poppy"
+              ],
+              [
+                "Gwen",
+                "Darius",
+                "Lux",
+                "Senna",
+                "Thresh"
+              ]
+            ],
+            "side": "B",
+            "r": 1,
+            "n": "Wukong",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish."
+          },
+          {
+            "teams": [
+              [
+                "Garen",
+                "Viego",
+                "Teemo",
+                "Kai'Sa",
+                "Braum"
+              ],
+              [
+                "Gnar",
+                "Aatrox",
+                "Lux",
+                "Senna",
+                "Sett"
+              ]
+            ],
+            "side": "R",
+            "r": 0,
+            "n": "Gnar",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish."
+          },
+          {
+            "teams": [
+              [
+                "Gnar",
+                "Nilah",
+                "Jayce",
+                "Lucian",
+                "Morgana"
+              ],
+              [
+                "Kennen",
+                "Sylas",
+                "Twisted Fate",
+                "Yasuo",
+                "Gragas"
+              ]
+            ],
+            "side": "B",
+            "r": 0,
+            "n": "Gnar",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish. Sau khi mở, giữ khoảng trống cho Lucian."
+          },
+          {
+            "teams": [
+              [
+                "Yasuo",
+                "Skarner",
+                "Karma",
+                "Caitlyn",
+                "Soraka"
+              ],
+              [
+                "Akshan",
+                "Hecarim",
+                "Taliyah",
+                "Varus",
+                "Sett"
+              ]
+            ],
+            "side": "R",
+            "r": 1,
+            "n": "Hecarim",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish. Sau khi mở, giữ khoảng trống cho Varus."
+          }
+        ]
+      },
+      "full": 300,
+      "partial": 30,
+      "rankCases": 30,
+      "rowsTested": 1282,
+      "sdraft": 40,
+      "coverage": [
+        "Akali|0",
+        "Amumu|1",
+        "Akshan|2",
+        "Smolder|3",
+        "Rakan|4",
+        "Nasus|0",
+        "Poppy|1",
+        "Twisted Fate|2",
+        "Ezreal|3",
+        "Zilean|4",
+        "Ryze|0",
+        "Evelynn|1",
+        "Ziggs|2",
+        "Yasuo|3",
+        "Nami|4",
+        "Ornn|0",
+        "Tryndamere|1",
+        "Lucian|2",
+        "Miss Fortune|3",
+        "Veigar|4",
+        "Singed|0",
+        "Dr. Mundo|1",
+        "Aurora|2",
+        "Akshan|3",
+        "Senna|4",
+        "Graves|0",
+        "Zyra|1",
+        "Kennen|2",
+        "Yuumi|4",
+        "Darius|0",
+        "Talon|1",
+        "Taliyah|2",
+        "Seraphine|3",
+        "Camille|0",
+        "Jax|1",
+        "Galio|2",
+        "Kog'Maw|3",
+        "Ornn|4",
+        "Shen|0",
+        "Yone|1",
+        "Syndra|2",
+        "Maokai|4",
+        "Skarner|0",
+        "Sylas|1",
+        "Fizz|2",
+        "Varus|3",
+        "Morgana|4",
+        "Rengar|0",
+        "Wukong|1",
+        "Morgana|2",
+        "Poppy|4",
+        "Gwen|0",
+        "Darius|1",
+        "Lux|2",
+        "Senna|3",
+        "Thresh|4",
+        "Poppy|0",
+        "Cho'Gath|1",
+        "Ekko|2",
+        "Samira|3",
+        "Alistar|4",
+        "Shen|1",
+        "Kai'Sa|3",
+        "Braum|4",
+        "Garen|0",
+        "Viego|1",
+        "Teemo|2",
+        "Gnar|0",
+        "Aatrox|1",
+        "Sett|4",
+        "Jarvan IV|0",
+        "Nunu & Willump|1",
+        "Karma|2",
+        "Twitch|3",
+        "Rammus|1",
+        "Irelia|2",
+        "Sivir|3",
+        "Nilah|1",
+        "Jayce|2",
+        "Lucian|3",
+        "Kennen|0",
+        "Gragas|4",
+        "Diana|1",
+        "Caitlyn|3",
+        "Zyra|4",
+        "Riven|1",
+        "Yasuo|0",
+        "Skarner|1",
+        "Soraka|4",
+        "Akshan|0",
+        "Hecarim|1",
+        "Tryndamere|0",
+        "Rengar|1",
+        "Corki|3",
+        "Janna|4",
+        "Olaf|0",
+        "Graves|1",
+        "Ahri|2",
+        "Jax|0",
+        "Volibear|1",
+        "Zoe|2",
+        "Pantheon|4",
+        "Master Yi|1",
+        "Norra|2",
+        "Draven|3",
+        "Amumu|4",
+        "Mordekaiser|0",
+        "Kha'Zix|1",
+        "Katarina|2",
+        "Jinx|3",
+        "Nautilus|0",
+        "Seraphine|4",
+        "Xin Zhao|1",
+        "Zed|2",
+        "Rell|4",
+        "Ryze|2",
+        "Warwick|0",
+        "Fiddlesticks|1",
+        "Brand|2",
+        "Gwen|1",
+        "Ashe|3",
+        "Fizz|1",
+        "Heimerdinger|2",
+        "Yunara|3",
+        "Smolder|0",
+        "Ekko|1",
+        "Sylas|0",
+        "Wukong|0",
+        "Nautilus|4",
+        "Kayle|0",
+        "Shyvana|1",
+        "Galio|4",
+        "Ezreal|2",
+        "Hwei|4",
+        "Aurelion Sol|2",
+        "Malphite|4",
+        "Jayce|0",
+        "Vex|2",
+        "Volibear|0",
+        "Hwei|2",
+        "Kalista|0",
+        "Swain|2",
+        "Milio|4",
+        "Vayne|0",
+        "Corki|2",
+        "Sona|4",
+        "Kindred|1",
+        "Mel|2",
+        "Vi|1",
+        "Veigar|2",
+        "Tristana|3",
+        "Swain|0",
+        "Gragas|2",
+        "Vladimir|0",
+        "Lissandra|2",
+        "Pyke|4",
+        "Yasuo|2",
+        "Gragas|1",
+        "Dr. Mundo|0",
+        "Vel'Koz|2",
+        "Zeri|3",
+        "Karma|4",
+        "K'Santé|0",
+        "Jhin|3"
+      ],
+      "builds": {
+        "apassassin": 24,
+        "tank": 32,
+        "onhit": 27,
+        "skilladc": 12,
+        "tanksp": 28,
+        "fighter": 28,
+        "mage": 18,
+        "enchanter": 23,
+        "control": 32,
+        "crit": 49,
+        "adassassin": 18,
+        "magesp": 11,
+        "senna": 2,
+        "duelist": 9,
+        "apfighter": 15,
+        "pyke": 2
+      },
+      "ranks": {
+        "Shen": 3,
+        "Amumu": 3,
+        "Galio": 2,
+        "Ezreal": 2,
+        "Karma": 1,
+        "Olaf": 1,
+        "Rammus": 2,
+        "Brand": 2,
+        "Smolder": 3,
+        "Braum": 4,
+        "Taliyah": 2,
+        "Malphite": 1,
+        "Teemo": 1,
+        "Morgana": 2,
+        "Ashe": 1
+      },
+      "decisionMs": {
+        "n": 330,
+        "p50": 1,
+        "p95": 2.299999999930151,
+        "max": 96.79999999993015
+      },
+      "rankMs": {
+        "n": 30,
+        "p50": 3.699999999953434,
+        "p95": 19.599999999976717,
+        "max": 55.90000000002328
+      },
+      "briefChars": {
+        "n": 330,
+        "p50": 3477,
+        "p95": 4006,
+        "max": 4502
+      }
+    },
+    {
+      "seed": 271828,
+      "checks": 9904,
+      "failures": [],
+      "counts": {
+        "conditional_follow_opener": 4,
+        "front_no_engage_or_peel": 2,
+        "conditional_win": 5
+      },
+      "samples": {
+        "conditional_follow_opener": [
+          {
+            "teams": [
+              [
+                "Aurora",
+                "Nocturne",
+                "Hwei",
+                "Kog'Maw",
+                "Shen"
+              ],
+              [
+                "Singed",
+                "Fizz",
+                "Zyra",
+                "Lucian",
+                "Nautilus"
+              ]
+            ],
+            "side": "B",
+            "r": 1,
+            "n": "Nocturne",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish. Sau khi mở, giữ khoảng trống cho Kog'Maw."
+          },
+          {
+            "teams": [
+              [
+                "Shen",
+                "Wukong",
+                "Katarina",
+                "Corki",
+                "Milio"
+              ],
+              [
+                "Graves",
+                "Brand",
+                "Aurora",
+                "Senna",
+                "Leona"
+              ]
+            ],
+            "side": "B",
+            "r": 1,
+            "n": "Wukong",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish. Sau khi mở, giữ khoảng trống cho Corki."
+          },
+          {
+            "teams": [
+              [
+                "Pantheon",
+                "Gragas",
+                "Aurora",
+                "Nilah",
+                "Vel'Koz"
+              ],
+              [
+                "Gnar",
+                "Shen",
+                "Veigar",
+                "Samira",
+                "Milio"
+              ]
+            ],
+            "side": "R",
+            "r": 0,
+            "n": "Gnar",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish."
+          },
+          {
+            "teams": [
+              [
+                "Kayle",
+                "Tryndamere",
+                "Kennen",
+                "Jinx",
+                "Maokai"
+              ],
+              [
+                "Gnar",
+                "Graves",
+                "Yasuo",
+                "Corki",
+                "Zyra"
+              ]
+            ],
+            "side": "R",
+            "r": 0,
+            "n": "Gnar",
+            "mission": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish.",
+            "fight": "Conditional engage: có thể mở nếu có góc, đủ chống chịu và đồng đội theo kịp; nếu không, nối CC hoặc đánh skirmish. Sau khi mở, giữ khoảng trống cho Corki."
+          }
+        ],
+        "front_no_engage_or_peel": [
+          {
+            "teams": [
+              [
+                "Irelia",
+                "Kindred",
+                "Mel",
+                "Varus",
+                "Sona"
+              ],
+              [
+                "Volibear",
+                "Riven",
+                "Veigar",
+                "Draven",
+                "Vel'Koz"
+              ]
+            ],
+            "side": "R",
+            "r": 0,
+            "n": "Volibear",
+            "mission": "Space creator: giữ tuyến trước hoặc tạo áp lực vị trí; không mặc định là người mở giao tranh."
+          },
+          {
+            "teams": [
+              [
+                "Jayce",
+                "Kayn",
+                "Vex",
+                "Twitch",
+                "Veigar"
+              ],
+              [
+                "Mordekaiser",
+                "Darius",
+                "Taliyah",
+                "Miss Fortune",
+                "Blitzcrank"
+              ]
+            ],
+            "side": "R",
+            "r": 4,
+            "n": "Blitzcrank",
+            "mission": "Space creator: giữ tuyến trước hoặc tạo áp lực vị trí; không mặc định là người mở giao tranh."
+          }
+        ],
+        "conditional_win": [
+          {
+            "teams": [
+              [
+                "Pantheon",
+                "Gragas",
+                "Aurora",
+                "Nilah",
+                "Vel'Koz"
+              ],
+              [
+                "Gnar",
+                "Shen",
+                "Veigar",
+                "Samira",
+                "Milio"
+              ]
+            ],
+            "side": "R",
+            "r": 0,
+            "n": "Gnar",
+            "style": "Wombo combo"
+          },
+          {
+            "teams": [
+              [
+                "Pantheon",
+                "Gragas",
+                "Aurora",
+                "Nilah",
+                "Vel'Koz"
+              ],
+              [
+                "Gnar",
+                "Shen",
+                "Veigar",
+                "Samira",
+                "Milio"
+              ]
+            ],
+            "side": "R",
+            "r": 1,
+            "n": "Shen",
+            "style": "Wombo combo"
+          },
+          {
+            "teams": [
+              [
+                "Pantheon",
+                "Gragas",
+                "Aurora",
+                "Nilah",
+                "Vel'Koz"
+              ],
+              [
+                "Gnar",
+                "Shen",
+                "Veigar",
+                "Samira",
+                "Milio"
+              ]
+            ],
+            "side": "R",
+            "r": 2,
+            "n": "Veigar",
+            "style": "Wombo combo"
+          },
+          {
+            "teams": [
+              [
+                "Pantheon",
+                "Gragas",
+                "Aurora",
+                "Nilah",
+                "Vel'Koz"
+              ],
+              [
+                "Gnar",
+                "Shen",
+                "Veigar",
+                "Samira",
+                "Milio"
+              ]
+            ],
+            "side": "R",
+            "r": 3,
+            "n": "Samira",
+            "style": "Wombo combo"
+          }
+        ]
+      },
+      "full": 300,
+      "partial": 30,
+      "rankCases": 30,
+      "rowsTested": 1292,
+      "sdraft": 40,
+      "coverage": [
+        "Poppy|0",
+        "Cho'Gath|1",
+        "Sylas|2",
+        "Twitch|3",
+        "Ornn|4",
+        "K'Santé|0",
+        "Graves|1",
+        "Seraphine|2",
+        "Nilah|3",
+        "Senna|4",
+        "Malphite|0",
+        "Nocturne|1",
+        "Akshan|2",
+        "Sivir|3",
+        "Janna|4",
+        "Yasuo|0",
+        "Jax|1",
+        "Ahri|2",
+        "Kai'Sa|3",
+        "Swain|4",
+        "Aurora|0",
+        "Hwei|2",
+        "Kog'Maw|3",
+        "Shen|4",
+        "Singed|0",
+        "Fizz|1",
+        "Zyra|2",
+        "Lucian|3",
+        "Nautilus|4",
+        "Shen|0",
+        "Wukong|1",
+        "Katarina|2",
+        "Corki|3",
+        "Milio|4",
+        "Graves|0",
+        "Brand|1",
+        "Aurora|2",
+        "Senna|3",
+        "Leona|4",
+        "Sett|0",
+        "Warwick|1",
+        "Yasuo|3",
+        "Karma|4",
+        "Sion|0",
+        "Shen|1",
+        "Lissandra|2",
+        "Nami|4",
+        "Olaf|0",
+        "Bard|4",
+        "Jarvan IV|1",
+        "Karma|2",
+        "Gragas|4",
+        "Irelia|0",
+        "Kindred|1",
+        "Mel|2",
+        "Varus|3",
+        "Sona|4",
+        "Volibear|0",
+        "Riven|1",
+        "Veigar|2",
+        "Draven|3",
+        "Vel'Koz|4",
+        "Aatrox|0",
+        "Kha'Zix|1",
+        "Pantheon|2",
+        "Vayne|3",
+        "Yuumi|4",
+        "Talon|1",
+        "Norra|2",
+        "Tristana|3",
+        "Shyvana|1",
+        "Aurelion Sol|2",
+        "Caitlyn|3",
+        "Tryndamere|0",
+        "Lee Sin|1",
+        "Kalista|3",
+        "Cho'Gath|0",
+        "Rammus|1",
+        "Zed|2",
+        "Ezreal|3",
+        "Seraphine|4",
+        "Nasus|0",
+        "Olaf|1",
+        "Corki|2",
+        "Zyra|4",
+        "Warwick|0",
+        "Lillia|1",
+        "Syndra|2",
+        "Malphite|4",
+        "Gwen|0",
+        "Evelynn|1",
+        "Jayce|2",
+        "Pantheon|0",
+        "Viego|1",
+        "Vex|2",
+        "Miss Fortune|3",
+        "Rumble|0",
+        "Ryze|2",
+        "Teemo|0",
+        "Soraka|4",
+        "Veigar|4",
+        "Maokai|0",
+        "Poppy|1",
+        "Jayce|0",
+        "Kayn|1",
+        "Mordekaiser|0",
+        "Darius|1",
+        "Taliyah|2",
+        "Blitzcrank|4",
+        "Akshan|0",
+        "Xin Zhao|1",
+        "Fiora|0",
+        "Vladimir|0",
+        "Dr. Mundo|1",
+        "Kassadin|2",
+        "Zilean|4",
+        "Nautilus|0",
+        "Annie|2",
+        "Akshan|3",
+        "Pantheon|1",
+        "Yunara|3",
+        "Dr. Mundo|0",
+        "Camille|1",
+        "Galio|2",
+        "Gragas|1",
+        "Gnar|0",
+        "Samira|3",
+        "Skarner|0",
+        "Kennen|0",
+        "Lucian|2",
+        "Smolder|3",
+        "Renekton|0",
+        "Twisted Fate|2",
+        "Xayah|3",
+        "Alistar|4",
+        "Riven|0",
+        "Sylas|1",
+        "Teemo|2",
+        "Amumu|4",
+        "Zoe|2",
+        "Ashe|3",
+        "Diana|2",
+        "Lux|4",
+        "Ambessa|0",
+        "Ekko|1",
+        "Morgana|2",
+        "Thresh|4",
+        "Smolder|0",
+        "Gragas|2",
+        "Maokai|4",
+        "Kalista|0",
+        "Orianna|2",
+        "Jhin|3",
+        "Rengar|0",
+        "Gwen|1",
+        "Morgana|1",
+        "Rakan|4",
+        "Kayle|0",
+        "Tryndamere|1",
+        "Kennen|2",
+        "Jinx|3",
+        "Yasuo|2",
+        "Heimerdinger|2",
+        "Lulu|4"
+      ],
+      "builds": {
+        "tank": 34,
+        "apassassin": 15,
+        "onhit": 26,
+        "tanksp": 27,
+        "crit": 48,
+        "control": 36,
+        "senna": 1,
+        "fighter": 38,
+        "enchanter": 23,
+        "duelist": 12,
+        "mage": 18,
+        "magesp": 15,
+        "skilladc": 14,
+        "adassassin": 12,
+        "apfighter": 11
+      },
+      "ranks": {
+        "Teemo": 2,
+        "Shen": 6,
+        "Viktor": 1,
+        "Ezreal": 2,
+        "Ornn": 1,
+        "Orianna": 3,
+        "Smolder": 3,
+        "Braum": 3,
+        "Amumu": 2,
+        "Gragas": 1,
+        "Galio": 2,
+        "Brand": 1,
+        "Skarner": 1,
+        "Poppy": 1,
+        "Ashe": 1
+      },
+      "decisionMs": {
+        "n": 330,
+        "p50": 1.3000000000465661,
+        "p95": 5.200000000069849,
+        "max": 58.09999999997672
+      },
+      "rankMs": {
+        "n": 30,
+        "p50": 5.400000000023283,
+        "p95": 22.899999999906868,
+        "max": 30.199999999953434
+      },
+      "briefChars": {
+        "n": 330,
+        "p50": 3485,
+        "p95": 4023,
+        "max": 4382
+      }
+    }
+  ],
+  "pageErrors": [],
+  "httpRequests": []
+}

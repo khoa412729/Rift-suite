@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "source_commit": "395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b",
+  "source_blobs": [
+    "d598bc6e42be09d8cea9180dc71e65e4395b72d9",
+    "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee"
+  ],
+  "method": "Read-only aggregate inspection of pinned R2 originals; no raw copy or verification of gameplay.",
+  "items": {
+    "total": 175,
+    "status": {
+      "reference": 168,
+      "partial": 7
+    },
+    "numeric_gold": 172,
+    "nonempty_stats_object": 175,
+    "nonempty_effect_string": 140,
+    "array_recipe": 117,
+    "source_present": 175
+  },
+  "runes": {
+    "total": 52,
+    "text_value": 52,
+    "structured_top_level_value": 0
+  },
+  "stats": {
+    "total": 144,
+    "non_null": {
+      "ad": 144,
+      "armor": 144,
+      "hp": 144,
+      "hpRegen": 144,
+      "mana": 120,
+      "manaRegen": 120,
+      "mr": 144,
+      "ms": 144
+    }
+  },
+  "abilities": {
+    "total": 715,
+    "scaling_status": {
+      "unknown": 653,
+      "partial": 62
+    },
+    "field_status": {
+      "cooldown": {
+        "unknown": 154,
+        "baseline": 549,
+        "reference": 12
+      },
+      "cost": {
+        "unknown": 228,
+        "baseline": 487
+      },
+      "range": {
+        "unknown": 712,
+        "baseline": 3
+      },
+      "cc": {
+        "unknown": 706,
+        "baseline": 9
+      },
+      "duration": {
+        "unknown": 697,
+        "baseline": 18
+      }
+    }
+  },
+  "limitations": [
+    "Nonempty object may contain null or unsupported subfields; not proof of usable stats.",
+    "Missing mana may be not applicable.",
+    "Recipe array may be empty; effect string excludes other types.",
+    "Raw rune values are text; nested mechanism sections may contain additional structured information.",
+    "No roster, item legality or source truth verification."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "reference_only",
+  "allowed": [
+    "source links and original factual research summaries within applicable conditions",
+    "aggregate read-only audit of already accessible project data",
+    "synthetic fixtures",
+    "owner-authorized internal read-in-place and adapter validation against already accessible private R2 originals; no additional redistribution"
+  ],
+  "not_authorized": [
+    "bulk ingestion",
+    "raw R2 copy",
+    "third-party protected text redistribution",
+    "automatic evidence promotion",
+    "canonical release"
+  ],
+  "per_field_required": [
+    "source_id",
+    "exact_locator",
+    "field",
+    "access_method",
+    "rights_basis",
+    "upstream_identity",
+    "scope",
+    "reviewer",
+    "review_date"
+  ],
+  "field_approvals": [],
+  "notes": "No field-specific bulk reuse authorization has been established. A source review is not a license. Owner permission no longer limits internal R2 work. Third-party bulk reuse and public redistribution remain distinct.",
+  "owner_authorization": "baseline/owner_authorization.json"
+}

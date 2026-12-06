@@ -1,6 +1,6 @@
 """Pure gate policy tests, no browser or fabricated production evidence."""
 import copy
-from quality_gate import registry,evaluate,verify_pins
+from quality_gate import registry,evaluate,verify_pins,include,P
 req,debt,suites,src=registry();verify_pins();checks=0
 def ck(v,n):
  global checks
@@ -10,4 +10,4 @@ allpass={s['id']:{'status':'PASS'} for s in suites};allpass.update(build={'statu
 ck(evaluate(req,debt,src,allpass)['status']=='BLOCKED','passing QA cannot waive unresolved criteria')
 x=copy.deepcopy(allpass);x['focused']['status']='FAIL';ck(evaluate(req,debt,src,x)['status']=='FAIL','test failure blocks release')
 x=copy.deepcopy(allpass);del x['completion'];ck(evaluate(req,debt,src,x)['status']=='BLOCKED','missing evidence never passes')
-r=[{**v,'max_status':'PASS'} for v in req];d=[{**v,'disposition':'CLOSED'} for v in debt];s={**src,'external_blockers':[]};ck(evaluate(r,d,s,allpass)['status']=='PASS','all criteria closed and tests pass');ck(evaluate(r,debt,s,allpass)['status']=='BLOCKED','open release-blocking debt');ck(evaluate(r,d,src,allpass)['status']=='BLOCKED','external blockers stay blocking');ck(evaluate(r,d,s,{})['status']=='BLOCKED','empty evidence never passes');print(f'{checks} policy assertions PASS')
+r=[{**v,'max_status':'PASS'} for v in req];d=[{**v,'disposition':'CLOSED'} for v in debt];s={**src,'external_blockers':[]};ck(evaluate(r,d,s,allpass)['status']=='PASS','all criteria closed and tests pass');ck(evaluate(r,debt,s,allpass)['status']=='BLOCKED','open release-blocking debt');ck(evaluate(r,d,src,allpass)['status']=='BLOCKED','external blockers stay blocking');ck(evaluate(r,d,s,{})['status']=='BLOCKED','empty evidence never passes');ck(not include(P/'rift-core/README.md'),'Core must not be bundled with Laboratory');ck(not include(P/'strategy/README.md'),'Strategy must not be bundled with Laboratory');ck(include(P/'README.md'),'Laboratory root remains packaged');print(f'{checks} policy assertions PASS')

@@ -1,0 +1,617 @@
+{
+  "version": 1,
+  "baseline": "Rift_Strategist_v1b_DQ.html",
+  "scope": "New editorial holdout fixed before execution; 18 cases across ranking, build, macro, partial information and mechanic exceptions. Both sides; rank at 0 and 30 meta weight. Not blind to source design, not human or empirical match validation. Failures retained; no weight changes during benchmark admission.",
+  "cases": [
+    {
+      "id": "H01",
+      "category": "specialist",
+      "type": "rank",
+      "role": 1,
+      "subject": "Rammus",
+      "comparison": "Vi",
+      "control": {
+        "allies": {},
+        "enemies": {
+          "1": "Evelynn",
+          "3": "Jhin"
+        }
+      },
+      "test": {
+        "allies": {},
+        "enemies": {
+          "1": "Master Yi",
+          "3": "Jinx"
+        }
+      },
+      "rationale": "Attack-dependent threats should increase Rammus relative value versus a generalist jungler; no universal counter claim.",
+      "criterion": "relative_gain"
+    },
+    {
+      "id": "H02",
+      "category": "specialist",
+      "type": "rank",
+      "role": 2,
+      "subject": "Galio",
+      "comparison": "Ahri",
+      "control": {
+        "allies": {},
+        "enemies": {
+          "0": "Garen",
+          "1": "Lee Sin"
+        }
+      },
+      "test": {
+        "allies": {},
+        "enemies": {
+          "0": "Gwen",
+          "1": "Evelynn"
+        }
+      },
+      "rationale": "An anti-magic specialist should gain relative draft value against more magic threats, without assuming actual damage shares.",
+      "criterion": "relative_gain"
+    },
+    {
+      "id": "H03",
+      "category": "synergy",
+      "type": "rank",
+      "role": 4,
+      "subject": "Nami",
+      "comparison": "Soraka",
+      "control": {
+        "allies": {
+          "3": "Jhin"
+        },
+        "enemies": {}
+      },
+      "test": {
+        "allies": {
+          "3": "Lucian"
+        },
+        "enemies": {}
+      },
+      "rationale": "Lucian-specific synergy should increase Nami's relative value compared with another healer.",
+      "criterion": "relative_gain"
+    },
+    {
+      "id": "H04",
+      "category": "peel-dive",
+      "type": "rank",
+      "role": 4,
+      "subject": "Braum",
+      "comparison": "Pyke",
+      "control": {
+        "allies": {
+          "3": "Jinx"
+        },
+        "enemies": {
+          "0": "Nasus",
+          "1": "Evelynn",
+          "3": "Jhin"
+        }
+      },
+      "test": {
+        "allies": {
+          "3": "Jinx"
+        },
+        "enemies": {
+          "0": "Camille",
+          "1": "Nocturne",
+          "3": "Ashe"
+        }
+      },
+      "rationale": "Defensive support should gain relative value as access threats increase; not a guarantee of individual skill interactions.",
+      "criterion": "relative_gain"
+    },
+    {
+      "id": "H05",
+      "category": "anti-tank",
+      "type": "rank",
+      "role": 3,
+      "subject": "Kog'Maw",
+      "comparison": "Miss Fortune",
+      "control": {
+        "allies": {
+          "4": "Lulu"
+        },
+        "enemies": {
+          "0": "Teemo",
+          "1": "Evelynn",
+          "4": "Soraka"
+        }
+      },
+      "test": {
+        "allies": {
+          "4": "Lulu"
+        },
+        "enemies": {
+          "0": "Ornn",
+          "1": "Rammus",
+          "4": "Nautilus"
+        }
+      },
+      "rationale": "Sustained anti-frontline DPS should gain relative value versus burst/AoE when facing several durable enemies.",
+      "criterion": "relative_gain"
+    },
+    {
+      "id": "H06",
+      "category": "composition",
+      "type": "rank",
+      "role": 1,
+      "subject": "Amumu",
+      "comparison": "Master Yi",
+      "control": {
+        "allies": {
+          "0": "Ornn",
+          "2": "Ahri",
+          "3": "Jinx",
+          "4": "Lulu"
+        },
+        "enemies": {}
+      },
+      "test": {
+        "allies": {
+          "0": "Kayle",
+          "2": "Ahri",
+          "3": "Jinx",
+          "4": "Lulu"
+        },
+        "enemies": {}
+      },
+      "rationale": "Removing durable initiation should increase Amumu's relative value versus a cleanup-oriented jungler.",
+      "criterion": "relative_gain"
+    },
+    {
+      "id": "H07",
+      "category": "build-adaptation",
+      "type": "plan",
+      "champion": "Kayn",
+      "role": 1,
+      "allies": {
+        "0": "Garen",
+        "2": "Ahri",
+        "3": "Jinx",
+        "4": "Lulu"
+      },
+      "enemies": {
+        "0": "Ornn",
+        "1": "Rammus",
+        "4": "Nautilus"
+      },
+      "checks": [
+        {
+          "path": "b.plan",
+          "op": "eq",
+          "value": "rhaast"
+        },
+        {
+          "path": "q.powerWindows",
+          "op": "some_text",
+          "field": "text",
+          "value": "Rhaast",
+          "v1cOnly": true
+        },
+        {
+          "path": "q.powerWindows",
+          "op": "some_field",
+          "field": "progress",
+          "value": "unknown",
+          "v1cOnly": true
+        }
+      ],
+      "rationale": "Tank-heavy opposition supports Rhaast hypothesis; form is not acquired merely by selecting build."
+    },
+    {
+      "id": "H08",
+      "category": "manual-choice",
+      "type": "plan",
+      "champion": "Volibear",
+      "role": 0,
+      "allies": {
+        "1": "Lee Sin",
+        "2": "Lux",
+        "3": "Jinx",
+        "4": "Soraka"
+      },
+      "enemies": {
+        "0": "Darius",
+        "1": "Vi",
+        "2": "Ahri",
+        "3": "Ashe",
+        "4": "Nautilus"
+      },
+      "checks": [
+        {
+          "path": "b.plan",
+          "op": "eq",
+          "value": "apsustain"
+        },
+        {
+          "path": "b.decision.manual",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "q.engageType",
+          "op": "ne",
+          "value": "primary"
+        }
+      ],
+      "rationale": "Explicit AP build should not silently become a tank plan or durable initiator when the team lacks frontline.",
+      "plans": {
+        "Volibear:0": "apsustain"
+      }
+    },
+    {
+      "id": "H09",
+      "category": "build-adaptation",
+      "type": "plan",
+      "champion": "Miss Fortune",
+      "role": 3,
+      "allies": {
+        "0": "Ornn",
+        "1": "Amumu",
+        "2": "Orianna",
+        "4": "Lulu"
+      },
+      "enemies": {
+        "0": "Garen",
+        "1": "Lee Sin",
+        "2": "Lux",
+        "3": "Jinx",
+        "4": "Soraka"
+      },
+      "checks": [
+        {
+          "path": "b.plan",
+          "op": "eq",
+          "value": "lethality"
+        },
+        {
+          "path": "q.kind",
+          "op": "eq",
+          "value": "poke"
+        }
+      ],
+      "rationale": "Durable allied setup versus mostly non-frontline enemies permits a skill-oriented lethality archetype; not a blanket recommendation."
+    },
+    {
+      "id": "H10",
+      "category": "build-adaptation",
+      "type": "plan",
+      "champion": "Shen",
+      "role": 0,
+      "allies": {
+        "1": "Lee Sin",
+        "2": "Ahri",
+        "3": "Jinx",
+        "4": "Lulu"
+      },
+      "enemies": {
+        "0": "Gwen",
+        "1": "Diana",
+        "2": "Orianna",
+        "3": "Ashe",
+        "4": "Soraka"
+      },
+      "checks": [
+        {
+          "path": "b.boots",
+          "op": "eq",
+          "value": "Mercury's Treads"
+        },
+        {
+          "path": "b.resourceNote",
+          "op": "not_contains",
+          "value": [
+            "Frozen Heart: aura"
+          ]
+        }
+      ],
+      "rationale": "Three confirmed AP families support MR boots; do not retain mana-waste anti-auto exception without enough sources."
+    },
+    {
+      "id": "H11",
+      "category": "exception",
+      "type": "plan",
+      "champion": "Poppy",
+      "role": 0,
+      "allies": {},
+      "enemies": {
+        "1": "Nocturne",
+        "2": "Kassadin",
+        "3": "Ezreal",
+        "4": "Rakan"
+      },
+      "checks": [
+        {
+          "path": "q.commitRules",
+          "op": "some_field",
+          "field": "relation",
+          "value": "unstoppable_exception",
+          "v1cOnly": true
+        },
+        {
+          "path": "q.commitRules",
+          "op": "some_field",
+          "field": "relation",
+          "value": "blink_exception",
+          "v1cOnly": true
+        },
+        {
+          "path": "q.commitRules",
+          "op": "some_field",
+          "field": "relation",
+          "value": "conditional_dash",
+          "v1cOnly": true
+        }
+      ],
+      "rationale": "Simultaneous dash, blink and unstoppable entry must remain distinct, not blanket anti-mobility."
+    },
+    {
+      "id": "H12",
+      "category": "exception",
+      "type": "plan",
+      "champion": "Ashe",
+      "role": 3,
+      "allies": {
+        "4": "Braum"
+      },
+      "enemies": {
+        "0": "Gwen",
+        "2": "Yasuo",
+        "4": "Alistar"
+      },
+      "checks": [
+        {
+          "path": "q.commitRules",
+          "op": "some_field",
+          "field": "relation",
+          "value": "projectile_denial",
+          "v1cOnly": true
+        },
+        {
+          "path": "q.commitRules",
+          "op": "some_field",
+          "field": "relation",
+          "value": "outside_zone_denial",
+          "v1cOnly": true
+        },
+        {
+          "path": "q.synthesis.readiness",
+          "op": "eq",
+          "value": "unknown",
+          "v1cOnly": true
+        }
+      ],
+      "rationale": "Projectile and spatial targeting restrictions must both survive synthesis."
+    },
+    {
+      "id": "H13",
+      "category": "exception",
+      "type": "plan",
+      "champion": "Tryndamere",
+      "role": 0,
+      "allies": {},
+      "enemies": {
+        "1": "Kindred",
+        "2": "Fizz",
+        "4": "Alistar"
+      },
+      "checks": [
+        {
+          "path": "q.commitRules",
+          "op": "some_field",
+          "field": "relation",
+          "value": "shared_death_zone",
+          "v1cOnly": true
+        },
+        {
+          "path": "q.commitRules",
+          "op": "some_field",
+          "field": "relation",
+          "value": "untargetable_window",
+          "v1cOnly": true
+        },
+        {
+          "path": "q.synthesis.readiness",
+          "op": "eq",
+          "value": "unknown",
+          "v1cOnly": true
+        }
+      ],
+      "rationale": "Enemy death-prevention and untargetability are distinct; own ultimate is not proof a fight is safe."
+    },
+    {
+      "id": "H14",
+      "category": "partial-draft",
+      "type": "plan",
+      "champion": "Renekton",
+      "role": 0,
+      "allies": {},
+      "enemies": {
+        "1": "Kindred"
+      },
+      "checks": [
+        {
+          "path": "c.complete",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "q.strong",
+          "op": "eq",
+          "value": null
+        },
+        {
+          "path": "q.phase",
+          "op": "eq",
+          "value": null
+        },
+        {
+          "path": "q.powerWindows",
+          "op": "some_field",
+          "field": "progress",
+          "value": "unknown",
+          "v1cOnly": true
+        },
+        {
+          "path": "brief",
+          "op": "contains_any",
+          "value": [
+            "50 Nộ"
+          ],
+          "v1cOnly": true
+        }
+      ],
+      "rationale": "Own resource and enemy progression are conditional even when local matchup remains unknown."
+    },
+    {
+      "id": "H15",
+      "category": "macro",
+      "type": "plan",
+      "champion": "Braum",
+      "role": 4,
+      "allies": {
+        "0": "Garen",
+        "1": "Master Yi",
+        "2": "Lux",
+        "3": "Jinx"
+      },
+      "enemies": {
+        "0": "Camille",
+        "1": "Nocturne",
+        "2": "Fizz",
+        "3": "Ashe",
+        "4": "Nautilus"
+      },
+      "checks": [
+        {
+          "path": "q.carry",
+          "op": "eq",
+          "value": "Jinx"
+        },
+        {
+          "path": "q.peel",
+          "op": "eq",
+          "value": "Braum"
+        },
+        {
+          "path": "q.engage",
+          "op": "ne",
+          "value": "Braum"
+        },
+        {
+          "path": "q.macroBranches",
+          "op": "some_text",
+          "field": "action",
+          "value": "không đi lẻ"
+        }
+      ],
+      "rationale": "Defensive tank protects carry rather than being falsely assigned primary engage."
+    },
+    {
+      "id": "H16",
+      "category": "macro",
+      "type": "plan",
+      "champion": "Jax",
+      "role": 0,
+      "allies": {
+        "1": "Vi",
+        "2": "Ahri",
+        "3": "Jinx",
+        "4": "Lulu"
+      },
+      "enemies": {
+        "0": "Garen",
+        "1": "Lee Sin",
+        "2": "Lux",
+        "3": "Ashe",
+        "4": "Nautilus"
+      },
+      "checks": [
+        {
+          "path": "q.sideCarry",
+          "op": "eq",
+          "value": "Jax"
+        },
+        {
+          "path": "q.carry",
+          "op": "eq",
+          "value": "Jinx"
+        },
+        {
+          "path": "q.peel",
+          "op": "eq",
+          "value": "Lulu"
+        }
+      ],
+      "rationale": "Fixed split specialist and protected marksman should receive complementary assignments, not a universal split directive."
+    },
+    {
+      "id": "H17",
+      "category": "macro",
+      "type": "plan",
+      "champion": "Nautilus",
+      "role": 4,
+      "allies": {
+        "0": "Garen",
+        "1": "Master Yi",
+        "2": "Lux",
+        "3": "Jinx"
+      },
+      "enemies": {
+        "0": "Camille",
+        "1": "Nocturne",
+        "2": "Fizz",
+        "3": "Ashe",
+        "4": "Soraka"
+      },
+      "checks": [
+        {
+          "path": "q.engage",
+          "op": "eq",
+          "value": "Nautilus"
+        },
+        {
+          "path": "q.peel",
+          "op": "eq",
+          "value": "Nautilus"
+        },
+        {
+          "path": "brief",
+          "op": "contains_any",
+          "value": [
+            "kiêm mở và peel"
+          ],
+          "v1cOnly": true
+        }
+      ],
+      "rationale": "Only durable opener is also the peel source: disclose the trade-off instead of promising simultaneous tasks."
+    },
+    {
+      "id": "H18",
+      "category": "composition",
+      "type": "plan",
+      "champion": "Fiora",
+      "role": 0,
+      "allies": {
+        "1": "Lee Sin",
+        "2": "Yasuo"
+      },
+      "enemies": {
+        "0": "Garen",
+        "1": "Vi",
+        "2": "Ahri"
+      },
+      "checks": [
+        {
+          "path": "q.carry",
+          "op": "ne",
+          "value": null
+        }
+      ],
+      "rationale": "Several side-capable damage dealers should not cause the system to omit every teamfight damage recipient. This is a deliberately challenging assignment hypothesis."
+    }
+  ]
+}

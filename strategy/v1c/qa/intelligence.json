@@ -1,0 +1,2460 @@
+{
+  "sha256": "2be78e51173e5d627d894066493b4e3ef575319879bfe0322746ade0d8195b33",
+  "checks": 32,
+  "passed": [
+    "release metadata single source",
+    "Ranked snapshot exact runtime equality",
+    "foundation exact runtime equality",
+    "legacy knowledge exact runtime equality",
+    "legacy evidence exact runtime equality",
+    "all profile field contracts",
+    "143x16 field matrix",
+    "no inflated source certainty",
+    "17 inherited claims only",
+    "exhaustive pair precedence and legacy preservation",
+    "all ordered distinct pairs, both sides",
+    "all six new rule IDs observed",
+    "positive and negative rule predicate checks",
+    "all legal champion-role modes",
+    "228 champion-role x 2 modes",
+    "original flex abstention preserved",
+    "only known roles produce lane signal",
+    "synthetic flex retained",
+    "enemy jungle role confirmed",
+    "known jungle guidance survives unrelated flex",
+    "known mid lane signals survive unrelated flex",
+    "no strongside/phase without all required evidence",
+    "same build in flex fixture",
+    "UI draft",
+    "mobile width draft",
+    "UI build",
+    "mobile width build",
+    "UI play",
+    "mobile width play",
+    "contextual inherited claim disclosure",
+    "no page errors",
+    "offline"
+  ],
+  "matrixChecks": 7293,
+  "matrixLevels": {
+    "E1": 1502,
+    "E0": 786
+  },
+  "fieldCounts": {
+    "identity": {
+      "E1": 143
+    },
+    "mechanics": {
+      "E1": 143
+    },
+    "damage": {
+      "E1": 143
+    },
+    "durability": {
+      "E1": 54,
+      "E0": 89
+    },
+    "mobility": {
+      "E0": 83,
+      "E1": 60
+    },
+    "crowdControl": {
+      "E0": 90,
+      "E1": 53
+    },
+    "powerCurve": {
+      "E0": 94,
+      "E1": 49
+    },
+    "economy": {
+      "E0": 143
+    },
+    "resource": {
+      "E1": 21,
+      "E0": 122
+    },
+    "teamfight": {
+      "E1": 143
+    },
+    "macro": {
+      "E0": 60,
+      "E1": 83
+    },
+    "counter": {
+      "E1": 103,
+      "E0": 40
+    },
+    "synergy": {
+      "E0": 65,
+      "E1": 78
+    },
+    "build": {
+      "E1": 143
+    },
+    "failureModes": {
+      "E1": 143
+    },
+    "evidence": {
+      "E1": 143
+    }
+  },
+  "pairChecks": 40612,
+  "pairCounts": {
+    "enemy_before": 1198,
+    "enemy_after": 4410,
+    "enemy_added": 3212,
+    "ally_before": 626,
+    "ally_after": 6680,
+    "ally_added": 6054
+  },
+  "newRuleActivations": {
+    "1c-poke-front": 1200,
+    "1c-peel-access": 1096,
+    "1c-lock-uptime": 2116,
+    "1c-lock-follow": 1348,
+    "1c-wave-poke": 1328,
+    "1c-peel-uptime": 2178
+  },
+  "predicateChecks": {
+    "checks": 20663,
+    "failures": [],
+    "positive": {
+      "1c-poke-front": 1382,
+      "1c-peel-access": 1322,
+      "1c-lock-follow": 1404,
+      "1c-wave-poke": 1330,
+      "1c-lock-uptime": 2456,
+      "1c-peel-uptime": 2436
+    }
+  },
+  "allChampionRoleModes": {
+    "checks": 3192,
+    "failures": [],
+    "count": 456
+  },
+  "pairByChampion": {
+    "Aatrox": {
+      "enemy": {
+        "before": 5,
+        "after": 5,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      }
+    },
+    "Ahri": {
+      "enemy": {
+        "before": 9,
+        "after": 71,
+        "added": 62
+      },
+      "ally": {
+        "before": 0,
+        "after": 112,
+        "added": 112
+      }
+    },
+    "Akali": {
+      "enemy": {
+        "before": 8,
+        "after": 31,
+        "added": 23
+      },
+      "ally": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      }
+    },
+    "Akshan": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      }
+    },
+    "Alistar": {
+      "enemy": {
+        "before": 27,
+        "after": 70,
+        "added": 43
+      },
+      "ally": {
+        "before": 3,
+        "after": 82,
+        "added": 79
+      }
+    },
+    "Ambessa": {
+      "enemy": {
+        "before": 8,
+        "after": 31,
+        "added": 23
+      },
+      "ally": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      }
+    },
+    "Amumu": {
+      "enemy": {
+        "before": 3,
+        "after": 45,
+        "added": 42
+      },
+      "ally": {
+        "before": 17,
+        "after": 59,
+        "added": 42
+      }
+    },
+    "Annie": {
+      "enemy": {
+        "before": 9,
+        "after": 47,
+        "added": 38
+      },
+      "ally": {
+        "before": 8,
+        "after": 58,
+        "added": 50
+      }
+    },
+    "Ashe": {
+      "enemy": {
+        "before": 21,
+        "after": 73,
+        "added": 52
+      },
+      "ally": {
+        "before": 9,
+        "after": 106,
+        "added": 97
+      }
+    },
+    "Aurelion Sol": {
+      "enemy": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      },
+      "ally": {
+        "before": 0,
+        "after": 49,
+        "added": 49
+      }
+    },
+    "Aurora": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      }
+    },
+    "Bard": {
+      "enemy": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      },
+      "ally": {
+        "before": 0,
+        "after": 42,
+        "added": 42
+      }
+    },
+    "Blitzcrank": {
+      "enemy": {
+        "before": 8,
+        "after": 8,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      }
+    },
+    "Brand": {
+      "enemy": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      },
+      "ally": {
+        "before": 8,
+        "after": 89,
+        "added": 81
+      }
+    },
+    "Braum": {
+      "enemy": {
+        "before": 10,
+        "after": 70,
+        "added": 60
+      },
+      "ally": {
+        "before": 37,
+        "after": 83,
+        "added": 46
+      }
+    },
+    "Caitlyn": {
+      "enemy": {
+        "before": 14,
+        "after": 37,
+        "added": 23
+      },
+      "ally": {
+        "before": 12,
+        "after": 89,
+        "added": 77
+      }
+    },
+    "Camille": {
+      "enemy": {
+        "before": 17,
+        "after": 40,
+        "added": 23
+      },
+      "ally": {
+        "before": 0,
+        "after": 49,
+        "added": 49
+      }
+    },
+    "Cho'Gath": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      }
+    },
+    "Corki": {
+      "enemy": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      },
+      "ally": {
+        "before": 0,
+        "after": 82,
+        "added": 82
+      }
+    },
+    "Darius": {
+      "enemy": {
+        "before": 5,
+        "after": 5,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      }
+    },
+    "Diana": {
+      "enemy": {
+        "before": 8,
+        "after": 31,
+        "added": 23
+      },
+      "ally": {
+        "before": 11,
+        "after": 51,
+        "added": 40
+      }
+    },
+    "Dr. Mundo": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      }
+    },
+    "Draven": {
+      "enemy": {
+        "before": 5,
+        "after": 31,
+        "added": 26
+      },
+      "ally": {
+        "before": 2,
+        "after": 29,
+        "added": 27
+      }
+    },
+    "Ekko": {
+      "enemy": {
+        "before": 8,
+        "after": 8,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      }
+    },
+    "Evelynn": {
+      "enemy": {
+        "before": 0,
+        "after": 29,
+        "added": 29
+      },
+      "ally": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      }
+    },
+    "Ezreal": {
+      "enemy": {
+        "before": 9,
+        "after": 34,
+        "added": 25
+      },
+      "ally": {
+        "before": 4,
+        "after": 89,
+        "added": 85
+      }
+    },
+    "Fiddlesticks": {
+      "enemy": {
+        "before": 10,
+        "after": 32,
+        "added": 22
+      },
+      "ally": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      }
+    },
+    "Fiora": {
+      "enemy": {
+        "before": 15,
+        "after": 38,
+        "added": 23
+      },
+      "ally": {
+        "before": 2,
+        "after": 29,
+        "added": 27
+      }
+    },
+    "Fizz": {
+      "enemy": {
+        "before": 6,
+        "after": 29,
+        "added": 23
+      },
+      "ally": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      }
+    },
+    "Galio": {
+      "enemy": {
+        "before": 3,
+        "after": 66,
+        "added": 63
+      },
+      "ally": {
+        "before": 13,
+        "after": 86,
+        "added": 73
+      }
+    },
+    "Garen": {
+      "enemy": {
+        "before": 1,
+        "after": 1,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      }
+    },
+    "Gnar": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 1,
+        "after": 1,
+        "added": 0
+      }
+    },
+    "Gragas": {
+      "enemy": {
+        "before": 27,
+        "after": 72,
+        "added": 45
+      },
+      "ally": {
+        "before": 4,
+        "after": 82,
+        "added": 78
+      }
+    },
+    "Graves": {
+      "enemy": {
+        "before": 3,
+        "after": 3,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      }
+    },
+    "Gwen": {
+      "enemy": {
+        "before": 8,
+        "after": 33,
+        "added": 25
+      },
+      "ally": {
+        "before": 0,
+        "after": 49,
+        "added": 49
+      }
+    },
+    "Hecarim": {
+      "enemy": {
+        "before": 15,
+        "after": 38,
+        "added": 23
+      },
+      "ally": {
+        "before": 2,
+        "after": 29,
+        "added": 27
+      }
+    },
+    "Heimerdinger": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      }
+    },
+    "Hwei": {
+      "enemy": {
+        "before": 6,
+        "after": 6,
+        "added": 0
+      },
+      "ally": {
+        "before": 4,
+        "after": 78,
+        "added": 74
+      }
+    },
+    "Irelia": {
+      "enemy": {
+        "before": 17,
+        "after": 48,
+        "added": 31
+      },
+      "ally": {
+        "before": 2,
+        "after": 42,
+        "added": 40
+      }
+    },
+    "Janna": {
+      "enemy": {
+        "before": 37,
+        "after": 42,
+        "added": 5
+      },
+      "ally": {
+        "before": 8,
+        "after": 42,
+        "added": 34
+      }
+    },
+    "Jarvan IV": {
+      "enemy": {
+        "before": 15,
+        "after": 38,
+        "added": 23
+      },
+      "ally": {
+        "before": 17,
+        "after": 56,
+        "added": 39
+      }
+    },
+    "Jax": {
+      "enemy": {
+        "before": 36,
+        "after": 58,
+        "added": 22
+      },
+      "ally": {
+        "before": 2,
+        "after": 29,
+        "added": 27
+      }
+    },
+    "Jayce": {
+      "enemy": {
+        "before": 6,
+        "after": 6,
+        "added": 0
+      },
+      "ally": {
+        "before": 4,
+        "after": 78,
+        "added": 74
+      }
+    },
+    "Jhin": {
+      "enemy": {
+        "before": 3,
+        "after": 3,
+        "added": 0
+      },
+      "ally": {
+        "before": 8,
+        "after": 79,
+        "added": 71
+      }
+    },
+    "Jinx": {
+      "enemy": {
+        "before": 12,
+        "after": 33,
+        "added": 21
+      },
+      "ally": {
+        "before": 9,
+        "after": 60,
+        "added": 51
+      }
+    },
+    "K'Santé": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      }
+    },
+    "Kai'Sa": {
+      "enemy": {
+        "before": 5,
+        "after": 45,
+        "added": 40
+      },
+      "ally": {
+        "before": 2,
+        "after": 93,
+        "added": 91
+      }
+    },
+    "Kalista": {
+      "enemy": {
+        "before": 8,
+        "after": 32,
+        "added": 24
+      },
+      "ally": {
+        "before": 2,
+        "after": 29,
+        "added": 27
+      }
+    },
+    "Karma": {
+      "enemy": {
+        "before": 15,
+        "after": 38,
+        "added": 23
+      },
+      "ally": {
+        "before": 0,
+        "after": 92,
+        "added": 92
+      }
+    },
+    "Kassadin": {
+      "enemy": {
+        "before": 0,
+        "after": 29,
+        "added": 29
+      },
+      "ally": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      }
+    },
+    "Katarina": {
+      "enemy": {
+        "before": 13,
+        "after": 33,
+        "added": 20
+      },
+      "ally": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      }
+    },
+    "Kayle": {
+      "enemy": {
+        "before": 5,
+        "after": 31,
+        "added": 26
+      },
+      "ally": {
+        "before": 2,
+        "after": 29,
+        "added": 27
+      }
+    },
+    "Kayn": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      }
+    },
+    "Kennen": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 8,
+        "after": 8,
+        "added": 0
+      }
+    },
+    "Kha'Zix": {
+      "enemy": {
+        "before": 6,
+        "after": 29,
+        "added": 23
+      },
+      "ally": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      }
+    },
+    "Kindred": {
+      "enemy": {
+        "before": 5,
+        "after": 31,
+        "added": 26
+      },
+      "ally": {
+        "before": 2,
+        "after": 29,
+        "added": 27
+      }
+    },
+    "Kog'Maw": {
+      "enemy": {
+        "before": 5,
+        "after": 31,
+        "added": 26
+      },
+      "ally": {
+        "before": 9,
+        "after": 29,
+        "added": 20
+      }
+    },
+    "Lee Sin": {
+      "enemy": {
+        "before": 8,
+        "after": 31,
+        "added": 23
+      },
+      "ally": {
+        "before": 1,
+        "after": 29,
+        "added": 28
+      }
+    },
+    "Leona": {
+      "enemy": {
+        "before": 8,
+        "after": 50,
+        "added": 42
+      },
+      "ally": {
+        "before": 16,
+        "after": 58,
+        "added": 42
+      }
+    },
+    "Lillia": {
+      "enemy": {
+        "before": 15,
+        "after": 42,
+        "added": 27
+      },
+      "ally": {
+        "before": 0,
+        "after": 29,
+        "added": 29
+      }
+    },
+    "Lissandra": {
+      "enemy": {
+        "before": 30,
+        "after": 70,
+        "added": 40
+      },
+      "ally": {
+        "before": 16,
+        "after": 75,
+        "added": 59
+      }
+    },
+    "Lucian": {
+      "enemy": {
+        "before": 8,
+        "after": 32,
+        "added": 24
+      },
+      "ally": {
+        "before": 3,
+        "after": 49,
+        "added": 46
+      }
+    },
+    "Lulu": {
+      "enemy": {
+        "before": 24,
+        "after": 67,
+        "added": 43
+      },
+      "ally": {
+        "before": 28,
+        "after": 66,
+        "added": 38
+      }
+    },
+    "Lux": {
+      "enemy": {
+        "before": 9,
+        "after": 9,
+        "added": 0
+      },
+      "ally": {
+        "before": 12,
+        "after": 79,
+        "added": 67
+      }
+    },
+    "Malphite": {
+      "enemy": {
+        "before": 9,
+        "after": 78,
+        "added": 69
+      },
+      "ally": {
+        "before": 18,
+        "after": 79,
+        "added": 61
+      }
+    },
+    "Maokai": {
+      "enemy": {
+        "before": 3,
+        "after": 66,
+        "added": 63
+      },
+      "ally": {
+        "before": 10,
+        "after": 81,
+        "added": 71
+      }
+    },
+    "Master Yi": {
+      "enemy": {
+        "before": 14,
+        "after": 35,
+        "added": 21
+      },
+      "ally": {
+        "before": 2,
+        "after": 42,
+        "added": 40
+      }
+    },
+    "Mel": {
+      "enemy": {
+        "before": 10,
+        "after": 10,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 70,
+        "added": 70
+      }
+    },
+    "Milio": {
+      "enemy": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      },
+      "ally": {
+        "before": 7,
+        "after": 42,
+        "added": 35
+      }
+    },
+    "Miss Fortune": {
+      "enemy": {
+        "before": 10,
+        "after": 10,
+        "added": 0
+      },
+      "ally": {
+        "before": 8,
+        "after": 33,
+        "added": 25
+      }
+    },
+    "Mordekaiser": {
+      "enemy": {
+        "before": 5,
+        "after": 32,
+        "added": 27
+      },
+      "ally": {
+        "before": 0,
+        "after": 49,
+        "added": 49
+      }
+    },
+    "Morgana": {
+      "enemy": {
+        "before": 19,
+        "after": 81,
+        "added": 62
+      },
+      "ally": {
+        "before": 7,
+        "after": 112,
+        "added": 105
+      }
+    },
+    "Nami": {
+      "enemy": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      },
+      "ally": {
+        "before": 8,
+        "after": 42,
+        "added": 34
+      }
+    },
+    "Nasus": {
+      "enemy": {
+        "before": 5,
+        "after": 5,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      }
+    },
+    "Nautilus": {
+      "enemy": {
+        "before": 8,
+        "after": 69,
+        "added": 61
+      },
+      "ally": {
+        "before": 18,
+        "after": 86,
+        "added": 68
+      }
+    },
+    "Nidalee": {
+      "enemy": {
+        "before": 6,
+        "after": 6,
+        "added": 0
+      },
+      "ally": {
+        "before": 4,
+        "after": 70,
+        "added": 66
+      }
+    },
+    "Nilah": {
+      "enemy": {
+        "before": 33,
+        "after": 55,
+        "added": 22
+      },
+      "ally": {
+        "before": 2,
+        "after": 29,
+        "added": 27
+      }
+    },
+    "Nocturne": {
+      "enemy": {
+        "before": 15,
+        "after": 38,
+        "added": 23
+      },
+      "ally": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      }
+    },
+    "Norra": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 70,
+        "added": 70
+      }
+    },
+    "Nunu & Willump": {
+      "enemy": {
+        "before": 10,
+        "after": 10,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      }
+    },
+    "Olaf": {
+      "enemy": {
+        "before": 27,
+        "after": 36,
+        "added": 9
+      },
+      "ally": {
+        "before": 2,
+        "after": 29,
+        "added": 27
+      }
+    },
+    "Orianna": {
+      "enemy": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      },
+      "ally": {
+        "before": 15,
+        "after": 100,
+        "added": 85
+      }
+    },
+    "Ornn": {
+      "enemy": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      },
+      "ally": {
+        "before": 11,
+        "after": 59,
+        "added": 48
+      }
+    },
+    "Pantheon": {
+      "enemy": {
+        "before": 12,
+        "after": 50,
+        "added": 38
+      },
+      "ally": {
+        "before": 0,
+        "after": 29,
+        "added": 29
+      }
+    },
+    "Poppy": {
+      "enemy": {
+        "before": 38,
+        "after": 73,
+        "added": 35
+      },
+      "ally": {
+        "before": 0,
+        "after": 81,
+        "added": 81
+      }
+    },
+    "Pyke": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      }
+    },
+    "Rakan": {
+      "enemy": {
+        "before": 3,
+        "after": 53,
+        "added": 50
+      },
+      "ally": {
+        "before": 4,
+        "after": 70,
+        "added": 66
+      }
+    },
+    "Rammus": {
+      "enemy": {
+        "before": 29,
+        "after": 45,
+        "added": 16
+      },
+      "ally": {
+        "before": 0,
+        "after": 53,
+        "added": 53
+      }
+    },
+    "Rell": {
+      "enemy": {
+        "before": 3,
+        "after": 45,
+        "added": 42
+      },
+      "ally": {
+        "before": 18,
+        "after": 60,
+        "added": 42
+      }
+    },
+    "Renekton": {
+      "enemy": {
+        "before": 1,
+        "after": 1,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      }
+    },
+    "Rengar": {
+      "enemy": {
+        "before": 6,
+        "after": 29,
+        "added": 23
+      },
+      "ally": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      }
+    },
+    "Riven": {
+      "enemy": {
+        "before": 3,
+        "after": 3,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      }
+    },
+    "Rumble": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 8,
+        "after": 8,
+        "added": 0
+      }
+    },
+    "Ryze": {
+      "enemy": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      },
+      "ally": {
+        "before": 0,
+        "after": 49,
+        "added": 49
+      }
+    },
+    "Samira": {
+      "enemy": {
+        "before": 15,
+        "after": 15,
+        "added": 0
+      },
+      "ally": {
+        "before": 10,
+        "after": 29,
+        "added": 19
+      }
+    },
+    "Senna": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      }
+    },
+    "Seraphine": {
+      "enemy": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      },
+      "ally": {
+        "before": 8,
+        "after": 98,
+        "added": 90
+      }
+    },
+    "Sett": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 1,
+        "after": 26,
+        "added": 25
+      }
+    },
+    "Shen": {
+      "enemy": {
+        "before": 28,
+        "after": 65,
+        "added": 37
+      },
+      "ally": {
+        "before": 7,
+        "after": 81,
+        "added": 74
+      }
+    },
+    "Shyvana": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      }
+    },
+    "Singed": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      }
+    },
+    "Sion": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 11,
+        "after": 26,
+        "added": 15
+      }
+    },
+    "Sivir": {
+      "enemy": {
+        "before": 22,
+        "after": 32,
+        "added": 10
+      },
+      "ally": {
+        "before": 2,
+        "after": 49,
+        "added": 47
+      }
+    },
+    "Skarner": {
+      "enemy": {
+        "before": 0,
+        "after": 65,
+        "added": 65
+      },
+      "ally": {
+        "before": 0,
+        "after": 81,
+        "added": 81
+      }
+    },
+    "Smolder": {
+      "enemy": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      },
+      "ally": {
+        "before": 0,
+        "after": 49,
+        "added": 49
+      }
+    },
+    "Sona": {
+      "enemy": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      },
+      "ally": {
+        "before": 0,
+        "after": 42,
+        "added": 42
+      }
+    },
+    "Soraka": {
+      "enemy": {
+        "before": 5,
+        "after": 28,
+        "added": 23
+      },
+      "ally": {
+        "before": 0,
+        "after": 42,
+        "added": 42
+      }
+    },
+    "Swain": {
+      "enemy": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      },
+      "ally": {
+        "before": 0,
+        "after": 49,
+        "added": 49
+      }
+    },
+    "Sylas": {
+      "enemy": {
+        "before": 3,
+        "after": 3,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      }
+    },
+    "Syndra": {
+      "enemy": {
+        "before": 0,
+        "after": 44,
+        "added": 44
+      },
+      "ally": {
+        "before": 8,
+        "after": 97,
+        "added": 89
+      }
+    },
+    "Taliyah": {
+      "enemy": {
+        "before": 27,
+        "after": 27,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      }
+    },
+    "Talon": {
+      "enemy": {
+        "before": 6,
+        "after": 29,
+        "added": 23
+      },
+      "ally": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      }
+    },
+    "Teemo": {
+      "enemy": {
+        "before": 28,
+        "after": 54,
+        "added": 26
+      },
+      "ally": {
+        "before": 0,
+        "after": 82,
+        "added": 82
+      }
+    },
+    "Thresh": {
+      "enemy": {
+        "before": 8,
+        "after": 69,
+        "added": 61
+      },
+      "ally": {
+        "before": 9,
+        "after": 81,
+        "added": 72
+      }
+    },
+    "Tristana": {
+      "enemy": {
+        "before": 12,
+        "after": 32,
+        "added": 20
+      },
+      "ally": {
+        "before": 2,
+        "after": 60,
+        "added": 58
+      }
+    },
+    "Tryndamere": {
+      "enemy": {
+        "before": 10,
+        "after": 35,
+        "added": 25
+      },
+      "ally": {
+        "before": 2,
+        "after": 29,
+        "added": 27
+      }
+    },
+    "Twisted Fate": {
+      "enemy": {
+        "before": 3,
+        "after": 45,
+        "added": 42
+      },
+      "ally": {
+        "before": 0,
+        "after": 29,
+        "added": 29
+      }
+    },
+    "Twitch": {
+      "enemy": {
+        "before": 5,
+        "after": 31,
+        "added": 26
+      },
+      "ally": {
+        "before": 2,
+        "after": 29,
+        "added": 27
+      }
+    },
+    "Urgot": {
+      "enemy": {
+        "before": 5,
+        "after": 32,
+        "added": 27
+      },
+      "ally": {
+        "before": 0,
+        "after": 49,
+        "added": 49
+      }
+    },
+    "Varus": {
+      "enemy": {
+        "before": 9,
+        "after": 34,
+        "added": 25
+      },
+      "ally": {
+        "before": 19,
+        "after": 82,
+        "added": 63
+      }
+    },
+    "Vayne": {
+      "enemy": {
+        "before": 22,
+        "after": 45,
+        "added": 23
+      },
+      "ally": {
+        "before": 9,
+        "after": 29,
+        "added": 20
+      }
+    },
+    "Veigar": {
+      "enemy": {
+        "before": 3,
+        "after": 45,
+        "added": 42
+      },
+      "ally": {
+        "before": 0,
+        "after": 53,
+        "added": 53
+      }
+    },
+    "Vel'Koz": {
+      "enemy": {
+        "before": 6,
+        "after": 6,
+        "added": 0
+      },
+      "ally": {
+        "before": 12,
+        "after": 71,
+        "added": 59
+      }
+    },
+    "Vex": {
+      "enemy": {
+        "before": 27,
+        "after": 59,
+        "added": 32
+      },
+      "ally": {
+        "before": 0,
+        "after": 29,
+        "added": 29
+      }
+    },
+    "Vi": {
+      "enemy": {
+        "before": 18,
+        "after": 96,
+        "added": 78
+      },
+      "ally": {
+        "before": 17,
+        "after": 105,
+        "added": 88
+      }
+    },
+    "Viego": {
+      "enemy": {
+        "before": 8,
+        "after": 42,
+        "added": 34
+      },
+      "ally": {
+        "before": 0,
+        "after": 42,
+        "added": 42
+      }
+    },
+    "Viktor": {
+      "enemy": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      },
+      "ally": {
+        "before": 8,
+        "after": 54,
+        "added": 46
+      }
+    },
+    "Vladimir": {
+      "enemy": {
+        "before": 0,
+        "after": 28,
+        "added": 28
+      },
+      "ally": {
+        "before": 0,
+        "after": 29,
+        "added": 29
+      }
+    },
+    "Volibear": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      }
+    },
+    "Warwick": {
+      "enemy": {
+        "before": 10,
+        "after": 71,
+        "added": 61
+      },
+      "ally": {
+        "before": 2,
+        "after": 31,
+        "added": 29
+      }
+    },
+    "Wukong": {
+      "enemy": {
+        "before": 8,
+        "after": 31,
+        "added": 23
+      },
+      "ally": {
+        "before": 3,
+        "after": 50,
+        "added": 47
+      }
+    },
+    "Xayah": {
+      "enemy": {
+        "before": 5,
+        "after": 31,
+        "added": 26
+      },
+      "ally": {
+        "before": 3,
+        "after": 49,
+        "added": 46
+      }
+    },
+    "Xin Zhao": {
+      "enemy": {
+        "before": 5,
+        "after": 54,
+        "added": 49
+      },
+      "ally": {
+        "before": 3,
+        "after": 61,
+        "added": 58
+      }
+    },
+    "Yasuo": {
+      "enemy": {
+        "before": 22,
+        "after": 44,
+        "added": 22
+      },
+      "ally": {
+        "before": 21,
+        "after": 59,
+        "added": 38
+      }
+    },
+    "Yone": {
+      "enemy": {
+        "before": 17,
+        "after": 48,
+        "added": 31
+      },
+      "ally": {
+        "before": 3,
+        "after": 61,
+        "added": 58
+      }
+    },
+    "Yunara": {
+      "enemy": {
+        "before": 5,
+        "after": 31,
+        "added": 26
+      },
+      "ally": {
+        "before": 9,
+        "after": 29,
+        "added": 20
+      }
+    },
+    "Yuumi": {
+      "enemy": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      },
+      "ally": {
+        "before": 0,
+        "after": 42,
+        "added": 42
+      }
+    },
+    "Zed": {
+      "enemy": {
+        "before": 6,
+        "after": 29,
+        "added": 23
+      },
+      "ally": {
+        "before": 0,
+        "after": 49,
+        "added": 49
+      }
+    },
+    "Zeri": {
+      "enemy": {
+        "before": 8,
+        "after": 32,
+        "added": 24
+      },
+      "ally": {
+        "before": 2,
+        "after": 29,
+        "added": 27
+      }
+    },
+    "Ziggs": {
+      "enemy": {
+        "before": 6,
+        "after": 6,
+        "added": 0
+      },
+      "ally": {
+        "before": 12,
+        "after": 79,
+        "added": 67
+      }
+    },
+    "Zilean": {
+      "enemy": {
+        "before": 0,
+        "after": 25,
+        "added": 25
+      },
+      "ally": {
+        "before": 7,
+        "after": 42,
+        "added": 35
+      }
+    },
+    "Zoe": {
+      "enemy": {
+        "before": 9,
+        "after": 9,
+        "added": 0
+      },
+      "ally": {
+        "before": 4,
+        "after": 70,
+        "added": 66
+      }
+    },
+    "Zyra": {
+      "enemy": {
+        "before": 0,
+        "after": 0,
+        "added": 0
+      },
+      "ally": {
+        "before": 0,
+        "after": 78,
+        "added": 78
+      }
+    }
+  },
+  "flexOriginal": {
+    "fixed": false,
+    "complete": false,
+    "lanes": [
+      {
+        "l": 0,
+        "a": [
+          "Cho'Gath"
+        ],
+        "e": [
+          "Gnar"
+        ],
+        "setup": 0,
+        "tempo": 0,
+        "escape": 0,
+        "scale": 0,
+        "score": 0,
+        "why": "Không có lợi thế rõ"
+      }
+    ],
+    "knownA": [
+      "Cho'Gath",
+      "Master Yi",
+      "",
+      "Jhin",
+      ""
+    ],
+    "knownE": [
+      "Gnar",
+      "",
+      "",
+      "Miss Fortune",
+      ""
+    ],
+    "knownRoles": [
+      {
+        "name": "Baron",
+        "ally": "Cho'Gath",
+        "enemy": "Gnar",
+        "matchupReady": true
+      },
+      {
+        "name": "Jungle",
+        "ally": "Master Yi",
+        "enemy": null,
+        "matchupReady": false
+      },
+      {
+        "name": "Mid",
+        "ally": null,
+        "enemy": null,
+        "matchupReady": false
+      },
+      {
+        "name": "ADC",
+        "ally": "Jhin",
+        "enemy": "Miss Fortune",
+        "matchupReady": false
+      },
+      {
+        "name": "Support",
+        "ally": null,
+        "enemy": null,
+        "matchupReady": false
+      }
+    ],
+    "trade": "Role đối phương chưa xác nhận; tránh giả định matchup cố định. Giữ máu, wave và đường rút.",
+    "phase": null,
+    "strong": null
+  },
+  "flexSynthetic": {
+    "before": {
+      "c": {
+        "a": [
+          "Shen",
+          "Master Yi",
+          "Ahri",
+          "Ashe",
+          "Gragas"
+        ],
+        "e": [
+          "Malphite",
+          "Lee Sin",
+          "Orianna",
+          "Jinx",
+          "Nautilus"
+        ],
+        "n": "Master Yi",
+        "knownA": [
+          "",
+          "Master Yi",
+          "Ahri",
+          "Ashe",
+          ""
+        ],
+        "knownE": [
+          "",
+          "Lee Sin",
+          "Orianna",
+          "Jinx",
+          ""
+        ],
+        "allyNames": [
+          "Shen",
+          "Master Yi",
+          "Ahri",
+          "Ashe",
+          "Gragas"
+        ],
+        "enemyNames": [
+          "Malphite",
+          "Lee Sin",
+          "Orianna",
+          "Jinx",
+          "Nautilus"
+        ],
+        "complete": false,
+        "fixed": false,
+        "ac": 5,
+        "ec": 5
+      },
+      "q": {
+        "mission": "Reset carry: vào sau cửa sổ lockdown, tìm takedown đầu tiên; không làm tanker mở giao tranh.",
+        "win": "Tạm thời: Giữ tuyến trước và đánh mục tiêu an toàn gần nhất. (Hai hướng đội hình gần nhau; chọn theo diễn biến.)",
+        "early": "Ưu tiên full clear; chỉ cắt route khi gank rõ. Chưa đủ matchup xác nhận; không cố định strongside.",
+        "trade": "Role đối phương chưa xác nhận; tránh giả định matchup cố định. Giữ máu, wave và đường rút.",
+        "mid": "Clear về hướng có setup; Chưa đủ matchup xác nhận; không cố định strongside. Mất prio thì đổi tài nguyên.",
+        "late": "Vào sau khi lockdown nguy hiểm đã dùng; đánh mục tiêu tiếp cận được để lấy reset. Theo nhịp mở của Gragas. Không làm tanker mở giao tranh.",
+        "threats": [
+          {
+            "n": "Nautilus",
+            "slot": "R",
+            "tip": "R chỉ định; tránh đứng chồng đường hất tung.",
+            "cd": "70/60/50s",
+            "name": "Depth Charge",
+            "v": 19,
+            "tags": [
+              "counter",
+              "lockdown",
+              "peel"
+            ],
+            "specific": true
+          },
+          {
+            "n": "Malphite",
+            "slot": "R",
+            "tip": "Giãn đội hình; giữ công cụ phòng thủ cho engage.",
+            "cd": "85/80/75s",
+            "name": "Unstoppable Force",
+            "v": 15,
+            "tags": [
+              "counter",
+              "lockdown",
+              "dive"
+            ],
+            "specific": true
+          },
+          {
+            "n": "Orianna",
+            "slot": "R",
+            "tip": "Theo dõi vị trí bóng, không đứng cụm quanh người mang bóng.",
+            "cd": "75/65/55s",
+            "name": "Command: Shockwave",
+            "v": 5,
+            "tags": [
+              "peel",
+              "poke"
+            ],
+            "specific": true
+          }
+        ],
+        "coverage": "Draft tạm thời · flex chưa xác nhận",
+        "path": null,
+        "objective": "Crash wave gần mục tiêu và reset đủ sớm; ưu tiên quân số, máu và tầm nhìn. Giữ tuyến trước và đánh mục tiêu an toàn gần nhất. Giữ Smite và kiểm tra vị trí jungle địch; nếu thiếu prio, cân nhắc đổi mục tiêu.",
+        "objectiveSteps": [
+          "Crash wave gần mục tiêu và reset đủ sớm; ưu tiên quân số, máu và tầm nhìn.",
+          "Giữ tuyến trước và đánh mục tiêu an toàn gần nhất.",
+          "Giữ Smite và kiểm tra vị trí jungle địch; nếu thiếu prio, cân nhắc đổi mục tiêu."
+        ],
+        "phase": null,
+        "kind": "reset",
+        "style": "Front-to-back",
+        "enemyStyle": "Wombo combo",
+        "nearTie": true,
+        "carry": "Ashe",
+        "sideCarry": null,
+        "engage": "Gragas",
+        "engageType": "primary",
+        "peel": "Shen",
+        "personal": "follow",
+        "lanes": [],
+        "strong": null,
+        "opportunity": null,
+        "weak": null,
+        "laneHint": "Chưa đủ matchup xác nhận; không cố định strongside.",
+        "weakHint": "Không mặc định lane nào weakside.",
+        "counterPlan": "Giãn đội hình, tránh đứng chồng tại cửa hẹp.",
+        "avoid": "Tránh chia lẻ DPS; giữ đường lùi, không đuổi carry qua frontline.",
+        "core": [
+          "Kraken Slayer",
+          "Blade of the Ruined King"
+        ],
+        "recovery": {
+          "behind": "Giữ Kraken Slayer; nếu không thể gây damage vì bị hạ sớm, mua component chống chịu trước món tình huống. Đổi tài nguyên nếu không thể contest an toàn.",
+          "even": "Hoàn thành Kraken Slayer → Blade of the Ruined King theo nhịp recall; giày theo áp lực matchup. Chỉ commit khi có quân số và cooldown.",
+          "ahead": "Dùng core spike để ép wave, vision và mục tiêu; bảo toàn shutdown. Ưu tiên kiểm soát bản đồ thay vì chase."
+        },
+        "executionConstraint": null,
+        "commitRules": [],
+        "macroBranches": [
+          {
+            "when": "Wave đã crash, vision có và carry đủ tầm",
+            "action": "Để Gragas mở từ góc có follow-up; không dùng engage chỉ để đuổi mục tiêu rời xa objective."
+          },
+          {
+            "when": "Mất prio, thiếu người hoặc không biết vị trí địch",
+            "action": "Không vào pit mù. Đổi bãi, wave hoặc mục tiêu đối diện nếu an toàn; giữ Smite cho lượt có thể tranh."
+          }
+        ]
+      },
+      "b": {
+        "k": "duelist",
+        "items": [
+          "Kraken Slayer",
+          "Blade of the Ruined King",
+          "Death's Dance",
+          "Sterak's Gage",
+          "Guardian Angel"
+        ],
+        "boots": "Gluttonous Greaves",
+        "rune": "Lethal Tempo",
+        "minor": [
+          "Brutal",
+          "Cut Down",
+          "Legend: Alacrity",
+          "Bone Plating"
+        ],
+        "quest": null,
+        "resourceNote": "",
+        "starter": "Long Sword",
+        "spell": "Flash + Smite",
+        "skill": "Q E W Q R / Q>E>W",
+        "notes": [
+          {
+            "item": "Guardian Angel",
+            "why": "Áp lực tiếp cận/khống chế: Malphite, Lee Sin, Nautilus. Giữ công cụ phòng thủ cho lượt commit."
+          }
+        ],
+        "coverage": "Archetype theo tướng · heuristic",
+        "plan": "bruiser",
+        "bootsFirst": false,
+        "stratMode": "adaptive",
+        "decision": {
+          "p": "bruiser",
+          "why": "Nhiều nguồn khóa hoặc áp sát đã biết: tăng cơ hội sống qua lượt vào."
+        },
+        "changes": [
+          {
+            "item": "Guardian Angel",
+            "why": "Áp lực tiếp cận/khống chế: Malphite, Lee Sin, Nautilus. Giữ công cụ phòng thủ cho lượt commit.",
+            "priority": 90,
+            "auto": true,
+            "chosen": false,
+            "slot": 4,
+            "replace": "Terminus"
+          }
+        ],
+        "blockedOptions": [],
+        "alternatives": [
+          {
+            "item": "Guardian Angel",
+            "why": "Áp lực tiếp cận/khống chế: Malphite, Lee Sin, Nautilus. Giữ công cụ phòng thủ cho lượt commit.",
+            "priority": 90,
+            "auto": true,
+            "chosen": true,
+            "slot": 4,
+            "replace": null
+          },
+          {
+            "item": "Black Cleaver",
+            "why": "Frontline: Malphite, Nautilus. Tăng khả năng xử lý mục tiêu chịu đòn; không mặc định họ đã có giáp/MR.",
+            "priority": 65,
+            "auto": false,
+            "chosen": false,
+            "slot": 4,
+            "replace": "Guardian Angel"
+          }
+        ]
+      },
+      "intelligence": null,
+      "brief": "RIFT STRATEGIST v1b · Master Yi Jungle\n7.3g | CN 2026-11-27 | 5/5 + 5/5 · Provisional · Draft tạm thời\nARCHETYPE: AD Bruiser · Nhiều nguồn khóa hoặc áp sát đã biết: tăng cơ hội sống qua lượt vào.\nMISSION: Reset carry: vào sau cửa sổ lockdown, tìm takedown đầu tiên; không làm tanker mở giao tranh.\nBUILD: Long Sword → Kraken Slayer → Gluttonous Greaves → Blade of the Ruined King → Death's Dance → Sterak's Gage → Guardian Angel\nCORE: Kraken Slayer → Blade of the Ruined King\nRUNES: Lethal Tempo / Brutal, Cut Down, Legend: Alacrity, Bone Plating\nSPELL: Flash + Smite\nSKILL: Q E W Q R / Q>E>W\nRESOURCE: Không có lưu ý riêng\nSITUATIONAL: Guardian Angel (in build) — Áp lực tiếp cận/khống chế: Malphite, Lee Sin, Nautilus. Giữ công cụ phòng thủ cho lượt commit.; Black Cleaver thay Guardian Angel — Frontline: Malphite, Nautilus. Tăng khả năng xử lý mục tiêu chịu đòn; không mặc định họ đã có giáp/MR.\nWIN: Tạm thời: Giữ tuyến trước và đánh mục tiêu an toàn gần nhất. (Hai hướng đội hình gần nhau; chọn theo diễn biến.)\nEARLY: Ưu tiên full clear; chỉ cắt route khi gank rõ. Chưa đủ matchup xác nhận; không cố định strongside.\nTRADE: Role đối phương chưa xác nhận; tránh giả định matchup cố định. Giữ máu, wave và đường rút.\nMID: Clear về hướng có setup; Chưa đủ matchup xác nhận; không cố định strongside. Mất prio thì đổi tài nguyên.\nFIGHT: Vào sau khi lockdown nguy hiểm đã dùng; đánh mục tiêu tiếp cận được để lấy reset. Theo nhịp mở của Gragas. Không làm tanker mở giao tranh.\nTEAM ROLES: Fight carry: Ashe · Primary engage: Gragas · Peel: Shen\nTHREATS: Nautilus R — R chỉ định; tránh đứng chồng đường hất tung.; Malphite R — Giãn đội hình; giữ công cụ phòng thủ cho engage.; Orianna R — Theo dõi vị trí bóng, không đứng cụm quanh người mang bóng.\nENEMY PLAN: Giãn đội hình, tránh đứng chồng tại cửa hẹp.\nCOMMIT RULES: Chưa có chuỗi tương tác cụ thể được biên tập\nMACRO IF/THEN: Wave đã crash, vision có và carry đủ tầm → Để Gragas mở từ góc có follow-up; không dùng engage chỉ để đuổi mục tiêu rời xa objective. | Mất prio, thiếu người hoặc không biết vị trí địch → Không vào pit mù. Đổi bãi, wave hoặc mục tiêu đối diện nếu an toàn; giữ Smite cho lượt có thể tranh.\nSTRONGSIDE: Chưa đủ matchup xác nhận; không cố định strongside.\nWEAKSIDE: Không mặc định lane nào weakside.\nOBJECTIVE: Crash wave gần mục tiêu và reset đủ sớm; ưu tiên quân số, máu và tầm nhìn. Giữ tuyến trước và đánh mục tiêu an toàn gần nhất. Giữ Smite và kiểm tra vị trí jungle địch; nếu thiếu prio, cân nhắc đổi mục tiêu.\nAVOID: Tránh chia lẻ DPS; giữ đường lùi, không đuổi carry qua frontline.\nBEHIND: Giữ Kraken Slayer; nếu không thể gây damage vì bị hạ sớm, mua component chống chịu trước món tình huống. Đổi tài nguyên nếu không thể contest an toàn.\nEVEN: Hoàn thành Kraken Slayer → Blade of the Ruined King theo nhịp recall; giày theo áp lực matchup. Chỉ commit khi có quân số và cooldown.\nAHEAD: Dùng core spike để ép wave, vision và mục tiêu; bảo toàn shutdown. Ưu tiên kiểm soát bản đồ thay vì chase.\nNOTES: Xử lý chống chịu từ build dự kiến (chưa mua): Blade of the Ruined King (slot 2) — Sát thương theo máu hiện tại: Cần thời gian đánh và tiếp cận; không phải sát thương chuẩn.\nBuild và phân vai chưa xác nhận là dự kiến; heuristic, không phải xác suất thắng."
+    },
+    "after": {
+      "c": {
+        "a": [
+          "Shen",
+          "Master Yi",
+          "Ahri",
+          "Ashe",
+          "Gragas"
+        ],
+        "e": [
+          "Malphite",
+          "Lee Sin",
+          "Orianna",
+          "Jinx",
+          "Nautilus"
+        ],
+        "n": "Master Yi",
+        "knownA": [
+          "",
+          "Master Yi",
+          "Ahri",
+          "Ashe",
+          ""
+        ],
+        "knownE": [
+          "",
+          "Lee Sin",
+          "Orianna",
+          "Jinx",
+          ""
+        ],
+        "allyNames": [
+          "Shen",
+          "Master Yi",
+          "Ahri",
+          "Ashe",
+          "Gragas"
+        ],
+        "enemyNames": [
+          "Malphite",
+          "Lee Sin",
+          "Orianna",
+          "Jinx",
+          "Nautilus"
+        ],
+        "complete": false,
+        "fixed": false,
+        "ac": 5,
+        "ec": 5
+      },
+      "q": {
+        "mission": "Reset carry: vào sau cửa sổ lockdown, tìm takedown đầu tiên; không làm tanker mở giao tranh.",
+        "win": "Tạm thời: Giữ tuyến trước và đánh mục tiêu an toàn gần nhất. (Hai hướng đội hình gần nhau; chọn theo diễn biến.)",
+        "early": "Ưu tiên full clear; chỉ cắt route khi gank rõ. Chưa có strongside rõ; chọn lane theo wave, setup và vị trí thực tế.",
+        "trade": "Tránh tranh bãi/cua khi lane không hỗ trợ, ưu tiên level 5.",
+        "mid": "Clear về hướng có setup; Chưa có strongside rõ; chọn lane theo wave, setup và vị trí thực tế. Mất prio thì đổi tài nguyên.",
+        "late": "Vào sau khi lockdown nguy hiểm đã dùng; đánh mục tiêu tiếp cận được để lấy reset. Theo nhịp mở của Gragas. Không làm tanker mở giao tranh.",
+        "threats": [
+          {
+            "n": "Nautilus",
+            "slot": "R",
+            "tip": "R chỉ định; tránh đứng chồng đường hất tung.",
+            "cd": "70/60/50s",
+            "name": "Depth Charge",
+            "v": 19,
+            "tags": [
+              "counter",
+              "lockdown",
+              "peel"
+            ],
+            "specific": true
+          },
+          {
+            "n": "Malphite",
+            "slot": "R",
+            "tip": "Giãn đội hình; giữ công cụ phòng thủ cho engage.",
+            "cd": "85/80/75s",
+            "name": "Unstoppable Force",
+            "v": 15,
+            "tags": [
+              "counter",
+              "lockdown",
+              "dive"
+            ],
+            "specific": true
+          },
+          {
+            "n": "Orianna",
+            "slot": "R",
+            "tip": "Theo dõi vị trí bóng, không đứng cụm quanh người mang bóng.",
+            "cd": "75/65/55s",
+            "name": "Command: Shockwave",
+            "v": 5,
+            "tags": [
+              "peel",
+              "poke"
+            ],
+            "specific": true
+          }
+        ],
+        "coverage": "Draft tạm thời · flex chưa xác nhận",
+        "path": null,
+        "objective": "Crash wave gần mục tiêu và reset đủ sớm; ưu tiên quân số, máu và tầm nhìn. Giữ tuyến trước và đánh mục tiêu an toàn gần nhất. Giữ Smite và kiểm tra vị trí jungle địch; nếu thiếu prio, cân nhắc đổi mục tiêu.",
+        "objectiveSteps": [
+          "Crash wave gần mục tiêu và reset đủ sớm; ưu tiên quân số, máu và tầm nhìn.",
+          "Giữ tuyến trước và đánh mục tiêu an toàn gần nhất.",
+          "Giữ Smite và kiểm tra vị trí jungle địch; nếu thiếu prio, cân nhắc đổi mục tiêu."
+        ],
+        "phase": null,
+        "kind": "reset",
+        "style": "Front-to-back",
+        "enemyStyle": "Wombo combo",
+        "nearTie": true,
+        "carry": "Ashe",
+        "sideCarry": null,
+        "engage": "Gragas",
+        "engageType": "primary",
+        "peel": "Shen",
+        "personal": "follow",
+        "lanes": [
+          {
+            "l": 2,
+            "a": [
+              "Ahri"
+            ],
+            "e": [
+              "Orianna"
+            ],
+            "setup": 1,
+            "tempo": 0,
+            "escape": 1,
+            "scale": 0,
+            "score": 1,
+            "why": "Có setup · Địch có thoát/peel"
+          }
+        ],
+        "strong": null,
+        "opportunity": null,
+        "weak": null,
+        "laneHint": "Chưa có strongside rõ; chọn lane theo wave, setup và vị trí thực tế.",
+        "weakHint": "Không mặc định lane nào weakside.",
+        "counterPlan": "Giãn đội hình, tránh đứng chồng tại cửa hẹp.",
+        "avoid": "Tránh chia lẻ DPS; giữ đường lùi, không đuổi carry qua frontline.",
+        "core": [
+          "Kraken Slayer",
+          "Blade of the Ruined King"
+        ],
+        "recovery": {
+          "behind": "Giữ Kraken Slayer; nếu không thể gây damage vì bị hạ sớm, mua component chống chịu trước món tình huống. Đổi tài nguyên nếu không thể contest an toàn.",
+          "even": "Hoàn thành Kraken Slayer → Blade of the Ruined King theo nhịp recall; giày theo áp lực matchup. Chỉ commit khi có quân số và cooldown.",
+          "ahead": "Dùng core spike để ép wave, vision và mục tiêu; bảo toàn shutdown. Ưu tiên kiểm soát bản đồ thay vì chase."
+        },
+        "executionConstraint": null,
+        "commitRules": [
+          {
+            "id": "1c-lock-chain",
+            "names": [
+              "Malphite",
+              "Nautilus"
+            ],
+            "text": "Có nhiều nguồn khóa theo tag baseline. Nếu một công cụ đã dùng, vẫn kiểm tra các nguồn còn lại trước khi tiếp cận; không mặc định chuỗi CC hoặc thời lượng khóa. Giữ đường rút và chờ đồng đội đủ tầm.",
+            "evidenceLevel": "E2",
+            "inputLevel": "E1"
+          }
+        ],
+        "macroBranches": [
+          {
+            "when": "Wave đã crash, vision có và carry đủ tầm",
+            "action": "Để Gragas mở từ góc có follow-up; không dùng engage chỉ để đuổi mục tiêu rời xa objective."
+          },
+          {
+            "when": "Mất prio, thiếu người hoặc không biết vị trí địch",
+            "action": "Không vào pit mù. Đổi bãi, wave hoặc mục tiêu đối diện nếu an toàn; giữ Smite cho lượt có thể tranh."
+          }
+        ]
+      },
+      "b": {
+        "k": "duelist",
+        "items": [
+          "Kraken Slayer",
+          "Blade of the Ruined King",
+          "Death's Dance",
+          "Sterak's Gage",
+          "Guardian Angel"
+        ],
+        "boots": "Gluttonous Greaves",
+        "rune": "Lethal Tempo",
+        "minor": [
+          "Brutal",
+          "Cut Down",
+          "Legend: Alacrity",
+          "Bone Plating"
+        ],
+        "quest": null,
+        "resourceNote": "",
+        "starter": "Long Sword",
+        "spell": "Flash + Smite",
+        "skill": "Q E W Q R / Q>E>W",
+        "notes": [
+          {
+            "item": "Guardian Angel",
+            "why": "Áp lực tiếp cận/khống chế: Malphite, Lee Sin, Nautilus. Giữ công cụ phòng thủ cho lượt commit."
+          }
+        ],
+        "coverage": "Archetype theo tướng · heuristic",
+        "plan": "bruiser",
+        "bootsFirst": false,
+        "stratMode": "adaptive",
+        "decision": {
+          "p": "bruiser",
+          "why": "Nhiều nguồn khóa hoặc áp sát đã biết: tăng cơ hội sống qua lượt vào."
+        },
+        "changes": [
+          {
+            "item": "Guardian Angel",
+            "why": "Áp lực tiếp cận/khống chế: Malphite, Lee Sin, Nautilus. Giữ công cụ phòng thủ cho lượt commit.",
+            "priority": 90,
+            "auto": true,
+            "chosen": false,
+            "slot": 4,
+            "replace": "Terminus"
+          }
+        ],
+        "blockedOptions": [],
+        "alternatives": [
+          {
+            "item": "Guardian Angel",
+            "why": "Áp lực tiếp cận/khống chế: Malphite, Lee Sin, Nautilus. Giữ công cụ phòng thủ cho lượt commit.",
+            "priority": 90,
+            "auto": true,
+            "chosen": true,
+            "slot": 4,
+            "replace": null
+          },
+          {
+            "item": "Black Cleaver",
+            "why": "Frontline: Malphite, Nautilus. Tăng khả năng xử lý mục tiêu chịu đòn; không mặc định họ đã có giáp/MR.",
+            "priority": 65,
+            "auto": false,
+            "chosen": false,
+            "slot": 4,
+            "replace": "Guardian Angel"
+          }
+        ]
+      },
+      "intelligence": {
+        "champion": "Master Yi",
+        "patch": "7.3g",
+        "role": 1,
+        "archetype": "bruiser",
+        "knownRoles": [
+          {
+            "name": "Baron",
+            "ally": null,
+            "enemy": null,
+            "matchupReady": false
+          },
+          {
+            "name": "Jungle",
+            "ally": "Master Yi",
+            "enemy": "Lee Sin",
+            "matchupReady": true
+          },
+          {
+            "name": "Mid",
+            "ally": "Ahri",
+            "enemy": "Orianna",
+            "matchupReady": true
+          },
+          {
+            "name": "ADC",
+            "ally": "Ashe",
+            "enemy": "Jinx",
+            "matchupReady": false
+          },
+          {
+            "name": "Support",
+            "ally": null,
+            "enemy": null,
+            "matchupReady": false
+          }
+        ],
+        "knownIdentities": {
+          "ally": [
+            "Shen",
+            "Master Yi",
+            "Ahri",
+            "Ashe",
+            "Gragas"
+          ],
+          "enemy": [
+            "Malphite",
+            "Lee Sin",
+            "Orianna",
+            "Jinx",
+            "Nautilus"
+          ]
+        },
+        "mission": "reset",
+        "engageType": "primary",
+        "plannedItems": [
+          {
+            "item": "Blade of the Ruined King",
+            "kind": "Sát thương theo máu hiện tại",
+            "condition": "Cần thời gian đánh và tiếp cận; không phải sát thương chuẩn.",
+            "slot": 2
+          }
+        ],
+        "evidence": "E1 inherited; E2 conditional inference; no empirical calibration"
+      },
+      "brief": "RIFT STRATEGIST v1c · Master Yi Jungle\n7.3g | CN 2026-11-27 | 5/5 + 5/5 · Provisional · Draft tạm thời\nARCHETYPE: AD Bruiser · Nhiều nguồn khóa hoặc áp sát đã biết: tăng cơ hội sống qua lượt vào.\nMISSION: Reset carry: vào sau cửa sổ lockdown, tìm takedown đầu tiên; không làm tanker mở giao tranh.\nBUILD: Long Sword → Kraken Slayer → Gluttonous Greaves → Blade of the Ruined King → Death's Dance → Sterak's Gage → Guardian Angel\nCORE: Kraken Slayer → Blade of the Ruined King\nRUNES: Lethal Tempo / Brutal, Cut Down, Legend: Alacrity, Bone Plating\nSPELL: Flash + Smite\nSKILL: Q E W Q R / Q>E>W\nRESOURCE: Không có lưu ý riêng\nSITUATIONAL: Guardian Angel (in build) — Áp lực tiếp cận/khống chế: Malphite, Lee Sin, Nautilus. Giữ công cụ phòng thủ cho lượt commit.; Black Cleaver thay Guardian Angel — Frontline: Malphite, Nautilus. Tăng khả năng xử lý mục tiêu chịu đòn; không mặc định họ đã có giáp/MR.\nWIN: Tạm thời: Giữ tuyến trước và đánh mục tiêu an toàn gần nhất. (Hai hướng đội hình gần nhau; chọn theo diễn biến.)\nEARLY: Ưu tiên full clear; chỉ cắt route khi gank rõ. Chưa có strongside rõ; chọn lane theo wave, setup và vị trí thực tế.\nTRADE: Tránh tranh bãi/cua khi lane không hỗ trợ, ưu tiên level 5.\nMID: Clear về hướng có setup; Chưa có strongside rõ; chọn lane theo wave, setup và vị trí thực tế. Mất prio thì đổi tài nguyên.\nFIGHT: Vào sau khi lockdown nguy hiểm đã dùng; đánh mục tiêu tiếp cận được để lấy reset. Theo nhịp mở của Gragas. Không làm tanker mở giao tranh.\nTEAM ROLES: Fight carry: Ashe · Primary engage: Gragas · Peel: Shen\nTHREATS: Nautilus R — R chỉ định; tránh đứng chồng đường hất tung.; Malphite R — Giãn đội hình; giữ công cụ phòng thủ cho engage.; Orianna R — Theo dõi vị trí bóng, không đứng cụm quanh người mang bóng.\nENEMY PLAN: Giãn đội hình, tránh đứng chồng tại cửa hẹp.\nCOMMIT RULES: [E2 từ E1] Có nhiều nguồn khóa theo tag baseline. Nếu một công cụ đã dùng, vẫn kiểm tra các nguồn còn lại trước khi tiếp cận; không mặc định chuỗi CC hoặc thời lượng khóa. Giữ đường rút và chờ đồng đội đủ tầm.\nMACRO IF/THEN: Wave đã crash, vision có và carry đủ tầm → Để Gragas mở từ góc có follow-up; không dùng engage chỉ để đuổi mục tiêu rời xa objective. | Mất prio, thiếu người hoặc không biết vị trí địch → Không vào pit mù. Đổi bãi, wave hoặc mục tiêu đối diện nếu an toàn; giữ Smite cho lượt có thể tranh.\nSTRONGSIDE: Chưa có strongside rõ; chọn lane theo wave, setup và vị trí thực tế.\nWEAKSIDE: Không mặc định lane nào weakside.\nOBJECTIVE: Crash wave gần mục tiêu và reset đủ sớm; ưu tiên quân số, máu và tầm nhìn. Giữ tuyến trước và đánh mục tiêu an toàn gần nhất. Giữ Smite và kiểm tra vị trí jungle địch; nếu thiếu prio, cân nhắc đổi mục tiêu.\nAVOID: Tránh chia lẻ DPS; giữ đường lùi, không đuổi carry qua frontline.\nBEHIND: Giữ Kraken Slayer; nếu không thể gây damage vì bị hạ sớm, mua component chống chịu trước món tình huống. Đổi tài nguyên nếu không thể contest an toàn.\nEVEN: Hoàn thành Kraken Slayer → Blade of the Ruined King theo nhịp recall; giày theo áp lực matchup. Chỉ commit khi có quân số và cooldown.\nAHEAD: Dùng core spike để ép wave, vision và mục tiêu; bảo toàn shutdown. Ưu tiên kiểm soát bản đồ thay vì chase.\nNOTES: Xử lý chống chịu từ build dự kiến (chưa mua): Blade of the Ruined King (slot 2) — Sát thương theo máu hiện tại: Cần thời gian đánh và tiếp cận; không phải sát thương chuẩn.\nBuild và phân vai chưa xác nhận là dự kiến; heuristic, không phải xác suất thắng.\nSTRATEGIC CONTEXT (định tính, không dự báo thắng): Cẩn trọng · Malphite: Nếu công cụ khóa còn sẵn, giữ đường rút và chờ cửa sổ tiếp xúc; không giả định đối thủ chắc chắn khóa được bạn. [quy tắc biên tập · E2 từ E1] | Phối hợp · Ahri: Giữ khoảng cách có thể nhận bảo kê để duy trì DPS; không giả định shield/CC luôn sẵn sàng. [quy tắc biên tập · E2 từ E1]"
+    }
+  },
+  "pageErrors": [],
+  "httpRequests": []
+}

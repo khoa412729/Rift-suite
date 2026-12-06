@@ -1,3 +1,17 @@
+# Rift Suite — consolidated workspace
+
+One workspace for Rift Core, Rift Strategist and Rift Laboratory. Consolidation does not promote any development checkpoint to a release.
+
+| Module | Path | Imported checkpoint |
+|---|---|---|
+| Rift Core | [rift-core/](rift-core/README.md) | develop/m1 |
+| Rift Strategist | [strategy/](strategy/README.md) | develop/v1c |
+| Rift Laboratory | Repository root | main (v1.1 candidate) |
+
+Laboratory retains its existing root layout and pinned `core/` data; `rift-core/` is the separate shared knowledge project. Module-local workflows are preserved as source but not activated by GitHub Actions at nested paths. See [migration record](docs/RIFT_CONSOLIDATION.md) for exact source revisions and limits.
+
+---
+
 # Rift Laboratory v1.1 Finalization Candidate
 
 Current checkpoint: v1.1 Finalization & Development Infrastructure. This is a candidate, not a certified final release. Core R2 / Ranked 7.3g pinned; no expansion of mechanism coverage. Start with `qa/quality/release_gate.json` for the actual decision, then `quality/requirements.json`, `quality/debt.json`, `quality/coverage.json`, `quality/sources.json`, `quality/regression.json`, and `quality/pins.json`.
