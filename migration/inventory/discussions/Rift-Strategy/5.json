@@ -1,0 +1,162 @@
+{
+  "comments": [
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/5#issuecomment-7267242535",
+      "body": "Targeted positive/negative/exception controls added in qa_decision_context.py and qa_control_windows.py; 45/45 passed. No empirical efficacy or independent human strategic validation claimed. Existing ranking A/B suite now in CI (104cf5d). Broad independent benchmark and evidence-based calibration remain open.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7267242535,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Targeted positive/negative/exception controls added in qa_decision_context.py and qa_control_windows.py; 45/45 passed. No empirical efficacy or independent human strategic validation claimed. Existing ranking A/B suite now in CI (<a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/khoa412729/Rift-Strategy/commit/104cf5df7931a2c30a2138e0cb6fa110510a9d71/hovercard\" href=\"https://github.com/khoa412729/Rift-Strategy/commit/104cf5df7931a2c30a2138e0cb6fa110510a9d71\"><tt>104cf5d</tt></a>). Broad independent benchmark and evidence-based calibration remain open.</p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/5#issuecomment-7268456521",
+      "body": "Checkpoint 08 adds fixed named mechanism expectations: 85 assertions PASS with positive/negative/exception and multiple-threat checks; exact prior build/order/mission and Draft-score comparisons. 195 historical ranking contexts unchanged. No measured matchup efficacy or native collision validation. https://github.com/khoa412729/Rift-Strategy/actions/runs/46350699389",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7268456521,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 08 adds fixed named mechanism expectations: 85 assertions PASS with positive/negative/exception and multiple-threat checks; exact prior build/order/mission and Draft-score comparisons. 195 historical ranking contexts unchanged. No measured matchup efficacy or native collision validation. <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46350699389\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46350699389</a></p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/5#issuecomment-7268926478",
+      "body": "Checkpoint 09 benchmark: 103 source-derived assertions, eight named pairs in both perspectives, exception/multiple-threat, provenance, actual picker/navigation/deletion, exact scoring and build comparison. 195 historical ranking contexts unchanged, 49457 stress assertions pass. Historical 104 exact lifecycle checks retained on frozen artifact; new evidence panel intentional. https://github.com/khoa412729/Rift-Strategy/actions/runs/46354015460. Native interaction and broader independent efficacy benchmark remain open.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7268926478,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 09 benchmark: 103 source-derived assertions, eight named pairs in both perspectives, exception/multiple-threat, provenance, actual picker/navigation/deletion, exact scoring and build comparison. 195 historical ranking contexts unchanged, 49457 stress assertions pass. Historical 104 exact lifecycle checks retained on frozen artifact; new evidence panel intentional. <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46354015460\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46354015460</a>. Native interaction and broader independent efficacy benchmark remain open.</p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/5#issuecomment-7269297801",
+      "body": "Checkpoint 10: 127 survivability assertions, both perspectives and ally Kindred, negative/exception/multi-threat, actual UI and deletion. 195 ranking contexts unchanged, 49457 stress assertions pass. Historical exact Draft and lifecycle comparators rerun on frozen verified artifacts; current decision and mechanism tests active. https://github.com/khoa412729/Rift-Strategy/actions/runs/46356606395. Independent broad efficacy and native validation remain open.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7269297801,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 10: 127 survivability assertions, both perspectives and ally Kindred, negative/exception/multi-threat, actual UI and deletion. 195 ranking contexts unchanged, 49457 stress assertions pass. Historical exact Draft and lifecycle comparators rerun on frozen verified artifacts; current decision and mechanism tests active. <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46356606395\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46356606395</a>. Independent broad efficacy and native validation remain open.</p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/5#issuecomment-7269597849",
+      "body": "Checkpoint 11: 148 power-window controls, seven abilities, both sides, own without enemies, ally advice, negative cases, bounded ordering and actual UI/deletion. 195 ranking contexts unchanged, 49457 stress assertions pass; historical exact comparators on frozen verified artifacts. https://github.com/khoa412729/Rift-Strategy/actions/runs/46358760013. Broad independent efficacy and native validation still open.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7269597849,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 11: 148 power-window controls, seven abilities, both sides, own without enemies, ally advice, negative cases, bounded ordering and actual UI/deletion. 195 ranking contexts unchanged, 49457 stress assertions pass; historical exact comparators on frozen verified artifacts. <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46358760013\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46358760013</a>. Broad independent efficacy and native validation still open.</p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/5#issuecomment-7270027588",
+      "body": "Checkpoint 12: 88 fixed synthesis assertions on both teams, multiple threats, beam exception, ally Kindred, manual build, blind draft, role setup, UI consistency and deletion. 195 ranking contexts unchanged and 49457 stress assertions pass. https://github.com/khoa412729/Rift-Strategy/actions/runs/46361759410. Next independent decision-quality benchmark; no empirical efficacy or native test claim.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7270027588,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 12: 88 fixed synthesis assertions on both teams, multiple threats, beam exception, ally Kindred, manual build, blind draft, role setup, UI consistency and deletion. 195 ranking contexts unchanged and 49457 stress assertions pass. <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46361759410\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46361759410</a>. Next independent decision-quality benchmark; no empirical efficacy or native test claim.</p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/5#issuecomment-7270651444",
+      "body": "Checkpoint 13: predeclared 24 editorial hypotheses, first 23 PASS/1 FAIL (M07) at https://github.com/khoa412729/Rift-Strategy/actions/runs/46365037733. Repaired control classification, then corrected invalid supplemental Lux fixture (failure preserved at run 46365559775). Final full CI PASS https://github.com/khoa412729/Rift-Strategy/actions/runs/46365930918, 24/24 unchanged hypotheses, 115 synthesis assertions, 22 v1b comparable cases PASS and 2 NA. No empirical or independent human validation; keep issue open.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7270651444,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 13: predeclared 24 editorial hypotheses, first 23 PASS/1 FAIL (M07) at <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46365037733\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46365037733</a>. Repaired control classification, then corrected invalid supplemental Lux fixture (failure preserved at run 46365559775). Final full CI PASS <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46365930918\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46365930918</a>, 24/24 unchanged hypotheses, 115 synthesis assertions, 22 v1b comparable cases PASS and 2 NA. No empirical or independent human validation; keep issue open.</p>"
+    }
+  ],
+  "url": "https://github.com/khoa412729/Rift-Strategy/issues/5",
+  "title": "khoa412729/Rift-Strategy Issue #5 comments",
+  "display_url": "https://github.com/khoa412729/Rift-Strategy/issues/5",
+  "display_title": "khoa412729/Rift-Strategy Issue #5 comments"
+}

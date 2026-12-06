@@ -1,0 +1,206 @@
+{
+  "comments": [
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/4#issuecomment-7267242039",
+      "body": "Checkpoints ee4a477 and 6bb5712: local matchup certainty and AP lower-bound resource cleanup; shared control-window guidance in Draft/Build/Game Plan and export. 22 context + 23 control-window controls PASS; 456 supported role-mode scenarios, no core or scoring weight changes. Targeted integration, not full unified decision engine acceptance. https://github.com/khoa412729/Rift-Strategy/actions/runs/46342113010",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7267242039,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoints <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/khoa412729/Rift-Strategy/commit/ee4a4774f219bd01613a6dc93a271ae9fc2f9b51/hovercard\" href=\"https://github.com/khoa412729/Rift-Strategy/commit/ee4a4774f219bd01613a6dc93a271ae9fc2f9b51\"><tt>ee4a477</tt></a> and <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/khoa412729/Rift-Strategy/commit/6bb57127bbd08dac7e8772f8a04beb95158bcc89/hovercard\" href=\"https://github.com/khoa412729/Rift-Strategy/commit/6bb57127bbd08dac7e8772f8a04beb95158bcc89\"><tt>6bb5712</tt></a>: local matchup certainty and AP lower-bound resource cleanup; shared control-window guidance in Draft/Build/Game Plan and export. 22 context + 23 control-window controls PASS; 456 supported role-mode scenarios, no core or scoring weight changes. Targeted integration, not full unified decision engine acceptance. <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46342113010\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46342113010</a></p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/4#issuecomment-7268455979",
+      "body": "Checkpoint 08 integrates conditional dash, blink, unstoppable entry and nearby knockback windows across Draft, Build, Game Plan and export. Eight named pairs, both perspectives; no scoring or item-selection changes intended; expanded QA PASS. https://github.com/khoa412729/Rift-Strategy/actions/runs/46350699389. Broader integration remains open.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7268455979,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 08 integrates conditional dash, blink, unstoppable entry and nearby knockback windows across Draft, Build, Game Plan and export. Eight named pairs, both perspectives; no scoring or item-selection changes intended; expanded QA PASS. <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46350699389\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46350699389</a>. Broader integration remains open.</p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/4#issuecomment-7268925905",
+      "body": "Checkpoint 09: shared delivery guidance integrated into Draft, Build, Game Plan, copied brief; attack denial, projectile denial, beam/spell exceptions. 103 new controls pass with prior build/order/mission/legacy advice and Draft scoring preserved in tested cases. https://github.com/khoa412729/Rift-Strategy/actions/runs/46354015460. No rank weight or release.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7268925905,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 09: shared delivery guidance integrated into Draft, Build, Game Plan, copied brief; attack denial, projectile denial, beam/spell exceptions. 103 new controls pass with prior build/order/mission/legacy advice and Draft scoring preserved in tested cases. <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46354015460\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46354015460</a>. No rank weight or release.</p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/4#issuecomment-7269297209",
+      "body": "Checkpoint 10 integrates survival distinctions and own/enemy/ally Kindred windows into Draft, Build, Game Plan and export. 127 checks pass, prior build/order/mission/score preserved in tested cases. No automatic item changes, no rank weights. https://github.com/khoa412729/Rift-Strategy/actions/runs/46356606395",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7269297209,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 10 integrates survival distinctions and own/enemy/ally Kindred windows into Draft, Build, Game Plan and export. 127 checks pass, prior build/order/mission/score preserved in tested cases. No automatic item changes, no rank weights. <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46356606395\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46356606395</a></p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/4#issuecomment-7269597208",
+      "body": "Checkpoint 11: power windows use explicit unknown progress, own/ally/enemy context and shared Draft/Build/Game Plan/export; 148 controls pass, existing build/order/mission/score preserved in named cases. No rank weights or assumed purchase. https://github.com/khoa412729/Rift-Strategy/actions/runs/46358760013",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7269597208,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 11: power windows use explicit unknown progress, own/ally/enemy context and shared Draft/Build/Game Plan/export; 148 controls pass, existing build/order/mission/score preserved in named cases. No rank weights or assumed purchase. <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46358760013\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46358760013</a></p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/4#issuecomment-7270026943",
+      "body": "Checkpoint 12: conditional setup, two prioritized groups, retained remaining checks and fallback shared across selected Draft, Build, Game Plan and export. 88 synthesis assertions pass, exact prior plan/build/order/alerts and Draft scores in named cases. https://github.com/khoa412729/Rift-Strategy/actions/runs/46361759410. Broader legacy conflict review remains open.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7270026943,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 12: conditional setup, two prioritized groups, retained remaining checks and fallback shared across selected Draft, Build, Game Plan and export. 88 synthesis assertions pass, exact prior plan/build/order/alerts and Draft scores in named cases. <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46361759410\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46361759410</a>. Broader legacy conflict review remains open.</p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/4#issuecomment-7270650354",
+      "body": "Checkpoint 13: fixed inherited multi-lock grouping, retaining source distinction and existing direct blocker priorities. 115 synthesis assertions and unchanged 24-case quality fixture PASS in https://github.com/khoa412729/Rift-Strategy/actions/runs/46365930918; no rank/build changes. Broad conflict review remains open.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7270650354,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 13: fixed inherited multi-lock grouping, retaining source distinction and existing direct blocker priorities. 115 synthesis assertions and unchanged 24-case quality fixture PASS in <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46365930918\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46365930918</a>; no rank/build changes. Broad conflict review remains open.</p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/4#issuecomment-7273525210",
+      "body": "Checkpoint 16: confirmed local opponent threat priority retained under unrelated role flex; independent enumeration, 16 cases/130 assertions, six intended changes, unchanged other plan fields/build/order/ban. Full CI https://github.com/khoa412729/Rift-Strategy/actions/runs/46385277107. Broader assignment uncertainty remains open.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7273525210,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 16: confirmed local opponent threat priority retained under unrelated role flex; independent enumeration, 16 cases/130 assertions, six intended changes, unchanged other plan fields/build/order/ban. Full CI <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46385277107\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46385277107</a>. Broader assignment uncertainty remains open.</p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/4#issuecomment-7274006582",
+      "body": "Checkpoint 17: engagement eligibility uses actual selected archetype and all feasible teammate roles; 14 cases/73 assertions, two intended Gragas flex changes, confirmed tank/AP and alternative opener preserved; exact named build/order/ban/threat parity. Full CI https://github.com/khoa412729/Rift-Strategy/actions/runs/46388571569. Carry/peel/resource uncertainty remains open; Preview 16 unchanged.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7274006582,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 17: engagement eligibility uses actual selected archetype and all feasible teammate roles; 14 cases/73 assertions, two intended Gragas flex changes, confirmed tank/AP and alternative opener preserved; exact named build/order/ban/threat parity. Full CI <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46388571569\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46388571569</a>. Carry/peel/resource uncertainty remains open; Preview 16 unchanged.</p>"
+    }
+  ],
+  "url": "https://github.com/khoa412729/Rift-Strategy/issues/4",
+  "title": "khoa412729/Rift-Strategy Issue #4 comments",
+  "display_url": "https://github.com/khoa412729/Rift-Strategy/issues/4",
+  "display_title": "khoa412729/Rift-Strategy Issue #4 comments"
+}

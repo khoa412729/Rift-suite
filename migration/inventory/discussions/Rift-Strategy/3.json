@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/3#issuecomment-7267241490",
+      "body": "Checkpoint 6bb5712: 3 scoped patch-labelled E3 source-reviewed control-window claims (Olaf/Sivir/Morgana); inherited 17 E1 retained, derived guidance E2. Typed activation scope, source limits, conflict/negative checks. 22 schema and 23 mechanism controls PASS. Full decision-value roster review and independent in-game verification open. https://github.com/khoa412729/Rift-Strategy/actions/runs/46342113010",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7267241490,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/khoa412729/Rift-Strategy/commit/6bb57127bbd08dac7e8772f8a04beb95158bcc89/hovercard\" href=\"https://github.com/khoa412729/Rift-Strategy/commit/6bb57127bbd08dac7e8772f8a04beb95158bcc89\"><tt>6bb5712</tt></a>: 3 scoped patch-labelled E3 source-reviewed control-window claims (Olaf/Sivir/Morgana); inherited 17 E1 retained, derived guidance E2. Typed activation scope, source limits, conflict/negative checks. 22 schema and 23 mechanism controls PASS. Full decision-value roster review and independent in-game verification open. <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46342113010\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46342113010</a></p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/3#issuecomment-7268455360",
+      "body": "Checkpoint 08 (9594142): six patch-labelled source-reviewed ability records, nine total E3 claims, 17 inherited E1 preserved. Typed target-access distinctions and dual-source conditional advice. 26 schema checks and 85 target-access assertions PASS: https://github.com/khoa412729/Rift-Strategy/actions/runs/46350699389. Native tests/full roster review remain open.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7268455360,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 08 (<a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/khoa412729/Rift-Strategy/commit/9594142f3958aa5ee520fba4002f7262e0b24565/hovercard\" href=\"https://github.com/khoa412729/Rift-Strategy/commit/9594142f3958aa5ee520fba4002f7262e0b24565\"><tt>9594142</tt></a>): six patch-labelled source-reviewed ability records, nine total E3 claims, 17 inherited E1 preserved. Typed target-access distinctions and dual-source conditional advice. 26 schema checks and 85 target-access assertions PASS: <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46350699389\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46350699389</a>. Native tests/full roster review remain open.</p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/3#issuecomment-7268925440",
+      "body": "Checkpoint 09: six named damage-delivery ability descriptions reviewed from patch 7.3g-labelled sources, Jax on-hit dodge corroborated by official 6.1b notes. 15 E3 records, 17 inherited E1, 30 schema controls. Full CI PASS https://github.com/khoa412729/Rift-Strategy/actions/runs/46354015460. No whole-field promotion/native collision certification.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7268925440,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 09: six named damage-delivery ability descriptions reviewed from patch 7.3g-labelled sources, Jax on-hit dodge corroborated by official 6.1b notes. 15 E3 records, 17 inherited E1, 30 schema controls. Full CI PASS <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46354015460\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46354015460</a>. No whole-field promotion/native collision certification.</p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/3#issuecomment-7269296612",
+      "body": "Checkpoint 10: seven source-reviewed survival abilities, 22 total E3 and 17 inherited E1 records. 34 schema controls and 127 survival controls passed: https://github.com/khoa412729/Rift-Strategy/actions/runs/46356606395. No native execution/full roster certification.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7269296612,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 10: seven source-reviewed survival abilities, 22 total E3 and 17 inherited E1 records. 34 schema controls and 127 survival controls passed: <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46356606395\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46356606395</a>. No native execution/full roster certification.</p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/3#issuecomment-7269596649",
+      "body": "Checkpoint 11: seven power ability records, 29 total E3 and 17 inherited E1; 38 structural checks and 148 power assertions pass. Veigar inconsistent stack count omitted; Kindred R/passive coexist. https://github.com/khoa412729/Rift-Strategy/actions/runs/46358760013. No native or full roster certification.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7269596649,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 11: seven power ability records, 29 total E3 and 17 inherited E1; 38 structural checks and 148 power assertions pass. Veigar inconsistent stack count omitted; Kindred R/passive coexist. <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46358760013\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46358760013</a>. No native or full roster certification.</p>"
+    }
+  ],
+  "url": "https://github.com/khoa412729/Rift-Strategy/issues/3",
+  "title": "khoa412729/Rift-Strategy Issue #3 comments",
+  "display_url": "https://github.com/khoa412729/Rift-Strategy/issues/3",
+  "display_title": "khoa412729/Rift-Strategy Issue #3 comments"
+}

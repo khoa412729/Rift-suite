@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/2#issuecomment-7267240918",
+      "body": "Checkpoint afd6150: consolidated planFor, stratModeFor and stratRank, removed three superseded definitions. 33/33 behavioral parity checks against imported v1c; canonical build verified in https://github.com/khoa412729/Rift-Strategy/actions/runs/46340880288. Remaining overrides/dependency/reachability review open.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7267240918,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/khoa412729/Rift-Strategy/commit/afd6150ffda8a047b60f8c898629075f08b377bf/hovercard\" href=\"https://github.com/khoa412729/Rift-Strategy/commit/afd6150ffda8a047b60f8c898629075f08b377bf\"><tt>afd6150</tt></a>: consolidated planFor, stratModeFor and stratRank, removed three superseded definitions. 33/33 behavioral parity checks against imported v1c; canonical build verified in <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46340880288\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46340880288</a>. Remaining overrides/dependency/reachability review open.</p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/2#issuecomment-7268035227",
+      "body": "Checkpoint 06: 83648e9 consolidated cand5/recommend/banRank and three explanation/briefing wrappers; 88e3f40 corrected invalid S-draft fixture and added restricted-pool/depth-3 controls. Full CI PASS, 49 exact parity contexts / 100 assertions, 195 ranking contexts unchanged vs v1b, 715 all-role scenarios and 49,457 stress assertions. https://github.com/khoa412729/Rift-Strategy/actions/runs/46347871964. Architecture remains PARTIAL pending UI wrapper and legacy reachability audit.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7268035227,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 06: <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/khoa412729/Rift-Strategy/commit/83648e9a9e25a1c1757255e7900a26165815413a/hovercard\" href=\"https://github.com/khoa412729/Rift-Strategy/commit/83648e9a9e25a1c1757255e7900a26165815413a\"><tt>83648e9</tt></a> consolidated cand5/recommend/banRank and three explanation/briefing wrappers; <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/khoa412729/Rift-Strategy/commit/88e3f40f40d352f684d03fac959fcda8f2d22f2b/hovercard\" href=\"https://github.com/khoa412729/Rift-Strategy/commit/88e3f40f40d352f684d03fac959fcda8f2d22f2b\"><tt>88e3f40</tt></a> corrected invalid S-draft fixture and added restricted-pool/depth-3 controls. Full CI PASS, 49 exact parity contexts / 100 assertions, 195 ranking contexts unchanged vs v1b, 715 all-role scenarios and 49,457 stress assertions. <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46347871964\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46347871964</a>. Architecture remains PARTIAL pending UI wrapper and legacy reachability audit.</p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/2#issuecomment-7268289381",
+      "body": "Checkpoint 07: 052010d consolidates seven UI/picker/runtime wrappers and composition/export paths. All CI steps PASS in https://github.com/khoa412729/Rift-Strategy/actions/runs/46349627107 — 104 lifecycle assertions, 49 exact decision contexts, 195 ranking contexts unchanged vs v1b, 715 all-role scenarios and full sampled stress. Static scan finds no direct named-function replacement matching examined patterns; architecture remains PARTIAL pending bounded dependency/reachability review. Next prioritize decision-value knowledge expansion, not additional abstraction.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7268289381,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 07: <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/khoa412729/Rift-Strategy/commit/052010d206baa3780fe70ae1d92df9e51b1c3a1d/hovercard\" href=\"https://github.com/khoa412729/Rift-Strategy/commit/052010d206baa3780fe70ae1d92df9e51b1c3a1d\"><tt>052010d</tt></a> consolidates seven UI/picker/runtime wrappers and composition/export paths. All CI steps PASS in <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46349627107\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46349627107</a> — 104 lifecycle assertions, 49 exact decision contexts, 195 ranking contexts unchanged vs v1b, 715 all-role scenarios and full sampled stress. Static scan finds no direct named-function replacement matching examined patterns; architecture remains PARTIAL pending bounded dependency/reachability review. Next prioritize decision-value knowledge expansion, not additional abstraction.</p>"
+    },
+    {
+      "url": "https://github.com/khoa412729/Rift-Strategy/issues/2#issuecomment-7273524388",
+      "body": "Checkpoint 15: 30 exact decision/DOM cases, 781 assertions, 129/146 inventoried named functions observed; no deletion solely based on unobserved code. Full CI https://github.com/khoa412729/Rift-Strategy/actions/runs/46381348917. Architecture remains partial.",
+      "user": {
+        "login": "khoa412729",
+        "name": "khoa412729",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+        "id": 16910893
+      },
+      "id": 7273524388,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Checkpoint 15: 30 exact decision/DOM cases, 781 assertions, 129/146 inventoried named functions observed; no deletion solely based on unobserved code. Full CI <a href=\"https://github.com/khoa412729/Rift-Strategy/actions/runs/46381348917\">https://github.com/khoa412729/Rift-Strategy/actions/runs/46381348917</a>. Architecture remains partial.</p>"
+    }
+  ],
+  "url": "https://github.com/khoa412729/Rift-Strategy/issues/2",
+  "title": "khoa412729/Rift-Strategy Issue #2 comments",
+  "display_url": "https://github.com/khoa412729/Rift-Strategy/issues/2",
+  "display_title": "khoa412729/Rift-Strategy Issue #2 comments"
+}
