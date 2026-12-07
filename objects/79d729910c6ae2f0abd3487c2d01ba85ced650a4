@@ -1,0 +1,117 @@
+name: Rift Laboratory quality and gated delivery
+on:
+  push:
+    branches: [main, develop/core-snapshot-pilot]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    outputs:
+      release_status: ${{ steps.gate.outputs.release_status }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Install pinned test tools
+        run: |
+          python -m pip install playwright==1.57.0
+          npm install -g typescript@5.8.3
+          python -m playwright install --with-deps chromium
+          chromium_path=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          test -x "$chromium_path"
+          sudo ln -sf "$chromium_path" /usr/bin/chromium
+          /usr/bin/chromium --version
+      - name: Run fresh quality gate and package candidate
+        id: gate
+        shell: bash
+        run: |
+          set +e
+          python dev/quality_gate.py --allow-blocked --out "$RUNNER_TEMP/Rift_Laboratory_candidate.zip"
+          rc=$?
+          set -e
+          python - "$rc" <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          path = Path('qa/quality/release_gate.json')
+          report = json.loads(path.read_text()) if path.exists() else {}
+          status = report.get('status', 'FAIL')
+          required = {'build', 'package', 'focused', 'consolidation', 'completion', 'manual_stress', 'finalization', 'inherited'}
+          suites = report.get('suites', {})
+          if any(suites.get(name, {}).get('status') != 'PASS' for name in required):
+              status = 'FAIL'
+          if status not in ('PASS', 'BLOCKED', 'FAIL'):
+              status = 'FAIL'
+          if int(sys.argv[1]) != 0:
+              status = 'FAIL'
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f'release_status={status}\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write(f'## Release status: {status}\n\nBLOCKED is candidate-only; it is not release eligibility.\n')
+          if status == 'FAIL':
+              sys.exit(1)
+          PY
+          test -s "$RUNNER_TEMP/Rift_Laboratory_candidate.zip"
+      - name: Upload run evidence and checkpoint QA files
+        if: ${{ always() && steps.gate.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-evidence
+          path: |
+            qa/quality/
+            qa/v11/*.json
+            qa/v11/inherited/
+            qa/regression/*.json
+            qa/regression/*.log
+            qa/regression/*.status
+            MANIFEST.json
+          if-no-files-found: error
+      - name: Upload candidate package
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rift-laboratory-candidate
+          path: ${{ runner.temp }}/Rift_Laboratory_candidate.zip
+          if-no-files-found: error
+  release-eligibility:
+    needs: quality
+    if: ${{ always() && startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Enforce official release gate
+        env:
+          GATE: ${{ needs.quality.outputs.release_status }}
+          QA_RESULT: ${{ needs.quality.result }}
+        run: |
+          if [[ "$QA_RESULT" != success || "$GATE" != PASS ]]; then
+            echo 'Official release blocked: QA and all acceptance gates must PASS.'
+            exit 1
+          fi
+  deliver:
+    needs: [quality, release-eligibility]
+    if: ${{ startsWith(github.ref, 'refs/tags/v') && needs.quality.outputs.release_status == 'PASS' && needs.release-eligibility.result == 'success' && !contains(github.ref_name, '-rc.') }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: rift-laboratory-candidate
+          path: dist
+      - name: Create draft release for human approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" dist/Rift_Laboratory_candidate.zip --verify-tag --draft --title "Rift Laboratory $TAG" --notes 'Automated quality gate PASS. Draft only; review evidence before publishing.'
