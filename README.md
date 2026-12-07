@@ -1,16 +1,16 @@
-# Rift Suite — migration staging
+# Rift Core — Wild Rift Knowledge Base
 
-**DO NOT DELETE the three source repositories yet.** The inventory is recorded, but the actual full-history transfer requires cross-repository Git authentication. The migration script and workflow do not delete any source.
+Rift Core là kho dữ liệu và kiến thức dùng chung cho Rift Strategist, Rift Laboratory và Yi Lab. Mục tiêu là tập hợp thông tin từ Riot/Tencent, nguồn cộng đồng, dữ liệu mở và thực nghiệm trong game; lưu rõ nguồn, phiên bản, điều kiện và độ tin cậy của từng thông tin.
 
-## Run the migration
+**Trạng thái:** M0 — Khởi động dự án. Danh mục 17 nguồn đã được đăng ký; chưa thu thập hoặc xác minh toàn bộ dữ liệu. Ranked 7.3g / Core R2 là baseline kế thừa, không phải cam kết về patch mới nhất.
 
-1. Create a GitHub fine-grained personal access token with access to Rift-Core, Rift-Strategy, Rift-Laboratory and Rift-suite. Grant Contents read/write, Workflows write, Actions read, Issues read and Pull requests read (Metadata read is implicit). Use a short expiry. A classic token with repo and workflow scopes also works, but is broader.
-2. In Rift-suite Settings → Secrets and variables → Actions, create repository secret RIFT_MIGRATION_TOKEN. Never send the token in a chat.
-3. Open Actions → Migrate Rift Suite (manual, non-destructive) → Run workflow. Enter MIGRATE.
-4. Review the run's VERIFIED_GIT_AND_ARCHIVE result, archive inventory and unavailable items. Revoke token once verification is complete. No deletion is automatic.
+## Điều hướng
+- [Kế hoạch phát triển](docs/ROADMAP.md)
+- [Bảng điều hành dự án](docs/PROJECT_STATUS.md)
+- [Nguyên tắc làm việc](AGENTS.md)
+- [Danh mục nguồn và chính sách bằng chứng](sources/registry.json)
+- [Công việc và vấn đề cần xử lý](management/backlog.json)
 
-Alternatively, run migration/migrate.py locally with Python 3, Git, and an authenticated GitHub CLI (gh auth login). Do not expose credentials.
+Rift Core không đưa ra lời khuyên chiến thuật, không thay thế ứng dụng mô phỏng và không bắt buộc các ứng dụng khác kết nối mạng khi chạy. Dữ liệu chưa biết phải được ghi nhận là chưa biết.
 
-The script imports all source branches/tags under legacy/<module>/, preserving commit identities, tags and reachable Git history; preserves PR head refs; archives release assets, GitHub discussion records, QA artifacts and available run logs to a dedicated archive branch. Active trees are mounted under core/, strategy/, and laboratory/ on main. The script verifies source and destination ref equality and module tree hashes using a fresh fetch. It refuses to force-push. Expired artifacts, unavailable logs or unfinished runs require review. Repository secrets, native GitHub issue/PR identity, settings and hosted release identity are not automatically reproduced; metadata is preserved as files. Nested module CI is not active until separately adapted.
-
-Active snapshots: Core develop/m1, Strategy develop/v1c, Laboratory develop/v1.1. All other branches including Laboratory's core-snapshot pilot and prior consolidation branch remain preserved as legacy refs. No pins changed or release promoted.
+Chưa có bản phát hành chính thức. Việc cập nhật dữ liệu cho các repo khác chỉ diễn ra sau khi kiểm tra tương thích và được phê duyệt.

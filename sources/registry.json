@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-11-30",
-  "status": "partial_rights_review_not_ingested",
+  "status": "draft_source_registry_not_ingested",
   "baseline_context": "Ranked 7.3g inherited; not a claim of live patch completeness",
   "policy": {
     "source_selection": "Use publisher statements for announced changes, reproducible client evidence for observed behavior, community sources for discovery and cross-checking. No universal source rank overrides field-specific evidence.",
@@ -38,9 +38,8 @@
       "limitations": "Official text is not a full executable specification.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "conditional",
-      "access_review": "terms_page_retrieved_not_data_endpoint",
-      "review_ref": "sources/rights_review.json"
+      "rights_review": "pending",
+      "access_review": "pending"
     },
     {
       "id": "tencent_cn",
@@ -52,9 +51,8 @@
       "limitations": "CN scope only; endpoint not directly tested in this checkpoint.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "unresolved",
-      "access_review": "public_documentation_found",
-      "review_ref": "sources/rights_review.json"
+      "rights_review": "pending",
+      "access_review": "pending"
     },
     {
       "id": "client_observations",
@@ -66,9 +64,8 @@
       "limitations": "Requires patch, region, mode, setup, raw evidence and reproduction; no observations imported.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "conditional",
-      "access_review": "case_by_case_no_endpoint",
-      "review_ref": "sources/rights_review.json"
+      "rights_review": "pending",
+      "access_review": "pending"
     },
     {
       "id": "liquipedia_wr",
@@ -80,9 +77,8 @@
       "limitations": "Check revision, patch and Wild Rift versus PC distinctions.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "conditional",
-      "access_review": "terms_search_only_direct_403",
-      "review_ref": "sources/rights_review.json"
+      "rights_review": "pending",
+      "access_review": "pending"
     },
     {
       "id": "wildrift_tools",
@@ -94,9 +90,8 @@
       "limitations": "Verify individual item patch and mode.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "unresolved",
-      "access_review": "listing_found_terms_unavailable",
-      "review_ref": "sources/rights_review.json"
+      "rights_review": "pending",
+      "access_review": "pending"
     },
     {
       "id": "wrstats",
@@ -105,15 +100,11 @@
       "url": "https://wrstats.app/en/items",
       "upstream_family": "wrstats",
       "scope": "Items, runes, spell and patch references",
-      "limitations": "Pages may carry different patch dates; inspect each record.; the 7.3g patch archive explicitly links the official Riot notes and is counted as the same upstream.",
+      "limitations": "Pages may carry different patch dates; inspect each record.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "restricted",
-      "access_review": "terms_page_retrieved_not_data_endpoint",
-      "review_ref": "sources/rights_review.json",
-      "locator_upstream_overrides": {
-        "https://wrstats.app/en/patches/7.3g": "riot"
-      }
+      "rights_review": "pending",
+      "access_review": "pending"
     },
     {
       "id": "wildrifter",
@@ -125,9 +116,8 @@
       "limitations": "Resolve upstream source per claim; not independent of its upstream.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "restricted",
-      "access_review": "terms_page_retrieved_not_data_endpoint",
-      "review_ref": "sources/rights_review.json"
+      "rights_review": "pending",
+      "access_review": "pending"
     },
     {
       "id": "wildriftfire",
@@ -139,9 +129,8 @@
       "limitations": "Separate factual fields, editorial advice and Tencent-derived statistics.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "restricted",
-      "access_review": "terms_page_retrieved_not_data_endpoint",
-      "review_ref": "sources/rights_review.json"
+      "rights_review": "pending",
+      "access_review": "pending"
     },
     {
       "id": "riftpatchnotes",
@@ -153,12 +142,8 @@
       "limitations": "Confirm changes against publisher notes; not independent corroboration.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "unresolved",
-      "access_review": "public_documentation_found",
-      "review_ref": "sources/rights_review.json",
-      "locator_upstream_overrides": {
-        "https://www.riftpatchnotes.com/winrates": "unresolved"
-      }
+      "rights_review": "pending",
+      "access_review": "pending"
     },
     {
       "id": "wrpocket",
@@ -170,9 +155,8 @@
       "limitations": "Simulation output is not observed gameplay; check patch.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "unresolved",
-      "access_review": "public_documentation_found",
-      "review_ref": "sources/rights_review.json"
+      "rights_review": "pending",
+      "access_review": "pending"
     },
     {
       "id": "wrstat",
@@ -184,9 +168,8 @@
       "limitations": "Model assumptions are not client evidence.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "unresolved",
-      "access_review": "public_documentation_found",
-      "review_ref": "sources/rights_review.json"
+      "rights_review": "pending",
+      "access_review": "pending"
     },
     {
       "id": "hub_game",
@@ -198,9 +181,8 @@
       "limitations": "Distinguish transcriptions and CN aggregates; check dates.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "restricted",
-      "access_review": "public_documentation_found",
-      "review_ref": "sources/rights_review.json"
+      "rights_review": "pending",
+      "access_review": "pending"
     },
     {
       "id": "timlindeijer",
@@ -212,9 +194,8 @@
       "limitations": "Verify exact file, commit and licensing; no guarantee historical files remain at HEAD.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "restricted",
-      "access_review": "public_documentation_found",
-      "review_ref": "sources/rights_review.json"
+      "rights_review": "pending",
+      "access_review": "pending"
     },
     {
       "id": "ry2x",
@@ -226,9 +207,8 @@
       "limitations": "Resolve all upstreams, timestamp and region per metric.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "unresolved",
-      "access_review": "public_documentation_found",
-      "review_ref": "sources/rights_review.json"
+      "rights_review": "pending",
+      "access_review": "pending"
     },
     {
       "id": "wrchina",
@@ -240,9 +220,8 @@
       "limitations": "Not independent of Tencent; do not extrapolate globally.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "restricted",
-      "access_review": "public_documentation_found",
-      "review_ref": "sources/rights_review.json"
+      "rights_review": "pending",
+      "access_review": "pending"
     },
     {
       "id": "wildriftmeta",
@@ -254,9 +233,8 @@
       "limitations": "Editorial claims stay separate from mechanics facts.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "unresolved",
-      "access_review": "public_documentation_found",
-      "review_ref": "sources/rights_review.json"
+      "rights_review": "pending",
+      "access_review": "pending"
     },
     {
       "id": "community_reports",
@@ -268,37 +246,8 @@
       "limitations": "Use as discovery or reviewable observations, not automatic truth; only authorized public materials.",
       "status": "candidate",
       "ingestion": "not_started",
-      "rights_review": "conditional",
-      "access_review": "case_by_case_no_endpoint",
-      "review_ref": "sources/rights_review.json"
-    },
-    {
-      "id": "leagueoflegends_wiki",
-      "name": "League of Legends Wiki",
-      "type": "community_reference",
-      "url": "https://wiki.leagueoflegends.com",
-      "upstream_family": "unresolved",
-      "scope": "Inherited source domain; only verified Wild Rift-specific references may be used",
-      "limitations": "Exact page, game, patch, licensing and provenance must be checked; do not import PC mechanics by default.",
-      "status": "candidate",
-      "ingestion": "not_started",
-      "rights_review": "unresolved",
-      "access_review": "robots_blocked",
-      "review_ref": "sources/rights_review.json"
-    },
-    {
-      "id": "wildriftcore_external",
-      "name": "Wild Rift Core (external community website; unrelated project)",
-      "type": "community_aggregator",
-      "url": "https://wildriftcore.com/en/rankings/",
-      "upstream_family": "tencent_cn",
-      "scope": "CN ranked snapshots; reference only",
-      "limitations": "Terms restrict scraping and reproduction. Not affiliated with this repo. Sample size and metric definitions may be missing.",
-      "status": "candidate",
-      "ingestion": "not_started",
-      "rights_review": "restricted",
-      "access_review": "public_documentation_found",
-      "review_ref": "sources/rights_review.json"
+      "rights_review": "pending",
+      "access_review": "pending"
     }
   ]
 }
