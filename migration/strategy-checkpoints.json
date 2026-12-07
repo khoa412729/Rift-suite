@@ -1,0 +1,29 @@
+{
+  "archive_commit": "12f8217e87e37374bfadc84428ea434ae5e6f169",
+  "fixtures": {
+    "104cf5df7931a2c30a2138e0cb6fa110510a9d71:Rift_Strategist_v1c_internal.html": "c36a5d24fd0102d25e8b7bbb21b83477f1825a71",
+    "0803965d55aad6f8b40108854e8cc034afe80a61:Rift_Strategist_v1c_internal.html": "86ce1e9d1330102c6078643e2a5aa7d7f946c22f",
+    "14c4d239aa3f8351585e8afb43bc7b5f576357a3:Rift_Strategist_v1c_internal.html": "c3abe4205f12f2d2d450653c2212ef7b02a44806",
+    "ba6756b9503c34e291ab6a92f5de3ee4b52e5794:Rift_Strategist_v1c_internal.html": "d98f90d58076a511d2d7a3e9e59e158470a2adc3",
+    "4eccffc8f2034d2d57a306f400877c3b6001f6d8:Rift_Strategist_v1c_internal.html": "e9618148babcf3940edccc49cf7107d116b62983",
+    "1f844fc38423c64e317f582b43ded5081bfafb7a:Rift_Strategist_v1c_internal.html": "f8847d7c72ce9e9f50c5b7a6b30cc2aa0f33718a",
+    "3284e2b83fb94379a9e70bd99706c738ebf83371:Rift_Strategist_v1c_internal.html": "20a5bdb62e345bd0f3db45c377619688fcc78e60",
+    "dfeb24d0aa62e430da1cfa16cf6a611f9943eed5:v1c/research/claims.json": "083eaae102e7d4b9154a9f7fc0e2a129e5946576",
+    "5e1a5bd7ba5c73c7ca6ec2bfeba44cecea6b4134:v1c/research/claims.json": "3e1ec39fb10bc45ca4f37b72be1479035d6d10c8",
+    "b1c4933026dd9041c1dda42e856dec93c4e3a380:Rift_Strategist_v1c_internal.html": "bdc775375b533feed4e3aa7a81b93ca129e674a9",
+    "b1c4933026dd9041c1dda42e856dec93c4e3a380:v1c/research/interaction_rules.json": "0c04f33dae095ad990f19da278e3682f577a2839",
+    "e04f162ebcd1f5bc95d00bade85fcbb7446cd6b7:v1c/qa/mechanism_engine_manifest.json": "045350321f67ab422083db6470d8a83d60be5e37",
+    "e04f162ebcd1f5bc95d00bade85fcbb7446cd6b7:Rift_Strategist_v1c_internal.html": "d514ae07d8ee59fb9d5e3e60f2e53467e1d62e59",
+    "62fcb3ddc3dabef178f806c040bbeb42198c7010:Rift_Strategist_v1c_internal.html": "6aaea6a816799efc8c3755cc345b221767179bdf",
+    "1f4f1160e3ba3613726fd783ce790aa3de77e72c:Rift_Strategist_v1c_internal.html": "3f5a8da087651ccbb9b616388e43aca2d9fda646",
+    "bd431035c6b7d365bfab5fe11e735dcc10960798:Rift_Strategist_v1c_internal.html": "6e3cc87ba2c619fedb64545d4594fe3b0dbdaf20",
+    "79e2119dcfa37142af80b4efb77ec87faccb0173:v1c/research/claims.json": "6c4386e0cd8b3ccdc5c521cce7ec5b777f12ed96",
+    "79e2119dcfa37142af80b4efb77ec87faccb0173:v1c/research/interaction_rules.json": "7dbc46acd75cf21f7ae1b3ad7280f3b95d723070",
+    "9ef3f1afd780fcad18b86d64a5ade87745f71d89:v1c/research/claims.json": "216d5a0d991871515e3804c7a2fa8165acf03221",
+    "9ef3f1afd780fcad18b86d64a5ade87745f71d89:v1c/research/interaction_rules.json": "637a15cf0b3ebe4ab4a48c6b2107af429f949994",
+    "2f149f721bb9047bf160cde8177ab4d87fd6d5b6:Rift_Strategist_v1c_internal.html": "fd621fd840d6e2fb72674e85b817cd8163b9ba16",
+    "21a25da6ed3840d0d97e1508c9744fb661772f87:Rift_Strategist_v1c_internal.html": "f5ae7857afc2443edfb289f146c8127a2ab8c3da",
+    "43b1ae6053e084c9f5b9824533977737cbf807d3:Rift_Strategist_v1c_internal.html": "641d0b38ac4f4a939e3a01dad4f8511dfae60e5d",
+    "2f5836cfb62ce2d79fddce122e57ff5180f7ddca:Rift_Strategist_v1c_internal.html": "215edee7d0c300559c23b1eb4c57899ecad7ee6c"
+  }
+}
