@@ -1,0 +1,32 @@
+[
+  {
+    "ref": "1f4f1160e3ba3613726fd783ce790aa3de77e72c",
+    "path": "Rift_Strategist_v1c_internal.html",
+    "sha": "3f5a8da087651ccbb9b616388e43aca2d9fda646"
+  },
+  {
+    "ref": "bd431035c6b7d365bfab5fe11e735dcc10960798",
+    "path": "Rift_Strategist_v1c_internal.html",
+    "sha": "6e3cc87ba2c619fedb64545d4594fe3b0dbdaf20"
+  },
+  {
+    "ref": "79e2119dcfa37142af80b4efb77ec87faccb0173",
+    "path": "v1c/research/claims.json",
+    "sha": "6c4386e0cd8b3ccdc5c521cce7ec5b777f12ed96"
+  },
+  {
+    "ref": "79e2119dcfa37142af80b4efb77ec87faccb0173",
+    "path": "v1c/research/interaction_rules.json",
+    "sha": "7dbc46acd75cf21f7ae1b3ad7280f3b95d723070"
+  },
+  {
+    "ref": "9ef3f1afd780fcad18b86d64a5ade87745f71d89",
+    "path": "v1c/research/claims.json",
+    "sha": "216d5a0d991871515e3804c7a2fa8165acf03221"
+  },
+  {
+    "ref": "9ef3f1afd780fcad18b86d64a5ade87745f71d89",
+    "path": "v1c/research/interaction_rules.json",
+    "sha": "637a15cf0b3ebe4ab4a48c6b2107af429f949994"
+  }
+]
