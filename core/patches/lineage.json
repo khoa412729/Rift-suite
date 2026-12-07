@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "baseline": "7.3g",
+  "scope": "reference-only; no claim of live patch chronology",
+  "versions": [
+    {
+      "id": "7.3g",
+      "parent": null,
+      "status": "inherited_baseline",
+      "date": null
+    }
+  ],
+  "changes": []
+}

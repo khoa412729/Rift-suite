@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "as_of": "2026-11-30",
+  "records": 458,
+  "by_source": {
+    "riftpatchnotes": 2,
+    "riot_global": 364,
+    "wildriftcore_external": 1,
+    "wildrifter": 2,
+    "wrpocket": 19,
+    "wrstats": 70
+  },
+  "by_mode": {
+    "aaa_aram": 25,
+    "aram": 1,
+    "legendary_ranked": 1,
+    "ranked": 8,
+    "standard_balance": 331,
+    "unspecified": 92
+  },
+  "by_region": {
+    "CN": 5,
+    "global": 377,
+    "unspecified": 76
+  },
+  "unique_entities_by_domain": {
+    "champion": 32,
+    "ability": 66,
+    "item": 37,
+    "rune": 11,
+    "spell": 9,
+    "mechanic": 10,
+    "objective": 4,
+    "map": 5,
+    "economy": 1,
+    "game_rule": 4,
+    "patch": 8,
+    "ranked_stat": 5
+  },
+  "target_patch": {
+    "id": "7.3g",
+    "records": 119,
+    "ranked_global_exact": 0,
+    "standard_balance_global": 29
+  },
+  "unknown_patch": 14,
+  "ranked_snapshots_missing_sample": 5,
+  "client_verified": 0,
+  "canonical_values": 0,
+  "broad_locator_claim_ids": [
+    "reksai-announcement-20261129"
+  ],
+  "source_hosts": {
+    "riot_global": [
+      "wildrift.leagueoflegends.com"
+    ],
+    "wrstats": [
+      "wrstats.app"
+    ],
+    "wrpocket": [
+      "wrpocket.app"
+    ],
+    "riftpatchnotes": [
+      "www.riftpatchnotes.com"
+    ],
+    "wildriftcore_external": [
+      "wildriftcore.com"
+    ],
+    "wildrifter": [
+      "wildrifter.com"
+    ]
+  },
+  "limitations": "Counts describe ledger scope and traceability only, not correctness, independence or gameplay coverage. Standard balance is not Ranked proof. No per-claim human re-review claimed."
+}
