@@ -1,0 +1,22 @@
+[
+  {
+    "ref": "5e1a5bd7ba5c73c7ca6ec2bfeba44cecea6b4134",
+    "path": "v1c/research/claims.json",
+    "sha": "3e1ec39fb10bc45ca4f37b72be1479035d6d10c8"
+  },
+  {
+    "ref": "b1c4933026dd9041c1dda42e856dec93c4e3a380",
+    "path": "Rift_Strategist_v1c_internal.html",
+    "sha": "bdc775375b533feed4e3aa7a81b93ca129e674a9"
+  },
+  {
+    "ref": "b1c4933026dd9041c1dda42e856dec93c4e3a380",
+    "path": "v1c/research/interaction_rules.json",
+    "sha": "0c04f33dae095ad990f19da278e3682f577a2839"
+  },
+  {
+    "ref": "e04f162ebcd1f5bc95d00bade85fcbb7446cd6b7",
+    "path": "v1c/qa/mechanism_engine_manifest.json",
+    "sha": "045350321f67ab422083db6470d8a83d60be5e37"
+  }
+]

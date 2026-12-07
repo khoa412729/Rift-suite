@@ -1,0 +1,376 @@
+{
+  "schema": 1,
+  "patch": "7.3g",
+  "rules": [
+    {
+      "id": "1c-lock-uptime",
+      "side": "enemy",
+      "provider": [
+        "lock"
+      ],
+      "target": [
+        "dps",
+        "auto"
+      ],
+      "anyTarget": true,
+      "priority": 30,
+      "providerAdvice": "Nếu có công cụ khóa đủ tầm, giữ cho lúc đối phương cần đứng gây DPS; cần đồng đội theo kịp.",
+      "targetAdvice": "Nếu công cụ khóa còn sẵn, giữ đường rút và chờ cửa sổ tiếp xúc; không giả định đối thủ chắc chắn khóa được bạn."
+    },
+    {
+      "id": "1c-peel-access",
+      "side": "enemy",
+      "provider": [
+        "peel"
+      ],
+      "target": [
+        "dive"
+      ],
+      "priority": 29,
+      "providerAdvice": "Giữ công cụ bảo kê cho nhịp áp sát nếu carry còn trong tầm; không dùng hết trước khi địch commit.",
+      "targetAdvice": "Nếu công cụ bảo kê còn sẵn, đổi góc hoặc chờ cửa sổ; kiểm tra tầm của carry và đường thoát."
+    },
+    {
+      "id": "1c-poke-front",
+      "side": "ally",
+      "provider": [
+        "front"
+      ],
+      "target": [
+        "poke"
+      ],
+      "priority": 18,
+      "providerAdvice": "Giữ góc và đường lùi để đồng đội poke; không ép mở khi chưa đủ follow-up.",
+      "targetAdvice": "Poke từ khoảng trống tuyến trước tạo ra; không coi frontline là primary engage."
+    },
+    {
+      "id": "1c-peel-uptime",
+      "side": "ally",
+      "provider": [
+        "peel"
+      ],
+      "target": [
+        "dps"
+      ],
+      "priority": 20,
+      "providerAdvice": "Giữ hỗ trợ cho cửa sổ DPS của đồng đội nếu họ ở trong tầm.",
+      "targetAdvice": "Giữ khoảng cách có thể nhận bảo kê để duy trì DPS; không giả định shield/CC luôn sẵn sàng."
+    },
+    {
+      "id": "1c-lock-follow",
+      "side": "ally",
+      "provider": [
+        "lock"
+      ],
+      "target": [
+        "dive",
+        "reset"
+      ],
+      "anyTarget": true,
+      "priority": 19,
+      "providerAdvice": "Chỉ khóa khi đồng đội áp sát có thể theo kịp; giữ công cụ nếu chưa có góc.",
+      "targetAdvice": "Theo nhịp khóa khi có đường tiếp cận và rút; không mặc định đồng đội sẽ mở trước."
+    },
+    {
+      "id": "1c-wave-poke",
+      "side": "ally",
+      "provider": [
+        "wave"
+      ],
+      "target": [
+        "poke"
+      ],
+      "priority": 17,
+      "providerAdvice": "Nếu có thể dọn wave an toàn, tạo cửa sổ cấu rỉa trước mục tiêu.",
+      "targetAdvice": "Tận dụng wave đã xử lý để poke; không bỏ vị trí chỉ để bào máu."
+    }
+  ],
+  "reviewedPairs": [
+    {
+      "id": "1c-pair-kog-jax",
+      "a": "review-73g-kogmaw-field-damage",
+      "b": "review-73g-jax-delivery",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Bio-Arcane Barrage",
+        "Counter Strike"
+      ],
+      "adviceA": "Nếu Counter Strike đang bảo vệ mục tiêu hoặc làm bạn mất khả năng đánh trúng, đừng phí nhịp Bio-Arcane Barrage vào đòn bị né; chờ hoặc đổi mục tiêu an toàn. Không suy ra toàn bộ kỹ năng bị vô hiệu.",
+      "adviceB": "Giữ Counter Strike đúng cửa sổ Bio-Arcane Barrage của Kog'Maw; đòn bị né không phải miễn mọi sát thương, vẫn kiểm tra vị trí và kỹ năng khác."
+    },
+    {
+      "id": "1c-pair-kog-shen",
+      "a": "review-73g-kogmaw-field-damage",
+      "b": "review-73g-shen-delivery",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Bio-Arcane Barrage",
+        "Spirit's Refuge"
+      ],
+      "adviceA": "Nếu Spirit's Refuge đang bảo vệ mục tiêu hoặc làm bạn mất khả năng đánh trúng, đừng phí nhịp Bio-Arcane Barrage vào đòn bị chặn trong vùng; chờ hoặc đổi mục tiêu an toàn. Không suy ra toàn bộ kỹ năng bị vô hiệu.",
+      "adviceB": "Giữ Spirit's Refuge đúng cửa sổ Bio-Arcane Barrage của Kog'Maw; đòn bị chặn trong vùng không phải miễn mọi sát thương, vẫn kiểm tra vị trí và kỹ năng khác."
+    },
+    {
+      "id": "1c-pair-kog-nilah",
+      "a": "review-73g-kogmaw-field-damage",
+      "b": "review-73g-nilah-field-durability",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Bio-Arcane Barrage",
+        "Jubilant Veil"
+      ],
+      "adviceA": "Nếu Jubilant Veil đang bảo vệ mục tiêu hoặc làm bạn mất khả năng đánh trúng, đừng phí nhịp Bio-Arcane Barrage vào đòn đủ điều kiện bị né; chờ hoặc đổi mục tiêu an toàn. Không suy ra toàn bộ kỹ năng bị vô hiệu.",
+      "adviceB": "Giữ Jubilant Veil đúng cửa sổ Bio-Arcane Barrage của Kog'Maw; đòn đủ điều kiện bị né không phải miễn mọi sát thương, vẫn kiểm tra vị trí và kỹ năng khác."
+    },
+    {
+      "id": "1c-pair-kog-teemo",
+      "a": "review-73g-kogmaw-field-damage",
+      "b": "review-73g-teemo-field-damage",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Bio-Arcane Barrage",
+        "Blinding Dart"
+      ],
+      "adviceA": "Nếu Blinding Dart đang bảo vệ mục tiêu hoặc làm bạn mất khả năng đánh trúng, đừng phí nhịp Bio-Arcane Barrage vào đòn đủ điều kiện bị mù; chờ hoặc đổi mục tiêu an toàn. Không suy ra toàn bộ kỹ năng bị vô hiệu.",
+      "adviceB": "Giữ Blinding Dart đúng cửa sổ Bio-Arcane Barrage của Kog'Maw; đòn đủ điều kiện bị mù không phải miễn mọi sát thương, vẫn kiểm tra vị trí và kỹ năng khác."
+    },
+    {
+      "id": "1c-pair-kog-rammus",
+      "a": "review-73g-kogmaw-field-damage",
+      "b": "review-73g-rammus-field-durability",
+      "side": "enemy",
+      "relation": "retaliation",
+      "labels": [
+        "Bio-Arcane Barrage",
+        "Defensive Ball Curl"
+      ],
+      "adviceA": "Nếu Defensive Ball Curl đang hiệu lực, cân nhắc mục tiêu khác hoặc chờ hết trước khi duy trì Bio-Arcane Barrage. Sát thương theo máu không xóa phản sát thương; không mặc định thắng tank.",
+      "adviceB": "Căn Defensive Ball Curl cho nhịp đánh của Kog'Maw; kiểm tra máu và sát thương theo máu. Không xem giáp là miễn sát thương chuẩn hoặc toàn bộ sát thương phép."
+    },
+    {
+      "id": "1c-pair-vayne-jax",
+      "a": "review-73g-vayne-field-damage",
+      "b": "review-73g-jax-delivery",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Silver Bolts",
+        "Counter Strike"
+      ],
+      "adviceA": "Nếu Counter Strike đang bảo vệ mục tiêu hoặc làm bạn mất khả năng đánh trúng, đừng phí nhịp Silver Bolts vào đòn bị né; chờ hoặc đổi mục tiêu an toàn. Không suy ra toàn bộ kỹ năng bị vô hiệu.",
+      "adviceB": "Giữ Counter Strike đúng cửa sổ Silver Bolts của Vayne; đòn bị né không phải miễn mọi sát thương, vẫn kiểm tra vị trí và kỹ năng khác."
+    },
+    {
+      "id": "1c-pair-vayne-shen",
+      "a": "review-73g-vayne-field-damage",
+      "b": "review-73g-shen-delivery",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Silver Bolts",
+        "Spirit's Refuge"
+      ],
+      "adviceA": "Nếu Spirit's Refuge đang bảo vệ mục tiêu hoặc làm bạn mất khả năng đánh trúng, đừng phí nhịp Silver Bolts vào đòn bị chặn trong vùng; chờ hoặc đổi mục tiêu an toàn. Không suy ra toàn bộ kỹ năng bị vô hiệu.",
+      "adviceB": "Giữ Spirit's Refuge đúng cửa sổ Silver Bolts của Vayne; đòn bị chặn trong vùng không phải miễn mọi sát thương, vẫn kiểm tra vị trí và kỹ năng khác."
+    },
+    {
+      "id": "1c-pair-vayne-nilah",
+      "a": "review-73g-vayne-field-damage",
+      "b": "review-73g-nilah-field-durability",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Silver Bolts",
+        "Jubilant Veil"
+      ],
+      "adviceA": "Nếu Jubilant Veil đang bảo vệ mục tiêu hoặc làm bạn mất khả năng đánh trúng, đừng phí nhịp Silver Bolts vào đòn đủ điều kiện bị né; chờ hoặc đổi mục tiêu an toàn. Không suy ra toàn bộ kỹ năng bị vô hiệu.",
+      "adviceB": "Giữ Jubilant Veil đúng cửa sổ Silver Bolts của Vayne; đòn đủ điều kiện bị né không phải miễn mọi sát thương, vẫn kiểm tra vị trí và kỹ năng khác."
+    },
+    {
+      "id": "1c-pair-vayne-teemo",
+      "a": "review-73g-vayne-field-damage",
+      "b": "review-73g-teemo-field-damage",
+      "side": "enemy",
+      "relation": "attack_denial",
+      "labels": [
+        "Silver Bolts",
+        "Blinding Dart"
+      ],
+      "adviceA": "Nếu Blinding Dart đang bảo vệ mục tiêu hoặc làm bạn mất khả năng đánh trúng, đừng phí nhịp Silver Bolts vào đòn đủ điều kiện bị mù; chờ hoặc đổi mục tiêu an toàn. Không suy ra toàn bộ kỹ năng bị vô hiệu.",
+      "adviceB": "Giữ Blinding Dart đúng cửa sổ Silver Bolts của Vayne; đòn đủ điều kiện bị mù không phải miễn mọi sát thương, vẫn kiểm tra vị trí và kỹ năng khác."
+    },
+    {
+      "id": "1c-pair-vayne-rammus",
+      "a": "review-73g-vayne-field-damage",
+      "b": "review-73g-rammus-field-durability",
+      "side": "enemy",
+      "relation": "retaliation",
+      "labels": [
+        "Silver Bolts",
+        "Defensive Ball Curl"
+      ],
+      "adviceA": "Nếu Defensive Ball Curl đang hiệu lực, cân nhắc mục tiêu khác hoặc chờ hết trước khi duy trì Silver Bolts. Sát thương theo máu không xóa phản sát thương; không mặc định thắng tank.",
+      "adviceB": "Căn Defensive Ball Curl cho nhịp đánh của Vayne; kiểm tra máu và sát thương theo máu. Không xem giáp là miễn sát thương chuẩn hoặc toàn bộ sát thương phép."
+    },
+    {
+      "id": "1c-pair-milio-kennen",
+      "a": "review-73g-milio-field-crowdcontrol",
+      "b": "review-73g-kennen-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "cleanse_window",
+      "labels": [
+        "Breath of Life",
+        "Mark of the Storm"
+      ],
+      "adviceA": "Giữ Breath of Life cho đồng đội trong tầm bị stun khi đủ dấu từ Mark of the Storm; kiểm tra điều kiện giải và hồi chiêu, không mặc định mọi nguồn CC được giải.",
+      "adviceB": "Nếu Breath of Life còn sẵn và mục tiêu trong tầm Milio, stun khi đủ dấu từ Mark of the Storm có thể bị giải. Câu công cụ giải trước hoặc phối hợp nhịp khóa tiếp theo; không giả định chắc chắn giữ được mục tiêu."
+    },
+    {
+      "id": "1c-pair-milio-ryze",
+      "a": "review-73g-milio-field-crowdcontrol",
+      "b": "review-73g-ryze-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "cleanse_window",
+      "labels": [
+        "Breath of Life",
+        "Rune Prison"
+      ],
+      "adviceA": "Giữ Breath of Life cho đồng đội trong tầm bị root nếu mục tiêu có Flux từ Rune Prison; kiểm tra điều kiện giải và hồi chiêu, không mặc định mọi nguồn CC được giải.",
+      "adviceB": "Nếu Breath of Life còn sẵn và mục tiêu trong tầm Milio, root nếu mục tiêu có Flux từ Rune Prison có thể bị giải. Câu công cụ giải trước hoặc phối hợp nhịp khóa tiếp theo; không giả định chắc chắn giữ được mục tiêu."
+    },
+    {
+      "id": "1c-pair-milio-xayah",
+      "a": "review-73g-milio-field-crowdcontrol",
+      "b": "review-73g-xayah-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "cleanse_window",
+      "labels": [
+        "Breath of Life",
+        "Bladecaller"
+      ],
+      "adviceA": "Giữ Breath of Life cho đồng đội trong tầm bị root nếu đủ lông trúng từ Bladecaller; kiểm tra điều kiện giải và hồi chiêu, không mặc định mọi nguồn CC được giải.",
+      "adviceB": "Nếu Breath of Life còn sẵn và mục tiêu trong tầm Milio, root nếu đủ lông trúng từ Bladecaller có thể bị giải. Câu công cụ giải trước hoặc phối hợp nhịp khóa tiếp theo; không giả định chắc chắn giữ được mục tiêu."
+    },
+    {
+      "id": "1c-pair-milio-seraphine",
+      "a": "review-73g-milio-field-crowdcontrol",
+      "b": "review-73g-seraphine-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "cleanse_window",
+      "labels": [
+        "Breath of Life",
+        "Beat Drop"
+      ],
+      "adviceA": "Giữ Breath of Life cho đồng đội trong tầm bị root hoặc stun khi đủ điều kiện từ Beat Drop; kiểm tra điều kiện giải và hồi chiêu, không mặc định mọi nguồn CC được giải.",
+      "adviceB": "Nếu Breath of Life còn sẵn và mục tiêu trong tầm Milio, root hoặc stun khi đủ điều kiện từ Beat Drop có thể bị giải. Câu công cụ giải trước hoặc phối hợp nhịp khóa tiếp theo; không giả định chắc chắn giữ được mục tiêu."
+    },
+    {
+      "id": "1c-pair-milio-braum",
+      "a": "review-73g-milio-field-crowdcontrol",
+      "b": "review-73g-braum-field-crowdcontrol",
+      "side": "enemy",
+      "relation": "airborne_exception",
+      "labels": [
+        "Breath of Life",
+        "Glacial Fissure"
+      ],
+      "adviceA": "Breath of Life không giải hất tung từ Glacial Fissure. Giữ khoảng cách, né đường R và dùng giải CC cho hiệu ứng đủ điều kiện khác.",
+      "adviceB": "Glacial Fissure có hất tung không thuộc nhóm Breath of Life giải được; vẫn cần góc trúng và follow-up, không coi toàn bộ hiệu ứng R không thể giải."
+    },
+    {
+      "id": "1c-pair-seraphine-ryze",
+      "a": "review-73g-seraphine-field-crowdcontrol",
+      "b": "review-73g-ryze-field-crowdcontrol",
+      "side": "ally",
+      "relation": "cc_followup",
+      "labels": [
+        "Beat Drop",
+        "Rune Prison"
+      ],
+      "adviceA": "Nếu Rune Prison của Ryze đã tạo root khi có Flux, hoặc slow, nối Beat Drop khi hiệu ứng còn trên mục tiêu và đường kỹ năng hợp lệ; không mặc định stun nếu chỉ có slow.",
+      "adviceB": "Tạo root khi có Flux, hoặc slow từ Rune Prison khi an toàn, báo nhịp cho Seraphine nối Beat Drop; không ép tiếp cận khi cô ấy chưa đủ tầm."
+    },
+    {
+      "id": "1c-pair-seraphine-nautilus",
+      "a": "review-73g-seraphine-field-crowdcontrol",
+      "b": "review-73g-nautilus-field-crowdcontrol",
+      "side": "ally",
+      "relation": "cc_followup",
+      "labels": [
+        "Beat Drop",
+        "Staggering Blow"
+      ],
+      "adviceA": "Nếu Staggering Blow của Nautilus đã tạo root từ đòn đầu đủ điều kiện, nối Beat Drop khi hiệu ứng còn trên mục tiêu và đường kỹ năng hợp lệ; không mặc định stun nếu chỉ có slow.",
+      "adviceB": "Tạo root từ đòn đầu đủ điều kiện từ Staggering Blow khi an toàn, báo nhịp cho Seraphine nối Beat Drop; không ép tiếp cận khi cô ấy chưa đủ tầm."
+    },
+    {
+      "id": "1c-pair-seraphine-xayah",
+      "a": "review-73g-seraphine-field-crowdcontrol",
+      "b": "review-73g-xayah-field-crowdcontrol",
+      "side": "ally",
+      "relation": "cc_followup",
+      "labels": [
+        "Beat Drop",
+        "Bladecaller"
+      ],
+      "adviceA": "Nếu Bladecaller của Xayah đã tạo root khi đủ lông trúng, nối Beat Drop khi hiệu ứng còn trên mục tiêu và đường kỹ năng hợp lệ; không mặc định stun nếu chỉ có slow.",
+      "adviceB": "Tạo root khi đủ lông trúng từ Bladecaller khi an toàn, báo nhịp cho Seraphine nối Beat Drop; không ép tiếp cận khi cô ấy chưa đủ tầm."
+    },
+    {
+      "id": "1c-pair-amumu-brand",
+      "a": "review-73g-amumu-field-synergy",
+      "b": "review-73g-brand-field-damage",
+      "side": "ally",
+      "relation": "magic_followup",
+      "labels": [
+        "Cursed Touch",
+        "Blaze"
+      ],
+      "adviceA": "Nếu mục tiêu đang có Cursed Touch, phối hợp phần sát thương phép từ Blaze của Brand; không mặc định tất cả sát thương được chuyển thành chuẩn hoặc đủ để kết liễu.",
+      "adviceB": "Khai thác Blaze khi mục tiêu thực sự có Cursed Touch và có góc gây sát thương an toàn; phần sát thương chuẩn bổ sung phụ thuộc sát thương phép nhận vào, không phải mọi sát thương."
+    },
+    {
+      "id": "1c-pair-amumu-lillia",
+      "a": "review-73g-amumu-field-synergy",
+      "b": "review-73g-lillia-field-damage",
+      "side": "ally",
+      "relation": "magic_followup",
+      "labels": [
+        "Cursed Touch",
+        "Dream-Laden Bough"
+      ],
+      "adviceA": "Nếu mục tiêu đang có Cursed Touch, phối hợp phần sát thương phép từ Dream-Laden Bough của Lillia; không mặc định tất cả sát thương được chuyển thành chuẩn hoặc đủ để kết liễu.",
+      "adviceB": "Khai thác Dream-Laden Bough khi mục tiêu thực sự có Cursed Touch và có góc gây sát thương an toàn; phần sát thương chuẩn bổ sung phụ thuộc sát thương phép nhận vào, không phải mọi sát thương."
+    },
+    {
+      "id": "1c-pair-amumu-kog",
+      "a": "review-73g-amumu-field-synergy",
+      "b": "review-73g-kogmaw-field-damage",
+      "side": "ally",
+      "relation": "magic_followup",
+      "labels": [
+        "Cursed Touch",
+        "Bio-Arcane Barrage"
+      ],
+      "adviceA": "Nếu mục tiêu đang có Cursed Touch, phối hợp phần sát thương phép từ Bio-Arcane Barrage của Kog'Maw; không mặc định tất cả sát thương được chuyển thành chuẩn hoặc đủ để kết liễu.",
+      "adviceB": "Khai thác Bio-Arcane Barrage khi mục tiêu thực sự có Cursed Touch và có góc gây sát thương an toàn; phần sát thương chuẩn bổ sung phụ thuộc sát thương phép nhận vào, không phải mọi sát thương."
+    },
+    {
+      "id": "1c-pair-amumu-varus",
+      "a": "review-73g-amumu-field-synergy",
+      "b": "review-73g-varus-field-damage",
+      "side": "ally",
+      "relation": "magic_followup",
+      "labels": [
+        "Cursed Touch",
+        "Blighted Quiver"
+      ],
+      "adviceA": "Nếu mục tiêu đang có Cursed Touch, phối hợp phần sát thương phép từ Blighted Quiver của Varus; không mặc định tất cả sát thương được chuyển thành chuẩn hoặc đủ để kết liễu.",
+      "adviceB": "Khai thác Blighted Quiver khi mục tiêu thực sự có Cursed Touch và có góc gây sát thương an toàn; phần sát thương chuẩn bổ sung phụ thuộc sát thương phép nhận vào, không phải mọi sát thương."
+    }
+  ]
+}
