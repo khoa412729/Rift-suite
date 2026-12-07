@@ -1,0 +1,39 @@
+{
+  "assertions": 14207,
+  "coverage": {
+    "champions": 143,
+    "abilities": 715,
+    "as": 141,
+    "missingAS": [
+      "Hwei",
+      "Sylas"
+    ],
+    "formulaSlots": 62,
+    "formulaComponents": 101,
+    "formulaChampions": 20,
+    "range": 3,
+    "cc": 9,
+    "duration": 18,
+    "eventChampions": 2
+  },
+  "samples": {
+    "yi": {
+      "attacks": 31,
+      "extra": 10,
+      "phantom": 9,
+      "kraken": 10,
+      "wuju": 12
+    },
+    "vayne": {
+      "attacks": 23,
+      "procs": 7
+    },
+    "yiR": {
+      "attacks": 6,
+      "noR": 5
+    }
+  },
+  "ui": "PASS",
+  "runtime_errors": [],
+  "viewport_width": 390
+}

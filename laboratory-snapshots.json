@@ -1,0 +1,52 @@
+[
+  {
+    "module": "laboratory",
+    "branch": "main",
+    "source": "Rift-Laboratory",
+    "commit": "395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b",
+    "tree": "dd58dd4543a1ff8d591486d1437d37660fbad5dd",
+    "destination_tree": "dd58dd4543a1ff8d591486d1437d37660fbad5dd",
+    "files": 163,
+    "match": true
+  },
+  {
+    "module": "laboratory",
+    "branch": "develop/v1.1",
+    "source": "Rift-Laboratory",
+    "commit": "278a28d6fa5446ebb257e5f86ce269426a704d8d",
+    "tree": "7d10d1acc4f7aaa920647cc9b31845483a989814",
+    "destination_tree": "7d10d1acc4f7aaa920647cc9b31845483a989814",
+    "files": 197,
+    "match": true
+  },
+  {
+    "module": "laboratory",
+    "branch": "develop/core-snapshot-pilot",
+    "source": "Rift-Laboratory",
+    "commit": "145d6fd2bbdbd1886d45054ab9a6f68c50735e2d",
+    "tree": "531fc68ee56245af02239257dadfd7f20f49a173",
+    "destination_tree": "531fc68ee56245af02239257dadfd7f20f49a173",
+    "files": 169,
+    "match": true
+  },
+  {
+    "module": "laboratory",
+    "branch": "consolidate/rift-suite",
+    "source": "Rift-Laboratory",
+    "commit": "a91e64aa326d105a27f2d097262c9dd5e9b59f90",
+    "tree": "2fe8360a951c2f03b3751f10dee4cb01c813c6e9",
+    "destination_tree": "2fe8360a951c2f03b3751f10dee4cb01c813c6e9",
+    "files": 402,
+    "match": true
+  },
+  {
+    "module": "laboratory",
+    "branch": "fix/v1.1-ci-responsive",
+    "source": "Rift-Laboratory",
+    "commit": "77fe1fa273f98eb173ba33f7853bd670ed51201f",
+    "tree": "dd58dd4543a1ff8d591486d1437d37660fbad5dd",
+    "destination_tree": "dd58dd4543a1ff8d591486d1437d37660fbad5dd",
+    "files": 163,
+    "match": true
+  }
+]

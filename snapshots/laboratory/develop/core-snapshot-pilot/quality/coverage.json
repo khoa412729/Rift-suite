@@ -1,0 +1,3384 @@
+{
+  "client_calibrated": false,
+  "coverage_evidence": "qa/regression/R9_Coverage_Audit.json",
+  "full_rotation_certified": 0,
+  "grain": "catalog/partial model, not client validation",
+  "item_rune_records": {
+    "items": [
+      {
+        "category": "defense",
+        "name": "Abyssal Mask",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "activation": "defense opt-in",
+        "calibration": "unverified in game client",
+        "category": "defense",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": null,
+        "inheritedStatus": "not-executed",
+        "name": "Amaranth's Twinguard",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "Combat ramp, bonus resists, tenacity",
+        "source": "https://wrstats.app/en/items/amaranths-twinguard",
+        "status": "defense-partial"
+      },
+      {
+        "category": "magic",
+        "name": "Archangel's Staff",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "magic",
+        "name": "Banshee's Veil",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "boots",
+        "name": "Berserker's Greaves",
+        "scope": "5 healing per hit",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "physical",
+        "name": "Black Cleaver",
+        "scope": "6% armor reduction per physical packet, max 5, 6s",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "magic",
+        "name": "Blackfire Torch",
+        "scope": "Ability hit refreshes 3s burn; 20+2% AP per second; +4% AP while active on one target",
+        "source": "https://wrstats.app/en/items/blackfire-torch",
+        "status": "overlay-partial"
+      },
+      {
+        "category": "physical",
+        "name": "Blade of the Ruined King",
+        "scope": "current HP; Riot 8.5/7%, card 8/6%, min 15",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "magic",
+        "name": "Bloodletter's Curse",
+        "scope": "7.5% MR shred per direct magic ability packet; 4 stacks, 6s; champion passive packets excluded",
+        "source": "https://wrstats.app/en/items/bloodletters-curse",
+        "status": "overlay-partial"
+      },
+      {
+        "activation": "defense opt-in",
+        "calibration": "unverified in game client",
+        "category": "physical",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": null,
+        "inheritedStatus": "not-executed",
+        "name": "Bloodthirster",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "Lifesteal stat; capped overheal shield; decay unresolved",
+        "source": "https://wrstats.app/en/items/bloodthirster",
+        "status": "defense-partial"
+      },
+      {
+        "category": "boots",
+        "name": "Boots of Dynamism",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "boots",
+        "name": "Boots of Mana",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "boots",
+        "name": "Chainlaced Crushers",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Chempunk Chainsword",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "magic",
+        "name": "Cosmic Drive",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "boots",
+        "name": "Crimson Lucidity",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "magic",
+        "name": "Cryptbloom",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "defense",
+        "name": "Dawnshroud",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "defense",
+        "name": "Dead Man's Plate",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "activation": "defense opt-in",
+        "calibration": "unverified in game client",
+        "category": "defense",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": null,
+        "inheritedStatus": "not-executed",
+        "name": "Death's Dance",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "Deferred physical/magic damage; target-kill cleanse; pending heal only",
+        "source": "https://wrstats.app/en/items/deaths-dance",
+        "status": "defense-partial"
+      },
+      {
+        "category": "support",
+        "name": "Diadem of Songs",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Divine Sunderer",
+        "scope": "Spellblade, healing",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "magic",
+        "name": "Dusk and Dawn",
+        "scope": "Spellblade, one extra eligible on-hit, healing",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "physical",
+        "name": "Duskblade of Draktharr",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "support",
+        "name": "Echoes of Helia",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "activation": "defense opt-in; Eclipse requires itemOverlay",
+        "calibration": "unverified in game client",
+        "category": "physical",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": "2 separate primary events / 1.8s; 7% (3.5% ranged) max HP; shield potential; 6s CD",
+        "inheritedStatus": "overlay-partial",
+        "name": "Eclipse",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "Existing 10.4.6 shield hook; duration assumption 2s",
+        "source": "https://wrstats.app/en/items/eclipse",
+        "status": "defense-partial"
+      },
+      {
+        "category": "physical",
+        "name": "Edge of Night",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "defense",
+        "name": "Gargoyle Stoneplate",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "boots",
+        "name": "Gluttonous Greaves",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Goredrinker",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Guardian Angel",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Guinsoo's Rageblade",
+        "scope": "Wrath; 8% AS x4; every third attack after full stack repeats eligible item on-hits",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "boots",
+        "name": "Gunmetal Greaves",
+        "scope": "5 healing per hit",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "support",
+        "name": "Harmonic Echo",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "component",
+        "name": "Hearthbound Axe",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "defense",
+        "name": "Heartsteel",
+        "scope": "2.5s proximity, 20s per target; 140 + 3.5% HP",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "physical",
+        "name": "Hexoptics C44",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "magic",
+        "name": "Hextech Rocketbelt",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "defense",
+        "name": "Hollow Radiance",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "magic",
+        "name": "Horizon Focus",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "support",
+        "name": "Locket of the Iron Solari",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Lord Dominik's Regard",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "magic",
+        "name": "Luden's Echo",
+        "scope": "Ability hit, isolated target: 80+9% AP plus 4×(22.5+1.4% AP); 9s CD",
+        "source": "https://wrstats.app/en/items/ludens-echo",
+        "status": "overlay-partial"
+      },
+      {
+        "category": "magic",
+        "dataStatus": "reference",
+        "modelStatus": "baseline-partial",
+        "name": "Malignance",
+        "patch": "7.3g",
+        "scope": "Dynamic ultimate +20 haste (not Corki charges); first direct damaging R impact per cast root, one nonstacking 3s ground field, 60+5% AP per second and flat 10 MR reduction in continuous proximity. No ground overlap or area geometry.",
+        "source": "https://wrstats.app/en/items/malignance",
+        "sources": [
+          "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-6-1/"
+        ],
+        "status": "overlay-partial"
+      },
+      {
+        "category": "physical",
+        "name": "Manamune",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "defense",
+        "name": "Mantle of the Twelfth Hour",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "activation": "defense opt-in",
+        "calibration": "unverified in game client",
+        "category": "physical",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": null,
+        "inheritedStatus": "not-executed",
+        "name": "Maw of Malmortius",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "Magic Lifeline shield and conditional omnivamp",
+        "source": "https://wrstats.app/en/items/maw-of-malmortius",
+        "status": "defense-partial"
+      },
+      {
+        "category": "physical",
+        "name": "Mercurial Scimitar",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "boots",
+        "name": "Mercury's Treads",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "support",
+        "name": "Mikael's Blessing",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "support",
+        "name": "Morellonomicon",
+        "scope": "50% anti-heal magic hit for 3s",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "physical",
+        "name": "Mortal Reminder",
+        "scope": "50% anti-heal physical hit for 3s",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "physical",
+        "name": "Muramana",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "magic",
+        "name": "Nashor's Tooth",
+        "scope": "15 + 20% AP magic on-hit",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "physical",
+        "name": "Navori Quickblades",
+        "scope": "15% remaining basic ability CD per real auto; dynamic scheduler only, no charge reduction",
+        "source": "https://wrstats.app/en/items/navori-quickblades",
+        "status": "overlay-partial"
+      },
+      {
+        "category": "component",
+        "name": "Noonquiver",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "support",
+        "name": "Oceanid's Trident",
+        "scope": "ability hit shield reduction, 3s; AoE/single target setting",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "magic",
+        "name": "Rabadon's Deathcap",
+        "scope": "30% total AP",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "defense",
+        "name": "Radiant Virtue",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "activation": "defense opt-in",
+        "calibration": "unverified in game client",
+        "category": "defense",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": null,
+        "inheritedStatus": "not-executed",
+        "name": "Randuin's Omen",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "Physical crit reduction; movement effects omitted",
+        "source": "https://wrstats.app/en/items/randuins-omen",
+        "status": "defense-partial"
+      },
+      {
+        "category": "physical",
+        "dataStatus": "reference",
+        "modelStatus": "baseline-partial",
+        "name": "Rapid Firecannon",
+        "patch": "7.3g",
+        "scope": "Shared item charge, 80 magic on charged real auto; range not modeled.",
+        "source": "https://wrstats.app/en/items/rapid-firecannon",
+        "sources": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "status": "overlay-partial"
+      },
+      {
+        "category": "support",
+        "name": "Redemption",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "magic",
+        "name": "Riftmaker",
+        "scope": "2% bonus HP as AP; ramp 8%; vamp excluded",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "magic",
+        "name": "Rod of Ages",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Runaan's Hurricane",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "magic",
+        "name": "Rylai's Crystal Scepter",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "component",
+        "name": "Seeker's Armguard",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "magic",
+        "name": "Seraph's Embrace",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Serpent's Fang",
+        "scope": "adaptive shield reduction, 3s",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "physical",
+        "name": "Serylda's Grudge",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "support",
+        "name": "Shurelya's Battlesong",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "dataStatus": "reference",
+        "modelStatus": "baseline-partial",
+        "name": "Spear of Shojin",
+        "patch": "7.3g",
+        "scope": "Dynamic basic cooldown +20 haste; +3% per existing stack, max 4, 6s duration; direct abilities and explicit adapter allowlist (passive/empowered/delayed packets). True damage only under optional sensitivity assumption. No new stacks from auxiliary packets without cast-root linkage; no item/rune/ordinary auto amplification.",
+        "source": "https://wrstats.app/en/items/spear-of-shojin",
+        "sources": [
+          "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-70/",
+          "https://wrstats.app/en/items/spear-of-shojin"
+        ],
+        "status": "overlay-partial"
+      },
+      {
+        "category": "boots",
+        "name": "Spellslinger's Shoes",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "support",
+        "name": "Staff of Flowing Water",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "dataStatus": "reference",
+        "modelStatus": "baseline-partial",
+        "name": "Statikk Shiv",
+        "patch": "7.3g",
+        "scope": "Shared item charge, +7 charge per real attack; secondary lightning/on-hit omitted (no secondary target). Charge only; not counted as a damage profile.",
+        "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "sources": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/"
+        ],
+        "status": "overlay-charge-partial"
+      },
+      {
+        "activation": "defense opt-in",
+        "calibration": "unverified in game client",
+        "category": "physical",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": null,
+        "inheritedStatus": "not-executed",
+        "name": "Sterak's Gage",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "Lifeline shield, decay; Heavy Handed AD, tenacity",
+        "source": "https://wrstats.app/en/items/steraks-gage",
+        "status": "defense-partial"
+      },
+      {
+        "category": "physical",
+        "dataStatus": "reference",
+        "modelStatus": "baseline-partial",
+        "name": "Stormrazor",
+        "patch": "7.3g",
+        "scope": "Shared item charge, 100 magic on charged real auto; movement speed not modeled.",
+        "source": "https://wrstats.app/en/items/stormrazor",
+        "sources": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/"
+        ],
+        "status": "overlay-partial"
+      },
+      {
+        "category": "magic",
+        "dataStatus": "reference",
+        "modelStatus": "baseline-partial",
+        "name": "Stormsurge",
+        "patch": "7.3g",
+        "scope": "Direct ability/basic attack effective damage only, rolling 2.5s ≥25% max HP, 2s delayed 125 + 10% AP magic, 25s CD. Pending target death awards 25 gold potential; no AoE/MS.",
+        "source": "https://wrstats.app/en/items/stormsurge",
+        "sources": [],
+        "status": "overlay-partial"
+      },
+      {
+        "category": "defense",
+        "name": "Unending Despair",
+        "scope": "4s proximity combat pulse, 3% own max HP, healing 250% effective damage",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "component",
+        "name": "Verdant Barrier",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "component",
+        "name": "Void Amethyst",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "magic",
+        "name": "Void Staff",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "activation": "defense opt-in",
+        "calibration": "unverified in game client",
+        "category": "defense",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": null,
+        "inheritedStatus": "not-executed",
+        "name": "Warmog's Armor",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "Ranked bonus HP threshold and healing/shield amplification",
+        "source": "https://wrstats.app/en/items/warmogs-armor",
+        "status": "defense-partial"
+      },
+      {
+        "category": "support",
+        "name": "Whispering Circlet",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "activation": "defense opt-in",
+        "calibration": "unverified in game client",
+        "category": "physical",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": null,
+        "inheritedStatus": "not-executed",
+        "name": "Immortal Shieldbow",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "7.3g Lifeline shield",
+        "source": "https://wrstats.app/en/items/immortal-shieldbow",
+        "status": "defense-partial"
+      },
+      {
+        "category": "support",
+        "name": "Ardent Censer",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "magic",
+        "name": "Zhonya's Hourglass",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Trinity Force",
+        "scope": "Spellblade",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "activation": "defense opt-in",
+        "calibration": "unverified in game client",
+        "category": "defense",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": null,
+        "inheritedStatus": "not-executed",
+        "name": "Frozen Heart",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "AS reduction for generated enemy autos within proximity",
+        "source": "https://wrstats.app/en/items/frozen-heart",
+        "status": "defense-partial"
+      },
+      {
+        "category": "boots",
+        "name": "Plated Steelcaps",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "defense",
+        "name": "Sunfire Aegis",
+        "scope": "20+1.5% bonus HP magic per second, continuous proximity after first damage",
+        "source": "https://wrstats.app/en/items/sunfire-aegis",
+        "status": "overlay-partial"
+      },
+      {
+        "activation": "defense opt-in",
+        "calibration": "unverified in game client",
+        "category": "defense",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": null,
+        "inheritedStatus": "not-executed",
+        "name": "Force of Nature",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "Magic damage stacks; +70 MR; movement omitted; Riot 7.3 wording preferred",
+        "source": "https://wrstats.app/en/items/force-of-nature",
+        "status": "defense-partial"
+      },
+      {
+        "category": "defense",
+        "name": "Kaenic Rookern",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "defense",
+        "name": "Thornmail",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Kraken Slayer",
+        "scope": "third real attack; missing HP scaling",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "magic",
+        "name": "Infinity Orb",
+        "scope": "Non-true ability damage below 40% HP ×1.2; +15 magic pen if missing from core; empowered auto not modeled",
+        "source": "https://wrstats.app/en/items/infinity-orb",
+        "status": "overlay-partial"
+      },
+      {
+        "category": "boots",
+        "name": "Ionian Boots of Lucidity",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "support",
+        "name": "Knight's Vow",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "magic",
+        "name": "Liandry's Torment",
+        "scope": "refreshable burn, 2% max HP/s for 3s; ramp 6%",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "physical",
+        "name": "The Collector",
+        "scope": "Execute below 5% HP after any damage; one target, 25 gold potential, no prior execute stacks",
+        "source": "https://wrstats.app/en/items/the-collector",
+        "status": "overlay-partial"
+      },
+      {
+        "category": "physical",
+        "name": "Essence Reaver",
+        "scope": "Spellblade",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "physical",
+        "name": "Phantom Dancer",
+        "scope": "6% AS per real auto, max 5, 6s; movement not modeled",
+        "source": "https://wrstats.app/en/items/phantom-dancer",
+        "status": "overlay-partial"
+      },
+      {
+        "category": "physical",
+        "name": "Yun Tal Wildarrows",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Wit's End",
+        "scope": "40 magic on-hit",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "defense",
+        "name": "Yordle Trap",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Youmuu's Ghostblade",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "defense",
+        "name": "Winter's Approach",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Overlord's Bloodmail",
+        "scope": "2.5% bonus HP as AD; 0–9% AD amplification up to 70% missing HP; fixed own HP percentage",
+        "source": "https://wrstats.app/en/items/overlords-bloodmail",
+        "status": "overlay-partial"
+      },
+      {
+        "category": "physical",
+        "name": "Experimental Hexplate",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Fiendhunter Bolts",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Infinity Edge",
+        "scope": "crit multiplier 2.3",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "defense",
+        "dataStatus": "reference",
+        "modelStatus": "baseline-partial",
+        "name": "Titanic Hydra",
+        "patch": "7.3g",
+        "scope": "Ready at start; real auto 25 + 3% bonus HP physical, ranged ×0.75, 1.75s CD; no secondary cone.",
+        "source": "https://wrstats.app/en/items/titanic-hydra",
+        "sources": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0/"
+        ],
+        "status": "overlay-partial"
+      },
+      {
+        "category": "physical",
+        "dataStatus": "reference",
+        "modelStatus": "baseline-partial",
+        "name": "Sundered Sky",
+        "patch": "7.3g",
+        "scope": "Generic real auto only: replaces expected crit with 1.6× AD, 6s per target; heal potential 1.25 base AD + 6% missing fixed HP. Special weapon adapters and IE interaction omitted.",
+        "source": "https://wrstats.app/en/items/sundered-sky",
+        "sources": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-52/",
+          "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-6-0/",
+          "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-1e/"
+        ],
+        "status": "overlay-partial"
+      },
+      {
+        "category": "defense",
+        "name": "Iceborn Gauntlet",
+        "scope": "Spellblade",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "magic",
+        "name": "Lich Bane",
+        "scope": "Spellblade",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "physical",
+        "name": "Stridebreaker",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Hullbreaker",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Terminus",
+        "scope": "Shadow; alternating Light/Dark, 5s, max 3 each",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "support",
+        "name": "Imperial Mandate",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "physical",
+        "name": "Galeforce",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "defense",
+        "name": "Zeke's Convergence",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "support",
+        "name": "Bulwark of the Mountain",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "support",
+        "name": "Black Mist Scythe",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "support",
+        "name": "Relic Shield",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "support",
+        "name": "Spectral Sickle",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "component",
+        "name": "Long Sword",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Dagger",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Brawler's Gloves",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Amplifying Tome",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Ruby Crystal",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Cloth Armor",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Ring of Revelation",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Pickaxe",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "B. F. Sword",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Recurve Bow",
+        "scope": "15 physical on-hit",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "component",
+        "name": "Vampiric Scepter",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Zeal",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "dataStatus": "reference",
+        "modelStatus": "baseline-partial",
+        "name": "Kircheis Shard",
+        "patch": "7.3g",
+        "scope": "Independent Jolt: direct damaging attack/ability, 40 magic, 25s CD; real attacks reduce remaining CD 1s. Not Energized.",
+        "source": "https://wrstats.app/en/items/kircheis-shard",
+        "sources": [],
+        "status": "overlay-partial"
+      },
+      {
+        "category": "component",
+        "name": "Fiendish Codex",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Blasting Wand",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Haunting Guise",
+        "scope": "Madness 2%/s max 6%",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "component",
+        "name": "Phage",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Sheen",
+        "scope": "Spellblade",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "component",
+        "name": "Aether Wisp",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Glacial Shroud",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "activation": "defense opt-in",
+        "calibration": "unverified in game client",
+        "category": "component",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": null,
+        "inheritedStatus": "unclassified",
+        "name": "Warden's Mail",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "AS slow after enemy auto; generated attacks only",
+        "source": "https://wrstats.app/en/items/wardens-mail",
+        "status": "defense-partial"
+      },
+      {
+        "category": "component",
+        "name": "Caulfield's Warhammer",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Giant's Belt",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Kindlegem",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Bami's Cinder",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Chain Vest",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Boots of Speed",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Null-Magic Mantle",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Needlessly Large Rod",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Hextech Alternator",
+        "scope": "25–60 magic damage per landed ability, 20s CD; empowered autos omitted",
+        "source": "https://wrstats.app/en/items/hextech-alternator",
+        "status": "overlay-partial"
+      },
+      {
+        "category": "component",
+        "name": "Bramble Vest",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Negatron Cloak",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Lost Chapter",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Fated Ashes",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Bandleglass Mirror",
+        "scope": null,
+        "source": null,
+        "status": "unclassified"
+      },
+      {
+        "category": "component",
+        "name": "Last Whisper",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "component",
+        "name": "Executioner's Calling",
+        "scope": "40% anti-heal physical hit for 3s",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "category": "component",
+        "name": "Serrated Dirk",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "component",
+        "name": "Forbidden Idol",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "component",
+        "name": "Tear of the Goddess",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "component",
+        "name": "Winged Moonplate",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "component",
+        "name": "Jaurim's Fist",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "component",
+        "name": "Quicksilver Sash",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "component",
+        "name": "Spectre's Cowl",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "component",
+        "name": "Hexdrinker",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "component",
+        "name": "Catalyst of Aeons",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "component",
+        "name": "Oblivion Orb",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "boots",
+        "name": "Armored Advance",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "boots",
+        "name": "Immortal Treads",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "category": "boots",
+        "name": "Armorcrusher Boots",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      }
+    ],
+    "runes": [
+      {
+        "name": "Aery",
+        "scope": "15–70 +10% bonus AD +5% AP adaptive; assumed fixed 2s round-trip; damage only",
+        "source": "https://wrstats.app/en/runes/aery",
+        "status": "overlay-partial"
+      },
+      {
+        "name": "Arcane Comet",
+        "scope": "15–100 +2 per previous hit +10% bonus AD +5% AP; 16–8s CD; modeled 0.5s guaranteed impact",
+        "source": "https://wrstats.app/en/runes/arcane-comet",
+        "status": "overlay-partial"
+      },
+      {
+        "name": "Conqueror",
+        "scope": "6 stacks, 6s, adaptive stats",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "name": "Dark Harvest",
+        "scope": "35+11 per soul +10% bonus AD +5% AP; 20s CD; primary event below 50% after damage; zero starting souls",
+        "source": "https://wrstats.app/en/runes/dark-harvest",
+        "status": "overlay-partial"
+      },
+      {
+        "name": "Electrocute",
+        "scope": "3 distinct attacks/casts in 3s; 20–13s CD",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "name": "Empowerment",
+        "scope": "3 real autos, 40–165 adaptive damage, 4s CD, 8% non-true damage amplification until 5s inactivity (assumed)",
+        "source": "https://wrstats.app/en/runes/empowerment",
+        "status": "overlay-partial"
+      },
+      {
+        "dataStatus": "reference",
+        "modelStatus": "baseline-partial",
+        "name": "First Strike",
+        "patch": "7.3g",
+        "scope": "Opt-in initiative when ready, 3s half-open damage window, separate 7% post-mitigation true packet, 10 base gold plus 60% melee/45% ranged bonus damage potential; cooldown 20–13s. No incoming interruption; no actual economy.",
+        "source": "https://wrstats.app/en/runes/first-strike",
+        "sources": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "status": "overlay-partial"
+      },
+      {
+        "dataStatus": "reference",
+        "modelStatus": "baseline-partial",
+        "name": "Fleet Footwork",
+        "patch": "7.3g",
+        "scope": "Independent 100 charge; next real attack heals 15–110 +15% bonus AD +10% AP potential; dynamic 8% missing mana/energy refund; attack windup AS and MS not modeled.",
+        "source": "https://wrstats.app/en/runes/fleet-footwork",
+        "sources": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "https://wiki.leagueoflegends.com/en-us/WR%3AFleet_Footwork"
+        ],
+        "status": "overlay-partial"
+      },
+      {
+        "name": "Grasp of the Undying",
+        "scope": "Every 3s in combat, next real auto: 3% max HP magic, 1.3% heal potential, +8 HP; ranged ×0.4",
+        "source": "https://wrstats.app/en/runes/grasp-of-the-undying",
+        "status": "overlay-partial"
+      },
+      {
+        "name": "Guardian",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Ice Overlord",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Lethal Tempo",
+        "scope": "6 stacks, 6s; Riot vs card selectable",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "name": "Phase Rush",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Cheap Shot",
+        "scope": "impaired target, 5s CD",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "name": "Empowered Attack",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Sudden Impact",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Chain Assault",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Hubris",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Tyrant",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Eyeball Collector",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Relentless Hunter",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Zombie Ward",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Battle Zeal",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Brutal",
+        "scope": "adaptive attack bonus",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "name": "Triumph",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Coup de Grace",
+        "scope": "8% damage below 40% target HP",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "name": "Cut Down",
+        "scope": "6.5% damage above 60% target HP",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "name": "Last Stand",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Legend: Alacrity",
+        "scope": "3–18% AS; manual progress",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "activation": "defense opt-in",
+        "calibration": "unverified in game client",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": null,
+        "inheritedStatus": "not-executed",
+        "name": "Legend: Bloodline",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "1–8% omnivamp based on selected Legend stacks",
+        "source": "https://wrstats.app/en/runes/legend-bloodline",
+        "status": "defense-partial"
+      },
+      {
+        "name": "Legend: Haste",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Courage of the Colossus",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Demolish",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Font of Life",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Unshakeable",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "activation": "defense opt-in",
+        "calibration": "unverified in game client",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": null,
+        "inheritedStatus": "not-executed",
+        "name": "Bone Plating",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "4 eligible packets including trigger; true damage excluded (assumption)",
+        "source": "https://wrstats.app/en/runes/bone-plating",
+        "status": "defense-partial"
+      },
+      {
+        "activation": "defense opt-in",
+        "calibration": "unverified in game client",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": null,
+        "inheritedStatus": "not-executed",
+        "name": "Nullifying Orb",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "Threshold shield",
+        "source": "https://wrstats.app/en/runes/nullifying-orb",
+        "status": "defense-partial"
+      },
+      {
+        "activation": "defense opt-in",
+        "calibration": "unverified in game client",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": null,
+        "inheritedStatus": "not-executed",
+        "name": "Second Wind",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "Passive regen; refresh not stack",
+        "source": "https://wrstats.app/en/runes/second-wind",
+        "status": "defense-partial"
+      },
+      {
+        "name": "Overgrowth",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "activation": "defense opt-in",
+        "calibration": "unverified in game client",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": null,
+        "inheritedStatus": "not-executed",
+        "name": "Perseverance",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "Tenacity, resistance after immobilize",
+        "source": "https://wrstats.app/en/runes/perseverance",
+        "status": "defense-partial"
+      },
+      {
+        "activation": "defense opt-in",
+        "calibration": "unverified in game client",
+        "evidenceStatus": "source-backed parameters; model-specific timing/eligibility assumptions",
+        "inheritedScope": null,
+        "inheritedStatus": "not-executed",
+        "name": "Revitalize",
+        "patch": "7.3g",
+        "qa": "dev/qa_1047.py; qa/QA.json",
+        "scope": "Self healing/shield amplification; additive low-HP bonus",
+        "source": "https://wrstats.app/en/runes/revitalize",
+        "status": "defense-partial"
+      },
+      {
+        "name": "Axiom Arcanist",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Botanist",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Hextech Flashtraption",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Manaflow Band",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Absolute Focus",
+        "scope": "above 70% own HP; adaptive stats",
+        "source": null,
+        "status": "legacy-partial"
+      },
+      {
+        "name": "Celerity",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Transcendence",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Gathering Storm",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Ixtali Seedjar",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Nimbus Cloak",
+        "scope": null,
+        "source": null,
+        "status": "not-executed"
+      },
+      {
+        "name": "Scorch",
+        "scope": "delayed 1s, 8s CD",
+        "source": null,
+        "status": "legacy-partial"
+      }
+    ]
+  },
+  "item_rune_status_counts": {
+    "items": {
+      "defense-partial": 12,
+      "legacy-partial": 29,
+      "not-executed": 86,
+      "overlay-charge-partial": 1,
+      "overlay-partial": 18,
+      "unclassified": 29
+    },
+    "runes": {
+      "defense-partial": 6,
+      "legacy-partial": 10,
+      "not-executed": 29,
+      "overlay-partial": 7
+    }
+  },
+  "patch": "7.3g",
+  "roster": {
+    "AS": 141,
+    "actionVariants": 125,
+    "championsWithCoreOrLocalFormula": 40,
+    "coreFormulaComponents": 101,
+    "coreFormulaSlots": 62,
+    "coreOrLocalSlots": 128,
+    "details": [
+      {
+        "AS": true,
+        "actions": [
+          "Q-chain-normal",
+          "Q-chain-sweetspot",
+          "W-first",
+          "W-both"
+        ],
+        "coreSlots": [
+          "Q",
+          "W"
+        ],
+        "localSlots": [],
+        "name": "Aatrox",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "E",
+          "Q-out",
+          "Q-both",
+          "W-first",
+          "W-total"
+        ],
+        "coreSlots": [
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "localSlots": [],
+        "name": "Ahri",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Akali",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Akshan",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Alistar",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Ambessa",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Amumu",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "W",
+          "R"
+        ],
+        "coreSlots": [
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "localSlots": [],
+        "name": "Annie",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Ashe",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Aurelion Sol",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Aurora",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Bard",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Blitzcrank",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "name": "Brand",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Braum",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Caitlyn",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Camille",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Cho'Gath",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "R"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "R"
+        ],
+        "name": "Corki",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q-outer",
+          "Q-inner",
+          "W-arm",
+          "R"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "Q",
+          "W",
+          "R"
+        ],
+        "name": "Darius",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "W-3spheres",
+          "E"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "Q",
+          "W",
+          "E"
+        ],
+        "name": "Diana",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Dr. Mundo",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Draven",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Ekko",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Evelynn",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "R",
+          "Q",
+          "Q-miss"
+        ],
+        "coreSlots": [
+          "Q",
+          "R"
+        ],
+        "localSlots": [],
+        "name": "Ezreal",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Fiddlesticks",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Fiora",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Fizz",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Galio",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [
+          "Q",
+          "W",
+          "E"
+        ],
+        "localSlots": [],
+        "name": "Garen",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Gnar",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q-early",
+          "Q-charged",
+          "W-arm",
+          "E",
+          "R"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "name": "Gragas",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q-both",
+          "Q-wall",
+          "W",
+          "E-reload",
+          "R-direct",
+          "R-cone"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "Q",
+          "W",
+          "R"
+        ],
+        "name": "Graves",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Gwen",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Hecarim",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Heimerdinger",
+        "specialTemplate": false
+      },
+      {
+        "AS": false,
+        "actions": [
+          "Q",
+          "QE-1s",
+          "QE-2s",
+          "R-3s"
+        ],
+        "coreSlots": [
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "localSlots": [],
+        "name": "Hwei",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "E",
+          "R"
+        ],
+        "coreSlots": [
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "localSlots": [],
+        "name": "Irelia",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Janna",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "E",
+          "R"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "P",
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "name": "Jarvan IV",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "W-arm",
+          "E",
+          "R"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "name": "Jax",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Jayce",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "W",
+          "R-4shots"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "Q",
+          "W",
+          "R"
+        ],
+        "name": "Jhin",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Jinx",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "K'Santé",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Kai'Sa",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "E"
+        ],
+        "coreSlots": [
+          "Q",
+          "W",
+          "E"
+        ],
+        "localSlots": [
+          "E"
+        ],
+        "name": "Kalista",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Karma",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Kassadin",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Katarina",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Kayle",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Kayn",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Kennen",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Kha'Zix",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Kindred",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "W-buff",
+          "E",
+          "R"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "name": "Kog'Maw",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q"
+        ],
+        "coreSlots": [
+          "Q",
+          "W",
+          "R"
+        ],
+        "localSlots": [],
+        "name": "Lee Sin",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Leona",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Lillia",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Lissandra",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "W",
+          "E-dash"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "Q",
+          "W",
+          "P"
+        ],
+        "name": "Lucian",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Lulu",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "E",
+          "R"
+        ],
+        "coreSlots": [
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "localSlots": [],
+        "name": "Lux",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "E",
+          "R"
+        ],
+        "coreSlots": [
+          "P",
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "localSlots": [],
+        "name": "Malphite",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Maokai",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "E-buff",
+          "R-buff"
+        ],
+        "coreSlots": [
+          "P",
+          "Q",
+          "W",
+          "E"
+        ],
+        "localSlots": [
+          "E"
+        ],
+        "name": "Master Yi",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Mel",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Milio",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Miss Fortune",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Mordekaiser",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "W-10ticks",
+          "R-both",
+          "R-first"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "name": "Morgana",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Nami",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q-arm",
+          "E-5ticks",
+          "R-buff"
+        ],
+        "coreSlots": [
+          "E"
+        ],
+        "localSlots": [
+          "Q",
+          "E"
+        ],
+        "name": "Nasus",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Nautilus",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Nidalee",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Nilah",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [
+          "Q",
+          "E",
+          "R"
+        ],
+        "localSlots": [],
+        "name": "Nocturne",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Norra",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Nunu & Willump",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Olaf",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "name": "Orianna",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Ornn",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q-tap",
+          "Q-throw",
+          "W",
+          "E-full",
+          "R"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "name": "Pantheon",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Poppy",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Pyke",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Rakan",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Rammus",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Rell",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Renekton",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Rengar",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Riven",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [
+          "R"
+        ],
+        "localSlots": [],
+        "name": "Rumble",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Ryze",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Samira",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "W",
+          "R"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "Q",
+          "W",
+          "R"
+        ],
+        "name": "Senna",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Seraphine",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Sett",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [
+          "Q",
+          "E",
+          "R"
+        ],
+        "localSlots": [],
+        "name": "Shen",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Shyvana",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Singed",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Sion",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Sivir",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Skarner",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Smolder",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Sona",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Soraka",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Swain",
+        "specialTemplate": false
+      },
+      {
+        "AS": false,
+        "actions": [
+          "W",
+          "Q-both"
+        ],
+        "coreSlots": [
+          "P",
+          "Q",
+          "W",
+          "E"
+        ],
+        "localSlots": [],
+        "name": "Sylas",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Syndra",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Taliyah",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Talon",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Teemo",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Thresh",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "W",
+          "E-arm",
+          "Q-buff",
+          "R"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "W",
+          "E",
+          "R"
+        ],
+        "name": "Tristana",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [
+          "E"
+        ],
+        "localSlots": [],
+        "name": "Tryndamere",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Twisted Fate",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "E",
+          "Q-exit",
+          "W-pool",
+          "R-buff"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "E"
+        ],
+        "name": "Twitch",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Urgot",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Varus",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q-arm",
+          "W-buff",
+          "E",
+          "E-wall",
+          "R-buff"
+        ],
+        "coreSlots": [
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "localSlots": [
+          "Q",
+          "W",
+          "E"
+        ],
+        "name": "Vayne",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "W",
+          "R"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "Q",
+          "W",
+          "R"
+        ],
+        "name": "Veigar",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Vel'Koz",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Vex",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q-min",
+          "Q-max",
+          "E-arm"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "Q",
+          "E"
+        ],
+        "name": "Vi",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Viego",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "E",
+          "E-upgraded",
+          "R-1ticks",
+          "R-3ticks",
+          "R-5ticks"
+        ],
+        "coreSlots": [
+          "Q",
+          "E",
+          "R"
+        ],
+        "localSlots": [],
+        "name": "Viktor",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Vladimir",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Volibear",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Warwick",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Wukong",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Xayah",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Xin Zhao",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Yasuo",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Yone",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Yunara",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Yuumi",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Zed",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [
+          "Q",
+          "W",
+          "W-wall",
+          "E-buff",
+          "R-nova"
+        ],
+        "coreSlots": [],
+        "localSlots": [
+          "Q",
+          "W",
+          "E",
+          "R"
+        ],
+        "name": "Zeri",
+        "specialTemplate": true
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Ziggs",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Zilean",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Zoe",
+        "specialTemplate": false
+      },
+      {
+        "AS": true,
+        "actions": [],
+        "coreSlots": [],
+        "localSlots": [],
+        "name": "Zyra",
+        "specialTemplate": false
+      }
+    ],
+    "missingAS": [
+      "Hwei",
+      "Sylas"
+    ],
+    "missingStructured": [
+      "Akali",
+      "Akshan",
+      "Alistar",
+      "Ambessa",
+      "Amumu",
+      "Ashe",
+      "Aurelion Sol",
+      "Aurora",
+      "Bard",
+      "Blitzcrank",
+      "Braum",
+      "Caitlyn",
+      "Camille",
+      "Cho'Gath",
+      "Dr. Mundo",
+      "Draven",
+      "Ekko",
+      "Evelynn",
+      "Fiddlesticks",
+      "Fiora",
+      "Fizz",
+      "Galio",
+      "Garen",
+      "Gnar",
+      "Gwen",
+      "Hecarim",
+      "Heimerdinger",
+      "Janna",
+      "Jayce",
+      "Jinx",
+      "K'Santé",
+      "Kai'Sa",
+      "Karma",
+      "Kassadin",
+      "Katarina",
+      "Kayle",
+      "Kayn",
+      "Kennen",
+      "Kha'Zix",
+      "Kindred",
+      "Leona",
+      "Lillia",
+      "Lissandra",
+      "Lulu",
+      "Maokai",
+      "Mel",
+      "Milio",
+      "Miss Fortune",
+      "Mordekaiser",
+      "Nami",
+      "Nautilus",
+      "Nidalee",
+      "Nilah",
+      "Nocturne",
+      "Norra",
+      "Nunu & Willump",
+      "Olaf",
+      "Ornn",
+      "Poppy",
+      "Pyke",
+      "Rakan",
+      "Rammus",
+      "Rell",
+      "Renekton",
+      "Rengar",
+      "Riven",
+      "Rumble",
+      "Ryze",
+      "Samira",
+      "Seraphine",
+      "Sett",
+      "Shen",
+      "Shyvana",
+      "Singed",
+      "Sion",
+      "Sivir",
+      "Skarner",
+      "Smolder",
+      "Sona",
+      "Soraka",
+      "Swain",
+      "Syndra",
+      "Taliyah",
+      "Talon",
+      "Teemo",
+      "Thresh",
+      "Tryndamere",
+      "Twisted Fate",
+      "Urgot",
+      "Varus",
+      "Vel'Koz",
+      "Vex",
+      "Viego",
+      "Vladimir",
+      "Volibear",
+      "Warwick",
+      "Wukong",
+      "Xayah",
+      "Xin Zhao",
+      "Yasuo",
+      "Yone",
+      "Yunara",
+      "Yuumi",
+      "Zed",
+      "Ziggs",
+      "Zilean",
+      "Zoe",
+      "Zyra"
+    ],
+    "roster": 143,
+    "specialWithoutAction": [
+      "Akshan",
+      "Ashe",
+      "Gnar",
+      "Jayce",
+      "Kayn",
+      "Nidalee",
+      "Nilah",
+      "Samira",
+      "Smolder",
+      "Tryndamere",
+      "Urgot",
+      "Viego",
+      "Yasuo",
+      "Yone"
+    ],
+    "structuredChampions": 35
+  },
+  "schema": 1
+}

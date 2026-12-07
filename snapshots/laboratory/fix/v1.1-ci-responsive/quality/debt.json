@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "source": "Technical Debt Audit and Completion QA",
+  "items": [
+    {
+      "id": "TD-01",
+      "name": "Strategist runtime isolation",
+      "disposition": "CLOSED",
+      "suites": [
+        "consolidation"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-02",
+      "name": "Core mutability",
+      "disposition": "CLOSED",
+      "suites": [
+        "consolidation",
+        "finalization"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-03",
+      "name": "Stale-result identity",
+      "disposition": "CLOSED",
+      "suites": [
+        "consolidation"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-04",
+      "name": "Dead UI declarations",
+      "disposition": "CLOSED",
+      "suites": [
+        "focused"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-05",
+      "name": "Obsolete handlers",
+      "disposition": "CLOSED",
+      "suites": [
+        "focused"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-06",
+      "name": "Results composition",
+      "disposition": "CLOSED",
+      "suites": [
+        "focused"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-07",
+      "name": "Unused aliases/constants",
+      "disposition": "CLOSED",
+      "suites": [
+        "focused"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-08",
+      "name": "Historical QA dependencies",
+      "disposition": "RETAIN",
+      "suites": [
+        "inherited"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-09",
+      "name": "Obsolete CSS",
+      "disposition": "OPEN",
+      "suites": [
+        "finalization"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-10",
+      "name": "Monolithic source architecture",
+      "disposition": "OPEN",
+      "suites": [
+        "build"
+      ],
+      "blocks_release": true
+    },
+    {
+      "id": "TD-11",
+      "name": "Legacy wrappers/listeners",
+      "disposition": "OPEN",
+      "suites": [
+        "inherited"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-12",
+      "name": "Historical persistence",
+      "disposition": "CLOSED",
+      "suites": [
+        "consolidation"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-13",
+      "name": "Asymmetric validation",
+      "disposition": "CLOSED",
+      "suites": [
+        "consolidation"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-14",
+      "name": "Unified Stat Pipeline",
+      "disposition": "OPEN",
+      "suites": [
+        "focused",
+        "completion"
+      ],
+      "blocks_release": true
+    },
+    {
+      "id": "TD-15",
+      "name": "Unified Event Contract",
+      "disposition": "OPEN",
+      "suites": [
+        "completion",
+        "finalization"
+      ],
+      "blocks_release": true
+    },
+    {
+      "id": "TD-16",
+      "name": "Stale preset metadata",
+      "disposition": "CLOSED",
+      "suites": [
+        "completion"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-17",
+      "name": "Shared session schema",
+      "disposition": "CLOSED",
+      "suites": [
+        "focused"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-18",
+      "name": "Rendering efficiency",
+      "disposition": "OPEN",
+      "suites": [
+        "finalization"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-19",
+      "name": "Input event architecture",
+      "disposition": "OPEN",
+      "suites": [
+        "finalization"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-20",
+      "name": "Redundant technical UI",
+      "disposition": "CLOSED",
+      "suites": [
+        "focused"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-21",
+      "name": "Duplicate artifacts",
+      "disposition": "CONTROLLED",
+      "suites": [
+        "package"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-22",
+      "name": "Historical fixture aliases",
+      "disposition": "CLOSED",
+      "suites": [
+        "inherited"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-23",
+      "name": "Obsolete build tools",
+      "disposition": "ARCHIVED",
+      "suites": [
+        "build"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-24",
+      "name": "Historical comments",
+      "disposition": "OPEN",
+      "suites": [
+        "build"
+      ],
+      "blocks_release": false
+    },
+    {
+      "id": "TD-25",
+      "name": "Acceptance gates",
+      "disposition": "OPEN",
+      "suites": [
+        "package"
+      ],
+      "blocks_release": true
+    }
+  ]
+}

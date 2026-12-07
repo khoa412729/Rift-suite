@@ -1,0 +1,648 @@
+{
+  "status": "PASS",
+  "assertions": 35,
+  "checks": [
+    "actual schedule / cooldown",
+    "cooldown reason",
+    "native real-auto count",
+    "packet index mapping",
+    "unique native event IDs",
+    "deterministic trace",
+    "early target termination",
+    "invalid schedule 0 0",
+    "invalid schedule 0.013",
+    "invalid schedule 6",
+    "invalid schedule -1",
+    "invalid schedule NaN",
+    "invalid schedule ",
+    "manual cannot run abilities-only",
+    "missing AS gate",
+    "valid ranked reference topology",
+    "incomplete rune page",
+    "same-row conflict",
+    "placement conflict is explicit",
+    "duplicate rune",
+    "all canonical rune records mapped",
+    "strict mode rejects incomplete page",
+    "legal topology does not imply supported mechanics",
+    "API preset invalidation",
+    "defense metrics",
+    "missing defense not reported as zero",
+    "static and starting combat snapshot",
+    "ranked picker allows unsupported rune selection",
+    "mode saved independently",
+    "subset picker still works",
+    "manual UI calls real engine",
+    "manual AA mobile no overflow",
+    "single visible legacy back",
+    "settings restored",
+    "zero uncaught browser errors"
+  ],
+  "samples": {
+    "manual": [
+      {
+        "id": "request:0",
+        "time": 0,
+        "status": "executed",
+        "reason": null
+      },
+      {
+        "id": "request:1",
+        "time": 0.05,
+        "status": "blocked",
+        "reason": "attack-cooldown"
+      },
+      {
+        "id": "request:2",
+        "time": 2,
+        "status": "executed",
+        "reason": null
+      },
+      {
+        "id": "request:3",
+        "time": 4,
+        "status": "executed",
+        "reason": null
+      }
+    ],
+    "metrics": {
+      "damage": 210.42000000000002,
+      "effective": 210.42000000000002,
+      "dps": 42.084,
+      "ttk": null,
+      "realAttacks": 3,
+      "extraHits": 0,
+      "phantomHits": 0,
+      "duskHits": 0,
+      "castStages": 0,
+      "healingPotential": 0,
+      "shieldPotential": null,
+      "playerHP": null,
+      "ttd": null,
+      "rawIncoming": null,
+      "postMitigation": null,
+      "hpLoss": null,
+      "healingEffective": null,
+      "overheal": null,
+      "shieldGranted": null,
+      "shieldAbsorbed": null,
+      "shieldRemaining": null,
+      "deferredPending": null,
+      "healPending": null,
+      "physicalEHP": null,
+      "magicEHP": null,
+      "resource": null,
+      "resourceSpent": null,
+      "resourceRemaining": null,
+      "resourceRegen": null,
+      "resourceRefund": null,
+      "impacts": null,
+      "skippedCasts": null,
+      "manualAttempts": 4,
+      "manualExecuted": 3,
+      "manualBlocked": 1,
+      "manualNotReached": 0
+    },
+    "ledger": {
+      "schema": 3,
+      "grain": "separate source streams; native engine dispatch order is authoritative within its stream, no cross-stream additive event count",
+      "traceAvailable": true,
+      "native": [
+        {
+          "id": "engine:0",
+          "t": 0,
+          "kind": "real-auto",
+          "source": "Lux",
+          "actionId": "aa:1",
+          "values": {
+            "attack": 1
+          },
+          "stream": "engine",
+          "category": "real-auto",
+          "rawEvent": {
+            "id": "engine:0",
+            "t": 0,
+            "kind": "real-auto",
+            "source": "Lux",
+            "actionId": "aa:1",
+            "values": {
+              "attack": 1
+            }
+          }
+        },
+        {
+          "id": "engine:1",
+          "t": 0,
+          "kind": "packet",
+          "source": "Basic attack",
+          "actionId": "aa:1",
+          "values": {
+            "rowIndex": 0,
+            "damageKind": "physical",
+            "ability": false,
+            "origin": null,
+            "raw": 70.14,
+            "damage": 70.14,
+            "effective": 70.14
+          },
+          "stream": "engine",
+          "category": "damage-packet",
+          "rawEvent": {
+            "id": "engine:1",
+            "t": 0,
+            "kind": "packet",
+            "source": "Basic attack",
+            "actionId": "aa:1",
+            "values": {
+              "rowIndex": 0,
+              "damageKind": "physical",
+              "ability": false,
+              "origin": null,
+              "raw": 70.14,
+              "damage": 70.14,
+              "effective": 70.14
+            }
+          }
+        },
+        {
+          "id": "engine:2",
+          "t": 0,
+          "kind": "manual-aa-attempt",
+          "source": "Lux",
+          "actionId": null,
+          "values": {
+            "requestId": "request:0",
+            "status": "executed",
+            "reason": null
+          },
+          "stream": "engine",
+          "category": "manual-aa-attempt",
+          "rawEvent": {
+            "id": "engine:2",
+            "t": 0,
+            "kind": "manual-aa-attempt",
+            "source": "Lux",
+            "actionId": null,
+            "values": {
+              "requestId": "request:0",
+              "status": "executed",
+              "reason": null
+            }
+          }
+        },
+        {
+          "id": "engine:3",
+          "t": 0.05,
+          "kind": "manual-aa-attempt",
+          "source": "Lux",
+          "actionId": null,
+          "values": {
+            "requestId": "request:1",
+            "status": "blocked",
+            "reason": "attack-cooldown"
+          },
+          "stream": "engine",
+          "category": "manual-aa-attempt",
+          "rawEvent": {
+            "id": "engine:3",
+            "t": 0.05,
+            "kind": "manual-aa-attempt",
+            "source": "Lux",
+            "actionId": null,
+            "values": {
+              "requestId": "request:1",
+              "status": "blocked",
+              "reason": "attack-cooldown"
+            }
+          }
+        },
+        {
+          "id": "engine:4",
+          "t": 2,
+          "kind": "real-auto",
+          "source": "Lux",
+          "actionId": "aa:2",
+          "values": {
+            "attack": 2
+          },
+          "stream": "engine",
+          "category": "real-auto",
+          "rawEvent": {
+            "id": "engine:4",
+            "t": 2,
+            "kind": "real-auto",
+            "source": "Lux",
+            "actionId": "aa:2",
+            "values": {
+              "attack": 2
+            }
+          }
+        },
+        {
+          "id": "engine:5",
+          "t": 2,
+          "kind": "packet",
+          "source": "Basic attack",
+          "actionId": "aa:2",
+          "values": {
+            "rowIndex": 1,
+            "damageKind": "physical",
+            "ability": false,
+            "origin": null,
+            "raw": 70.14,
+            "damage": 70.14,
+            "effective": 70.14
+          },
+          "stream": "engine",
+          "category": "damage-packet",
+          "rawEvent": {
+            "id": "engine:5",
+            "t": 2,
+            "kind": "packet",
+            "source": "Basic attack",
+            "actionId": "aa:2",
+            "values": {
+              "rowIndex": 1,
+              "damageKind": "physical",
+              "ability": false,
+              "origin": null,
+              "raw": 70.14,
+              "damage": 70.14,
+              "effective": 70.14
+            }
+          }
+        },
+        {
+          "id": "engine:6",
+          "t": 2,
+          "kind": "manual-aa-attempt",
+          "source": "Lux",
+          "actionId": null,
+          "values": {
+            "requestId": "request:2",
+            "status": "executed",
+            "reason": null
+          },
+          "stream": "engine",
+          "category": "manual-aa-attempt",
+          "rawEvent": {
+            "id": "engine:6",
+            "t": 2,
+            "kind": "manual-aa-attempt",
+            "source": "Lux",
+            "actionId": null,
+            "values": {
+              "requestId": "request:2",
+              "status": "executed",
+              "reason": null
+            }
+          }
+        },
+        {
+          "id": "engine:7",
+          "t": 4,
+          "kind": "real-auto",
+          "source": "Lux",
+          "actionId": "aa:3",
+          "values": {
+            "attack": 3
+          },
+          "stream": "engine",
+          "category": "real-auto",
+          "rawEvent": {
+            "id": "engine:7",
+            "t": 4,
+            "kind": "real-auto",
+            "source": "Lux",
+            "actionId": "aa:3",
+            "values": {
+              "attack": 3
+            }
+          }
+        },
+        {
+          "id": "engine:8",
+          "t": 4,
+          "kind": "packet",
+          "source": "Basic attack",
+          "actionId": "aa:3",
+          "values": {
+            "rowIndex": 2,
+            "damageKind": "physical",
+            "ability": false,
+            "origin": null,
+            "raw": 70.14,
+            "damage": 70.14,
+            "effective": 70.14
+          },
+          "stream": "engine",
+          "category": "damage-packet",
+          "rawEvent": {
+            "id": "engine:8",
+            "t": 4,
+            "kind": "packet",
+            "source": "Basic attack",
+            "actionId": "aa:3",
+            "values": {
+              "rowIndex": 2,
+              "damageKind": "physical",
+              "ability": false,
+              "origin": null,
+              "raw": 70.14,
+              "damage": 70.14,
+              "effective": 70.14
+            }
+          }
+        },
+        {
+          "id": "engine:9",
+          "t": 4,
+          "kind": "manual-aa-attempt",
+          "source": "Lux",
+          "actionId": null,
+          "values": {
+            "requestId": "request:3",
+            "status": "executed",
+            "reason": null
+          },
+          "stream": "engine",
+          "category": "manual-aa-attempt",
+          "rawEvent": {
+            "id": "engine:9",
+            "t": 4,
+            "kind": "manual-aa-attempt",
+            "source": "Lux",
+            "actionId": null,
+            "values": {
+              "requestId": "request:3",
+              "status": "executed",
+              "reason": null
+            }
+          }
+        },
+        {
+          "id": "engine:10",
+          "t": 5,
+          "kind": "termination",
+          "source": "Lux",
+          "actionId": null,
+          "values": {
+            "time": 5,
+            "targetKilled": false,
+            "playerDied": false
+          },
+          "stream": "engine",
+          "category": "termination",
+          "rawEvent": {
+            "id": "engine:10",
+            "t": 5,
+            "kind": "termination",
+            "source": "Lux",
+            "actionId": null,
+            "values": {
+              "time": 5,
+              "targetKilled": false,
+              "playerDied": false
+            }
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "id": "request:0",
+          "time": 0,
+          "status": "executed",
+          "reason": null,
+          "stream": "manual-aa",
+          "category": "attack-attempt",
+          "rawEvent": {
+            "id": "request:0",
+            "time": 0,
+            "status": "executed",
+            "reason": null
+          }
+        },
+        {
+          "id": "request:1",
+          "time": 0.05,
+          "status": "blocked",
+          "reason": "attack-cooldown",
+          "stream": "manual-aa",
+          "category": "attack-attempt",
+          "rawEvent": {
+            "id": "request:1",
+            "time": 0.05,
+            "status": "blocked",
+            "reason": "attack-cooldown"
+          }
+        },
+        {
+          "id": "request:2",
+          "time": 2,
+          "status": "executed",
+          "reason": null,
+          "stream": "manual-aa",
+          "category": "attack-attempt",
+          "rawEvent": {
+            "id": "request:2",
+            "time": 2,
+            "status": "executed",
+            "reason": null
+          }
+        },
+        {
+          "id": "request:3",
+          "time": 4,
+          "status": "executed",
+          "reason": null,
+          "stream": "manual-aa",
+          "category": "attack-attempt",
+          "rawEvent": {
+            "id": "request:3",
+            "time": 4,
+            "status": "executed",
+            "reason": null
+          }
+        }
+      ],
+      "termination": {
+        "time": 5,
+        "targetKilled": false,
+        "playerDied": false
+      },
+      "schedule": [],
+      "resources": [],
+      "outgoing": [
+        {
+          "id": "outgoing:0",
+          "stream": "outgoing",
+          "index": 0,
+          "time": 0,
+          "kind": "physical",
+          "category": "damage",
+          "source": "Basic attack",
+          "status": null,
+          "values": {
+            "raw": 70.14,
+            "damage": 70.14,
+            "effective": 70.14,
+            "targetHP": 99929.86
+          },
+          "rawEvent": {
+            "t": 0,
+            "name": "Basic attack",
+            "kind": "physical",
+            "raw": 70.14,
+            "damage": 70.14,
+            "effective": 70.14,
+            "hp": 99929.86,
+            "guin": 0,
+            "lt": 0,
+            "conq": 0,
+            "cleave": 0,
+            "light": 0,
+            "dark": 0,
+            "as": 0.8445,
+            "antiHeal": 0,
+            "antiShield": 0,
+            "armor": 59.2,
+            "mr": 42.05
+          },
+          "packetClass": "basic-attack-packet",
+          "raw": 70.14,
+          "damage": 70.14,
+          "effective": 70.14,
+          "packetId": "engine:1",
+          "dispatchId": "aa:1",
+          "nativeCategory": "damage-packet"
+        },
+        {
+          "id": "outgoing:1",
+          "stream": "outgoing",
+          "index": 1,
+          "time": 2,
+          "kind": "physical",
+          "category": "damage",
+          "source": "Basic attack",
+          "status": null,
+          "values": {
+            "raw": 70.14,
+            "damage": 70.14,
+            "effective": 70.14,
+            "targetHP": 99859.72
+          },
+          "rawEvent": {
+            "t": 2,
+            "name": "Basic attack",
+            "kind": "physical",
+            "raw": 70.14,
+            "damage": 70.14,
+            "effective": 70.14,
+            "hp": 99859.72,
+            "guin": 0,
+            "lt": 0,
+            "conq": 0,
+            "cleave": 0,
+            "light": 0,
+            "dark": 0,
+            "as": 0.8445,
+            "antiHeal": 0,
+            "antiShield": 0,
+            "armor": 59.2,
+            "mr": 42.05
+          },
+          "packetClass": "basic-attack-packet",
+          "raw": 70.14,
+          "damage": 70.14,
+          "effective": 70.14,
+          "packetId": "engine:5",
+          "dispatchId": "aa:2",
+          "nativeCategory": "damage-packet"
+        },
+        {
+          "id": "outgoing:2",
+          "stream": "outgoing",
+          "index": 2,
+          "time": 4,
+          "kind": "physical",
+          "category": "damage",
+          "source": "Basic attack",
+          "status": null,
+          "values": {
+            "raw": 70.14,
+            "damage": 70.14,
+            "effective": 70.14,
+            "targetHP": 99789.58
+          },
+          "rawEvent": {
+            "t": 4,
+            "name": "Basic attack",
+            "kind": "physical",
+            "raw": 70.14,
+            "damage": 70.14,
+            "effective": 70.14,
+            "hp": 99789.58,
+            "guin": 0,
+            "lt": 0,
+            "conq": 0,
+            "cleave": 0,
+            "light": 0,
+            "dark": 0,
+            "as": 0.8445,
+            "antiHeal": 0,
+            "antiShield": 0,
+            "armor": 59.2,
+            "mr": 42.05
+          },
+          "packetClass": "basic-attack-packet",
+          "raw": 70.14,
+          "damage": 70.14,
+          "effective": 70.14,
+          "packetId": "engine:8",
+          "dispatchId": "aa:3",
+          "nativeCategory": "damage-packet"
+        }
+      ],
+      "incoming": []
+    },
+    "defense": {
+      "damage": 423.2699999999999,
+      "effective": 423.2699999999999,
+      "dps": 30.233571428571423,
+      "ttk": null,
+      "realAttacks": 11,
+      "extraHits": 0,
+      "phantomHits": 0,
+      "duskHits": 0,
+      "castStages": 1,
+      "healingPotential": 0,
+      "shieldPotential": null,
+      "playerHP": 0,
+      "ttd": 14,
+      "rawIncoming": 1950,
+      "postMitigation": 1243.833564160118,
+      "hpLoss": 1204.8000000000002,
+      "healingEffective": 0,
+      "overheal": 0,
+      "shieldGranted": 0,
+      "shieldAbsorbed": 0,
+      "shieldRemaining": 0,
+      "deferredPending": 0,
+      "healPending": 0,
+      "physicalEHP": 0,
+      "magicEHP": 0,
+      "resource": "mana",
+      "resourceSpent": 45,
+      "resourceRemaining": 722.5265999999987,
+      "resourceRegen": 40.566599999999944,
+      "resourceRefund": 0,
+      "impacts": 1,
+      "skippedCasts": 0,
+      "manualAttempts": null,
+      "manualExecuted": null,
+      "manualBlocked": null,
+      "manualNotReached": null
+    }
+  },
+  "html_sha256": "975bffb60de526d8a8c54c4cd995b55b64e8c1e5332ad62d762074b5115b80b6"
+}

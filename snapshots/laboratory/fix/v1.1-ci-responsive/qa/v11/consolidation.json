@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "checks": [
+    "recursive core freeze and immutable identity",
+    "actual core SHA in identity",
+    "symmetric build errors and identity-bound session signature",
+    "invalid scenario rejected symmetrically",
+    "survival preset selected",
+    "manual scenario edit clears preset and preserves origin",
+    "direct economy route",
+    "no strategy navigation",
+    "actual baseline purchase order",
+    "return preserves research session",
+    "zero uncaught browser errors"
+  ],
+  "assertions": 11,
+  "economy_mobile_scrollWidth": 390,
+  "html_sha256": "975bffb60de526d8a8c54c4cd995b55b64e8c1e5332ad62d762074b5115b80b6"
+}

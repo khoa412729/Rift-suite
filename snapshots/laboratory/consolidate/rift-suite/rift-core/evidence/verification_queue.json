@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "as_of": "2026-11-30",
+  "status": "unexecuted_protocols",
+  "cases": [
+    {
+      "id": "VERIFY-BORK",
+      "priority": "high",
+      "comparisons": [
+        "bork-g-melee-conflict",
+        "bork-g-ranged-conflict"
+      ],
+      "target_patch": "7.3g",
+      "target_mode": "ranked_rules_practice_equivalence_unverified",
+      "protocol": "Measure single isolated on-hit proc for one melee and one ranged champion against targets at several known current-health values and known armor. Record control attack without item, all modifiers, target type, observed damage and rounding. Separate monster cap/minimum from champion measurement.",
+      "acceptance": "Raw capture and repeatable measurements distinguishing candidates; document whether practice rules match target Ranked rules."
+    },
+    {
+      "id": "VERIFY-LETHAL",
+      "priority": "high",
+      "comparisons": [
+        "lethal-g-internal-conflict",
+        "lethal-historical-v-tooltip"
+      ],
+      "target_patch": "7.3g",
+      "target_mode": "ranked_rules_practice_equivalence_unverified",
+      "protocol": "With otherwise constant loadout, record attack-speed stat at 0–6 rune stacks on melee and ranged champions and observe full-stack additional damage separately. Use identical target resistance, record bonus attack speed, account for cap and rounding; repeat with different bonus attack speed.",
+      "acceptance": "Raw capture per stack and comparison of damage scaling; no assumption of tooltip truth or game-mode equivalence."
+    }
+  ],
+  "notes": "Test plans only. No real observations or result claims; use authorized manual client tests."
+}

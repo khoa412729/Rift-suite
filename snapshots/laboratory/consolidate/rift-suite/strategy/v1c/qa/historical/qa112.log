@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/v1c-historical/regression/dev/qa112.py", line 26, in <module>
+    z=b.new_page();z.on('pageerror',lambda e:errors.append(str(e)));z.set_content(old.read_text());a=z.evaluate(js);c=p.evaluate(js);check(a==c,'40 full rank and ban snapshots exactly equal');check(not errors,'page errors');check(not requests,'offline');b.close()
+                                                                                                                                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/v1c-historical/regression/dev/qa112.py", line 7, in check
+    assert ok,msg;checks+=1
+           ^^
+AssertionError: 40 full rank and ban snapshots exactly equal

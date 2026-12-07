@@ -1,0 +1,5 @@
+{
+  "status": "BLOCKED",
+  "url_scheme": "file",
+  "reason": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/lab_final/Rift_Laboratory_v1_1_preview.html\nCall log:\n  - navigating to \"file:///mnt/data/lab_final/Rift_Laboratory_v1_1_preview.html\", waiting until \"load\"\n"
+}

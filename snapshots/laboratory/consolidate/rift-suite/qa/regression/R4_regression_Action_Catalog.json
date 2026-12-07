@@ -1,0 +1,1060 @@
+{
+  "evidence": {
+    "version": "10.4.5 R4",
+    "patch": "7.3g",
+    "sources": {
+      "riot73": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "riot70": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-70/",
+      "ez": "https://www.wildriftfire.com/guide/ezreal",
+      "yi": "https://www.wildriftfire.com/guide/master-yi",
+      "lee": "https://www.wildriftfire.com/guide/lee-sin",
+      "annie": "https://www.wildriftfire.com/guide/annie",
+      "corki": "https://www.riftpatchnotes.com/champion/corki",
+      "corkiAlt": "https://wr-meta.com/57-corki.html",
+      "ezAlt": "https://wiki.leagueoflegends.com/en-us/WR:Ezreal",
+      "irelia": "https://wildrift.leagueoflegends.com/en-us/news/dev/dev-irelia-dances-her-way-to-wild-rift/",
+      "riot73g": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+      "ireliaGuide": "https://www.wildriftfire.com/guide/irelia"
+    },
+    "assumptions": [
+      "Mana regeneration: base stat per 5 seconds, multiplied by (1 + item manaRegen% / 100), integrated each 50ms; no other regen or resource items.",
+      "Lee Sin energy 200, 12/s (Riot 7.0), Flurry 40% AS and 20/10 energy on first two real attacks within 3s; Q first cast only, historical damage.",
+      "Ezreal Q landed hit refunds 1.5s of active QWER cooldowns, including Q; item on-hit whitelist and Spellblade once; no extra basic attack counter. Passive 13% AS x4, 8s (alternate source 6s).",
+      "Yi Q aggregate single-target damage from R2, 1s refund per real auto only. External takedown event (other target, not simulated) reduces active basic CD by 70%, W by 90%; only Q executable. No P/E/R adapter in mixed R4.",
+      "Annie Q direct lethal refunds mana and halves remaining cooldown; alternative historical half-mana source not chosen.",
+      "Irelia E/R landed hit marks the target for 5s; Q consumes mark and resets at impact, or resets on direct lethal. Q CD 8/7/6/5 (Riot 7.3g); modeled lockout .25s, exact reset delay unverified. Q healing potential 11/13/15/17% AD; item on-hit/Spellblade whitelist, no Ionian Fervor or dash physics.",
+      "Corki R: 4 ammo, 16s sequential recharge divided by haste (assumption), fixed 2s cast gate, real auto refund 2+3*crit fraction seconds, every third accepted missile double damage. R2 cost 20 default; current secondary 16 alternate selectable. Package, true-damage passive and empowered package ammo omitted.",
+      "Same tick: regen/recharge, scheduled external event, cast, impact, real auto; refund can enable next tick, not an earlier same-tick cast. No automatic retry. Missing/illegal attempts skipped, not charged. Aatrox scripted recast reserves entire chain. Initial abilities ready; initial ammo configurable, no partial recharge credit. Timing assumptions; single target, no actual miss except Ezreal Q-miss."
+    ]
+  },
+  "profiles": {
+    "Ahri": {
+      "E": {
+        "slot": "E",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Charm hit",
+                "aoe": false,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "R2 single-component landed hit",
+        "baseline": true
+      },
+      "Q-out": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Orb outward",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "Outward only",
+        "baseline": true
+      },
+      "Q-both": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Orb outward",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 0.85,
+                "key": "Orb return",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "Two landed passes; return delay .85s assumed",
+        "baseline": true
+      },
+      "W-first": {
+        "slot": "W",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.05,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Fox-Fire first flame",
+                "aoe": false,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "Only first flame",
+        "baseline": true
+      },
+      "W-total": {
+        "slot": "W",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.05,
+            "hits": [
+              {
+                "delay": 0.45,
+                "key": "Fox-Fire maximum single target",
+                "aoe": false,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "Aggregate alternative, not three separate packets",
+        "baseline": true
+      }
+    },
+    "Lux": {
+      "Q": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Light Binding hit",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "R2 single-component landed hit",
+        "baseline": true
+      },
+      "E": {
+        "slot": "E",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Lucent Singularity hit",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "R2 single-component landed hit",
+        "baseline": true
+      },
+      "R": {
+        "slot": "R",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 1,
+            "hits": [
+              {
+                "delay": 1,
+                "key": "Final Spark hit",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "R2 single-component landed hit",
+        "baseline": true
+      }
+    },
+    "Annie": {
+      "Q": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Disintegrate hit",
+                "aoe": false,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "R2 single-component landed hit",
+        "baseline": true
+      },
+      "W": {
+        "slot": "W",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Incinerate hit",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "R2 single-component landed hit",
+        "baseline": true
+      },
+      "R": {
+        "slot": "R",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Tibbers summon damage",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "R2 single-component landed hit",
+        "baseline": true
+      }
+    },
+    "Malphite": {
+      "Q": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Seismic Shard",
+                "aoe": false,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "R2 single-component landed hit",
+        "baseline": true
+      },
+      "E": {
+        "slot": "E",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Ground Slam",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "R2 single-component landed hit",
+        "baseline": true
+      },
+      "R": {
+        "slot": "R",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.05,
+            "hits": [
+              {
+                "delay": 0,
+                "key": "Unstoppable Force",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "R2 single-component landed hit",
+        "baseline": true
+      }
+    },
+    "Viktor": {
+      "Q": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Siphon Power initial hit",
+                "aoe": false,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "R2 single-component landed hit",
+        "baseline": true
+      },
+      "E": {
+        "slot": "E",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Hextech Ray initial hit",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "R2 single-component landed hit",
+        "baseline": true
+      },
+      "E-upgraded": {
+        "slot": "E",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Hextech Ray initial hit",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 1,
+                "key": "Blastquake damage",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "Assume E upgraded and both zones hit; .75s separation illustrative",
+        "baseline": true
+      },
+      "R-1ticks": {
+        "slot": "R",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Arcane Storm initial",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 1.25,
+                "key": "Arcane Storm tick",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "User-selected 1 periodic damage packets, 1s spacing assumed; not verified tick cadence",
+        "baseline": true
+      },
+      "R-3ticks": {
+        "slot": "R",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Arcane Storm initial",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 1.25,
+                "key": "Arcane Storm tick",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 2.25,
+                "key": "Arcane Storm tick",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 3.25,
+                "key": "Arcane Storm tick",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "User-selected 3 periodic damage packets, 1s spacing assumed; not verified tick cadence",
+        "baseline": true
+      },
+      "R-5ticks": {
+        "slot": "R",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Arcane Storm initial",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 1.25,
+                "key": "Arcane Storm tick",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 2.25,
+                "key": "Arcane Storm tick",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 3.25,
+                "key": "Arcane Storm tick",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 4.25,
+                "key": "Arcane Storm tick",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 5.25,
+                "key": "Arcane Storm tick",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "User-selected 5 periodic damage packets, 1s spacing assumed; not verified tick cadence",
+        "baseline": true
+      }
+    },
+    "Kalista": {
+      "Q": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Pierce hit",
+                "aoe": false,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "R2 single-component landed hit",
+        "baseline": true
+      }
+    },
+    "Hwei": {
+      "Q": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Devastating Fire hit",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "R2 single-component landed hit",
+        "baseline": true
+      },
+      "QE-1s": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Molten Fissure eruption",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 1.25,
+                "key": "Molten Fissure per second",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "One eruption + 1 seconds of lava contact; aggregated per-second packets; Hwei Q repeat blocked",
+        "baseline": true
+      },
+      "QE-2s": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Molten Fissure eruption",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 1.25,
+                "key": "Molten Fissure per second",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 2.25,
+                "key": "Molten Fissure per second",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "One eruption + 2 seconds of lava contact; aggregated per-second packets; Hwei Q repeat blocked",
+        "baseline": true
+      },
+      "R-3s": {
+        "slot": "R",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 1.25,
+                "key": "Spiraling Despair per second",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 2.25,
+                "key": "Spiraling Despair per second",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 3.25,
+                "key": "Spiraling Despair per second",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 3.25,
+                "key": "Spiraling Despair explosion",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "3 seconds of contact + final explosion; same-time tick then explosion assumed",
+        "baseline": true
+      }
+    },
+    "Sylas": {
+      "W": {
+        "slot": "W",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Kingslayer damage",
+                "aoe": false,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "R2 single-component landed hit",
+        "baseline": true
+      },
+      "Q-both": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Chain hit",
+                "aoe": true,
+                "mult": 1
+              },
+              {
+                "delay": 0.85,
+                "key": "Detonation",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "Both hit; .6s separation, inherited note; first impact assumed",
+        "baseline": true
+      }
+    },
+    "Aatrox": {
+      "Q-chain-normal": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.6,
+            "hits": [
+              {
+                "delay": 0.6,
+                "key": "Darkin Blade Q1 normal",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          },
+          {
+            "at": 1.5,
+            "lock": 0.6,
+            "hits": [
+              {
+                "delay": 0.6,
+                "key": "Darkin Blade Q2 normal",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          },
+          {
+            "at": 3,
+            "lock": 0.6,
+            "hits": [
+              {
+                "delay": 0.6,
+                "key": "Darkin Blade Q3 normal",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": true,
+        "cd": "last",
+        "note": "3 recasts at fixed 1.5s intervals, no resource, CD from final cast as conservative model; not actual animation timing",
+        "baseline": true
+      },
+      "Q-chain-sweetspot": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.6,
+            "hits": [
+              {
+                "delay": 0.6,
+                "key": "Darkin Blade Q1 sweetspot",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          },
+          {
+            "at": 1.5,
+            "lock": 0.6,
+            "hits": [
+              {
+                "delay": 0.6,
+                "key": "Darkin Blade Q2 sweetspot",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          },
+          {
+            "at": 3,
+            "lock": 0.6,
+            "hits": [
+              {
+                "delay": 0.6,
+                "key": "Darkin Blade Q3 sweetspot",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": true,
+        "cd": "last",
+        "note": "3 recasts at fixed 1.5s intervals, no resource, CD from final cast as conservative model; not actual animation timing",
+        "baseline": true
+      },
+      "W-first": {
+        "slot": "W",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Infernal Chains initial",
+                "aoe": false,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": true,
+        "cd": "first",
+        "note": "First hit only",
+        "baseline": true
+      },
+      "W-both": {
+        "slot": "W",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "delay": 0.25,
+                "key": "Infernal Chains initial",
+                "aoe": false,
+                "mult": 1
+              },
+              {
+                "delay": 1.75,
+                "key": "Infernal Chains initial",
+                "aoe": false,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": true,
+        "cd": "first",
+        "note": "Pull succeeds; two equal initial-formula packets (R2 both-hits total = 2x); delay assumed",
+        "baseline": true
+      }
+    },
+    "Ezreal": {
+      "R": {
+        "slot": "R",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 1,
+            "hits": [
+              {
+                "delay": 1,
+                "key": "Trueshot Barrage hit",
+                "aoe": true,
+                "mult": 1
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "One hit; windup assumed",
+        "baseline": true
+      },
+      "Q": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "key": "Mystic Shot hit",
+                "delay": 0.25,
+                "aoe": false
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "R4 dynamic landed hit; impact time assumed"
+      },
+      "Q-miss": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": []
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "Consumes mana and starts cooldown; no impact/refund/passive stack."
+      }
+    },
+    "Lee Sin": {
+      "Q": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "key": "Sonic Wave hit",
+                "delay": 0.25,
+                "aoe": false
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "First Q only; energy + Flurry, historical formula."
+      }
+    },
+    "Master Yi": {
+      "Q": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 1,
+            "hits": [
+              {
+                "key": "Alpha Strike single-target maximum",
+                "delay": 1,
+                "aoe": false
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "Aggregate four-mark alternative; no Q crit/on-hit/attack reset; real-auto Q cooldown refund."
+      }
+    },
+    "Corki": {
+      "R": {
+        "slot": "R",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "key": "R4 Missile Barrage",
+                "delay": 0.25,
+                "aoe": true
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "4 ammo, sequential recharge; third accepted missile Big One. Partial passive coverage.",
+        "aoe": true
+      }
+    },
+    "Irelia": {
+      "Q": {
+        "slot": "Q",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.25,
+            "hits": [
+              {
+                "key": "Bladesurge hit",
+                "delay": 0.25,
+                "aoe": false
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "Consumes active E/R mark and resets on mark or direct lethal; healing potential only."
+      },
+      "E": {
+        "slot": "E",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.5,
+            "hits": [
+              {
+                "key": "Flawless Duet hit",
+                "delay": 0.5,
+                "aoe": true
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "Both blades assumed landed; applies 5s mark, no positioning simulation.",
+        "aoe": true
+      },
+      "R": {
+        "slot": "R",
+        "stages": [
+          {
+            "at": 0,
+            "lock": 0.4,
+            "hits": [
+              {
+                "key": "Vanguard Edge initial",
+                "delay": 0.4,
+                "aoe": true
+              }
+            ]
+          }
+        ],
+        "free": false,
+        "cd": "first",
+        "note": "Initial landed hit marks target for 5s; wall excluded.",
+        "aoe": true
+      }
+    }
+  },
+  "overlayFormula": {
+    "slot": "R",
+    "key": "R4 Missile Barrage",
+    "kind": "physical",
+    "base": [
+      70,
+      140,
+      210
+    ],
+    "terms": {
+      "bonusAd": 0.65
+    },
+    "status": "baseline",
+    "source": "R4 overlay",
+    "patch": "7.3",
+    "condition": "Normal missile; third accepted missile doubles raw component."
+  }
+}

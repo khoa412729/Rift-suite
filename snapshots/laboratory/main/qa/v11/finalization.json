@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "checks": [
+    "audit immutable",
+    "keyboard champion select",
+    "focus restored after rerender",
+    "keyboard item select",
+    "item focus retained",
+    "new route heading focus",
+    "knowledge filters preserved",
+    "exact packet ID links to native trace",
+    "healing category wins over ability origin",
+    "unknown metrics serialize explicitly as null",
+    "no uncaught browser errors"
+  ],
+  "assertions": 11,
+  "html_sha256": "975bffb60de526d8a8c54c4cd995b55b64e8c1e5332ad62d762074b5115b80b6"
+}

@@ -1,0 +1,736 @@
+{
+  "version": "10.4.7",
+  "productVersion": "1.1.0",
+  "schema": 3,
+  "patch": "7.3g",
+  "core": "R2",
+  "engine": "10.4.7 / R9",
+  "identity": {
+    "core": "R2",
+    "patch": "7.3g",
+    "coreSHA256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1",
+    "engineSHA256": "7f42de66fcdf50f186ac8c2189066927dd1c3e1092e9b098ee01ac67d96f37d3",
+    "modelSHA256": "f0f720882bff911f334bd0751b97453f9baee0d99ce6ecd47f13f28d1f4cd5dd"
+  },
+  "config": {
+    "n": "Lux",
+    "level": 8,
+    "seconds": 3,
+    "uptime": 100,
+    "hp": 2000,
+    "armor": 60,
+    "mr": 40,
+    "budget": 10000,
+    "mode": "script",
+    "ranged": false,
+    "magic": true,
+    "allowTemplate": false,
+    "adapter": false,
+    "rank": 1,
+    "ultRank": 0,
+    "manaPct": 100,
+    "dynamic": true,
+    "regen": true,
+    "ammo": 4,
+    "corkiCost": 20,
+    "initialStacks": 0,
+    "itemOverlay": false,
+    "advancedOverlay": false,
+    "energyStart": 0,
+    "fleetStart": 0,
+    "attackCharge": 6,
+    "moveChargePerSec": 0,
+    "fleetCastCharge": 0,
+    "firstInitiative": false,
+    "shojinTrue": false,
+    "defEnabled": false,
+    "defText": "0 magic 250 ability\n2 physical 200 crit\n4 stun 1",
+    "defAS": 1,
+    "defAuto": 100,
+    "defPen": 0,
+    "defMPen": 0,
+    "defFlat": 0,
+    "defMFlat": 0,
+    "defRegen": 0,
+    "defVamp": 0,
+    "targetHPPct": 100,
+    "ownHPPct": 100,
+    "proximity": true,
+    "allowBaseline": true,
+    "itemsA": [
+      "Force of Nature"
+    ],
+    "itemsB": [
+      "Rabadon's Deathcap"
+    ],
+    "text": "0 Q 1",
+    "compare": true,
+    "runesA": [
+      "Electrocute"
+    ],
+    "runesB": [
+      "Electrocute",
+      "Absolute Focus"
+    ],
+    "runeModeA": "subset",
+    "runeModeB": "subset",
+    "attackMode": "automatic",
+    "manualAAText": "",
+    "preset": "burst",
+    "presetFingerprint": "[[\"n\",\"Lux\"],[\"level\",8],[\"seconds\",3],[\"uptime\",100],[\"hp\",2000],[\"armor\",60],[\"mr\",40],[\"mode\",\"script\"],[\"dynamic\",true],[\"allowTemplate\",false],[\"adapter\",false],[\"ranged\",false],[\"magic\",true],[\"manaPct\",100],[\"regen\",true],[\"ammo\",4],[\"corkiCost\",20],[\"initialStacks\",0],[\"itemOverlay\",false],[\"advancedOverlay\",false],[\"energyStart\",0],[\"fleetStart\",0],[\"attackCharge\",6],[\"moveChargePerSec\",0],[\"fleetCastCharge\",0],[\"firstInitiative\",false],[\"shojinTrue\",false],[\"defEnabled\",false],[\"defText\",\"0 magic 250 ability\\n2 physical 200 crit\\n4 stun 1\"],[\"defAS\",1],[\"defAuto\",100],[\"defPen\",0],[\"defMPen\",0],[\"defFlat\",0],[\"defMFlat\",0],[\"defRegen\",0],[\"defVamp\",0],[\"targetHPPct\",100],[\"ownHPPct\",100],[\"proximity\",true],[\"text\",\"0 Q 1\"],[\"attackMode\",\"automatic\"],[\"manualAAText\",\"\"]]"
+  },
+  "buildConfigs": {
+    "A": {
+      "items": [
+        "Force of Nature"
+      ],
+      "runes": [
+        "Electrocute"
+      ]
+    },
+    "B": {
+      "items": [
+        "Rabadon's Deathcap"
+      ],
+      "runes": [
+        "Electrocute",
+        "Absolute Focus"
+      ]
+    }
+  },
+  "A": {
+    "snap": {
+      "n": "Lux",
+      "base": {
+        "hp": 1322.4,
+        "ad": 73.67,
+        "armor": 64.1,
+        "mr": 43.22,
+        "mana": 774.98,
+        "hpRegen": 10.81,
+        "manaRegen": 15.62,
+        "ms": 360
+      },
+      "s": {
+        "hp": 1722.4,
+        "ad": 73.67,
+        "armor": 64.1,
+        "mr": 103.22,
+        "mana": 774.98,
+        "hpRegen": 10.81,
+        "manaRegen": 15.62,
+        "ms": 360,
+        "ap": 0,
+        "haste": 0,
+        "as": 0,
+        "crit": 0,
+        "armorPenPct": 0,
+        "flatArmorPen": 0,
+        "magicPenPct": 0,
+        "flatMagicPen": 0,
+        "healShield": 0
+      },
+      "items": [
+        "Force of Nature"
+      ],
+      "partials": [],
+      "cost": 2800,
+      "role": 2,
+      "archetype": "mage"
+    },
+    "result": {
+      "status": "partial",
+      "options": {
+        "level": 8,
+        "seconds": 3,
+        "uptime": 0,
+        "castInterval": 0,
+        "spellPhysical": 0,
+        "spellMagic": 0,
+        "spellTrue": 0,
+        "targetHP": 100,
+        "ownHP": 100,
+        "ranged": false,
+        "adaptiveMagic": true,
+        "cc": false,
+        "legend": 0,
+        "source": "riot",
+        "allowTemplate": false,
+        "proximity": true,
+        "aoe": false,
+        "championMode": false,
+        "championRank": 1,
+        "championUltRank": 0,
+        "itemOverlay": false,
+        "advancedOverlay": false,
+        "energyStart": 0,
+        "fleetStart": 0,
+        "attackCharge": 6,
+        "moveChargePerSec": 0,
+        "fleetCastCharge": 0,
+        "firstInitiative": false,
+        "shojinTrue": false,
+        "traceEvents": true,
+        "sequenceR4": {
+          "actions": [
+            {
+              "t": 0,
+              "name": "Q",
+              "rank": 1
+            }
+          ],
+          "allowBaseline": true,
+          "manaPct": 100,
+          "revision": 9,
+          "initialStacks": 0,
+          "regen": true,
+          "ammo": 4,
+          "corkiCost": 20
+        }
+      },
+      "damage": 42.85714285714286,
+      "raw": 60,
+      "effective": 42.85714285714286,
+      "healing": 0,
+      "healthGain": 0,
+      "attacks": 0,
+      "casts": 1,
+      "phantoms": 0,
+      "duskHits": 0,
+      "rows": [
+        {
+          "t": 0.25,
+          "name": "Lux · Light Binding hit",
+          "kind": "magic",
+          "raw": 60,
+          "damage": 42.85714285714286,
+          "effective": 42.85714285714286,
+          "hp": 1957.142857142857,
+          "guin": 0,
+          "lt": 0,
+          "conq": 0,
+          "cleave": 0,
+          "light": 0,
+          "dark": 0,
+          "as": 0.8628750000000001,
+          "antiHeal": 0,
+          "antiShield": 0,
+          "armor": 64.1,
+          "mr": 103.22
+        }
+      ],
+      "bySource": {
+        "Lux · Light Binding hit": {
+          "count": 1,
+          "damage": 42.85714285714286,
+          "raw": 60,
+          "effective": 42.85714285714286,
+          "healing": 0
+        }
+      },
+      "omitted": [
+        "Force of Nature (passive)"
+      ],
+      "notes": [
+        "Linear level interpolation for endpoint-only values; no client calibration.",
+        "Attack interval integrated on 0.05s grid; first hit at time zero if uptime > 0.",
+        "Guinsoo first phantom after three subsequent fully stacked attacks; stack expiration not specified in source, held during window.",
+        "Extra item on-hits never trigger another extra hit, attack counter, rune, Spellblade or champion passive. Terminus alternates per eligible on-hit.",
+        "Damage packets use pre-packet resistance and HP. Cleaver stacks after eligible physical packet; same-hit order is a model convention.",
+        "Dusk extra on-hit at +0.1s (delay modeled); spellblade window assumed 10s when undocumented.",
+        "No incoming damage; Unending Despair proximity assumed continuous; healing potential (not actual recovery), own HP threshold fixed. No target shields/healing; debuff uptime only.",
+        "Expected-value crit, not RNG; stops on target death. Ability input is raw damage per landed cast, not a champion rotation.",
+        "Special champion attack templates excluded from totals unless explicitly enabled; champion passive and rune effects not listed are excluded.",
+        "Madness family not double-counted; true damage not amplified. No omnivamp, lifesteal, or cooldown reduction from attacks.",
+        "Mana regeneration: base stat per 5 seconds, multiplied by (1 + item manaRegen% / 100), integrated each 50ms; no other regen or resource items.",
+        "Lee Sin energy 200, 12/s (Riot 7.0), Flurry 40% AS and 20/10 energy on first two real attacks within 3s; Q first cast only, historical damage.",
+        "Ezreal Q landed hit refunds 1.5s of active QWER cooldowns, including Q; item on-hit whitelist and Spellblade once; no extra basic attack counter. Passive 13% AS x4, 8s (alternate source 6s).",
+        "Yi Q aggregate single-target damage from R2, 1s refund per real auto only. External takedown event (other target, not simulated) reduces active basic CD by 70%, W by 90%; only Q executable. No P/E/R adapter in mixed R4.",
+        "Annie Q direct lethal refunds mana and halves remaining cooldown; alternative historical half-mana source not chosen.",
+        "Irelia E/R landed hit marks the target for 5s; Q consumes mark and resets at impact, or resets on direct lethal. Q CD 8/7/6/5 (Riot 7.3g); modeled lockout .25s, exact reset delay unverified. Q healing potential 11/13/15/17% AD; item on-hit/Spellblade whitelist, no Ionian Fervor or dash physics.",
+        "Corki R: 4 ammo, 16s sequential recharge divided by haste (assumption), fixed 2s cast gate, real auto refund 2+3*crit fraction seconds, every third accepted missile double damage. R2 cost 20 default; current secondary 16 alternate selectable. Package, true-damage passive and empowered package ammo omitted.",
+        "Same tick: regen/recharge, scheduled external event, cast, impact, real auto; refund can enable next tick, not an earlier same-tick cast. No automatic retry. Missing/illegal attempts skipped, not charged. Aatrox scripted recast reserves entire chain. Initial abilities ready; initial ammo configurable, no partial recharge credit. Timing assumptions; single target, no actual miss except Ezreal Q-miss."
+      ],
+      "end": {
+        "hp": 1957.142857142857,
+        "guin": 0,
+        "lt": 0,
+        "conq": 0,
+        "cleave": 0,
+        "light": 0,
+        "dark": 0,
+        "as": 0.8628750000000001,
+        "antiHeal": 0,
+        "antiShield": 0,
+        "armor": 64.1,
+        "mr": 103.22,
+        "ad": 73.67,
+        "ap": 0,
+        "bad": 0,
+        "bonusAS": 38.06,
+        "champStacks": 0,
+        "ownMax": 1722.4,
+        "time": 3
+      },
+      "killTime": null,
+      "championExtra": 0,
+      "championProcs": 0,
+      "sequenceR4": {
+        "r9": null,
+        "r8": null,
+        "r7": null,
+        "r6": null,
+        "r5": null,
+        "resource": "mana",
+        "cap": 774.98,
+        "rate": 3.1239999999999997,
+        "start": 774.98,
+        "balance": 739.3520000000008,
+        "spent": 45,
+        "regen": 9.372,
+        "refund": 0,
+        "wastedRegen": 0,
+        "wastedRefund": 0,
+        "landed": 1,
+        "skipped": 0,
+        "ready": {
+          "Q": 6
+        },
+        "ammo": null,
+        "initialAmmo": null,
+        "ammoUsed": 0,
+        "ammoGained": 0,
+        "nextCharge": null,
+        "ezStacks": 0,
+        "flurry": 0,
+        "ireliaMarked": false,
+        "logs": [
+          {
+            "t": 0,
+            "kind": "cast",
+            "detail": {
+              "action": "Q",
+              "stage": 1,
+              "cost": 45,
+              "mult": 1
+            },
+            "balance": 729.98,
+            "ammo": null,
+            "ready": {
+              "Q": 9
+            }
+          }
+        ],
+        "samples": [
+          {
+            "t": 0,
+            "balance": 774.98,
+            "ammo": null
+          },
+          {
+            "t": 1,
+            "balance": 733.1040000000003,
+            "ammo": null
+          },
+          {
+            "t": 2,
+            "balance": 736.2280000000005,
+            "ammo": null
+          },
+          {
+            "t": 3,
+            "balance": 739.3520000000008,
+            "ammo": null
+          }
+        ],
+        "stages": [
+          {
+            "id": 1,
+            "name": "Q",
+            "slot": "Q",
+            "rank": 1,
+            "stage": 1,
+            "at": 0,
+            "end": 0.25,
+            "chainEnd": 0.25,
+            "cost": 45,
+            "cd": 9,
+            "cdAnchor": 0,
+            "executed": true,
+            "triggered": true,
+            "status": "cast",
+            "parent": null
+          }
+        ],
+        "timeline": [
+          {
+            "kind": "cast",
+            "at": 0,
+            "done": true,
+            "stage": 1,
+            "key": "Q",
+            "status": "done"
+          },
+          {
+            "kind": "impact",
+            "at": 0.25,
+            "rank": 1,
+            "aoe": true,
+            "done": true,
+            "stage": 1,
+            "key": "Light Binding hit",
+            "status": "done"
+          }
+        ]
+      },
+      "dps": 14.285714285714286,
+      "traceEvents": [
+        {
+          "id": "engine:0",
+          "t": 0.25,
+          "kind": "packet",
+          "source": "Lux · Light Binding hit",
+          "actionId": null,
+          "values": {
+            "rowIndex": 0,
+            "damageKind": "magic",
+            "ability": true,
+            "origin": null,
+            "raw": 60,
+            "damage": 42.85714285714286,
+            "effective": 42.85714285714286
+          }
+        },
+        {
+          "id": "engine:1",
+          "t": 3,
+          "kind": "termination",
+          "source": "Lux",
+          "actionId": null,
+          "values": {
+            "time": 3,
+            "targetKilled": false,
+            "playerDied": false
+          }
+        }
+      ]
+    }
+  },
+  "B": {
+    "snap": {
+      "n": "Lux",
+      "base": {
+        "hp": 1322.4,
+        "ad": 73.67,
+        "armor": 64.1,
+        "mr": 43.22,
+        "mana": 774.98,
+        "hpRegen": 10.81,
+        "manaRegen": 15.62,
+        "ms": 360
+      },
+      "s": {
+        "hp": 1322.4,
+        "ad": 73.67,
+        "armor": 64.1,
+        "mr": 43.22,
+        "mana": 774.98,
+        "hpRegen": 10.81,
+        "manaRegen": 15.62,
+        "ms": 360,
+        "ap": 130,
+        "haste": 0,
+        "as": 0,
+        "crit": 0,
+        "armorPenPct": 0,
+        "flatArmorPen": 0,
+        "magicPenPct": 0,
+        "flatMagicPen": 0,
+        "healShield": 0
+      },
+      "items": [
+        "Rabadon's Deathcap"
+      ],
+      "partials": [],
+      "cost": 3400,
+      "role": 2,
+      "archetype": "mage"
+    },
+    "result": {
+      "status": "partial",
+      "options": {
+        "level": 8,
+        "seconds": 3,
+        "uptime": 0,
+        "castInterval": 0,
+        "spellPhysical": 0,
+        "spellMagic": 0,
+        "spellTrue": 0,
+        "targetHP": 100,
+        "ownHP": 100,
+        "ranged": false,
+        "adaptiveMagic": true,
+        "cc": false,
+        "legend": 0,
+        "source": "riot",
+        "allowTemplate": false,
+        "proximity": true,
+        "aoe": false,
+        "championMode": false,
+        "championRank": 1,
+        "championUltRank": 0,
+        "itemOverlay": false,
+        "advancedOverlay": false,
+        "energyStart": 0,
+        "fleetStart": 0,
+        "attackCharge": 6,
+        "moveChargePerSec": 0,
+        "fleetCastCharge": 0,
+        "firstInitiative": false,
+        "shojinTrue": false,
+        "traceEvents": true,
+        "sequenceR4": {
+          "actions": [
+            {
+              "t": 0,
+              "name": "Q",
+              "rank": 1
+            }
+          ],
+          "allowBaseline": true,
+          "manaPct": 100,
+          "revision": 9,
+          "initialStacks": 0,
+          "regen": true,
+          "ammo": 4,
+          "corkiCost": 20
+        }
+      },
+      "damage": 138.17964285714288,
+      "raw": 193.4515,
+      "effective": 138.17964285714288,
+      "healing": 0,
+      "healthGain": 0,
+      "attacks": 0,
+      "casts": 1,
+      "phantoms": 0,
+      "duskHits": 0,
+      "rows": [
+        {
+          "t": 0.25,
+          "name": "Lux · Light Binding hit",
+          "kind": "magic",
+          "raw": 193.4515,
+          "damage": 138.17964285714288,
+          "effective": 138.17964285714288,
+          "hp": 1861.8203571428571,
+          "guin": 0,
+          "lt": 0,
+          "conq": 0,
+          "cleave": 0,
+          "light": 0,
+          "dark": 0,
+          "as": 0.8628750000000001,
+          "antiHeal": 0,
+          "antiShield": 0,
+          "armor": 64.1,
+          "mr": 43.22
+        }
+      ],
+      "bySource": {
+        "Lux · Light Binding hit": {
+          "count": 1,
+          "damage": 138.17964285714288,
+          "raw": 193.4515,
+          "effective": 138.17964285714288,
+          "healing": 0
+        }
+      },
+      "omitted": [],
+      "notes": [
+        "Linear level interpolation for endpoint-only values; no client calibration.",
+        "Attack interval integrated on 0.05s grid; first hit at time zero if uptime > 0.",
+        "Guinsoo first phantom after three subsequent fully stacked attacks; stack expiration not specified in source, held during window.",
+        "Extra item on-hits never trigger another extra hit, attack counter, rune, Spellblade or champion passive. Terminus alternates per eligible on-hit.",
+        "Damage packets use pre-packet resistance and HP. Cleaver stacks after eligible physical packet; same-hit order is a model convention.",
+        "Dusk extra on-hit at +0.1s (delay modeled); spellblade window assumed 10s when undocumented.",
+        "No incoming damage; Unending Despair proximity assumed continuous; healing potential (not actual recovery), own HP threshold fixed. No target shields/healing; debuff uptime only.",
+        "Expected-value crit, not RNG; stops on target death. Ability input is raw damage per landed cast, not a champion rotation.",
+        "Special champion attack templates excluded from totals unless explicitly enabled; champion passive and rune effects not listed are excluded.",
+        "Madness family not double-counted; true damage not amplified. No omnivamp, lifesteal, or cooldown reduction from attacks.",
+        "Mana regeneration: base stat per 5 seconds, multiplied by (1 + item manaRegen% / 100), integrated each 50ms; no other regen or resource items.",
+        "Lee Sin energy 200, 12/s (Riot 7.0), Flurry 40% AS and 20/10 energy on first two real attacks within 3s; Q first cast only, historical damage.",
+        "Ezreal Q landed hit refunds 1.5s of active QWER cooldowns, including Q; item on-hit whitelist and Spellblade once; no extra basic attack counter. Passive 13% AS x4, 8s (alternate source 6s).",
+        "Yi Q aggregate single-target damage from R2, 1s refund per real auto only. External takedown event (other target, not simulated) reduces active basic CD by 70%, W by 90%; only Q executable. No P/E/R adapter in mixed R4.",
+        "Annie Q direct lethal refunds mana and halves remaining cooldown; alternative historical half-mana source not chosen.",
+        "Irelia E/R landed hit marks the target for 5s; Q consumes mark and resets at impact, or resets on direct lethal. Q CD 8/7/6/5 (Riot 7.3g); modeled lockout .25s, exact reset delay unverified. Q healing potential 11/13/15/17% AD; item on-hit/Spellblade whitelist, no Ionian Fervor or dash physics.",
+        "Corki R: 4 ammo, 16s sequential recharge divided by haste (assumption), fixed 2s cast gate, real auto refund 2+3*crit fraction seconds, every third accepted missile double damage. R2 cost 20 default; current secondary 16 alternate selectable. Package, true-damage passive and empowered package ammo omitted.",
+        "Same tick: regen/recharge, scheduled external event, cast, impact, real auto; refund can enable next tick, not an earlier same-tick cast. No automatic retry. Missing/illegal attempts skipped, not charged. Aatrox scripted recast reserves entire chain. Initial abilities ready; initial ammo configurable, no partial recharge credit. Timing assumptions; single target, no actual miss except Ezreal Q-miss."
+      ],
+      "end": {
+        "hp": 1861.8203571428571,
+        "guin": 0,
+        "lt": 0,
+        "conq": 0,
+        "cleave": 0,
+        "light": 0,
+        "dark": 0,
+        "as": 0.8628750000000001,
+        "antiHeal": 0,
+        "antiShield": 0,
+        "armor": 64.1,
+        "mr": 43.22,
+        "ad": 73.67,
+        "ap": 190.645,
+        "bad": 0,
+        "bonusAS": 38.06,
+        "champStacks": 0,
+        "ownMax": 1322.4,
+        "time": 3
+      },
+      "killTime": null,
+      "championExtra": 0,
+      "championProcs": 0,
+      "sequenceR4": {
+        "r9": null,
+        "r8": null,
+        "r7": null,
+        "r6": null,
+        "r5": null,
+        "resource": "mana",
+        "cap": 774.98,
+        "rate": 3.1239999999999997,
+        "start": 774.98,
+        "balance": 739.3520000000008,
+        "spent": 45,
+        "regen": 9.372,
+        "refund": 0,
+        "wastedRegen": 0,
+        "wastedRefund": 0,
+        "landed": 1,
+        "skipped": 0,
+        "ready": {
+          "Q": 6
+        },
+        "ammo": null,
+        "initialAmmo": null,
+        "ammoUsed": 0,
+        "ammoGained": 0,
+        "nextCharge": null,
+        "ezStacks": 0,
+        "flurry": 0,
+        "ireliaMarked": false,
+        "logs": [
+          {
+            "t": 0,
+            "kind": "cast",
+            "detail": {
+              "action": "Q",
+              "stage": 1,
+              "cost": 45,
+              "mult": 1
+            },
+            "balance": 729.98,
+            "ammo": null,
+            "ready": {
+              "Q": 9
+            }
+          }
+        ],
+        "samples": [
+          {
+            "t": 0,
+            "balance": 774.98,
+            "ammo": null
+          },
+          {
+            "t": 1,
+            "balance": 733.1040000000003,
+            "ammo": null
+          },
+          {
+            "t": 2,
+            "balance": 736.2280000000005,
+            "ammo": null
+          },
+          {
+            "t": 3,
+            "balance": 739.3520000000008,
+            "ammo": null
+          }
+        ],
+        "stages": [
+          {
+            "id": 1,
+            "name": "Q",
+            "slot": "Q",
+            "rank": 1,
+            "stage": 1,
+            "at": 0,
+            "end": 0.25,
+            "chainEnd": 0.25,
+            "cost": 45,
+            "cd": 9,
+            "cdAnchor": 0,
+            "executed": true,
+            "triggered": true,
+            "status": "cast",
+            "parent": null
+          }
+        ],
+        "timeline": [
+          {
+            "kind": "cast",
+            "at": 0,
+            "done": true,
+            "stage": 1,
+            "key": "Q",
+            "status": "done"
+          },
+          {
+            "kind": "impact",
+            "at": 0.25,
+            "rank": 1,
+            "aoe": true,
+            "done": true,
+            "stage": 1,
+            "key": "Light Binding hit",
+            "status": "done"
+          }
+        ]
+      },
+      "dps": 46.05988095238096,
+      "traceEvents": [
+        {
+          "id": "engine:0",
+          "t": 0.25,
+          "kind": "packet",
+          "source": "Lux · Light Binding hit",
+          "actionId": null,
+          "values": {
+            "rowIndex": 0,
+            "damageKind": "magic",
+            "ability": true,
+            "origin": null,
+            "raw": 193.4515,
+            "damage": 138.17964285714288,
+            "effective": 138.17964285714288
+          }
+        },
+        {
+          "id": "engine:1",
+          "t": 3,
+          "kind": "termination",
+          "source": "Lux",
+          "actionId": null,
+          "values": {
+            "time": 3,
+            "targetKilled": false,
+            "playerDied": false
+          }
+        }
+      ]
+    }
+  },
+  "policy": "explicit baseline consent; overlay flags exported; deterministic partial model"
+}

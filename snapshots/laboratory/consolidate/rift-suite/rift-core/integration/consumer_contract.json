@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "status": "reference_reader_pilot_only",
+  "baseline": {
+    "patch": "7.3g",
+    "repository": "khoa412729/Rift-Laboratory",
+    "commit": "395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b",
+    "files": [
+      {
+        "path": "core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+        "blob": "d598bc6e42be09d8cea9180dc71e65e4395b72d9",
+        "sha256": "26c5387361463b107f852be4efa1015f8adfc0c5c66f42b1b7bdd33ad0a0f55d"
+      },
+      {
+        "path": "core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+        "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+        "sha256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1"
+      }
+    ]
+  },
+  "consumers": [
+    {
+      "repository": "khoa412729/Rift-Strategy",
+      "branch": "develop/v1c",
+      "inspected_commit": "bd431035c6b7d365bfab5fe11e735dcc10960798",
+      "inspected_path": "AGENTS.md",
+      "blob": "c053548e251e5ce2ee4137188dcc1bb307222491",
+      "requirements": [
+        "Standalone offline",
+        "Preserve Ranked 7.3g/Core R2 and save schema 91",
+        "Reference claims cannot modify decision scores automatically"
+      ],
+      "runtime_test": "NOT_RUN"
+    },
+    {
+      "repository": "khoa412729/Rift-Laboratory",
+      "branch": "main",
+      "inspected_commit": "395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b",
+      "inspected_path": "quality/pins.json",
+      "blob": "95d5ea1c2d0d9709b69bca9bc7d8cccbe4f08868",
+      "requirements": [
+        "Preserve both R2 SHA-256 values",
+        "Do not substitute unverified reference values for simulation parameters"
+      ],
+      "runtime_test": "NOT_RUN",
+      "build_parity": {
+        "commit": "e003f6eb7394d3ea06a632794c8c4cf75803fa3c",
+        "run_id": 46469601706,
+        "result": "PASS",
+        "outputs": [
+          {
+            "path": "Rift_Laboratory_v1_1_preview.html",
+            "sha256": "5aee0a80e6d5cbaf0baaa67113a36e35133ee2fd8abf4a0ad9e66cc712275d32",
+            "comparison": "byte_identical_sha256"
+          },
+          {
+            "path": "qa/v11/legacy_compat.html",
+            "sha256": "d3445956c6b6fc5340a52e5b09176bd0426df60fb66607e19d3ab516dda432d5",
+            "comparison": "byte_identical_sha256"
+          }
+        ]
+      }
+    },
+    {
+      "repository": "khoa412729/Yi-Lab",
+      "branch": "main",
+      "inspected_commit": "79bb28c0ecec90875014c118bb649fc0bc128b33",
+      "inspected_path": "data/catalog.json",
+      "blob": "d58a47ccb03a22ed681bfe445e2a9d65cf3e6dda",
+      "requirements": [
+        "Preserve both upstream R2 blob IDs",
+        "Separate champion interaction candidates and empirical proof"
+      ],
+      "runtime_test": "NOT_RUN"
+    }
+  ],
+  "policy": "No downstream main write, pin change, production migration, or approval. Lab-only pilot branch exists; offline research reader is reference-only."
+}

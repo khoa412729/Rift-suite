@@ -1,0 +1,28 @@
+from pathlib import Path
+import hashlib,json,re,subprocess,tempfile,os
+P=Path(__file__).resolve().parent.parent; D=P/'dev'; S=P/'source';Q=P/'qa/v11';Q.mkdir(parents=True,exist_ok=True)
+sha=lambda b:hashlib.sha256(b).hexdigest()
+engine='\n'.join((D/f'engine_part{i}.js').read_text() for i in range(1,4))
+audit=json.loads((S/'Rift_Laboratory_v10_4_7_Item_Rune_Audit.json').read_text())
+core=P/'core/Rift_Data_Pack_7_3g_v10_4_5_R2.json'
+layout=S/'rune_layout_7_3g.json'
+ident={'core':'R2','patch':'7.3g','coreSHA256':sha(core.read_bytes()),'engineSHA256':sha(engine.encode()),'modelSHA256':sha((D/'research_api.js').read_bytes()+ (S/'Rift_Laboratory_v10_4_7_Item_Rune_Audit.json').read_bytes()+layout.read_bytes())}
+freeze='''function freezeCore(x,seen=new WeakSet()){if(x&&typeof x==='object'&&!seen.has(x)){seen.add(x);for(const v of Object.values(x))freezeCore(v,seen);Object.freeze(x);}return x;}
+freezeCore(FOUNDATION);'''
+common='\n'+freeze+'\nconst LAB_IDENTITY=Object.freeze('+json.dumps(ident,separators=(',',':'))+');\nconst RESEARCH_AUDIT=freezeCore('+json.dumps(audit,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+');\nconst RUNE_LAYOUT=freezeCore('+json.dumps(json.loads(layout.read_text()),ensure_ascii=False,separators=(',',':'))+');\n'+(D/'research_api.js').read_text()+'\n'
+css=(D/'workspace.css').read_text(); shell=(D/'shell.html').read_text().replace('RESEARCH WORKSPACE / V10.4.7','RESEARCH WORKSPACE / V1.1').replace('<title>Rift Laboratory 10.4.7</title>','<title>Rift Laboratory v1.1</title>').replace('</head>','<style id="research-rebuild">'+css+'</style></head>')
+# Compatibility harness is not the distributed primary runtime. It preserves legacy test surfaces.
+compat=engine+common+(D/'workspace_compat.js').read_text()+'\n'+(D/'product.js').read_text()+'\nrender();\n'
+(Q/'legacy_compat.html').write_text(shell.replace('</body>','<script>'+compat+'</script></body>'))
+# Prune historical event registrations before app code is appended. The compatibility harness is not pruned.
+with tempfile.TemporaryDirectory() as t:
+ t=Path(t);(t/'engine.js').write_text(engine)
+ # first prune only UI wiring, with product dependency references appended for conservative reachability
+ # pruner needs distinguish new UI statements: add a sentinel and preserve subsequent statements
+ full=engine+'\n/* PRODUCT_BOUNDARY */\n'+common+(D/'workspace.js').read_text()+'\n'+(D/'product.js').read_text()+'\nrender();\n'
+ (t/'full.js').write_text(full)
+ subprocess.run(['node',str(D/'prune_runtime.cjs'),str(t/'full.js'),str(t/'clean.js'),str(Q/'pruned_symbols.json')],check=True,env={**os.environ,'NODE_PATH':os.environ.get('NODE_PATH') or subprocess.check_output(['npm','root','-g'],text=True).strip()})
+ clean=(t/'clean.js').read_text()
+main=shell.replace('<button data-act="new">+ Trận mới</button><button data-act="export">Xuất save</button>','').replace('<input id="loadfile" type="file" accept=".json,application/json" hidden>','')
+(P/'Rift_Laboratory_v1_1_preview.html').write_text(main.replace('</body>','<script>'+clean+'</script></body>'))
+print('runtime bytes',len(clean.encode()),'core SHA256',ident['coreSHA256'])

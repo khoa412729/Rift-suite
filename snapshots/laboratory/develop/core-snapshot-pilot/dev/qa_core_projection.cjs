@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict'),{render,load,blob,apply}=require('./core_projection.cjs');
+const x=load(),r=render(x.template,x.source,x.overlay,x.pins);
+assert.equal(blob(Buffer.from(r)),x.overlay.original_engine_blob);
+assert.equal(render(x.template,x.source,x.overlay,x.pins),r);
+assert(!r.includes('/*__R2_FOUNDATION_PROJECTION__*/'));
+assert(x.template.includes('/*__R2_FOUNDATION_PROJECTION__*/'));
+assert.throws(()=>render(x.template,Buffer.concat([x.source,Buffer.from(' ')]),x.overlay,x.pins),/hash mismatch/);
+assert.throws(()=>render(x.template+x.template,x.source,x.overlay,x.pins),/marker count/);
+assert.throws(()=>render(x.template+'\n',x.source,x.overlay,x.pins),/reconstruction mismatch/);
+assert.throws(()=>render(x.template,x.source,{...x.overlay,original_engine_blob:'0'.repeat(40)},x.pins),/reconstruction mismatch/);
+assert.throws(()=>apply({a:1},{keys:['b'],changes:{}}),/missing projection key/);
+assert.throws(()=>apply({a:1},{keys:['a','a'],changes:{}}),/invalid projected keys/);
+console.log('10 projection assertions PASS; exact legacy Git blob '+x.overlay.original_engine_blob);

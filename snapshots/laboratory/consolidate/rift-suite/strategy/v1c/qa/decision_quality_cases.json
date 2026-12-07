@@ -1,0 +1,829 @@
+{
+  "version": 1,
+  "baseline": "Rift_Strategist_v1b_DQ.html",
+  "scope": "Predeclared qualitative editorial hypotheses; not measured matchup outcomes or independent human review. Rank checks use raw score at 0 and 30 meta weight, equal comfort, no pool/ban; both sides. Positive relative gain required, not top-1. All cases scored per version; v1c-only fields excluded from v1b. Failure is a finding, not automatic justification for weights. Fixture errors distinct from failed hypotheses.",
+  "cases": [
+    {
+      "id": "D01",
+      "category": "blind-pick",
+      "type": "rank",
+      "role": 0,
+      "subject": "Garen",
+      "comparison": "Kayle",
+      "control": {
+        "allies": {},
+        "enemies": {}
+      },
+      "test": {
+        "allies": {},
+        "enemies": {}
+      },
+      "rationale": "Blind top: independent, low-dependency choice should outrank a level-dependent scaler at equal comfort and zero meta weight. This is a conservative editorial preference, not universal matchup superiority.",
+      "criterion": "subject_ahead"
+    },
+    {
+      "id": "D02",
+      "category": "specialist",
+      "type": "rank",
+      "role": 0,
+      "subject": "Poppy",
+      "comparison": "Garen",
+      "control": {
+        "allies": {},
+        "enemies": {
+          "4": "Soraka"
+        }
+      },
+      "test": {
+        "allies": {},
+        "enemies": {
+          "4": "Rakan"
+        }
+      },
+      "rationale": "Poppy's conditional dash-stop should add relative draft value against the known dash entry, compared with a generalist and a non-dash control.",
+      "criterion": "relative_gain"
+    },
+    {
+      "id": "D03",
+      "category": "specialist",
+      "type": "rank",
+      "role": 0,
+      "subject": "Jax",
+      "comparison": "Garen",
+      "control": {
+        "allies": {},
+        "enemies": {
+          "1": "Evelynn"
+        }
+      },
+      "test": {
+        "allies": {},
+        "enemies": {
+          "1": "Master Yi"
+        }
+      },
+      "rationale": "Eligible attack denial should increase Jax's relative value against an attack-dependent opponent compared with the spell-oriented control.",
+      "criterion": "relative_gain"
+    },
+    {
+      "id": "D04",
+      "category": "anti-tank",
+      "type": "rank",
+      "role": 3,
+      "subject": "Vayne",
+      "comparison": "Jhin",
+      "control": {
+        "allies": {
+          "0": "Garen",
+          "1": "Vi",
+          "2": "Ahri",
+          "4": "Lulu"
+        },
+        "enemies": {
+          "0": "Teemo",
+          "1": "Evelynn",
+          "2": "Lux",
+          "3": "Ezreal",
+          "4": "Soraka"
+        }
+      },
+      "test": {
+        "allies": {
+          "0": "Garen",
+          "1": "Vi",
+          "2": "Ahri",
+          "4": "Lulu"
+        },
+        "enemies": {
+          "0": "Ornn",
+          "1": "Rammus",
+          "2": "Galio",
+          "3": "Ezreal",
+          "4": "Nautilus"
+        }
+      },
+      "rationale": "Sustained anti-frontline damage should gain relative draft value in the tank-heavy composition. Relative gain, not an unconditional Vayne top pick.",
+      "criterion": "relative_gain"
+    },
+    {
+      "id": "D05",
+      "category": "specialist",
+      "type": "rank",
+      "role": 2,
+      "subject": "Sylas",
+      "comparison": "Ahri",
+      "control": {
+        "allies": {},
+        "enemies": {
+          "0": "Darius",
+          "1": "Master Yi",
+          "3": "Vayne"
+        }
+      },
+      "test": {
+        "allies": {},
+        "enemies": {
+          "0": "Malphite",
+          "1": "Amumu",
+          "3": "Ashe"
+        }
+      },
+      "rationale": "Stealable engage ultimates should increase Sylas's relative usefulness, not imply all stolen ultimates equally strong.",
+      "criterion": "relative_gain"
+    },
+    {
+      "id": "D06",
+      "category": "composition",
+      "type": "rank",
+      "role": 2,
+      "subject": "Orianna",
+      "comparison": "Yasuo",
+      "control": {
+        "allies": {
+          "0": "Gwen",
+          "1": "Diana",
+          "3": "Jinx",
+          "4": "Lulu"
+        },
+        "enemies": {}
+      },
+      "test": {
+        "allies": {
+          "0": "Garen",
+          "1": "Lee Sin",
+          "3": "Jinx",
+          "4": "Lulu"
+        },
+        "enemies": {}
+      },
+      "rationale": "An AP mid should gain relative value when the rest of the team changes from two AP sources to predominantly physical damage. No assumed opponent build.",
+      "criterion": "relative_gain"
+    },
+    {
+      "id": "D07",
+      "category": "peel-dive",
+      "type": "rank",
+      "role": 4,
+      "subject": "Janna",
+      "comparison": "Pyke",
+      "control": {
+        "allies": {
+          "0": "Garen",
+          "1": "Master Yi",
+          "2": "Ahri",
+          "3": "Jinx"
+        },
+        "enemies": {
+          "0": "Nasus",
+          "1": "Evelynn",
+          "2": "Lux",
+          "3": "Ashe"
+        }
+      },
+      "test": {
+        "allies": {
+          "0": "Garen",
+          "1": "Master Yi",
+          "2": "Ahri",
+          "3": "Jinx"
+        },
+        "enemies": {
+          "0": "Camille",
+          "1": "Nocturne",
+          "2": "Fizz",
+          "3": "Ashe"
+        }
+      },
+      "rationale": "Disengage gains relative value against several divers when allied carry requires protection.",
+      "criterion": "relative_gain"
+    },
+    {
+      "id": "D08",
+      "category": "synergy",
+      "type": "rank",
+      "role": 3,
+      "subject": "Xayah",
+      "comparison": "Ezreal",
+      "control": {
+        "allies": {
+          "4": "Soraka"
+        },
+        "enemies": {}
+      },
+      "test": {
+        "allies": {
+          "4": "Rakan"
+        },
+        "enemies": {}
+      },
+      "rationale": "Xayah's explicit partnership should improve relative draft value with Rakan compared with a different support.",
+      "criterion": "relative_gain"
+    },
+    {
+      "id": "B01",
+      "category": "build-adaptation",
+      "type": "plan",
+      "champion": "Master Yi",
+      "role": 1,
+      "allies": {
+        "0": "Garen",
+        "2": "Ahri",
+        "3": "Ashe",
+        "4": "Lulu"
+      },
+      "enemies": {
+        "0": "Jax",
+        "1": "Rammus",
+        "2": "Veigar",
+        "3": "Jinx",
+        "4": "Nautilus"
+      },
+      "checks": [
+        {
+          "path": "b.plan",
+          "op": "eq",
+          "value": "bruiser"
+        },
+        {
+          "path": "q.kind",
+          "op": "eq",
+          "value": "reset"
+        },
+        {
+          "path": "q.engage",
+          "op": "ne",
+          "value": "Master Yi"
+        },
+        {
+          "path": "b.changes",
+          "op": "max_len",
+          "value": 1
+        }
+      ],
+      "rationale": "Repeated lockdown/attack denial: preserve Yi's cleanup role, select survival-oriented archetype without multiple automatic item swaps."
+    },
+    {
+      "id": "B02",
+      "category": "build-adaptation",
+      "type": "plan",
+      "champion": "Varus",
+      "role": 3,
+      "allies": {
+        "0": "Garen",
+        "1": "Vi",
+        "2": "Ahri",
+        "4": "Lulu"
+      },
+      "enemies": {
+        "0": "Ornn",
+        "1": "Rammus",
+        "2": "Galio",
+        "3": "Ezreal",
+        "4": "Nautilus"
+      },
+      "checks": [
+        {
+          "path": "b.plan",
+          "op": "eq",
+          "value": "onhit"
+        },
+        {
+          "path": "itemCapabilities",
+          "op": "some_field",
+          "field": "item",
+          "value": "Blade of the Ruined King"
+        }
+      ],
+      "rationale": "Tank-heavy opponent: sustained damage orientation and at least a current-health item capability, not purely poke."
+    },
+    {
+      "id": "B03",
+      "category": "composition",
+      "type": "plan",
+      "champion": "Jarvan IV",
+      "role": 1,
+      "allies": {
+        "0": "Teemo",
+        "2": "Lux",
+        "3": "Jinx",
+        "4": "Soraka"
+      },
+      "enemies": {
+        "0": "Darius",
+        "1": "Vi",
+        "2": "Ahri",
+        "3": "Ashe",
+        "4": "Nautilus"
+      },
+      "checks": [
+        {
+          "path": "b.plan",
+          "op": "eq",
+          "value": "tank"
+        },
+        {
+          "path": "q.engage",
+          "op": "eq",
+          "value": "Jarvan IV"
+        },
+        {
+          "path": "q.engageType",
+          "op": "eq",
+          "value": "primary"
+        }
+      ],
+      "rationale": "No durable allied initiator: tank Jarvan should offer a planned primary engage, not guarantee a live opportunity."
+    },
+    {
+      "id": "B04",
+      "category": "composition",
+      "type": "plan",
+      "champion": "Jarvan IV",
+      "role": 1,
+      "allies": {
+        "0": "Malphite",
+        "2": "Lux",
+        "3": "Jinx",
+        "4": "Soraka"
+      },
+      "enemies": {
+        "0": "Nasus",
+        "1": "Evelynn",
+        "2": "Veigar",
+        "3": "Ashe",
+        "4": "Janna"
+      },
+      "checks": [
+        {
+          "path": "b.plan",
+          "op": "eq",
+          "value": "bruiser"
+        },
+        {
+          "path": "q.engage",
+          "op": "eq",
+          "value": "Malphite"
+        }
+      ],
+      "rationale": "Already has a durable opener; avoid unnecessary duplication if conditions allow follow-up Jarvan."
+    },
+    {
+      "id": "B05",
+      "category": "manual-choice",
+      "type": "plan",
+      "champion": "Master Yi",
+      "role": 1,
+      "allies": {},
+      "enemies": {
+        "0": "Jax",
+        "1": "Rammus",
+        "4": "Nautilus"
+      },
+      "checks": [
+        {
+          "path": "b.plan",
+          "op": "eq",
+          "value": "onhit"
+        },
+        {
+          "path": "b.decision.manual",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "q.kind",
+          "op": "eq",
+          "value": "reset"
+        }
+      ],
+      "rationale": "Manual lock must survive hostile draft; warn rather than silently change core.",
+      "plans": {
+        "Master Yi:1": "onhit"
+      }
+    },
+    {
+      "id": "B06",
+      "category": "build-adaptation",
+      "type": "plan",
+      "champion": "Lux",
+      "role": 2,
+      "allies": {
+        "0": "Garen",
+        "1": "Vi",
+        "3": "Ashe",
+        "4": "Lulu"
+      },
+      "enemies": {
+        "0": "Aatrox",
+        "1": "Warwick",
+        "2": "Veigar",
+        "3": "Jinx",
+        "4": "Soraka"
+      },
+      "checks": [
+        {
+          "path": "b.alternatives",
+          "op": "some_field",
+          "field": "item",
+          "value": "Morellonomicon"
+        },
+        {
+          "path": "b.changes",
+          "op": "no_field",
+          "field": "item",
+          "value": "Morellonomicon"
+        }
+      ],
+      "rationale": "Multiple healing sources: present conditional antiheal, do not force it on Lux merely from draft."
+    },
+    {
+      "id": "B07",
+      "category": "build-adaptation",
+      "type": "plan",
+      "champion": "Lux",
+      "role": 2,
+      "allies": {
+        "0": "Garen",
+        "1": "Vi",
+        "3": "Ashe",
+        "4": "Janna"
+      },
+      "enemies": {
+        "0": "Sett",
+        "1": "Lee Sin",
+        "2": "Orianna",
+        "3": "Jinx",
+        "4": "Lulu"
+      },
+      "checks": [
+        {
+          "path": "b.alternatives",
+          "op": "some_field",
+          "field": "item",
+          "value": "Oceanid's Trident"
+        },
+        {
+          "path": "b.changes",
+          "op": "no_field",
+          "field": "item",
+          "value": "Oceanid's Trident"
+        }
+      ],
+      "rationale": "Multiple shields: conditional anti-shield rather than forced purchase. Different from healing."
+    },
+    {
+      "id": "M01",
+      "category": "macro",
+      "type": "plan",
+      "champion": "Master Yi",
+      "role": 1,
+      "allies": {
+        "0": "Shen",
+        "2": "Veigar",
+        "3": "Jinx",
+        "4": "Lulu"
+      },
+      "enemies": {
+        "0": "Darius",
+        "1": "Vi",
+        "2": "Ahri",
+        "3": "Ashe",
+        "4": "Nautilus"
+      },
+      "checks": [
+        {
+          "path": "q.engage",
+          "op": "ne",
+          "value": "Master Yi"
+        },
+        {
+          "path": "q.engageType",
+          "op": "ne",
+          "value": "primary"
+        },
+        {
+          "path": "q.macroBranches",
+          "op": "some_text",
+          "field": "action",
+          "value": "Không vào pit mù"
+        }
+      ],
+      "rationale": "No sustainable primary opener: don't assign reset carry to initiate, include resource trade fallback."
+    },
+    {
+      "id": "M02",
+      "category": "macro",
+      "type": "plan",
+      "champion": "Janna",
+      "role": 4,
+      "allies": {
+        "0": "Garen",
+        "1": "Master Yi",
+        "2": "Ahri",
+        "3": "Jinx"
+      },
+      "enemies": {
+        "0": "Camille",
+        "1": "Nocturne",
+        "2": "Fizz",
+        "3": "Ashe",
+        "4": "Nautilus"
+      },
+      "checks": [
+        {
+          "path": "q.kind",
+          "op": "eq",
+          "value": "peel"
+        },
+        {
+          "path": "q.mission",
+          "op": "contains_any",
+          "value": [
+            "bảo kê",
+            "bảo vệ",
+            "Peel"
+          ]
+        },
+        {
+          "path": "q.macroBranches",
+          "op": "some_text",
+          "field": "action",
+          "value": "không đi lẻ"
+        }
+      ],
+      "rationale": "Protect carry under dive pressure; support fallback must avoid isolated objective contest."
+    },
+    {
+      "id": "M03",
+      "category": "partial-draft",
+      "type": "plan",
+      "champion": "Kayle",
+      "role": 0,
+      "allies": {},
+      "enemies": {},
+      "checks": [
+        {
+          "path": "c.complete",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "q.style",
+          "op": "eq",
+          "value": null
+        },
+        {
+          "path": "q.phase",
+          "op": "eq",
+          "value": null
+        },
+        {
+          "path": "q.strong",
+          "op": "eq",
+          "value": null
+        },
+        {
+          "path": "q.threats",
+          "op": "max_len",
+          "value": 0
+        }
+      ],
+      "rationale": "Own pick alone: abstain from team win condition, phase and lane claims."
+    },
+    {
+      "id": "M04",
+      "category": "partial-draft",
+      "type": "plan",
+      "champion": "Renekton",
+      "role": 0,
+      "allies": {},
+      "enemies": {
+        "0": "Kayle"
+      },
+      "checks": [
+        {
+          "path": "c.complete",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "q.strong",
+          "op": "eq",
+          "value": null
+        },
+        {
+          "path": "q.lanes",
+          "op": "some_field",
+          "field": "l",
+          "value": 0
+        }
+      ],
+      "rationale": "Known local matchup remains useful without inventing full-map priority."
+    },
+    {
+      "id": "M05",
+      "category": "composition",
+      "type": "plan",
+      "champion": "Yasuo",
+      "role": 2,
+      "allies": {
+        "0": "Riven",
+        "1": "Lee Sin",
+        "3": "Jinx",
+        "4": "Pyke"
+      },
+      "enemies": {
+        "0": "Malphite",
+        "1": "Rammus",
+        "2": "Ahri",
+        "3": "Ashe",
+        "4": "Nautilus"
+      },
+      "checks": [
+        {
+          "path": "alerts",
+          "op": "some_field",
+          "field": "id",
+          "value": "damage"
+        },
+        {
+          "path": "q.macroBranches",
+          "op": "some_text",
+          "field": "action",
+          "value": "không đi lẻ"
+        }
+      ],
+      "rationale": "Predominantly physical composition into armor-capable front line: warn on damage balance and retain safe fallback, not actual armor prediction."
+    },
+    {
+      "id": "M06",
+      "category": "macro",
+      "type": "plan",
+      "champion": "Fiora",
+      "role": 0,
+      "allies": {
+        "1": "Vi",
+        "2": "Ahri",
+        "3": "Jinx",
+        "4": "Lulu"
+      },
+      "enemies": {
+        "0": "Garen",
+        "1": "Lee Sin",
+        "2": "Lux",
+        "3": "Ashe",
+        "4": "Nautilus"
+      },
+      "checks": [
+        {
+          "path": "q.sideCarry",
+          "op": "eq",
+          "value": "Fiora"
+        },
+        {
+          "path": "q.late",
+          "op": "contains_any",
+          "value": [
+            "follow-up",
+            "skirmish",
+            "Theo nhịp",
+            "giao tranh"
+          ]
+        }
+      ],
+      "rationale": "Recognize side-lane specialist while preserving a conditional teamfight plan; no forced split when unsafe."
+    },
+    {
+      "id": "M07",
+      "category": "threat-priority",
+      "type": "plan",
+      "champion": "Master Yi",
+      "role": 1,
+      "allies": {
+        "0": "Garen",
+        "2": "Ahri",
+        "3": "Ashe",
+        "4": "Nautilus"
+      },
+      "enemies": {
+        "0": "Jax",
+        "1": "Kindred",
+        "2": "Veigar",
+        "3": "Ezreal",
+        "4": "Lulu"
+      },
+      "checks": [
+        {
+          "path": "q.synthesis.primary",
+          "op": "some_field",
+          "field": "id",
+          "value": "delivery",
+          "v1cOnly": true
+        },
+        {
+          "path": "q.synthesis.primary",
+          "op": "some_field",
+          "field": "id",
+          "value": "finish",
+          "v1cOnly": true
+        },
+        {
+          "path": "q.synthesis.additional",
+          "op": "some_field",
+          "field": "id",
+          "value": "control",
+          "v1cOnly": true
+        },
+        {
+          "path": "q.synthesis.readiness",
+          "op": "eq",
+          "value": "unknown",
+          "v1cOnly": true
+        }
+      ],
+      "rationale": "Multiple direct blockers plus Veigar lockdown: preserve all material conditions, not just the two highlighted groups. Missing control grouping is a useful diagnostic."
+    },
+    {
+      "id": "M08",
+      "category": "exception",
+      "type": "plan",
+      "champion": "Lux",
+      "role": 2,
+      "allies": {
+        "1": "Kindred"
+      },
+      "enemies": {
+        "0": "Tryndamere",
+        "2": "Yasuo"
+      },
+      "checks": [
+        {
+          "path": "q.synthesis.primary",
+          "op": "some_field",
+          "field": "id",
+          "value": "finish",
+          "v1cOnly": true
+        },
+        {
+          "path": "q.synthesis.primary",
+          "op": "no_field",
+          "field": "id",
+          "value": "delivery",
+          "v1cOnly": true
+        },
+        {
+          "path": "q.synthesis.additional",
+          "op": "no_field",
+          "field": "id",
+          "value": "delivery",
+          "v1cOnly": true
+        },
+        {
+          "path": "brief",
+          "op": "contains_any",
+          "value": [
+            "Final Spark"
+          ],
+          "v1cOnly": true
+        }
+      ],
+      "rationale": "Allied death-prevention zone and enemy undying window; beam must not be classified as projectile denial."
+    },
+    {
+      "id": "M09",
+      "category": "macro",
+      "type": "plan",
+      "champion": "Kindred",
+      "role": 1,
+      "allies": {
+        "0": "Kayle",
+        "2": "Veigar",
+        "3": "Jinx",
+        "4": "Soraka"
+      },
+      "enemies": {
+        "0": "Renekton",
+        "1": "Lee Sin",
+        "2": "Ahri",
+        "3": "Ashe",
+        "4": "Nautilus"
+      },
+      "checks": [
+        {
+          "path": "q.powerWindows",
+          "op": "some_text",
+          "field": "text",
+          "value": "không ép invade",
+          "v1cOnly": true
+        },
+        {
+          "path": "q.macroBranches",
+          "op": "some_text",
+          "field": "action",
+          "value": "Không vào pit mù"
+        }
+      ],
+      "rationale": "Scaling lanes versus early pressure: mark opportunity conditional on priority and exit, not a mandatory invade."
+    }
+  ]
+}

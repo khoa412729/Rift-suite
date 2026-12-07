@@ -1,0 +1,103 @@
+{
+  "patch": "7.3g",
+  "scope": "Layout reference for canonical Core R2 only; not mechanic coverage or client verification",
+  "sources": [
+    "https://wrstats.app/en/runes",
+    "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1/",
+    "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3/",
+    "https://www.wr-meta.com/create-build/51/",
+    "https://wrstats.app/en/runes/nimbus-cloak"
+  ],
+  "conflicts": {
+    "Nimbus Cloak": "Riot 7.1 explicitly states Resolve row 3; WRstats 7.3g header says Sorcery row 3 but its own change history says Resolve row 3. Official placement used provisionally; pages containing this rune report unresolved topology, not verified."
+  },
+  "excluded": "WRstats lists Mark of the Weak and removed Legend: Tenacity; neither is in canonical R2. Riot 7.3 explicitly replaces Legend: Tenacity with Legend: Haste. Do not add records to Core.",
+  "keystones": [
+    "Aery",
+    "Arcane Comet",
+    "Conqueror",
+    "Dark Harvest",
+    "Electrocute",
+    "Empowerment",
+    "First Strike",
+    "Fleet Footwork",
+    "Grasp of the Undying",
+    "Guardian",
+    "Ice Overlord",
+    "Lethal Tempo",
+    "Phase Rush"
+  ],
+  "rows": {
+    "Domination": [
+      [
+        "Cheap Shot",
+        "Empowered Attack",
+        "Sudden Impact"
+      ],
+      [
+        "Chain Assault",
+        "Hubris",
+        "Tyrant"
+      ],
+      [
+        "Eyeball Collector",
+        "Relentless Hunter",
+        "Zombie Ward"
+      ]
+    ],
+    "Precision": [
+      [
+        "Battle Zeal",
+        "Brutal",
+        "Triumph"
+      ],
+      [
+        "Coup de Grace",
+        "Cut Down",
+        "Last Stand"
+      ],
+      [
+        "Legend: Alacrity",
+        "Legend: Bloodline",
+        "Legend: Haste"
+      ]
+    ],
+    "Resolve": [
+      [
+        "Courage of the Colossus",
+        "Demolish",
+        "Font of Life",
+        "Unshakeable"
+      ],
+      [
+        "Bone Plating",
+        "Nullifying Orb",
+        "Second Wind"
+      ],
+      [
+        "Overgrowth",
+        "Perseverance",
+        "Revitalize",
+        "Nimbus Cloak"
+      ]
+    ],
+    "Sorcery": [
+      [
+        "Axiom Arcanist",
+        "Botanist",
+        "Hextech Flashtraption",
+        "Manaflow Band"
+      ],
+      [
+        "Absolute Focus",
+        "Celerity",
+        "Transcendence"
+      ],
+      [
+        "Gathering Storm",
+        "Ixtali Seedjar",
+        "Scorch"
+      ]
+    ]
+  }
+}
