@@ -1,0 +1,7 @@
+# Rift Laboratory v1.1 Finalization Candidate
+
+Current checkpoint: v1.1 Finalization & Development Infrastructure. This is a candidate, not a certified final release. Core R2 / Ranked 7.3g pinned; no expansion of mechanism coverage. Start with `qa/quality/release_gate.json` for the actual decision, then `quality/requirements.json`, `quality/debt.json`, `quality/coverage.json`, `quality/sources.json`, `quality/regression.json`, and `quality/pins.json`.
+
+Run `python dev/quality_gate.py --allow-blocked` from any directory (Python 3, Python Playwright, Chromium `/usr/bin/chromium`, Node + TypeScript). Without `--allow-blocked`, exit 0=PASS, 2=BLOCKED, 1=FAIL. Candidate packaging does not waive blockers. The pipeline builds twice, verifies pinned files, removes prior suite outputs, runs real tests, checks evidence hashes, records gate and bundles with CRC and SHA-256. `Rift_Laboratory_v1_1_preview.html` is the standalone runtime; filename retained for test compatibility. The full Foundation and historical compatibility harness are for regression only; generated harness excluded. Earlier reports in the bundle are historical; current evidence is in `qa/quality` and `qa/v11`.
+
+Coverage is partial baseline; no fake verified client results. External blockers and incomplete architecture remain explicit in registries. For v1.2, change requirement registry only through an explicit approved scope decision, not to bypass failing tests.
