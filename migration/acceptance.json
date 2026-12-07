@@ -1,0 +1,53 @@
+{
+  "status": "MODULE_CI_PASS_HISTORY_AND_BINARY_ARCHIVE_INCOMPLETE",
+  "source_deletion_authorized": false,
+  "active_tree_sha": {
+    "core": "d6f3cd583b4322f85c5599fda2d5e0d314fafbf1",
+    "strategy": "c2bff5ba699083dad955a3006148789c8c9b36b3",
+    "laboratory": "7d10d1acc4f7aaa920647cc9b31845483a989814"
+  },
+  "archive": {
+    "ref": "archive/source-snapshot-objects",
+    "commit": "6b58bc84541a42f5532942eb2acfbcb4f032070b",
+    "branch_tips_verified": 10,
+    "tag_target_trees_verified": 2,
+    "original_extra_blobs_verified": 60,
+    "strategy_frozen_fixtures_verified": 24,
+    "reachable_commit_metadata": {
+      "core": 25,
+      "strategy": 67,
+      "laboratory": 49
+    },
+    "source_workflow_run_metadata": 134,
+    "source_artifact_metadata": 163,
+    "source_release_metadata": 1,
+    "original_git_objects_imported": false,
+    "source_artifact_zip_archive_verified": false,
+    "source_release_assets_verified": false,
+    "source_ci_logs_verified": false
+  },
+  "ci": {
+    "core": {
+      "run_id": 47819471438,
+      "head": "464fcee99d61360ecc5ec4bbc160f8cb0195691f",
+      "conclusion": "success"
+    },
+    "strategy": {
+      "run_id": 47821511608,
+      "head": "358838e57d9491f0d8492698aa23692bf0a92e4f",
+      "conclusion": "success"
+    },
+    "laboratory": {
+      "run_id": 47819471376,
+      "head": "464fcee99d61360ecc5ec4bbc160f8cb0195691f",
+      "conclusion": "success"
+    }
+  },
+  "constraints": [
+    "No source repo deletion or modification",
+    "No release eligibility implied by CI success",
+    "Module SHA unchanged between successful runs",
+    "Full original Git history and binary archive require cross-repository authenticated migration",
+    "Repository settings, secrets and external dependencies need owner review"
+  ]
+}
