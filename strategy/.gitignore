@@ -1,8 +1,0 @@
-__pycache__/
-*.pyc
-.venv/
-.env
-node_modules/
-# Reconstructed immutable archive files (source shards tracked in archives/)
-/baseline/frozen_v1b_DQ_bundle.zip
-/v1c/qa/ranking_raw.json

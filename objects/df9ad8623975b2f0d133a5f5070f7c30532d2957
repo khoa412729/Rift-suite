@@ -1,0 +1,31 @@
+name: Publish explicitly requested v1c checkpoint 16 preview
+on:
+  push:
+    branches: ['preview/v1c-checkpoint16']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: khoa412729/Rift-Strategy
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify previously tested commit and publish only preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh run view 46385277107 --json headSha,conclusion --jq '.headSha + " " + .conclusion')" = "0333d591a8d97f9718569256eb6ae28fb0d28bcc success"
+          mkdir -p /tmp/preview
+          git show 0333d591a8d97f9718569256eb6ae28fb0d28bcc:Rift_Strategist_v1c_internal.html > /tmp/preview/Rift_Strategist_v1c_preview16.html
+          cd /tmp/preview
+          printf '%s  %s\n' 'beadfb164f14f2f44ca502e48c8acc37786da6d9d7b89ac5ee5c4e82ab520c1f' 'Rift_Strategist_v1c_preview16.html' > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          gh release create 'v1c-preview.16' Rift_Strategist_v1c_preview16.html SHA256SUMS.txt --target '0333d591a8d97f9718569256eb6ae28fb0d28bcc' --title 'Rift Strategist v1c — Preview 16' --prerelease --latest=false --notes-file "$GITHUB_WORKSPACE/docs/PREVIEW_16.md"
+          gh release view 'v1c-preview.16' --json url,isPrerelease,tagName,assets

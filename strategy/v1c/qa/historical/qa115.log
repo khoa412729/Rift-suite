@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/tmp/v1c-historical/regression/dev/qa115.py", line 31, in <module>
-    ck(set(matrix['out'])==set(expected),'exhaustive activation coverage vs independent Python projection');ck(all(v in expected[k] for k,v in matrix['out'].items()),'rule eligibility')
-    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/v1c-historical/regression/dev/qa115.py", line 8, in ck
-    assert v,m;checks+=1
-           ^
-AssertionError: exhaustive activation coverage vs independent Python projection
