@@ -1,0 +1,2 @@
+{'checks': 4715, 'scenarios': 684, 'unavailable': 15, 'unavailableNames': ['Hwei', 'Sylas'], 'samples': {'guin': {'attacks': 42, 'phantoms': 12, 'kraken': 14, 'damage': 14520.978443779188}, 'dusk': {'attacks': 34, 'extra': 11, 'phantoms': 10}, 'burn': {'ticks': 10, 'scorch': 2}, 'bork': {'riot': 36371.986215386816, 'card': 34608.264170287104}}, 'seconds': 0.94}
+UI PASS 390

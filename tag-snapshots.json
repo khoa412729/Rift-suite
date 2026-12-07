@@ -1,0 +1,49 @@
+[
+  {
+    "module": "strategy",
+    "tag": "v1c-preview.16",
+    "source": "Rift-Strategy",
+    "commit": "0333d591a8d97f9718569256eb6ae28fb0d28bcc",
+    "tagObject": "0333d591a8d97f9718569256eb6ae28fb0d28bcc",
+    "annotation": null,
+    "tree": "340381f6042b651dd9f790f58d8c65aa5b3b0001",
+    "destination_tree": "340381f6042b651dd9f790f58d8c65aa5b3b0001",
+    "files": 147,
+    "match": true
+  },
+  {
+    "module": "laboratory",
+    "tag": "v1.1-rc.1",
+    "source": "Rift-Laboratory",
+    "commit": "82dfbafb08aa74b194366a8b404b441060706f9d",
+    "tagObject": "86ad334afb8d901a2cd2ce4944f7188390f29f8a",
+    "annotation": {
+      "node_id": "TA_kwDOWAzAMtoAKDg2YWQzMzRhZmI4ZDkwMWEyY2QyY2U0OTQ0ZjcxODgzOTBmMjlmOGE",
+      "sha": "86ad334afb8d901a2cd2ce4944f7188390f29f8a",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/tags/86ad334afb8d901a2cd2ce4944f7188390f29f8a",
+      "tagger": {
+        "name": "Rift Laboratory migration",
+        "email": "rift-laboratory-migration@users.noreply.github.com",
+        "date": "2026-11-30T01:34:53Z"
+      },
+      "object": {
+        "sha": "82dfbafb08aa74b194366a8b404b441060706f9d",
+        "type": "commit",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/82dfbafb08aa74b194366a8b404b441060706f9d"
+      },
+      "tag": "v1.1-rc.1",
+      "message": "Finalization Candidate — release BLOCKED\n",
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "tree": "42d4b6aa30a37d7d28e96f83d51b7947342c537c",
+    "destination_tree": "42d4b6aa30a37d7d28e96f83d51b7947342c537c",
+    "files": 163,
+    "match": true
+  }
+]
