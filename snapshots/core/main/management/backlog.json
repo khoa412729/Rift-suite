@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "as_of": "2026-11-30",
+  "priority_definition": {
+    "P0": "Chặn dữ liệu an toàn hoặc phát hành",
+    "P1": "Cần cho mốc hiện tại hoặc tiếp theo",
+    "P2": "Mở rộng sau nền tảng"
+  },
+  "items": [
+    {
+      "id": "RC-001",
+      "milestone": "M0",
+      "priority": "P1",
+      "status": "done",
+      "title": "Thiết lập quản lý dự án",
+      "acceptance": "Đọc lại README, AGENTS, roadmap, status và backlog sau commit.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "commit": "5f335c6e090003995910fa03e80f0db76b24392f",
+          "check": "Read back all 6 project/source files; parsed both JSON files; 11 unique work IDs, all dependency IDs resolve; 17 unique source IDs; main HEAD matched. Documentation verification only, not CI."
+        }
+      ]
+    },
+    {
+      "id": "RC-002",
+      "milestone": "M1",
+      "priority": "P0",
+      "status": "open",
+      "title": "Kiểm tra quyền và nguồn Core R2",
+      "acceptance": "Ghi nguồn bất biến, quyền sử dụng, mã kiểm tra hai tệp và hạn chế.",
+      "dependencies": [],
+      "evidence": []
+    },
+    {
+      "id": "RC-003",
+      "milestone": "M1",
+      "priority": "P1",
+      "status": "open",
+      "title": "Nhập Core R2 nguyên trạng",
+      "acceptance": "Hai tệp được bảo toàn byte và SHA-256; ghi rõ patch và provenance.",
+      "dependencies": [
+        "RC-002"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RC-004",
+      "milestone": "M1",
+      "priority": "P1",
+      "status": "open",
+      "title": "Đo độ phủ và dữ liệu còn thiếu",
+      "acceptance": "Báo cáo có mẫu số, trường thiếu và trạng thái bằng chứng.",
+      "dependencies": [
+        "RC-003"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RC-005",
+      "milestone": "M2",
+      "priority": "P1",
+      "status": "open",
+      "title": "Thiết kế schema và kiểm tra tự động",
+      "acceptance": "Có schema, bộ kiểm thử dương/âm và kết quả chạy thực tế.",
+      "dependencies": [
+        "RC-004"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RC-006",
+      "milestone": "M3",
+      "priority": "P0",
+      "status": "open",
+      "title": "Đánh giá 17 nguồn ứng viên",
+      "acceptance": "Mỗi nguồn có tình trạng truy cập, quyền sử dụng, phạm vi và upstream; nguồn chưa rõ bị hạn chế nhập.",
+      "dependencies": [],
+      "evidence": []
+    },
+    {
+      "id": "RC-007",
+      "milestone": "M3",
+      "priority": "P1",
+      "status": "open",
+      "title": "Thí điểm đối chiếu nhiều nguồn",
+      "acceptance": "Lưu xung đột và phân biệt nguồn độc lập; không tự nâng mức xác minh.",
+      "dependencies": [
+        "RC-005",
+        "RC-006"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RC-008",
+      "milestone": "M4",
+      "priority": "P2",
+      "status": "open",
+      "title": "Mở rộng cơ chế và nội dung",
+      "acceptance": "Độ phủ đo theo nhóm; bất kỳ dữ liệu thiếu hoặc suy luận đều được gắn trạng thái.",
+      "dependencies": [
+        "RC-007"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RC-009",
+      "milestone": "M5",
+      "priority": "P1",
+      "status": "open",
+      "title": "Quy trình patch và kiểm tra phát hành",
+      "acceptance": "Kiểm thử CI chạy thực tế; bản đóng gói có hash và lịch sử thay đổi.",
+      "dependencies": [
+        "RC-005",
+        "RC-007"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RC-010",
+      "milestone": "M6",
+      "priority": "P1",
+      "status": "open",
+      "title": "Kiểm tra tương thích ba ứng dụng",
+      "acceptance": "Kiểm tra offline và baseline; owner duyệt trước khi đổi pin.",
+      "dependencies": [
+        "RC-009"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RC-011",
+      "milestone": "M7",
+      "priority": "P1",
+      "status": "open",
+      "title": "Nghiệm thu phát hành đầu tiên",
+      "acceptance": "Điều kiện bắt buộc đạt, hạn chế công bố, owner phê duyệt.",
+      "dependencies": [
+        "RC-008",
+        "RC-010"
+      ],
+      "evidence": []
+    }
+  ]
+}

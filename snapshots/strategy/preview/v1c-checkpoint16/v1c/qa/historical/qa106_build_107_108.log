@@ -1,0 +1,43 @@
+startup Rift Strategist v1c · Pre-game Copilot []
+{'checks': 12173, 'cases': 456, 'manual': 88, 'changes': 13, 'alts': 435, 'variantsCount': 44, 'variantRoles': 22, 'elapsedMs': 1361}
+Không lưu được cục bộ · dùng Xuất save để giữ nháp.
+S
+BUILD
+Shen · Jungle
+Matchup chưa xác định
+Draft
+Draft tạm thời · 1/5 đồng minh · 0/5 đối thủ
+Cập nhật khi có pick mới; không giả định các ô trống là tướng yếu hoặc không có mối đe dọa.
+Build đề xuất
+
+tank · Theo draft
+
+Theo draft
+Baseline
+
+Core theo tướng và vị trí; điều chỉnh slot tình huống.
+
+Start: Ruby Crystal
+
+1 · CORE
+Sunfire Aegis
+2 · GIÀY
+Plated Steelcaps
+3 · CORE
+Unending Despair
+4
+Amaranth's Twinguard
+5
+Dawnshroud
+6
+Force of Nature
+
+Resource-aware: Frozen Heart → Dawnshroud; mana không có giá trị, giữ hai core. Chống chịu hỗn hợp; hiệu ứng phụ thuộc khả năng áp dụng CC.
+
+Champion-role core · heuristic · ưu tiên tham chiếu, không phải tối ưu DPS hay dự báo win rate.
+Rune & skill
+Ice Overlord
+Courage of the Colossus
+Bone Plating
+width 390
+errors []

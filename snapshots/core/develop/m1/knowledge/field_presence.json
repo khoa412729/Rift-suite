@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "as_of": "2026-11-30",
+  "target_patch": "7.3g",
+  "scope": "field vocabulary presence, not entity completeness or verified gameplay",
+  "domains": {
+    "champion": {
+      "defined": 19,
+      "represented_any_patch": 18,
+      "represented_target_patch": 6,
+      "missing_any_patch": [
+        "availability.status"
+      ],
+      "missing_target_patch": [
+        "availability.status",
+        "stats.armor_growth",
+        "stats.attack_speed_growth",
+        "stats.attack_speed_ratio",
+        "stats.base_armor",
+        "stats.base_attack_speed",
+        "stats.base_bonus_attack_speed",
+        "stats.base_health",
+        "stats.base_magic_resistance",
+        "stats.base_movement_speed",
+        "stats.health_growth",
+        "stats.health_regen_growth",
+        "stats.magic_resistance_growth"
+      ]
+    },
+    "ability": {
+      "defined": 65,
+      "represented_any_patch": 55,
+      "represented_target_patch": 9,
+      "missing_any_patch": [
+        "cost",
+        "crit.chance_per_fury",
+        "crit.chance_per_fury_range",
+        "damage.ap_ratio_by_rank",
+        "damage.bonus_attack_damage_by_rank",
+        "damage.formula",
+        "damage.target_max_health_by_rank",
+        "duration",
+        "effect.rule",
+        "range"
+      ],
+      "missing_target_patch": [
+        "buff.ad_per_stack",
+        "buff.armor_ratio_by_rank",
+        "buff.attack_speed_by_rank",
+        "buff.attack_speed_range",
+        "buff.resistance_by_rank",
+        "cooldown",
+        "cooldown.reduction_per_attack",
+        "cost",
+        "cost.by_rank",
+        "crit.chance_per_fury",
+        "crit.chance_per_fury_range",
+        "crit.standard_multiplier",
+        "damage.active_base_by_rank",
+        "damage.ap_ratio",
+        "damage.ap_ratio_by_rank",
+        "damage.armor_ratio",
+        "damage.attack_damage_ratio",
+        "damage.base_range",
+        "damage.bonus_ad_ratio",
+        "damage.bonus_ad_ratio_by_rank",
+        "damage.bonus_attack_damage_by_rank",
+        "damage.bonus_monster_minion_by_rank",
+        "damage.crit_bonus_ratio_range",
+        "damage.crit_multiplier_range",
+        "damage.crit_ratio",
+        "damage.crit_stats_ratio",
+        "damage.extra_crit_ratio",
+        "damage.first_attack_armor_ratio",
+        "damage.first_attack_base_by_rank",
+        "damage.formula",
+        "damage.initial_ad_ratio",
+        "damage.initial_ap_ratio",
+        "damage.initial_base_by_rank",
+        "damage.lost_health_multiplier_by_rank",
+        "damage.missing_health_ratio_range",
+        "damage.monster_multiplier",
+        "damage.passive_base_by_rank",
+        "damage.repeat_target_ratio",
+        "damage.second_hit_ad_ratio_by_tier",
+        "damage.secondary_ad_ratio",
+        "damage.secondary_ap_ratio",
+        "damage.secondary_base_by_rank",
+        "damage.target_max_health_by_rank",
+        "duration",
+        "effect.rule",
+        "effect.target_cap",
+        "healing.missing_health_by_rank",
+        "range",
+        "range.published",
+        "shield.base_by_rank",
+        "shield.base_range",
+        "shield.initial_ap_ratio",
+        "shield.initial_base_by_rank",
+        "shield.max_health_ratio",
+        "shield.maximum_ap_ratio",
+        "shield.maximum_base_by_rank"
+      ]
+    },
+    "item": {
+      "defined": 49,
+      "represented_any_patch": 48,
+      "represented_target_patch": 23,
+      "missing_any_patch": [
+        "recipe"
+      ],
+      "missing_target_patch": [
+        "effect.active_damage",
+        "effect.bolt_damage",
+        "effect.bolt_damage_ratio",
+        "effect.bolt_movement_speed",
+        "effect.bolt_targets",
+        "effect.energized_stacks_per_attack",
+        "effect.first_projectile_damage",
+        "effect.gold_per_minute",
+        "effect.heal_shield_power_per_stack",
+        "effect.health_per_stack",
+        "effect.mana_per_stack",
+        "effect.mana_refund_ratio",
+        "effect.normal_crit_multiplier",
+        "effect.penetration_per_stack",
+        "effect.resistance_per_stack_range",
+        "effect.rule",
+        "effect.secondary_projectile_damage",
+        "effect.spellblade_ap_ratio",
+        "effect.trigger_health_threshold",
+        "effect.true_damage_ratio",
+        "recipe",
+        "stats.armor_penetration",
+        "stats.heal_shield_power",
+        "stats.health",
+        "stats.movement_speed_bonus",
+        "stats.tenacity"
+      ]
+    },
+    "rune": {
+      "defined": 33,
+      "represented_any_patch": 32,
+      "represented_target_patch": 15,
+      "missing_any_patch": [
+        "effect.rule"
+      ],
+      "missing_target_patch": [
+        "availability.status",
+        "cooldown",
+        "damage.ap_ratio",
+        "damage.base_range",
+        "damage.bonus_ad_ratio",
+        "damage.max_health_ratio",
+        "damage.melee_base",
+        "damage.melee_max_health_ratio",
+        "damage.ranged_base",
+        "damage.ranged_max_health_ratio",
+        "effect.rule",
+        "effect.trigger_hits",
+        "shield.ap_ratio",
+        "shield.base_range",
+        "shield.bonus_ad_ratio",
+        "stack.health_gain",
+        "stats.ability_haste_cap",
+        "stats.ability_haste_per_stack"
+      ]
+    },
+    "spell": {
+      "defined": 21,
+      "represented_any_patch": 20,
+      "represented_target_patch": 12,
+      "missing_any_patch": [
+        "effect.rule"
+      ],
+      "missing_target_patch": [
+        "burn.base_damage_range",
+        "burn.bonus_armor_ratio",
+        "burn.bonus_magic_resistance_ratio",
+        "effect.rule",
+        "smite.first_upgrade_damage",
+        "smite.first_upgrade_stacks",
+        "smite.initial_damage",
+        "smite.second_upgrade_damage",
+        "smite.second_upgrade_stacks"
+      ]
+    },
+    "mechanic": {
+      "defined": 20,
+      "represented_any_patch": 19,
+      "represented_target_patch": 0,
+      "missing_any_patch": [
+        "damage.formula"
+      ],
+      "missing_target_patch": [
+        "attack_speed.cap",
+        "attack_speed.growth_step_base",
+        "attack_speed.growth_step_per_level",
+        "baron.cannon_siege_reduction_vs_champions",
+        "baron.melee_caster_reduction_vs_champions",
+        "baron.melee_reduction_vs_minions",
+        "baron.other_reduction_vs_minions_excluding_super",
+        "baron.reduction_vs_turrets_excluding_super",
+        "critical_strike.base_multiplier",
+        "damage.formula",
+        "effect.rule",
+        "minion.base_health",
+        "minion.champion_damage_multiplier",
+        "minion.ms_gain",
+        "minion.ms_interval",
+        "minion.ms_max_steps",
+        "minion.ms_start",
+        "minion.structure_damage_multiplier",
+        "minion.xp_range",
+        "turret.consecutive_hit_multiplier"
+      ]
+    },
+    "objective": {
+      "defined": 9,
+      "represented_any_patch": 6,
+      "represented_target_patch": 0,
+      "missing_any_patch": [
+        "respawn_time",
+        "reward.gold",
+        "spawn_time"
+      ],
+      "missing_target_patch": [
+        "respawn_time",
+        "reward.gold",
+        "spawn_time",
+        "stats.armor_range",
+        "stats.base_health",
+        "stats.health_growth",
+        "stats.health_range",
+        "stats.level_range",
+        "stats.magic_resistance_range"
+      ]
+    },
+    "map": {
+      "defined": 8,
+      "represented_any_patch": 7,
+      "represented_target_patch": 0,
+      "missing_any_patch": [
+        "objective_ids"
+      ],
+      "missing_target_patch": [
+        "objective_ids",
+        "rule",
+        "structure.health",
+        "structure.melee_damage_multiplier",
+        "structure.plate_gold",
+        "structure.plate_resistance",
+        "structure.plate_resistance_duration",
+        "structure.plate_thresholds"
+      ]
+    },
+    "economy": {
+      "defined": 6,
+      "represented_any_patch": 4,
+      "represented_target_patch": 0,
+      "missing_any_patch": [
+        "passive_gold_rate",
+        "starting_gold"
+      ],
+      "missing_target_patch": [
+        "conservation.gold",
+        "conservation.gold_when_behind",
+        "conservation.max_stacks",
+        "conservation.stack_interval",
+        "passive_gold_rate",
+        "starting_gold"
+      ]
+    },
+    "game_rule": {
+      "defined": 4,
+      "represented_any_patch": 3,
+      "represented_target_patch": 0,
+      "missing_any_patch": [
+        "team_size"
+      ],
+      "missing_target_patch": [
+        "draft.bans_per_team",
+        "rule",
+        "season.start_date",
+        "team_size"
+      ]
+    },
+    "patch": {
+      "defined": 3,
+      "represented_any_patch": 1,
+      "represented_target_patch": 1,
+      "missing_any_patch": [
+        "change.rule",
+        "release_date"
+      ],
+      "missing_target_patch": [
+        "change.rule",
+        "release_date"
+      ]
+    },
+    "ranked_stat": {
+      "defined": 5,
+      "represented_any_patch": 1,
+      "represented_target_patch": 1,
+      "missing_any_patch": [
+        "ban_rate",
+        "pick_rate",
+        "sample_size",
+        "win_rate"
+      ],
+      "missing_target_patch": [
+        "ban_rate",
+        "pick_rate",
+        "sample_size",
+        "win_rate"
+      ]
+    }
+  },
+  "limitations": "A field counts when at least one non-null reference exists for any entity. This is not gameplay coverage, current validity, Ranked legality or a measure of accuracy."
+}

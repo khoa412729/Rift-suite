@@ -1,0 +1,70 @@
+{
+  "checks": 66,
+  "guidedSlots": [
+    "pick:B2",
+    "pick:B1",
+    "pick:R1",
+    "pick:R2",
+    "pick:B3",
+    "pick:R3",
+    "pick:B4",
+    "pick:R4",
+    "pick:B5",
+    "pick:R5"
+  ],
+  "historicalCompared": 528,
+  "historicalExactMatches": 0,
+  "browserOrigin": "set_content with mock localStorage; origin blocked",
+  "pageErrors": [],
+  "externalRequests": [],
+  "benchmark": {
+    "11.0.2": {
+      "draft": {
+        "medianMs": 8.79999999993015,
+        "p95Ms": 19.099999999976717,
+        "domNodes": 190
+      },
+      "build": {
+        "medianMs": 6.700000000069849,
+        "p95Ms": 10.599999999976717,
+        "domNodes": 161
+      },
+      "play": {
+        "medianMs": 6.400000000023283,
+        "p95Ms": 8.79999999993015,
+        "domNodes": 155
+      },
+      "data": {
+        "medianMs": 7.800000000046566,
+        "p95Ms": 12.29999999993015,
+        "domNodes": 190
+      }
+    },
+    "11.0.6": {
+      "draft": {
+        "medianMs": 7.700000000069849,
+        "p95Ms": 15.300000000046566,
+        "domNodes": 240
+      },
+      "build": {
+        "medianMs": 7.199999999953434,
+        "p95Ms": 9.70000000006985,
+        "domNodes": 161
+      },
+      "play": {
+        "medianMs": 6.199999999953434,
+        "p95Ms": 8.800000000046566,
+        "domNodes": 171
+      },
+      "data": {
+        "medianMs": 3,
+        "p95Ms": 8.100000000093132,
+        "domNodes": 215
+      }
+    }
+  },
+  "bytes": {
+    "11.0.2": 412470,
+    "11.0.6": 485315
+  }
+}

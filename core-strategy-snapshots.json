@@ -1,0 +1,52 @@
+[
+  {
+    "module": "core",
+    "branch": "main",
+    "source": "Rift-Core",
+    "commit": "9500eb0bbf8458b1779367c4474f5d753ba892b0",
+    "tree": "370e0d6de7e7f09601b49b7c7e68609bfbae7b01",
+    "destination_tree": "370e0d6de7e7f09601b49b7c7e68609bfbae7b01",
+    "files": 6,
+    "match": true
+  },
+  {
+    "module": "core",
+    "branch": "develop/m1",
+    "source": "Rift-Core",
+    "commit": "cf678800dcc20202cc947c86c902a5b8fef3f04a",
+    "tree": "d6f3cd583b4322f85c5599fda2d5e0d314fafbf1",
+    "destination_tree": "d6f3cd583b4322f85c5599fda2d5e0d314fafbf1",
+    "files": 66,
+    "match": true
+  },
+  {
+    "module": "strategy",
+    "branch": "main",
+    "source": "Rift-Strategy",
+    "commit": "0ede6045ed8c9034c6831c33f6d882e08a4a62fd",
+    "tree": "001e4fec3178b2ea240a862b4808117b1d0629a2",
+    "destination_tree": "001e4fec3178b2ea240a862b4808117b1d0629a2",
+    "files": 1,
+    "match": true
+  },
+  {
+    "module": "strategy",
+    "branch": "develop/v1c",
+    "source": "Rift-Strategy",
+    "commit": "b6c88765f1f89cb8a3628da84524ba3863953ff9",
+    "tree": "c2bff5ba699083dad955a3006148789c8c9b36b3",
+    "destination_tree": "c2bff5ba699083dad955a3006148789c8c9b36b3",
+    "files": 172,
+    "match": true
+  },
+  {
+    "module": "strategy",
+    "branch": "preview/v1c-checkpoint16",
+    "source": "Rift-Strategy",
+    "commit": "4cc3c588d4caee06b7c911a5bb869b5d7c8f4c63",
+    "tree": "0f503c579ea5f2b55705fb6034f81ac4ae5875be",
+    "destination_tree": "0f503c579ea5f2b55705fb6034f81ac4ae5875be",
+    "files": 149,
+    "match": true
+  }
+]

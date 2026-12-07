@@ -1,0 +1,51 @@
+{
+  "sha256": "2be78e51173e5d627d894066493b4e3ef575319879bfe0322746ade0d8195b33",
+  "checks": 11,
+  "passed": [
+    "profile completeness",
+    "direct rows baseline",
+    "synergy rows unique",
+    "CSV UI valid import",
+    "CSV UI rejects duplicate, preserves state",
+    "CSV actual export valid",
+    "clipboard failure fallback actual TXT download",
+    "storage quota failure warning",
+    "storage retry recovered",
+    "no page errors",
+    "offline"
+  ],
+  "audit": {
+    "roster": 143,
+    "profiles": 143,
+    "patterns": {
+      "short": 17,
+      "carry": 23,
+      "engage": 22,
+      "extended": 24,
+      "burst": 15,
+      "zone": 13,
+      "peel": 14,
+      "scaling": 2,
+      "poke": 11,
+      "roam": 2
+    },
+    "weighted": {
+      "direct": 18,
+      "tagRules": 20,
+      "synergy": 36,
+      "match": 28
+    },
+    "orderedCounterActivations": 462,
+    "orderedCounterDenominator": 20306,
+    "unorderedSynergyActivations": 36,
+    "unorderedSynergyDenominator": 10153,
+    "sameRoleWeightedMatchActivations": 28,
+    "sameRoleRoleSpecificDenominator": 5367,
+    "qualitativeEnemyPairs": 2190,
+    "qualitativeAllyPairs": 3330,
+    "qualitativeSameRoleEnemyPairs": 829
+  },
+  "pageErrors": [],
+  "httpRequests": [],
+  "storage": "injected localStorage, forced failure; actual UI click and downloads; native blocked separately"
+}

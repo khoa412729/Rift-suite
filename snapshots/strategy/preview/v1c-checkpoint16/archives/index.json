@@ -1,0 +1,29 @@
+[
+  {
+    "target": "baseline/frozen_v1b_DQ_bundle.zip",
+    "encoding": "raw",
+    "sha256": "e568f3e371dbe1c1badab7ab1c675c4c7c5fd2a6df98a410b6041921f7d4d1e1",
+    "bytes": 7344417,
+    "parts": [
+      "archives/frozen_v1b_DQ_bundle.zip.part00",
+      "archives/frozen_v1b_DQ_bundle.zip.part01",
+      "archives/frozen_v1b_DQ_bundle.zip.part02",
+      "archives/frozen_v1b_DQ_bundle.zip.part03",
+      "archives/frozen_v1b_DQ_bundle.zip.part04",
+      "archives/frozen_v1b_DQ_bundle.zip.part05",
+      "archives/frozen_v1b_DQ_bundle.zip.part06",
+      "archives/frozen_v1b_DQ_bundle.zip.part07",
+      "archives/frozen_v1b_DQ_bundle.zip.part08",
+      "archives/frozen_v1b_DQ_bundle.zip.part09"
+    ]
+  },
+  {
+    "target": "v1c/qa/ranking_raw.json",
+    "encoding": "gzip",
+    "sha256": "c307e64241e010fa5e36e092f878d2fe96dbc481967654ac26dde68a906c41de",
+    "bytes": 4558844,
+    "parts": [
+      "archives/ranking_raw.json.gz.part00"
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+[
+  "core_data.js",
+  "core_engine.js",
+  [
+    "app_legacy.js",
+    "app_context.js",
+    "app_build.js",
+    "app_decision.js",
+    "app_knowledge_legacy.js",
+    "knowledge.js",
+    "bootstrap.js"
+  ]
+]

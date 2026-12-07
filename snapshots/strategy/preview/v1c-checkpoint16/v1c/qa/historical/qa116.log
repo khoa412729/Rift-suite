@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/v1c-historical/regression/dev/qa116.py", line 31, in <module>
+    ar=a.evaluate(ranking);br=p.evaluate(ranking);ck(ar==br,'rank sensitivity parity');ck(not errors,'no page errors');ck(not requests,'offline');b.close()
+                                                  ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/v1c-historical/regression/dev/qa116.py", line 8, in ck
+    assert v,msg;checks+=1
+           ^
+AssertionError: rank sensitivity parity

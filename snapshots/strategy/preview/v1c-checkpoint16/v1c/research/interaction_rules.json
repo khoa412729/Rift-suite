@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "patch": "7.3g",
+  "rules": [
+    {
+      "id": "1c-lock-uptime",
+      "side": "enemy",
+      "provider": [
+        "lock"
+      ],
+      "target": [
+        "dps",
+        "auto"
+      ],
+      "anyTarget": true,
+      "priority": 30,
+      "providerAdvice": "Nếu có công cụ khóa đủ tầm, giữ cho lúc đối phương cần đứng gây DPS; cần đồng đội theo kịp.",
+      "targetAdvice": "Nếu công cụ khóa còn sẵn, giữ đường rút và chờ cửa sổ tiếp xúc; không giả định đối thủ chắc chắn khóa được bạn."
+    },
+    {
+      "id": "1c-peel-access",
+      "side": "enemy",
+      "provider": [
+        "peel"
+      ],
+      "target": [
+        "dive"
+      ],
+      "priority": 29,
+      "providerAdvice": "Giữ công cụ bảo kê cho nhịp áp sát nếu carry còn trong tầm; không dùng hết trước khi địch commit.",
+      "targetAdvice": "Nếu công cụ bảo kê còn sẵn, đổi góc hoặc chờ cửa sổ; kiểm tra tầm của carry và đường thoát."
+    },
+    {
+      "id": "1c-poke-front",
+      "side": "ally",
+      "provider": [
+        "front"
+      ],
+      "target": [
+        "poke"
+      ],
+      "priority": 18,
+      "providerAdvice": "Giữ góc và đường lùi để đồng đội poke; không ép mở khi chưa đủ follow-up.",
+      "targetAdvice": "Poke từ khoảng trống tuyến trước tạo ra; không coi frontline là primary engage."
+    },
+    {
+      "id": "1c-peel-uptime",
+      "side": "ally",
+      "provider": [
+        "peel"
+      ],
+      "target": [
+        "dps"
+      ],
+      "priority": 20,
+      "providerAdvice": "Giữ hỗ trợ cho cửa sổ DPS của đồng đội nếu họ ở trong tầm.",
+      "targetAdvice": "Giữ khoảng cách có thể nhận bảo kê để duy trì DPS; không giả định shield/CC luôn sẵn sàng."
+    },
+    {
+      "id": "1c-lock-follow",
+      "side": "ally",
+      "provider": [
+        "lock"
+      ],
+      "target": [
+        "dive",
+        "reset"
+      ],
+      "anyTarget": true,
+      "priority": 19,
+      "providerAdvice": "Chỉ khóa khi đồng đội áp sát có thể theo kịp; giữ công cụ nếu chưa có góc.",
+      "targetAdvice": "Theo nhịp khóa khi có đường tiếp cận và rút; không mặc định đồng đội sẽ mở trước."
+    },
+    {
+      "id": "1c-wave-poke",
+      "side": "ally",
+      "provider": [
+        "wave"
+      ],
+      "target": [
+        "poke"
+      ],
+      "priority": 17,
+      "providerAdvice": "Nếu có thể dọn wave an toàn, tạo cửa sổ cấu rỉa trước mục tiêu.",
+      "targetAdvice": "Tận dụng wave đã xử lý để poke; không bỏ vị trí chỉ để bào máu."
+    }
+  ]
+}

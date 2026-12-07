@@ -1,0 +1,27 @@
+{
+  "checks": 21046,
+  "partial": 228,
+  "full": 600,
+  "manual": 44,
+  "rendered": 20,
+  "examples": [
+    {
+      "name": "Yi",
+      "kind": "reset",
+      "engage": "Malphite",
+      "threats": [
+        "Vi",
+        "Nautilus",
+        "Ahri"
+      ],
+      "late": "Vào sau khi lockdown nguy hiểm đã dùng; đánh mục tiêu tiếp cận được để lấy reset. Theo nhịp mở của Malphite. Không làm tanker mở giao tranh."
+    },
+    {
+      "name": "Malphite tank",
+      "kind": "front",
+      "engage": "Malphite",
+      "late": "Primary engage: tạo không gian, mở khi có tầm nhìn và đồng đội trong tầm follow-up; counter-engage nếu cần. Sau khi mở, giữ khoảng trống cho Jinx."
+    }
+  ]
+}
+[]

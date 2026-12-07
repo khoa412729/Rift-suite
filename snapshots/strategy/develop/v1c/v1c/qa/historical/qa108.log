@@ -1,0 +1,43 @@
+{
+  "checks": 13221,
+  "partial": 228,
+  "full": 300,
+  "manual": 44,
+  "renders": 81,
+  "transitions": 7,
+  "constrained": 10,
+  "examples": [
+    {
+      "n": "Malphite AP",
+      "mission": "Burst: chọn góc kết liễu hoặc bắt lẻ, giữ đường thoát; không nhận vai trò tanker chính. Nối engage khi điều kiện kỹ năng và vị trí cho phép.",
+      "win": "Giữ nhiều lớp peel cho nguồn DPS chính. (Hai hướng đội hình gần nhau; chọn theo diễn biến.)",
+      "alerts": [
+        {
+          "id": "front",
+          "text": "Tuyến trước dự kiến yếu: tránh ép front-to-back; tìm góc, bắt lẻ hoặc đổi tài nguyên."
+        },
+        {
+          "id": "engage",
+          "text": "Chưa thấy người mở giao tranh bền vững theo build dự kiến; không mặc định bạn phải engage."
+        },
+        {
+          "id": "manual",
+          "text": "Archetype đã khóa; giữ lựa chọn của bạn, kể cả khi draft thay đổi."
+        },
+        {
+          "id": "burst-engage",
+          "text": "Có công cụ mở burst, nhưng không thay thế người chống chịu chính."
+        },
+        {
+          "id": "anti-tank-items",
+          "text": "Xử lý chống chịu từ build dự kiến (chưa mua): Void Staff (slot 4) — Xuyên kháng phép cá nhân: Chỉ cải thiện phần sát thương phép phù hợp."
+        }
+      ]
+    },
+    {
+      "n": "MF lethality",
+      "mission": "Poke: bào máu và kiểm soát wave trước khi commit; giữ khoảng cách."
+    }
+  ]
+}
+[]
