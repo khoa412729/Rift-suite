@@ -1,0 +1,73 @@
+{
+  "assertions": 421,
+  "cases": 48,
+  "items": 11,
+  "runes": 5,
+  "samples": {
+    "eclipse": {
+      "meleeProcs": 2,
+      "rangedProcs": 2,
+      "shieldMelee": 348,
+      "shieldRanged": 161.6
+    },
+    "luden": {
+      "count": 2,
+      "damage": 369.2,
+      "raw": 369.2,
+      "effective": 369.2,
+      "healing": 0
+    },
+    "orb": {
+      "legacy": 50,
+      "overlay": 64.86486486486487,
+      "at40": 54.054054054054056
+    },
+    "collector": {
+      "damage": 60,
+      "execute": {
+        "count": 1,
+        "damage": 49,
+        "raw": 49,
+        "effective": 49,
+        "healing": 0
+      },
+      "gold": 25
+    },
+    "bloodletter": [
+      {
+        "t": 0,
+        "damage": 50
+      },
+      {
+        "t": 1,
+        "damage": 51.94805194805194
+      },
+      {
+        "t": 2,
+        "damage": 54.054054054054056
+      },
+      {
+        "t": 3,
+        "damage": 56.33802816901409
+      },
+      {
+        "t": 4,
+        "damage": 58.82352941176471
+      }
+    ],
+    "phantomDancer": {
+      "legacyAttacks": 11,
+      "overlayAttacks": 13,
+      "legacyAS": 1.0945,
+      "overlayAS": 1.282
+    },
+    "navori": {
+      "oldCasts": 1,
+      "newCasts": 2
+    }
+  },
+  "core_equal": true,
+  "ui": "PASS",
+  "runtime_errors": [],
+  "viewport_width": 390
+}

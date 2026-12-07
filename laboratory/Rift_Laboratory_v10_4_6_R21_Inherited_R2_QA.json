@@ -1,0 +1,92 @@
+{
+  "assertions": 4916,
+  "cases": 33,
+  "stress": 360,
+  "dynStress": 120,
+  "maxRows": 321,
+  "samples": {
+    "sky": {
+      "procs": 3,
+      "first": 176.22400000000002,
+      "normal": 110.14,
+      "heal": 134.319
+    },
+    "hydra": [
+      {
+        "t": 0,
+        "raw": 38.5
+      },
+      {
+        "t": 2.4,
+        "raw": 38.5
+      },
+      {
+        "t": 4.75,
+        "raw": 38.5
+      },
+      {
+        "t": 7.15,
+        "raw": 38.5
+      },
+      {
+        "t": 9.5,
+        "raw": 38.5
+      }
+    ],
+    "storm": {
+      "impact": {
+        "t": 3,
+        "name": "Stormsurge · Squall",
+        "kind": "magic",
+        "raw": 134,
+        "damage": 134,
+        "effective": 134,
+        "hp": 491,
+        "guin": 0,
+        "lt": 0,
+        "conq": 0,
+        "cleave": 0,
+        "light": 0,
+        "dark": 0,
+        "as": 0.8445,
+        "antiHeal": 0,
+        "antiShield": 0,
+        "armor": 59.2,
+        "mr": 42.05
+      },
+      "deathGold": 25
+    },
+    "energized": {
+      "shared": 1,
+      "statikk": 1,
+      "joltTimes": [
+        0,
+        13.45
+      ]
+    },
+    "shojin": {
+      "casts": 2,
+      "legacyCasts": 1,
+      "stacks": 2
+    },
+    "malignance": {
+      "ticks": 3,
+      "cd": 40.74074074074074,
+      "oldCD": 47.82608695652174
+    },
+    "firstStrike": {
+      "bonus": 21.000000000000004,
+      "gold": 22.599999999999998
+    },
+    "fleet": {
+      "heal": 55.714285714285715,
+      "refund": 32.6784
+    }
+  },
+  "elapsed_seconds": 2.115,
+  "core_equal": true,
+  "ui": "PASS",
+  "viewport_width": 390,
+  "runtime_errors": [],
+  "sha256": "975bffb60de526d8a8c54c4cd995b55b64e8c1e5332ad62d762074b5115b80b6"
+}
