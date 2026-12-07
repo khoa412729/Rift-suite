@@ -111,13 +111,13 @@ def main():
             initial[module]=refs(repo);save(folder/"git-refs.json",initial[module])
             if "refs/heads/"+active not in initial[module]:raise RuntimeError("Missing expected branch: "+active)
             print("Fetching complete Git history: "+repo,flush=True)
-            git(work,"fetch","--no-tags",remote(repo),"refs/heads/*:refs/heads/legacy/"+module+"/*","refs/tags/*:refs/tags/legacy/"+module+"/*")
+            git(work,"fetch","--no-tags",remote(repo),"refs/heads/*:refs/heads/legacy/original/"+module+"/*","refs/tags/*:refs/tags/legacy/original/"+module+"/*")
             for src,sha in initial[module].items():
                 kind,tail=src.split("/",2)[1:]
-                dst="refs/"+kind+"/legacy/"+module+"/"+tail
+                dst="refs/"+kind+"/legacy/original/"+module+"/"+tail
                 if git(work,"rev-parse",dst)!=sha: raise RuntimeError("Ref mismatch: "+dst)
                 expected_refs[dst]=sha
-            active_ref="refs/heads/legacy/"+module+"/"+active
+            active_ref="refs/heads/legacy/original/"+module+"/"+active
             module_trees[module]=git(work,"rev-parse",active_ref+"^{tree}")
             issues=pages(api_root+"/issues?state=all");save(folder/"issues.json",issues)
             pulls=pages(api_root+"/pulls?state=all");save(folder/"pulls.json",pulls)
@@ -132,7 +132,7 @@ def main():
                     for endpoint in ("reviews","comments","files","commits"):
                         save(root/("pull-"+endpoint+".json"),pages(api_root+"/pulls/"+n+"/"+endpoint))
                     # Preserve PR head commits even for deleted branches.
-                    pr_ref="refs/heads/legacy/"+module+"/pull/"+n
+                    pr_ref="refs/heads/legacy/original/"+module+"/pull/"+n
                     try:
                         git(work,"fetch","--no-tags",remote(repo),"refs/pull/"+n+"/head:"+pr_ref)
                         expected_refs[pr_ref]=git(work,"rev-parse",pr_ref)
@@ -188,7 +188,7 @@ def main():
             else:git(work,"read-tree","--prefix="+module+"/",tree)
         report={"archive_branch":ARCHIVE,"archive_commit":archive_commit,"modules":proof,"legacy_refs":expected_refs,"unavailable":unavailable,"status":"content and ref validation pending final push"}
         save(work/"migration"/"migration-result.json",report)
-        (work/"README.md").write_text("# Rift Suite\n\nUnified private development workspace. No release promotion.\n\n- [Core](core/README.md) — develop/m1, shared knowledge and provenance.\n- [Strategy](strategy/README.md) — develop/v1c, tactical decision support.\n- [Laboratory](laboratory/README.md) — develop/v1.1, simulation and QA.\n\nExact historical branches and tags are namespaced under legacy/core, legacy/strategy and legacy/laboratory. GitHub evidence and release files are preserved on branch "+ARCHIVE+". See migration/migration-result.json for provenance. Nested module workflows are preserved as source but need explicit monorepo CI adaptation. Do not infer release eligibility from migration.\n",encoding="utf-8")
+        (work/"README.md").write_text("# Rift Suite\n\nUnified private development workspace. No release promotion.\n\n- [Core](core/README.md) — develop/m1, shared knowledge and provenance.\n- [Strategy](strategy/README.md) — develop/v1c, tactical decision support.\n- [Laboratory](laboratory/README.md) — develop/v1.1, simulation and QA.\n\nExact historical branches and tags are namespaced under legacy/original/core, legacy/original/strategy and legacy/original/laboratory. GitHub evidence and release files are preserved on branch "+ARCHIVE+". See migration/migration-result.json for provenance. Root Suite CI workflows execute the preserved module checks. A successful migration is not operational acceptance; run all Suite QA workflows. Do not infer release eligibility from migration.\n",encoding="utf-8")
         git(work,"add","README.md","migration/migration-result.json")
         git(work,"commit","-m","Consolidate Rift Suite with verified legacy history")
         for module,tree in module_trees.items():
@@ -205,8 +205,14 @@ def main():
         # Fresh remote fetch verifies reachability from the destination, not local cache.
         verify=P(temp)/"verify"
         git(None,"init","-b","verify",str(verify))
-        git(verify,"fetch","--no-tags",remote(DEST),"refs/heads/main:refs/heads/verified-main","refs/heads/"+ARCHIVE+":refs/heads/verified-archive","refs/heads/legacy/*:refs/heads/legacy/*","refs/tags/legacy/*:refs/tags/legacy/*")
+        git(verify,"fetch","--no-tags",remote(DEST),"refs/heads/main:refs/heads/verified-main","refs/heads/"+ARCHIVE+":refs/heads/verified-archive","refs/heads/legacy/original/*:refs/heads/legacy/original/*","refs/tags/legacy/original/*:refs/tags/legacy/original/*")
         git(verify,"fsck","--full")
+        git(verify,"checkout","--detach","refs/heads/verified-archive")
+        archived_manifest=json.loads((verify/"SHA256-MANIFEST.json").read_text(encoding="utf-8"))
+        if archived_manifest!=files:raise RuntimeError("Remote archive manifest mismatch")
+        for name,entry in archived_manifest.items():
+            f=verify/name
+            if not f.is_file() or f.stat().st_size!=entry["bytes"] or sha256(f)!=entry["sha256"]:raise RuntimeError("Remote archive payload mismatch: "+name)
         for module,tree in module_trees.items():
             if git(verify,"rev-parse","refs/heads/verified-main:"+module)!=tree:raise RuntimeError("Fresh clone module mismatch")
         for ref,sha in expected_refs.items():
@@ -219,5 +225,5 @@ def main():
             if {a["id"] for a in current}!={a["id"] for a in old}:raise RuntimeError("Artifact inventory changed; rerun before deletion: "+name)
         print(json.dumps({"status":"VERIFIED_GIT_AND_ARCHIVE","destination_head":head,"archive_branch":ARCHIVE,"archive_commit":archive_commit,"modules":proof,"unavailable":unavailable},ensure_ascii=False,indent=2),flush=True)
         if unavailable:print("REVIEW REQUIRED: unavailable/expired/unfinished CI evidence listed above. No source deletion performed.",flush=True)
-        else:print("Git and archived evidence verified. Review non-exportable repository settings, issue/PR native state and CI adaptation before deleting.",flush=True)
+        else:print("Git and archived evidence verified. Review non-exportable repository settings, issue/PR native state and Suite QA before deleting.",flush=True)
 if __name__=="__main__":main()

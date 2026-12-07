@@ -1,0 +1,40 @@
+name: Suite core QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['core/**', 'laboratory/core/**', '.github/workflows/suite-core.yml', 'migration/migration-result.json']
+  pull_request:
+    branches: [main]
+    paths: ['core/**', '.github/workflows/suite-core.yml', 'migration/migration-result.json']
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -v
+      - run: python tools/check_baseline.py
+      - run: python tools/check_knowledge.py
+      - run: python -m tools.check_evidence
+      - run: python -m tools.check_patches
+      - run: python -m tools.check_research_batch
+      - run: python -m tools.research_lookup
+      - run: python -m tools.quality_inventory
+      - run: python -m tools.check_reviews
+      - run: python -m tools.patch_history
+      - run: python -m tools.field_presence
+      - run: python -m tools.check_snapshot_contract
+      - run: python -m tools.r2_local_reader ../laboratory
+      - run: python -m tools.build_reference --out out/rift-core-reference.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rift-core-reference-only
+          path: core/out/rift-core-reference.zip
