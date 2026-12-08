@@ -68,7 +68,10 @@ def sha256(path):
 def binary(path,out,expected=None,zip_check=False):
     out.parent.mkdir(parents=True,exist_ok=True)
     try:
-        response=api_response(path,"application/octet-stream")
+        # Actions ZIP endpoints use the standard GitHub JSON media type to obtain a redirect.
+        # Only release asset downloads require the octet-stream media type.
+        accept = "application/octet-stream" if "/releases/assets/" in path else "application/vnd.github+json"
+        response=api_response(path,accept)
     except urllib.error.HTTPError as e:
         if e.code not in (301,302,303,307,308): raise
         loc=e.headers.get("Location")
