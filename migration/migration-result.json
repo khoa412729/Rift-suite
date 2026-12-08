@@ -70,5 +70,14 @@
     "verified_at": "2026-12-08T02:57:08Z",
     "log_status": "VERIFIED_GIT_AND_ARCHIVE",
     "unavailable": []
+  },
+  "post_decommissioning": {
+    "source_repositories_404": [
+      "Rift-Core",
+      "Rift-Laboratory",
+      "Rift-Strategy"
+    ],
+    "observed_at": "10:39 Asia/Ho_Chi_Minh",
+    "fresh_ci": "REQUIRED_ON_POST_DECOMMISSION_RECORD_COMMIT"
   }
 }

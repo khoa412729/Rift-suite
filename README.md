@@ -9,7 +9,7 @@ Unified private development workspace. No release promotion.
 
 The full Git history and evidence migrations have been verified, and all four module CI workflows have passed on their accepted module trees. Historical branches and tags are namespaced under `legacy/original/<module>/`. Full GitHub evidence is preserved on `archive/migration-evidence-20261208T025044Z`.
 
-See [repository routing contract](AGENTS.md), [operational cutover](migration/OPERATIONAL_CUTOVER.md), [machine-readable acceptance](migration/acceptance.json) and [migration results](migration/migration-result.json). The owner reported deletion of the three original Rift repositories, confirmed by HTTP 404. Yi-Lab source decommissioning remains an owner decision after the outstanding external-integration review. Candidate CI is not product release approval.
+See [repository routing contract](AGENTS.md), [operational cutover](migration/OPERATIONAL_CUTOVER.md), [machine-readable acceptance](migration/acceptance.json) and [migration results](migration/migration-result.json). The owner reported deletion of the three original Rift repositories, confirmed by HTTP 404. Yi-Lab source has also been removed by the owner (HTTP 404 confirmed). Post-decommissioning integrity checks passed; see acceptance.json for fresh CI and residual external-integration scope. Candidate CI is not product release approval.
 
 For historical run and artifact IDs, use the [legacy evidence index](migration/LEGACY_EVIDENCE_INDEX.md). The completed migration workflow is retired; its original definition remains under `migration/retired-workflows/` for recovery reference only.
 

@@ -13,3 +13,6 @@ Targeted dependency review found no active old Yi-Lab lookup in inspected module
 
 ## Decommissioning
 Technical acceptance is PASS. Owner must review external integrations, explicitly decide source deletion, remove the Suite Actions secret `YI_MIGRATION_TOKEN` and revoke the temporary PAT. No source deletion performed by this audit. See [machine-readable result](yi-lab-result.json) and [Suite acceptance](acceptance.json).
+
+## Post-decommissioning verification — 2026-12-08
+All four original repository URLs returned HTTP 404 and the linked account lists only Fundamentals, Sandbox and Rift-suite. All four accepted module tree hashes, 16 original refs, R2 pins and both evidence archive trees remain present. Latest module CI runs succeeded. Fresh CI after this observation is required; the record update triggers the four root workflows. Owner checklist indicates token cleanup; credential settings are not independently readable. External integration clearance remains targeted, not exhaustive. No product release approval is implied.

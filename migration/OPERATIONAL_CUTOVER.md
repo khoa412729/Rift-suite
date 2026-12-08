@@ -22,3 +22,6 @@ Laboratory README and checkpoint reports now link to exact archived artifacts an
 
 ## Fourth module and owner decommissioning update
 Yi Lab migration and Suite QA passed; see [Yi Lab cutover](YI_LAB_CUTOVER.md). The owner reported deletion of the three original Rift repositories; connector returned 404 for all three, and preserved refs/archive trees remain accessible. Fresh CI after confirmed deletion has not been separately established for every legacy module. Yi-Lab source remains intact; no deletion authorized by this audit.
+
+## Post-decommissioning verification — 2026-12-08
+All four original repository URLs returned HTTP 404 and the linked account lists only Fundamentals, Sandbox and Rift-suite. All four accepted module tree hashes, 16 original refs, R2 pins and both evidence archive trees remain present. Latest module CI runs succeeded. Fresh CI after this observation is required; the record update triggers the four root workflows. Owner checklist indicates token cleanup; credential settings are not independently readable. External integration clearance remains targeted, not exhaustive. No product release approval is implied.

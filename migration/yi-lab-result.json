@@ -47,5 +47,11 @@
   "decommissioning": {
     "status": "TECHNICAL_ACCEPTANCE_PASS_OWNER_REVIEW_REQUIRED",
     "source_deletion_authorized": false
+  },
+  "post_decommissioning": {
+    "source_repository_404": true,
+    "observed_at": "10:39 Asia/Ho_Chi_Minh",
+    "fresh_ci": "REQUIRED_ON_POST_DECOMMISSION_RECORD_COMMIT",
+    "latest_ci": 47980312917
   }
 }

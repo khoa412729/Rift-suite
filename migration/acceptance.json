@@ -1,5 +1,5 @@
 {
-  "status": "FOUR_MODULE_MIGRATION_AND_CI_VERIFIED_OWNER_DECOMMISSION_REVIEW",
+  "status": "POST_DECOMMISSION_INTEGRITY_PASS_FRESH_FOUR_MODULE_CI_REQUIRED",
   "source_deletion_authorized": false,
   "active_tree_sha": {
     "core": "d6f3cd583b4322f85c5599fda2d5e0d314fafbf1",
@@ -56,8 +56,8 @@
       "release": "BLOCKED"
     },
     "yi_lab": {
-      "run_id": 47979877241,
-      "head": "a1ec000659f8d2377fb8ae008106992dec7e81a9",
+      "run_id": 47980312917,
+      "head": "747e972d9db462c8a5e98f0d944dd622725621b8",
       "conclusion": "success",
       "local_r2_pins": "PASS",
       "scope": "software QA; client verification and release gates unchanged"
@@ -150,5 +150,36 @@
     ],
     "confirmed_http_404": true,
     "scope": "Prior direct connector check; fresh CI after confirmed deletion not independently established for every module."
+  },
+  "post_decommissioning": {
+    "date": "2026-12-08",
+    "local_time": "10:39 Asia/Ho_Chi_Minh",
+    "source_repositories_404": [
+      "Rift-Core",
+      "Rift-Laboratory",
+      "Rift-Strategy",
+      "Yi-Lab"
+    ],
+    "owner_reported_token_cleanup": true,
+    "credential_cleanup_independently_verified": false,
+    "verified_main": "747e972d9db462c8a5e98f0d944dd622725621b8",
+    "original_refs": 16,
+    "archive_manifest_files": 628,
+    "artifact_zips": 163,
+    "log_zips": 185,
+    "active_module_tree_sha": {
+      "core": "d6f3cd583b4322f85c5599fda2d5e0d314fafbf1",
+      "laboratory": "272501fb64813e0313ca63a36cb627c1c392f70a",
+      "strategy": "c2bff5ba699083dad955a3006148789c8c9b36b3",
+      "yi-lab": "242c171844c1b61b1cc2b394d439b28e104053dc"
+    },
+    "latest_ci_before_observation": {
+      "core": 47975610979,
+      "laboratory": 47977441479,
+      "strategy": 47975610932,
+      "yi-lab": 47980312917
+    },
+    "fresh_ci": "REQUIRED_ON_POST_DECOMMISSION_RECORD_COMMIT",
+    "external_dependency_clearance": "TARGETED_ONLY"
   }
 }
