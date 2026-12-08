@@ -1,0 +1,3 @@
+# Mode-scope audit
+
+Riot patch 7.2c (2026-08-12), GAME MODE CHANGES / AAA ARAM / Champion adjustments / Master Yi, lists Q AP scaling and W AP scaling changes. These do not apply to Ranked 7.3g. Source: https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-2c/. Existing Ranked profile unchanged. This is a scoped exclusion, not a complete patch-history reconciliation. Strict gate rejects retyping an evidence blocker as software, malformed CI references, and incorrect game/schema. CI references are format-validated, not a live GitHub verification of arbitrary ledger edits; maintainer verification still required.

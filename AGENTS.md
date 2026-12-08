@@ -5,3 +5,5 @@
 - Legacy repository names in historical manifests, audit records and Core snapshot/consumer contracts identify provenance, not an instruction to fetch the old repos. Resolve preserved original refs in `legacy/original/<module>/...` and evidence through the recorded Suite archive branches. Do not rewrite original provenance or assume a missing pin is replaceable.
 - Repository consolidation is NOT approval of canonical R2 authoring transfer, source redistribution, consumer runtime activation, game accuracy or product release. Keep those gates and module tests intact.
 - No automatic fallback to old repositories. Report missing or mismatched sources. Source decommissioning remains separately gated by migration/acceptance.json and owner approval.
+
+- `yi-lab/` owns specialized Master Yi simulation and evidence. Resolve its R2 pins locally under `laboratory/core/` in Suite, without network fallback. Keep Yi Lab's own QA, client evidence and model boundaries independent.

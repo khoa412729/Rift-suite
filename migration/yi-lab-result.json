@@ -1,0 +1,24 @@
+{
+  "archive_branch": "archive/yi-lab-evidence-20261208T033332Z",
+  "archive_commit": "beef3c6a52be3e7faba599f347a24a1c7f597ceb",
+  "modules": {
+    "yi-lab": {
+      "source": "khoa412729/Yi-Lab",
+      "active_branch": "main",
+      "active_commit": "7ed4cdd405311a71cb6c6f75abd2e6b7e69b43ed",
+      "active_tree": "242c171844c1b61b1cc2b394d439b28e104053dc",
+      "branches_and_tags": 1,
+      "issues_including_prs": 0,
+      "pulls": 0,
+      "releases": 0,
+      "artifacts": 0,
+      "downloaded_artifacts": 0,
+      "workflow_runs": 50
+    }
+  },
+  "legacy_refs": {
+    "refs/heads/legacy/original/yi-lab/main": "7ed4cdd405311a71cb6c6f75abd2e6b7e69b43ed"
+  },
+  "unavailable": [],
+  "status": "content and ref validation pending final push"
+}

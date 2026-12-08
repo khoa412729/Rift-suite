@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "patch": "7.3g",
+  "game": "Wild Rift",
+  "mode": "ranked",
+  "sources": [
+    {
+      "id": "riot51",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1/",
+      "kind": "official_patch",
+      "patch": "5.1",
+      "claims": [
+        "E attack reset",
+        "R remaining basic cooldown reductions Q/E 70%, W 90%",
+        "W initial 90% mitigation for 500ms"
+      ]
+    },
+    {
+      "id": "riot51b",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1b/",
+      "kind": "official_patch",
+      "patch": "5.1b",
+      "claims": [
+        "W initial mitigation persists after interruption"
+      ]
+    },
+    {
+      "id": "riot70",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+      "kind": "official_patch",
+      "patch": "7.0",
+      "claims": [
+        "E 30/35/40/45 + 25% bonus AD"
+      ]
+    },
+    {
+      "id": "riot70c",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0c/",
+      "kind": "official_patch",
+      "patch": "7.0c",
+      "claims": [
+        "Q cooldown 17/16/15/14",
+        "Q base 20/60/100/140",
+        "Q monster/minion bonus 105/135/165/195"
+      ]
+    },
+    {
+      "id": "riot73",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "kind": "official_patch",
+      "patch": "7.3",
+      "claims": [
+        "HP growth 130",
+        "AS ratio/base .679, bonus .18, growth .018",
+        "System base critical strike damage 175% to 200%; attack speed cap 2.5 to 3 attacks/s"
+      ]
+    },
+    {
+      "id": "riot73g",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+      "kind": "official_patch",
+      "patch": "7.3g",
+      "claims": [
+        "Yi 105% to 100% damage taken change belongs to non-ranked mode section; do not import to ranked"
+      ]
+    },
+    {
+      "id": "wrfire73g",
+      "url": "https://www.wildriftfire.com/guide/master-yi",
+      "kind": "secondary",
+      "patch": "7.3g",
+      "claims": [
+        "P fourth auto double",
+        "Q repeat .25, refund 1s, crit bonus .6",
+        "W later mitigation .55/.60/.65/.70 and missing-health healing up to double",
+        "E and R corroborate documented resets"
+      ]
+    },
+    {
+      "id": "riot31",
+      "url": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-3-1/",
+      "kind": "official_patch",
+      "patch": "3.1",
+      "claims": [
+        "Q repeat damage and crit modifier"
+      ]
+    },
+    {
+      "id": "riot31a",
+      "url": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-3-1a/",
+      "kind": "official_patch",
+      "patch": "3.1a",
+      "claims": [
+        "Q repeated PvE bonus multiplier"
+      ]
+    },
+    {
+      "id": "wrwiki_w",
+      "url": "https://wiki.leagueoflegends.com/en-us/WR%3AMaster_Yi",
+      "kind": "secondary",
+      "patch": "unconfirmed_current",
+      "claims": [
+        "W mitigation halved against turrets",
+        "W pauses E/R durations",
+        "W resets basic attack timer"
+      ]
+    },
+    {
+      "id": "liquipedia_w",
+      "url": "https://liquipedia.net/wildrift/Master_Yi",
+      "kind": "secondary",
+      "patch": "unconfirmed_current",
+      "claims": [
+        "W pauses E/R durations and resets basic attack timer"
+      ]
+    },
+    {
+      "id": "riot72c_mode",
+      "url": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-2c/",
+      "kind": "official_patch",
+      "patch": "7.2c",
+      "claims": [
+        "AAA ARAM section only: Q added AP scaling; W AP scaling increased. Exclude both from Ranked profile."
+      ]
+    },
+    {
+      "id": "riot40c",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-0c/",
+      "kind": "official_patch",
+      "patch": "4.0c",
+      "claims": [
+        "E passive AD coefficient changed from 10% to 8%"
+      ]
+    },
+    {
+      "id": "riot73a_scan",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "kind": "official_patch",
+      "patch": "7.3a",
+      "claims": [
+        "Text search for Master Yi returned no match; not a complete indirect/system balance audit."
+      ]
+    },
+    {
+      "id": "riot73b_scan",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "kind": "official_patch",
+      "patch": "7.3b",
+      "claims": [
+        "Text search for Master Yi returned no match; not a complete indirect/system balance audit."
+      ]
+    },
+    {
+      "id": "riot73c_scan",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3c/",
+      "kind": "official_patch",
+      "patch": "7.3c",
+      "claims": [
+        "Text search for Master Yi returned no match; not a complete indirect/system balance audit."
+      ]
+    },
+    {
+      "id": "riot73d_scan",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "kind": "official_patch",
+      "patch": "7.3d",
+      "claims": [
+        "Text search for Master Yi returned no match; not a complete indirect/system balance audit."
+      ]
+    },
+    {
+      "id": "riot73e_scan",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3e/",
+      "kind": "official_patch",
+      "patch": "7.3e",
+      "claims": [
+        "Text search for Master Yi returned no match; not a complete indirect/system balance audit."
+      ]
+    },
+    {
+      "id": "riot73f_scan",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+      "kind": "official_patch",
+      "patch": "7.3f",
+      "claims": [
+        "Text search for Master Yi returned no match; not a complete indirect/system balance audit."
+      ]
+    },
+    {
+      "id": "riot_yi_champion",
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/master-yi/",
+      "kind": "official_champion",
+      "patch": "unversioned_champion_page",
+      "claims": [
+        "Highlander has a passive cooldown reduction on takedown; page is not patch-specific. Rank-zero eligibility is not explicitly documented."
+      ]
+    },
+    {
+      "id": "liquipedia_p",
+      "url": "https://liquipedia.net/wildrift/Master_Yi",
+      "kind": "secondary",
+      "patch": "unconfirmed_current",
+      "claims": [
+        "Double Strike can select another nearby enemy after lethal primary; selection radius and priority unconfirmed."
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "C01",
+      "blocker": "B01",
+      "status": "documented_partial",
+      "sources": [
+        "riot70",
+        "riot70c",
+        "riot73",
+        "riot73g",
+        "wrfire73g",
+        "riot72c_mode",
+        "riot40c",
+        "riot73a_scan",
+        "riot73b_scan",
+        "riot73c_scan",
+        "riot73d_scan",
+        "riot73e_scan",
+        "riot73f_scan"
+      ],
+      "procedure": "Compare ranked client level 1/15 stats and all ability ranks against source; record build and exact patch."
+    },
+    {
+      "id": "C02",
+      "blocker": "B02",
+      "status": "documented_partial",
+      "sources": [
+        "riot51",
+        "wrfire73g",
+        "riot31",
+        "riot31a",
+        "riot70c",
+        "riot40c",
+        "riot_yi_champion",
+        "liquipedia_p"
+      ],
+      "procedure": "Measure P threshold, secondary retarget and Q refund under single/double hits; test E reset; compare Q/W/E cooldown before/after champion takedown with R learned."
+    },
+    {
+      "id": "C03",
+      "blocker": "B03",
+      "status": "documented_partial",
+      "sources": [
+        "riot51",
+        "riot51b",
+        "wrfire73g",
+        "wrwiki_w",
+        "liquipedia_w"
+      ],
+      "procedure": "Measure W damage at 0/499/500/501ms and after interrupt; repeat turret/true damage, rank and missing-HP grid; record healing and attack timer."
+    },
+    {
+      "id": "C04",
+      "blocker": "B04",
+      "status": "unverified",
+      "sources": [],
+      "procedure": "Capture client traces with P/E/Q and Rageblade/other on-hit; compare ordering, secondary hit, death and cooldown deltas. At least three repeated observations per setup."
+    }
+  ],
+  "client_verified": 0
+}

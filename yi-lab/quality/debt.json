@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "patch": "7.3g",
+  "checkpoint": "M2.7d official research and fixture expansion",
+  "status": "blocked",
+  "entries": [
+    {
+      "id": "D01",
+      "type": "software",
+      "status": "resolved",
+      "description": "W first tick regression expected stale HP",
+      "evidence": "tests/test_defense.py",
+      "verified_commit": "69c54fff980c660b6ec5b7c06eacb6bb0d0928a6",
+      "verified_run": 46427023415
+    },
+    {
+      "id": "D02",
+      "type": "software",
+      "status": "resolved",
+      "description": "Q cooldown refund trace reported 1000 when actual less",
+      "evidence": "tests/test_debt.py",
+      "verified_commit": "69c54fff980c660b6ec5b7c06eacb6bb0d0928a6",
+      "verified_run": 46427023415
+    },
+    {
+      "id": "D03",
+      "type": "software",
+      "status": "resolved",
+      "description": "Invalid combat configuration and packet types accepted or failed inconsistently",
+      "evidence": "tests/test_debt.py",
+      "verified_commit": "69c54fff980c660b6ec5b7c06eacb6bb0d0928a6",
+      "verified_run": 46427023415
+    },
+    {
+      "id": "D04",
+      "type": "software",
+      "status": "resolved",
+      "description": "Overflow in target damage/heal/shield could poison state",
+      "evidence": "tests/test_debt.py",
+      "verified_commit": "69c54fff980c660b6ec5b7c06eacb6bb0d0928a6",
+      "verified_run": 46427023415
+    },
+    {
+      "id": "D05",
+      "type": "software",
+      "status": "resolved",
+      "description": "Nested trace payload shared with mutable core event",
+      "evidence": "tests/test_debt.py",
+      "verified_commit": "69c54fff980c660b6ec5b7c06eacb6bb0d0928a6",
+      "verified_run": 46427023415
+    },
+    {
+      "id": "D06",
+      "type": "software",
+      "status": "resolved",
+      "description": "Summary omitted shield damage, incoming HP damage and healing",
+      "evidence": "tests/test_debt.py",
+      "verified_commit": "69c54fff980c660b6ec5b7c06eacb6bb0d0928a6",
+      "verified_run": 46427023415
+    },
+    {
+      "id": "D07",
+      "type": "software",
+      "status": "resolved",
+      "description": "Historical docs presented obsolete combat limitations as current",
+      "evidence": "docs/M1_COMBAT.md",
+      "verified_commit": "69c54fff980c660b6ec5b7c06eacb6bb0d0928a6",
+      "verified_run": 46427023415
+    },
+    {
+      "id": "D08",
+      "type": "software",
+      "status": "resolved",
+      "description": "Invalid hit callback could mutate passive before failing",
+      "evidence": "tests/test_debt.py",
+      "verified_commit": "69c54fff980c660b6ec5b7c06eacb6bb0d0928a6",
+      "verified_run": 46427023415
+    },
+    {
+      "id": "D09",
+      "type": "software",
+      "status": "resolved",
+      "description": "Combat action transaction safety for extreme inputs and public mutable state",
+      "evidence": "yilab/combat.py",
+      "resolution": "Bounded checkpoint now shared by Combat and TimedCombat; histories not copied during transactions; legacy mutable API remains supported only as low-level scenario interface. Public action boundaries reject corrupted legacy state and unconsumed core events; bounded rollback retained. Valid external mutations remain a low-level compatibility limitation. Added detached, fresh JSON scenario runner with strict named profile/action allowlist and deterministic hashes; legacy direct object API remains mutable. W scheduled-event invariants reject inconsistent tick counters, deadlines and orphaned pause flags. Valid external legacy mutations remain unsupported; still partial. Supported SimulationSession now accepts detached configurations and commands, exposes only detached snapshots, and rolls back timestamp advance plus action as a unit. Combat validates postconditions before commit. Legacy object access is explicitly unsupported for integrations; pending CI and scope acceptance. Accepted for supported public integration API after 173-test CI pass. Existing mutable low-level APIs retained only for backwards compatibility/internal use; not a guarantee of immutability or protection from private attribute access. Whole-command rollback and pre/post validation tested in tests/test_session.py.",
+      "verified_commit": "fe8e811b361a705449eaae925a8e7c741b21e9dc",
+      "verified_run": 46438181607
+    },
+    {
+      "id": "D10",
+      "type": "software",
+      "status": "resolved",
+      "description": "Attack cadence lacks windup, dynamic AS rescheduling and range",
+      "evidence": "yilab/combat.py",
+      "resolution": "Windup, recovery, dynamic AS progress, range at start/hit and explicit cancel modeled; actual game animation calibration pending. Added explicit attackable-target query and partition-invariant timing regression. Replay API exposes explicit time, speed, range, reset and cancel actions for regression. Natural attack-cycle readiness is emitted at the modeled boundary, independent of requested final time. Software acceptance: windup, recovery, dynamic speed, range/cancel and event-derived metrics implemented and regression-tested. Client animation calibration remains explicitly required by B04.",
+      "verified_commit": "8b928fece0db1969d8707ab1fb4355768835902c",
+      "verified_run": 46433737297
+    },
+    {
+      "id": "D11",
+      "type": "software",
+      "status": "resolved",
+      "description": "Shield expiry/typed priority, stacking modifiers and lifesteal not implemented",
+      "evidence": "docs/M1_DEFENSE.md",
+      "resolution": "Typed timed shields, deterministic composition and physical/omnivamp attribution implemented under explicit scenario policy; game-specific shield/vamp/stacking order remains to reconcile. Fixed lifesteal attribution independent of proc display name; conservation tested over 300 deterministic mixed-damage cases. Software acceptance: typed/universal shields, expiry, modifier composition, mixed-hit vamp and conservation regressions implemented. Actual shield priority/stacking/vamp rules remain explicitly required by B04.",
+      "verified_commit": "8b928fece0db1969d8707ab1fb4355768835902c",
+      "verified_run": 46433737297
+    },
+    {
+      "id": "D12",
+      "type": "software",
+      "status": "resolved",
+      "description": "Structured evidence registry and strict release gate not yet implemented",
+      "evidence": "docs/ROADMAP.md",
+      "resolution": "Strict evidence gate implemented and verified; client observation integrity ingestion added, independent review remains blocked under B04. Gate now rejects blocker type substitution, malformed verification references and incorrect game/schema.",
+      "verified_commit": "09e246be554d07cc76cfb57d2ceddb95958779ca",
+      "verified_run": 46428939663
+    },
+    {
+      "id": "B01",
+      "type": "evidence",
+      "status": "blocked",
+      "description": "Reconcile inherited legacy formula and stats to target patch",
+      "evidence": "data/catalog.json",
+      "progress": "Official 3.1/3.1a/7.0c/7.3 source reconciliation plus 7.3g community guide; Q PvE/crit, W healing endpoints, E passive, R movement formula helpers added. Full patch chain and client measurements remain. Extended scenario Q target-type/crit and W scaled healing integrated into Combat/TimedCombat, with explicit assumptions. Official 7.2c mode section reviewed; AAA ARAM Q/W AP changes explicitly excluded from Ranked. Pinned original Laboratory Yi stat pairs (now referenced from Rift-suite/laboratory/core/) and growth vector for unmodified level 1–15 baseline comparisons; growth interpretation is inherited scenario policy, not live verification. Riot 4.0c officially documents E passive AD coefficient 8% (from 10%); eligibility and precise AD basis still need reconciliation. Text search of Riot 7.3a–7.3f found no Master Yi match; 7.3g AAA ARAM exception reconfirmed. Indirect changes and full historic chain remain open. Corrected documented/extended public scenario defaults to official 7.3 base crit 200% and attack-speed cap 3/s. Legacy and low-level default remain explicit prior synthetic policies; Q special crit and actual client timing remain open."
+    },
+    {
+      "id": "B02",
+      "type": "evidence",
+      "status": "blocked",
+      "description": "Exact P threshold/retarget, Q refund/cooldown/targeting, E cost and R reset/extension rules",
+      "evidence": "docs/M1_CORE.md",
+      "progress": "Documented E reset and R takedown reductions implemented opt-in; P/Q exact event semantics and E resource/retarget remain. W/E/R duration interaction modeled as secondary-source scenario. Official Riot Highlander passive and 5.1 split reconfirmed; rank-zero R explicitly modeled with no cast or takedown refund as a hypothesis, not direct client proof. Liquipedia Wild Rift describes passive retarget after lethal primary; automatic target selection remains unsupported. Explicit opt-in secondary retarget when primary dies implemented; caller selects candidate, modeled reach and guard checks enforced. No automatic game target priority or radius verified. Generic blindness, hard control, timed attack-speed/movement slows and R suppression modeled as explicit scenario rules, not exact champion mechanics."
+    },
+    {
+      "id": "B03",
+      "type": "evidence",
+      "status": "blocked",
+      "description": "W later mitigation, missing HP scaling, turret and true damage, reset timing",
+      "evidence": "docs/M1_DEFENSE.md",
+      "progress": "W missing-health linear scenario helper added; endpoints documented but curve and turret/true damage remain unverified. Dynamic per-tick scenario interpolation integrated; client curve still missing. Secondary Wild Rift references support half turret mitigation, E/R duration pause and W attack reset; opt-in scenario implemented. Exact true-damage and client timing remain."
+    },
+    {
+      "id": "B04",
+      "type": "evidence",
+      "status": "blocked",
+      "description": "Live-client reference traces and patch-specific proc ordering",
+      "evidence": "docs/M1_COMBAT.md",
+      "progress": "Client ingestion structural validator and protocol implemented; 11 measurement groups, independent review required; no actual client recordings. Review ledger now binds observation hashes, rejects same collector/reviewer, checks attestations and reports per-condition reviewed groups. Identity and recording authenticity require human verification; no observations or reviews supplied. Replayable scenario inputs and result hashes available for later comparison to reviewed recordings. Numeric diagnostic comparator reruns a hash-bound scenario against a complete reviewed observation group, with matching units, conditions and explicit tolerance rationale. Actual observations, semantic condition mapping, tolerances and reviewer authenticity still require independent evidence. Measurement-specific summary allowlist prevents unrelated same-unit comparisons and caller-supplied final-clock timing comparisons. Four of eleven measurement groups have numeric summary adapters; other groups still need dedicated trace/stat extractors. Trace extractors added for passive, Q refund, E reset, takedown reductions, windup/recovery and packet-level proc sequence; pending calibration integration. All 11 measurement groups now have at least one diagnostic adapter, including exact packet-level sequence and inherited baseline stats; condition subcases and separate E proc order remain unsupported. Release dependency explicitly retains D10 client animation/attack-range calibration and D11 real shield priority, modifier stacking and vamp semantics. Closing software implementation debt does not close evidence or certify behavior. Initial checklist of 39 concrete metric/condition subcases across all 11 groups added. Diagnostic match does not authenticate or certify; unlearned R, retarget, true damage and separate Q/on-hit behavior remain incomplete. Rank-zero R scenario now produces zero-refund trace for diagnostic comparison. Three unlearned-R checklist conditions can be modeled; still unobserved. Generic dodge/block windows and classified incoming basic attack prevention implemented as scenario rules; exact Jax/Shen and on-attack/on-hit semantics remain unverified. Expanded research questions to Teemo, Fizz, Vladimir, Tryndamere, Kayle, Morgana and Lulu; no outcomes promoted. Explicit untargetability, damage immunity and health floor scenario windows; Q impact skip and shield/damage conservation modeled, not live proof. Added distinct root, silence, disarm, stun, airborne and polymorph scenario gates, and magic-shield-linked protection until break/expiry. Forced movement and special CC exceptions are not modeled. Fixed-packet retaliation after resolved basic-hit batch implemented, with shield/resistance/death processing, no recursion, and explicit expiry. Champion-specific formula and ordering remain unknown. Allied scenario buffs support additive flat AD/AP, ratio-scaled bonus AS, movement coefficient and damage amp; explicit heal and limited cleanse. Exact game stacking and champion coefficients remain unknown. Explicit timed ally on-hit/on-attack packets and flat/multiplicative resistance reduction before penetration implemented; exact champion coefficients and proc ordering remain evidence dependencies. Allied proc trace labels disambiguated from Yi and item proc names. Added allied champion research questions; no verified outcomes. Finite ally-hit charges, timed flat attack reach, multiplicative tenacity for selected modeled controls implemented; actual champion charge, range and tenacity exceptions remain unverified. Scheduled allied healing and explicit overheal-to-shield conversion with exclusive expiry, per-command rollback and defeat cancellation implemented; no champion coefficients or event order verified. Explicit distance-driven allied stat zones with enter/exit/reentry/expiry and combined support regression implemented. No pathfinding, automatic ally selection or live validation. Full champion-slot mechanism mapping distinguishes generic capability, partial and gap; inherited name mismatch excluded from inferred mapping; no pair outcomes promoted. Additional targeted research including Rek'Sai's five slots with separate secondary source; missing inherited metadata remains missing. Directional defense, spell shield, projectiles, forms, terrain and stack mechanics tracked as gaps. Executable generic fixture pack with expected summary metrics and stable hashes; references to matching slot families do not count as executed champion cases. Vi Denting Blows corrected to P. Single-use spell shield on aggregate Q target packet / explicit incoming ability and direction-classified damage reduction implemented as hypotheses. Compound spell CC and actual per-mark shield rules remain unresolved. Explicit finite periodic outgoing/incoming damage schedules, named deterministic ordering, death cancellation, transactional rollback and mitigation implemented. Persistent incoming during Q remains unsupported; no actual burn/poison rules verified. Per-target fixed-window stack marks with explicit initial/threshold and repeat fixed packet, timed flat resistances before existing reductions, and exact defeat cancellation for periodic damage added. Stack stun/lockout and unique champion rules remain unverified. Nine additional official unversioned champion pages, explicit skill identity checks for new seeds and five new generic capability fixtures. Revive, vision, owner-specific marks, delayed area damage and cooldown-trigger rules remain gaps."
+    }
+  ]
+}

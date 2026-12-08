@@ -1,0 +1,3 @@
+# Transactional scenario interface
+
+SimulationSession owns detached engine state and accepts detached JSON-like timestamped commands. It exposes only apply and snapshot; snapshots are copies. Whole-command transaction covers advancing time and the action, so failures do not accidentally commit scheduled hits or clock changes. Combat validates both preconditions and postconditions, rolling back on exception. Low-level object interfaces remain for compatibility and internal tests; direct mutable access is unsupported, not claimed immutable. New integrations must use SimulationSession or run_scenario, which share the same path. No client verification. Official 4.0c E passive coefficient is 8%; eligibility and exact AD basis remain open under B01/B02.

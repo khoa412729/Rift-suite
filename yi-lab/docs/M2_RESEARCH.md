@@ -1,0 +1,3 @@
+# M2.1 champion research inventory
+
+Imported compact structured metadata from the pinned upstream knowledge blob. Catalog denominator 144 champions / 720 ability slots; knowledge 143 / 715; Rek'Sai missing five. Missing fields do not mean a mechanic is absent. Tags only derive from structured component kinds and CC descriptors, with no inference from skill names. Source-backed research questions are role-specific, not pairwise findings. Initial priority Jax E, Shen W, Nasus W. Source scope includes historical patch notes and unversioned wiki descriptions; not a complete patch audit. Original 7225 champion candidate IDs remain unchanged, no outcome/legality/client verification promotion. M1 evidence gate remains blocked.

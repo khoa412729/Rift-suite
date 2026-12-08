@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "game": "Wild Rift",
+  "patch": "7.3g",
+  "mode": "ranked",
+  "profile": "extended",
+  "yi": {
+    "total_ad": 100,
+    "bonus_ad": 40
+  },
+  "targets": {
+    "dummy": {
+      "max_hp": 5000,
+      "armor": 100
+    }
+  },
+  "distances": {
+    "dummy": 200
+  },
+  "self_target": {
+    "max_hp": 1000,
+    "hp": 500
+  },
+  "actions": [
+    {
+      "at": 0,
+      "action": "ally_zone",
+      "args": {
+        "name": "range_zone",
+        "kind": "attack_range",
+        "amount": 50,
+        "duration": 2000,
+        "radius": 300,
+        "distance": 200
+      }
+    },
+    {
+      "at": 0,
+      "action": "ally_buff",
+      "args": {
+        "name": "speed",
+        "kind": "attack_speed",
+        "amount": 0.5,
+        "duration": 1000
+      }
+    },
+    {
+      "at": 0,
+      "action": "ally_hit",
+      "args": {
+        "name": "empowered",
+        "packet": {
+          "magic": 40
+        },
+        "duration": 2000,
+        "charges": 2
+      }
+    },
+    {
+      "at": 0,
+      "action": "periodic_heal",
+      "args": {
+        "name": "support",
+        "amount": 20,
+        "interval": 500,
+        "ticks": 3
+      }
+    },
+    {
+      "at": 0,
+      "action": "resistance_debuff",
+      "args": {
+        "target": "dummy",
+        "name": "shred",
+        "kind": "armor",
+        "duration": 2000,
+        "percent": 0.5
+      }
+    },
+    {
+      "at": 0,
+      "action": "attack",
+      "args": {
+        "target": "dummy"
+      }
+    },
+    {
+      "at": 1000,
+      "action": "attack",
+      "args": {
+        "target": "dummy"
+      }
+    },
+    {
+      "at": 1500,
+      "action": "advance"
+    },
+    {
+      "at": 1500,
+      "action": "zone_distance",
+      "args": {
+        "name": "range_zone",
+        "distance": 350
+      }
+    },
+    {
+      "at": 2000,
+      "action": "advance"
+    }
+  ]
+}

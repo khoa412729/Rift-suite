@@ -1,0 +1,3 @@
+# Modeled trace metrics
+
+Event-derived measurements include first/next passive double strike interval, secondary hits, individual Q refunds, E-reset hit interval, per-slot takedown refund, windup and natural recovery, W tick healing, and packet-level damage sequence. E true damage is combined with AA/P, never presented as a separately ordered proc. Names of synthetic procs are distinguished from ability/auto identities. A final simulation clock is not a measured attack interval. Missing events fail rather than default to zero. All values are model predictions; no real recording or patch calibration implied. New trace fields change prior result hashes; rerun plans against the declared engine revision.
