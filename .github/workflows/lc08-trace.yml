@@ -43,6 +43,8 @@ jobs:
           python v1c/qa_decision_quality.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html --fixture v1c/qa/decision_quality_holdout.json --trace --out /tmp/lc08-trace/holdout.json
           python v1c/qa_decision_quality.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html --fixture v1c/qa/decision_quality_debt_diagnostics.json --trace --out /tmp/lc08-trace/diagnostics.json
           python ../docs/audit/lc08/qa.py /tmp/lc08-trace
+      - name: Reproduce analytical factorial observations
+        run: python docs/audit/lc08/factorial.py /tmp/lc08-trace/factorial.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

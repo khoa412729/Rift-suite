@@ -55,6 +55,14 @@
       "run": 48121352090,
       "artifact": 16194759010,
       "scope": "readiness review, not product acceptance"
+    },
+    {
+      "id": "LC08-trace",
+      "ref": "fa7d8c0f712fd8091de140374f9c16530f8926d6",
+      "path": "docs/audit/lc08/trace.json",
+      "run": 48123626316,
+      "artifact": 16194839409,
+      "scope": "Fresh CI PASS; all 11 failure traces reproduced; downloaded ZIP digest and CRC independently checked. Not semantic acceptance."
     }
   ],
   "ledger": {
@@ -69,5 +77,11 @@
   },
   "archivePolicy": "Commit-pinned records are durable; Actions artifacts may expire. No ZIP archive or independent digest verification claimed by LC08; preserve raw logs and approved artifacts where available; do not redistribute source material.",
   "releaseAuthorized": false,
-  "productAcceptance": false
+  "productAcceptance": false,
+  "analyticalEvidence": {
+    "path": "docs/audit/lc08/FACTORIAL_OBSERVATIONS.json",
+    "observations": 80,
+    "scope": "local Chromium analytical sweep using set_content and storage shim; native file blocked; not human or physical-device certification"
+  },
+  "latestReview": "docs/audit/lc08/ACCEPTANCE.json"
 }
