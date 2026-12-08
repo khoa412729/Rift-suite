@@ -1,0 +1,157 @@
+{
+  "schema": "rift-suite.snapshot-governance.draft/1",
+  "status": "TEST_ONLY_NO_ACTIVATION",
+  "baseline_commit": "b9508bc26aca9b59e023c905ce95f4c3368d5f29",
+  "evidence_commit": "2e45e70efc96d90738ff956625d4eafd3ae13deb",
+  "scope": {
+    "game": "Wild Rift",
+    "patch": "7.3g",
+    "mode": "ranked",
+    "region": "unspecified",
+    "baseline": "R2"
+  },
+  "versioning": {
+    "interface_version": 1,
+    "compatibility": "exact version and immutable pin; unknown major/minor fields rejected in pilot",
+    "identity": "SHA-256 of exact UTF-8 descriptor bytes, independently pinned by reviewer; no self-issued trust",
+    "rollback": "previous approved commit, immutable pins and output identities"
+  },
+  "authority": {
+    "current": "laboratory inherited R2",
+    "target": "core after governed migration",
+    "source_rights": "BLOCKED",
+    "canonical_source_transfer": "NOT_COMPLETED",
+    "consumer_runtime_approval": "PENDING",
+    "release": "BLOCKED",
+    "automatic_pin_upgrade": false,
+    "runtime_network": false,
+    "raw_redistribution": false
+  },
+  "consumers": {
+    "core": {
+      "interface": "reference_reader.query / r2_local_reader.read_originals",
+      "schema": 1,
+      "allowed": [
+        "read_reference",
+        "read_r2_in_place",
+        "audit"
+      ],
+      "denied": [
+        "simulate",
+        "rank",
+        "activate",
+        "publish_raw"
+      ],
+      "owner": "knowledge/provenance; no execution authority"
+    },
+    "laboratory": {
+      "interface": "ResearchAPI schema 3; build-time projection only",
+      "schema": 3,
+      "allowed": [
+        "read_reference",
+        "read_r2_in_place",
+        "projection_test",
+        "simulate_local"
+      ],
+      "denied": [
+        "activate",
+        "publish_raw",
+        "promote_claim"
+      ],
+      "owner": "simulation, local compatibility adapter and causal ledger"
+    },
+    "strategy": {
+      "interface": "validated research authoring / save 91",
+      "schema": 91,
+      "allowed": [
+        "read_reference",
+        "validate_claim",
+        "decision_local"
+      ],
+      "denied": [
+        "read_r2_in_place",
+        "simulate",
+        "activate",
+        "publish_raw",
+        "rank_from_reference",
+        "promote_claim"
+      ],
+      "owner": "local tactical decision model"
+    },
+    "yi-lab": {
+      "interface": "SimulationSession / run_scenario schema 1",
+      "schema": 1,
+      "allowed": [
+        "read_reference",
+        "read_r2_in_place",
+        "simulate_local",
+        "review_observation"
+      ],
+      "denied": [
+        "activate",
+        "publish_raw",
+        "promote_claim",
+        "expose_mutable_internal"
+      ],
+      "owner": "specialized Yi model and empirical review"
+    }
+  },
+  "dependency_edges": [
+    [
+      "core",
+      "laboratory/core",
+      "read_r2_in_place"
+    ],
+    [
+      "laboratory",
+      "core",
+      "read_reference"
+    ],
+    [
+      "strategy",
+      "core",
+      "read_reference"
+    ],
+    [
+      "yi-lab",
+      "core",
+      "read_reference"
+    ],
+    [
+      "yi-lab",
+      "laboratory/core",
+      "read_r2_in_place"
+    ]
+  ],
+  "boundary": "allowlisted logical read edges only; no runtime imports, cross-consumer state mutation, network fallback or score injection; no inference of rights from technical compatibility",
+  "admission": {
+    "levels": [
+      "REFERENCE_ONLY",
+      "CONFLICT",
+      "UNKNOWN",
+      "SCOPE_MISMATCH",
+      "TEST_ONLY",
+      "REJECTED"
+    ],
+    "unknown": "null, never zero",
+    "review": "source registry, exact claim ID/content, exact scope, unit and provenance; no automatic E3/E4 mapping",
+    "empirical": "actual client observations with attachments and independent review required; structural metadata alone never enough",
+    "activation_allowed": false
+  },
+  "acceptance": {
+    "technical": [
+      "historical_reproduction",
+      "baseline",
+      "projection_parity",
+      "candidate_regression",
+      "rollback"
+    ],
+    "mandatory_governance": [
+      "source_rights",
+      "canonical_source_transfer",
+      "consumer_runtime_approval",
+      "official_release"
+    ],
+    "disposition": "ISOLATED_TECHNICAL_ACCEPTANCE_ONLY"
+  }
+}
