@@ -136,7 +136,19 @@
     "unknown": "null, never zero",
     "review": "source registry, exact claim ID/content, exact scope, unit and provenance; no automatic E3/E4 mapping",
     "empirical": "actual client observations with attachments and independent review required; structural metadata alone never enough",
-    "activation_allowed": false
+    "activation_allowed": false,
+    "ranked_stat_scope": [
+      "patch",
+      "region",
+      "mode",
+      "unit",
+      "champion_id",
+      "rank",
+      "role",
+      "snapshot_date",
+      "window"
+    ],
+    "ranked_stat_policy": "Keep unknown window explicit; do not join different rank, role, date, window or region. No strategic weight from these aggregates."
   },
   "acceptance": {
     "technical": [

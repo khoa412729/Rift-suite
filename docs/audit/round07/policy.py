@@ -67,6 +67,13 @@ def valid_claim(r,registry,contract):
     # Timestamp may be date or ISO timestamp. No guessed scope or aliasing.
     datetime.date.fromisoformat(r["retrieved_at"][:10])
     encode(r) # rejects NaN/Infinity anywhere
+def scope_keys(record):
+    keys={"patch","region","mode","unit"}
+    if record.get("domain")=="ranked_stat" and record.get("field")=="snapshot":
+        keys|={"window","rank","role","snapshot_date","champion_id"}
+    return keys
+def scope_value(record,k):
+    return record.get("value",{}).get(k) if k in {"window","rank","role","snapshot_date","champion_id"} and isinstance(record.get("value"),dict) else record.get(k)
 def admit(consumer,record,scope,ledger,registry,contract,*,test_fixture=False):
     # Only trusted ledger exact records may be considered; ledger/registry are loaded
     # from the selected baseline by caller, not taken from a submitted descriptor.
@@ -76,8 +83,8 @@ def admit(consumer,record,scope,ledger,registry,contract,*,test_fixture=False):
         valid_claim(record,registry,contract)
         require(sum(r["id"]==record["id"] for r in ledger)==1,"unknown or duplicate claim identity")
         require(any(encode(r)==encode(record) for r in ledger),"claim bytes/content not in trusted ledger")
-        require(set(scope)=={"patch","region","mode","unit"} and all(isinstance(x,str) and x.strip() for x in scope.values()),"explicit scope required")
-        if any(record[k]!=scope[k] for k in scope):
+        require(set(scope)==scope_keys(record) and all(isinstance(x,str) and x.strip() for x in scope.values()),"explicit scope required")
+        if any(scope_value(record,k)!=scope[k] for k in scope):
             result["classification"]="SCOPE_MISMATCH";return result
         if test_fixture or record["evidence_kind"]=="synthetic" or record["verification_status"]=="synthetic":
             result["classification"]="TEST_ONLY";return result
@@ -85,7 +92,7 @@ def admit(consumer,record,scope,ledger,registry,contract,*,test_fixture=False):
             result["classification"]="CONFLICT";return result
         if record["value"] is None or record["verification_status"]=="unknown":
             result["classification"]="UNKNOWN";return result
-        peers=[r for r in ledger if r["entity_id"]==record["entity_id"] and r["field"]==record["field"] and all(r[k]==scope[k] for k in scope)]
+        peers=[r for r in ledger if r["entity_id"]==record["entity_id"] and r["field"]==record["field"] and all(scope_value(r,k)==scope[k] for k in scope)]
         if any(r["verification_status"]=="disputed" or (r["value"] is not None and encode(r["value"])!=encode(record["value"])) for r in peers):
             result["classification"]="CONFLICT";return result
         # Reference-only even for documented/reproduced labels; no canonical selection.

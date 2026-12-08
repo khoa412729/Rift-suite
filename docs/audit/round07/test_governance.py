@@ -73,6 +73,18 @@ def main():
         rr={**record,**patch};case(id,"admission",lambda rr=rr,want=want:equal(admission(r=rr,l=[rr]),want))
     peer={**record,"id":"audit-conflicting-peer","value":"2026-12-05"}
     case("E22","admission",lambda:equal(admission(l=[record,peer]),"CONFLICT"))
+    stat=next(r for r in ledger if r["id"]=="stat-yi-master-nov29")
+    stat_scope={k:p.scope_value(stat,k) for k in p.scope_keys(stat)}
+    case("E23","admission",lambda:equal(admission(r=stat,s=stat_scope),"REFERENCE_ONLY"))
+    case("E24","admission",lambda:equal(admission(r=stat,s={k:v for k,v in stat_scope.items() if k!="window"}),"REJECTED"))
+    for i,(k,v) in enumerate([("window","season_to_date_reported"),("rank","diamond_plus"),("role","baron"),("snapshot_date","2026-11-28"),("champion_id","champion:garen"),("region","global")],25):
+        case("E%02d"%i,"admission",lambda k=k,v=v:equal(admission(r=stat,s={**stat_scope,k:v}),"SCOPE_MISMATCH"))
+    peer={**stat,"id":"audit-different-window","value":{**stat["value"],"window":"season_to_date_reported","win_rate":0.99}}
+    case("E31","admission",lambda:equal(admission(r=stat,s=stat_scope,l=[stat,peer]),"REFERENCE_ONLY"))
+    same={**stat,"id":"audit-same-window","value":{**stat["value"],"win_rate":0.99}}
+    case("E32","admission",lambda:equal(admission(r=stat,s=stat_scope,l=[stat,same]),"CONFLICT"))
+    forged={**record,"reviewer":"audit","reviewMethod":"complete synthetic metadata","rights":"cleared","activation_allowed":True}
+    case("E33","admission",lambda:equal(admission(r=forged),"REJECTED"))
     # Actual native Core reader; exact scope vs missing ranked scope, not fabricated client data.
     def native_core():
         k,r=read_originals(p.ROOT/"laboratory",p.trusted("core/baseline/r2_manifest.json"))
