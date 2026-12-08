@@ -64,8 +64,8 @@ function walk(n){
   if(ts.isPostfixUnaryExpression(p)||ts.isPrefixUnaryExpression(p))kind='UNARY_REVIEW';
   // Preserve receiver identity and method this. Never evaluate dynamic keys twice.
   const key=ts.isPropertyAccessExpression(n)?n.name.text:ts.isStringLiteral(n.argumentExpression)?n.argumentExpression.text:'<dynamic>';
-  add(x.getStart(sf),'__d1recv(',2);
-  add(x.end,','+JSON.stringify(key)+','+JSON.stringify(kind)+','+JSON.stringify(line(n)+':'+n.getStart(sf))+')',-2);
+  add(x.getStart(sf),'(__d1recv(',2);
+  add(x.end,','+JSON.stringify(key)+','+JSON.stringify(kind)+','+JSON.stringify(line(n)+':'+n.getStart(sf))+'))',-2);
   receiverSites++;
  }
  ts.forEachChild(n,walk);
