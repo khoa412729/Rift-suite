@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "status": "TECHNICAL_D3_ACCEPTED_SCOPED_CANDIDATE_ONLY",
+  "baseline": "6f613fe2d074fe2b5a9391d58fd5acefa55d5038",
+  "candidate": "0e9479bc82556940fdb06cad4161ada9ea0a4c90",
+  "final_integration": {
+    "run_id": 48044333706,
+    "job_id": 147401455488,
+    "conclusion": "success",
+    "summary": {
+      "tested_commit": "633def443c880967c6711e79d2425a7e8aaa8dbe",
+      "candidate_source_commit": "0e9479bc82556940fdb06cad4161ada9ea0a4c90",
+      "baseline": "6f613fe2d074fe2b5a9391d58fd5acefa55d5038",
+      "changed_paths": [
+        "laboratory/Rift_Laboratory_v1_1_preview.html",
+        "laboratory/dev/combat_damage.js",
+        "laboratory/dev/combat_defense.js",
+        "laboratory/dev/combat_execution.js",
+        "laboratory/dev/combat_stats.js"
+      ],
+      "protected_baseline_blobs": 617,
+      "pins": 6,
+      "sha256": {
+        "Rift_Laboratory_v1_1_preview.html": "b9ece3beb16cb0a9678ed3e8eefcfc3ab396e3313f778ee59836c1a581bb3f2c",
+        "qa/v11/legacy_compat.html": "0133eb92626b6f5828c4607b30f504417a9974440b0e590576585b2f4fc6a249"
+      },
+      "rebuild_parity": true,
+      "native_suites": {
+        "build": "PASS",
+        "completion": "PASS",
+        "consolidation": "PASS",
+        "finalization": "PASS",
+        "focused": "PASS",
+        "inherited": "PASS",
+        "manual_stress": "PASS",
+        "package": "PASS"
+      },
+      "compatibility_counts": [
+        {
+          "PASS": 20,
+          "EXPECTED_DIFFERENCE": 4,
+          "DIAGNOSTIC": 4,
+          "UNSUPPORTED": 1
+        },
+        {
+          "PASS": 10,
+          "EXPECTED_DIFFERENCE": 2,
+          "DIAGNOSTIC": 2
+        }
+      ],
+      "policy": "PASS",
+      "blocking_debt": [
+        "TD-10",
+        "TD-14",
+        "TD-15",
+        "TD-25"
+      ],
+      "external_blockers": [
+        "EXT-ASSETS",
+        "EXT-RUNES",
+        "EXT-NATIVE",
+        "EXT-CLIENT"
+      ],
+      "release": "BLOCKED",
+      "activation_allowed": false,
+      "worktree_removed": true
+    }
+  },
+  "targeted": {
+    "run_id": 48044304799,
+    "job_id": 147401359743,
+    "tested_commit": "2f9e203e5382cc975671d01a17c63b45924402a1",
+    "evidence_commit": "200556c5f603a11761490d81a76c0a894841ad41",
+    "direct_sites": 6,
+    "fixtures_per_artifact": 9,
+    "invocations_per_artifact": 210,
+    "exact_result_parity": true
+  },
+  "rehearsal": {
+    "run_id": 48040247942,
+    "tested_commit": "33fc260dfc81b541b1e44509e1af3cf1069b3c23",
+    "matrix_per_artifact": 144,
+    "rollback": "PASS"
+  },
+  "acceptance": {
+    "call_graph": "PASS_TARGETED_DIRECT",
+    "native_T02_phase": "PASS_LAB_NATIVE_DISPATCH_ONLY",
+    "historical_T02": "UNSUPPORTED_UNCHANGED",
+    "negative_resistance": "PASS_DECLARED_POLICIES",
+    "shield_order": "PASS_NATIVE_GRANT_ANCESTRY",
+    "crit_AS": "PASS_DECLARED_POLICIES_AND_CHANGED_SITES",
+    "vectors": "43_0_FAIL",
+    "native_six_suites": "PASS",
+    "unrelated_behavior": "NO_OBSERVED_DRIFT_TESTED_SCOPE"
+  },
+  "limitations": [
+    "Technical D3 exit is limited to the two-helper candidate and tested contracts, not full L1 or native debt closure. No exhaustive dynamic graph, cross-engine delayed impact equivalence, client certification or source authority transfer.",
+    "Exact same candidate hashes bind fresh integration and targeted evidence to previous isolated rollback; no production rollback performed.",
+    "D4 may start readiness review only, not actual cutover; D1 extraction remains unapproved."
+  ],
+  "blocking_debt": [
+    "TD-10",
+    "TD-14",
+    "TD-15",
+    "TD-25"
+  ],
+  "external_blockers": [
+    "EXT-ASSETS",
+    "EXT-RUNES",
+    "EXT-NATIVE",
+    "EXT-CLIENT"
+  ],
+  "main_merge": false,
+  "activation_allowed": false,
+  "release": "BLOCKED"
+}
