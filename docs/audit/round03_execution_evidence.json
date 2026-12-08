@@ -1,0 +1,628 @@
+{
+  "schema": 1,
+  "source": "GitHub Actions compatibility job log (AUDIT_VECTOR and AUDIT_COUNTS records, exact parsed content)",
+  "run_id": 47993515587,
+  "job_id": 147231184995,
+  "tested_commit": "0c7bf2792d10da71c8b42fffaa4c9441b98741de",
+  "client_verified": false,
+  "counts": {
+    "DIAGNOSTIC": 3,
+    "EXPECTED_DIFFERENCE": 4,
+    "FAIL": 1,
+    "PASS": 20,
+    "UNSUPPORTED": 1
+  },
+  "results": [
+    {
+      "id": "R01",
+      "status": "PASS",
+      "note": "both native functions match declared expectations",
+      "lab": {
+        "effective_resistance": 0,
+        "multiplier": 1,
+        "post_resistance": 100
+      },
+      "yi_or_core": {
+        "effective_resistance": 0,
+        "multiplier": 1,
+        "post_resistance": 100
+      }
+    },
+    {
+      "id": "R02",
+      "status": "PASS",
+      "note": "both native functions match declared expectations",
+      "lab": {
+        "effective_resistance": 100,
+        "multiplier": 0.5,
+        "post_resistance": 50
+      },
+      "yi_or_core": {
+        "effective_resistance": 100,
+        "multiplier": 0.5,
+        "post_resistance": 50
+      }
+    },
+    {
+      "id": "R03",
+      "status": "PASS",
+      "note": "both native functions match declared expectations",
+      "lab": {
+        "effective_resistance": 60,
+        "multiplier": 0.625,
+        "post_resistance": 62.5
+      },
+      "yi_or_core": {
+        "effective_resistance": 60,
+        "multiplier": 0.625,
+        "post_resistance": 62.5
+      }
+    },
+    {
+      "id": "R04",
+      "status": "PASS",
+      "note": "both native functions match declared expectations",
+      "lab": {
+        "effective_resistance": 0,
+        "multiplier": 1,
+        "post_resistance": 100
+      },
+      "yi_or_core": {
+        "effective_resistance": 0,
+        "multiplier": 1,
+        "post_resistance": 100
+      }
+    },
+    {
+      "id": "R05",
+      "status": "PASS",
+      "note": "both native functions match declared expectations",
+      "lab": {
+        "effective_resistance": -50,
+        "multiplier": 1.3333333333333335,
+        "post_resistance": 133.33333333333334
+      },
+      "yi_or_core": {
+        "effective_resistance": -50,
+        "multiplier": 1.3333333333333335,
+        "post_resistance": 133.33333333333334
+      }
+    },
+    {
+      "id": "R06",
+      "status": "PASS",
+      "note": "both native functions match declared expectations",
+      "lab": {
+        "effective_resistance": 0,
+        "multiplier": 1,
+        "post_resistance": 100
+      },
+      "yi_or_core": {
+        "effective_resistance": 0,
+        "multiplier": 1,
+        "post_resistance": 100
+      }
+    },
+    {
+      "id": "R07",
+      "status": "EXPECTED_DIFFERENCE",
+      "note": "profile-specific result; not common-policy parity",
+      "lab": {
+        "lab_legacy": 100
+      },
+      "yi_or_core": {
+        "yi_signed": 133.33333333333334
+      }
+    },
+    {
+      "id": "D01",
+      "status": "PASS",
+      "note": "both native functions match declared expectations",
+      "lab": {
+        "physical": 50,
+        "magic": 66.66666666666666,
+        "true": 100,
+        "total": 216.66666666666666
+      },
+      "yi_or_core": {
+        "physical": 50,
+        "magic": 66.66666666666666,
+        "true": 100,
+        "total": 216.66666666666666
+      }
+    },
+    {
+      "id": "D02",
+      "status": "PASS",
+      "note": "both native functions match declared expectations",
+      "lab": {
+        "physical": 0,
+        "magic": 0,
+        "true": 50,
+        "total": 50
+      },
+      "yi_or_core": {
+        "physical": 0,
+        "magic": 0,
+        "true": 50,
+        "total": 50
+      }
+    },
+    {
+      "id": "D03",
+      "status": "PASS",
+      "note": "both native functions match declared expectations",
+      "lab": {
+        "physical": 40.00000000000001,
+        "magic": 90,
+        "true": 10,
+        "total": 140
+      },
+      "yi_or_core": {
+        "physical": 40.00000000000001,
+        "magic": 90,
+        "true": 10,
+        "total": 140
+      }
+    },
+    {
+      "id": "D04",
+      "status": "PASS",
+      "note": "both native functions match declared expectations",
+      "lab": {
+        "physical": 0,
+        "magic": 0,
+        "true": 0,
+        "total": 0
+      },
+      "yi_or_core": {
+        "physical": 0,
+        "magic": 0,
+        "true": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "G01",
+      "status": "PASS",
+      "note": "pinned data; explicit rounding projection",
+      "lab": {
+        "hp": 630,
+        "ad": 54,
+        "armor": 40,
+        "mr": 38
+      },
+      "yi_or_core": {
+        "hp": 630,
+        "ad": 54,
+        "armor": 40,
+        "mr": 38
+      }
+    },
+    {
+      "id": "G02",
+      "status": "PASS",
+      "note": "pinned data; explicit rounding projection",
+      "lab": {
+        "hp": 726.2,
+        "ad": 56.66,
+        "armor": 43.33,
+        "mr": 39.48
+      },
+      "yi_or_core": {
+        "hp": 726.2,
+        "ad": 56.664,
+        "armor": 43.33,
+        "mr": 39.48
+      }
+    },
+    {
+      "id": "G03",
+      "status": "PASS",
+      "note": "pinned data; explicit rounding projection",
+      "lab": {
+        "hp": 2450,
+        "ad": 104.4,
+        "armor": 103,
+        "mr": 66
+      },
+      "yi_or_core": {
+        "hp": 2450,
+        "ad": 104.4,
+        "armor": 103,
+        "mr": 66
+      }
+    },
+    {
+      "id": "A01",
+      "status": "PASS",
+      "note": "adapter parity: Yi uses Lab uncapped input",
+      "lab": {
+        "uncapped": 0.80122,
+        "attacks_per_second": 0.80122
+      },
+      "yi_or_core": {
+        "attacks_per_second": 0.80122,
+        "injected_uncapped": 0.80122
+      }
+    },
+    {
+      "id": "A02",
+      "status": "PASS",
+      "note": "adapter parity: Yi uses Lab uncapped input",
+      "lab": {
+        "uncapped": 0.9723280000000001,
+        "attacks_per_second": 0.9723280000000001
+      },
+      "yi_or_core": {
+        "attacks_per_second": 0.9723280000000001,
+        "injected_uncapped": 0.9723280000000001
+      }
+    },
+    {
+      "id": "A03",
+      "status": "PASS",
+      "note": "adapter parity: Yi uses Lab uncapped input",
+      "lab": {
+        "uncapped": 1.14072,
+        "attacks_per_second": 1.14072
+      },
+      "yi_or_core": {
+        "attacks_per_second": 1.14072,
+        "injected_uncapped": 1.14072
+      }
+    },
+    {
+      "id": "A04",
+      "status": "PASS",
+      "note": "adapter parity: Yi uses Lab uncapped input",
+      "lab": {
+        "uncapped": 3.51722,
+        "attacks_per_second": 3
+      },
+      "yi_or_core": {
+        "attacks_per_second": 3,
+        "injected_uncapped": 3.51722
+      }
+    },
+    {
+      "id": "A05",
+      "status": "EXPECTED_DIFFERENCE",
+      "note": "profile-specific result; not common-policy parity",
+      "lab": {
+        "unsupported": "no equivalent Lab adapter for this vector"
+      },
+      "yi_or_core": {
+        "yi_legacy": 2.5,
+        "yi_documented": 2.8,
+        "yi_extended": 2.8
+      }
+    },
+    {
+      "id": "C01",
+      "status": "EXPECTED_DIFFERENCE",
+      "note": "profile-specific result; not common-policy parity",
+      "lab": {
+        "lab_legacy_valuation_without_IE": 2
+      },
+      "yi_or_core": {
+        "yi_legacy": 1.75,
+        "yi_documented": 2,
+        "yi_extended": 2
+      }
+    },
+    {
+      "id": "S01",
+      "status": "PASS",
+      "note": "both native functions match declared expectations",
+      "lab": {
+        "absorbed": 50,
+        "hp_loss": 10,
+        "hp_remaining": 190,
+        "shield_remaining": 0,
+        "ledger": [
+          {
+            "seq": 1,
+            "t": 0,
+            "kind": "shield",
+            "name": "Scenario physicalshield",
+            "raw": 30,
+            "value": 30,
+            "type": "physical",
+            "duration": 1,
+            "hp": 200,
+            "max": 200,
+            "shield": 30
+          },
+          {
+            "seq": 2,
+            "t": 0,
+            "kind": "shield",
+            "name": "Scenario shield",
+            "raw": 20,
+            "value": 20,
+            "type": "all",
+            "duration": 1,
+            "hp": 200,
+            "max": 200,
+            "shield": 50
+          },
+          {
+            "seq": 3,
+            "t": 0.5,
+            "kind": "incoming",
+            "name": "physical",
+            "damageKind": "physical",
+            "raw": 60,
+            "postResist": 60,
+            "damage": 60,
+            "loss": 10,
+            "stored": 0,
+            "boneUsed": false,
+            "armor": 0,
+            "mr": 0,
+            "shieldBefore": 50,
+            "hp": 190,
+            "max": 200,
+            "shield": 0
+          }
+        ]
+      },
+      "yi_or_core": {
+        "absorbed": 50,
+        "hp_loss": 10,
+        "hp_remaining": 190,
+        "shield_remaining": 0
+      }
+    },
+    {
+      "id": "S02",
+      "status": "DIAGNOSTIC",
+      "note": "Yi boundary expected; Lab observed, no expected Lab value asserted",
+      "lab": {
+        "absorbed": 0,
+        "hp_loss": 40,
+        "hp_remaining": 160,
+        "shield_remaining": 0,
+        "ledger": [
+          {
+            "seq": 1,
+            "t": 0,
+            "kind": "shield",
+            "name": "Scenario magicshield",
+            "raw": 30,
+            "value": 30,
+            "type": "magic",
+            "duration": 1,
+            "hp": 200,
+            "max": 200,
+            "shield": 30
+          },
+          {
+            "seq": 2,
+            "t": 1,
+            "kind": "shield-expire",
+            "name": "Scenario magicshield",
+            "value": 30,
+            "hp": 200,
+            "max": 200,
+            "shield": 0
+          },
+          {
+            "seq": 3,
+            "t": 1,
+            "kind": "incoming",
+            "name": "magic",
+            "damageKind": "magic",
+            "raw": 40,
+            "postResist": 40,
+            "damage": 40,
+            "loss": 40,
+            "stored": 0,
+            "boneUsed": false,
+            "armor": 0,
+            "mr": 0,
+            "shieldBefore": 0,
+            "hp": 160,
+            "max": 200,
+            "shield": 0
+          }
+        ]
+      },
+      "yi_or_core": {
+        "absorbed": 0,
+        "hp_loss": 40,
+        "hp_remaining": 160,
+        "shield_remaining": 0
+      }
+    },
+    {
+      "id": "T01",
+      "status": "DIAGNOSTIC",
+      "note": "native event emission precision, not scheduler equivalence",
+      "lab": {
+        "lab_rounded_s": 1.23,
+        "lab_original_ms": null,
+        "native": {
+          "id": "engine:0",
+          "t": 1.23,
+          "kind": "audit-probe",
+          "source": "synthetic",
+          "actionId": null,
+          "values": {}
+        }
+      },
+      "yi_or_core": {
+        "yi_native_ms": 1234
+      }
+    },
+    {
+      "id": "T02",
+      "status": "UNSUPPORTED",
+      "note": "no proven equivalent same-time scheduler setup; no fabricated trace",
+      "lab": {
+        "unsupported": "no equivalent Lab adapter for this vector"
+      },
+      "yi_or_core": {
+        "unsupported": "no equivalent Yi adapter for this vector"
+      }
+    },
+    {
+      "id": "V01",
+      "status": "PASS",
+      "note": "native rejection via null/ValueError; normalized INVALID_INPUT",
+      "lab": {
+        "native": null
+      },
+      "yi_or_core": {
+        "native": "ValueError"
+      }
+    },
+    {
+      "id": "V02",
+      "status": "PASS",
+      "note": "native rejection via null/ValueError; normalized INVALID_INPUT",
+      "lab": {
+        "native": null
+      },
+      "yi_or_core": {
+        "native": "ValueError"
+      }
+    },
+    {
+      "id": "V03",
+      "status": "EXPECTED_DIFFERENCE",
+      "note": "native clamp/null/exception distinction",
+      "lab": {
+        "clamped": {
+          "hp": 2450,
+          "ad": 104.4,
+          "armor": 103,
+          "mr": 66,
+          "mana": 1031,
+          "hpRegen": 18.52,
+          "manaRegen": 21.8,
+          "ms": 355
+        },
+        "level15": {
+          "hp": 2450,
+          "ad": 104.4,
+          "armor": 103,
+          "mr": 66,
+          "mana": 1031,
+          "hpRegen": 18.52,
+          "manaRegen": 21.8,
+          "ms": 355
+        },
+        "as": null
+      },
+      "yi_or_core": {
+        "native": "ValueError"
+      }
+    },
+    {
+      "id": "K01",
+      "status": "DIAGNOSTIC",
+      "note": "Core reader executed on empty synthetic ledger; Strategy admission not exercised",
+      "lab": {
+        "unsupported": "no equivalent Lab adapter for this vector"
+      },
+      "yi_or_core": {
+        "unsupported": "no equivalent Yi adapter for this vector",
+        "core_reference_result": {
+          "scope": {
+            "entity": "Master Yi",
+            "field": "unknown_fixture_field",
+            "patch": "7.3g",
+            "region": "Global",
+            "mode": "ranked"
+          },
+          "status": "no_exact_scope",
+          "records": [],
+          "groups": [],
+          "other_scope_ids": [],
+          "canonical_value": null,
+          "runtime_activation_allowed": false
+        }
+      }
+    },
+    {
+      "id": "K02",
+      "status": "FAIL",
+      "note": "actual tracked Lab artifact and Strategy table inspected; no canonical/client claim",
+      "lab": {
+        "lab_pinned": {
+          "tree": "Resolve",
+          "row": 3
+        },
+        "lab_build_provisional": {
+          "tree": "Resolve",
+          "row": 3
+        },
+        "strategy": {
+          "tree": "Sorcery",
+          "row": 3
+        },
+        "provisional": null
+      },
+      "yi_or_core": {
+        "unsupported": "no equivalent Yi adapter for this vector"
+      }
+    }
+  ],
+  "protected_tree_comparison": [
+    {
+      "path": "core",
+      "equal": true,
+      "sha": "d6f3cd583b4322f85c5599fda2d5e0d314fafbf1"
+    },
+    {
+      "path": "laboratory",
+      "equal": true,
+      "sha": "272501fb64813e0313ca63a36cb627c1c392f70a"
+    },
+    {
+      "path": "strategy",
+      "equal": true,
+      "sha": "c2bff5ba699083dad955a3006148789c8c9b36b3"
+    },
+    {
+      "path": "yi-lab",
+      "equal": true,
+      "sha": "242c171844c1b61b1cc2b394d439b28e104053dc"
+    },
+    {
+      "path": "migration",
+      "equal": true,
+      "sha": "63828a34924cb7050c48bcec75face94ef74f31b"
+    },
+    {
+      "path": "README.md",
+      "equal": true,
+      "sha": "751783bff405d24c3ca4dddb40886c96f4446965"
+    },
+    {
+      "path": "AGENTS.md",
+      "equal": true,
+      "sha": "aea25b3a7839924f24cc112aa3d1baae855733bb"
+    }
+  ],
+  "regression_job_definitions": [
+    {
+      "module": "core",
+      "copiedExactly": true
+    },
+    {
+      "module": "laboratory",
+      "copiedExactly": true
+    },
+    {
+      "module": "strategy",
+      "copiedExactly": true
+    },
+    {
+      "module": "yi-lab",
+      "copiedExactly": true
+    }
+  ]
+}

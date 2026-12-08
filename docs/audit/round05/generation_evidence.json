@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "run_id": 47995480529,
+  "job_id": 147237664578,
+  "meta": {
+    "tested_commit": "c4dec6b04ed6c7e093aecfdbf139569966d4617c",
+    "tracked_sha256": "5ffc496698c899e6cbfe488a977fae511305f4a4ba6ac5e99e5de073bdc10ec8",
+    "tracked_blob": "e5803f1bf4adf12099f7f10b89a70b32d36d532d",
+    "fresh_sha256": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+    "fresh_blob": "db88a907a4d6f1a696f3fd2f519a1b61e91eb32f",
+    "fresh_bytes": 968129,
+    "compat_sha256": "8fe4b0ff420420880f2c697de47f11a019b381ebc4fdba5333e6f987611197b9",
+    "reproducible": true,
+    "byte_equal": false,
+    "pins_verified": 6
+  },
+  "transfer": "Exact automatic application of CI-generated line delta; Git blob verified before commit; no hand editing",
+  "delta_blocks": [
+    {
+      "start": 207,
+      "end": 208,
+      "replacement_lines": 1
+    },
+    {
+      "start": 534,
+      "end": 535,
+      "replacement_lines": 1
+    },
+    {
+      "start": 537,
+      "end": 538,
+      "replacement_lines": 1
+    },
+    {
+      "start": 543,
+      "end": 545,
+      "replacement_lines": 2
+    },
+    {
+      "start": 591,
+      "end": 592,
+      "replacement_lines": 7
+    },
+    {
+      "start": 594,
+      "end": 595,
+      "replacement_lines": 2
+    },
+    {
+      "start": 614,
+      "end": 615,
+      "replacement_lines": 1
+    },
+    {
+      "start": 623,
+      "end": 624,
+      "replacement_lines": 1
+    },
+    {
+      "start": 626,
+      "end": 627,
+      "replacement_lines": 1
+    },
+    {
+      "start": 1885,
+      "end": 1886,
+      "replacement_lines": 1
+    },
+    {
+      "start": 1887,
+      "end": 1888,
+      "replacement_lines": 1
+    },
+    {
+      "start": 1899,
+      "end": 1901,
+      "replacement_lines": 2
+    },
+    {
+      "start": 2012,
+      "end": 2013,
+      "replacement_lines": 1
+    }
+  ],
+  "client_verified": false
+}

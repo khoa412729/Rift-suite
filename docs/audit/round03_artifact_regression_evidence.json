@@ -1,0 +1,607 @@
+{
+  "schema": 1,
+  "run_id": 47993719585,
+  "job_id": 147231863190,
+  "tested_commit": "29aaffc8b8f1452b4f97db115545214afcb7af7b",
+  "source": "parsed AUDIT_ARTIFACT_DRIFT job log",
+  "diagnostic": {
+    "tracked": {
+      "sha256": "5ffc496698c899e6cbfe488a977fae511305f4a4ba6ac5e99e5de073bdc10ec8",
+      "bytes": 965644,
+      "position": {
+        "tree": "Resolve",
+        "row": 3
+      },
+      "provisional": null,
+      "conflict": "Riot 7.1 explicitly states Resolve row 3; WRstats 7.3g header says Sorcery row 3 but its own change history says Resolve row 3. Official placement used provisionally; pages containing this rune report unresolved topology, not verified."
+    },
+    "fresh_build": {
+      "sha256": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+      "bytes": 968129,
+      "position": {
+        "tree": "Sorcery",
+        "row": 3
+      },
+      "provisional": {
+        "tree": "Sorcery",
+        "row": 3,
+        "status": "USER_REPORTED",
+        "patch": null,
+        "region": null
+      },
+      "conflict": "Owner reports Sorcery row 3; pinned historical Resolve row 3 and source conflict retained for audit. Client placement and ranked legality unverified."
+    },
+    "byte_equal": false,
+    "source_override_realized": true,
+    "client_verified": false
+  },
+  "regression_run_id": 47993515587,
+  "regression_tested_commit": "0c7bf2792d10da71c8b42fffaa4c9441b98741de",
+  "regression_jobs": [
+    {
+      "id": 147231184577,
+      "name": "quality",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned test tools",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run fresh quality gate and package candidate",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload run evidence and checkpoint QA files",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload candidate package",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147231184968,
+      "name": "test",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify local R2 source pins",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m yilab summary",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m yilab.quality --allow-blocked",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m yilab.client_evidence quality/client_observations.json --attachments quality",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m yilab.client_review quality/client_observations.json quality/client_reviews.json --attachments quality",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m yilab.scenario examples/core_combo.json > /tmp/yi-scenario.json",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m yilab.calibration quality/calibration_plans.json",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m yilab.acceptance",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m yilab.champion_research",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m yilab.scenario examples/multi_ally.json > /tmp/yi-multi-ally.json",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m yilab.champion_mapping",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m yilab.mechanism_fixtures",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147231184982,
+      "name": "metadata",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/check_baseline.py",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/check_knowledge.py",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m tools.check_evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m tools.check_patches",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m tools.check_research_batch",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m tools.research_lookup",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m tools.quality_inventory",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m tools.check_reviews",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m tools.patch_history",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m tools.field_presence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m tools.check_snapshot_contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m tools.r2_local_reader ../laboratory",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m tools.build_reference --out out/rift-core-reference.zip",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147231184995,
+      "name": "compatibility",
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify protected module trees and existing workflows unchanged",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute compatibility vectors",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147231185112,
+      "name": "smoke",
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify all pinned historical regression fixtures from Suite",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Protected foundation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Product boundary packaging and negative controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Research schema and negative controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reproducible HTML",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Editorial fixture preflight",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install browser QA dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "UI and data contracts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Decision context controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reviewed control-window decision controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Intelligence and all-role regression",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Full sampled stress",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Version-aware all-role and import compatibility",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Ranking A/B and decision fixture regression",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Historical Draft and briefing exact parity (frozen checkpoint)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Historical runtime lifecycle exact parity (frozen checkpoint)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reviewed target-access decision benchmark",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reviewed damage-delivery decision benchmark",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reviewed survivability decision benchmark",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reviewed power-window decision benchmark",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Conditional strategic decision synthesis",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Champion intelligence coverage and reviewed advice",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Scoped two-claim interaction benchmark",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Super batch context and exact previous pair preservation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Debt consolidation exact parity and uncertainty",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Knowledge depth and specialist tradeoff parity",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Independent editorial decision quality audit (report, not release acceptance)",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Expanded editorial holdout (report, not release acceptance)",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Single-slot strategic debt attribution (diagnostic report only)",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Historical regression reconciliation",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Current coverage, CSV and storage fallback",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Actual desktop Chromium file-origin compatibility (report)",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Historical architecture exact parity (frozen checkpoint)",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Historical exact role-local threat repair (frozen checkpoint)",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Current role and build assignment consistency",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Current carry peel and side assignment controls",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Retain current candidate test evidence",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    }
+  ]
+}

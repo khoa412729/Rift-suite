@@ -1,0 +1,50 @@
+name: Foundation audit Round 04
+on:
+  push:
+    branches: [audit/foundation-round-01]
+    paths: ['docs/audit/harness/round04*', '.github/workflows/audit-round04.yml']
+permissions:
+  contents: read
+jobs:
+  hardening:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Verify protected baseline
+        run: git diff --exit-code 1e70b8b3987ff75a93f56480d4f406a31b94c6e5 HEAD -- core laboratory strategy yi-lab migration AGENTS.md README.md .github/workflows/suite-core.yml .github/workflows/suite-laboratory.yml .github/workflows/suite-strategy.yml .github/workflows/suite-yi-lab.yml
+      - name: Run extended vectors
+        run: python docs/audit/harness/round04_run.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: round04-vectors
+          path: /tmp/round04-vectors.json
+          if-no-files-found: error
+  artifact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install -g typescript@5.8.3
+      - run: python docs/audit/harness/round04_drift.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: round04-full-artifact-diffs
+          path: /tmp/round04-drift/
+          if-no-files-found: error

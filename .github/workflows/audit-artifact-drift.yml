@@ -1,0 +1,27 @@
+name: Foundation audit artifact drift diagnostic
+on:
+  push:
+    branches: [audit/foundation-round-01]
+    paths: ['docs/audit/check_artifact_drift.py', '.github/workflows/audit-artifact-drift.yml']
+permissions:
+  contents: read
+jobs:
+  artifact-drift:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install -g typescript@5.8.3
+      - run: python docs/audit/check_artifact_drift.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artifact-drift-diagnostic
+          path: /tmp/rift-artifact-drift.json
+          if-no-files-found: error

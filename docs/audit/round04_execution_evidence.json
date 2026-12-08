@@ -1,0 +1,1260 @@
+{
+  "schema": 1,
+  "tested_commit": "d918e4824086fa8a216e40e4a3d46eea2d1666a3",
+  "baseline_commit": "1e70b8b3987ff75a93f56480d4f406a31b94c6e5",
+  "run_id": 47994684162,
+  "vector_job": 147235087751,
+  "artifact_job": 147235088057,
+  "source": "parsed actual GitHub Actions logs",
+  "owner_confirmation": {
+    "rune": "Nimbus Cloak",
+    "tree": "Sorcery",
+    "row": 3,
+    "row_basis": "existing pinned build override and Strategy; owner explicitly confirmed tree",
+    "status": "OWNER_REPORTED",
+    "client_verified": false
+  },
+  "counts": {
+    "PASS": 10,
+    "EXPECTED_DIFFERENCE": 2,
+    "DIAGNOSTIC": 2
+  },
+  "vectors": [
+    {
+      "id": "S03",
+      "status": "PASS",
+      "expected": {
+        "hp": 200,
+        "pools": {
+          "universal": 30,
+          "physical": 10
+        }
+      },
+      "lab": {
+        "hp": 200,
+        "pools": {
+          "universal": 30,
+          "physical": 10
+        },
+        "ledger": [
+          {
+            "seq": 1,
+            "t": 0,
+            "kind": "shield",
+            "name": "universal",
+            "raw": 30,
+            "value": 30,
+            "type": "all",
+            "duration": 1,
+            "hp": 200,
+            "max": 200,
+            "shield": 30
+          },
+          {
+            "seq": 2,
+            "t": 0,
+            "kind": "shield",
+            "name": "physical",
+            "raw": 30,
+            "value": 30,
+            "type": "physical",
+            "duration": 1,
+            "hp": 200,
+            "max": 200,
+            "shield": 60
+          },
+          {
+            "seq": 3,
+            "t": 0.5,
+            "kind": "incoming",
+            "name": "physical",
+            "damageKind": "physical",
+            "raw": 20,
+            "postResist": 20,
+            "damage": 20,
+            "loss": 0,
+            "stored": 0,
+            "boneUsed": false,
+            "armor": 0,
+            "mr": 0,
+            "shieldBefore": 60,
+            "hp": 200,
+            "max": 200,
+            "shield": 40
+          }
+        ]
+      },
+      "yi_or_strategy": {
+        "hp": 200,
+        "pools": {
+          "physical": 10,
+          "universal": 30
+        },
+        "native": {
+          "mitigated": 20,
+          "actual": 0,
+          "absorbed": 20,
+          "actual_by_type": {
+            "physical": 0,
+            "magic": 0,
+            "true": 0
+          },
+          "overkill": 0,
+          "prevented": 0,
+          "remaining_hp": 200,
+          "remaining_shield": 40,
+          "effective_armor": 0,
+          "effective_mr": 0
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "status": "PASS",
+      "expected": {
+        "hp": 200,
+        "pools": {
+          "late": 30,
+          "early": 10
+        }
+      },
+      "lab": {
+        "hp": 200,
+        "pools": {
+          "late": 30,
+          "early": 10
+        },
+        "ledger": [
+          {
+            "seq": 1,
+            "t": 0,
+            "kind": "shield",
+            "name": "late",
+            "raw": 30,
+            "value": 30,
+            "type": "physical",
+            "duration": 1.5,
+            "hp": 200,
+            "max": 200,
+            "shield": 30
+          },
+          {
+            "seq": 2,
+            "t": 0,
+            "kind": "shield",
+            "name": "early",
+            "raw": 30,
+            "value": 30,
+            "type": "physical",
+            "duration": 1,
+            "hp": 200,
+            "max": 200,
+            "shield": 60
+          },
+          {
+            "seq": 3,
+            "t": 0.5,
+            "kind": "incoming",
+            "name": "physical",
+            "damageKind": "physical",
+            "raw": 20,
+            "postResist": 20,
+            "damage": 20,
+            "loss": 0,
+            "stored": 0,
+            "boneUsed": false,
+            "armor": 0,
+            "mr": 0,
+            "shieldBefore": 60,
+            "hp": 200,
+            "max": 200,
+            "shield": 40
+          }
+        ]
+      },
+      "yi_or_strategy": {
+        "hp": 200,
+        "pools": {
+          "early": 10,
+          "late": 30
+        },
+        "native": {
+          "mitigated": 20,
+          "actual": 0,
+          "absorbed": 20,
+          "actual_by_type": {
+            "physical": 0,
+            "magic": 0,
+            "true": 0
+          },
+          "overkill": 0,
+          "prevented": 0,
+          "remaining_hp": 200,
+          "remaining_shield": 40,
+          "effective_armor": 0,
+          "effective_mr": 0
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "status": "EXPECTED_DIFFERENCE",
+      "expected": {
+        "lab": {
+          "hp": 200,
+          "pools": {
+            "z-first": 10,
+            "a-second": 30
+          }
+        },
+        "yi": {
+          "hp": 200,
+          "pools": {
+            "z-first": 30,
+            "a-second": 10
+          }
+        }
+      },
+      "lab": {
+        "hp": 200,
+        "pools": {
+          "z-first": 10,
+          "a-second": 30
+        },
+        "ledger": [
+          {
+            "seq": 1,
+            "t": 0,
+            "kind": "shield",
+            "name": "z-first",
+            "raw": 30,
+            "value": 30,
+            "type": "physical",
+            "duration": 1,
+            "hp": 200,
+            "max": 200,
+            "shield": 30
+          },
+          {
+            "seq": 2,
+            "t": 0,
+            "kind": "shield",
+            "name": "a-second",
+            "raw": 30,
+            "value": 30,
+            "type": "physical",
+            "duration": 1,
+            "hp": 200,
+            "max": 200,
+            "shield": 60
+          },
+          {
+            "seq": 3,
+            "t": 0.5,
+            "kind": "incoming",
+            "name": "physical",
+            "damageKind": "physical",
+            "raw": 20,
+            "postResist": 20,
+            "damage": 20,
+            "loss": 0,
+            "stored": 0,
+            "boneUsed": false,
+            "armor": 0,
+            "mr": 0,
+            "shieldBefore": 60,
+            "hp": 200,
+            "max": 200,
+            "shield": 40
+          }
+        ]
+      },
+      "yi_or_strategy": {
+        "hp": 200,
+        "pools": {
+          "a-second": 10,
+          "z-first": 30
+        },
+        "native": {
+          "mitigated": 20,
+          "actual": 0,
+          "absorbed": 20,
+          "actual_by_type": {
+            "physical": 0,
+            "magic": 0,
+            "true": 0
+          },
+          "overkill": 0,
+          "prevented": 0,
+          "remaining_hp": 200,
+          "remaining_shield": 40,
+          "effective_armor": 0,
+          "effective_mr": 0
+        }
+      }
+    },
+    {
+      "id": "T03",
+      "status": "DIAGNOSTIC",
+      "expected": {
+        "lab_order": [
+          "shield-expire",
+          "incoming",
+          "attack-dispatch"
+        ],
+        "yi_order": [
+          "incoming",
+          "damage"
+        ],
+        "lab_hp": 160,
+        "yi_hp": 160,
+        "yi_absorbed": 0
+      },
+      "lab": {
+        "order": [
+          "shield-expire",
+          "incoming",
+          "attack-dispatch"
+        ],
+        "hp": 160,
+        "ledger": [
+          {
+            "seq": 1,
+            "t": 0,
+            "kind": "shield",
+            "name": "Scenario shield",
+            "raw": 30,
+            "value": 30,
+            "type": "all",
+            "duration": 1,
+            "hp": 200,
+            "max": 200,
+            "shield": 30
+          },
+          {
+            "seq": 2,
+            "t": 1,
+            "kind": "shield-expire",
+            "name": "Scenario shield",
+            "value": 30,
+            "hp": 200,
+            "max": 200,
+            "shield": 0
+          },
+          {
+            "seq": 3,
+            "t": 1,
+            "kind": "incoming",
+            "name": "physical",
+            "damageKind": "physical",
+            "raw": 40,
+            "postResist": 40,
+            "damage": 40,
+            "loss": 40,
+            "stored": 0,
+            "boneUsed": false,
+            "armor": 0,
+            "mr": 0,
+            "shieldBefore": 0,
+            "hp": 160,
+            "max": 200,
+            "shield": 0
+          }
+        ],
+        "request": {
+          "id": "audit",
+          "time": 1,
+          "status": "executed",
+          "reason": null
+        }
+      },
+      "yi_or_strategy": {
+        "order": [
+          "incoming",
+          "damage"
+        ],
+        "hp": 160,
+        "absorbed": 0,
+        "trace": [
+          {
+            "time_ms": 0,
+            "kind": "periodic_damage_start",
+            "name": "audit",
+            "target": null,
+            "ticks": 1,
+            "interval": 1000,
+            "status": "scenario_model"
+          },
+          {
+            "time_ms": 0,
+            "kind": "windup_start",
+            "target": "dummy"
+          },
+          {
+            "time_ms": 1000,
+            "kind": "incoming",
+            "mitigated": 40,
+            "actual": 40,
+            "absorbed": 0,
+            "actual_by_type": {
+              "physical": 40,
+              "magic": 0,
+              "true": 0
+            },
+            "overkill": 0,
+            "prevented": 0,
+            "remaining_hp": 160,
+            "remaining_shield": 0,
+            "effective_armor": 0,
+            "effective_mr": 0,
+            "status": "scenario_model"
+          },
+          {
+            "time_ms": 1000,
+            "kind": "core_event",
+            "event": "auto_hit",
+            "payload": {
+              "target": "dummy",
+              "secondary": false,
+              "physical": 100,
+              "true": 0,
+              "on_hit_candidate": true
+            }
+          },
+          {
+            "time_ms": 1000,
+            "kind": "damage",
+            "target": "dummy",
+            "source": "AA",
+            "source_kind": "primary_auto",
+            "physical": 100,
+            "magic": 0,
+            "true": 0,
+            "mitigated": 100,
+            "actual": 100,
+            "absorbed": 0,
+            "actual_by_type": {
+              "physical": 100,
+              "magic": 0,
+              "true": 0
+            },
+            "overkill": 0,
+            "prevented": 0,
+            "remaining_hp": 9900,
+            "remaining_shield": 0,
+            "effective_armor": 0,
+            "effective_mr": 0,
+            "status": "scenario_model"
+          },
+          {
+            "time_ms": 1000,
+            "kind": "attack_cycle_ready"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "status": "EXPECTED_DIFFERENCE",
+      "expected": {
+        "lab_order": [
+          "shield-expire",
+          "incoming",
+          "attack-dispatch"
+        ],
+        "yi_order": [
+          "damage",
+          "incoming"
+        ],
+        "lab_hp": 160,
+        "yi_hp": 160,
+        "yi_absorbed": 0
+      },
+      "lab": {
+        "order": [
+          "shield-expire",
+          "incoming",
+          "attack-dispatch"
+        ],
+        "hp": 160,
+        "ledger": [
+          {
+            "seq": 1,
+            "t": 0,
+            "kind": "shield",
+            "name": "Scenario shield",
+            "raw": 30,
+            "value": 30,
+            "type": "all",
+            "duration": 1,
+            "hp": 200,
+            "max": 200,
+            "shield": 30
+          },
+          {
+            "seq": 2,
+            "t": 1,
+            "kind": "shield-expire",
+            "name": "Scenario shield",
+            "value": 30,
+            "hp": 200,
+            "max": 200,
+            "shield": 0
+          },
+          {
+            "seq": 3,
+            "t": 1,
+            "kind": "incoming",
+            "name": "physical",
+            "damageKind": "physical",
+            "raw": 40,
+            "postResist": 40,
+            "damage": 40,
+            "loss": 40,
+            "stored": 0,
+            "boneUsed": false,
+            "armor": 0,
+            "mr": 0,
+            "shieldBefore": 0,
+            "hp": 160,
+            "max": 200,
+            "shield": 0
+          }
+        ],
+        "request": {
+          "id": "audit",
+          "time": 1,
+          "status": "executed",
+          "reason": null
+        }
+      },
+      "yi_or_strategy": {
+        "order": [
+          "damage",
+          "incoming"
+        ],
+        "hp": 160,
+        "absorbed": 0,
+        "trace": [
+          {
+            "time_ms": 0,
+            "kind": "windup_start",
+            "target": "dummy"
+          },
+          {
+            "time_ms": 1000,
+            "kind": "core_event",
+            "event": "auto_hit",
+            "payload": {
+              "target": "dummy",
+              "secondary": false,
+              "physical": 100,
+              "true": 0,
+              "on_hit_candidate": true
+            }
+          },
+          {
+            "time_ms": 1000,
+            "kind": "damage",
+            "target": "dummy",
+            "source": "AA",
+            "source_kind": "primary_auto",
+            "physical": 100,
+            "magic": 0,
+            "true": 0,
+            "mitigated": 100,
+            "actual": 100,
+            "absorbed": 0,
+            "actual_by_type": {
+              "physical": 100,
+              "magic": 0,
+              "true": 0
+            },
+            "overkill": 0,
+            "prevented": 0,
+            "remaining_hp": 9900,
+            "remaining_shield": 0,
+            "effective_armor": 0,
+            "effective_mr": 0,
+            "status": "scenario_model"
+          },
+          {
+            "time_ms": 1000,
+            "kind": "attack_cycle_ready"
+          },
+          {
+            "time_ms": 1000,
+            "kind": "incoming",
+            "mitigated": 40,
+            "actual": 40,
+            "absorbed": 0,
+            "actual_by_type": {
+              "physical": 40,
+              "magic": 0,
+              "true": 0
+            },
+            "overkill": 0,
+            "prevented": 0,
+            "remaining_hp": 160,
+            "remaining_shield": 0,
+            "effective_armor": 0,
+            "effective_mr": 0,
+            "status": "scenario_model"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E01",
+      "status": "PASS",
+      "expected": {
+        "outcome": "ACCEPT"
+      },
+      "lab": null,
+      "yi_or_strategy": {
+        "outcome": "ACCEPT",
+        "claims": 280,
+        "synthetic": true,
+        "truth_certified": false
+      }
+    },
+    {
+      "id": "E02",
+      "status": "PASS",
+      "expected": {
+        "outcome": "REJECT"
+      },
+      "lab": null,
+      "yi_or_strategy": {
+        "outcome": "REJECT",
+        "reason": "E3/E4 needs patch-specific review method and reviewer",
+        "truth_certified": false
+      }
+    },
+    {
+      "id": "E03",
+      "status": "PASS",
+      "expected": {
+        "outcome": "REJECT"
+      },
+      "lab": null,
+      "yi_or_strategy": {
+        "outcome": "REJECT",
+        "reason": "E3/E4 needs patch-specific review method and reviewer",
+        "truth_certified": false
+      }
+    },
+    {
+      "id": "E04",
+      "status": "PASS",
+      "expected": {
+        "outcome": "REJECT"
+      },
+      "lab": null,
+      "yi_or_strategy": {
+        "outcome": "REJECT",
+        "reason": "E4 needs sample, protocol and limitations",
+        "truth_certified": false
+      }
+    },
+    {
+      "id": "E05",
+      "status": "PASS",
+      "expected": {
+        "outcome": "REJECT"
+      },
+      "lab": null,
+      "yi_or_strategy": {
+        "outcome": "REJECT",
+        "reason": "unrecognized claim property (no automatic rank weight)",
+        "truth_certified": false
+      }
+    },
+    {
+      "id": "E06",
+      "status": "PASS",
+      "expected": {
+        "outcome": "REJECT"
+      },
+      "lab": null,
+      "yi_or_strategy": {
+        "outcome": "REJECT",
+        "reason": "activation requires reviewed patch-scoped mechanic and limits",
+        "truth_certified": false
+      }
+    },
+    {
+      "id": "E07",
+      "status": "DIAGNOSTIC",
+      "expected": {
+        "outcome": "ACCEPT"
+      },
+      "lab": null,
+      "yi_or_strategy": {
+        "outcome": "ACCEPT",
+        "claims": 280,
+        "synthetic": true,
+        "truth_certified": false
+      }
+    },
+    {
+      "id": "E08",
+      "status": "PASS",
+      "expected": {
+        "outcome": "ACCEPT"
+      },
+      "lab": null,
+      "yi_or_strategy": {
+        "outcome": "ACCEPT",
+        "claims": 279,
+        "synthetic": false,
+        "truth_certified": false
+      }
+    },
+    {
+      "id": "E09",
+      "status": "PASS",
+      "expected": {
+        "outcome": "REJECT"
+      },
+      "lab": null,
+      "yi_or_strategy": {
+        "outcome": "REJECT",
+        "reason": "'champion'",
+        "truth_certified": false
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "Rift_Laboratory_v1_1_preview.html",
+      "tracked": {
+        "bytes": 965644,
+        "sha256": "5ffc496698c899e6cbfe488a977fae511305f4a4ba6ac5e99e5de073bdc10ec8",
+        "identity": {
+          "core": "R2",
+          "patch": "7.3g",
+          "coreSHA256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1",
+          "engineSHA256": "cb1b1e9d11f2485fd04910a480dfb082a2df1e2e2de3cfdd6c0e1f12f253d34e",
+          "modelSHA256": "d86048a0ffdb7d1c6711def65f98e4bbad6e26cba252d5606f388dc4c45053ce"
+        },
+        "nimbus": [
+          {
+            "tree": "Resolve",
+            "row": 3
+          }
+        ],
+        "provisional": null
+      },
+      "fresh": {
+        "bytes": 968129,
+        "sha256": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+        "identity": {
+          "core": "R2",
+          "patch": "7.3g",
+          "coreSHA256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1",
+          "engineSHA256": "95a9abddb2e5d2c54e3fa8462b7c306b4c1663c3f2e2ea566489aa7294914f56",
+          "modelSHA256": "a1add82215640ac0c2f4d1110e1ea770377cb00a04c88ea0622a60bbb15ba3c1"
+        },
+        "nimbus": [
+          {
+            "tree": "Sorcery",
+            "row": 3
+          }
+        ],
+        "provisional": {
+          "tree": "Sorcery",
+          "row": 3,
+          "status": "USER_REPORTED",
+          "patch": null,
+          "region": null
+        }
+      },
+      "fresh_repeat_sha256": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+      "reproducible": true,
+      "byte_equal": false,
+      "changed_blocks": 13,
+      "removed_lines": 15,
+      "added_lines": 22,
+      "blocks": [
+        {
+          "op": "replace",
+          "old_lines": [
+            208,
+            208
+          ],
+          "new_lines": [
+            208,
+            208
+          ],
+          "old_count": 1,
+          "new_count": 1,
+          "old_bytes": 783,
+          "new_bytes": 886,
+          "old_sha256": "5856093704c26d81190412fddefa29ebaecdacfa61d326230c4428a9775f769f",
+          "new_sha256": "0a5a9aa426a31c62d097a3d1df96dec11cca6eb97377f5b3cd3ed4afe7649d39",
+          "old_symbols": [],
+          "new_symbols": [],
+          "old_preview": "  return {schema:3,causalityVersion:9,causalityScope:'native scheduler, casts, auto and periodic execution, selected effect and stack ancestry, defense links and pre-hit resolution",
+          "new_preview": "  return {schema:3,causalityVersion:11,causalityScope:'native scheduler, casts, auto and periodic execution, selected effect and stack ancestry, defense links and pre-hit resolutio"
+        },
+        {
+          "op": "replace",
+          "old_lines": [
+            535,
+            535
+          ],
+          "new_lines": [
+            535,
+            535
+          ],
+          "old_count": 1,
+          "new_count": 1,
+          "old_bytes": 258,
+          "new_bytes": 349,
+          "old_sha256": "8ca7e2d1ecfb57967ce4936764f4580514550582a9d4e94e44677e167ce78c47",
+          "new_sha256": "01de757c271b9ba8d3b5a3e28bb6fbd20a5235585f661a0d7710ec91a4823a50",
+          "old_symbols": [
+            "q",
+            "r7Add"
+          ],
+          "new_symbols": [
+            "q",
+            "r7Add"
+          ],
+          "old_preview": "function r7Add(d,t,cap,duration){const q=d.r7;if(t>=q.expires){q.stacks=0;q.nextTick=null;}q.stacks=Math.min(cap,q.stacks+1);q.expires=t+duration;if(d.n==='Twitch'&&q.nextTick===nu",
+          "new_preview": "function r7Add(d,t,cap,duration){const q=d.r7;if(t>=q.expires){if(d.n==='Twitch')d.traceR7?.finishVenom();q.stacks=0;q.nextTick=null;}q.stacks=Math.min(cap,q.stacks+1);q.expires=t+"
+        },
+        {
+          "op": "replace",
+          "old_lines": [
+            538,
+            538
+          ],
+          "new_lines": [
+            538,
+            538
+          ],
+          "old_count": 1,
+          "new_count": 1,
+          "old_bytes": 243,
+          "new_bytes": 280,
+          "old_sha256": "b71ee304c44c8496197d7c89ff507a276a33ac9241875e2f987bf2221a1699dd",
+          "new_sha256": "0ada615bab0ffa6334a4a8f27e5a1e748814f56ccaea51b6a958f8f3669ddcf7",
+          "old_symbols": [
+            "q",
+            "r7Cast"
+          ],
+          "new_symbols": [
+            "q",
+            "r7Cast"
+          ],
+          "old_preview": "function r7Cast(d,t,st){const q=d.r7,n=d.n;if(n==='Twitch'){if(st.slot==='Q'){q.asBonus=[35,40,45,50][st.rank-1];q.asUntil=t+6;}if(st.slot==='W'){q.poolNext=t+1;q.poolTicks=3;}if(s",
+          "new_preview": "function r7Cast(d,t,st){const q=d.r7,n=d.n;if(n==='Twitch'){if(st.slot==='Q'){q.asBonus=[35,40,45,50][st.rank-1];q.asUntil=t+6;}if(st.slot==='W'){q.poolNext=t+1;q.poolTicks=3;d.tra"
+        },
+        {
+          "op": "replace",
+          "old_lines": [
+            544,
+            545
+          ],
+          "new_lines": [
+            544,
+            545
+          ],
+          "old_count": 2,
+          "new_count": 2,
+          "old_bytes": 950,
+          "new_bytes": 1329,
+          "old_sha256": "b8490d591320b0bf689cbc37dbf1e450f77f3dc55014306b7a2a56afdc76b0d9",
+          "new_sha256": "d1cbf771bbbb57616cb400e0165120544992621af31311f6239ce794b67a98be",
+          "old_symbols": [
+            "q",
+            "r7Auto",
+            "r7Tick"
+          ],
+          "new_symbols": [
+            "apply",
+            "before",
+            "q",
+            "r7Auto",
+            "r7Tick"
+          ],
+          "old_preview": "function r7Auto(d,t,z,dmg,target,hp,level,extraHit,crit){const q=d.r7,n=d.n;if(hp<=0)return;if(n==='Kalista')r7Add(d,t,1000,4);if(n==='Twitch')r7Add(d,t,5,5);if(n==='Vi'){if(q.empo",
+          "new_preview": "function r7Auto(d,t,z,dmg,target,hp,level,extraHit,crit){const q=d.r7,n=d.n;if(hp<=0)return;if(n==='Kalista')r7Add(d,t,1000,4);if(n==='Twitch')r7Add(d,t,5,5);if(n==='Vi'){if(q.empo"
+        },
+        {
+          "op": "replace",
+          "old_lines": [
+            592,
+            592
+          ],
+          "new_lines": [
+            592,
+            598
+          ],
+          "old_count": 1,
+          "new_count": 7,
+          "old_bytes": 171,
+          "new_bytes": 1057,
+          "old_sha256": "314bcdc1661ffe781ba6602193b88dc0ae952732b97e706a969c04b960e285f8",
+          "new_sha256": "bec9c4dba108af39f47e650e8fbce104d94a6601f190251ab91ef6bf5c5b8555",
+          "old_symbols": [
+            "packetOrigin"
+          ],
+          "new_symbols": [
+            "packetOrigin",
+            "prior",
+            "yiAdvance",
+            "yiExpire",
+            "yiStateRef",
+            "yiTransition"
+          ],
+          "old_preview": " let packetOrigin=null,cometTrace=null,stormTrace=null,combatStartPacketId=null,liandryTrace=null,blackfireTrace=null,fogTrace=null,electroRefs=[],ltRefs=[],r6Trace=null;\n",
+          "new_preview": " let packetOrigin=null,cometTrace=null,stormTrace=null,combatStartPacketId=null,liandryTrace=null,blackfireTrace=null,fogTrace=null,electroRefs=[],ltRefs=[],r6Trace=null,r7VenomTra"
+        },
+        {
+          "op": "replace",
+          "old_lines": [
+            595,
+            595
+          ],
+          "new_lines": [
+            601,
+            602
+          ],
+          "old_count": 1,
+          "new_count": 2,
+          "old_bytes": 274,
+          "new_bytes": 774,
+          "old_sha256": "292d9f5adcbd207ceb4d675d0966906f780591ed138a23c813d97ce18410af94",
+          "new_sha256": "bc0a75a1fb83d4eeab9c08e0b073c62106a75413ce5930dc4f4e793bbc9ab319",
+          "old_symbols": [
+            "periodicDamage"
+          ],
+          "new_symbols": [
+            "periodicDamage"
+          ],
+          "old_preview": " function periodicDamage(source,kind,raw,ability=false,r6Due=null){if(hp>0&&raw>0)return r6Due!==null&&r6Trace?tickPersistent(r6Trace,source,r6Due,()=>dmg(source,kind,raw,ability))",
+          "new_preview": " if(trace&&dyn?.r7&&snap.n==='Twitch')dyn.traceR7={applyVenom:(next,end)=>{r7VenomTrace=applyPersistent(r7VenomTrace,'Twitch · Deadly Venom',next,end);},finishVenom:()=>{r7VenomTra"
+        },
+        {
+          "op": "replace",
+          "old_lines": [
+            615,
+            615
+          ],
+          "new_lines": [
+            622,
+            622
+          ],
+          "old_count": 1,
+          "new_count": 1,
+          "old_bytes": 820,
+          "new_bytes": 850,
+          "old_sha256": "75b3d7dfb74024b78631df3283762b1c46fd7cf4b6c320260e80bc9f6e25d417",
+          "new_sha256": "319ef570de76391d47c8bffd162f6d794dea144c553c73919963c4662b7cda2e",
+          "old_symbols": [
+            "expire"
+          ],
+          "new_symbols": [
+            "expire"
+          ],
+          "old_preview": " function expire(){if(expanded){if(t>=ext.pdUntil&&ext.pd){statTransition('pd','Phantom Dancer',ext.pd,0,'expire');ext.pd=0;}if(t>=ext.bloodUntil&&ext.blood){statTransition('blood'",
+          "new_preview": " function expire(){if(expanded){if(t>=ext.pdUntil&&ext.pd){statTransition('pd','Phantom Dancer',ext.pd,0,'expire');ext.pd=0;}if(t>=ext.bloodUntil&&ext.blood){statTransition('blood'"
+        },
+        {
+          "op": "replace",
+          "old_lines": [
+            624,
+            624
+          ],
+          "new_lines": [
+            631,
+            631
+          ],
+          "old_count": 1,
+          "new_count": 1,
+          "old_bytes": 2882,
+          "new_bytes": 2975,
+          "old_sha256": "0b2ccfb496531ba66cbc8e15d124ec50fb299e59c38df95522f87e029c2e415a",
+          "new_sha256": "6ffe9e05db2077685983031debc77257a5012dc039f6372f31de87fb5047586e",
+          "old_symbols": [
+            "attack",
+            "before",
+            "gain",
+            "prior",
+            "raw",
+            "ref",
+            "z"
+          ],
+          "new_symbols": [
+            "attack",
+            "before",
+            "gain",
+            "prior",
+            "raw",
+            "ref",
+            "z"
+          ],
+          "old_preview": " function attack(){if(hp<=0)return;out.attacks++;events.actionId='aa:'+out.attacks;emit('real-auto',snap.n,{attack:out.attacks});const z=stats(),full=guin===4,preAutoHp=hp,sky=r2Au",
+          "new_preview": " function attack(){if(hp<=0)return;out.attacks++;events.actionId='aa:'+out.attacks;emit('real-auto',snap.n,{attack:out.attacks});const z=stats(),full=guin===4,preAutoHp=hp,sky=r2Au"
+        },
+        {
+          "op": "replace",
+          "old_lines": [
+            627,
+            627
+          ],
+          "new_lines": [
+            634,
+            634
+          ],
+          "old_count": 1,
+          "new_count": 1,
+          "old_bytes": 1653,
+          "new_bytes": 1726,
+          "old_sha256": "2fda0bd8369b60114bcbe35e7fa231365da4dade283c173c0fb6dc85ee35125f",
+          "new_sha256": "250ba68bbe206d24cc0cf648e28a66311625155fb0d39f52757bf6c38ff190fc",
+          "old_symbols": [
+            "before",
+            "q"
+          ],
+          "new_symbols": [
+            "before",
+            "q"
+          ],
+          "old_preview": " runCombatScheduler({seconds:o.seconds,step:MECH1044.step,alive:()=>hp>0,setTime:v=>{t=v;},beforeEffects:()=>{if(defense){expire();defense.tick(t,ownMax,light*lv(5,8));if(!defense.",
+          "new_preview": " runCombatScheduler({seconds:o.seconds,step:MECH1044.step,alive:()=>hp>0,setTime:v=>{t=v;},beforeEffects:()=>{if(defense){expire();defense.tick(t,ownMax,light*lv(5,8));if(!defense."
+        },
+        {
+          "op": "replace",
+          "old_lines": [
+            1886,
+            1886
+          ],
+          "new_lines": [
+            1893,
+            1893
+          ],
+          "old_count": 1,
+          "new_count": 1,
+          "old_bytes": 307,
+          "new_bytes": 307,
+          "old_sha256": "13b3c8ff1da0aed6593ee1f69a309351fa3410b63c028803f6e1a3e7b73aed86",
+          "new_sha256": "33be75cfe3ed3217f6ff361dfb6ea2db89cd07851f0cb193d4e8bc48e053bac4",
+          "old_symbols": [
+            "LAB_IDENTITY"
+          ],
+          "new_symbols": [
+            "LAB_IDENTITY"
+          ],
+          "old_preview": "const LAB_IDENTITY=Object.freeze({\"core\":\"R2\",\"patch\":\"7.3g\",\"coreSHA256\":\"cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1\",\"engineSHA256\":\"cb1b1e9d11f2485fd04910a",
+          "new_preview": "const LAB_IDENTITY=Object.freeze({\"core\":\"R2\",\"patch\":\"7.3g\",\"coreSHA256\":\"cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1\",\"engineSHA256\":\"95a9abddb2e5d2c54e3fa84"
+        },
+        {
+          "op": "replace",
+          "old_lines": [
+            1888,
+            1888
+          ],
+          "new_lines": [
+            1895,
+            1895
+          ],
+          "old_count": 1,
+          "new_count": 1,
+          "old_bytes": 1795,
+          "new_bytes": 1819,
+          "old_sha256": "072f98b6681026cf0e8f34bfc59cd407247dfc3b7a3adf771f2df6fdf5b59c9c",
+          "new_sha256": "6ccf3cc6fd3a122fd4f7b07fd2c655ae6d802fad1e7caba155670a0680b3cca3",
+          "old_symbols": [
+            "RUNE_LAYOUT"
+          ],
+          "new_symbols": [
+            "RUNE_LAYOUT"
+          ],
+          "old_preview": "const RUNE_LAYOUT=freezeCore({\"patch\":\"7.3g\",\"scope\":\"Layout reference for canonical Core R2 only; not mechanic coverage or client verification\",\"sources\":[\"https://wrstats.app/en/",
+          "new_preview": "const RUNE_LAYOUT=freezeCore({\"patch\":\"7.3g\",\"scope\":\"Layout reference for canonical Core R2 only; not mechanic coverage or client verification\",\"sources\":[\"https://wrstats.app/en/"
+        },
+        {
+          "op": "replace",
+          "old_lines": [
+            1900,
+            1901
+          ],
+          "new_lines": [
+            1907,
+            1908
+          ],
+          "old_count": 2,
+          "new_count": 2,
+          "old_bytes": 1430,
+          "new_bytes": 1644,
+          "old_sha256": "dc0a277410097b4de3ecb39b54f6fe5d2a5b5360c3a196fc6ab31c68eca92acd",
+          "new_sha256": "ff8e6be21c0d25adb64b4cc146752c5eecd7abd6bb05d1f6b7979abd7b61fbc1",
+          "old_symbols": [
+            "candidates",
+            "complete",
+            "keystones",
+            "own",
+            "runePage",
+            "runePositions"
+          ],
+          "new_symbols": [
+            "candidates",
+            "complete",
+            "keystones",
+            "own",
+            "runePage",
+            "runePositions"
+          ],
+          "old_preview": " const runePositions=new Map(Object.entries(RUNE_LAYOUT.rows).flatMap(([tree,rows])=>rows.flatMap((names,i)=>names.map(name=>[name,{tree,row:i+1}]))));\n function runePage(names){if",
+          "new_preview": " const runePositions=new Map(Object.entries(RUNE_LAYOUT.rows).flatMap(([tree,rows])=>rows.flatMap((names,i)=>names.map(name=>[name,{tree,row:i+1,...(RUNE_LAYOUT.provisional?.[name]"
+        },
+        {
+          "op": "replace",
+          "old_lines": [
+            2013,
+            2013
+          ],
+          "new_lines": [
+            2020,
+            2020
+          ],
+          "old_count": 1,
+          "new_count": 1,
+          "old_bytes": 885,
+          "new_bytes": 940,
+          "old_sha256": "0f0ff4761ef37730edc63c74e8006fe996893cf1fcec40ccd5f79c1bdf59491e",
+          "new_sha256": "d4c3e86270ae61b909b2460682b79d2a575247cd3a92435af9969ee773c1595f",
+          "old_symbols": [
+            "active",
+            "el",
+            "list",
+            "runes",
+            "rwRuneCards"
+          ],
+          "new_symbols": [
+            "active",
+            "el",
+            "list",
+            "runes",
+            "rwRuneCards"
+          ],
+          "old_preview": "function rwRuneCards(k,q=''){const el=$('rw-rune-cards-'+k);if(!el)return;let runes=Object.keys(KDB.runes).filter(n=>n.toLowerCase().includes(q.toLowerCase()));const list=rwDraft['",
+          "new_preview": "function rwRuneCards(k,q=''){const el=$('rw-rune-cards-'+k);if(!el)return;let runes=Object.keys(KDB.runes).filter(n=>n.toLowerCase().includes(q.toLowerCase()));const list=rwDraft['"
+        }
+      ]
+    },
+    {
+      "path": "qa/v11/legacy_compat.html",
+      "tracked": null,
+      "fresh": {
+        "bytes": 1081654,
+        "sha256": "8fe4b0ff420420880f2c697de47f11a019b381ebc4fdba5333e6f987611197b9",
+        "identity": {
+          "core": "R2",
+          "patch": "7.3g",
+          "coreSHA256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1",
+          "engineSHA256": "95a9abddb2e5d2c54e3fa8462b7c306b4c1663c3f2e2ea566489aa7294914f56",
+          "modelSHA256": "a1add82215640ac0c2f4d1110e1ea770377cb00a04c88ea0622a60bbb15ba3c1"
+        },
+        "nimbus": [
+          {
+            "tree": "Sorcery",
+            "row": 3
+          }
+        ],
+        "provisional": {
+          "tree": "Sorcery",
+          "row": 3,
+          "status": "USER_REPORTED",
+          "patch": null,
+          "region": null
+        }
+      },
+      "fresh_repeat_sha256": "8fe4b0ff420420880f2c697de47f11a019b381ebc4fdba5333e6f987611197b9",
+      "reproducible": true,
+      "byte_equal": null,
+      "changed_blocks": null,
+      "comparison": "NO_TRACKED_BASELINE; generated-only output, not artifact drift"
+    }
+  ],
+  "round03_final": {
+    "run": 47993515587,
+    "jobs": [
+      {
+        "id": 147231184577,
+        "name": "quality",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147231184968,
+        "name": "test",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147231184982,
+        "name": "metadata",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147231184995,
+        "name": "compatibility",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 147231185112,
+        "name": "smoke",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "round04_retriggered_regression": {
+    "run": 47994684101,
+    "jobs": [
+      {
+        "id": 147235087671,
+        "name": "test",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147235087915,
+        "name": "compatibility",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 147235087949,
+        "name": "metadata",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147235087985,
+        "name": "quality",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 147235088100,
+        "name": "smoke",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "first_attempt": {
+    "run": 47994578569,
+    "vector_job": 147234730331,
+    "artifact_job": 147234730739,
+    "artifact_error": "FileNotFoundError: generated-only qa/v11/legacy_compat.html absent in clean checkout; corrected audit diagnostic, no native code change"
+  }
+}
