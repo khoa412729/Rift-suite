@@ -39,14 +39,14 @@ jobs:
       - name: Exact candidate identity and deterministic build (runner only)
         run: |
           set -euo pipefail
-          git diff --exit-code f3231f70c2873a8dd91292073a6da9d8216f8013 -- v1c/src v1c/layout.json v1c/research ../strategy/dev ../strategy/scripts
+          git diff --exit-code f3231f70c2873a8dd91292073a6da9d8216f8013 -- v1c/src ':(exclude)v1c/src/app_decision.js' ':(exclude)v1c/src/app_legacy.js' ':(exclude)v1c/src/shell_before.html' v1c/layout.json v1c/research ../strategy/dev ../strategy/scripts
           echo '971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6  Rift_Strategist_v1c_internal.html' | sha256sum -c -
           mkdir -p "$RUNNER_TEMP/lc05c"
           cp Rift_Strategist_v1c_internal.html "$RUNNER_TEMP/lc05c/baseline.html"
           python v1c/build.py "$RUNNER_TEMP/lc05c/candidate.html"
           python v1c/build.py /tmp/strategist-rebuilt.html
           cmp /tmp/strategist-rebuilt.html "$RUNNER_TEMP/lc05c/candidate.html"
-          echo '85ac46e0cf6fc978f576e9a0a8b1fad4704c2001d4f9e925ec1412916849f3ed  '"$RUNNER_TEMP/lc05c/candidate.html" | sha256sum -c -
+          echo 'b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161  '"$RUNNER_TEMP/lc05c/candidate.html" | sha256sum -c -
           cp "$RUNNER_TEMP/lc05c/candidate.html" Rift_Strategist_v1c_internal.html
           sha256sum Rift_Strategist_v1c_internal.html
           git rev-parse HEAD
@@ -205,8 +205,8 @@ jobs:
         if: success() || failure()
         run: |
           set -euo pipefail
-          echo '85ac46e0cf6fc978f576e9a0a8b1fad4704c2001d4f9e925ec1412916849f3ed  Rift_Strategist_v1c_internal.html' | sha256sum -c -
-          python -c 'import json; d=json.load(open("v1c/qa/native_file.json")); assert d["sha256"]=="85ac46e0cf6fc978f576e9a0a8b1fad4704c2001d4f9e925ec1412916849f3ed",d; assert d["checks"]==11 and not d["failed_or_blocked"] and not d["pageErrors"] and not d["httpRequests"],d'
+          echo 'b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161  Rift_Strategist_v1c_internal.html' | sha256sum -c -
+          python -c 'import json; d=json.load(open("v1c/qa/native_file.json")); assert d["sha256"]=="b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161",d; assert d["checks"]==11 and not d["failed_or_blocked"] and not d["pageErrors"] and not d["httpRequests"],d'
           python scripts/verify_foundation.py
       - name: Retain current candidate test evidence
         if: always()

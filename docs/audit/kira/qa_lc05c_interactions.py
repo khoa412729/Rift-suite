@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 baseline,candidate,out=map(Path,sys.argv[1:4])
 out.mkdir(parents=True,exist_ok=True)
-expected=['971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6','85ac46e0cf6fc978f576e9a0a8b1fad4704c2001d4f9e925ec1412916849f3ed']
+expected=['971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6','b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161']
 report={'schema':1,'testedCommit':os.environ.get('GITHUB_SHA'),'scope':'Linux Chromium actual file origin, automated interaction; not physical device or comprehensive WCAG review','runs':[]}
 for f,h in zip((baseline,candidate),expected):
     assert hashlib.sha256(f.read_bytes()).hexdigest()==h
@@ -74,6 +74,19 @@ with sync_playwright() as w:
             focus.append(v)
             if v['tag']=='BODY':break
         p.screenshot(path=str(out/(h[:8]+'-'+str(width)+'-plan.png')),full_page=True)
+        if h==expected[1]:
+            # Narrow viewport: a single meaningful visual sequence must match DOM order.
+            if width<=700:
+                selected=[v for v in panels if any(v['heading'].startswith(t) for t in ('Briefing','Threats','Kế hoạch theo giai đoạn','Objective setup'))]
+                ck([v['heading'] for v in selected]==[v['heading'] for v in sorted(selected,key=lambda v:v['y'])] and selected[1]['heading'].startswith('Threats'),'mobile meaningful DOM order matches visual order')
+            # Breakpoint changes must move the same section, not duplicate or recompute it.
+            p.evaluate("window.__qaThreat=document.querySelector('[data-prematch-threat]');window.__qaPlanState=JSON.stringify(S);window.__qaPlanDecision=JSON.stringify(stratDecision108())")
+            p.locator('header [data-act="export"]').focus()
+            for w2 in (1280,390,768,320,700,701):
+                p.set_viewport_size({'width':w2,'height':844})
+                p.wait_for_function("(mobile)=>{let e=document.querySelector('[data-prematch-threat]'),g=e?.closest('.prematch-plan-grid');return e===window.__qaThreat&&e.parentElement===(mobile?g.children[0]:g.children[1])}",arg=w2<=700)
+                ck(p.evaluate("document.querySelectorAll('[data-prematch-threat]').length===1&&JSON.stringify(S)===window.__qaPlanState&&JSON.stringify(stratDecision108())===window.__qaPlanDecision&&document.activeElement.matches('header [data-act=export]')&&document.documentElement.scrollWidth<=innerWidth"),'breakpoint identity/state/decision/focus '+str(w2))
+            p.set_viewport_size({'width':width,'height':844})
         ck(not errors and not requests,'offline no page errors')
         report['runs'].append({'sha256':h,'width':width,'checks':checks,'states':states,'exported':exported,'panels':panels,'focus':focus,'errors':errors,'requests':requests})
         ctx.close()
@@ -87,6 +100,6 @@ def sequence(row):
     return {'dom':[p['heading'] for p in selected],'visual':[p['heading'] for p in sorted(selected,key=lambda p:p['y'])]}
 report['readingOrder']=[{'sha256':r['sha256'],'width':r['width'],**sequence(r)} for r in report['runs']]
 report['interactionParity']='PASS'
-report['readingOrderReview']='REVIEW_REQUIRED: mobile visual order must be reconciled with meaningful DOM reading order; no blanket accessibility claim.'
+report['readingOrderReview']='SCOPED_MOBILE_DOM_ORDER_PASS; not blanket accessibility certification; desktop independent columns retained.'
 (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
 print(json.dumps({'interactionParity':report['interactionParity'],'runs':len(report['runs']),'checks':[len(r['checks']) for r in report['runs']],'readingOrder':report['readingOrder']},ensure_ascii=False))

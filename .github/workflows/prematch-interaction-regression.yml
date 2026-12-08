@@ -21,13 +21,13 @@ jobs:
       - name: Verify exact baseline and candidate
         run: |
           set -euo pipefail
-          git diff --exit-code f3231f70c2873a8dd91292073a6da9d8216f8013 -- strategy/v1c/src strategy/v1c/layout.json strategy/v1c/research
+          git diff --exit-code f3231f70c2873a8dd91292073a6da9d8216f8013 -- strategy/v1c/src ':(exclude)strategy/v1c/src/app_decision.js' ':(exclude)strategy/v1c/src/app_legacy.js' ':(exclude)strategy/v1c/src/shell_before.html' strategy/v1c/layout.json strategy/v1c/research
           python strategy/scripts/verify_foundation.py
           mkdir -p "$RUNNER_TEMP/lc05c-paired"
           cp strategy/Rift_Strategist_v1c_internal.html "$RUNNER_TEMP/lc05c-paired/baseline.html"
           python strategy/v1c/build.py "$RUNNER_TEMP/lc05c-paired/candidate.html"
           echo '971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6  '"$RUNNER_TEMP/lc05c-paired/baseline.html" | sha256sum -c -
-          echo '85ac46e0cf6fc978f576e9a0a8b1fad4704c2001d4f9e925ec1412916849f3ed  '"$RUNNER_TEMP/lc05c-paired/candidate.html" | sha256sum -c -
+          echo 'b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161  '"$RUNNER_TEMP/lc05c-paired/candidate.html" | sha256sum -c -
       - name: Browser dependencies
         run: |
           python -m pip install playwright
