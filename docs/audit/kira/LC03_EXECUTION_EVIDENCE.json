@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "status": "SCOPED_CHECKER_FUNCTIONS_PASS_CLI_NOT_RUN",
+  "baseline": "61f4dca16caa202c73925f9608a6fe8a0a3ca0e1",
+  "testedCheckerCommit": "ac8af5bbb6dd653ae5e121e6b1e3ea73b9a26f01",
+  "checkerBlob": "f52434dfb2c5bf0a574374dc176e8132c87b6515",
+  "scope": "Audit only. Direct execution of checker functions in JavaScript V8 on exact GitHub source and dataset text; the same function definitions were serialized into committed CJS. Node CLI, filesystem path handling, existing Python SHA-256 subprocess invocation and full repository CI not executed in this session. No fresh browser or client QA.",
+  "projection": {
+    "status": "PASS",
+    "records": [
+      {
+        "name": "FOUNDATION",
+        "literalCharacters": 78210,
+        "sourceBlob": "6ea483014b278bd3f3f883235082e6e1c6d9f3b7",
+        "dataBlob": "1bf3d64b79cd1443a5fd462672e47767ea9aead1"
+      },
+      {
+        "name": "KN115",
+        "literalCharacters": 18940,
+        "sourceBlob": "369b46263e252f7a37f26c183c48b05309c477e7",
+        "dataBlob": "793c5f06b047c058ff9eec0d12993697f57dfc46"
+      },
+      {
+        "name": "EVIDENCE113",
+        "literalCharacters": 22148,
+        "sourceBlob": "d358a7d055b0f8d68ea949ab0bc9ffe503d2d1bd",
+        "dataBlob": "b00aef2c315a8daebf02d61299996c0236867cdf"
+      }
+    ],
+    "controls": {
+      "passed": 19,
+      "positive": 2,
+      "negative": 17,
+      "failed": 0,
+      "names": [
+        "exact reconstruction and escaped braces",
+        "formatted dataset is equivalent",
+        "changed dataset value",
+        "changed source value",
+        "changed key order",
+        "noncompact literal",
+        "missing dataset",
+        "missing source",
+        "missing declaration",
+        "duplicate declaration",
+        "duplicate dataset key",
+        "escaped duplicate nested key",
+        "duplicate literal key",
+        "malformed JSON",
+        "non-object root",
+        "trailing input",
+        "missing terminator",
+        "nonfinite number",
+        "ambiguous comment declaration"
+      ]
+    }
+  },
+  "treeComparison": {
+    "baselineBlobs": 623,
+    "checkerCommitBlobs": 625,
+    "baselinePathsChanged": 0,
+    "baselinePathsRemoved": 0,
+    "addedPaths": [
+      "docs/audit/PREMATCH_KIRA_CONSOLIDATION.md",
+      "docs/audit/kira/check_projection.cjs"
+    ],
+    "bothTreesNontruncated": true,
+    "protectedFoundation": "All original Git blob identities unchanged. Not a new invocation of verify_foundation.py.",
+    "runtimeChanged": false,
+    "releaseGatesChanged": false
+  },
+  "reportReconciliation": {
+    "finding": "KIRA-028",
+    "status": "STATIC_CONFIRMED_HISTORICAL_QUEUE_NOT_CURRENT_GAP_LIST",
+    "matrixBlob": "aec6c4ef49a7866989b0b60dd27052b145d9e750",
+    "queueBlob": "d8b45601e8fabfbb92c470e7dffa82a3660cb0de",
+    "claimsBlob": "073c9864ea3b1e2b36cabdf42dd239095210d19e",
+    "matrixRecords": 2288,
+    "queueRecords": 2288,
+    "queueUniqueKeys": 2288,
+    "missingKeys": 0,
+    "levelOrSourceMismatch": 0,
+    "oldAttachedClaimIds": 17,
+    "currentClaims": 279,
+    "currentE3": 262,
+    "reviewedCells": 261,
+    "baselineE0": 786,
+    "baselineE0WithScopedE3": 155,
+    "remainingWithoutBaselineOrE3": 631,
+    "byField": {
+      "resource": [
+        122,
+        38,
+        84
+      ],
+      "crowdControl": [
+        90,
+        27,
+        63
+      ],
+      "mobility": [
+        83,
+        27,
+        56
+      ],
+      "durability": [
+        89,
+        26,
+        63
+      ],
+      "counter": [
+        40,
+        2,
+        38
+      ],
+      "synergy": [
+        65,
+        6,
+        59
+      ],
+      "powerCurve": [
+        94,
+        11,
+        83
+      ],
+      "economy": [
+        143,
+        11,
+        132
+      ],
+      "macro": [
+        60,
+        7,
+        53
+      ]
+    },
+    "byFieldColumns": [
+      "baselineE0",
+      "E0WithScopedE3",
+      "remaining"
+    ],
+    "note": "155 baseline E0 cells now have scoped reviews; they may still warrant additional evidence. Do not promote E0 baseline or remove queue records; label historical snapshot and generate current scoped report in scratch using existing QA."
+  },
+  "existingBatchGEvidence": {
+    "run": 47981330415,
+    "job": 147191076586,
+    "testedCommit": "1e70b8b3987ff75a93f56480d4f406a31b94c6e5",
+    "artifactId": 16133310889,
+    "artifactSha256": "971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6",
+    "source": "Previous KIRA scoped tree comparison and existing CI logs, not fresh run",
+    "rosterChecks": 4717,
+    "depthChecks": 2750,
+    "desktopFileOrigin": "11/11",
+    "editorial": "24/24",
+    "holdout": "15/18",
+    "diagnostics": "0/8"
+  },
+  "next": [
+    "Run committed Node CLI --self-test and full read-only invocation in an authorized checkout; record exact output, exit codes and foundation SHA-256 gate; include a protected file mutation control in isolated scratch checkout only.",
+    "Reuse existing QA report generator in scratch; reconcile current report identity and consumers without overwriting historical evidence.",
+    "PM-02 measured presentation-only baseline after PM-00 evidence reconciliation."
+  ],
+  "constraints": [
+    "No production data or source edits, no pin updates, no source rights or canonical authority transfer, no release gate change, no main merge, no new empirical claim."
+  ]
+}
