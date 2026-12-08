@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "baseline_commit": "1e70b8b3987ff75a93f56480d4f406a31b94c6e5",
+  "patch": "7.3g",
+  "mode": "ranked",
+  "status": "AUDIT_ONLY_SYNTHETIC",
+  "vectors": [
+    {
+      "id": "S03",
+      "kind": "parity",
+      "input": {
+        "shields": [
+          {
+            "name": "universal",
+            "kind": "all",
+            "amount": 30,
+            "duration": 1000
+          },
+          {
+            "name": "physical",
+            "kind": "physical",
+            "amount": 30,
+            "duration": 1000
+          }
+        ],
+        "hit": {
+          "at": 500,
+          "kind": "physical",
+          "amount": 20
+        }
+      },
+      "expected": {
+        "hp": 200,
+        "pools": {
+          "universal": 30,
+          "physical": 10
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "kind": "parity",
+      "input": {
+        "shields": [
+          {
+            "name": "late",
+            "kind": "physical",
+            "amount": 30,
+            "duration": 1500
+          },
+          {
+            "name": "early",
+            "kind": "physical",
+            "amount": 30,
+            "duration": 1000
+          }
+        ],
+        "hit": {
+          "at": 500,
+          "kind": "physical",
+          "amount": 20
+        }
+      },
+      "expected": {
+        "hp": 200,
+        "pools": {
+          "late": 30,
+          "early": 10
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "kind": "expected_difference",
+      "input": {
+        "shields": [
+          {
+            "name": "z-first",
+            "kind": "physical",
+            "amount": 30,
+            "duration": 1000
+          },
+          {
+            "name": "a-second",
+            "kind": "physical",
+            "amount": 30,
+            "duration": 1000
+          }
+        ],
+        "hit": {
+          "at": 500,
+          "kind": "physical",
+          "amount": 20
+        }
+      },
+      "expected": {
+        "lab": {
+          "hp": 200,
+          "pools": {
+            "z-first": 10,
+            "a-second": 30
+          }
+        },
+        "yi": {
+          "hp": 200,
+          "pools": {
+            "z-first": 30,
+            "a-second": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "T03",
+      "kind": "diagnostic",
+      "input": {
+        "at": 1000,
+        "shield": 30,
+        "incoming": 40,
+        "windup": 1
+      },
+      "expected": {
+        "lab_order": [
+          "shield-expire",
+          "incoming",
+          "attack-dispatch"
+        ],
+        "yi_order": [
+          "incoming",
+          "damage"
+        ],
+        "lab_hp": 160,
+        "yi_hp": 160,
+        "yi_absorbed": 0
+      },
+      "note": "Lab actual scheduler/defense and native attack dispatch with callback probe, Yi real scheduled periodic incoming then AA impact; not full combat equivalence"
+    },
+    {
+      "id": "T04",
+      "kind": "expected_difference",
+      "input": {
+        "at": 1000,
+        "shield": 30,
+        "incoming": 40,
+        "windup": 1
+      },
+      "expected": {
+        "lab_order": [
+          "shield-expire",
+          "incoming",
+          "attack-dispatch"
+        ],
+        "yi_order": [
+          "damage",
+          "incoming"
+        ],
+        "lab_hp": 160,
+        "yi_hp": 160,
+        "yi_absorbed": 0
+      },
+      "note": "Yi explicit incoming command advances pending AA first; Lab incoming scenario is before attack dispatch"
+    },
+    {
+      "id": "E01",
+      "kind": "structural",
+      "input": {
+        "mutation": "inherited"
+      },
+      "expected": {
+        "outcome": "ACCEPT"
+      },
+      "note": "In-memory native Strategist structural validator only; no runtime claim promotion"
+    },
+    {
+      "id": "E02",
+      "kind": "structural",
+      "input": {
+        "mutation": "synthetic_direct_promotion"
+      },
+      "expected": {
+        "outcome": "REJECT"
+      },
+      "note": "In-memory native Strategist structural validator only; no runtime claim promotion"
+    },
+    {
+      "id": "E03",
+      "kind": "structural",
+      "input": {
+        "mutation": "wrong_patch"
+      },
+      "expected": {
+        "outcome": "REJECT"
+      },
+      "note": "In-memory native Strategist structural validator only; no runtime claim promotion"
+    },
+    {
+      "id": "E04",
+      "kind": "structural",
+      "input": {
+        "mutation": "e4_missing_protocol"
+      },
+      "expected": {
+        "outcome": "REJECT"
+      },
+      "note": "In-memory native Strategist structural validator only; no runtime claim promotion"
+    },
+    {
+      "id": "E05",
+      "kind": "structural",
+      "input": {
+        "mutation": "rank_weight"
+      },
+      "expected": {
+        "outcome": "REJECT"
+      },
+      "note": "In-memory native Strategist structural validator only; no runtime claim promotion"
+    },
+    {
+      "id": "E06",
+      "kind": "structural",
+      "input": {
+        "mutation": "unreviewed_activation"
+      },
+      "expected": {
+        "outcome": "REJECT"
+      },
+      "note": "In-memory native Strategist structural validator only; no runtime claim promotion"
+    },
+    {
+      "id": "E07",
+      "kind": "diagnostic",
+      "input": {
+        "mutation": "synthetic_complete_metadata"
+      },
+      "expected": {
+        "outcome": "ACCEPT"
+      },
+      "note": "Validator accepts syntactically complete synthetic review metadata; no truth or admission authority established"
+    },
+    {
+      "id": "E08",
+      "kind": "structural",
+      "input": {
+        "mutation": "reviewed_actual"
+      },
+      "expected": {
+        "outcome": "ACCEPT"
+      },
+      "note": "In-memory native Strategist structural validator only; no runtime claim promotion"
+    },
+    {
+      "id": "E09",
+      "kind": "structural",
+      "input": {
+        "mutation": "raw_core_claim"
+      },
+      "expected": {
+        "outcome": "REJECT"
+      },
+      "note": "In-memory native Strategist structural validator only; no runtime claim promotion"
+    }
+  ]
+}
