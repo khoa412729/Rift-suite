@@ -1,7 +1,7 @@
 """D3 Slice 03: targeted direct call sites and actual native branch coverage.
 No product changes or release changes. Exact baseline/candidate output comparisons.
 """
-import json,os,sys,tempfile
+import json,os,sys,tempfile,subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from verify_candidate import ROOT,BASE,CANDIDATE,CHANGES,EXPECTED,tree,git,need,sha,run
