@@ -31,7 +31,9 @@ def source_graph():
 def child(code,location,*args):
     # Trace real Python-side opens and block Internet sockets. This does not instrument Node or OS subprocesses.
     wrapper=Path(__file__).with_name("trace_child.py")
-    result=subprocess.check_output([sys.executable,str(wrapper),str(ROOT),code,*map(str,args)],cwd=location,text=True,stderr=subprocess.STDOUT)
+    proc=subprocess.run([sys.executable,str(wrapper),str(ROOT),code,*map(str,args)],cwd=location,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    if proc.returncode: print(proc.stdout,flush=True);raise RuntimeError("native child failed: "+code)
+    result=proc.stdout
     data=json.loads(result.split("R08_TRACE ",1)[1])
     return data
 def build_package():
@@ -84,7 +86,8 @@ def ci():
         # Actual simple inline GitHub path filters; patterns here use only literal paths and ** suffix.
         workflows[m]={}
         for event in ("push","pull_request"):
-            section=s.split("\n  "+event+":\n",1)[1].split("\n  ",1)[0] if False else re.search(r"(?m)^  "+event+r":\n((?:^    .*\n)+)",s)[1]
+            section=s.split("\n  "+event+":\n",1)[1]
+            section="\n".join(section.splitlines()[:2])
             line=re.search(r"paths: \[([^\]]+)\]",section)[1]
             patterns=re.findall(r"'([^']+)'",line)
             assert all("*" not in x or x.endswith("/**") for x in patterns)
@@ -93,9 +96,9 @@ def ci():
     paths=["laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json","laboratory/dev/combat_stats.js","core/knowledge/research.json","strategy/v1c/src/core_engine.js","yi-lab/yilab/combat.py","migration/read_checkpoint.py","migration/strategy-checkpoints.json","docs/audit/round07/contract.json"]
     for path in paths:
         cases.append({"path":path,**{ev:[m for m in MODULES if any(path.startswith(x[:-2]) if x.endswith("/**") else path==x for x in workflows[m][ev])] for ev in ("push","pull_request")}})
-    r=cases[0];assert set(r["push"])=={"core","laboratory","yi-lab"} and r["pull_request"]==["laboratory"]
+    r=cases[0];assert set(r["push"])=={"core","laboratory","yi-lab"} and set(r["pull_request"])=={"laboratory"},(r,workflows)
     emit("ci_trigger_inventory",workflows=workflows,cases=cases,findings=[{"id":"FA-11","status":"OPEN","detail":"Core and Yi Lab consume pinned Laboratory originals but PR paths omit laboratory/core/**; push to main triggers them. Proposed PR path symmetry; not changed."}])
 def main():
-    source_graph();ci();build_package()
-    OUT.write_text(json.dumps({"schema":1,"tested_commit":os.environ.get("GITHUB_SHA"),"rows":rows},indent=2)+"\n")
+    try:source_graph();ci();build_package()
+    finally:OUT.write_text(json.dumps({"schema":1,"tested_commit":os.environ.get("GITHUB_SHA"),"rows":rows},indent=2)+"\n")
 if __name__=="__main__":main()
