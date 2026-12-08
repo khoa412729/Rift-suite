@@ -1,0 +1,174 @@
+[
+  {
+    "id": 147162884285,
+    "run_id": 47972825434,
+    "workflow_name": "Yi Lab inventory tests",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/khoa412729/Yi-Lab/actions/runs/47972825434",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOWBZy6c8AAAAiQ5dovQ",
+    "head_sha": "7ed4cdd405311a71cb6c6f75abd2e6b7e69b43ed",
+    "url": "https://api.github.com/repos/khoa412729/Yi-Lab/actions/jobs/147162884285",
+    "html_url": "https://github.com/khoa412729/Yi-Lab/actions/runs/47972825434/job/147162884285",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T02:41:11Z",
+    "started_at": "2026-12-08T02:41:13Z",
+    "completed_at": "2026-12-08T02:41:21Z",
+    "name": "test",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-08T02:41:13Z",
+        "completed_at": "2026-12-08T02:41:14Z"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-08T02:41:14Z",
+        "completed_at": "2026-12-08T02:41:16Z"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-08T02:41:16Z",
+        "completed_at": "2026-12-08T02:41:16Z"
+      },
+      {
+        "name": "Run python -m unittest discover -s tests -v",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-08T02:41:16Z",
+        "completed_at": "2026-12-08T02:41:17Z"
+      },
+      {
+        "name": "Run python -m yilab summary",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-08T02:41:17Z",
+        "completed_at": "2026-12-08T02:41:17Z"
+      },
+      {
+        "name": "Run python -m yilab.quality --allow-blocked",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-08T02:41:17Z",
+        "completed_at": "2026-12-08T02:41:17Z"
+      },
+      {
+        "name": "Run python -m yilab.client_evidence quality/client_observations.json --attachments quality",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-08T02:41:17Z",
+        "completed_at": "2026-12-08T02:41:18Z"
+      },
+      {
+        "name": "Run python -m yilab.client_review quality/client_observations.json quality/client_reviews.json --attachments quality",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-08T02:41:18Z",
+        "completed_at": "2026-12-08T02:41:18Z"
+      },
+      {
+        "name": "Run python -m yilab.scenario examples/core_combo.json > /tmp/yi-scenario.json",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-08T02:41:18Z",
+        "completed_at": "2026-12-08T02:41:18Z"
+      },
+      {
+        "name": "Run python -m yilab.calibration quality/calibration_plans.json",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-08T02:41:18Z",
+        "completed_at": "2026-12-08T02:41:18Z"
+      },
+      {
+        "name": "Run python -m yilab.acceptance",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-08T02:41:18Z",
+        "completed_at": "2026-12-08T02:41:18Z"
+      },
+      {
+        "name": "Run python -m yilab.champion_research",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-08T02:41:18Z",
+        "completed_at": "2026-12-08T02:41:18Z"
+      },
+      {
+        "name": "Run python -m yilab.scenario examples/multi_ally.json > /tmp/yi-multi-ally.json",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-08T02:41:18Z",
+        "completed_at": "2026-12-08T02:41:18Z"
+      },
+      {
+        "name": "Run python -m yilab.champion_mapping",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-08T02:41:18Z",
+        "completed_at": "2026-12-08T02:41:18Z"
+      },
+      {
+        "name": "Run python -m yilab.mechanism_fixtures",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-08T02:41:18Z",
+        "completed_at": "2026-12-08T02:41:18Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 29,
+        "started_at": "2026-12-08T02:41:18Z",
+        "completed_at": "2026-12-08T02:41:18Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 30,
+        "started_at": "2026-12-08T02:41:18Z",
+        "completed_at": "2026-12-08T02:41:19Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 31,
+        "started_at": "2026-12-08T02:41:19Z",
+        "completed_at": "2026-12-08T02:41:19Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/khoa412729/Yi-Lab/check-runs/147162884285",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "runner_id": 1000000188,
+    "runner_name": "GitHub Actions 1000000188",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  }
+]

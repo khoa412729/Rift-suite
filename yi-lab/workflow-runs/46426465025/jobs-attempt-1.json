@@ -1,0 +1,94 @@
+[
+  {
+    "id": 141874597242,
+    "run_id": 46426465025,
+    "workflow_name": "Yi Lab inventory tests",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/khoa412729/Yi-Lab/actions/runs/46426465025",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOWBZy6c8AAAAhCGKNeg",
+    "head_sha": "77363884803053394393ac6b9f60447d0c0721d4",
+    "url": "https://api.github.com/repos/khoa412729/Yi-Lab/actions/jobs/141874597242",
+    "html_url": "https://github.com/khoa412729/Yi-Lab/actions/runs/46426465025/job/141874597242",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-30T13:14:56Z",
+    "started_at": "2026-11-30T13:14:58Z",
+    "completed_at": "2026-11-30T13:15:12Z",
+    "name": "test",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-11-30T13:14:59Z",
+        "completed_at": "2026-11-30T13:15:01Z"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-11-30T13:15:02Z",
+        "completed_at": "2026-11-30T13:15:06Z"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-11-30T13:15:06Z",
+        "completed_at": "2026-11-30T13:15:06Z"
+      },
+      {
+        "name": "Run python -m unittest discover -s tests -v",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 4,
+        "started_at": "2026-11-30T13:15:06Z",
+        "completed_at": "2026-11-30T13:15:09Z"
+      },
+      {
+        "name": "Run python -m yilab summary",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 5,
+        "started_at": "2026-11-30T13:15:09Z",
+        "completed_at": "2026-11-30T13:15:09Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 9,
+        "started_at": "2026-11-30T13:15:09Z",
+        "completed_at": "2026-11-30T13:15:09Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-11-30T13:15:09Z",
+        "completed_at": "2026-11-30T13:15:09Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-11-30T13:15:09Z",
+        "completed_at": "2026-11-30T13:15:09Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/khoa412729/Yi-Lab/check-runs/141874597242",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "runner_id": 1000000088,
+    "runner_name": "GitHub Actions 1000000088",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  }
+]
