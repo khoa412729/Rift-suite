@@ -96,8 +96,8 @@ def ci():
     paths=["laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json","laboratory/dev/combat_stats.js","core/knowledge/research.json","strategy/v1c/src/core_engine.js","yi-lab/yilab/combat.py","migration/read_checkpoint.py","migration/strategy-checkpoints.json","docs/audit/round07/contract.json"]
     for path in paths:
         cases.append({"path":path,**{ev:[m for m in MODULES if any(path.startswith(x[:-2]) if x.endswith("/**") else path==x for x in workflows[m][ev])] for ev in ("push","pull_request")}})
-    r=cases[0];assert set(r["push"])=={"core","laboratory","yi-lab"} and set(r["pull_request"])=={"laboratory"},(r,workflows)
-    emit("ci_trigger_inventory",workflows=workflows,cases=cases,findings=[{"id":"FA-11","status":"OPEN","detail":"Core and Yi Lab consume pinned Laboratory originals but PR paths omit laboratory/core/**; push to main triggers them. Proposed PR path symmetry; not changed."}])
+    r=cases[0];assert set(r["push"])=={"core","laboratory","yi-lab"} and set(r["pull_request"])<={"core","laboratory","yi-lab"} and "laboratory" in r["pull_request"],(r,workflows)
+    emit("ci_trigger_inventory",workflows=workflows,cases=cases,findings=[{"id":"FA-11","status":"OPEN" if set(r["push"])-set(r["pull_request"]) else "NO_GAP","missing_pr":sorted(set(r["push"])-set(r["pull_request"])),"detail":"Pinned Laboratory input PR trigger asymmetry; proposed symmetry only; no workflow changed."}])
 def main():
     try:source_graph();ci();build_package()
     finally:OUT.write_text(json.dumps({"schema":1,"tested_commit":os.environ.get("GITHUB_SHA"),"rows":rows},indent=2)+"\n")
