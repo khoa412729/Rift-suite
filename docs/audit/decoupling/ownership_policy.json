@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "baseline": "6f613fe2d074fe2b5a9391d58fd5acefa55d5038",
+  "status": "AUDIT_ONLY",
+  "ownership": [
+    {
+      "selector": "schema,targetPatch,sourceVersion,version,revision,patch identifiers",
+      "kind": "IDENTITY",
+      "target": "Core version/manifest; consumer build identity",
+      "action": "retain separate snapshot and runtime identities"
+    },
+    {
+      "selector": "stats.*.{hp,ad,armor,mr,mana,hpRegen,manaRegen,ms}; growth[*]; combat.attackSpeed.*.{base,ratio,bonus,growth}",
+      "kind": "FACTUAL_PARAMETER",
+      "target": "Core after governed transfer",
+      "action": "read pinned R2 in place now; explicit base/growth units; no fill unknowns"
+    },
+    {
+      "selector": "abilities.*.[slot].{name,cd,cost,range,ccDuration,scaling}; champion1045.abilityMeta,attackMeta",
+      "kind": "FACTUAL_PARAMETER",
+      "target": "Core after governed transfer",
+      "action": "stable champion/slot/component identifiers; preserve alternatives and unknowns"
+    },
+    {
+      "selector": "items.*.{gold,stats,category,recipe}; combat.{recipes,components}; rune descriptions and topology",
+      "kind": "FACTUAL_PARAMETER",
+      "target": "Core after governed transfer",
+      "action": "one factual authoring path; eligibility and placement scoped"
+    },
+    {
+      "selector": "combat.{effects,passives,runeEffects,asFormula}; typed damage bases, terms, trigger/condition, cap",
+      "kind": "FORMULA_DEFINITION",
+      "target": "Core for evidence-backed definitions; Lab for executable assumptions",
+      "action": "split per field; preserve unverified legacy policy separately; no auto promotion"
+    },
+    {
+      "selector": "economy1043",
+      "kind": "MIXED",
+      "target": "Core factual gold/timing rules; Lab modeled profiles, assumptions and scenario choices",
+      "action": "do not make predicted income canonical"
+    },
+    {
+      "selector": "mechanisms1044",
+      "kind": "MIXED",
+      "target": "Core sourced definitions; Lab step, approximation and scenario policies",
+      "action": "separate evidence from execution"
+    },
+    {
+      "selector": "champion1045.{adapters,rotation}, champion knowledge .execution/.adapter, coverage",
+      "kind": "CAPABILITY_OR_DERIVED",
+      "target": "Lab for engine support; Core for reviewed factual timing",
+      "action": "generate coverage and consumer implementation status; do not equate support with accuracy"
+    },
+    {
+      "selector": "purchaseAudit1041",
+      "kind": "MIXED",
+      "target": "Core factual price/recipe claims; Lab compatibility and purchase solver audit",
+      "action": "retain corrections and rejection reasons as history"
+    },
+    {
+      "selector": "sources, source references, conflicts, provenance, patch records",
+      "kind": "EVIDENCE_REGISTRY",
+      "target": "Core evidence identity & review; Lab pinned input provenance and local model limitations",
+      "action": "one reviewed source catalog; retain frozen legacy identities"
+    },
+    {
+      "selector": "installPurchase104, install1041, installChampion1045, install1045B, build-time Nimbus override",
+      "kind": "LEGACY_OVERRIDE",
+      "target": "Lab compatibility overlay until separately authorized migration",
+      "action": "ordered materialization; classify factual candidates vs compatibility; no auto deletion"
+    },
+    {
+      "selector": "championStatsAt, attackSpeed10, rank10, evaluateEffect10, resist10b, packet10b, restoreValue10b",
+      "kind": "EXECUTION_LOGIC",
+      "target": "Lab",
+      "action": "one Lab execution path per declared policy; Core definitions/oracles are not a second engine"
+    },
+    {
+      "selector": "combat scheduler, events, resources, inventory, defense, onhit, champion adapters",
+      "kind": "EXECUTION_LOGIC",
+      "target": "Lab",
+      "action": "keep local state, causality and timing; L1 characterization before refactor"
+    },
+    {
+      "selector": "research API, UI, effective stats, experiment result, valuation and build comparison",
+      "kind": "DERIVED_OR_EXECUTION",
+      "target": "Lab",
+      "action": "calculate; attach source/engine/model IDs and policy labels"
+    },
+    {
+      "selector": "Core fields.json, research.json, source registry, rights and reference_reader",
+      "kind": "EVIDENCE_REGISTRY",
+      "target": "Core",
+      "action": "non-executable schema, exact scope, no canonical value/activation"
+    },
+    {
+      "selector": "R2 originals, generated standalone HTML, historical QA fixture, compatibility HTML",
+      "kind": "INTENTIONAL_COPY",
+      "target": "Current pinned location and consumer build/test owner",
+      "action": "keep rights, offline, golden regression and rollback; generated copies not authoring surfaces"
+    }
+  ],
+  "migration": [
+    {
+      "id": "D0",
+      "work": "inventory and characterize",
+      "roadmap": [
+        "C2",
+        "L1"
+      ],
+      "requires": [],
+      "acceptance": "full structured path inventory, explicit unreviewed mappings, observed init changes, protected pins/bytes; no runtime changes"
+    },
+    {
+      "id": "D1",
+      "work": "semantic crosswalk and override provenance",
+      "roadmap": [
+        "C2",
+        "L1"
+      ],
+      "requires": [
+        "D0"
+      ],
+      "acceptance": "stable entity/slot/field IDs; units, null vs absent, variant conditions, scope and ordered provenance for each proposed extracted override; no numerical match treated as evidence"
+    },
+    {
+      "id": "D2",
+      "work": "projection rehearsal",
+      "roadmap": [
+        "C4",
+        "L1"
+      ],
+      "requires": [
+        "D1"
+      ],
+      "acceptance": "R06 original source blob reconstruction, two generated HTML byte parity, exact identities, full Lab candidate QA, rollback and no new raw distribution; test-only until approval"
+    },
+    {
+      "id": "D3",
+      "work": "internal stat/event consolidation",
+      "roadmap": [
+        "L1"
+      ],
+      "requires": [
+        "D1"
+      ],
+      "acceptance": "call graph and characterization including T02 native phase, negative resistances, shield ordering, crit/AS policies; 43 vectors or explicit additional expectations; full six Lab suites, unchanged unrelated behavior"
+    },
+    {
+      "id": "D4",
+      "work": "review factual authority and consumer cutover",
+      "roadmap": [
+        "C4"
+      ],
+      "requires": [
+        "D2",
+        "D3"
+      ],
+      "acceptance": "O1/O5 separately documented; exact source rights, canonical ownership, reviewed consumer activation and governed rollback; existing gates, not a new gate"
+    },
+    {
+      "id": "D5",
+      "work": "remove only proven redundant authoring surfaces",
+      "roadmap": [
+        "C4",
+        "L1"
+      ],
+      "requires": [
+        "D4"
+      ],
+      "acceptance": "no manual duplicate factual paths; snapshots reproducible; keep historic fixture, provenance, original pins and offline runtime; separate approval and regression"
+    }
+  ],
+  "invariants": [
+    "Current R2 originals remain in Laboratory; Core is target not current canonical authority",
+    "No writes to native product or gate files",
+    "No raw data copied or uploaded; audit metadata only",
+    "Unknown/missing never zero; agreement is not client evidence",
+    "No automatic canonical value, runtime activation, pin upgrade or release promotion"
+  ]
+}

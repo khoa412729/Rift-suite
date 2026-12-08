@@ -1,0 +1,43 @@
+name: Knowledge Simulation Decoupling Audit
+on:
+  push:
+    branches: [audit/knowledge-simulation-decoupling]
+    paths: ['docs/audit/decoupling/**', '.github/workflows/audit-decoupling.yml']
+permissions:
+  contents: read
+jobs:
+  ownership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Guard protected baseline
+        run: git diff --exit-code 6f613fe2d074fe2b5a9391d58fd5acefa55d5038 HEAD -- core laboratory strategy yi-lab migration AGENTS.md README.md .github/workflows/suite-core.yml .github/workflows/suite-laboratory.yml .github/workflows/suite-strategy.yml .github/workflows/suite-yi-lab.yml
+      - run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - run: python docs/audit/decoupling/inventory.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: decoupling-metadata-only
+          path: /tmp/decoupling/
+          if-no-files-found: error
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: python docs/audit/harness/run.py /tmp/rift-compatibility-results.json
+      - run: python docs/audit/harness/round04_run.py
