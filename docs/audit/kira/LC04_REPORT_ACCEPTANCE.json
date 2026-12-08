@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "status": "LC04_SCOPED_RUNTIME_REPORT_ACCEPTED",
+  "baseline": "61f4dca16caa202c73925f9608a6fe8a0a3ca0e1",
+  "testedCommit": "36d049d7989e376f63e54e99bfd7664d39816d8c",
+  "workflowRun": 48071436100,
+  "job": 147495013538,
+  "workflowConclusion": "success",
+  "artifact": {
+    "id": 16172852275,
+    "name": "kira-knowledge-report-36d049d7989e376f63e54e99bfd7664d39816d8c",
+    "digest": "sha256:d3524ed1f87d8e63aab0fbb87f2b7436f0627092a07d012ef4f494285783f3be",
+    "expiredAtLookup": false,
+    "retentionDays": 30
+  },
+  "evidenceSource": "Direct GitHub Actions job logs and artifact metadata. Artifact ZIP not downloaded. Existing qa_intelligence.py executed unmodified on copied inputs; original repository files untouched. New current-status view is a report-only overlay, not a new knowledge authoring pipeline.",
+  "report": {
+    "schema": 1,
+    "testedCommit": "36d049d7989e376f63e54e99bfd7664d39816d8c",
+    "baselineCommit": "61f4dca16caa202c73925f9608a6fe8a0a3ca0e1",
+    "artifactSha256": "971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6",
+    "scope": "Runtime-derived coverage report; not complete field verification, source approval or efficacy.",
+    "baselineLevels": {
+      "E1": 1502,
+      "E0": 786
+    },
+    "claims": 279,
+    "E3Claims": 262,
+    "cells": 2288,
+    "scopedReviewedCells": 261,
+    "coverageStatus": {
+      "baseline_only": 1396,
+      "baseline_with_scoped_review": 106,
+      "baseline_gap_no_scoped_review": 631,
+      "baseline_gap_with_scoped_review": 155
+    },
+    "baselineContentDifferences": [],
+    "fields": {
+      "identity": {
+        "baseline_only": 143
+      },
+      "mechanics": {
+        "baseline_with_scoped_review": 28,
+        "baseline_only": 115
+      },
+      "damage": {
+        "baseline_only": 130,
+        "baseline_with_scoped_review": 13
+      },
+      "durability": {
+        "baseline_only": 44,
+        "baseline_gap_with_scoped_review": 26,
+        "baseline_gap_no_scoped_review": 63,
+        "baseline_with_scoped_review": 10
+      },
+      "mobility": {
+        "baseline_gap_no_scoped_review": 56,
+        "baseline_with_scoped_review": 11,
+        "baseline_only": 49,
+        "baseline_gap_with_scoped_review": 27
+      },
+      "crowdControl": {
+        "baseline_gap_no_scoped_review": 63,
+        "baseline_only": 38,
+        "baseline_gap_with_scoped_review": 27,
+        "baseline_with_scoped_review": 15
+      },
+      "powerCurve": {
+        "baseline_gap_no_scoped_review": 83,
+        "baseline_with_scoped_review": 5,
+        "baseline_gap_with_scoped_review": 11,
+        "baseline_only": 44
+      },
+      "economy": {
+        "baseline_gap_no_scoped_review": 132,
+        "baseline_gap_with_scoped_review": 11
+      },
+      "resource": {
+        "baseline_only": 16,
+        "baseline_gap_no_scoped_review": 84,
+        "baseline_with_scoped_review": 5,
+        "baseline_gap_with_scoped_review": 38
+      },
+      "teamfight": {
+        "baseline_only": 134,
+        "baseline_with_scoped_review": 9
+      },
+      "macro": {
+        "baseline_gap_no_scoped_review": 53,
+        "baseline_only": 79,
+        "baseline_with_scoped_review": 4,
+        "baseline_gap_with_scoped_review": 7
+      },
+      "counter": {
+        "baseline_only": 103,
+        "baseline_gap_no_scoped_review": 38,
+        "baseline_gap_with_scoped_review": 2
+      },
+      "synergy": {
+        "baseline_gap_no_scoped_review": 59,
+        "baseline_only": 72,
+        "baseline_with_scoped_review": 6,
+        "baseline_gap_with_scoped_review": 6
+      },
+      "build": {
+        "baseline_only": 143
+      },
+      "failureModes": {
+        "baseline_only": 143
+      },
+      "evidence": {
+        "baseline_only": 143
+      }
+    },
+    "claimMappingExact": true,
+    "csvProjectionExact": true,
+    "queueLevelAndSourceExact": true,
+    "staticReportReferencePaths": [
+      ".github/workflows/kira-knowledge-report.yml",
+      "strategy/manifest.json",
+      "strategy/v1c/docs/WORKFLOW.md",
+      "strategy/v1c/qa_intelligence.py"
+    ],
+    "qa": {
+      "checks": 33,
+      "matrixChecks": 7293,
+      "pairChecks": 40612,
+      "pageErrors": [],
+      "httpRequests": []
+    },
+    "inputSha256": {
+      "claims.json": "e54c79a228a437644e0cd77143ec83363ea2ac1bee2ad9520865f58462287268",
+      "ontology.json": "2be3adacc2ce3668b6828abb6272d26acf3e8f0997eb76b7f82e4760f58771ac",
+      "roster_matrix.json": "2eee0dfdbd744a8024dac3a677d18b8346c5d8ae3af432e4b02365ca502aba9d",
+      "review_queue.csv": "47cb552ec1a5a80611b3789e63f27157aa4ef93b192308b5be8f7ccd0783b9c5"
+    },
+    "outputSha256": {
+      "current_knowledge_status.csv": "672cd2fd6bdf920ffc0f8f53501c0de8ea9d63b99ea730be2188b8c3047bcc43",
+      "current_knowledge_status.json": "2414d8536ed7b4932f55f3dc0816dd7cfbf22c0c415718b9f7f799091854dde9",
+      "intelligence.json": "255d458d821715e350634ff5ef8fa02e295397607ac67f0c3d44fb5dd2d81cc7",
+      "review_queue.csv": "47cb552ec1a5a80611b3789e63f27157aa4ef93b192308b5be8f7ccd0783b9c5",
+      "roster_matrix.csv": "f234860de3f353385df21295ad1ff82358189d59ea3f86c4bda8dba2889da700",
+      "roster_matrix.json": "3ce03d45095bfef648d114316b996d8493d7418012b739ba21427fc322ac607e"
+    }
+  },
+  "findings": [
+    {
+      "id": "KIRA-029",
+      "observation": "Fresh regeneration with current claims changes roster_matrix JSON/CSV but leaves review_queue.csv byte-identical to the tracked historical queue.",
+      "evidence": "summary inputSha256.review_queue.csv equals outputSha256.review_queue.csv; all baseline levels/source parity and current claim mapping passed.",
+      "disposition": "Preserve existing baseline generator and historical queue. Use current_knowledge_status JSON/CSV for scoped research status. Never relabel baseline E0/E1 or assume an E3 claim completes an entire field."
+    }
+  ],
+  "acceptance": {
+    "artifactIdentity": "Exact SHA-256 verified in workflow",
+    "protectedFoundation": "7 fixed hashes passed",
+    "baselineCells": "2288, zero non-claim differences",
+    "claimMapping": "279 IDs each mapped exactly once to matching champion-field",
+    "historicalClaims": "all old attached IDs preserved",
+    "matrixCsv": "all fields equal",
+    "queue": "all keys, baseline levels and sources equal",
+    "derivedStatusCsv": "all 2288 rows equal to JSON records",
+    "runtimeQa": "33 checks; 7293 matrix checks; 40612 pair checks; no page errors or HTTP requests",
+    "repositoryDiff": "No tracked product or source changed; git diff clean after scratch generation",
+    "gateStatus": "Unchanged"
+  },
+  "limitations": [
+    "Browser QA uses existing set_content and localStorage shim, not a fresh physical-device or file-origin test.",
+    "Static report reference path scan is scoped to strategy/core/laboratory/yi-lab/migration/.github; not proof of full consumer absence, dynamic path reachability or external integrations.",
+    "Raw generated report bundle retained as GitHub Actions artifact with 30-day requested retention; durable acceptance summary and hashes committed. No independent ZIP download verification.",
+    "No new source review, empirical validation, canonical R2 authority change or source-rights authorization. No full release acceptance.",
+    "Only existing generator was rerun, not the entire native Strategist regression suite."
+  ],
+  "next": "PM-02 / LC05: measure existing exact artifact in actual desktop Chromium file-origin for Quick/S-draft partial and full drafts; compare automated action counts, elapsed time, scroll, errors, preserve selected decision semantics, save schema 91 and physical-device limitation. Keep PM-00 full closure subject to remaining consumer/reachability review."
+}
