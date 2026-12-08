@@ -1,0 +1,1079 @@
+{
+  "schema": 1,
+  "source": {
+    "run": 48097184358,
+    "job": 147586399964,
+    "commit": "05388bf7ac5f1b74ef6524e7ba7abbbd085e5c93",
+    "artifactSha256": "b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161",
+    "method": "Extract exact JSON trace lines from GitHub Actions job logs; no new execution claimed."
+  },
+  "cases": [
+    {
+      "case": "H02",
+      "trace": [
+        {
+          "side": "B",
+          "weight": 0,
+          "relativeGain": -4,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": -4
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": -4,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "B",
+          "weight": 30,
+          "relativeGain": -2.8000000000000114,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": -2.8
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": -2.8,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": -1.1546319456101628e-14
+        },
+        {
+          "side": "R",
+          "weight": 0,
+          "relativeGain": -4,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": -4
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": -4,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "R",
+          "weight": 30,
+          "relativeGain": -2.8000000000000114,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": -2.8
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": -2.8,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": -1.1546319456101628e-14
+        }
+      ]
+    },
+    {
+      "case": "H04",
+      "trace": [
+        {
+          "side": "B",
+          "weight": 0,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "B",
+          "weight": 30,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "R",
+          "weight": 0,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "R",
+          "weight": 30,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        }
+      ]
+    },
+    {
+      "case": "H05",
+      "trace": [
+        {
+          "side": "B",
+          "weight": 0,
+          "relativeGain": -11.119999999999997,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": -11.119999999999997
+          },
+          "utilityGroupDeltas": {
+            "composition": -4.119999999999999,
+            "counter": -7,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "B",
+          "weight": 30,
+          "relativeGain": -7.784000000000013,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": -7.783999999999997
+          },
+          "utilityGroupDeltas": {
+            "composition": -2.8839999999999995,
+            "counter": -4.8999999999999995,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": -1.5987211554602254e-14
+        },
+        {
+          "side": "R",
+          "weight": 0,
+          "relativeGain": -11.119999999999997,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": -11.119999999999997
+          },
+          "utilityGroupDeltas": {
+            "composition": -4.119999999999999,
+            "counter": -7,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "R",
+          "weight": 30,
+          "relativeGain": -7.784000000000013,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": -7.783999999999997
+          },
+          "utilityGroupDeltas": {
+            "composition": -2.8839999999999995,
+            "counter": -4.8999999999999995,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": -1.5987211554602254e-14
+        }
+      ]
+    },
+    {
+      "case": "D02-0",
+      "trace": [
+        {
+          "side": "B",
+          "weight": 0,
+          "relativeGain": -4,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": -4
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": -4,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "B",
+          "weight": 30,
+          "relativeGain": -2.8000000000000114,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": -2.8
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": -2.8,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": -1.1546319456101628e-14
+        },
+        {
+          "side": "R",
+          "weight": 0,
+          "relativeGain": -4,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": -4
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": -4,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "R",
+          "weight": 30,
+          "relativeGain": -2.8000000000000114,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": -2.8
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": -2.8,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": -1.1546319456101628e-14
+        }
+      ]
+    },
+    {
+      "case": "D02-1",
+      "trace": [
+        {
+          "side": "B",
+          "weight": 0,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "B",
+          "weight": 30,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "R",
+          "weight": 0,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "R",
+          "weight": 30,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        }
+      ]
+    },
+    {
+      "case": "D04-0",
+      "trace": [
+        {
+          "side": "B",
+          "weight": 0,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "B",
+          "weight": 30,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "R",
+          "weight": 0,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "R",
+          "weight": 30,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        }
+      ]
+    },
+    {
+      "case": "D04-1",
+      "trace": [
+        {
+          "side": "B",
+          "weight": 0,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "B",
+          "weight": 30,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "R",
+          "weight": 0,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "R",
+          "weight": 30,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        }
+      ]
+    },
+    {
+      "case": "D04-3",
+      "trace": [
+        {
+          "side": "B",
+          "weight": 0,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "B",
+          "weight": 30,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "R",
+          "weight": 0,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "R",
+          "weight": 30,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        }
+      ]
+    },
+    {
+      "case": "D05-0",
+      "trace": [
+        {
+          "side": "B",
+          "weight": 0,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "B",
+          "weight": 30,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "R",
+          "weight": 0,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "R",
+          "weight": 30,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        }
+      ]
+    },
+    {
+      "case": "D05-1",
+      "trace": [
+        {
+          "side": "B",
+          "weight": 0,
+          "relativeGain": -7,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": -6.999999999999998
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": -7,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": -1.7763568394002505e-15
+        },
+        {
+          "side": "B",
+          "weight": 30,
+          "relativeGain": -4.8999999999999915,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": -4.899999999999999
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": -4.8999999999999995,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 7.105427357601002e-15
+        },
+        {
+          "side": "R",
+          "weight": 0,
+          "relativeGain": -7,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": -6.999999999999998
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": -7,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": -1.7763568394002505e-15
+        },
+        {
+          "side": "R",
+          "weight": 30,
+          "relativeGain": -4.8999999999999915,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": -4.899999999999999
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": -4.8999999999999995,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 7.105427357601002e-15
+        }
+      ]
+    },
+    {
+      "case": "D05-4",
+      "trace": [
+        {
+          "side": "B",
+          "weight": 0,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "B",
+          "weight": 30,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "R",
+          "weight": 0,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        },
+        {
+          "side": "R",
+          "weight": 30,
+          "relativeGain": 0,
+          "partDeltas": {
+            "base": 0,
+            "comfort": 0,
+            "exposure": 0,
+            "flex": 0,
+            "missing": 0,
+            "safety": 0,
+            "utility": 0
+          },
+          "utilityGroupDeltas": {
+            "composition": 0,
+            "counter": 0,
+            "identity": 0,
+            "matchup": 0,
+            "synergy": 0
+          },
+          "metaDelta": 0,
+          "residual": 0
+        }
+      ]
+    }
+  ]
+}

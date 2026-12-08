@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "status": "INTERNAL_CHECKPOINT_NOT_RELEASE",
+  "scope": "Qualification candidate standalone artifact and exact runtime inputs; Q3 presentation-only repair pending native verification, not release acceptance. LC05C manifest remains at a4f65627eea3a15aaf256de515060dc0f9e9b970.",
+  "sourceCommit": "6253749440ae3699ec9b7d75ead482f8627c3e4d",
+  "artifact": "Rift_Strategist_v1c_internal.html",
+  "buildCommand": "python v1c/build.py Rift_Strategist_v1c_internal.html",
+  "historicalManifest": {
+    "path": "manifest.json",
+    "gitBlob": "0081d082ef7d564e422daf603a76bb04f8631424",
+    "policy": "immutable import snapshot; see docs/REPOSITORY_MIGRATION.md"
+  },
+  "files": {
+    "scripts/verify_foundation.py": {
+      "bytes": 1154,
+      "sha256": "c13ac4627848e45af44148689b7d602933a1f2586f789e57e3bb3ff25e38f80a",
+      "gitBlob": "6a55ce900d16af8cfe4de0779573c0745b20b711"
+    },
+    "v1c/build.py": {
+      "bytes": 990,
+      "sha256": "1d6960207227ea4c63fa38b5c3c29e860d2b0c54539896aefd4e68ded7e270e5",
+      "gitBlob": "ba9932b5ccd376c298df83e8b9a6f40a6de329ef"
+    },
+    "v1c/layout.json": {
+      "bytes": 205,
+      "sha256": "8f86537713b1dae4ff59e16d3b9bf93475846d526f8c5543fec4fa85da4a69c9",
+      "gitBlob": "ff431dc5b186876c8cab0496c0aaa928fbf196c5"
+    },
+    "v1c/mechanism_engine.py": {
+      "bytes": 8189,
+      "sha256": "53498447d2f6096d00af25762c9af490931c2fca1cb142d30e20889769df2e07",
+      "gitBlob": "786ef416e982ce508c7bef432a38ddd3079c139e"
+    },
+    "v1c/product_boundary.py": {
+      "bytes": 3507,
+      "sha256": "ceafe0ea9c2eaa1b1e6e228941e5afdd993df6a6fc767638e6ec8d4a85de7bda",
+      "gitBlob": "7b9d34ed87d0f473020881818b23e753e1aa9c0f"
+    },
+    "v1c/product_scope.json": {
+      "bytes": 912,
+      "sha256": "395a4b0543fb993cb1dab54383f0bdcd788957e7fc187f33a0bd9806863e7314",
+      "gitBlob": "920b98f469d02d49e4f70f6cfcd883027d09e8e5"
+    },
+    "v1c/research/claims.json": {
+      "bytes": 363883,
+      "sha256": "e54c79a228a437644e0cd77143ec83363ea2ac1bee2ad9520865f58462287268",
+      "gitBlob": "073c9864ea3b1e2b36cabdf42dd239095210d19e"
+    },
+    "v1c/research/interaction_rules.json": {
+      "bytes": 197352,
+      "sha256": "2c24af0da4bedbb902a5c0bb1d1b9f40103a4859c10b8e498ff6e70922bc24bf",
+      "gitBlob": "c592d62498d680c81cac42e50287518ce1b9f793"
+    },
+    "v1c/research/ontology.json": {
+      "bytes": 2652,
+      "sha256": "2be3adacc2ce3668b6828abb6272d26acf3e8f0997eb76b7f82e4760f58771ac",
+      "gitBlob": "3a5036de320fc318f77d0ea8d6c1ab3c2d2e102d"
+    },
+    "v1c/src/app_build.js": {
+      "bytes": 22534,
+      "sha256": "6e37870a129915379bd86e5771190b5afaefd78653f480f1bee61ddf0c997d9e",
+      "gitBlob": "1afea348eb86fd6f99ca7f29e9c405662e36814a"
+    },
+    "v1c/src/app_context.js": {
+      "bytes": 9013,
+      "sha256": "6573bbfc130844124e19aa077e31941d16f76f5d045387b58ef623c6e8e35638",
+      "gitBlob": "0f4e85d26a7ab4d6e3035d4387e541e592381481"
+    },
+    "v1c/src/app_decision.js": {
+      "bytes": 71722,
+      "sha256": "07151cc077cad524039e4f486ba55a80c285497181850f1bafea410bba40f5d3",
+      "gitBlob": "7f73e05950f2e07dc31c0b885441d2ec35b3a226"
+    },
+    "v1c/src/app_knowledge_legacy.js": {
+      "bytes": 33962,
+      "sha256": "b74d4b17f39ddbcffcd9c57d199fc8164c4ef6176f28f946be8cf24b13fa6ee2",
+      "gitBlob": "369b46263e252f7a37f26c183c48b05309c477e7"
+    },
+    "v1c/src/app_legacy.js": {
+      "bytes": 168943,
+      "sha256": "7f2e2317ab2b284a99ae24e13b6863eb7b405e14b0298a170a0238949d50a8a9",
+      "gitBlob": "7ca804a7305bba58cad6de97aa657b6bceafdc37"
+    },
+    "v1c/src/bootstrap.js": {
+      "bytes": 93,
+      "sha256": "89ffa3221c1d21a91667c16b698fbcdc433eaa80db0b587888ee341754d49227",
+      "gitBlob": "f708aa4b75a7a55ab60e83c9bbb55d6545aebd9c"
+    },
+    "v1c/src/core_data.js": {
+      "bytes": 31090,
+      "sha256": "c52fa2c3ca88bcd9ba10245c1284398e7bb1c35625ba3a9c363796032884e644",
+      "gitBlob": "2ebc1ddbaa0a32ad22a9c6d4c95f1e453b8fdc63"
+    },
+    "v1c/src/core_engine.js": {
+      "bytes": 111918,
+      "sha256": "26e5f27f29a9eed2a0748ecd32eece2c4713fa4e4fcc5190122c2a8c5dc5f188",
+      "gitBlob": "6ea483014b278bd3f3f883235082e6e1c6d9f3b7"
+    },
+    "v1c/src/knowledge.js": {
+      "bytes": 50022,
+      "sha256": "1c5b11da2d10c813c86deb6385c8137540700b9517df14c984efd3436e18acee",
+      "gitBlob": "5fa2abcfed5256c8b37aa01a236240367e57d4ea"
+    },
+    "v1c/src/shell_after.html": {
+      "bytes": 15,
+      "sha256": "91ca64bd798c190d9c3921191eee8a7be68a7648c0b410db84f8e575469d38c1",
+      "gitBlob": "62b274f1c085c6f429e2dd4e9e98e8c7e34dfdf6"
+    },
+    "v1c/src/shell_before.html": {
+      "bytes": 16805,
+      "sha256": "3da6a8a3ac990b92d9b87590b865344b5165f5333c4550e6fab864ed11a39d8a",
+      "gitBlob": "d0292917c60c884d8d5baeefa09f580af91ca789"
+    },
+    "v1c/validate_research.py": {
+      "bytes": 10935,
+      "sha256": "662e224c99079603387a4a8fffaf842393705f46cd234b6491df5efe6e9eabf4",
+      "gitBlob": "659abbe4a738982d656a93d62c5d5d4e1726c74e"
+    },
+    "Rift_Strategist_v1c_internal.html": {
+      "bytes": 1295941,
+      "sha256": "9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0",
+      "gitBlob": "734739f7b663f98284ad04d69544b275322ad104"
+    }
+  }
+}

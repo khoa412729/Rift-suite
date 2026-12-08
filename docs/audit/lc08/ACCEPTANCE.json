@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "status": "SCOPED_DECISION_ATTRIBUTION_COMPLETE_PRODUCT_ACCEPTANCE_BLOCKED",
+  "baseline": "e10d6b4d597704f0448e3d539d6dab0be9779d38",
+  "traceTestedCommit": "fa7d8c0f712fd8091de140374f9c16530f8926d6",
+  "traceRun": 48123626316,
+  "traceJob": 147680618949,
+  "traceConclusion": "success",
+  "traceArtifact": {
+    "id": 16194839409,
+    "sha256": "5f133ccdb74631f790ae5339b3882309c71fe1b35179f24327124b0265f06924",
+    "crc": "PASS 4 entries; downloaded and verified"
+  },
+  "historicalArtifact": {
+    "id": 16184453860,
+    "sha256": "e738f1eb060b3f2ee59d841f266ceab86e4eb3006d31e18d14fd40558ff9a4f5",
+    "crc": "PASS 34 entries; downloaded and verified"
+  },
+  "productSha256": "b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161",
+  "benchmarkReportHashes": {
+    "editorial": "49c17c07a07af55154dac09d49e8e79f5c5e87e8e03975c09b2b4a5bc7ae6082",
+    "holdout": "15fb7109b9069c361df349969065718d2e22c87be38ed3e95841815917682872",
+    "diagnostics": "3fda940b4f3ae7020a9ddc4f1cd4659f5eed76c1ec61e98615d8bc21bbc3f2fd"
+  },
+  "originalBenchmarks": {
+    "editorial": "24/24",
+    "holdout": "15/18",
+    "diagnostics": "0/8"
+  },
+  "historicalTraceObservations": 44,
+  "staticCounterReconciledCases": 11,
+  "localAnalyticalObservations": 80,
+  "localFileOrigin": "BLOCKED",
+  "localAnalyticalScope": "set_content/storage shim, not native/mobile",
+  "reproductionWorkflow": "lc08-trace.yml; supplemental factorial CI not yet observed at acceptance authorship",
+  "rights": {
+    "source": "core/sources/rights_review.json",
+    "ref": "fa7d8c0f712fd8091de140374f9c16530f8926d6",
+    "reviewedAt": "2026-11-30",
+    "scope": "Reconciliation of existing preliminary repo policy only, no new terms retrieval or legal clearance",
+    "reviewCount": 19,
+    "conditional": 4,
+    "restricted": 7,
+    "unresolved": 8,
+    "wildriftfire": "restricted",
+    "inherited": "existing private originals in place only; mixed-source raw duplication and distribution not cleared",
+    "status": "BLOCKED",
+    "next": "Review intended distribution scope and permissions with owner/reviewer; no new ingestion or distribution; record exact permitted source scope"
+  },
+  "decisions": {
+    "LC05": "KEEP",
+    "LC06": "FREEZE",
+    "LC07": "CLOSE_TECHNICAL_REVIEW",
+    "LC08": "ATTRIBUTION_COMPLETE_NO_RUNTIME_ADMISSION"
+  },
+  "blockers": [
+    "Human owner target devices, pool and timing",
+    "Physical iOS/iPadOS Safari and Android",
+    "Independent strategic and empirical validation",
+    "Source rights and governance",
+    "Unresolved original benchmark hypotheses and semantic admission"
+  ],
+  "rollback": "Ordinary revert LC08 commits in reverse order, no force push; preserve all branch and CI evidence",
+  "mainMerged": false,
+  "scoringChanged": false,
+  "releaseGatesChanged": false,
+  "productAcceptance": false,
+  "releaseAuthorized": false
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "status": "LC05B_SCOPED_PRESENTATION_ACCEPTED_FULL_REGRESSION_PENDING",
+  "baselineMain": "61f4dca16caa202c73925f9608a6fe8a0a3ca0e1",
+  "auditHead": "c8caf8669f17767886fbebab73cf455aed41e06e",
+  "testedCommit": "f3231f70c2873a8dd91292073a6da9d8216f8013",
+  "runId": 48075293601,
+  "jobId": 147508545958,
+  "artifactId": 16172689064,
+  "artifactZipSha256": "856d14f3000139cbfcc46571df28b7fc7ed9e36b81359e0ba29f68487c999d0c",
+  "artifactZipBytes": 13604615,
+  "artifactIntegrity": {
+    "downloaded": true,
+    "zipDigestMatch": true,
+    "crcAll42Entries": "PASS",
+    "htmlDigestMatch": true,
+    "htmlBytes": 1295019,
+    "expiresAt": "2027-01-07T13:56:01Z"
+  },
+  "candidateSha256": "85ac46e0cf6fc978f576e9a0a8b1fad4704c2001d4f9e925ec1412916849f3ed",
+  "baselineSha256": "971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6",
+  "results": {
+    "protectedFoundation": "PASS",
+    "deterministicDoubleBuild": "PASS",
+    "exactPairedStateDecisionRankingBanExport": "36/36",
+    "uiSetupRegression": "65/65",
+    "pairedFileOrigin": "6/6",
+    "mobileQuickBoardY": [
+      1573,
+      372
+    ],
+    "mobileSDraftBoardY": [
+      1674,
+      482
+    ],
+    "duplicateQuickControlButtons": [
+      7,
+      0
+    ],
+    "mobileFullDraftHeightQuick": [
+      2703,
+      2531
+    ],
+    "mobileFullDraftHeightSDraft": [
+      3659,
+      3649
+    ],
+    "mobileBuildHeight": [
+      2724,
+      2724
+    ],
+    "mobilePlanHeight": [
+      3756,
+      3742
+    ],
+    "desktopBuildHeight": [
+      1652,
+      1652
+    ],
+    "desktopPlanHeight": [
+      2254,
+      2254
+    ],
+    "runeSkillBeforeItems": "PASS",
+    "mobileThreatsFirst": "PASS"
+  },
+  "visualReview": "Inspected overview contact sheet from downloaded before/after screenshots: board moved up and desktop Plan columns retained. Not a pixel-level or accessibility certification.",
+  "failedRunsRetained": [
+    48074480621,
+    48075000261
+  ],
+  "scope": "Presentation only, exact CI candidate; one synthetic composition, no physical device or human timing or empirical validation. Candidate HTML not committed; tracked HTML deliberately baseline. No release or integration approval.",
+  "next": "LC-05C full suite using unchanged official test commands with generated HTML substituted in runner checkout only; preserve historical fixture checks separately; dedicated ban/unban, flex, edit, undo, personalization, save/import/export and accessibility comparisons still required. No HTML/manifest sync until acceptance.",
+  "rollback": "Retain main and baseline HTML unchanged; revert candidate commits or QA-only commit via new commit, never force push."
+}

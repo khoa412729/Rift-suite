@@ -52,3 +52,11 @@ Main artifact: `strategy/Rift_Strategist_v1c_internal.html`, Git blob `d2e36eda9
 ## Handoff
 
 Read this plan first, then the current module AGENTS.md and release ledger. Verify live main/branch heads before action. Begin PM-00, then bounded PM-01 and PM-02 planning. This planning commit changes documentation only. No implementation, new CI execution or production release acceptance is claimed by this document.
+
+## Current prematch checkpoint index (LC-08)
+
+LC-05C retained as exact internal candidate; LC-06 structural pilot frozen; LC-07 technical readiness review closed with release blocked. LC-08 bounded decision attribution is recorded under [current evidence index](audit/lc08/EVIDENCE_INDEX.json) and [root cause review](audit/lc08/ROOT_CAUSE_REVIEW.md), including [analytical observations](audit/lc08/FACTORIAL_OBSERVATIONS.json) and [practical acceptance protocol](audit/lc08/PRACTICAL_ACCEPTANCE.md). This index is scoped to the development branch; it does not change the roadmap, authorize ranking changes or activate any runtime. Human/device/rights/independent strategic acceptance remain open; no release or main merge.
+
+## Active execution — PM-QUAL-01 (2026-12-09)
+
+The next objective is practical product qualification, not another broad audit, framework, cleanup campaign or intelligence expansion. Continue from [the single goal checkpoint](audit/product-qualification/GOAL.json). LC-05C engineering acceptance retained; LC-08 final CI [48125021780](https://github.com/khoa412729/Rift-suite/actions/runs/48125021780) observed success, including factorial reproduction. The original acceptance file retains its historical authorship state. See [initial actual UI smoke](audit/product-qualification/BASELINE_SMOKE.json). The new branch is preparation only until evidence-backed repairs occur; no runtime/scoring/gate changes. Existing PM-00–03 evidence is reused, not restarted. Physical/human/rights gates are unchanged. Work through ready tasks in the current authorized turn; no routine request for “continue” at intermediate checkpoints. No claim of background activity.
