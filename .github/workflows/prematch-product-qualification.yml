@@ -1,0 +1,36 @@
+name: Prematch product qualification smoke
+on:
+  push:
+    branches: [dev/prematch-product-qualification]
+    paths:
+      - 'strategy/**'
+      - 'docs/audit/product-qualification/**'
+      - '.github/workflows/prematch-product-qualification.yml'
+permissions:
+  contents: read
+jobs:
+  actual-ui-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install browser
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y chromium-browser || true
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          if [ ! -x /usr/bin/chromium ]; then
+            sudo ln -s "$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" /usr/bin/chromium
+          fi
+      - name: Native file-origin actual UI smoke
+        run: python docs/audit/product-qualification/baseline_smoke.py strategy/Rift_Strategist_v1c_internal.html /tmp/product-smoke.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: product-qualification-smoke
+          path: /tmp/product-smoke.json
+          if-no-files-found: error
