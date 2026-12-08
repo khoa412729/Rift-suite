@@ -1,0 +1,1278 @@
+{
+  "schema": 1,
+  "tested_commit": "a818a673aa4a52131758d9919a6bd343b1a38732",
+  "baseline": "b9508bc26aca9b59e023c905ce95f4c3368d5f29",
+  "round07_evidence_commit": "8979cc4872e8f4705cf99e5cde120d11fb008447",
+  "run_id": 48003676851,
+  "source": "parsed actual GitHub Actions logs",
+  "jobs": [
+    {
+      "id": 147264618503,
+      "name": "evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147264618823,
+      "name": "isolation",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "isolation": [
+    {
+      "group": "static_import_inventory",
+      "python_files": {
+        "core": 32,
+        "laboratory": 32,
+        "migration": 3,
+        "strategy": 40,
+        "yi-lab": 57
+      },
+      "import_declarations": 768,
+      "parse_errors": []
+    },
+    {
+      "group": "ci_trigger_inventory",
+      "workflows": {
+        "core": {
+          "push": [
+            "core/**",
+            "laboratory/core/**",
+            ".github/workflows/suite-core.yml",
+            "migration/migration-result.json"
+          ],
+          "pull_request": [
+            "core/**",
+            ".github/workflows/suite-core.yml",
+            "migration/migration-result.json"
+          ]
+        },
+        "laboratory": {
+          "push": [
+            "laboratory/**",
+            ".github/workflows/suite-laboratory.yml",
+            "migration/migration-result.json"
+          ],
+          "pull_request": [
+            "laboratory/**",
+            ".github/workflows/suite-laboratory.yml",
+            "migration/migration-result.json"
+          ]
+        },
+        "strategy": {
+          "push": [
+            "strategy/**",
+            ".github/workflows/suite-strategy.yml",
+            "migration/migration-result.json",
+            "migration/read_checkpoint.py",
+            "migration/strategy-checkpoints.json"
+          ],
+          "pull_request": [
+            "strategy/**",
+            ".github/workflows/suite-strategy.yml",
+            "migration/migration-result.json",
+            "migration/read_checkpoint.py",
+            "migration/strategy-checkpoints.json"
+          ]
+        },
+        "yi-lab": {
+          "push": [
+            "yi-lab/**",
+            "laboratory/core/**",
+            ".github/workflows/suite-yi-lab.yml",
+            "migration/yi-lab-result.json"
+          ],
+          "pull_request": [
+            "yi-lab/**",
+            "laboratory/core/**",
+            ".github/workflows/suite-yi-lab.yml",
+            "migration/yi-lab-result.json"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "push": [
+            "core",
+            "laboratory",
+            "yi-lab"
+          ],
+          "pull_request": [
+            "laboratory",
+            "yi-lab"
+          ]
+        },
+        {
+          "path": "laboratory/dev/combat_stats.js",
+          "push": [
+            "laboratory"
+          ],
+          "pull_request": [
+            "laboratory"
+          ]
+        },
+        {
+          "path": "core/knowledge/research.json",
+          "push": [
+            "core"
+          ],
+          "pull_request": [
+            "core"
+          ]
+        },
+        {
+          "path": "strategy/v1c/src/core_engine.js",
+          "push": [
+            "strategy"
+          ],
+          "pull_request": [
+            "strategy"
+          ]
+        },
+        {
+          "path": "yi-lab/yilab/combat.py",
+          "push": [
+            "yi-lab"
+          ],
+          "pull_request": [
+            "yi-lab"
+          ]
+        },
+        {
+          "path": "migration/read_checkpoint.py",
+          "push": [
+            "strategy"
+          ],
+          "pull_request": [
+            "strategy"
+          ]
+        },
+        {
+          "path": "migration/strategy-checkpoints.json",
+          "push": [
+            "strategy"
+          ],
+          "pull_request": [
+            "strategy"
+          ]
+        },
+        {
+          "path": "docs/audit/round07/contract.json",
+          "push": [],
+          "pull_request": []
+        }
+      ],
+      "findings": [
+        {
+          "id": "FA-11",
+          "status": "OPEN",
+          "missing_pr": [
+            "core"
+          ],
+          "detail": "Pinned Laboratory input PR trigger asymmetry; proposed symmetry only; no workflow changed."
+        }
+      ]
+    },
+    {
+      "group": "core_package",
+      "result": {
+        "bundle": "PASS",
+        "release": "BLOCKED",
+        "files": 23,
+        "sha256": "7c8a20aff04eff739202cd7eb1ac59754e5bb8514a83607e369504cddae512e5",
+        "raw_r2_members": 0,
+        "members": [
+          "baseline/owner_authorization.json",
+          "baseline/r2_coverage.json",
+          "baseline/r2_deep_audit.json",
+          "baseline/r2_manifest.json",
+          "baseline/r2_structural_audit.json",
+          "bundle-manifest.json",
+          "docs/EVIDENCE_GUIDE.md",
+          "evidence/verification_queue.json",
+          "integration/consumer_contract.json",
+          "integration/snapshot_contract.json",
+          "knowledge/comparison_audit.json",
+          "knowledge/contract.json",
+          "knowledge/field_presence.json",
+          "knowledge/fields.json",
+          "knowledge/quality_audit.json",
+          "knowledge/research.json",
+          "knowledge/research_summary.json",
+          "patches/history_audit.json",
+          "patches/lineage.json",
+          "patches/publications.json",
+          "patches/reported_changes.json",
+          "sources/registry.json",
+          "sources/rights_review.json",
+          "sources/use_policy.json"
+        ]
+      },
+      "python_reads": [
+        "core/baseline/owner_authorization.json",
+        "core/baseline/r2_coverage.json",
+        "core/baseline/r2_deep_audit.json",
+        "core/baseline/r2_manifest.json",
+        "core/baseline/r2_structural_audit.json",
+        "core/docs/EVIDENCE_GUIDE.md",
+        "core/evidence/verification_queue.json",
+        "core/integration/consumer_contract.json",
+        "core/integration/snapshot_contract.json",
+        "core/knowledge/comparison_audit.json",
+        "core/knowledge/contract.json",
+        "core/knowledge/field_presence.json",
+        "core/knowledge/fields.json",
+        "core/knowledge/quality_audit.json",
+        "core/knowledge/research.json",
+        "core/knowledge/research_summary.json",
+        "core/patches/history_audit.json",
+        "core/patches/lineage.json",
+        "core/patches/publications.json",
+        "core/patches/reported_changes.json",
+        "core/sources/registry.json",
+        "core/sources/rights_review.json",
+        "core/sources/use_policy.json",
+        "core/tools/__pycache__/build_reference.cpython-313.pyc",
+        "core/tools/__pycache__/r2_local_reader.cpython-313.pyc",
+        "core/tools/__pycache__/reference_reader.cpython-313.pyc",
+        "core/tools/build_reference.py",
+        "core/tools/r2_local_reader.py",
+        "core/tools/reference_reader.py",
+        "laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+        "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json"
+      ],
+      "python_writes": [
+        "core/tools/__pycache__/build_reference.cpython-313.pyc.140039424285488",
+        "core/tools/__pycache__/r2_local_reader.cpython-313.pyc.140039424289520",
+        "core/tools/__pycache__/reference_reader.cpython-313.pyc.140039424289520"
+      ],
+      "subprocess_executables": []
+    },
+    {
+      "group": "lab_candidate_packaging_only",
+      "result": {
+        "members": 198,
+        "member_names": [
+          ".gitattributes",
+          ".github/workflows/quality.yml",
+          ".gitignore",
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "MANIFEST.json",
+          "README.md",
+          "Rift_Laboratory_v10_4_6_R21_Inherited_R2_QA.json",
+          "Rift_Laboratory_v10_4_6_R21_Item_Rune_Audit.json",
+          "Rift_Laboratory_v10_4_6_R21_QA.json",
+          "Rift_Laboratory_v10_4_7_1.html",
+          "Rift_Laboratory_v1_1_Completion_QA.md",
+          "Rift_Laboratory_v1_1_Consolidation_QA.md",
+          "Rift_Laboratory_v1_1_Context_Transfer.md",
+          "Rift_Laboratory_v1_1_Finalization_QA.md",
+          "Rift_Laboratory_v1_1_Technical_Debt_Audit.md",
+          "Rift_Laboratory_v1_1_preview.html",
+          "core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+          "core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "dev/build.py",
+          "dev/check_architecture.cjs",
+          "dev/combat_advanced_effects.js",
+          "dev/combat_champion_adapters.js",
+          "dev/combat_damage.js",
+          "dev/combat_defense.js",
+          "dev/combat_effects.js",
+          "dev/combat_events.js",
+          "dev/combat_execution.js",
+          "dev/combat_inventory.js",
+          "dev/combat_onhit.js",
+          "dev/combat_resources.js",
+          "dev/combat_scheduler.js",
+          "dev/combat_stats.js",
+          "dev/engine_part1.js",
+          "dev/engine_part2.js",
+          "dev/engine_part3.js",
+          "dev/legacy_ui.js",
+          "dev/parity_fixture.py",
+          "dev/product.js",
+          "dev/product_experience.js",
+          "dev/prune_runtime.cjs",
+          "dev/qa_1047.py",
+          "dev/qa_completion.py",
+          "dev/qa_consolidation.py",
+          "dev/qa_delivery.py",
+          "dev/qa_dynamic_defense.py",
+          "dev/qa_external.py",
+          "dev/qa_external_intake.py",
+          "dev/qa_finalization.py",
+          "dev/qa_manual_stress.py",
+          "dev/qa_off_parity.py",
+          "dev/qa_quality_gate.py",
+          "dev/qa_r21.py",
+          "dev/qa_r2_on_r21.py",
+          "dev/qa_v11.py",
+          "dev/quality_gate.py",
+          "dev/regression/qa.py",
+          "dev/regression/qa_1046.py",
+          "dev/regression/qa_champion.py",
+          "dev/regression/qa_economy.py",
+          "dev/regression/qa_legacy.py",
+          "dev/regression/qa_mechanism.py",
+          "dev/regression/qa_r3.py",
+          "dev/regression/qa_r4.py",
+          "dev/regression/qa_r5.py",
+          "dev/regression/qa_r6.py",
+          "dev/regression/qa_r7.py",
+          "dev/regression/qa_r8.py",
+          "dev/regression/qa_r9.py",
+          "dev/research_api.js",
+          "dev/run_inherited_v11.py",
+          "dev/run_regression.py",
+          "dev/shell.html",
+          "dev/stress_integration.js",
+          "dev/stress_twitch_trace.js",
+          "dev/stress_yi_trace.js",
+          "dev/workspace.css",
+          "dev/workspace.js",
+          "dev/workspace_compat.js",
+          "docs/migration/README.md",
+          "docs/parallel-remediation-round01.md",
+          "docs/parallel-remediation-round02.md",
+          "docs/parallel-remediation-round03.md",
+          "docs/parallel-remediation-round04.md",
+          "docs/parallel-remediation-round05.md",
+          "docs/parallel-remediation-round06.md",
+          "docs/parallel-remediation-round07.md",
+          "docs/parallel-remediation-round08.md",
+          "docs/targeted-remediation-09.md",
+          "docs/targeted-remediation-10.md",
+          "docs/targeted-remediation-11.md",
+          "docs/v1.1-checkpoint-07a.md",
+          "docs/v1.1-consolidation.md",
+          "qa/QA.json",
+          "qa/dedup_references.json",
+          "qa/defense_off_parity.json",
+          "qa/dynamic_defense.json",
+          "qa/quality/build.log",
+          "qa/quality/completion.log",
+          "qa/quality/consolidation.log",
+          "qa/quality/file_origin.json",
+          "qa/quality/finalization.log",
+          "qa/quality/focused.log",
+          "qa/quality/inherited.log",
+          "qa/quality/manual_stress.log",
+          "qa/quality/policy.log",
+          "qa/quality/rebuild.log",
+          "qa/quality/release_gate.json",
+          "qa/r21_ui_export.json",
+          "qa/regression/R3_static_QA.json",
+          "qa/regression/R3_static_catalog.json",
+          "qa/regression/R4_regression_Action_Catalog.json",
+          "qa/regression/R4_regression_QA.json",
+          "qa/regression/R5_regression_QA.json",
+          "qa/regression/R6_regression_QA.json",
+          "qa/regression/R7_regression_QA.json",
+          "qa/regression/R8_regression_QA.json",
+          "qa/regression/R9_Coverage_Audit.json",
+          "qa/regression/R9_regression_QA.json",
+          "qa/regression/Rift_Champion_Knowledge_v10_4_5_R2.json",
+          "qa/regression/Rift_Champion_Knowledge_v10_4_5_R2_champion_test.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2_champion_test.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2_runtime_test.json",
+          "qa/regression/Rift_Laboratory_v10_4_6_Item_Rune_Audit.json",
+          "qa/regression/Rift_Laboratory_v10_4_6_QA.json",
+          "qa/regression/Rift_Strategist_v10_4_5_R2_QA_results.json",
+          "qa/regression/Rift_Strategist_v10_4_5_R2_champion_regression.json",
+          "qa/regression/Rift_Strategist_v10_4_5_R2_economy_regression.json",
+          "qa/regression/Rift_Strategist_v10_4_5_R2_legacy_regression.json",
+          "qa/regression/Rift_Strategist_v10_4_5_R2_mechanism_regression.json",
+          "qa/regression/qa.log",
+          "qa/regression/qa.status",
+          "qa/regression/qa_1046.log",
+          "qa/regression/qa_1046.status",
+          "qa/regression/qa_champion.log",
+          "qa/regression/qa_champion.status",
+          "qa/regression/qa_economy.log",
+          "qa/regression/qa_economy.status",
+          "qa/regression/qa_legacy.log",
+          "qa/regression/qa_legacy.status",
+          "qa/regression/qa_mechanism.log",
+          "qa/regression/qa_mechanism.status",
+          "qa/regression/qa_r3.log",
+          "qa/regression/qa_r3.status",
+          "qa/regression/qa_r4.log",
+          "qa/regression/qa_r4.status",
+          "qa/regression/qa_r5.log",
+          "qa/regression/qa_r5.status",
+          "qa/regression/qa_r6.log",
+          "qa/regression/qa_r6.status",
+          "qa/regression/qa_r7.log",
+          "qa/regression/qa_r7.status",
+          "qa/regression/qa_r8.log",
+          "qa/regression/qa_r8.status",
+          "qa/regression/qa_r9.log",
+          "qa/regression/qa_r9.status",
+          "qa/regression/status.json",
+          "qa/ui_export.json",
+          "qa/ui_export_sample.json",
+          "qa/v11/architecture.json",
+          "qa/v11/build_desktop.png",
+          "qa/v11/builds_390.png",
+          "qa/v11/combat_390.png",
+          "qa/v11/completion.json",
+          "qa/v11/consolidation.json",
+          "qa/v11/diagnostics_390.png",
+          "qa/v11/economy_390.png",
+          "qa/v11/economy_desktop.png",
+          "qa/v11/export_sample.json",
+          "qa/v11/finalization.json",
+          "qa/v11/finalization_keyboard.png",
+          "qa/v11/focused.json",
+          "qa/v11/inherited/qa_1047.log",
+          "qa/v11/inherited/qa_dynamic_defense.log",
+          "qa/v11/inherited/qa_off_parity.log",
+          "qa/v11/inherited/qa_r21.log",
+          "qa/v11/inherited/qa_r2_on_r21.log",
+          "qa/v11/inherited/run_regression.log",
+          "qa/v11/inherited/status.json",
+          "qa/v11/knowledge_390.png",
+          "qa/v11/manual_aa_390.png",
+          "qa/v11/manual_aa_desktop.png",
+          "qa/v11/manual_stress.json",
+          "qa/v11/pruned_css.json",
+          "qa/v11/pruned_symbols.json",
+          "qa/v11/result_desktop.png",
+          "qa/v11/rune_page_desktop.png",
+          "qa/v11/settings_desktop.png",
+          "quality/coverage.json",
+          "quality/debt.json",
+          "quality/pins.json",
+          "quality/regression.json",
+          "quality/requirements.json",
+          "quality/sources.json",
+          "source/Rift_Laboratory_v10_4_6_R21.html",
+          "source/Rift_Laboratory_v10_4_7_Item_Rune_Audit.json",
+          "source/rune_layout_7_3g.json"
+        ],
+        "manifest_status": "BLOCKED",
+        "raw_r2_copies": [
+          "core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+          "core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "qa/regression/Rift_Champion_Knowledge_v10_4_5_R2.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2_champion_test.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2_runtime_test.json"
+        ],
+        "compat_excluded": true,
+        "primary_sha256": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+        "compat_sha256": "8fe4b0ff420420880f2c697de47f11a019b381ebc4fdba5333e6f987611197b9",
+        "architecture": [
+          {
+            "name": "engine_part1.js",
+            "sha256": "7f2eff844be3e9b4abb2e7bcaa8d335dcbf4a55609fe6500c6194cb5af0821f7",
+            "byteStart": 0,
+            "byteEndExclusive": 31091,
+            "topLevelStatements": 25
+          },
+          {
+            "name": "engine_part2.js",
+            "sha256": "14185f67c30fc500086153b51dfc0a3d1267c84cde3a58789b3986dfbf90c0d4",
+            "byteStart": 31092,
+            "byteEndExclusive": 256246,
+            "topLevelStatements": 47
+          },
+          {
+            "name": "combat_events.js",
+            "sha256": "f72cda875a214f6d52d4c28fa3c210dcad0d6136d7d83c54135bd5aa8b66bc24",
+            "byteStart": 256247,
+            "byteEndExclusive": 278756,
+            "topLevelStatements": 3
+          },
+          {
+            "name": "combat_inventory.js",
+            "sha256": "bd612d185609847af3e9402e78a6f89d0283e924496fbc5fa4549c695730a402",
+            "byteStart": 278757,
+            "byteEndExclusive": 283197,
+            "topLevelStatements": 7
+          },
+          {
+            "name": "combat_defense.js",
+            "sha256": "516e65b3cec2c1de2bf0647a57eb8abd1c7949669f54c5afd4dc71b69c7f01ff",
+            "byteStart": 283198,
+            "byteEndExclusive": 300071,
+            "topLevelStatements": 6
+          },
+          {
+            "name": "combat_stats.js",
+            "sha256": "3371d556c10a89628ff781df5b63865e69a27519295fc77cde9b2258bcbc424d",
+            "byteStart": 300072,
+            "byteEndExclusive": 310547,
+            "topLevelStatements": 23
+          },
+          {
+            "name": "combat_damage.js",
+            "sha256": "7dafdc93548692b673ca05cf086de2654160c2db7ccde7338bb659c40c262f06",
+            "byteStart": 310548,
+            "byteEndExclusive": 311878,
+            "topLevelStatements": 2
+          },
+          {
+            "name": "combat_scheduler.js",
+            "sha256": "a453c4abf3660502354e82bdd42313f20c2fd3443f558974761a3cfe984c1aea",
+            "byteStart": 311879,
+            "byteEndExclusive": 315581,
+            "topLevelStatements": 3
+          },
+          {
+            "name": "combat_effects.js",
+            "sha256": "cbb3c6c91c71925647949e7759b6554ed054746ef678c26c4ec08e0ae16dc693",
+            "byteStart": 315582,
+            "byteEndExclusive": 321197,
+            "topLevelStatements": 1
+          },
+          {
+            "name": "combat_advanced_effects.js",
+            "sha256": "2595628d582e2cda298eda42a866e4559635f139c02fe2ba6d8100d2b98bcb2f",
+            "byteStart": 321198,
+            "byteEndExclusive": 326111,
+            "topLevelStatements": 1
+          },
+          {
+            "name": "combat_onhit.js",
+            "sha256": "bac0cde02dec610e1bbdcac7642d45b207193f0d692013b7893b3f69aba3d5a5",
+            "byteStart": 326112,
+            "byteEndExclusive": 329085,
+            "topLevelStatements": 1
+          },
+          {
+            "name": "combat_resources.js",
+            "sha256": "f39e56092e7abb3ec8dba57eccd07dde2cc3c9b5f1179532043f9f5a6a77834c",
+            "byteStart": 329086,
+            "byteEndExclusive": 340733,
+            "topLevelStatements": 10
+          },
+          {
+            "name": "combat_champion_adapters.js",
+            "sha256": "957ceef90f052afe2265c2f07d0d834dbc229bb09b4d3357bcfdf9b33d97d3f3",
+            "byteStart": 340734,
+            "byteEndExclusive": 358388,
+            "topLevelStatements": 50
+          },
+          {
+            "name": "combat_execution.js",
+            "sha256": "b4249b160d1d357016d576c1ee182f8330bfa3d7253b0d9f0d977d6c9045fdaa",
+            "byteStart": 358389,
+            "byteEndExclusive": 388608,
+            "topLevelStatements": 3
+          },
+          {
+            "name": "engine_part3.js",
+            "sha256": "48f1de5f0a0ba2b0671afce6dc5e4a85652d655b01a2ab764815d3b5d53fa216",
+            "byteStart": 388609,
+            "byteEndExclusive": 928730,
+            "topLevelStatements": 563
+          },
+          {
+            "name": "legacy_ui.js",
+            "sha256": "9f8707c58c1cb691d7cb1a006797955672de06b39fcf634c9f78b84249d9919d",
+            "byteStart": 928731,
+            "byteEndExclusive": 931603,
+            "topLevelStatements": 6
+          }
+        ]
+      },
+      "python_reads": [
+        "laboratory/.gitattributes",
+        "laboratory/.github/workflows/quality.yml",
+        "laboratory/.gitignore",
+        "laboratory/AGENTS.md",
+        "laboratory/CHANGELOG.md",
+        "laboratory/MANIFEST.json",
+        "laboratory/README.md",
+        "laboratory/Rift_Laboratory_v10_4_6_R21_Inherited_R2_QA.json",
+        "laboratory/Rift_Laboratory_v10_4_6_R21_Item_Rune_Audit.json",
+        "laboratory/Rift_Laboratory_v10_4_6_R21_QA.json",
+        "laboratory/Rift_Laboratory_v10_4_7_1.html",
+        "laboratory/Rift_Laboratory_v1_1_Completion_QA.md",
+        "laboratory/Rift_Laboratory_v1_1_Consolidation_QA.md",
+        "laboratory/Rift_Laboratory_v1_1_Context_Transfer.md",
+        "laboratory/Rift_Laboratory_v1_1_Finalization_QA.md",
+        "laboratory/Rift_Laboratory_v1_1_Technical_Debt_Audit.md",
+        "laboratory/Rift_Laboratory_v1_1_preview.html",
+        "laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+        "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+        "laboratory/dev/__pycache__/quality_gate.cpython-313.pyc",
+        "laboratory/dev/build.py",
+        "laboratory/dev/check_architecture.cjs",
+        "laboratory/dev/combat_advanced_effects.js",
+        "laboratory/dev/combat_champion_adapters.js",
+        "laboratory/dev/combat_damage.js",
+        "laboratory/dev/combat_defense.js",
+        "laboratory/dev/combat_effects.js",
+        "laboratory/dev/combat_events.js",
+        "laboratory/dev/combat_execution.js",
+        "laboratory/dev/combat_inventory.js",
+        "laboratory/dev/combat_onhit.js",
+        "laboratory/dev/combat_resources.js",
+        "laboratory/dev/combat_scheduler.js",
+        "laboratory/dev/combat_stats.js",
+        "laboratory/dev/engine_part1.js",
+        "laboratory/dev/engine_part2.js",
+        "laboratory/dev/engine_part3.js",
+        "laboratory/dev/legacy_ui.js",
+        "laboratory/dev/parity_fixture.py",
+        "laboratory/dev/product.js",
+        "laboratory/dev/product_experience.js",
+        "laboratory/dev/prune_runtime.cjs",
+        "laboratory/dev/qa_1047.py",
+        "laboratory/dev/qa_completion.py",
+        "laboratory/dev/qa_consolidation.py",
+        "laboratory/dev/qa_delivery.py",
+        "laboratory/dev/qa_dynamic_defense.py",
+        "laboratory/dev/qa_external.py",
+        "laboratory/dev/qa_external_intake.py",
+        "laboratory/dev/qa_finalization.py",
+        "laboratory/dev/qa_manual_stress.py",
+        "laboratory/dev/qa_off_parity.py",
+        "laboratory/dev/qa_quality_gate.py",
+        "laboratory/dev/qa_r21.py",
+        "laboratory/dev/qa_r2_on_r21.py",
+        "laboratory/dev/qa_v11.py",
+        "laboratory/dev/quality_gate.py",
+        "laboratory/dev/regression/qa.py",
+        "laboratory/dev/regression/qa_1046.py",
+        "laboratory/dev/regression/qa_champion.py",
+        "laboratory/dev/regression/qa_economy.py",
+        "laboratory/dev/regression/qa_legacy.py",
+        "laboratory/dev/regression/qa_mechanism.py",
+        "laboratory/dev/regression/qa_r3.py",
+        "laboratory/dev/regression/qa_r4.py",
+        "laboratory/dev/regression/qa_r5.py",
+        "laboratory/dev/regression/qa_r6.py",
+        "laboratory/dev/regression/qa_r7.py",
+        "laboratory/dev/regression/qa_r8.py",
+        "laboratory/dev/regression/qa_r9.py",
+        "laboratory/dev/research_api.js",
+        "laboratory/dev/run_inherited_v11.py",
+        "laboratory/dev/run_regression.py",
+        "laboratory/dev/shell.html",
+        "laboratory/dev/stress_integration.js",
+        "laboratory/dev/stress_twitch_trace.js",
+        "laboratory/dev/stress_yi_trace.js",
+        "laboratory/dev/workspace.css",
+        "laboratory/dev/workspace.js",
+        "laboratory/dev/workspace_compat.js",
+        "laboratory/docs/migration/README.md",
+        "laboratory/docs/parallel-remediation-round01.md",
+        "laboratory/docs/parallel-remediation-round02.md",
+        "laboratory/docs/parallel-remediation-round03.md",
+        "laboratory/docs/parallel-remediation-round04.md",
+        "laboratory/docs/parallel-remediation-round05.md",
+        "laboratory/docs/parallel-remediation-round06.md",
+        "laboratory/docs/parallel-remediation-round07.md",
+        "laboratory/docs/parallel-remediation-round08.md",
+        "laboratory/docs/targeted-remediation-09.md",
+        "laboratory/docs/targeted-remediation-10.md",
+        "laboratory/docs/targeted-remediation-11.md",
+        "laboratory/docs/v1.1-checkpoint-07a.md",
+        "laboratory/docs/v1.1-consolidation.md",
+        "laboratory/qa/QA.json",
+        "laboratory/qa/dedup_references.json",
+        "laboratory/qa/defense_off_parity.json",
+        "laboratory/qa/dynamic_defense.json",
+        "laboratory/qa/quality/build.log",
+        "laboratory/qa/quality/completion.log",
+        "laboratory/qa/quality/consolidation.log",
+        "laboratory/qa/quality/file_origin.json",
+        "laboratory/qa/quality/finalization.log",
+        "laboratory/qa/quality/focused.log",
+        "laboratory/qa/quality/inherited.log",
+        "laboratory/qa/quality/manual_stress.log",
+        "laboratory/qa/quality/policy.log",
+        "laboratory/qa/quality/rebuild.log",
+        "laboratory/qa/quality/release_gate.json",
+        "laboratory/qa/r21_ui_export.json",
+        "laboratory/qa/regression/R3_static_QA.json",
+        "laboratory/qa/regression/R3_static_catalog.json",
+        "laboratory/qa/regression/R4_regression_Action_Catalog.json",
+        "laboratory/qa/regression/R4_regression_QA.json",
+        "laboratory/qa/regression/R5_regression_QA.json",
+        "laboratory/qa/regression/R6_regression_QA.json",
+        "laboratory/qa/regression/R7_regression_QA.json",
+        "laboratory/qa/regression/R8_regression_QA.json",
+        "laboratory/qa/regression/R9_Coverage_Audit.json",
+        "laboratory/qa/regression/R9_regression_QA.json",
+        "laboratory/qa/regression/Rift_Champion_Knowledge_v10_4_5_R2.json",
+        "laboratory/qa/regression/Rift_Champion_Knowledge_v10_4_5_R2_champion_test.json",
+        "laboratory/qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+        "laboratory/qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2_champion_test.json",
+        "laboratory/qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2_runtime_test.json",
+        "laboratory/qa/regression/Rift_Laboratory_v10_4_6_Item_Rune_Audit.json",
+        "laboratory/qa/regression/Rift_Laboratory_v10_4_6_QA.json",
+        "laboratory/qa/regression/Rift_Strategist_v10_4_5_R2_QA_results.json",
+        "laboratory/qa/regression/Rift_Strategist_v10_4_5_R2_champion_regression.json",
+        "laboratory/qa/regression/Rift_Strategist_v10_4_5_R2_economy_regression.json",
+        "laboratory/qa/regression/Rift_Strategist_v10_4_5_R2_legacy_regression.json",
+        "laboratory/qa/regression/Rift_Strategist_v10_4_5_R2_mechanism_regression.json",
+        "laboratory/qa/regression/qa.log",
+        "laboratory/qa/regression/qa.status",
+        "laboratory/qa/regression/qa_1046.log",
+        "laboratory/qa/regression/qa_1046.status",
+        "laboratory/qa/regression/qa_champion.log",
+        "laboratory/qa/regression/qa_champion.status",
+        "laboratory/qa/regression/qa_economy.log",
+        "laboratory/qa/regression/qa_economy.status",
+        "laboratory/qa/regression/qa_legacy.log",
+        "laboratory/qa/regression/qa_legacy.status",
+        "laboratory/qa/regression/qa_mechanism.log",
+        "laboratory/qa/regression/qa_mechanism.status",
+        "laboratory/qa/regression/qa_r3.log",
+        "laboratory/qa/regression/qa_r3.status",
+        "laboratory/qa/regression/qa_r4.log",
+        "laboratory/qa/regression/qa_r4.status",
+        "laboratory/qa/regression/qa_r5.log",
+        "laboratory/qa/regression/qa_r5.status",
+        "laboratory/qa/regression/qa_r6.log",
+        "laboratory/qa/regression/qa_r6.status",
+        "laboratory/qa/regression/qa_r7.log",
+        "laboratory/qa/regression/qa_r7.status",
+        "laboratory/qa/regression/qa_r8.log",
+        "laboratory/qa/regression/qa_r8.status",
+        "laboratory/qa/regression/qa_r9.log",
+        "laboratory/qa/regression/qa_r9.status",
+        "laboratory/qa/regression/status.json",
+        "laboratory/qa/ui_export.json",
+        "laboratory/qa/ui_export_sample.json",
+        "laboratory/qa/v11/architecture.json",
+        "laboratory/qa/v11/build_desktop.png",
+        "laboratory/qa/v11/builds_390.png",
+        "laboratory/qa/v11/combat_390.png",
+        "laboratory/qa/v11/completion.json",
+        "laboratory/qa/v11/consolidation.json",
+        "laboratory/qa/v11/diagnostics_390.png",
+        "laboratory/qa/v11/economy_390.png",
+        "laboratory/qa/v11/economy_desktop.png",
+        "laboratory/qa/v11/export_sample.json",
+        "laboratory/qa/v11/finalization.json",
+        "laboratory/qa/v11/finalization_keyboard.png",
+        "laboratory/qa/v11/focused.json",
+        "laboratory/qa/v11/inherited/qa_1047.log",
+        "laboratory/qa/v11/inherited/qa_dynamic_defense.log",
+        "laboratory/qa/v11/inherited/qa_off_parity.log",
+        "laboratory/qa/v11/inherited/qa_r21.log",
+        "laboratory/qa/v11/inherited/qa_r2_on_r21.log",
+        "laboratory/qa/v11/inherited/run_regression.log",
+        "laboratory/qa/v11/inherited/status.json",
+        "laboratory/qa/v11/knowledge_390.png",
+        "laboratory/qa/v11/legacy_compat.html",
+        "laboratory/qa/v11/manual_aa_390.png",
+        "laboratory/qa/v11/manual_aa_desktop.png",
+        "laboratory/qa/v11/manual_stress.json",
+        "laboratory/qa/v11/pruned_css.json",
+        "laboratory/qa/v11/pruned_symbols.json",
+        "laboratory/qa/v11/result_desktop.png",
+        "laboratory/qa/v11/rune_page_desktop.png",
+        "laboratory/qa/v11/settings_desktop.png",
+        "laboratory/quality/coverage.json",
+        "laboratory/quality/debt.json",
+        "laboratory/quality/pins.json",
+        "laboratory/quality/regression.json",
+        "laboratory/quality/requirements.json",
+        "laboratory/quality/sources.json",
+        "laboratory/source/Rift_Laboratory_v10_4_6_R21.html",
+        "laboratory/source/Rift_Laboratory_v10_4_7_Item_Rune_Audit.json",
+        "laboratory/source/rune_layout_7_3g.json"
+      ],
+      "python_writes": [
+        "laboratory/MANIFEST.json",
+        "laboratory/Rift_Laboratory_v1_1_preview.html",
+        "laboratory/dev/__pycache__/quality_gate.cpython-313.pyc.140394384232432",
+        "laboratory/qa/v11/legacy_compat.html"
+      ],
+      "subprocess_executables": [
+        "node",
+        "npm"
+      ]
+    },
+    {
+      "group": "strategy_build",
+      "result": {
+        "sha256": "971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6",
+        "repeat_equal": true,
+        "script_blocks": 3,
+        "modules": 9,
+        "tracked_equal": true
+      },
+      "python_reads": [
+        "strategy/Rift_Strategist_v1c_internal.html",
+        "strategy/v1c/__pycache__/mechanism_engine.cpython-313.pyc",
+        "strategy/v1c/__pycache__/product_boundary.cpython-313.pyc",
+        "strategy/v1c/__pycache__/validate_research.cpython-313.pyc",
+        "strategy/v1c/build.py",
+        "strategy/v1c/layout.json",
+        "strategy/v1c/mechanism_engine.py",
+        "strategy/v1c/product_boundary.py",
+        "strategy/v1c/product_scope.json",
+        "strategy/v1c/research/claims.json",
+        "strategy/v1c/research/interaction_rules.json",
+        "strategy/v1c/research/ontology.json",
+        "strategy/v1c/src/app_build.js",
+        "strategy/v1c/src/app_context.js",
+        "strategy/v1c/src/app_decision.js",
+        "strategy/v1c/src/app_knowledge_legacy.js",
+        "strategy/v1c/src/app_legacy.js",
+        "strategy/v1c/src/bootstrap.js",
+        "strategy/v1c/src/core_data.js",
+        "strategy/v1c/src/core_engine.js",
+        "strategy/v1c/src/knowledge.js",
+        "strategy/v1c/src/shell_after.html",
+        "strategy/v1c/src/shell_before.html",
+        "strategy/v1c/validate_research.py"
+      ],
+      "python_writes": [
+        "strategy/v1c/__pycache__/mechanism_engine.cpython-313.pyc.140040714042896",
+        "strategy/v1c/__pycache__/product_boundary.cpython-313.pyc.140040713015712",
+        "strategy/v1c/__pycache__/validate_research.cpython-313.pyc.140040714036560"
+      ],
+      "subprocess_executables": []
+    },
+    {
+      "group": "yi_runtime",
+      "result": {
+        "repeat_equal": true,
+        "client_verified": false,
+        "result_sha256": "1f89be9cc66ff12b3720324fa88c015b71841e89dc571ec2bc8f92d5ff5190f1",
+        "inherited_hp": 2450,
+        "catalog_source_pins": [
+          {
+            "repository": "khoa412729/Rift-suite",
+            "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+            "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee"
+          },
+          {
+            "repository": "khoa412729/Rift-suite",
+            "path": "laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+            "blob": "d598bc6e42be09d8cea9180dc71e65e4395b72d9"
+          }
+        ]
+      },
+      "python_reads": [
+        "yi-lab/data/catalog.json",
+        "yi-lab/data/yi_stats.json",
+        "yi-lab/examples/core_combo.json",
+        "yi-lab/yilab/__init__.py",
+        "yi-lab/yilab/__pycache__/__init__.cpython-313.pyc",
+        "yi-lab/yilab/__pycache__/client_evidence.cpython-313.pyc",
+        "yi-lab/yilab/__pycache__/combat.cpython-313.pyc",
+        "yi-lab/yilab/__pycache__/mechanics.cpython-313.pyc",
+        "yi-lab/yilab/__pycache__/profile.cpython-313.pyc",
+        "yi-lab/yilab/__pycache__/scenario.cpython-313.pyc",
+        "yi-lab/yilab/__pycache__/stats.cpython-313.pyc",
+        "yi-lab/yilab/__pycache__/timing.cpython-313.pyc",
+        "yi-lab/yilab/client_evidence.py",
+        "yi-lab/yilab/combat.py",
+        "yi-lab/yilab/mechanics.py",
+        "yi-lab/yilab/profile.py",
+        "yi-lab/yilab/scenario.py",
+        "yi-lab/yilab/stats.py",
+        "yi-lab/yilab/timing.py"
+      ],
+      "python_writes": [
+        "yi-lab/yilab/__pycache__/__init__.cpython-313.pyc.140288489397040",
+        "yi-lab/yilab/__pycache__/client_evidence.cpython-313.pyc.140288488100688",
+        "yi-lab/yilab/__pycache__/combat.cpython-313.pyc.140288487082672",
+        "yi-lab/yilab/__pycache__/mechanics.cpython-313.pyc.140288488110480",
+        "yi-lab/yilab/__pycache__/profile.cpython-313.pyc.140288488102128",
+        "yi-lab/yilab/__pycache__/scenario.cpython-313.pyc.140288489397184",
+        "yi-lab/yilab/__pycache__/stats.cpython-313.pyc.140288487697200",
+        "yi-lab/yilab/__pycache__/timing.cpython-313.pyc.140288487083440"
+      ],
+      "subprocess_executables": []
+    },
+    {
+      "group": "strategy_qa_archive",
+      "result": {
+        "verified": 24
+      },
+      "python_reads": [
+        "migration/__pycache__/read_checkpoint.cpython-313.pyc",
+        "migration/read_checkpoint.py",
+        "migration/strategy-checkpoints.json"
+      ],
+      "python_writes": [
+        "migration/__pycache__/read_checkpoint.cpython-313.pyc.140583454874416"
+      ],
+      "subprocess_executables": [
+        "git"
+      ]
+    },
+    {
+      "group": "offline_file_origin",
+      "module": "laboratory",
+      "sha256": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+      "outcome": {
+        "ok": true,
+        "core": "R2",
+        "patch": "7.3g"
+      },
+      "http_requests": [],
+      "page_errors": [],
+      "isolated_files": 1,
+      "browser": "143.0.7499.4"
+    },
+    {
+      "group": "offline_file_origin",
+      "module": "strategy",
+      "sha256": "971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6",
+      "outcome": {
+        "ok": true,
+        "save_version": 91
+      },
+      "http_requests": [],
+      "page_errors": [],
+      "isolated_files": 1,
+      "browser": "143.0.7499.4"
+    }
+  ],
+  "evidence_pipeline": {
+    "counts": {
+      "PASS": 24
+    },
+    "cases": [
+      {
+        "id": "P01",
+        "status": "PASS",
+        "details": {
+          "observations": 0,
+          "reviews": 0,
+          "comparisons": 0,
+          "measurement_groups": 11,
+          "minimum_repetitions": 3,
+          "core_protocols": 2
+        }
+      },
+      {
+        "id": "P02",
+        "status": "PASS",
+        "details": {
+          "actual": 3
+        }
+      },
+      {
+        "id": "P03",
+        "status": "PASS",
+        "details": {
+          "actual": 1
+        }
+      },
+      {
+        "id": "P04",
+        "status": "PASS",
+        "details": {
+          "actual": "within_tolerance"
+        }
+      },
+      {
+        "id": "P05",
+        "status": "PASS",
+        "details": {
+          "rejected": "only declared client recordings accepted"
+        }
+      },
+      {
+        "id": "P06",
+        "status": "PASS",
+        "details": {
+          "rejected": "unit mismatch"
+        }
+      },
+      {
+        "id": "P07",
+        "status": "PASS",
+        "details": {
+          "rejected": "attachment missing/outside root"
+        }
+      },
+      {
+        "id": "P08",
+        "status": "PASS",
+        "details": {
+          "rejected": "attachment digest mismatch"
+        }
+      },
+      {
+        "id": "P09",
+        "status": "PASS",
+        "details": {
+          "rejected": "duplicate repetition"
+        }
+      },
+      {
+        "id": "P10",
+        "status": "PASS",
+        "details": {
+          "rejected": "attachment reused; independent repetitions require distinct recordings"
+        }
+      },
+      {
+        "id": "P11",
+        "status": "PASS",
+        "details": {
+          "rejected": "independent reviewer required"
+        }
+      },
+      {
+        "id": "P12",
+        "status": "PASS",
+        "details": {
+          "rejected": "review does not match observation"
+        }
+      },
+      {
+        "id": "P13",
+        "status": "PASS",
+        "details": {
+          "rejected": "accepted review needs all attestations"
+        }
+      },
+      {
+        "id": "P14",
+        "status": "PASS",
+        "details": {
+          "rejected": "review predates recording"
+        }
+      },
+      {
+        "id": "P15",
+        "status": "PASS",
+        "details": {
+          "rejected": "comparison requires complete reviewed group"
+        }
+      },
+      {
+        "id": "P16",
+        "status": "PASS",
+        "details": {
+          "rejected": "scenario hash mismatch"
+        }
+      },
+      {
+        "id": "P17",
+        "status": "PASS",
+        "details": {
+          "rejected": "group binding mismatch"
+        }
+      },
+      {
+        "id": "P18",
+        "status": "PASS",
+        "details": {
+          "rejected": "unsupported metric for measurement"
+        }
+      },
+      {
+        "id": "P19",
+        "status": "PASS",
+        "details": {
+          "rejected": "tolerance rationale required"
+        }
+      },
+      {
+        "id": "P20",
+        "status": "PASS",
+        "details": {
+          "rejected": "engine commit not selected baseline"
+        }
+      },
+      {
+        "id": "P21",
+        "status": "PASS",
+        "details": {
+          "rejected": "setup mismatch"
+        }
+      },
+      {
+        "id": "P22",
+        "status": "PASS",
+        "details": {
+          "rejected": "approved plan digest mismatch"
+        }
+      },
+      {
+        "id": "P23",
+        "status": "PASS",
+        "details": {
+          "actual": "mismatch"
+        }
+      },
+      {
+        "id": "P24",
+        "status": "PASS",
+        "details": {
+          "actual": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    ]
+  },
+  "regression_log_extracts": [
+    "2026-12-08T06:37:05.8132644Z Ran 338 tests in 1.660s",
+    "2026-12-08T06:37:05.8835066Z   \"decision\": \"BLOCKED\","
+  ],
+  "previous_attempts": [
+    {
+      "run_id": 48003213672,
+      "issue": "isolation CI-trigger assertion failed; evidence job passed",
+      "status": "failure"
+    },
+    {
+      "run_id": 48003475032,
+      "issue": "path parser diagnostic showed Yi PR already includes laboratory/core/**; stale assumed expectation",
+      "status": "failure"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FA-11",
+      "priority": "P1 proposed",
+      "status": "OPEN",
+      "title": "Core PR dependency trigger gap",
+      "evidence": [
+        {
+          "id": "FA-11",
+          "status": "OPEN",
+          "missing_pr": [
+            "core"
+          ],
+          "detail": "Pinned Laboratory input PR trigger asymmetry; proposed symmetry only; no workflow changed."
+        }
+      ],
+      "action": "Propose adding laboratory/core/** to Core pull_request paths; verify parity with push path and test path matrix. Do not edit workflows in Round 08."
+    },
+    {
+      "id": "FA-12",
+      "priority": "P0 distribution boundary / P1 internal packaging design proposed",
+      "status": "OPEN",
+      "title": "Candidate package broader than standalone runtime",
+      "evidence": {
+        "members": 198,
+        "raw_r2_copies": [
+          "core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+          "core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "qa/regression/Rift_Champion_Knowledge_v10_4_5_R2.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2_champion_test.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2_runtime_test.json"
+        ],
+        "compat_excluded": true
+      },
+      "action": "Design internal QA bundle vs minimal runtime-only distribution manifest. Keep original fixtures, prohibit public redistribution absent rights clearance. Do not modify package/release gates."
+    },
+    {
+      "id": "FA-13",
+      "priority": "P1 proposed",
+      "status": "OPEN",
+      "title": "Calibration identity and independent review binding",
+      "evidence": [
+        "P20",
+        "P21",
+        "P22",
+        "P24"
+      ],
+      "action": "Require independently authorized plan hash, exact tested source commit, setup identity, immutable reviewed observation ledger, authenticated collector/reviewer separation, predeclared tolerance. Test-only proof; actual review and client recording remain missing."
+    }
+  ],
+  "dependency_graph": {
+    "schema": 1,
+    "baseline": "b9508bc26aca9b59e023c905ce95f4c3368d5f29",
+    "observed_edges": [
+      {
+        "from": "core:read_originals",
+        "to": "laboratory/core",
+        "kind": "read-in-place",
+        "evidence": [
+          "laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+          "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json"
+        ]
+      },
+      {
+        "from": "laboratory:build",
+        "to": "laboratory/dev",
+        "kind": "assembly",
+        "evidence": [
+          "engine_part1.js",
+          "engine_part2.js",
+          "combat_events.js",
+          "combat_inventory.js",
+          "combat_defense.js",
+          "combat_stats.js",
+          "combat_damage.js",
+          "combat_scheduler.js",
+          "combat_effects.js",
+          "combat_advanced_effects.js",
+          "combat_onhit.js",
+          "combat_resources.js",
+          "combat_champion_adapters.js",
+          "combat_execution.js",
+          "engine_part3.js",
+          "legacy_ui.js"
+        ]
+      },
+      {
+        "from": "laboratory:build",
+        "to": "node/typescript",
+        "kind": "build-tool",
+        "evidence": [
+          "node",
+          "npm"
+        ]
+      },
+      {
+        "from": "strategy:build",
+        "to": "strategy/v1c/research",
+        "kind": "local authoring",
+        "evidence": [
+          "strategy/v1c/research/claims.json",
+          "strategy/v1c/research/interaction_rules.json",
+          "strategy/v1c/research/ontology.json"
+        ]
+      },
+      {
+        "from": "strategy:regression",
+        "to": "Suite archive",
+        "kind": "historical Git fixture",
+        "verified": 24
+      },
+      {
+        "from": "yi-lab:scenario/inherited_stat",
+        "to": "yi-lab/data",
+        "kind": "local derived input",
+        "evidence": [
+          "yi-lab/data/catalog.json",
+          "yi-lab/data/yi_stats.json"
+        ]
+      },
+      {
+        "from": "yi-lab:catalog/CI",
+        "to": "laboratory/core",
+        "kind": "declared pinned upstream provenance, CI check; not observed scenario read",
+        "evidence": [
+          {
+            "repository": "khoa412729/Rift-suite",
+            "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+            "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee"
+          },
+          {
+            "repository": "khoa412729/Rift-suite",
+            "path": "laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+            "blob": "d598bc6e42be09d8cea9180dc71e65e4395b72d9"
+          }
+        ]
+      }
+    ],
+    "scope": "Observed selected Python file opens, actual JS assembly membership, static import declarations and native file-origin smoke. No exhaustive transitive import resolution, Node instrumentation, or OS sandbox."
+  },
+  "client_verified": 0,
+  "canonical_activation": false,
+  "release_certified": false,
+  "main_unchanged": true
+}

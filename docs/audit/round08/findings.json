@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "findings": [
+    {
+      "id": "FA-11",
+      "priority": "P1 proposed",
+      "status": "OPEN",
+      "title": "Core PR dependency trigger gap",
+      "evidence": [
+        {
+          "id": "FA-11",
+          "status": "OPEN",
+          "missing_pr": [
+            "core"
+          ],
+          "detail": "Pinned Laboratory input PR trigger asymmetry; proposed symmetry only; no workflow changed."
+        }
+      ],
+      "action": "Propose adding laboratory/core/** to Core pull_request paths; verify parity with push path and test path matrix. Do not edit workflows in Round 08."
+    },
+    {
+      "id": "FA-12",
+      "priority": "P0 distribution boundary / P1 internal packaging design proposed",
+      "status": "OPEN",
+      "title": "Candidate package broader than standalone runtime",
+      "evidence": {
+        "members": 198,
+        "raw_r2_copies": [
+          "core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+          "core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "qa/regression/Rift_Champion_Knowledge_v10_4_5_R2.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2_champion_test.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2_runtime_test.json"
+        ],
+        "compat_excluded": true
+      },
+      "action": "Design internal QA bundle vs minimal runtime-only distribution manifest. Keep original fixtures, prohibit public redistribution absent rights clearance. Do not modify package/release gates."
+    },
+    {
+      "id": "FA-13",
+      "priority": "P1 proposed",
+      "status": "OPEN",
+      "title": "Calibration identity and independent review binding",
+      "evidence": [
+        "P20",
+        "P21",
+        "P22",
+        "P24"
+      ],
+      "action": "Require independently authorized plan hash, exact tested source commit, setup identity, immutable reviewed observation ledger, authenticated collector/reviewer separation, predeclared tolerance. Test-only proof; actual review and client recording remain missing."
+    }
+  ]
+}
