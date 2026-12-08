@@ -1,0 +1,31 @@
+name: LC-07 readiness
+on:
+  push:
+    branches: [dev/prematch-lc07-acceptance]
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Evidence and identity
+        run: |
+          python3 docs/audit/lc07/qa.py > lc07-report.json
+          cat lc07-report.json
+      - name: Research schema and deterministic product build
+        working-directory: strategy
+        run: |
+          set -euo pipefail
+          python3 v1c/validate_research.py
+          python3 v1c/qa_schema.py
+          python3 v1c/build.py /tmp/lc07.html
+          cmp /tmp/lc07.html Rift_Strategist_v1c_internal.html
+          sha256sum /tmp/lc07.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lc07-readiness
+          path: lc07-report.json
