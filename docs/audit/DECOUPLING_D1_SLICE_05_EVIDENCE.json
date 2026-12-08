@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "baseline": "6f613fe2d074fe2b5a9391d58fd5acefa55d5038",
+  "prior_checkpoint": "3594be741d907f5137b99d00ec53973e6be583a1",
+  "tested_commit": "2d515f9b6bfda7eb22e3dcf367f10ac4e793be1e",
+  "run_id": 48037476295,
+  "jobs": [
+    {
+      "id": 147377839676,
+      "name": "characterize",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147377840389,
+      "name": "compatibility",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "summary": {
+    "tested_commit": "2d515f9b6bfda7eb22e3dcf367f10ac4e793be1e",
+    "protected_blobs": 622,
+    "pins": 6,
+    "early_access": [
+      {
+        "file": "Rift_Laboratory_v1_1_preview.html",
+        "source_owner_counts": {
+          "PROFILE101_INITIALIZER": 112
+        },
+        "property_relation_counts": {
+          "DIFFERENT": 112
+        },
+        "profile_roster": 143,
+        "profile_changes": []
+      },
+      {
+        "file": "qa/v11/legacy_compat.html",
+        "source_owner_counts": {
+          "PROFILE101_INITIALIZER": 112
+        },
+        "property_relation_counts": {
+          "DIFFERENT": 112
+        },
+        "profile_roster": 143,
+        "profile_changes": []
+      }
+    ],
+    "fields": 242,
+    "field_dispositions": {
+      "CONTEXT_RETAIN_NO_EXTRACTION": 15,
+      "D0_CANDIDATE_RETAIN": 31,
+      "UNRESOLVED_RETAIN_NO_EXTRACTION": 185,
+      "FORMULA_VARIANT_CANDIDATE_RETAIN": 8,
+      "CONDITIONAL_STAT_CANDIDATE_RETAIN": 3
+    },
+    "claims": 458,
+    "override_transitions": 2264,
+    "extraction_approved": 0,
+    "d1_disposition": "BOUNDED_REVIEW_REGISTER_COMPLETE_EXTRACTION_NOT_ACCEPTED",
+    "d2_scope": "BYTE_IDENTICAL_R06_PROJECTION_REHEARSAL_ONLY_REQUIRES_SEPARATE_REGRESSION",
+    "direct_final_r2": "BLOCKED",
+    "activation_allowed": false,
+    "release": "BLOCKED"
+  },
+  "decision_commit": "339931389e6a28ea9893eb001e4e55ceb699760a",
+  "limitations": [
+    "112 observed accesses per artifact all traced to PROFILE101; property differences are not counts of distinct fields or demonstrated output differences.",
+    "Final cached tiers and recomputation match for all 143 roster members; this is not a full bypass test and later cache mutations and dynamic dispatch remain relevant.",
+    "Register completeness does not establish semantic equivalence, source rights, or independent extraction acceptance. All overrides retained. No D2 execution, native full QA or rollback in this slice."
+  ],
+  "activation_allowed": false,
+  "release": "BLOCKED"
+}
