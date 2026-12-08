@@ -7,3 +7,5 @@
 - No automatic fallback to old repositories. Report missing or mismatched sources. Source decommissioning remains separately gated by migration/acceptance.json and owner approval. For the former Yi-Lab repository, resolve original history through `legacy/original/yi-lab/main`; active work belongs under `yi-lab/`.
 
 - `yi-lab/` owns specialized Master Yi simulation and evidence. Resolve its R2 pins locally under `laboratory/core/` in Suite, without network fallback. Keep Yi Lab's own QA, client evidence and model boundaries independent.
+
+- Active development priorities: read [Prematch-first plan](docs/ACTIVE_DEVELOPMENT_PLAN.md) before selecting work. Preserve historical Foundation/Decoupling evidence and existing gates. Strategist is the primary product; Core/Laboratory/Yi Lab work is demand-driven. This routing note does not authorize runtime activation, canonical transfer, or release.
