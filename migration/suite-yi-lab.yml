@@ -42,7 +42,7 @@ jobs:
           assert {x['path']:x['blob'] for x in entries}==expected
           for path,pin in expected.items():
             data=(root/path).read_bytes()
-            blob=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\\0'+data).hexdigest()
+            blob=hashlib.sha1(b'blob '+str(len(data)).encode()+bytes([0])+data).hexdigest()
             assert blob==pin, (path,blob,pin)
           print('R2 local source pins PASS')
           PY
