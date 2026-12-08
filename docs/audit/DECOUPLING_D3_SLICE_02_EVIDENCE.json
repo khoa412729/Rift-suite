@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "run_id": 48040247942,
+  "jobs": [
+    {
+      "id": 147387396628,
+      "name": "refactor",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "summary": {
+    "tested_commit": "33fc260dfc81b541b1e44509e1af3cf1069b3c23",
+    "baseline": "6f613fe2d074fe2b5a9391d58fd5acefa55d5038",
+    "candidate_sha256": {
+      "Rift_Laboratory_v1_1_preview.html": "b9ece3beb16cb0a9678ed3e8eefcfc3ab396e3313f778ee59836c1a581bb3f2c",
+      "qa/v11/legacy_compat.html": "0133eb92626b6f5828c4607b30f504417a9974440b0e590576585b2f4fc6a249"
+    },
+    "baseline_sha256": {
+      "Rift_Laboratory_v1_1_preview.html": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+      "qa/v11/legacy_compat.html": "8fe4b0ff420420880f2c697de47f11a019b381ebc4fdba5333e6f987611197b9"
+    },
+    "matrix_cases_per_artifact": 144,
+    "artifacts": 2,
+    "native_fixtures": 4,
+    "vectors": 43,
+    "native_suites": 8,
+    "changed_modules": [
+      "combat_damage.js",
+      "combat_defense.js",
+      "combat_execution.js",
+      "combat_stats.js"
+    ],
+    "source_changes_persisted": false,
+    "worktree_removed": true,
+    "release": "BLOCKED",
+    "activation_allowed": false,
+    "acceptance": "ISOLATED_REFACTOR_REHEARSAL_ONLY"
+  },
+  "phases": [
+    {
+      "phase": "baseline",
+      "status": "PASS",
+      "sha256": {
+        "Rift_Laboratory_v1_1_preview.html": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+        "qa/v11/legacy_compat.html": "8fe4b0ff420420880f2c697de47f11a019b381ebc4fdba5333e6f987611197b9"
+      },
+      "matrix_cases": 144
+    },
+    {
+      "phase": "candidate_parity",
+      "status": "PASS",
+      "sha256": {
+        "Rift_Laboratory_v1_1_preview.html": "b9ece3beb16cb0a9678ed3e8eefcfc3ab396e3313f778ee59836c1a581bb3f2c",
+        "qa/v11/legacy_compat.html": "0133eb92626b6f5828c4607b30f504417a9974440b0e590576585b2f4fc6a249"
+      },
+      "identity_before": {
+        "core": "R2",
+        "patch": "7.3g",
+        "coreSHA256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1",
+        "engineSHA256": "95a9abddb2e5d2c54e3fa8462b7c306b4c1663c3f2e2ea566489aa7294914f56",
+        "modelSHA256": "a1add82215640ac0c2f4d1110e1ea770377cb00a04c88ea0622a60bbb15ba3c1"
+      },
+      "identity_after": {
+        "core": "R2",
+        "patch": "7.3g",
+        "coreSHA256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1",
+        "engineSHA256": "0a3488ad951ddf5437d61a637d626ac4a05aaa238bafefc9918e8c8f88032847",
+        "modelSHA256": "a1add82215640ac0c2f4d1110e1ea770377cb00a04c88ea0622a60bbb15ba3c1"
+      },
+      "matrix_cases": 144,
+      "native_fixtures": 4,
+      "compatibility_vectors": 43,
+      "changed_modules": [
+        "combat_damage.js",
+        "combat_defense.js",
+        "combat_execution.js",
+        "combat_stats.js"
+      ]
+    },
+    {
+      "phase": "native_gate",
+      "status": "PASS",
+      "suites": {
+        "build": "PASS",
+        "completion": "PASS",
+        "consolidation": "PASS",
+        "finalization": "PASS",
+        "focused": "PASS",
+        "inherited": "PASS",
+        "manual_stress": "PASS",
+        "package": "PASS"
+      },
+      "release_status": "BLOCKED",
+      "policy": "PASS",
+      "blocking_debt": [
+        "TD-10",
+        "TD-14",
+        "TD-15",
+        "TD-25"
+      ],
+      "external_blockers": [
+        "EXT-ASSETS",
+        "EXT-RUNES",
+        "EXT-NATIVE",
+        "EXT-CLIENT"
+      ]
+    },
+    {
+      "phase": "rollback",
+      "status": "PASS",
+      "sha256": {
+        "Rift_Laboratory_v1_1_preview.html": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+        "qa/v11/legacy_compat.html": "8fe4b0ff420420880f2c697de47f11a019b381ebc4fdba5333e6f987611197b9"
+      },
+      "pins": 6
+    }
+  ],
+  "limitations": [
+    "Matrix covers six selected champions, four inventories, three target resistance values and defense on/off; not exhaustive champion-adapter coverage.",
+    "Native candidate gate remains BLOCKED. Rehearsal did not persist product source or generated HTML. No gameplay or client evidence.",
+    "Exact result parity applies to tested scenarios and 43 vector outputs only."
+  ],
+  "activation_allowed": false,
+  "release": "BLOCKED"
+}
