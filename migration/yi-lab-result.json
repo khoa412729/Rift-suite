@@ -20,5 +20,32 @@
     "refs/heads/legacy/original/yi-lab/main": "7ed4cdd405311a71cb6c6f75abd2e6b7e69b43ed"
   },
   "unavailable": [],
-  "status": "content and ref validation pending final push"
+  "status": "VERIFIED_YI_LAB_GIT_AND_ARCHIVE",
+  "pre_push_status": "content and ref validation pending final push",
+  "final_verification": {
+    "run_id": 47979739631,
+    "workflow_commit": "cb137bdfce856376a9edc98ec4af5fdb386ab2b7",
+    "destination_head": "a1ec000659f8d2377fb8ae008106992dec7e81a9",
+    "conclusion": "success",
+    "verified_at": "2026-12-08T03:34:30Z",
+    "log_status": "VERIFIED_YI_LAB_GIT_AND_ARCHIVE",
+    "unavailable": []
+  },
+  "ci": {
+    "run_id": 47979877241,
+    "head": "a1ec000659f8d2377fb8ae008106992dec7e81a9",
+    "conclusion": "success",
+    "local_r2_pins": "PASS",
+    "scope": "software QA; client verification and release gates unchanged"
+  },
+  "archive_manifest": {
+    "files": 110,
+    "bytes": 1489201,
+    "log_zips": 50,
+    "missing_manifest_paths": []
+  },
+  "decommissioning": {
+    "status": "TECHNICAL_ACCEPTANCE_PASS_OWNER_REVIEW_REQUIRED",
+    "source_deletion_authorized": false
+  }
 }

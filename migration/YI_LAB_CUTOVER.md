@@ -1,10 +1,15 @@
-# Yi Lab migration — prepared, not yet executed
+# Yi Lab migration — technical acceptance PASS
 
-Source: `khoa412729/Yi-Lab`, main `7ed4cdd405311a71cb6c6f75abd2e6b7e69b43ed`, tree `242c171844c1b61b1cc2b394d439b28e104053dc` (96 tracked files). Current visible inventory: one branch, 50 Actions runs, no Actions artifacts, issues, PRs or releases. Workflow discovers actual refs and paginated inventories at execution.
+## Evidence
+- Source main: `7ed4cdd405311a71cb6c6f75abd2e6b7e69b43ed`, original tree `242c171844c1b61b1cc2b394d439b28e104053dc`. All 96 source files mounted exactly under `yi-lab/`.
+- [Migration run](https://github.com/khoa412729/Rift-suite/actions/runs/47979739631) PASS, final log `VERIFIED_YI_LAB_GIT_AND_ARCHIVE`, unavailable items: none. Preserved original ref `legacy/original/yi-lab/main`.
+- [Evidence archive](https://github.com/khoa412729/Rift-suite/tree/archive/yi-lab-evidence-20261208T033332Z) at `beef3c6a52be3e7faba599f347a24a1c7f597ceb`: 110 manifest files, 1,489,201 bytes, 50 CI log ZIPs, no missing manifest paths in remote tree. Source had no artifacts, issues, PRs or releases in migration inventory. Native GitHub identities/settings are not recreated.
+- [Suite Yi Lab QA](https://github.com/khoa412729/Rift-suite/actions/runs/47979877241) PASS on `a1ec000659f8d2377fb8ae008106992dec7e81a9`; original test commands plus local R2 pin checks. No change to other three module trees. Software QA is not client validation or release approval.
 
-1. Use a short-lived fine-grained PAT for only Yi-Lab and Rift-suite: Contents read/write, Actions read, Issues read, Pull requests read, Workflows read/write, Metadata read (automatic). Store as Suite Actions secret `YI_MIGRATION_TOKEN`. Never put credentials in chat.
-2. Run [Import Yi Lab](https://github.com/khoa412729/Rift-suite/actions/workflows/import-yi-lab.yml) on main with confirmation `IMPORT-YI`.
-3. Review final log `VERIFIED_YI_LAB_GIT_AND_ARCHIVE` and unavailable evidence. Verify exact original tree, original refs, archive and new Suite Yi Lab QA. Source repository remains untouched.
-4. Do not delete Yi-Lab before acceptance. Revoke token and remove secret after verification.
+## Current routing and cleanup
+Use `yi-lab/` and the Suite-local R2 pins in `laboratory/core/`; no old-repo fallback. Preserve the original Yi Lab tree and historical Core consumer contracts. The source-specific nested workflow is historical; root `.github/workflows/suite-yi-lab.yml` is active. The import workflow is retired under `migration/retired-workflows/`. The original import script remains recovery evidence, not a daily workflow.
 
-The existing three-module migration records, archives, source trees, and approval constraints remain untouched. No release promotion. The source tree is mounted exactly under yi-lab/, including historical nested workflow; only root workflows are active. The root Yi Lab QA is installed by the migration commit, using the original test commands and a local pinned-source verification step.
+Targeted dependency review found no active old Yi-Lab lookup in inspected module docs, data, or active CI. External search returned zero despite known historical references; this is not exhaustive clearance. Source settings visible to connector: private, main default, no wiki/pages/discussions. Secrets, webhooks, collaborators and external integrations need owner review.
+
+## Decommissioning
+Technical acceptance is PASS. Owner must review external integrations, explicitly decide source deletion, remove the Suite Actions secret `YI_MIGRATION_TOKEN` and revoke the temporary PAT. No source deletion performed by this audit. See [machine-readable result](yi-lab-result.json) and [Suite acceptance](acceptance.json).

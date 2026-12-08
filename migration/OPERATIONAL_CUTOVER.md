@@ -19,3 +19,6 @@ See [acceptance.json](acceptance.json) for the current machine-readable decision
 
 ## Targeted legacy dependency cleanup
 Laboratory README and checkpoint reports now link to exact archived artifacts and run directories. The original bootstrap instructions are marked historical; the migration workflow definition is retained under `migration/retired-workflows/` outside active Actions workflows. Use [legacy evidence index](LEGACY_EVIDENCE_INDEX.md) for old IDs. Historical module tree SHA values above remain migration evidence, not claims that post-cutover documentation is byte-identical. This cleanup changes Laboratory documentation only within modules; fresh Laboratory QA is required. No exhaustive dependency clearance or source deletion approval is implied.
+
+## Fourth module and owner decommissioning update
+Yi Lab migration and Suite QA passed; see [Yi Lab cutover](YI_LAB_CUTOVER.md). The owner reported deletion of the three original Rift repositories; connector returned 404 for all three, and preserved refs/archive trees remain accessible. Fresh CI after confirmed deletion has not been separately established for every legacy module. Yi-Lab source remains intact; no deletion authorized by this audit.
