@@ -1,0 +1,62 @@
+name: Foundation audit Round 05 candidate integrity
+on:
+  push:
+    branches: [audit/foundation-round-01]
+    paths: ['docs/audit/round05/**', '.github/workflows/audit-round05.yml', 'laboratory/Rift_Laboratory_v1_1_preview.html']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install -g typescript@5.8.3
+      - name: Check protected paths
+        run: |
+          git diff --exit-code 1e70b8b3987ff75a93f56480d4f406a31b94c6e5 HEAD -- core strategy yi-lab migration laboratory/dev laboratory/core laboratory/source laboratory/quality laboratory/qa .github/workflows/suite-core.yml .github/workflows/suite-laboratory.yml .github/workflows/suite-strategy.yml .github/workflows/suite-yi-lab.yml
+      - name: Build twice and emit exact generated delta
+        run: |
+          if git diff --quiet 1e70b8b3987ff75a93f56480d4f406a31b94c6e5 HEAD -- laboratory/Rift_Laboratory_v1_1_preview.html; then
+            python docs/audit/round05/sync.py
+          else
+            python docs/audit/round05/sync.py --verify
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: round05-build-identity
+          path: /tmp/round05-sync.json
+          if-no-files-found: error
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Original 29 vectors
+        run: python docs/audit/harness/run.py /tmp/rift-compatibility-results.json
+      - name: Round 04 extended vectors
+        if: always()
+        run: python docs/audit/harness/round04_run.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: round05-compatibility-evidence
+          path: |
+            /tmp/rift-compatibility-results.json
+            /tmp/round04-vectors.json
+          if-no-files-found: error
