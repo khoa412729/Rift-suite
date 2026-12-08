@@ -28,8 +28,11 @@ def same(a,b):
     if a is MISSING or b is MISSING:return a is b
     # bool is not a numeric value; preserve type semantics, permit JSON number int/float equality.
     if isinstance(a,bool) or isinstance(b,bool):return type(a)==type(b) and a==b
+    if isinstance(a,dict) and isinstance(b,dict):return a.keys()==b.keys() and all(same(a[k],b[k]) for k in a)
+    if isinstance(a,list) and isinstance(b,list):return len(a)==len(b) and all(same(x,y) for x,y in zip(a,b))
     return a==b
 def compare(a,b):
+    if a is MISSING and b is MISSING:return "BOTH_ABSENT"
     if a is MISSING:return "RIGHT_ONLY"
     if b is MISSING:return "LEFT_ONLY"
     if same(a,b):return "SAME_NULL" if a is None else "SAME"
@@ -126,8 +129,8 @@ def link_claim(r,data):
     elif dom=="mechanic" and entity=="attack-speed":
         expected="attacks_per_second";path=("combat","asFormula","cap");v=get(data,*path)
     elif dom=="economy":
-        key,expected=ECON[field];path=("economy1043",key);v=get(data,*path)
-        # Model constants include conditional assumptions, never infer factual equivalence.
+        key,expected=ECON[field];path=("economy1043",key)
+        result["mapping"]="MIXED_MODEL_REVIEW_REQUIRED";result["path"]=pointer(path);return result
     if path is None:return result
     result["path"]=pointer(path)
     if v is MISSING or v is None or r["value"] is None:return result
@@ -167,6 +170,20 @@ def knowledge_links(p,k):
             out.append({"champion":n,"slot":slot,"knowledge_field":"scaling.components","pack_field":"combat.effects by slot","comparison":"SAME_EMPTY" if not want and not have else "SAME" if norm(want)==norm(have) else "DIFFERENT","target_owner":"CORE_DEFINITION_LAB_EXECUTION_SPLIT"})
         out.append({"champion":n,"slot":None,"knowledge_field":"attackSpeed","pack_field":"combat.attackSpeed","comparison":compare(get(p,"combat","attackSpeed",n),c.get("attackSpeed",MISSING)),"target_owner":"CORE_TARGET_REVIEW_REQUIRED"})
     return out
+def knowledge_inventory(k):
+    # Stable entity/slot keys rather than array offsets for all champion knowledge fields.
+    z={a:b for a,b in k.items() if a!="champions"}
+    z["champions"]={c["name"]:{**c,"abilities":{a["slot"]:a for a in c["abilities"]}} for c in k["champions"]}
+    result=[]
+    for p,v in atom(z):
+        if p[0]=="coverage":kind="DERIVED_COVERAGE"
+        elif p[0]=="sources" or any(x in ("source","metaSource","status","note") for x in p):kind="PROVENANCE_OR_ANNOTATION"
+        elif any(x in ("execution","adapter","adapters") for x in p):kind="LAB_CAPABILITY"
+        elif "scaling" in p or p[0]=="rotation":kind="MIXED_FORMULA_OR_TIMING"
+        elif p[0] in ("version","revision","patch"):kind="IDENTITY"
+        else:kind="FACTUAL_CANDIDATE"
+        result.append({"path":pointer(p),"kind":kind,"target_owner":"LAB" if kind=="LAB_CAPABILITY" else "REVIEW_CORE_FACTS_LAB_DERIVED_BOUNDARY","null":v is None})
+    return result
 def source_inventory(p,k,runtime):
     q=read("laboratory/quality/sources.json")["canonical_sources"]
     r=read("core/sources/registry.json")["sources"]
@@ -195,6 +212,8 @@ def copies():
     return [{"blob":b,"members":rs,"logical_extra_bytes":rs[0]["bytes"]*(len(rs)-1),"disposition":"RETAIN_REVIEW_ROLE_NO_DELETION"} for b,rs in groups.items() if len(rs)>1]
 def checks():
     require(compare(MISSING,None)=="RIGHT_ONLY","absence vs null")
+    require(compare(MISSING,MISSING)=="BOTH_ABSENT","absent on both sides")
+    require(compare([0],[False])=="DIFFERENT","nested boolean vs zero")
     require(compare(0,False)=="DIFFERENT","boolean vs zero")
     require(compare(None,None)=="SAME_NULL","unknown")
     require(resolve(index(["a-b","a b"]),"a-b") is None,"ambiguous slug")
@@ -206,7 +225,7 @@ def checks():
     require(link_claim({**r,"unit":"percent"},d)["mapping"]=="UNIT_REVIEW_REQUIRED","unit guard")
     require(link_claim(r,{"stats":{},"items":{"test":{"stats":{"as":None}}}})["comparison"]=="NOT_COMPARED","null guard")
     require(link_claim({**r,"entity_id":"item:no-match"},d)["path"] is None,"entity guard")
-    return 10
+    return 12
 def main():
     n=checks()
     p,k=read(PACK),read(KNOW);ledger=read("core/knowledge/research.json")["records"];fields=read("core/knowledge/fields.json")["domains"]
@@ -244,6 +263,7 @@ def main():
     save("core_field_ownership.json",vocab)
     for row in vocab:emit("FIELD",row)
     kl=knowledge_links(p,k);save("r2_knowledge_crosswalk.json",kl)
+    ki=knowledge_inventory(k);save("r2_knowledge_path_matrix.json",ki)
     si=source_inventory(p,k,runtime);save("source_crosswalk.json",si)
     code=static_inventory();save("source_candidates.json",code)
     dup=copies();save("intentional_copy_inventory.json",dup)
@@ -265,6 +285,7 @@ def main():
        "claims":len(claimrows),"claim_mapping":{s:dict(collections.Counter(x[s]["mapping"] for x in claimrows)) for s in ("initial","runtime","r2")},
        "claim_comparison":{s:dict(collections.Counter(x[s]["comparison"] for x in claimrows)) for s in ("initial","runtime","r2")},
        "exact_global_ranked":sum(r["patch"]=="7.3g" and r["region"]=="global" and r["mode"]=="ranked" for r in ledger),
+       "knowledge_paths":len(ki),"knowledge_path_kinds":dict(collections.Counter(x["kind"] for x in ki)),
        "knowledge_links":len(kl),"knowledge_comparisons":dict(collections.Counter(x["comparison"] for x in kl)),
        "knowledge_by_field":{f:dict(collections.Counter(x["comparison"] for x in kl if x["knowledge_field"]==f)) for f in sorted({x["knowledge_field"] for x in kl})},
        "sources":{k:v for k,v in si.items() if k!="links"},"code_candidates":dict(collections.Counter(x["kind"] for x in code)),
