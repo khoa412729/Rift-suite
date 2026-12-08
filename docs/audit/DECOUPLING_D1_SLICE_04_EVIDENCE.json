@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "baseline": "6f613fe2d074fe2b5a9391d58fd5acefa55d5038",
+  "prior_checkpoint": "fd108fddbf863660e340e644a2cb7114b363ebcc",
+  "tested_commit": "568abbf8288ff3b96c407a687d6cfb6ae0b15908",
+  "run_id": 48036560823,
+  "jobs": [
+    {
+      "id": 147374710136,
+      "name": "characterize",
+      "conclusion": "success"
+    },
+    {
+      "id": 147374710727,
+      "name": "compatibility",
+      "conclusion": "success"
+    }
+  ],
+  "summary": {
+    "tested_commit": "568abbf8288ff3b96c407a687d6cfb6ae0b15908",
+    "reports": [
+      {
+        "file": "Rift_Laboratory_v1_1_preview.html",
+        "replay": [
+          {
+            "stage": "purchase-1",
+            "net_paths": 308
+          },
+          {
+            "stage": "purchase-2",
+            "net_paths": 105
+          },
+          {
+            "stage": "purchase-audit",
+            "net_paths": 1174
+          },
+          {
+            "stage": "economy",
+            "net_paths": 29
+          },
+          {
+            "stage": "mechanisms",
+            "net_paths": 48
+          },
+          {
+            "stage": "champion",
+            "net_paths": 398
+          },
+          {
+            "stage": "champion-b",
+            "net_paths": 202
+          }
+        ],
+        "access_counts": {
+          "initial-gap": 112,
+          "purchase-1": 233,
+          "purchase-2": 200,
+          "purchase-audit": 899,
+          "economy": 1,
+          "mechanisms": 1,
+          "champion": 38,
+          "champion-b": 115
+        },
+        "entry_counts": {
+          "initial-gap": 276,
+          "purchase-1": 27,
+          "purchase-2": 35,
+          "purchase-audit": 204,
+          "champion": 1,
+          "champion-b": 1,
+          "gap-after-champion-b": 9
+        },
+        "parameter_alias_counts": {
+          "purchase-1": 1,
+          "purchase-2": 1,
+          "purchase-audit": 1,
+          "champion": 1,
+          "champion-b": 1
+        },
+        "final_serialization_parity": true,
+        "replay_parity": true,
+        "activation_allowed": false,
+        "static": {
+          "receiverSites": 7481,
+          "entrySites": 488,
+          "excludedExpressionBodies": 769
+        },
+        "mutable_wrapper_candidates": 7,
+        "observed_alias_rows": 5,
+        "distinct_access_rows": 178
+      },
+      {
+        "file": "qa/v11/legacy_compat.html",
+        "replay": [
+          {
+            "stage": "purchase-1",
+            "net_paths": 308
+          },
+          {
+            "stage": "purchase-2",
+            "net_paths": 105
+          },
+          {
+            "stage": "purchase-audit",
+            "net_paths": 1174
+          },
+          {
+            "stage": "economy",
+            "net_paths": 29
+          },
+          {
+            "stage": "mechanisms",
+            "net_paths": 48
+          },
+          {
+            "stage": "champion",
+            "net_paths": 398
+          },
+          {
+            "stage": "champion-b",
+            "net_paths": 202
+          }
+        ],
+        "access_counts": {
+          "initial-gap": 112,
+          "purchase-1": 233,
+          "purchase-2": 200,
+          "purchase-audit": 899,
+          "economy": 1,
+          "mechanisms": 1,
+          "champion": 38,
+          "champion-b": 115
+        },
+        "entry_counts": {
+          "initial-gap": 276,
+          "purchase-1": 27,
+          "purchase-2": 35,
+          "purchase-audit": 204,
+          "champion": 1,
+          "champion-b": 1,
+          "gap-after-champion-b": 9
+        },
+        "parameter_alias_counts": {
+          "purchase-1": 1,
+          "purchase-2": 1,
+          "purchase-audit": 1,
+          "champion": 1,
+          "champion-b": 1
+        },
+        "final_serialization_parity": true,
+        "replay_parity": true,
+        "activation_allowed": false,
+        "static": {
+          "receiverSites": 9344,
+          "entrySites": 617,
+          "excludedExpressionBodies": 997
+        },
+        "mutable_wrapper_candidates": 31,
+        "observed_alias_rows": 5,
+        "distinct_access_rows": 178
+      }
+    ],
+    "negative_controls": 4,
+    "limitations": "Identifier receiver observations only; graph refreshed at stage boundaries. Newly allocated objects inside a stage, complex receivers, expression-bodied functions, initializer expressions and async work may be missed. No proof of exhaustive reads/writes or safe installer bypass. Delta replay is a detached data-only contract, not an executable replacement.",
+    "activation_allowed": false,
+    "release": "BLOCKED"
+  },
+  "contract_doc_commit": "107ecb1bb10bdc117ed7cf705a37284fc8ad5608",
+  "findings": [
+    "112 identifier receiver observations in initial-gap on each artifact; need classify exact reads, not assume initialization gap is inert.",
+    "Observed root db parameter aliases for five installer calls.",
+    "Primary and compatibility phase totals match; not proof of exhaustive trace equality.",
+    "Ordered replay preserves observed key order and values, with wrong order rejected; no executable extraction."
+  ],
+  "acceptance": "PARTIAL_CHARACTERIZATION_ONLY",
+  "activation_allowed": false,
+  "release": "BLOCKED"
+}
