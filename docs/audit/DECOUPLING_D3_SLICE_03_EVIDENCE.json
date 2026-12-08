@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "run_id": 48044304799,
+  "jobs": [
+    {
+      "id": 147401359743,
+      "name": "targeted",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "summary": {
+    "tested_commit": "2f9e203e5382cc975671d01a17c63b45924402a1",
+    "baseline": "6f613fe2d074fe2b5a9391d58fd5acefa55d5038",
+    "candidate": "0e9479bc82556940fdb06cad4161ada9ea0a4c90",
+    "candidate_hashes": {
+      "Rift_Laboratory_v1_1_preview.html": "b9ece3beb16cb0a9678ed3e8eefcfc3ab396e3313f778ee59836c1a581bb3f2c",
+      "qa/v11/legacy_compat.html": "0133eb92626b6f5828c4607b30f504417a9974440b0e590576585b2f4fc6a249"
+    },
+    "reports": [
+      {
+        "file": "Rift_Laboratory_v1_1_preview.html",
+        "cases": [
+          {
+            "label": "basic-",
+            "site": "basic-attack",
+            "packets": 5
+          },
+          {
+            "label": "legacy-yi-",
+            "site": "legacy-double-strike",
+            "packets": 1
+          },
+          {
+            "label": "r7-yi-",
+            "site": "r7-double-strike",
+            "packets": 1
+          },
+          {
+            "label": "lucian-",
+            "site": "lightslinger",
+            "packets": 1
+          },
+          {
+            "label": "basic-Infinity Edge",
+            "site": "basic-attack",
+            "packets": 5
+          },
+          {
+            "label": "legacy-yi-Infinity Edge",
+            "site": "legacy-double-strike",
+            "packets": 1
+          },
+          {
+            "label": "r7-yi-Infinity Edge",
+            "site": "r7-double-strike",
+            "packets": 1
+          },
+          {
+            "label": "lucian-Infinity Edge",
+            "site": "lightslinger",
+            "packets": 1
+          }
+        ],
+        "shield_absorption": [
+          [
+            {
+              "grant": 3,
+              "amount": 25
+            },
+            {
+              "grant": 1,
+              "amount": 30
+            },
+            {
+              "grant": 0,
+              "amount": 10
+            }
+          ],
+          [
+            {
+              "grant": 2,
+              "amount": 25
+            }
+          ],
+          [
+            {
+              "grant": 0,
+              "amount": 10
+            }
+          ]
+        ],
+        "site_hits": {
+          "basic-attack": 80,
+          "outgoing": 112,
+          "legacy-double-strike": 4,
+          "r7-double-strike": 4,
+          "lightslinger": 4,
+          "incoming": 6
+        },
+        "exact_result_parity": true,
+        "graph": [
+          {
+            "helper": "packetResistanceFactor",
+            "context": "incoming",
+            "line": 300,
+            "offset": 277910
+          },
+          {
+            "helper": "packetResistanceFactor",
+            "context": "outgoing",
+            "line": 387,
+            "offset": 297059
+          },
+          {
+            "helper": "genericLiveCritFactor",
+            "context": "basic-attack",
+            "line": 601,
+            "offset": 361519
+          },
+          {
+            "helper": "genericLiveCritFactor",
+            "context": "r7-double-strike",
+            "line": 601,
+            "offset": 362000
+          },
+          {
+            "helper": "genericLiveCritFactor",
+            "context": "legacy-double-strike",
+            "line": 601,
+            "offset": 362295
+          },
+          {
+            "helper": "genericLiveCritFactor",
+            "context": "lightslinger",
+            "line": 601,
+            "offset": 362890
+          }
+        ]
+      },
+      {
+        "file": "qa/v11/legacy_compat.html",
+        "cases": [
+          {
+            "label": "basic-",
+            "site": "basic-attack",
+            "packets": 5
+          },
+          {
+            "label": "legacy-yi-",
+            "site": "legacy-double-strike",
+            "packets": 1
+          },
+          {
+            "label": "r7-yi-",
+            "site": "r7-double-strike",
+            "packets": 1
+          },
+          {
+            "label": "lucian-",
+            "site": "lightslinger",
+            "packets": 1
+          },
+          {
+            "label": "basic-Infinity Edge",
+            "site": "basic-attack",
+            "packets": 5
+          },
+          {
+            "label": "legacy-yi-Infinity Edge",
+            "site": "legacy-double-strike",
+            "packets": 1
+          },
+          {
+            "label": "r7-yi-Infinity Edge",
+            "site": "r7-double-strike",
+            "packets": 1
+          },
+          {
+            "label": "lucian-Infinity Edge",
+            "site": "lightslinger",
+            "packets": 1
+          }
+        ],
+        "shield_absorption": [
+          [
+            {
+              "grant": 3,
+              "amount": 25
+            },
+            {
+              "grant": 1,
+              "amount": 30
+            },
+            {
+              "grant": 0,
+              "amount": 10
+            }
+          ],
+          [
+            {
+              "grant": 2,
+              "amount": 25
+            }
+          ],
+          [
+            {
+              "grant": 0,
+              "amount": 10
+            }
+          ]
+        ],
+        "site_hits": {
+          "basic-attack": 80,
+          "outgoing": 112,
+          "legacy-double-strike": 4,
+          "r7-double-strike": 4,
+          "lightslinger": 4,
+          "incoming": 6
+        },
+        "exact_result_parity": true,
+        "graph": [
+          {
+            "helper": "packetResistanceFactor",
+            "context": "incoming",
+            "line": 300,
+            "offset": 287425
+          },
+          {
+            "helper": "packetResistanceFactor",
+            "context": "outgoing",
+            "line": 387,
+            "offset": 306574
+          },
+          {
+            "helper": "genericLiveCritFactor",
+            "context": "basic-attack",
+            "line": 601,
+            "offset": 371034
+          },
+          {
+            "helper": "genericLiveCritFactor",
+            "context": "r7-double-strike",
+            "line": 601,
+            "offset": 371515
+          },
+          {
+            "helper": "genericLiveCritFactor",
+            "context": "legacy-double-strike",
+            "line": 601,
+            "offset": 371810
+          },
+          {
+            "helper": "genericLiveCritFactor",
+            "context": "lightslinger",
+            "line": 601,
+            "offset": 372405
+          }
+        ]
+      }
+    ],
+    "direct_sites": 6,
+    "fixtures_per_artifact": 9,
+    "protected_baseline_blobs": 617,
+    "pins": 6,
+    "product_changes": false,
+    "historical_T02": "UNSUPPORTED_UNCHANGED",
+    "release": "BLOCKED",
+    "activation_allowed": false,
+    "scope": "targeted direct site execution, not exhaustive dynamic dispatch or empirical certification"
+  },
+  "graph": [
+    {
+      "file": "Rift_Laboratory_v1_1_preview.html",
+      "definitions": 2,
+      "calls": [
+        {
+          "helper": "packetResistanceFactor",
+          "context": "incoming",
+          "line": 300
+        },
+        {
+          "helper": "packetResistanceFactor",
+          "context": "outgoing",
+          "line": 387
+        },
+        {
+          "helper": "genericLiveCritFactor",
+          "context": "basic-attack",
+          "line": 601
+        },
+        {
+          "helper": "genericLiveCritFactor",
+          "context": "r7-double-strike",
+          "line": 601
+        },
+        {
+          "helper": "genericLiveCritFactor",
+          "context": "legacy-double-strike",
+          "line": 601
+        },
+        {
+          "helper": "genericLiveCritFactor",
+          "context": "lightslinger",
+          "line": 601
+        }
+      ]
+    },
+    {
+      "file": "qa/v11/legacy_compat.html",
+      "definitions": 2,
+      "calls": [
+        {
+          "helper": "packetResistanceFactor",
+          "context": "incoming",
+          "line": 300
+        },
+        {
+          "helper": "packetResistanceFactor",
+          "context": "outgoing",
+          "line": 387
+        },
+        {
+          "helper": "genericLiveCritFactor",
+          "context": "basic-attack",
+          "line": 601
+        },
+        {
+          "helper": "genericLiveCritFactor",
+          "context": "r7-double-strike",
+          "line": 601
+        },
+        {
+          "helper": "genericLiveCritFactor",
+          "context": "legacy-double-strike",
+          "line": 601
+        },
+        {
+          "helper": "genericLiveCritFactor",
+          "context": "lightslinger",
+          "line": 601
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Actual direct site coverage only, not exhaustive dynamic call graph or gameplay verification.",
+    "Counts include trace-on/off runs; historical T02 unsupported for cross-engine delayed impact equivalence.",
+    "No new product modifications in Slice 03; native gate evidence remains bound to identical candidate hashes."
+  ],
+  "release": "BLOCKED",
+  "activation_allowed": false
+}
