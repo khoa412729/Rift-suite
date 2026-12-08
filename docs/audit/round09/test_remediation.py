@@ -17,7 +17,7 @@ def eq(a,b):
 def packaging():
     for product,n in [("laboratory",1),("strategy",2)]:
         raw=p.fixture_zip(product);case("Z%02d"%n,"package",lambda raw=raw,product=product:p.verify_zip(raw,product))
-        case("Z%02d"%(n+2),"package",lambda raw=raw,product=product:eq(raw,p.fixture_zip(product)))
+        case("Z%02d"%(n+2),"package",lambda raw=raw,product=product:eq(raw==p.fixture_zip(product),True))
     raw=p.fixture_zip("laboratory")
     with zipfile.ZipFile(io.BytesIO(raw)) as z:entries=[(x,z.read(x)) for x in z.namelist()]
     f=entries[0][0];m=p.manifest("laboratory")
