@@ -1,0 +1,1242 @@
+[
+  {
+    "id": 15403470391,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQwMzQ3MDM5MQ==",
+    "name": "v1c-qa-b6c88765f1f89cb8a3628da84524ba3863953ff9",
+    "size_in_bytes": 2303558,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15403470391",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15403470391/zip",
+    "expired": false,
+    "digest": "sha256:6fdd3ec7f49aceae6a55ca12a85a694b2993c5669ba98d6edeb513efa222b2a6",
+    "created_at": "2026-11-30T17:10:02Z",
+    "updated_at": "2026-11-30T17:10:02Z",
+    "expires_at": "2027-02-28T17:05:39Z",
+    "workflow_run": {
+      "id": 46469371305,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "b6c88765f1f89cb8a3628da84524ba3863953ff9"
+    }
+  },
+  {
+    "id": 15399013358,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM5OTAxMzM1OA==",
+    "name": "v1c-qa-9ef3f1afd780fcad18b86d64a5ade87745f71d89",
+    "size_in_bytes": 2299693,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15399013358",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15399013358/zip",
+    "expired": false,
+    "digest": "sha256:ac0b6f036f866d204caa8332570c29e4b63d0b87de878476e6e51fb5c5156815",
+    "created_at": "2026-11-30T16:30:38Z",
+    "updated_at": "2026-11-30T16:30:38Z",
+    "expires_at": "2027-02-28T16:25:32Z",
+    "workflow_run": {
+      "id": 46461720366,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "9ef3f1afd780fcad18b86d64a5ade87745f71d89"
+    }
+  },
+  {
+    "id": 15394245311,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM5NDI0NTMxMQ==",
+    "name": "v1c-qa-79e2119dcfa37142af80b4efb77ec87faccb0173",
+    "size_in_bytes": 2295653,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15394245311",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15394245311/zip",
+    "expired": false,
+    "digest": "sha256:e1b03839919efd49b8c0db700ce716f9ea1e796486b5c32d664972488679b89c",
+    "created_at": "2026-11-30T15:20:54Z",
+    "updated_at": "2026-11-30T15:20:54Z",
+    "expires_at": "2027-02-28T15:16:50Z",
+    "workflow_run": {
+      "id": 46448472064,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "79e2119dcfa37142af80b4efb77ec87faccb0173"
+    }
+  },
+  {
+    "id": 15391621719,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM5MTYyMTcxOQ==",
+    "name": "v1c-qa-1f4f1160e3ba3613726fd783ce790aa3de77e72c",
+    "size_in_bytes": 2291706,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15391621719",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15391621719/zip",
+    "expired": false,
+    "digest": "sha256:62af3cf983fa799fc1d0f962ba9ad9b8b0b3ced71583900f1b0c0bef6be3592d",
+    "created_at": "2026-11-30T14:57:50Z",
+    "updated_at": "2026-11-30T14:57:50Z",
+    "expires_at": "2027-02-28T14:52:28Z",
+    "workflow_run": {
+      "id": 46443801453,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "1f4f1160e3ba3613726fd783ce790aa3de77e72c"
+    }
+  },
+  {
+    "id": 15391289772,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM5MTI4OTc3Mg==",
+    "name": "v1c-qa-bd431035c6b7d365bfab5fe11e735dcc10960798",
+    "size_in_bytes": 2292601,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15391289772",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15391289772/zip",
+    "expired": false,
+    "digest": "sha256:c19b71e212b299b1f2812941a634e2acd99897f0cb50489b22b456a55df62e19",
+    "created_at": "2026-11-30T15:12:31Z",
+    "updated_at": "2026-11-30T15:12:31Z",
+    "expires_at": "2027-02-28T15:07:27Z",
+    "workflow_run": {
+      "id": 46446633540,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "bd431035c6b7d365bfab5fe11e735dcc10960798"
+    }
+  },
+  {
+    "id": 15390647647,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM5MDY0NzY0Nw==",
+    "name": "v1c-qa-347b29edc916b445d56d33cfc245be8edfe018aa",
+    "size_in_bytes": 2288557,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15390647647",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15390647647/zip",
+    "expired": false,
+    "digest": "sha256:9a559d237622a105f40b8fa1d014e561f11d9377c25550f2067120c02e076a9c",
+    "created_at": "2026-11-30T14:52:39Z",
+    "updated_at": "2026-11-30T14:52:39Z",
+    "expires_at": "2027-02-28T14:47:54Z",
+    "workflow_run": {
+      "id": 46442964306,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "347b29edc916b445d56d33cfc245be8edfe018aa"
+    }
+  },
+  {
+    "id": 15388557130,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM4ODU1NzEzMA==",
+    "name": "v1c-qa-05488fb23fcbaf41cc43bacf0d1220e47f38985b",
+    "size_in_bytes": 2273771,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15388557130",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15388557130/zip",
+    "expired": false,
+    "digest": "sha256:1787c6b0aba9d8abc9318c6853f6cfbac6cd3a161080b9b1850478ac89b46594",
+    "created_at": "2026-11-30T14:24:37Z",
+    "updated_at": "2026-11-30T14:24:37Z",
+    "expires_at": "2027-02-28T14:21:24Z",
+    "workflow_run": {
+      "id": 46438030304,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "05488fb23fcbaf41cc43bacf0d1220e47f38985b"
+    }
+  },
+  {
+    "id": 15388093164,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM4ODA5MzE2NA==",
+    "name": "v1c-qa-62fcb3ddc3dabef178f806c040bbeb42198c7010",
+    "size_in_bytes": 2276234,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15388093164",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15388093164/zip",
+    "expired": false,
+    "digest": "sha256:d01653cb810b56bdec798bb2a628e8ef8deec3641837fbe349370627704711e7",
+    "created_at": "2026-11-30T14:28:17Z",
+    "updated_at": "2026-11-30T14:28:17Z",
+    "expires_at": "2027-02-28T14:24:20Z",
+    "workflow_run": {
+      "id": 46438574622,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "62fcb3ddc3dabef178f806c040bbeb42198c7010"
+    }
+  },
+  {
+    "id": 15387490643,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM4NzQ5MDY0Mw==",
+    "name": "v1c-qa-1c3e75b0b0e6a3aabad536f626a4c3a59fcf5e3d",
+    "size_in_bytes": 2270152,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15387490643",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15387490643/zip",
+    "expired": false,
+    "digest": "sha256:be9af7643c6c1433dcea881737b89f995024c975aea555ea5a5296cc12ab3c5c",
+    "created_at": "2026-11-30T14:02:36Z",
+    "updated_at": "2026-11-30T14:02:36Z",
+    "expires_at": "2027-02-28T13:58:46Z",
+    "workflow_run": {
+      "id": 46433920487,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "1c3e75b0b0e6a3aabad536f626a4c3a59fcf5e3d"
+    }
+  },
+  {
+    "id": 15384851424,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM4NDg1MTQyNA==",
+    "name": "v1c-qa-487bd5d401d50b4dcdd7bdd4c6398cd23ad5726a",
+    "size_in_bytes": 2255063,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15384851424",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15384851424/zip",
+    "expired": false,
+    "digest": "sha256:a8a378b753ca1b34cc675fd2d3c5fd7cd1a99820a3f04dac31b784c258080935",
+    "created_at": "2026-11-30T13:31:29Z",
+    "updated_at": "2026-11-30T13:31:29Z",
+    "expires_at": "2027-02-28T13:27:46Z",
+    "workflow_run": {
+      "id": 46428632627,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "487bd5d401d50b4dcdd7bdd4c6398cd23ad5726a"
+    }
+  },
+  {
+    "id": 15384844253,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM4NDg0NDI1Mw==",
+    "name": "v1c-qa-f81fee485d63458d240635d83396afa4879d81e9",
+    "size_in_bytes": 2255078,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15384844253",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15384844253/zip",
+    "expired": false,
+    "digest": "sha256:92950bcee296ec840f7bf9fb7dea2ad56afa76edcad3831eb9fdd712568d043c",
+    "created_at": "2026-11-30T13:46:04Z",
+    "updated_at": "2026-11-30T13:46:04Z",
+    "expires_at": "2027-02-28T13:41:30Z",
+    "workflow_run": {
+      "id": 46430951010,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "f81fee485d63458d240635d83396afa4879d81e9"
+    }
+  },
+  {
+    "id": 15384259720,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM4NDI1OTcyMA==",
+    "name": "v1c-qa-5bca4affcaa3080eb452595838d68e1b71c1cf6a",
+    "size_in_bytes": 2255122,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15384259720",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15384259720/zip",
+    "expired": false,
+    "digest": "sha256:b6e5bbafc12e58dd805ec02a9a028062ee2dd26bdb60530163ef32ce9390c7b2",
+    "created_at": "2026-11-30T13:52:42Z",
+    "updated_at": "2026-11-30T13:52:42Z",
+    "expires_at": "2027-02-28T13:48:20Z",
+    "workflow_run": {
+      "id": 46432130112,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "5bca4affcaa3080eb452595838d68e1b71c1cf6a"
+    }
+  },
+  {
+    "id": 15384148872,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM4NDE0ODg3Mg==",
+    "name": "v1c-qa-5e1a5bd7ba5c73c7ca6ec2bfeba44cecea6b4134",
+    "size_in_bytes": 2255143,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15384148872",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15384148872/zip",
+    "expired": false,
+    "digest": "sha256:701aed71f17a5d3c4567559813bc246134885c33d5ee3450669826baa83e3d33",
+    "created_at": "2026-11-30T13:47:10Z",
+    "updated_at": "2026-11-30T13:47:10Z",
+    "expires_at": "2027-02-28T13:43:27Z",
+    "workflow_run": {
+      "id": 46431282247,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "5e1a5bd7ba5c73c7ca6ec2bfeba44cecea6b4134"
+    }
+  },
+  {
+    "id": 15380837979,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM4MDgzNzk3OQ==",
+    "name": "v1c-qa-f6829a0f991f8a880314f989b0bf0c4f1895ad91",
+    "size_in_bytes": 2254528,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15380837979",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15380837979/zip",
+    "expired": false,
+    "digest": "sha256:a047cc327c1e4b32389f0e8c67b7e36b6a08b775bfe0bbc7c70e6d1b6f52d007",
+    "created_at": "2026-11-30T13:16:59Z",
+    "updated_at": "2026-11-30T13:16:59Z",
+    "expires_at": "2027-02-28T13:12:49Z",
+    "workflow_run": {
+      "id": 46426114553,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "f6829a0f991f8a880314f989b0bf0c4f1895ad91"
+    }
+  },
+  {
+    "id": 15373195792,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM3MzE5NTc5Mg==",
+    "name": "v1c-qa-1eaef12d6dbb689aaef3362d9959d11aa92b6eff",
+    "size_in_bytes": 2217351,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15373195792",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15373195792/zip",
+    "expired": false,
+    "digest": "sha256:a225e6a23a39fa7dec296980d04527c2522085621f230aff2a92f6a035825b99",
+    "created_at": "2026-11-30T11:10:56Z",
+    "updated_at": "2026-11-30T11:10:56Z",
+    "expires_at": "2027-02-28T11:07:09Z",
+    "workflow_run": {
+      "id": 46406289441,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "1eaef12d6dbb689aaef3362d9959d11aa92b6eff"
+    }
+  },
+  {
+    "id": 15372467808,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM3MjQ2NzgwOA==",
+    "name": "v1c-qa-de1af0d39cac49327b43c7ef6c7616db4f5c419b",
+    "size_in_bytes": 2208392,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15372467808",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15372467808/zip",
+    "expired": false,
+    "digest": "sha256:894a01560f8cee508f139d26200bf3d0ea5aa8e48c06362f6340fd6154c74a3a",
+    "created_at": "2026-11-30T11:21:19Z",
+    "updated_at": "2026-11-30T11:21:19Z",
+    "expires_at": "2027-02-28T11:17:43Z",
+    "workflow_run": {
+      "id": 46407972169,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "de1af0d39cac49327b43c7ef6c7616db4f5c419b"
+    }
+  },
+  {
+    "id": 15372069866,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM3MjA2OTg2Ng==",
+    "name": "v1c-qa-e04f162ebcd1f5bc95d00bade85fcbb7446cd6b7",
+    "size_in_bytes": 2209605,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15372069866",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15372069866/zip",
+    "expired": false,
+    "digest": "sha256:2b5923054a933e5ef70b1af425773f7527d3e64d8585147d1dcc1ada1ddc72e8",
+    "created_at": "2026-11-30T11:32:08Z",
+    "updated_at": "2026-11-30T11:32:08Z",
+    "expires_at": "2027-02-28T11:28:50Z",
+    "workflow_run": {
+      "id": 46409708645,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "e04f162ebcd1f5bc95d00bade85fcbb7446cd6b7"
+    }
+  },
+  {
+    "id": 15371324678,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM3MTMyNDY3OA==",
+    "name": "v1c-qa-b1c4933026dd9041c1dda42e856dec93c4e3a380",
+    "size_in_bytes": 2209304,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15371324678",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15371324678/zip",
+    "expired": false,
+    "digest": "sha256:3ab1f146ef01ec1a904c68881df325542732fcbf8807fcd70c50e181431e890f",
+    "created_at": "2026-11-30T11:04:42Z",
+    "updated_at": "2026-11-30T11:04:42Z",
+    "expires_at": "2027-02-28T11:00:54Z",
+    "workflow_run": {
+      "id": 46405309133,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "b1c4933026dd9041c1dda42e856dec93c4e3a380"
+    }
+  },
+  {
+    "id": 15371207795,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM3MTIwNzc5NQ==",
+    "name": "v1c-qa-395d5c22761ccb71edfb14f6a51926e9769deb3e",
+    "size_in_bytes": 2206737,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15371207795",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15371207795/zip",
+    "expired": false,
+    "digest": "sha256:532654d87c4f0224281efe433c717ee3454a7a1b615a22cd530d691dbe82e9b8",
+    "created_at": "2026-11-30T10:52:36Z",
+    "updated_at": "2026-11-30T10:52:36Z",
+    "expires_at": "2027-02-28T10:49:00Z",
+    "workflow_run": {
+      "id": 46403500962,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "395d5c22761ccb71edfb14f6a51926e9769deb3e"
+    }
+  },
+  {
+    "id": 15370402131,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM3MDQwMjEzMQ==",
+    "name": "v1c-qa-dfeb24d0aa62e430da1cfa16cf6a611f9943eed5",
+    "size_in_bytes": 2184942,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15370402131",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15370402131/zip",
+    "expired": false,
+    "digest": "sha256:447229d012f1df1015136534dcaf99be3807de0449c0013fa68e32b3b324bbea",
+    "created_at": "2026-11-30T10:46:02Z",
+    "updated_at": "2026-11-30T10:46:02Z",
+    "expires_at": "2027-02-28T10:42:53Z",
+    "workflow_run": {
+      "id": 46402567890,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "dfeb24d0aa62e430da1cfa16cf6a611f9943eed5"
+    }
+  },
+  {
+    "id": 15369688500,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM2OTY4ODUwMA==",
+    "name": "v1c-qa-6ced3b724836d7fd7993e64b41adf99b25b68b77",
+    "size_in_bytes": 2198430,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15369688500",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15369688500/zip",
+    "expired": false,
+    "digest": "sha256:f3dc3816668d44036711289facda850847e3c97d9b55cf713c1249b23cd3054a",
+    "created_at": "2026-11-30T10:31:10Z",
+    "updated_at": "2026-11-30T10:31:10Z",
+    "expires_at": "2027-02-28T10:27:30Z",
+    "workflow_run": {
+      "id": 46400175416,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "6ced3b724836d7fd7993e64b41adf99b25b68b77"
+    }
+  },
+  {
+    "id": 15369480124,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM2OTQ4MDEyNA==",
+    "name": "v1c-qa-e166650ae43f55b8c9b7a960dd3c80cad3d892ff",
+    "size_in_bytes": 2196059,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15369480124",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15369480124/zip",
+    "expired": false,
+    "digest": "sha256:3ba85fc93cc16985dbefc81044137fb037d0aaf5900290a9ded346e1cbe7fc49",
+    "created_at": "2026-11-30T10:09:26Z",
+    "updated_at": "2026-11-30T10:09:26Z",
+    "expires_at": "2027-02-28T10:07:07Z",
+    "workflow_run": {
+      "id": 46396938698,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "e166650ae43f55b8c9b7a960dd3c80cad3d892ff"
+    }
+  },
+  {
+    "id": 15366095333,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM2NjA5NTMzMw==",
+    "name": "v1c-qa-9ecae90d4ae8150eaf7d1c31b3bb544ff48dd8db",
+    "size_in_bytes": 2176496,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15366095333",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15366095333/zip",
+    "expired": false,
+    "digest": "sha256:5cb5629f800dcb10fad70ca4b0e236d67d8bae9a7c90a530f152705cc7de97ff",
+    "created_at": "2026-11-30T09:58:25Z",
+    "updated_at": "2026-11-30T09:58:25Z",
+    "expires_at": "2027-02-28T09:54:48Z",
+    "workflow_run": {
+      "id": 46395002165,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "9ecae90d4ae8150eaf7d1c31b3bb544ff48dd8db"
+    }
+  },
+  {
+    "id": 15365712852,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM2NTcxMjg1Mg==",
+    "name": "v1c-qa-a8f147ada4c4a07840d54caa78cb0f4f7020a0ef",
+    "size_in_bytes": 2159144,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15365712852",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15365712852/zip",
+    "expired": false,
+    "digest": "sha256:fea5ac76626e93d1b38c1c060d051e5b387c4046579454115878000b9311e97c",
+    "created_at": "2026-11-30T09:48:44Z",
+    "updated_at": "2026-11-30T09:48:44Z",
+    "expires_at": "2027-02-28T09:46:12Z",
+    "workflow_run": {
+      "id": 46393665206,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "a8f147ada4c4a07840d54caa78cb0f4f7020a0ef"
+    }
+  },
+  {
+    "id": 15365505312,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM2NTUwNTMxMg==",
+    "name": "v1c-qa-a6fa14ca6b621c99caae3d38316f442865dacb36",
+    "size_in_bytes": 2136126,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15365505312",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15365505312/zip",
+    "expired": false,
+    "digest": "sha256:880cb3a87b33520a03ecd31f7beda8d232525e051d67d292db39ee33b2f81d99",
+    "created_at": "2026-11-30T09:33:46Z",
+    "updated_at": "2026-11-30T09:33:46Z",
+    "expires_at": "2027-02-28T09:30:13Z",
+    "workflow_run": {
+      "id": 46391121504,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "a6fa14ca6b621c99caae3d38316f442865dacb36"
+    }
+  },
+  {
+    "id": 15365025785,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM2NTAyNTc4NQ==",
+    "name": "v1c-qa-d5eb651b60d22ed1c6acc2e006ab1bf5cf551ff3",
+    "size_in_bytes": 2136118,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15365025785",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15365025785/zip",
+    "expired": false,
+    "digest": "sha256:2d260c3801404b35607bf2bda7c71d15fd1a26bffdff90cf62df7cfbc18f0261",
+    "created_at": "2026-11-30T09:34:50Z",
+    "updated_at": "2026-11-30T09:34:50Z",
+    "expires_at": "2027-02-28T09:31:21Z",
+    "workflow_run": {
+      "id": 46391315001,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "d5eb651b60d22ed1c6acc2e006ab1bf5cf551ff3"
+    }
+  },
+  {
+    "id": 15364807872,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM2NDgwNzg3Mg==",
+    "name": "v1c-qa-c178898ab850bc464820d860043f40c02982a503",
+    "size_in_bytes": 2158042,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15364807872",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15364807872/zip",
+    "expired": false,
+    "digest": "sha256:a5d16860fcace35b2de0802c3a2666ea749db139337c5c9082139da90b1119cd",
+    "created_at": "2026-11-30T09:45:12Z",
+    "updated_at": "2026-11-30T09:45:12Z",
+    "expires_at": "2027-02-28T09:41:43Z",
+    "workflow_run": {
+      "id": 46392961332,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "c178898ab850bc464820d860043f40c02982a503"
+    }
+  },
+  {
+    "id": 15364184084,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM2NDE4NDA4NA==",
+    "name": "v1c-qa-50339bcad58b5a467d7fbc970b200b7ad58f981e",
+    "size_in_bytes": 2159533,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15364184084",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15364184084/zip",
+    "expired": false,
+    "digest": "sha256:7b684dc585371e01a61b6bc3a055942e3f1f15cb9d5874beb2fd8b155550ec88",
+    "created_at": "2026-11-30T09:51:02Z",
+    "updated_at": "2026-11-30T09:51:02Z",
+    "expires_at": "2027-02-28T09:47:45Z",
+    "workflow_run": {
+      "id": 46393906365,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "50339bcad58b5a467d7fbc970b200b7ad58f981e"
+    }
+  },
+  {
+    "id": 15363718263,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM2MzcxODI2Mw==",
+    "name": "v1c-qa-56ea5f8552538afd6ae96428855b1db4fb44645e",
+    "size_in_bytes": 2158670,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15363718263",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15363718263/zip",
+    "expired": false,
+    "digest": "sha256:8fb92cc109c5f64987736ea6d6d15a17f7bdeca74776ec7553df02884687d317",
+    "created_at": "2026-11-30T09:45:58Z",
+    "updated_at": "2026-11-30T09:45:58Z",
+    "expires_at": "2027-02-28T09:42:32Z",
+    "workflow_run": {
+      "id": 46393089796,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "56ea5f8552538afd6ae96428855b1db4fb44645e"
+    }
+  },
+  {
+    "id": 15363011006,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM2MzAxMTAwNg==",
+    "name": "v1c-qa-8f6e9f6ceb840be3411d6507003f079ef69882f4",
+    "size_in_bytes": 2122274,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15363011006",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15363011006/zip",
+    "expired": false,
+    "digest": "sha256:d6eacda419f514afd8a17f15294a820d9a45d19ad18c21784ce185b73f4c6532",
+    "created_at": "2026-11-30T09:25:33Z",
+    "updated_at": "2026-11-30T09:25:33Z",
+    "expires_at": "2027-02-28T09:22:25Z",
+    "workflow_run": {
+      "id": 46389892938,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "8f6e9f6ceb840be3411d6507003f079ef69882f4"
+    }
+  },
+  {
+    "id": 15362188679,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM2MjE4ODY3OQ==",
+    "name": "v1c-qa-2f5836cfb62ce2d79fddce122e57ff5180f7ddca",
+    "size_in_bytes": 2123529,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15362188679",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15362188679/zip",
+    "expired": false,
+    "digest": "sha256:e83aa060c56f027ef32874a3ea10ba16f1c17625e35a72be26d14596db6a1a65",
+    "created_at": "2026-11-30T09:29:55Z",
+    "updated_at": "2026-11-30T09:29:55Z",
+    "expires_at": "2027-02-28T09:26:43Z",
+    "workflow_run": {
+      "id": 46390568705,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "2f5836cfb62ce2d79fddce122e57ff5180f7ddca"
+    }
+  },
+  {
+    "id": 15362072544,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM2MjA3MjU0NA==",
+    "name": "v1c-qa-664d3531d03cae948601c6c5f1d7c70912056d7b",
+    "size_in_bytes": 2123309,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15362072544",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15362072544/zip",
+    "expired": false,
+    "digest": "sha256:5939fddfd0b5c17c3ffb7d4ddb46b3c15bfea1255ffc342ef5a2e2f3343c1e82",
+    "created_at": "2026-11-30T09:21:09Z",
+    "updated_at": "2026-11-30T09:21:09Z",
+    "expires_at": "2027-02-28T09:17:46Z",
+    "workflow_run": {
+      "id": 46389161986,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "664d3531d03cae948601c6c5f1d7c70912056d7b"
+    }
+  },
+  {
+    "id": 15361650113,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM2MTY1MDExMw==",
+    "name": "v1c-qa-43b1ae6053e084c9f5b9824533977737cbf807d3",
+    "size_in_bytes": 2099355,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15361650113",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15361650113/zip",
+    "expired": false,
+    "digest": "sha256:3a73cb6707f4a4afb262942f895fbae7a5324823fe7b67d45af55670ff6e4ebb",
+    "created_at": "2026-11-30T08:59:16Z",
+    "updated_at": "2026-11-30T08:59:16Z",
+    "expires_at": "2027-02-28T08:56:02Z",
+    "workflow_run": {
+      "id": 46385928642,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "43b1ae6053e084c9f5b9824533977737cbf807d3"
+    }
+  },
+  {
+    "id": 15361349180,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM2MTM0OTE4MA==",
+    "name": "v1c-qa-225415d4c5582b7194da05a0f2d74509f0dc1ef2",
+    "size_in_bytes": 2123312,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15361349180",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15361349180/zip",
+    "expired": false,
+    "digest": "sha256:44358e4fe97802d9b441e569966729b9c8e256ae7c10c69c14fcb8fe02a51d59",
+    "created_at": "2026-11-30T09:16:39Z",
+    "updated_at": "2026-11-30T09:16:39Z",
+    "expires_at": "2027-02-28T09:13:55Z",
+    "workflow_run": {
+      "id": 46388571569,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "225415d4c5582b7194da05a0f2d74509f0dc1ef2"
+    }
+  },
+  {
+    "id": 15360826197,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM2MDgyNjE5Nw==",
+    "name": "v1c-qa-0333d591a8d97f9718569256eb6ae28fb0d28bcc",
+    "size_in_bytes": 2099375,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15360826197",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15360826197/zip",
+    "expired": false,
+    "digest": "sha256:a2e5cc4d98620e8fbd85213cb58b9e0f1aadef5dbd9d5379172d2573a05ff9e9",
+    "created_at": "2026-11-30T08:54:57Z",
+    "updated_at": "2026-11-30T08:54:57Z",
+    "expires_at": "2027-02-28T08:51:25Z",
+    "workflow_run": {
+      "id": 46385277107,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "0333d591a8d97f9718569256eb6ae28fb0d28bcc"
+    }
+  },
+  {
+    "id": 15359520127,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM1OTUyMDEyNw==",
+    "name": "v1c-qa-144bee8099d87ec0fdfbd89c4f35ee7cfcfa1462",
+    "size_in_bytes": 2092045,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15359520127",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15359520127/zip",
+    "expired": false,
+    "digest": "sha256:349312bb02fab5b1b63d444e1b37d847527ee3ac86fd78d12d549c0850ce57a2",
+    "created_at": "2026-11-30T08:22:14Z",
+    "updated_at": "2026-11-30T08:22:14Z",
+    "expires_at": "2027-02-28T08:19:28Z",
+    "workflow_run": {
+      "id": 46380699259,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "144bee8099d87ec0fdfbd89c4f35ee7cfcfa1462"
+    }
+  },
+  {
+    "id": 15359280561,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM1OTI4MDU2MQ==",
+    "name": "v1c-qa-21a25da6ed3840d0d97e1508c9744fb661772f87",
+    "size_in_bytes": 2097252,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15359280561",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15359280561/zip",
+    "expired": false,
+    "digest": "sha256:928542a580eaa3d83fa01031d6ffd8034080b7c048f9b6623ddd64fe4c8ac28a",
+    "created_at": "2026-11-30T08:27:22Z",
+    "updated_at": "2026-11-30T08:27:22Z",
+    "expires_at": "2027-02-28T08:23:58Z",
+    "workflow_run": {
+      "id": 46381348917,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "21a25da6ed3840d0d97e1508c9744fb661772f87"
+    }
+  },
+  {
+    "id": 15353207258,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM1MzIwNzI1OA==",
+    "name": "v1c-qa-02f9ce5936239cd177ad0d9fc3efd6f3be57214c",
+    "size_in_bytes": 905015,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15353207258",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15353207258/zip",
+    "expired": false,
+    "digest": "sha256:babf1d295719c0467b22637cb9ea020e40bb109f9895b4892dc9f3d21976357e",
+    "created_at": "2026-11-30T06:42:32Z",
+    "updated_at": "2026-11-30T06:42:32Z",
+    "expires_at": "2027-02-28T06:39:53Z",
+    "workflow_run": {
+      "id": 46367941387,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "02f9ce5936239cd177ad0d9fc3efd6f3be57214c"
+    }
+  },
+  {
+    "id": 15353148050,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM1MzE0ODA1MA==",
+    "name": "v1c-qa-9c67c14403b0b492afb5610a896048becc71dfd5",
+    "size_in_bytes": 2092018,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15353148050",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15353148050/zip",
+    "expired": false,
+    "digest": "sha256:5d64192851057266b54f25ab4b7f9940b2e3cae5659fc90cffc9d33fb82ec605",
+    "created_at": "2026-11-30T06:47:06Z",
+    "updated_at": "2026-11-30T06:47:06Z",
+    "expires_at": "2027-02-28T06:44:00Z",
+    "workflow_run": {
+      "id": 46368440374,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "9c67c14403b0b492afb5610a896048becc71dfd5"
+    }
+  },
+  {
+    "id": 15352915478,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM1MjkxNTQ3OA==",
+    "name": "v1c-qa-d94d211edd54c58e09080029ae6b805869f41223",
+    "size_in_bytes": 888325,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15352915478",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15352915478/zip",
+    "expired": false,
+    "digest": "sha256:b8f8895c9d03e7dfba5eecb3162c6859b097e6937cd4dda31cd1629182220f6a",
+    "created_at": "2026-11-30T06:22:07Z",
+    "updated_at": "2026-11-30T06:22:07Z",
+    "expires_at": "2027-02-28T06:19:58Z",
+    "workflow_run": {
+      "id": 46365559775,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "d94d211edd54c58e09080029ae6b805869f41223"
+    }
+  },
+  {
+    "id": 15352879844,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM1Mjg3OTg0NA==",
+    "name": "v1c-qa-2f149f721bb9047bf160cde8177ab4d87fd6d5b6",
+    "size_in_bytes": 2092081,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15352879844",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15352879844/zip",
+    "expired": false,
+    "digest": "sha256:e07053fd74dce0ef99bfd86b94bc65f679911e7abf4984ffff83988a1dd1e322",
+    "created_at": "2026-11-30T06:51:40Z",
+    "updated_at": "2026-11-30T06:51:40Z",
+    "expires_at": "2027-02-28T06:48:29Z",
+    "workflow_run": {
+      "id": 46368990128,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "2f149f721bb9047bf160cde8177ab4d87fd6d5b6"
+    }
+  },
+  {
+    "id": 15352502591,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM1MjUwMjU5MQ==",
+    "name": "v1c-qa-b98318291eedc6d61a03374ff91af421fd36abb5",
+    "size_in_bytes": 889182,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15352502591",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15352502591/zip",
+    "expired": false,
+    "digest": "sha256:5d730f03dc60bfac650e4597da811946886a2f1583b2dc0fd04e85ce7934ed6f",
+    "created_at": "2026-11-30T06:28:22Z",
+    "updated_at": "2026-11-30T06:28:22Z",
+    "expires_at": "2027-02-28T06:26:24Z",
+    "workflow_run": {
+      "id": 46366327136,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "b98318291eedc6d61a03374ff91af421fd36abb5"
+    }
+  },
+  {
+    "id": 15352027989,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM1MjAyNzk4OQ==",
+    "name": "v1c-qa-3cbbe5fe72bd65d63f1d6c8adebf2a1396a98db4",
+    "size_in_bytes": 889209,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15352027989",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15352027989/zip",
+    "expired": false,
+    "digest": "sha256:fc0c9977f4b7acb5b472292534980eb0434810bffc2b14c91d0fbdc625d61a75",
+    "created_at": "2026-11-30T06:25:25Z",
+    "updated_at": "2026-11-30T06:25:25Z",
+    "expires_at": "2027-02-28T06:23:05Z",
+    "workflow_run": {
+      "id": 46365930918,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "3cbbe5fe72bd65d63f1d6c8adebf2a1396a98db4"
+    }
+  },
+  {
+    "id": 15351284691,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM1MTI4NDY5MQ==",
+    "name": "v1c-qa-39236aaf7bc17af9ba2b3982d867c2a7939babfe",
+    "size_in_bytes": 888547,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15351284691",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15351284691/zip",
+    "expired": false,
+    "digest": "sha256:4359952b2e1a14e9bf37e4a8fff9d31d9e320662b320c6ad6bb28deae8993157",
+    "created_at": "2026-11-30T06:17:23Z",
+    "updated_at": "2026-11-30T06:17:23Z",
+    "expires_at": "2027-02-28T06:15:21Z",
+    "workflow_run": {
+      "id": 46365037733,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "39236aaf7bc17af9ba2b3982d867c2a7939babfe"
+    }
+  },
+  {
+    "id": 15350372723,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM1MDM3MjcyMw==",
+    "name": "v1c-qa-254f725379745529088d9e362d2a396a8221579d",
+    "size_in_bytes": 861199,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15350372723",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15350372723/zip",
+    "expired": false,
+    "digest": "sha256:b1fdb398ef7a85f4334ea78c257fda14ba01dc447578b342e84396b8e7a6c5c6",
+    "created_at": "2026-11-30T05:50:44Z",
+    "updated_at": "2026-11-30T05:50:44Z",
+    "expires_at": "2027-02-28T05:48:44Z",
+    "workflow_run": {
+      "id": 46362070408,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "254f725379745529088d9e362d2a396a8221579d"
+    }
+  },
+  {
+    "id": 15350357629,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM1MDM1NzYyOQ==",
+    "name": "v1c-qa-2ba2ca3a161c6d8a8764b727549c9315a45a96fc",
+    "size_in_bytes": 861171,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15350357629",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15350357629/zip",
+    "expired": false,
+    "digest": "sha256:7391fe5f00ac4fbc344c5b9638a26b24e7889caec567ebb4664332698ee7e047",
+    "created_at": "2026-11-30T05:47:48Z",
+    "updated_at": "2026-11-30T05:47:48Z",
+    "expires_at": "2027-02-28T05:45:53Z",
+    "workflow_run": {
+      "id": 46361759410,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "2ba2ca3a161c6d8a8764b727549c9315a45a96fc"
+    }
+  },
+  {
+    "id": 15349776366,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM0OTc3NjM2Ng==",
+    "name": "v1c-qa-7cb586134f2053773b547ad84eebfde270b3f54e",
+    "size_in_bytes": 784780,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15349776366",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15349776366/zip",
+    "expired": false,
+    "digest": "sha256:9c8668fbe8dda457340e0ff1d066652930794d0b87b59eb554117e21d2194de8",
+    "created_at": "2026-11-30T05:20:46Z",
+    "updated_at": "2026-11-30T05:20:46Z",
+    "expires_at": "2027-02-28T05:19:02Z",
+    "workflow_run": {
+      "id": 46358760013,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "7cb586134f2053773b547ad84eebfde270b3f54e"
+    }
+  },
+  {
+    "id": 15349087889,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM0OTA4Nzg4OQ==",
+    "name": "v1c-qa-3284e2b83fb94379a9e70bd99706c738ebf83371",
+    "size_in_bytes": 784780,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15349087889",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15349087889/zip",
+    "expired": false,
+    "digest": "sha256:777cdd7e6c21e954754343d19b2a33cbd44087ff83cb4f76bbe506f28caa863f",
+    "created_at": "2026-11-30T05:24:00Z",
+    "updated_at": "2026-11-30T05:24:00Z",
+    "expires_at": "2027-02-28T05:21:47Z",
+    "workflow_run": {
+      "id": 46359074400,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "3284e2b83fb94379a9e70bd99706c738ebf83371"
+    }
+  },
+  {
+    "id": 15348323961,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM0ODMyMzk2MQ==",
+    "name": "v1c-qa-d8cd294453bd5d1582183029e1cfa3e99d174c8c",
+    "size_in_bytes": 783581,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15348323961",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15348323961/zip",
+    "expired": false,
+    "digest": "sha256:8c437d71e8578d9f36b6faee5e8162f17d97ec069a0660622addaf757f731bc5",
+    "created_at": "2026-11-30T05:01:00Z",
+    "updated_at": "2026-11-30T05:01:00Z",
+    "expires_at": "2027-02-28T04:58:59Z",
+    "workflow_run": {
+      "id": 46356606395,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "d8cd294453bd5d1582183029e1cfa3e99d174c8c"
+    }
+  },
+  {
+    "id": 15347831258,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM0NzgzMTI1OA==",
+    "name": "v1c-qa-0803965d55aad6f8b40108854e8cc034afe80a61",
+    "size_in_bytes": 782463,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15347831258",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15347831258/zip",
+    "expired": false,
+    "digest": "sha256:2774c1e10186651df29525ddc158997e0f891b069dd0dcf39d3ca73594cb9257",
+    "created_at": "2026-11-30T04:38:32Z",
+    "updated_at": "2026-11-30T04:38:32Z",
+    "expires_at": "2027-02-28T04:36:35Z",
+    "workflow_run": {
+      "id": 46354334238,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "0803965d55aad6f8b40108854e8cc034afe80a61"
+    }
+  },
+  {
+    "id": 15347740638,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM0Nzc0MDYzOA==",
+    "name": "v1c-qa-e5629ec992a34f416e079325c610cd309c2e3ca7",
+    "size_in_bytes": 782461,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15347740638",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15347740638/zip",
+    "expired": false,
+    "digest": "sha256:72d79c8ec89aaea07be940413c6fc549e21e435c7bbbc0e85c658131f26c8d45",
+    "created_at": "2026-11-30T04:35:40Z",
+    "updated_at": "2026-11-30T04:35:40Z",
+    "expires_at": "2027-02-28T04:33:33Z",
+    "workflow_run": {
+      "id": 46354015460,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "e5629ec992a34f416e079325c610cd309c2e3ca7"
+    }
+  },
+  {
+    "id": 15347674983,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM0NzY3NDk4Mw==",
+    "name": "v1c-qa-1f844fc38423c64e317f582b43ded5081bfafb7a",
+    "size_in_bytes": 783576,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15347674983",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15347674983/zip",
+    "expired": false,
+    "digest": "sha256:907b46cd78858d36cb071931196146024bd38948821a199db4f03a52f459677a",
+    "created_at": "2026-11-30T05:04:18Z",
+    "updated_at": "2026-11-30T05:04:18Z",
+    "expires_at": "2027-02-28T05:02:04Z",
+    "workflow_run": {
+      "id": 46356932737,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "1f844fc38423c64e317f582b43ded5081bfafb7a"
+    }
+  },
+  {
+    "id": 15346035861,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM0NjAzNTg2MQ==",
+    "name": "v1c-qa-4eccffc8f2034d2d57a306f400877c3b6001f6d8",
+    "size_in_bytes": 780443,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15346035861",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15346035861/zip",
+    "expired": false,
+    "digest": "sha256:393a2ff70557dc170eccdc2409a94340c6803b216af099720af45758dd43731b",
+    "created_at": "2026-11-30T03:55:36Z",
+    "updated_at": "2026-11-30T03:55:36Z",
+    "expires_at": "2027-02-28T03:53:57Z",
+    "workflow_run": {
+      "id": 46349880516,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "4eccffc8f2034d2d57a306f400877c3b6001f6d8"
+    }
+  },
+  {
+    "id": 15346013700,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM0NjAxMzcwMA==",
+    "name": "v1c-qa-ba6756b9503c34e291ab6a92f5de3ee4b52e5794",
+    "size_in_bytes": 781339,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15346013700",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15346013700/zip",
+    "expired": false,
+    "digest": "sha256:d50a229543681100cd32bf49c2027fb0447d2db209a407989c732c09d0c91d1b",
+    "created_at": "2026-11-30T04:06:41Z",
+    "updated_at": "2026-11-30T04:06:41Z",
+    "expires_at": "2027-02-28T04:05:08Z",
+    "workflow_run": {
+      "id": 46350990643,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "ba6756b9503c34e291ab6a92f5de3ee4b52e5794"
+    }
+  },
+  {
+    "id": 15345514931,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM0NTUxNDkzMQ==",
+    "name": "v1c-qa-9594142f3958aa5ee520fba4002f7262e0b24565",
+    "size_in_bytes": 781314,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15345514931",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15345514931/zip",
+    "expired": false,
+    "digest": "sha256:ae42c19c8518da6359bc694c55943b39f5dffadecf54112b9ef7eeed04fc4fa3",
+    "created_at": "2026-11-30T04:04:08Z",
+    "updated_at": "2026-11-30T04:04:08Z",
+    "expires_at": "2027-02-28T04:02:16Z",
+    "workflow_run": {
+      "id": 46350699389,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "9594142f3958aa5ee520fba4002f7262e0b24565"
+    }
+  },
+  {
+    "id": 15345311089,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM0NTMxMTA4OQ==",
+    "name": "v1c-qa-88e3f40f40d352f684d03fac959fcda8f2d22f2b",
+    "size_in_bytes": 779650,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15345311089",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15345311089/zip",
+    "expired": false,
+    "digest": "sha256:792d5737bcc239bd93bb446f81bad642b292c019cf3d0e8b5961a71da0948d64",
+    "created_at": "2026-11-30T03:35:24Z",
+    "updated_at": "2026-11-30T03:35:24Z",
+    "expires_at": "2027-02-28T03:34:05Z",
+    "workflow_run": {
+      "id": 46347871964,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "88e3f40f40d352f684d03fac959fcda8f2d22f2b"
+    }
+  },
+  {
+    "id": 15345183784,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM0NTE4Mzc4NA==",
+    "name": "v1c-qa-052010d206baa3780fe70ae1d92df9e51b1c3a1d",
+    "size_in_bytes": 780442,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15345183784",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15345183784/zip",
+    "expired": false,
+    "digest": "sha256:888f2d6f8eb61efc9bef31293bd0cd1b46a0ec7cacc06a42f9be87b21e554222",
+    "created_at": "2026-11-30T03:53:13Z",
+    "updated_at": "2026-11-30T03:53:13Z",
+    "expires_at": "2027-02-28T03:51:20Z",
+    "workflow_run": {
+      "id": 46349627107,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "052010d206baa3780fe70ae1d92df9e51b1c3a1d"
+    }
+  },
+  {
+    "id": 15345136736,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM0NTEzNjczNg==",
+    "name": "v1c-qa-83648e9a9e25a1c1757255e7900a26165815413a",
+    "size_in_bytes": 779153,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15345136736",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15345136736/zip",
+    "expired": false,
+    "digest": "sha256:fc7d3a384221e63d499a7176d748ec67490590b51f8214bb19c57cd6d4fad1da",
+    "created_at": "2026-11-30T03:37:10Z",
+    "updated_at": "2026-11-30T03:37:10Z",
+    "expires_at": "2027-02-28T03:35:24Z",
+    "workflow_run": {
+      "id": 46347772775,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "83648e9a9e25a1c1757255e7900a26165815413a"
+    }
+  },
+  {
+    "id": 15345078089,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM0NTA3ODA4OQ==",
+    "name": "v1c-qa-14c4d239aa3f8351585e8afb43bc7b5f576357a3",
+    "size_in_bytes": 779636,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15345078089",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15345078089/zip",
+    "expired": false,
+    "digest": "sha256:4c573123a980d2cd59fbbe127c6256dd5bae9878a076165795c3ce9b67014363",
+    "created_at": "2026-11-30T03:37:52Z",
+    "updated_at": "2026-11-30T03:37:52Z",
+    "expires_at": "2027-02-28T03:36:17Z",
+    "workflow_run": {
+      "id": 46348097959,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "14c4d239aa3f8351585e8afb43bc7b5f576357a3"
+    }
+  },
+  {
+    "id": 15342881094,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM0Mjg4MTA5NA==",
+    "name": "v1c-qa-104cf5df7931a2c30a2138e0cb6fa110510a9d71",
+    "size_in_bytes": 778977,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15342881094",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15342881094/zip",
+    "expired": false,
+    "digest": "sha256:74cb658c7065645533005cdfee0169e7b13112a331a974c7f94aa09268641962",
+    "created_at": "2026-11-30T02:43:36Z",
+    "updated_at": "2026-11-30T02:43:36Z",
+    "expires_at": "2027-02-28T02:41:50Z",
+    "workflow_run": {
+      "id": 46342469615,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "104cf5df7931a2c30a2138e0cb6fa110510a9d71"
+    }
+  },
+  {
+    "id": 15342796082,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM0Mjc5NjA4Mg==",
+    "name": "v1c-qa-6bb57127bbd08dac7e8772f8a04beb95158bcc89",
+    "size_in_bytes": 16195,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15342796082",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15342796082/zip",
+    "expired": false,
+    "digest": "sha256:36b005411cbead18182e307477d669817e2b06195ccdcb4e4e05828df042228f",
+    "created_at": "2026-11-30T02:39:45Z",
+    "updated_at": "2026-11-30T02:39:45Z",
+    "expires_at": "2027-02-28T02:38:19Z",
+    "workflow_run": {
+      "id": 46342113010,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "6bb57127bbd08dac7e8772f8a04beb95158bcc89"
+    }
+  },
+  {
+    "id": 15341344394,
+    "node_id": "MDg6QXJ0aWZhY3QxNTM0MTM0NDM5NA==",
+    "name": "v1c-qa-ee4a4774f219bd01613a6dc93a271ae9fc2f9b51",
+    "size_in_bytes": 15606,
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15341344394",
+    "archive_download_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/artifacts/15341344394/zip",
+    "expired": false,
+    "digest": "sha256:edced9f6685f33a95d99c77d82da7f439abff611ae5f8e6923170eb3f3f0cecc",
+    "created_at": "2026-11-30T02:32:39Z",
+    "updated_at": "2026-11-30T02:32:39Z",
+    "expires_at": "2027-02-28T02:31:28Z",
+    "workflow_run": {
+      "id": 46341409334,
+      "repository_id": 1477230039,
+      "head_repository_id": 1477230039,
+      "head_branch": "develop/v1c",
+      "head_sha": "ee4a4774f219bd01613a6dc93a271ae9fc2f9b51"
+    }
+  }
+]

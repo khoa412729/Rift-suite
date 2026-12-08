@@ -1,0 +1,84 @@
+[
+  {
+    "sha": "77fe1fa273f98eb173ba33f7853bd670ed51201f",
+    "node_id": "C_kwDOWAzAMtoAKDc3ZmUxZmEyNzNmOThlYjE3M2JhMzNmNzg1M2JkNjcwZWQ1MTIwMWY",
+    "commit": {
+      "author": {
+        "name": "khoa412729",
+        "email": "khoa412729@gmail.com",
+        "date": "2026-11-30T02:07:24Z"
+      },
+      "committer": {
+        "name": "khoa412729",
+        "email": "khoa412729@gmail.com",
+        "date": "2026-11-30T02:07:24Z"
+      },
+      "message": "Fix narrow viewport header overflow and remove redundant uploaded Git bundle\n\nPreserve canonical inputs and combat engine. Extend focused QA with compact header and wider-font assertions; regenerate standalone runtime. The uploaded Git bundle remains in history.",
+      "tree": {
+        "sha": "dd58dd4543a1ff8d591486d1437d37660fbad5dd",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/dd58dd4543a1ff8d591486d1437d37660fbad5dd"
+      },
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/77fe1fa273f98eb173ba33f7853bd670ed51201f",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/commits/77fe1fa273f98eb173ba33f7853bd670ed51201f",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/77fe1fa273f98eb173ba33f7853bd670ed51201f",
+    "comments_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/commits/77fe1fa273f98eb173ba33f7853bd670ed51201f/comments",
+    "author": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "a484e49b9194ee1dc8083ab09763a6c7fec12db3",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/commits/a484e49b9194ee1dc8083ab09763a6c7fec12db3",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/a484e49b9194ee1dc8083ab09763a6c7fec12db3"
+      }
+    ]
+  }
+]

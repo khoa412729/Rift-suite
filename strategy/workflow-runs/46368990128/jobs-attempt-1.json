@@ -1,0 +1,270 @@
+[
+  {
+    "id": 141681198837,
+    "run_id": 46368990128,
+    "workflow_name": "Strategist checkpoint smoke QA",
+    "head_branch": "develop/v1c",
+    "run_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/runs/46368990128",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOWAy9188AAAAg_NuG9Q",
+    "head_sha": "2f149f721bb9047bf160cde8177ab4d87fd6d5b6",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/jobs/141681198837",
+    "html_url": "https://github.com/khoa412729/Rift-Strategy/actions/runs/46368990128/job/141681198837",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T06:48:29Z",
+    "started_at": "2026-11-30T06:48:31Z",
+    "completed_at": "2026-11-30T06:51:42Z",
+    "name": "smoke",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-11-30T06:48:32Z",
+        "completed_at": "2026-11-30T06:48:33Z"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-11-30T06:48:33Z",
+        "completed_at": "2026-11-30T06:48:35Z"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-11-30T06:48:35Z",
+        "completed_at": "2026-11-30T06:48:36Z"
+      },
+      {
+        "name": "Protected foundation",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-11-30T06:48:36Z",
+        "completed_at": "2026-11-30T06:48:36Z"
+      },
+      {
+        "name": "Product boundary packaging and negative controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-11-30T06:48:36Z",
+        "completed_at": "2026-11-30T06:48:36Z"
+      },
+      {
+        "name": "Research schema and negative controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-11-30T06:48:36Z",
+        "completed_at": "2026-11-30T06:48:36Z"
+      },
+      {
+        "name": "Reproducible HTML",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-11-30T06:48:36Z",
+        "completed_at": "2026-11-30T06:48:36Z"
+      },
+      {
+        "name": "Install browser QA dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-11-30T06:48:36Z",
+        "completed_at": "2026-11-30T06:49:18Z"
+      },
+      {
+        "name": "UI and data contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-11-30T06:49:18Z",
+        "completed_at": "2026-11-30T06:49:30Z"
+      },
+      {
+        "name": "Decision context controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-11-30T06:49:30Z",
+        "completed_at": "2026-11-30T06:49:32Z"
+      },
+      {
+        "name": "Reviewed control-window decision controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-11-30T06:49:32Z",
+        "completed_at": "2026-11-30T06:49:34Z"
+      },
+      {
+        "name": "Intelligence and all-role regression",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-11-30T06:49:34Z",
+        "completed_at": "2026-11-30T06:49:49Z"
+      },
+      {
+        "name": "Full sampled stress",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-11-30T06:49:49Z",
+        "completed_at": "2026-11-30T06:50:03Z"
+      },
+      {
+        "name": "Version-aware all-role and import compatibility",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-11-30T06:50:03Z",
+        "completed_at": "2026-11-30T06:50:07Z"
+      },
+      {
+        "name": "Ranking A/B and decision fixture regression",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-11-30T06:50:07Z",
+        "completed_at": "2026-11-30T06:50:17Z"
+      },
+      {
+        "name": "Historical Draft and briefing exact parity (frozen checkpoint)",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-11-30T06:50:17Z",
+        "completed_at": "2026-11-30T06:50:33Z"
+      },
+      {
+        "name": "Historical runtime lifecycle exact parity (frozen checkpoint)",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-11-30T06:50:33Z",
+        "completed_at": "2026-11-30T06:50:39Z"
+      },
+      {
+        "name": "Reviewed target-access decision benchmark",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-11-30T06:50:39Z",
+        "completed_at": "2026-11-30T06:50:41Z"
+      },
+      {
+        "name": "Reviewed damage-delivery decision benchmark",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-11-30T06:50:41Z",
+        "completed_at": "2026-11-30T06:50:45Z"
+      },
+      {
+        "name": "Reviewed survivability decision benchmark",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20,
+        "started_at": "2026-11-30T06:50:45Z",
+        "completed_at": "2026-11-30T06:50:48Z"
+      },
+      {
+        "name": "Reviewed power-window decision benchmark",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21,
+        "started_at": "2026-11-30T06:50:48Z",
+        "completed_at": "2026-11-30T06:50:51Z"
+      },
+      {
+        "name": "Conditional strategic decision synthesis",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22,
+        "started_at": "2026-11-30T06:50:51Z",
+        "completed_at": "2026-11-30T06:50:55Z"
+      },
+      {
+        "name": "Independent editorial decision quality audit (report, not release acceptance)",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23,
+        "started_at": "2026-11-30T06:50:55Z",
+        "completed_at": "2026-11-30T06:50:59Z"
+      },
+      {
+        "name": "Historical regression reconciliation",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 24,
+        "started_at": "2026-11-30T06:50:59Z",
+        "completed_at": "2026-11-30T06:51:32Z"
+      },
+      {
+        "name": "Current coverage, CSV and storage fallback",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 25,
+        "started_at": "2026-11-30T06:51:32Z",
+        "completed_at": "2026-11-30T06:51:35Z"
+      },
+      {
+        "name": "Actual desktop Chromium file-origin compatibility (report)",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 26,
+        "started_at": "2026-11-30T06:51:35Z",
+        "completed_at": "2026-11-30T06:51:38Z"
+      },
+      {
+        "name": "Retain current candidate test evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 27,
+        "started_at": "2026-11-30T06:51:38Z",
+        "completed_at": "2026-11-30T06:51:40Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 53,
+        "started_at": "2026-11-30T06:51:40Z",
+        "completed_at": "2026-11-30T06:51:40Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 54,
+        "started_at": "2026-11-30T06:51:40Z",
+        "completed_at": "2026-11-30T06:51:40Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 55,
+        "started_at": "2026-11-30T06:51:40Z",
+        "completed_at": "2026-11-30T06:51:40Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/check-runs/141681198837",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "runner_id": 1000000043,
+    "runner_name": "GitHub Actions 1000000043",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  }
+]

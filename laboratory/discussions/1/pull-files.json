@@ -1,0 +1,49 @@
+[
+  {
+    "sha": "b215d1eba0718635137181078491dc68326e6887",
+    "filename": "Rift_Laboratory_v1_1_preview.html",
+    "status": "modified",
+    "additions": 13,
+    "deletions": 0,
+    "changes": 13,
+    "blob_url": "https://github.com/khoa412729/Rift-Laboratory/blob/77fe1fa273f98eb173ba33f7853bd670ed51201f/Rift_Laboratory_v1_1_preview.html",
+    "raw_url": "https://github.com/khoa412729/Rift-Laboratory/raw/77fe1fa273f98eb173ba33f7853bd670ed51201f/Rift_Laboratory_v1_1_preview.html",
+    "contents_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/contents/Rift_Laboratory_v1_1_preview.html?ref=77fe1fa273f98eb173ba33f7853bd670ed51201f",
+    "patch": "@@ -14,6 +14,19 @@\n \n /* Keyboard navigation: visible focus without changing pointer appearance. */\n .rw-active :is(button,input,select,textarea,summary):focus-visible{outline:2px solid #77d6bc;outline-offset:2px}.rw-title h1:focus{outline:none}\n+/* Keep compact headers within their actual width, including wider system fonts. */\n+@media(max-width:480px){\n+  .rw-active .head{flex-wrap:wrap;gap:8px}\n+  .rw-active .brand{min-width:0;flex:1 1 160px}\n+  .rw-active .brand .mark{flex:0 0 32px}\n+  .rw-active .brand>div:last-child{min-width:0;overflow-wrap:anywhere}\n+  .rw-active .header-actions{min-width:0;max-width:100%;flex:0 1 auto}\n+  .rw-active .header-actions button{max-width:100%;overflow-wrap:anywhere}\n+  .rw-title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);gap:8px}\n+  .rw-title>div:first-child{overflow-wrap:anywhere}\n+  .rw-version{white-space:normal;overflow-wrap:anywhere;max-width:110px}\n+  .rw-columns{grid-template-columns:minmax(0,1fr)}\n+}\n </style></head><body><header><div class=\"head\"><div class=\"brand\"><div class=\"mark\">◈</div><div><strong>RIFT LABORATORY</strong><div class=\"caption\">RESEARCH WORKSPACE / V1.1</div></div></div><div class=\"header-actions\"><button id=\"labSwitchR3\" type=\"button\">Legacy labs</button></div></div></header><div class=\"layout\"><aside class=\"sidebar\" id=\"nav\"></aside><main id=\"app\"></main></div><div id=\"toast\" class=\"toast hidden\" role=\"status\"></div><script>const LANES=['Baron','Jungle','Mid','ADC','Support'], ORDER=['B1','R1','R2','B2','B3','R3','R4','B4','B5','R5'], GROUPS=[['B1'],['R1','R2'],['B2','B3'],['R3','R4'],['B4','B5'],['R5']];\n const RAW=[\n `Shen,53.12,2.21,.59;Teemo,52.88,5.02,24.07;Malphite,52.17,5.73,34.61;Ambessa,51.91,2.84,1.17;K'Santé,51.84,8.33,20.25;Wukong,51.58,1.75,.43;Olaf,51.57,1.23,1.76;Garen,51.50,13.05,2.42;Vayne,51.38,1.97,5.12;Mordekaiser,51.37,10.17,34.82;Ornn,50.96,1.85,.19;Gwen,50.83,4.48,4.97;Gnar,50.76,4.35,.75;Kalista,50.72,2.24,14.17;Jax,50.64,4.45,.51;Cho'Gath,50.57,7.33,27.12;Sett,50.46,7.39,1.26;Nautilus,50.34,1.20,5.73;Aatrox,50.16,6.69,8.50;Smolder,50.14,1.33,7.05;Kayle,50.12,1.79,.18;Fiora,50.10,3.25,.64;Dr. Mundo,50.09,6.31,1.98;Vladimir,50,1.20,3.08;Darius,49.98,14.65,12.99;Camille,49.83,2.59,.14;Sion,49.80,2.15,.26;Kennen,49.68,2.91,.87;Poppy,49.68,1.51,.23;Volibear,49.47,4.91,4.95;Rumble,49.43,2.11,.39;Yone,49.22,4.92,6.28;Jayce,49.09,3.94,3.66;Renekton,48.92,4.56,.41;Urgot,48.91,3.65,1.96;Akali,48.61,1.23,3.24;Riven,48.36,1.73,.27;Yasuo,47.31,2.17,9.22;Sylas,47.15,3.22,67.01;Nasus,46.97,6.19,2.47;Irelia,46.63,2.25,.97;Tryndamere,45.67,1.86,20.62`,"
+  },
+  {
+    "sha": "4cd23534f194ce6864b379b200052ac702d870ca",
+    "filename": "Rift_Laboratory_v1_1_rc1.git.bundle",
+    "status": "removed",
+    "additions": 0,
+    "deletions": 0,
+    "changes": 0,
+    "blob_url": "https://github.com/khoa412729/Rift-Laboratory/blob/a484e49b9194ee1dc8083ab09763a6c7fec12db3/Rift_Laboratory_v1_1_rc1.git.bundle",
+    "raw_url": "https://github.com/khoa412729/Rift-Laboratory/raw/a484e49b9194ee1dc8083ab09763a6c7fec12db3/Rift_Laboratory_v1_1_rc1.git.bundle",
+    "contents_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/contents/Rift_Laboratory_v1_1_rc1.git.bundle?ref=a484e49b9194ee1dc8083ab09763a6c7fec12db3"
+  },
+  {
+    "sha": "428116711198b916393f0bcda915e67a90263336",
+    "filename": "dev/qa_v11.py",
+    "status": "modified",
+    "additions": 6,
+    "deletions": 0,
+    "changes": 6,
+    "blob_url": "https://github.com/khoa412729/Rift-Laboratory/blob/77fe1fa273f98eb173ba33f7853bd670ed51201f/dev%2Fqa_v11.py",
+    "raw_url": "https://github.com/khoa412729/Rift-Laboratory/raw/77fe1fa273f98eb173ba33f7853bd670ed51201f/dev%2Fqa_v11.py",
+    "contents_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/contents/dev%2Fqa_v11.py?ref=77fe1fa273f98eb173ba33f7853bd670ed51201f",
+    "patch": "@@ -49,6 +49,12 @@ def page(f):\n   p.set_viewport_size({'width':width,'height':height})\n   for v in ['builds','combat','knowledge','diagnostics']:\n    go(p,v);ck(p.evaluate('document.documentElement.scrollWidth')<=width,f'no overflow {v} {width}x{height}')\n+   if width==320:\n+    ck(p.evaluate('''()=>[...document.querySelectorAll('.head,.rw-title,.rw-version')].every(e=>e.scrollWidth<=e.clientWidth+1)'''),f'compact header fits {v}')\n+    wide=p.add_style_tag(content='body{font-family:monospace} .rw-version small{font-size:12px!important}')\n+    try:\n+     ck(p.evaluate('''()=>document.documentElement.scrollWidth<=320&&[...document.querySelectorAll('.head,.rw-title,.rw-version')].every(e=>e.scrollWidth<=e.clientWidth+1)'''),f'compact header fits wider font {v}')\n+    finally:wide.evaluate('e=>e.remove()')\n    if width==390:p.screenshot(path=str(QA/f'{v}_390.png'),full_page=True)\n  go(p,'knowledge');ck(p.locator('#rw-audit-count').inner_text()=='227 / 227 records','full catalog audit');go(p,'diagnostics');act(p,'legacy-workspace');ck(p.locator('#labFormR3').count()==1,'legacy reachable');p.locator('#rw-back-main').click();ck(p.locator('.rw-root').count()==1 and p.evaluate('rwDraft.n===\"Lux\"'),'return keeps independent session');ck(not errors,'zero uncaught browser errors');b.close()\n r={'status':'PASS','assertions':len(checks),'checks':checks,'parity':240,'roster':roster,'stress':stress,'preset_outcomes':presets,'html_sha256':hashlib.sha256(H.read_bytes()).hexdigest()};(QA/'focused.json').write_text(json.dumps(r,indent=2,ensure_ascii=False));print(json.dumps({k:v for k,v in r.items() if k not in ['roster','checks']},ensure_ascii=False))"
+  },
+  {
+    "sha": "bc4397c9bebe5ecb4a2ff0507ceae781eec7546d",
+    "filename": "dev/workspace.css",
+    "status": "modified",
+    "additions": 13,
+    "deletions": 0,
+    "changes": 13,
+    "blob_url": "https://github.com/khoa412729/Rift-Laboratory/blob/77fe1fa273f98eb173ba33f7853bd670ed51201f/dev%2Fworkspace.css",
+    "raw_url": "https://github.com/khoa412729/Rift-Laboratory/raw/77fe1fa273f98eb173ba33f7853bd670ed51201f/dev%2Fworkspace.css",
+    "contents_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/contents/dev%2Fworkspace.css?ref=77fe1fa273f98eb173ba33f7853bd670ed51201f",
+    "patch": "@@ -12,3 +12,16 @@ body.rw-active{--rw-bg:#0b111a;--rw-panel:#121d2b;--rw-border:#2a3b4e;--rw-muted\n \n /* Keyboard navigation: visible focus without changing pointer appearance. */\n .rw-active :is(button,input,select,textarea,summary):focus-visible{outline:2px solid #77d6bc;outline-offset:2px}.rw-title h1:focus{outline:none}\n+/* Keep compact headers within their actual width, including wider system fonts. */\n+@media(max-width:480px){\n+  .rw-active .head{flex-wrap:wrap;gap:8px}\n+  .rw-active .brand{min-width:0;flex:1 1 160px}\n+  .rw-active .brand .mark{flex:0 0 32px}\n+  .rw-active .brand>div:last-child{min-width:0;overflow-wrap:anywhere}\n+  .rw-active .header-actions{min-width:0;max-width:100%;flex:0 1 auto}\n+  .rw-active .header-actions button{max-width:100%;overflow-wrap:anywhere}\n+  .rw-title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);gap:8px}\n+  .rw-title>div:first-child{overflow-wrap:anywhere}\n+  .rw-version{white-space:normal;overflow-wrap:anywhere;max-width:110px}\n+  .rw-columns{grid-template-columns:minmax(0,1fr)}\n+}"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "refs/heads/consolidate/rift-suite": "a91e64aa326d105a27f2d097262c9dd5e9b59f90",
+  "refs/heads/develop/core-snapshot-pilot": "145d6fd2bbdbd1886d45054ab9a6f68c50735e2d",
+  "refs/heads/develop/v1.1": "278a28d6fa5446ebb257e5f86ce269426a704d8d",
+  "refs/heads/fix/v1.1-ci-responsive": "77fe1fa273f98eb173ba33f7853bd670ed51201f",
+  "refs/heads/main": "395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b",
+  "refs/tags/v1.1-rc.1": "86ad334afb8d901a2cd2ce4944f7188390f29f8a"
+}

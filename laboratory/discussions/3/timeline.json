@@ -1,0 +1,3317 @@
+[
+  {
+    "sha": "25528cc88b928936a2b4fde7b3cc38dda03670e9",
+    "node_id": "C_kwDOWAzAMtoAKDI1NTI4Y2M4OGI5Mjg5MzZhMmI0ZmRlN2IzY2MzOGRkYTAzNjcwZTk",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/25528cc88b928936a2b4fde7b3cc38dda03670e9",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/25528cc88b928936a2b4fde7b3cc38dda03670e9",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T02:27:53Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T02:27:53Z"
+    },
+    "tree": {
+      "sha": "14303417ddae638703936602680f29105be52f19",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/14303417ddae638703936602680f29105be52f19"
+    },
+    "message": "Record v1.1 consolidation baseline and evidence contract",
+    "parents": [
+      {
+        "sha": "395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "1fef1724546c87203e9433581f57cbead62ebd2d",
+    "node_id": "C_kwDOWAzAMtoAKDFmZWYxNzI0NTQ2Yzg3MjAzZTk0MzM1ODFmNTdjYmVhZDYyZWJkMmQ",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/1fef1724546c87203e9433581f57cbead62ebd2d",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/1fef1724546c87203e9433581f57cbead62ebd2d",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T02:31:31Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T02:31:31Z"
+    },
+    "tree": {
+      "sha": "9cf54eaeb2979bfb047795a077c9ca23ecda3ecf",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/9cf54eaeb2979bfb047795a077c9ca23ecda3ecf"
+    },
+    "message": "Consolidate inventory stat aggregation and contribution provenance\n\nPreserve snapshot shape and combat behavior. Completion QA 36/36 including 3003 stat path cases; Focused QA 81/81, 240/240 Foundation parity and 15240 stress assertions passed locally. TD-14 remains OPEN; CI evidence pending.",
+    "parents": [
+      {
+        "sha": "25528cc88b928936a2b4fde7b3cc38dda03670e9",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/25528cc88b928936a2b4fde7b3cc38dda03670e9",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/25528cc88b928936a2b4fde7b3cc38dda03670e9"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7267101156",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/pull/3#issuecomment-7267101156",
+    "issue_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/3",
+    "id": 7267101156,
+    "node_id": "IC_kwDOWAzAMs8AAAABsScp5A",
+    "user": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-30T02:32:50Z",
+    "updated_at": "2026-11-30T02:32:50Z",
+    "body": "Checkpoint 01: `25528cc` — governance baseline; CI https://github.com/khoa412729/Rift-Laboratory/actions/runs/46341040948 PASS. Main branch protection remains unconfigured (no settings mutation endpoint available).\n\nCheckpoint 02a: `1fef1724546c87203e9433581f57cbead62ebd2d` — canonical inventory aggregation and contribution provenance. Local Completion QA 36/36 including 3003 roster/level/inventory cases; Focused QA 81/81, 240/240 full-object Foundation parity, 360 scenarios and 15,240 stress assertions. All four changed remote Git blob IDs matched locally tested bytes. Runtime SHA-256 `4642cc555977cad74691de76195f68e1a071a41efb7d3a16e92af9a9227df3d2`. CI https://github.com/khoa412729/Rift-Laboratory/actions/runs/46341427412 was in progress at verification. No changes to pins or acceptance caps; TD-14 remains OPEN pending conditional/missing-stat semantics and legacy valuation. No later checkpoint is claimed complete.",
+    "author_association": "OWNER",
+    "reactions": {
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7267101156/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  },
+  {
+    "sha": "564e2247e2e7f2f73decc665551c63b834f37b21",
+    "node_id": "C_kwDOWAzAMtoAKDU2NGUyMjQ3ZTJlN2YyZjczZGVjYzY2NTU1MWM2M2I4MzRmMzdiMjE",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/564e2247e2e7f2f73decc665551c63b834f37b21",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/564e2247e2e7f2f73decc665551c63b834f37b21",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T03:35:17Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T03:35:17Z"
+    },
+    "tree": {
+      "sha": "906e629ac2b254cad74d65aabc2d33d48fa364fe",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/906e629ac2b254cad74d65aabc2d33d48fa364fe"
+    },
+    "message": "Distinguish unresolved stats and modeled starting-state deltas\n\nPreserve legacy numeric fallback internally and expose unresolved base as null in contribution contract. Pass a captured valuation scenario through recall and shop planning. Completion QA 40/40 and focused 81/81, 240 Foundation parity and 15240 stress assertions passed locally. TD-14 remains open pending complete conditional provenance and inherited CI.",
+    "parents": [
+      {
+        "sha": "1fef1724546c87203e9433581f57cbead62ebd2d",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/1fef1724546c87203e9433581f57cbead62ebd2d",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/1fef1724546c87203e9433581f57cbead62ebd2d"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7268025066",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/pull/3#issuecomment-7268025066",
+    "issue_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/3",
+    "id": 7268025066,
+    "node_id": "IC_kwDOWAzAMs8AAAABsTVC6g",
+    "user": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-30T03:35:35Z",
+    "updated_at": "2026-11-30T03:35:35Z",
+    "body": "Checkpoint 02a (`1fef1724`) CI PASS (run 46341427412). Checkpoint 02b `564e2247e2e7f2f73decc665551c63b834f37b21`: separate unresolved source values from internal model-zero, show actual starting-combat delta, capture valuation settings at recall/shop boundary. Local completion 40/40, focused 81/81, 240/240 Foundation parity, 15,240 stress assertions; all five remote blobs match tested bytes. Runtime SHA-256 `07f607e3ec4394b8dee2cf1109f93c55e8b3e2eecacef1ab14620a854a1e4715`. Acceptance criteria, pins and blocker dispositions unchanged. TD-14 remains open; no subsequent checkpoint marked complete.",
+    "author_association": "OWNER",
+    "reactions": {
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7268025066/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  },
+  {
+    "sha": "666a963078e4f125e16899f9ffedd61433119e66",
+    "node_id": "C_kwDOWAzAMtoAKDY2NmE5NjMwNzhlNGYxMjVlMTY4OTlmOWZmZWRkNjE0MzMxMTllNjY",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/666a963078e4f125e16899f9ffedd61433119e66",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/666a963078e4f125e16899f9ffedd61433119e66",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T03:42:22Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T03:42:22Z"
+    },
+    "tree": {
+      "sha": "ba275f6ece91cc10b9b0f5f6d525eb4ab2e5dd4c",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/ba275f6ece91cc10b9b0f5f6d525eb4ab2e5dd4c"
+    },
+    "message": "Unify scenario initialization and ordered combat stat provenance\n\nRecord nonzero phases directly on the execution stat path, preserve special-AS unknowns, and distinguish invalid-scenario inventory preview. Completion QA 44/44, focused 81/81, Foundation parity 240/240, 15240 stress assertions locally PASS. Inherited CI required. No requirement or debt status changed.",
+    "parents": [
+      {
+        "sha": "564e2247e2e7f2f73decc665551c63b834f37b21",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/564e2247e2e7f2f73decc665551c63b834f37b21",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/564e2247e2e7f2f73decc665551c63b834f37b21"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7268130300",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/pull/3#issuecomment-7268130300",
+    "issue_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/3",
+    "id": 7268130300,
+    "node_id": "IC_kwDOWAzAMs8AAAABsTbd_A",
+    "user": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-30T03:42:45Z",
+    "updated_at": "2026-11-30T03:42:45Z",
+    "body": "Checkpoint 02b `564e224` CI PASS (run 46348014782). Checkpoint 02c `666a963078e4f125e16899f9ffedd61433119e66`: ordered stat phases used by combat execution and initial-state inspection; real scenario configuration used when valid, explicit neutral fallback when invalid, special unsupported AS remains null. New tests demonstrate rank-dependent AS in engine preflight, ordered AP conservation, inactive threshold exclusion, and fallback labeling. Local completion 44/44, focused 81/81, full-object Foundation parity 240/240, 15,240 stress assertions. Five Git blobs matched tested bytes. Runtime SHA-256 `22b05aaf9edd800dae61ca8b0b9e36f321749afd383781d151f71b26e70cee08`. TD-14 and STATS remain open pending complete cross-path stat semantics and inherited CI. No acceptance caps or pinned inputs changed.",
+    "author_association": "OWNER",
+    "reactions": {
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7268130300/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  },
+  {
+    "sha": "d987b4aef02566a2909ad98088d1c91ceee9cbd0",
+    "node_id": "C_kwDOWAzAMtoAKGQ5ODdiNGFlZjAyNTY2YTI5MDlhZDk4MDg4ZDFjOTFjZWVlOWNiZDA",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/d987b4aef02566a2909ad98088d1c91ceee9cbd0",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/d987b4aef02566a2909ad98088d1c91ceee9cbd0",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T04:04:31Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T04:04:31Z"
+    },
+    "tree": {
+      "sha": "0fc4819222d1056fda26e90377e7b6302cb54ddf",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/0fc4819222d1056fda26e90377e7b6302cb54ddf"
+    },
+    "message": "Share resource aggregation and clarify starting recovery model\n\nExpose actual dynamic scheduler initialization; preserve unavailable and disabled recovery distinctions. Use explicit legacy quest scenario and shared positive resistance calculation while preserving legacy negative clamp. Completion 49/49, focused 81/81, Foundation parity 240/240 and 15240 stress assertions locally PASS. Inherited CI pending; no requirement or debt status changed.",
+    "parents": [
+      {
+        "sha": "666a963078e4f125e16899f9ffedd61433119e66",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/666a963078e4f125e16899f9ffedd61433119e66",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/666a963078e4f125e16899f9ffedd61433119e66"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7268449133",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/pull/3#issuecomment-7268449133",
+    "issue_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/3",
+    "id": 7268449133,
+    "node_id": "IC_kwDOWAzAMs8AAAABsTu7bQ",
+    "user": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-30T04:04:48Z",
+    "updated_at": "2026-11-30T04:04:48Z",
+    "body": "Checkpoint 02d `d987b4aef02566a2909ad98088d1c91ceee9cbd0` shares inventory aggregation with resource recovery, exposes actual starting dynamic resource state, makes legacy quest valuation settings explicit, and reuses the positive-resistance formula while preserving historical negative-resistance clamp. Completion QA 49/49, focused 81/81, Foundation parity 240/240, 15,240 stress assertions locally PASS. Five changed remote blobs matched tested bytes. Runtime SHA-256 `69ccd4e6c53b4028fa7babc2620c26d0f6edc7e718238a44181d9b116245a0eb`. TD-14 remains open; no cap, pin or release change.",
+    "author_association": "OWNER",
+    "reactions": {
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7268449133/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  },
+  {
+    "sha": "29b977640b16d8f2f4cc0a6ec725fa7befa10f36",
+    "node_id": "C_kwDOWAzAMtoAKDI5Yjk3NzY0MGIxNmQ4ZjJmNGNjMGE2ZWM3MjVmYTdiZWZhMTBmMzY",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/29b977640b16d8f2f4cc0a6ec725fa7befa10f36",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/29b977640b16d8f2f4cc0a6ec725fa7befa10f36",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T04:31:36Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T04:31:36Z"
+    },
+    "tree": {
+      "sha": "4cc93ce912bd28f2be00c3c62726ce1f56bf44ab",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/4cc93ce912bd28f2be00c3c62726ce1f56bf44ab"
+    },
+    "message": "Expose starting defense stats from shared combat calculations\n\nUse the actual defense closure for initial health, enemy penetration, tenacity, and healing/shield amplification. Preserve disabled-defense null and existing combat outputs. Completion 52/52, focused 81/81, Foundation parity 240/240, stress 15240/15240, six pins unchanged locally. Inherited CI pending; TD-14 remains open.",
+    "parents": [
+      {
+        "sha": "d987b4aef02566a2909ad98088d1c91ceee9cbd0",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/d987b4aef02566a2909ad98088d1c91ceee9cbd0",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/d987b4aef02566a2909ad98088d1c91ceee9cbd0"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7268855705",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/pull/3#issuecomment-7268855705",
+    "issue_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/3",
+    "id": 7268855705,
+    "node_id": "IC_kwDOWAzAMs8AAAABsUHvmQ",
+    "user": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-30T04:31:49Z",
+    "updated_at": "2026-11-30T04:31:49Z",
+    "body": "Checkpoint 02d d987b4a CI PASS (run 46350938738); fresh candidate manifest 163/163 verified. Checkpoint 02e 29b977640b16d8f2f4cc0a6ec725fa7befa10f36 exposes starting defense state directly from combat defense closure, shares effective resistance calculation, reports unavailable when disabled. Three new tests verify first actual heal/incoming packet, HP threshold and independent A/B runes. Local completion 52/52, focused 81/81, Foundation parity 240/240, 15,240 stress assertions, six pinned inputs unchanged. Five remote blobs match tested bytes. Runtime SHA-256 cd02241018e1aada7bd10b1f843fb8f1a307d5469bd918f3bfa303271eb11146. TD-14 remains open; release gate and acceptance caps unchanged.",
+    "author_association": "OWNER",
+    "reactions": {
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7268855705/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  },
+  {
+    "sha": "edf3ffca2c33064bdcad35d6e648cd98d829bce0",
+    "node_id": "C_kwDOWAzAMtoAKGVkZjNmZmNhMmMzMzA2NGJkY2FkMzVkNmU2NDhjZDk4ZDgyOWJjZTA",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/edf3ffca2c33064bdcad35d6e648cd98d829bce0",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/edf3ffca2c33064bdcad35d6e648cd98d829bce0",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T04:38:25Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T04:38:25Z"
+    },
+    "tree": {
+      "sha": "7a178fe70bbd960938df77fd2bc810e7e9e0fbe6",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/7a178fe70bbd960938df77fd2bc810e7e9e0fbe6"
+    },
+    "message": "Audit entire inventory catalog and consolidate legacy valuation context\n\n75,075 single-item valuation cases, 1,350,063 consistency assertions; 55/55 completion, 81/81 focused, 240/240 Foundation parity, 15,240 stress assertions and six pins locally verified. Preserve legacy proxy semantics and all blockers. TD-14 remains open; CI pending.",
+    "parents": [
+      {
+        "sha": "29b977640b16d8f2f4cc0a6ec725fa7befa10f36",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/29b977640b16d8f2f4cc0a6ec725fa7befa10f36",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/29b977640b16d8f2f4cc0a6ec725fa7befa10f36"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7268956521",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/pull/3#issuecomment-7268956521",
+    "issue_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/3",
+    "id": 7268956521,
+    "node_id": "IC_kwDOWAzAMs8AAAABsUN5aQ",
+    "user": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-30T04:38:39Z",
+    "updated_at": "2026-11-30T04:38:39Z",
+    "body": "Checkpoint 02e CI PASS (run 46353829436). Checkpoint 02f edf3ffca2c33064bdcad35d6e648cd98d829bce0: captured explicit legacy comparison valuation context and full single-item catalog audit. Local 55/55 completion, 81/81 focused, 240/240 Foundation parity, 360 stress scenarios / 15,240 assertions; 75,075 valuation cases, 73,788 priced primary cases, 73,788 historical snapshot comparisons, 1,287 unpriced rejections; 1,350,063 catalog consistency assertions. Four remote blobs matched tested source/runtime/docs; six pins verified. Runtime SHA-256 4082584f517cb97b072b15bef50db313ed0ae2d24cd8931dd79d16ccde81b7ab. Overlapping internal consistency checks are not independent simulations or client calibration. TD-14 remains open and criteria unchanged.",
+    "author_association": "OWNER",
+    "reactions": {
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7268956521/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  },
+  {
+    "sha": "37a89a9781e75fcb1a652a3401b25adcffe9a8fb",
+    "node_id": "C_kwDOWAzAMtoAKDM3YTg5YTk3ODFlNzVmY2IxYTY1MmEzNDAxYjI1YWRjZmZlOWE4ZmI",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/37a89a9781e75fcb1a652a3401b25adcffe9a8fb",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/37a89a9781e75fcb1a652a3401b25adcffe9a8fb",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T04:59:19Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T04:59:19Z"
+    },
+    "tree": {
+      "sha": "d0278bddeaa4a22cb52ccae1115824af0920ef29",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/d0278bddeaa4a22cb52ccae1115824af0920ef29"
+    },
+    "message": "Unify vamp and tenacity inputs and distinguish raw item stats\n\nReuse shared inventory aggregation in defense and expose actual modeled recovery rates. Keep item omnivamp, movement, and unsupported raw fields explicitly reference-only. Completion 58/58, focused 81/81, 240 Foundation parity and 15240 stress assertions locally PASS; six pins preserved. TD-14 remains open; CI pending.",
+    "parents": [
+      {
+        "sha": "edf3ffca2c33064bdcad35d6e648cd98d829bce0",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/edf3ffca2c33064bdcad35d6e648cd98d829bce0",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/edf3ffca2c33064bdcad35d6e648cd98d829bce0"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7269260199",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/pull/3#issuecomment-7269260199",
+    "issue_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/3",
+    "id": 7269260199,
+    "node_id": "IC_kwDOWAzAMs8AAAABsUgbpw",
+    "user": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-30T04:59:36Z",
+    "updated_at": "2026-11-30T04:59:36Z",
+    "body": "Checkpoint 02f edf3ffc CI PASS (run 46354544955), candidate manifest 163/163 verified. Checkpoint 02g 37a89a9781e75fcb1a652a3401b25adcffe9a8fb unifies defense lifesteal and tenacity with shared inventory aggregation, exposes modeled vamp/regen rates from actual defense closure and separates reference-only raw item fields (e.g. Goredrinker item omnivamp and movement-speed %) from modeled effective stats. No mechanics added. Three additional tests verify actual packet heal, stun duration, and unavailable defense vs recorded raw stats. Local completion 58/58, focused 81/81, Foundation parity 240/240, 360 scenarios/15,240 stress assertions; six pins unchanged; five remote Git blob hashes matched local tested bytes. Runtime SHA-256 8dfc52c4c4bf9bbaf75467d2c79ea5996264decc049f65f0234c673c435a295b. TD-14 remains OPEN; strict release gate remains blocked. Fresh CI pending.",
+    "author_association": "OWNER",
+    "reactions": {
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7269260199/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  },
+  {
+    "sha": "ececcb0958588d52b0f358082ffa45a49e4b4c2a",
+    "node_id": "C_kwDOWAzAMtoAKGVjZWNjYjA5NTg1ODhkNTJiMGYzNTgwODJmZmE0NWE0OWU0YjRjMmE",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/ececcb0958588d52b0f358082ffa45a49e4b4c2a",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/ececcb0958588d52b0f358082ffa45a49e4b4c2a",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T05:22:03Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T05:22:03Z"
+    },
+    "tree": {
+      "sha": "0a343d613d24f57af16e79c8820ac9fa4d7c4689",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/0a343d613d24f57af16e79c8820ac9fa4d7c4689"
+    },
+    "message": "Review stat acceptance and preserve pre-hit mitigation evidence\n\nExtract shared target resistance resolution; record actual pre-hit damage context in opt-in trace. 40 damage packets in five targeted cases, 60/60 completion, 81/81 focused, 240/240 Foundation parity, 15240 stress assertions locally PASS; all six pins intact. Document residual architecture vs mechanism scope; no gate relaxed or debt closed.",
+    "parents": [
+      {
+        "sha": "37a89a9781e75fcb1a652a3401b25adcffe9a8fb",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/37a89a9781e75fcb1a652a3401b25adcffe9a8fb",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/37a89a9781e75fcb1a652a3401b25adcffe9a8fb"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7269605249",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/pull/3#issuecomment-7269605249",
+    "issue_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/3",
+    "id": 7269605249,
+    "node_id": "IC_kwDOWAzAMs8AAAABsU1fgQ",
+    "user": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-30T05:22:21Z",
+    "updated_at": "2026-11-30T05:22:21Z",
+    "body": "Checkpoint 02h `ececcb0958588d52b0f358082ffa45a49e4b4c2a`: stat architecture review against the original acceptance criteria is documented in docs/v1.1-consolidation.md. Baseline 02g CI PASS (46356649705), manifest 163/163 verified. Shared target resistance path and opt-in trace preserve actual pre-hit mitigation context rather than inferring it from post-hit stacks. 40 damage packets / five targeted cases reconcile; local completion 60/60, focused 81/81, full-object Foundation parity 240/240, 360 stress scenarios / 15,240 assertions; six pins unchanged. Four remote blobs match tested bytes. Runtime SHA-256 aaa50671f4eca7cd15165b476e5ecd47f63e81aa0eac9c1b4d41ff78072bf504. TD-14 OPEN, STATS PARTIAL: explicit model/context semantics and multi-item/cross-path verification remain; no new mechanics required for that work. TD-15 not complete. Release still blocked; no merge, tag, cap or pin changes. Fresh CI pending.",
+    "author_association": "OWNER",
+    "reactions": {
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7269605249/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  },
+  {
+    "sha": "1bf50c960ed69b6a326a453e678e5d7d56cd06f9",
+    "node_id": "C_kwDOWAzAMtoAKDFiZjUwYzk2MGVkNjliNmEzMjZhNDUzZTY3OGU1ZDdkNTZjZDA2Zjk",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/1bf50c960ed69b6a326a453e678e5d7d56cd06f9",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/1bf50c960ed69b6a326a453e678e5d7d56cd06f9",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T05:51:02Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T05:51:02Z"
+    },
+    "tree": {
+      "sha": "da2c91f378ad251cf8843acd7b7656746b8b39a6",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/da2c91f378ad251cf8843acd7b7656746b8b39a6"
+    },
+    "message": "Validate six-slot builds and make valuation assumptions explicit\n\n2,574 multi-item cases and 83,673 checks; completion 64/64, all local quality suites including inherited PASS. Runtime reproducible, release BLOCKED. Preserve historical metrics, pins and criteria; TD-14 remains open pending timed provenance and architecture acceptance.",
+    "parents": [
+      {
+        "sha": "ececcb0958588d52b0f358082ffa45a49e4b4c2a",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/ececcb0958588d52b0f358082ffa45a49e4b4c2a",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/ececcb0958588d52b0f358082ffa45a49e4b4c2a"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7270070248",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/pull/3#issuecomment-7270070248",
+    "issue_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/3",
+    "id": 7270070248,
+    "node_id": "IC_kwDOWAzAMs8AAAABsVR36A",
+    "user": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-30T05:51:24Z",
+    "updated_at": "2026-11-30T05:51:24Z",
+    "body": "Checkpoint 02h ececcb0 CI PASS (run 46359119142); candidate manifest 163/163 verified. Checkpoint 02i 1bf50c960ed69b6a326a453e678e5d7d56cd06f9: six representative six-slot builds × 143 champions × three levels = 2,574 cases / 83,673 assertions, testing cross-path inventory/cost, independent raw sums, item-order invariance, Tear/Pyke conversion. Explicit static valuation context now consumed by metrics and adaptive context by shared resolver; Build Lab and legacy UI disclose their distinct assumptions. Full local quality gate completed: consolidation, completion 64/64, manual stress, finalization, focused, inherited all PASS; reproducible runtime, six pins verified, packaging checks PASS, release BLOCKED. Runtime SHA-256 6774113ec9e28f1347282b495b1db568494c16a12088c8531c717cda5758bd6b. Six remote blobs match local bytes. TD-14 OPEN / STATS PARTIAL; timed conditional-stat provenance remains a cross-cutting dependency with event/architecture work. No new mechanics, no change to acceptance caps or pins, no release or merge. Fresh CI pending.",
+    "author_association": "OWNER",
+    "reactions": {
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7270070248/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  },
+  {
+    "sha": "0c1455bd5ddd34b7bf7cf1298e5eed5a8f000b60",
+    "node_id": "C_kwDOWAzAMtoAKDBjMTQ1NWJkNWRkZDM0YjdiZjdjZjEyOThlNWVlZDVhOGYwMDBiNjA",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/0c1455bd5ddd34b7bf7cf1298e5eed5a8f000b60",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/0c1455bd5ddd34b7bf7cf1298e5eed5a8f000b60",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T06:19:06Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T06:19:06Z"
+    },
+    "tree": {
+      "sha": "0036a04df4b77c008478af9a0051a3694271aac4",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/0036a04df4b77c008478af9a0051a3694271aac4"
+    },
+    "message": "Trace native cast, impact and resource dispatch relationships\n\nLink actual scheduler entries and logs without timestamp inference. Preserve skipped and unreached distinctions and existing trace-free behavior. Finalization 14/14; complete local quality gate PASS for all suites, release BLOCKED. TD-14 and TD-15 remain OPEN. No pin, acceptance or mechanism changes.",
+    "parents": [
+      {
+        "sha": "1bf50c960ed69b6a326a453e678e5d7d56cd06f9",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/1bf50c960ed69b6a326a453e678e5d7d56cd06f9",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/1bf50c960ed69b6a326a453e678e5d7d56cd06f9"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7270530029",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/pull/3#issuecomment-7270530029",
+    "issue_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/3",
+    "id": 7270530029,
+    "node_id": "IC_kwDOWAzAMs8AAAABsVt77Q",
+    "user": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-30T06:19:27Z",
+    "updated_at": "2026-11-30T06:19:27Z",
+    "body": "Checkpoint 02i 1bf50c9 CI PASS (46362345132), artifact manifest 163/163 verified. Checkpoint 03a 0c1455bd5ddd34b7bf7cf1298e5eed5a8f000b60 links dynamic cast/impact and resource records by actual dispatch and log index; no inferred links for historical exports or unreached actions. Synchronous packet context distinct from simultaneous AA. Finalization 14/14 (3 added); full local gate: build, consolidation, completion, manual_stress, finalization, focused, inherited, package PASS, release BLOCKED. Runtime SHA-256 0ed2ee2b3810da2461cfec43e941bd63fd09425d2bda772b78ca43d9b742df65; six Git blobs matched local bytes. Fresh CI pending. TD-14/15 stay open; deferred procs, defense, legacy schedule and timed stat provenance remain partial. No pins, acceptance caps, coverage claims, release or tags changed.",
+    "author_association": "OWNER",
+    "reactions": {
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7270530029/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  },
+  {
+    "sha": "46d7dd63aea2c3524cab66d70732f06928266aa9",
+    "node_id": "C_kwDOWAzAMtoAKDQ2ZDdkZDYzYWVhMmMzNTI0Y2FiNjZkNzA3MzJmMDY5MjgyNjZhYTk",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/46d7dd63aea2c3524cab66d70732f06928266aa9",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/46d7dd63aea2c3524cab66d70732f06928266aa9",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T06:45:12Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T06:45:12Z"
+    },
+    "tree": {
+      "sha": "b265277081ddd026c095e34fcac5876a98aadc91",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/b265277081ddd026c095e34fcac5876a98aadc91"
+    },
+    "message": "Link selected delayed effects to actual enqueue and execution events\n\nScorch, Arcane Comet and Dusk and Dawn now carry explicit provenance, including pending effects and missing historical links. Local build and finalization 17/17 PASS; full CI pending. Preserve TD-14/15, pins, criteria and release blockers.",
+    "parents": [
+      {
+        "sha": "0c1455bd5ddd34b7bf7cf1298e5eed5a8f000b60",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/0c1455bd5ddd34b7bf7cf1298e5eed5a8f000b60",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/0c1455bd5ddd34b7bf7cf1298e5eed5a8f000b60"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7270980128",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/pull/3#issuecomment-7270980128",
+    "issue_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/3",
+    "id": 7270980128,
+    "node_id": "IC_kwDOWAzAMs8AAAABsWJaIA",
+    "user": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-30T06:45:31Z",
+    "updated_at": "2026-11-30T06:45:31Z",
+    "body": "Checkpoint 03a 0c1455b CI PASS (run 46365481546), candidate manifest 163/163 verified. Checkpoint 03b 46d7dd63aea2c3524cab66d70732f06928266aa9 links selected queued effects (Scorch, Arcane Comet, Dusk and Dawn) from actual enqueue event to dispatch and outgoing packet; distinguishes not-executed effects and missing historical provenance. Local build and finalization 17/17 PASS (three added); five Git blobs match locally tested bytes. Runtime SHA-256 3b2e57584d6beebfc072c3b0944b1afe0f5d96092e7e20f182107e3c2d00e15e. Full new regression pending GitHub CI, not claimed locally. Persistent/refreshable DoT, multi-parent proc triggers, defense and timed stat provenance still partial. TD-14/15 remain open; no pins, caps, release or tag changes.",
+    "author_association": "OWNER",
+    "reactions": {
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7270980128/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  },
+  {
+    "sha": "aad580437b615d701128e7804c3dbaaf338704c3",
+    "node_id": "C_kwDOWAzAMtoAKGFhZDU4MDQzN2I2MTVkNzAxMTI4ZTc4MDRjM2RiYWFmMzM4NzA0YzM",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/aad580437b615d701128e7804c3dbaaf338704c3",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/aad580437b615d701128e7804c3dbaaf338704c3",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T07:05:29Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T07:05:29Z"
+    },
+    "tree": {
+      "sha": "ba4146abffb255341e972025229a15a8d23df5e8",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/ba4146abffb255341e972025229a15a8d23df5e8"
+    },
+    "message": "Trace persistent burn application, refresh and executed ticks\n\nPreserve Liandry and Blackfire schedule identity and actual same-tick ordering; distinguish exhausted schedules from unclosed traces. Local finalization 20/20, completion 64/64, focused 81/81, Foundation parity 240/240 and 15240 stress assertions PASS. Full CI pending; TD-14/15 remain open, no coverage or gate changes.",
+    "parents": [
+      {
+        "sha": "46d7dd63aea2c3524cab66d70732f06928266aa9",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/46d7dd63aea2c3524cab66d70732f06928266aa9",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/46d7dd63aea2c3524cab66d70732f06928266aa9"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7271356234",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/pull/3#issuecomment-7271356234",
+    "issue_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/3",
+    "id": 7271356234,
+    "node_id": "IC_kwDOWAzAMs8AAAABsWgXSg",
+    "user": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-30T07:06:04Z",
+    "updated_at": "2026-11-30T07:06:04Z",
+    "body": "Checkpoint 03b 46d7dd6 CI PASS (46368601024), candidate manifest 163/163 verified. Checkpoint 03c aad580437b615d701128e7804c3dbaaf338704c3 adds native persistent application, refresh, tick and schedule-exhausted trace for Liandry and Blackfire; keeps actual dispatch order, independent reapplications, and unclosed schedules without fabricating future ticks. Local build, finalization 20/20, completion 64/64, focused 81/81, Foundation parity 240/240, 360 stress scenarios / 15,240 assertions PASS. Five remote blobs match tested bytes; runtime SHA-256 f3cfc50d010382431aa0204024c7c8a4d38ec36e58bea7d31bd6c5734660de72. Full fresh CI pending; other DoT, multi-trigger, defense and timed stat provenance remain incomplete. TD-14/15 open, no mechanism expansion or release.",
+    "author_association": "OWNER",
+    "reactions": {
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7271356234/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  },
+  {
+    "sha": "62d44d9f11485239967cbffe7e93e9b9b8a5e28c",
+    "node_id": "C_kwDOWAzAMtoAKDYyZDQ0ZDlmMTE0ODUyMzk5NjdjYmZmZTdlOTNlOWI5YjhhNWUyOGM",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/62d44d9f11485239967cbffe7e93e9b9b8a5e28c",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/62d44d9f11485239967cbffe7e93e9b9b8a5e28c",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T08:49:05Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T08:49:05Z"
+    },
+    "tree": {
+      "sha": "2ae7fc81f053bd3c910fdbf3129285a94fc8c2f5",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/2ae7fc81f053bd3c910fdbf3129285a94fc8c2f5"
+    },
+    "message": "Record multi-hit stack provenance and actual proc dispatches\n\nElectrocute excludes expired hit contributions; Lethal Tempo bullet links six stack gains and resets after expiry; Conqueror logs actual cap and refresh transitions. Local finalization 24/24, completion 64/64, focused 81/81, Foundation parity 240/240, stress 15240/15240 PASS. CI pending. TD-14/15 and release blockers unchanged.",
+    "parents": [
+      {
+        "sha": "aad580437b615d701128e7804c3dbaaf338704c3",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/aad580437b615d701128e7804c3dbaaf338704c3",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/aad580437b615d701128e7804c3dbaaf338704c3"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7273387784",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/pull/3#issuecomment-7273387784",
+    "issue_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/3",
+    "id": 7273387784,
+    "node_id": "IC_kwDOWAzAMs8AAAABsYcXCA",
+    "user": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-30T08:49:23Z",
+    "updated_at": "2026-11-30T08:49:23Z",
+    "body": "Checkpoint 03c aad5804 CI PASS (46371138282); prior candidate manifest 163/163 verified. Checkpoint 03d 62d44d9f11485239967cbffe7e93e9b9b8a5e28c: actual stack transition records for Electrocute, Lethal Tempo and Conqueror; explicit contributing gain events for Electrocute and LT bullet, window pruning, cap/refresh/expiry, no bullet execution after lethal base hit. Conqueror transitions only, not full stat provenance; LT contribution list tracks gain events, refresh remains separate. Four added tests, finalization 24/24, completion 64/64, focused 81/81, Foundation parity 240/240, 360 scenarios/15,240 stress assertions locally PASS. Five Git blobs matched tested local bytes; runtime SHA-256 5fbd9d48b5609e3d2fc355cfc223ddeea9a3f912b503d904f26cda881bd83acb. Full fresh CI pending. Other multi-trigger item/champion effects, defense and time-varying stat provenance remain partial. TD-14/15 open; no data or acceptance change, no release.",
+    "author_association": "OWNER",
+    "reactions": {
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7273387784/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  },
+  {
+    "sha": "ad14b4b81c693e51200352f0b58d8cfc6c495511",
+    "node_id": "C_kwDOWAzAMtoAKGFkMTRiNGI4MWM2OTNlNTEyMDAzNTJmMGI1OGQ4Y2ZjNmM0OTU1MTE",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/ad14b4b81c693e51200352f0b58d8cfc6c495511",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/ad14b4b81c693e51200352f0b58d8cfc6c495511",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T08:55:13Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T08:55:13Z"
+    },
+    "tree": {
+      "sha": "f4c69306b756cebe805a91b0a003d024b2b258d3",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/f4c69306b756cebe805a91b0a003d024b2b258d3"
+    },
+    "message": "Trace resistance-item stack mutations and pre-hit state\n\nLink Black Cleaver and Terminus stack transitions to actual damage packets and prior state; include pre-hit state IDs in damage resolution. Add targeted finalization tests for caps, expiry, ordering and lethal termination. Baseline CI PASS; new checkpoint QA pending. No gate, pin or coverage changes.",
+    "parents": [
+      {
+        "sha": "62d44d9f11485239967cbffe7e93e9b9b8a5e28c",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/62d44d9f11485239967cbffe7e93e9b9b8a5e28c",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/62d44d9f11485239967cbffe7e93e9b9b8a5e28c"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "e731f181ed7cb908aed2eeef5d0a6e304d159c49",
+    "node_id": "C_kwDOWAzAMtoAKGU3MzFmMTgxZWQ3Y2I5MDhhZWQyZWVlZjVkMGE2ZTMwNGQxNTljNDk",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/e731f181ed7cb908aed2eeef5d0a6e304d159c49",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/e731f181ed7cb908aed2eeef5d0a6e304d159c49",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T09:07:24Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T09:07:24Z"
+    },
+    "tree": {
+      "sha": "695df8b388ba5875ea4b00dc9f9cb0dc4f2bbe33",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/695df8b388ba5875ea4b00dc9f9cb0dc4f2bbe33"
+    },
+    "message": "Integrate defense event causality and repair illegal inventory fixture\n\nTrace native defense rows, scenario/enemy/deferred dispatch, packet links, shield consumption and expiry, lethal damage, Terminus Light and active CC blocks. Direct JS targeted 8/8 and 60 trace-excluded parity cases passed; full CI pending. No release/debt gate changes.",
+    "parents": [
+      {
+        "sha": "ad14b4b81c693e51200352f0b58d8cfc6c495511",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/ad14b4b81c693e51200352f0b58d8cfc6c495511",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/ad14b4b81c693e51200352f0b58d8cfc6c495511"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "16fbedb9587e731c46307a43c18b8b7fffa4be20",
+    "node_id": "C_kwDOWAzAMtoAKDE2ZmJlZGI5NTg3ZTczMWM0NjMwN2E0M2MxOGI4YjdmZmZhNGJlMjA",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/16fbedb9587e731c46307a43c18b8b7fffa4be20",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/16fbedb9587e731c46307a43c18b8b7fffa4be20",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T09:20:48Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T09:20:48Z"
+    },
+    "tree": {
+      "sha": "ded808a4cf5eb3fa889ff1b89335d18104be38ab",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/ded808a4cf5eb3fa889ff1b89335d18104be38ab"
+    },
+    "message": "Unify cast and timed-effect dispatch across combat paths\n\nNative R3/rotation/interval scheduling, Stormsurge threshold contributions/cancellation, Malignance persistent ticks, Sunfire/Despair combat-start provenance and champion periodic dispatch. Local Chromium graph checks: 32 scenarios / 591 output rows, trace-on/off result parity. Full reproducible build, all six required QA suites and packaging PASS; release remains BLOCKED. Verified local source/runtime blob identity. No pin, registry cap or debt disposition changes.",
+    "parents": [
+      {
+        "sha": "e731f181ed7cb908aed2eeef5d0a6e304d159c49",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/e731f181ed7cb908aed2eeef5d0a6e304d159c49",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/e731f181ed7cb908aed2eeef5d0a6e304d159c49"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "c24ac96c3ed16e953407104085916cdaefad5a7e",
+    "node_id": "C_kwDOWAzAMtoAKGMyNGFjOTZjM2VkMTZlOTUzNDA3MTA0MDg1OTE2Y2RhZWZhZDVhN2U",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/c24ac96c3ed16e953407104085916cdaefad5a7e",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/c24ac96c3ed16e953407104085916cdaefad5a7e",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T09:29:02Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T09:29:02Z"
+    },
+    "tree": {
+      "sha": "c3c9b70ffa6fad34cbf28ed6b1d04298c9cc271e",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/c3c9b70ffa6fad34cbf28ed6b1d04298c9cc271e"
+    },
+    "message": "Record pre-hit combat stat samples and chained stack mutations\n\nAdd resolution-state samples and numeric stat phases on traced damage packets; chain Phantom Dancer, Bloodletter, Guinsoo, Lethal Tempo and Conqueror mutations. Backward-compatible export and scope disclosure. Local Chromium finalization 34/34, 36 scenarios / 474 packets / 570 stack transitions; five required QA suites passed, inherited regression pending at commit. Verified exact local tested file blobs. No pin, debt or release changes.",
+    "parents": [
+      {
+        "sha": "16fbedb9587e731c46307a43c18b8b7fffa4be20",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/16fbedb9587e731c46307a43c18b8b7fffa4be20",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/16fbedb9587e731c46307a43c18b8b7fffa4be20"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "ab9a16755b781ab73360af97bdeb5d5823032e6e",
+    "node_id": "C_kwDOWAzAMtoAKGFiOWExNjc1NWI3ODFhYjczMzYwYWY5N2JkZWI1ZDU4MjMwMzJlNmU",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/ab9a16755b781ab73360af97bdeb5d5823032e6e",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/ab9a16755b781ab73360af97bdeb5d5823032e6e",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T09:37:58Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T09:37:58Z"
+    },
+    "tree": {
+      "sha": "036b081d711f2816e5d29ebb49c610add2e966c8",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/036b081d711f2816e5d29ebb49c610add2e966c8"
+    },
+    "message": "Extract combat event and defense architecture boundaries\n\nCentralize per-run native trace, action identity and lifecycle, defense observer and ledger projection; isolate existing defense simulation and metadata. Explicit module order in reproducible primary and compatibility builds. Local Chromium exact before/after result + ledger parity 48/48 (1969 native events, 972 output rows), finalization 35/35, all six mandatory suites, reproducible build and packaging PASS; release remains BLOCKED. Verified seven tested file blobs. No pin, coverage cap or debt disposition changes.",
+    "parents": [
+      {
+        "sha": "c24ac96c3ed16e953407104085916cdaefad5a7e",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/c24ac96c3ed16e953407104085916cdaefad5a7e",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/c24ac96c3ed16e953407104085916cdaefad5a7e"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "0078b933ac306416a0ef21ac53210c53ec8d398f",
+    "node_id": "C_kwDOWAzAMtoAKDAwNzhiOTMzYWMzMDY0MTZhMGVmMjFhYzUzMjEwYzUzZWM4ZDM5OGY",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/0078b933ac306416a0ef21ac53210c53ec8d398f",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/0078b933ac306416a0ef21ac53210c53ec8d398f",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T09:46:15Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T09:46:15Z"
+    },
+    "tree": {
+      "sha": "d103ded833484c1163f6a042d5a65404dac89b7e",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/d103ded833484c1163f6a042d5a65404dac89b7e"
+    },
+    "message": "Separate combat calculation, scheduler and execution modules\n\nExtract ordered stat/resistance sampling, damage preparation/resolution, clock/cast/attack admission and run-local combat coordinator. Preserve effect mutation and scheduler phase ordering. Local Chromium full result/ledger parity 48/48 (1969 native events, 972 output rows), finalization 36/36, all six required suites, reproducible build and package PASS (169 manifest entries). Release BLOCKED; verified eight tested file blobs. No pin, coverage or debt disposition changes.",
+    "parents": [
+      {
+        "sha": "ab9a16755b781ab73360af97bdeb5d5823032e6e",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/ab9a16755b781ab73360af97bdeb5d5823032e6e",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/ab9a16755b781ab73360af97bdeb5d5823032e6e"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "9a08169d4ff76ad13a1cb6b4c9b384242ade0069",
+    "node_id": "C_kwDOWAzAMtoAKDlhMDgxNjlkNGZmNzZhZDEzYTFjYjZiNGM5YjM4NDI0MmFkZTAwNjk",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/9a08169d4ff76ad13a1cb6b4c9b384242ade0069",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/9a08169d4ff76ad13a1cb6b4c9b384242ade0069",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T09:53:55Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T09:53:55Z"
+    },
+    "tree": {
+      "sha": "8f0a367336e339fe9adbeaeea563175ad4cb23df",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/8f0a367336e339fe9adbeaeea563175ad4cb23df"
+    },
+    "message": "Extract effect, resource and champion adapter modules\n\nMove base/expanded, advanced and on-hit effects behind explicit run-local state access; extract dynamic resource/cooldown handling and R5-R9 champion behavior. Retain legacy profile registries and exact mechanics. Chromium full result/ledger parity 64/64 (2655 events, 1574 output rows), finalization 37/37, all six mandatory suites, reproducible build and package integrity PASS (174 manifest entries). Verified ten tested blobs. Release BLOCKED; no pins, caps, coverage or debt disposition changes.",
+    "parents": [
+      {
+        "sha": "0078b933ac306416a0ef21ac53210c53ec8d398f",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/0078b933ac306416a0ef21ac53210c53ec8d398f",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/0078b933ac306416a0ef21ac53210c53ec8d398f"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "8ccc1cb42462c2ca9a6475cf0060211bad8529d4",
+    "node_id": "C_kwDOWAzAMtoAKDhjY2MxY2I0MjQ2MmMyY2E5YTY0NzVjZjAwNjAyMTFiYWQ4NTI5ZDQ",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/8ccc1cb42462c2ca9a6475cf0060211bad8529d4",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/8ccc1cb42462c2ca9a6475cf0060211bad8529d4",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T10:04:26Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T10:04:26Z"
+    },
+    "tree": {
+      "sha": "c963cd0ed1eca22159b5ae5960bbbfc3e9b3daa5",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/c963cd0ed1eca22159b5ae5960bbbfc3e9b3daa5"
+    },
+    "message": "Scope legacy UI and enforce combat architecture boundaries\n\nConsolidate compatibility handlers and knowledge rendering, lazy-init legacy styles, remove primary global economy listeners. Build-time architecture checks and deterministic module evidence. Chromium full result/ledger parity 64/64 (2655 events, 1574 rows), finalization 43/43, all six mandatory suites and reproducible package PASS (177 manifest entries). Four architecture checker probes passed. Eight exact tested blobs. No pins, caps, coverage, debt disposition or release changes.",
+    "parents": [
+      {
+        "sha": "9a08169d4ff76ad13a1cb6b4c9b384242ade0069",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/9a08169d4ff76ad13a1cb6b4c9b384242ade0069",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/9a08169d4ff76ad13a1cb6b4c9b384242ade0069"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "82d25410b78aee6d5b1f2f6350ece7c136fb714e",
+    "node_id": "C_kwDOWAzAMtoAKDgyZDI1NDEwYjc4YWVlNmQ1YjFmMmY2MzUwZWNlN2MxMzZmYjcxNGU",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/82d25410b78aee6d5b1f2f6350ece7c136fb714e",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/82d25410b78aee6d5b1f2f6350ece7c136fb714e",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T10:32:08Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T10:32:08Z"
+    },
+    "tree": {
+      "sha": "3fde34212b90c6e9d90544e096d2cc6394c3ef2e",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/3fde34212b90c6e9d90544e096d2cc6394c3ef2e"
+    },
+    "message": "Complete guided build, action planning and event explorer workflows\n\nAdd live independent A/B stat and cost comparison, budget-aware picker filtering, exact catalog action/time/rank and manual-AA planning controls, and searchable paginated actual event inspection with stale-result guards. Finalization 56/56 (13 new task checks); six mandatory suites, reproducible build, package integrity PASS (178 manifest entries). Verified eight tested file blobs; no engine, pinned inputs, coverage caps or release disposition changes.",
+    "parents": [
+      {
+        "sha": "8ccc1cb42462c2ca9a6475cf0060211bad8529d4",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/8ccc1cb42462c2ca9a6475cf0060211bad8529d4",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/8ccc1cb42462c2ca9a6475cf0060211bad8529d4"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "5e5ae7c23dd4c92cb0119a076f4423d31a9ca95f",
+    "node_id": "C_kwDOWAzAMtoAKDVlNWFlN2MyM2RkNGM5MmNiMDExOWEwNzZmNDQyM2QzMWE5Y2E5NWY",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/5e5ae7c23dd4c92cb0119a076f4423d31a9ca95f",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/5e5ae7c23dd4c92cb0119a076f4423d31a9ca95f",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T10:45:09Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T10:45:09Z"
+    },
+    "tree": {
+      "sha": "6a0cefea361d15f5f61a3aee8c052345515ed952",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/6a0cefea361d15f5f61a3aee8c052345515ed952"
+    },
+    "message": "Complete Knowledge reference and keyboard continuity workflows\n\nAdd isolated champion search, catalog and audit detail, recorded source links, empty states and accessible event pagination. Nine focused checks added; fresh CI and standalone regeneration pending. Preserve engine, pins and release blockers.",
+    "parents": [
+      {
+        "sha": "82d25410b78aee6d5b1f2f6350ece7c136fb714e",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/82d25410b78aee6d5b1f2f6350ece7c136fb714e",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/82d25410b78aee6d5b1f2f6350ece7c136fb714e"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "7cdf8ca03267b829b87d2112dcd2fca6358ec39c",
+    "node_id": "C_kwDOWAzAMtoAKDdjZGY4Y2EwMzI2N2I4MjliODdkMjExMmRjZDJmY2E2MzU4ZWMzOWM",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/7cdf8ca03267b829b87d2112dcd2fca6358ec39c",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/7cdf8ca03267b829b87d2112dcd2fca6358ec39c",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T10:56:18Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T10:56:18Z"
+    },
+    "tree": {
+      "sha": "b0ff3744e6662d0b14eef9c74873f9534553a5af",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/b0ff3744e6662d0b14eef9c74873f9534553a5af"
+    },
+    "message": "Add engine-backed A/B preflight and contextual effect assumptions\n\nShow per-build initialization evidence and rejection, scope sensitivity fields to selected active builds, preserve unsaved palette input and update time bounds. Eleven focused checks added; fresh CI pending. No engine, pins, caps or release changes.",
+    "parents": [
+      {
+        "sha": "5e5ae7c23dd4c92cb0119a076f4423d31a9ca95f",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/5e5ae7c23dd4c92cb0119a076f4423d31a9ca95f",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/5e5ae7c23dd4c92cb0119a076f4423d31a9ca95f"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "113c3be871b6ebd12d023d5cab90e22eb9438149",
+    "node_id": "C_kwDOWAzAMtoAKDExM2MzYmU4NzFiNmViZDEyZDAyM2Q1Y2FiOTBlMjJlYjk0MzgxNDk",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/113c3be871b6ebd12d023d5cab90e22eb9438149",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/113c3be871b6ebd12d023d5cab90e22eb9438149",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T11:04:48Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T11:04:48Z"
+    },
+    "tree": {
+      "sha": "cd2742dae6a11ab2fbe14dd73dfc29b47e366920",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/cd2742dae6a11ab2fbe14dd73dfc29b47e366920"
+    },
+    "message": "Isolate rerender input events and audit offline standalone delivery\n\nReproduce 05c CI preflight failure on exact runtime; guard stale input events during render without weakening preflight. Add file-origin, offline export, visible form labels, viewport and timing observations. Local finalization 89/89 and consolidation 11/11 PASS; file origin blocked by local browser policy. Exact tested source blobs verified. Full CI pending; preserve engine, pins, acceptance caps and release blockers.",
+    "parents": [
+      {
+        "sha": "7cdf8ca03267b829b87d2112dcd2fca6358ec39c",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/7cdf8ca03267b829b87d2112dcd2fca6358ec39c",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/7cdf8ca03267b829b87d2112dcd2fca6358ec39c"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "f0b0c1049ad66c8363604fe8f89fc045062710de",
+    "node_id": "C_kwDOWAzAMtoAKGYwYjBjMTA0OWFkNjZjODM2MzYwNGZlOGY4OWZjMDQ1MDYyNzEwZGU",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/f0b0c1049ad66c8363604fe8f89fc045062710de",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/f0b0c1049ad66c8363604fe8f89fc045062710de",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T11:15:07Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T11:15:07Z"
+    },
+    "tree": {
+      "sha": "0e7f5b01d39b0367095196506f08044c109506f0",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/0e7f5b01d39b0367095196506f08044c109506f0"
+    },
+    "message": "Bound catalog rendering and expand architecture acceptance evidence\n\nPage full item/audit catalogs; reuse per-refresh A/B snapshots, preserve search and keyboard navigation. Verify selected primary engine boundaries and 120-scenario stat/event matrix. Local finalization 96/96 PASS, tested source hashes match. Preserve engine, pins, coverage and release blockers.",
+    "parents": [
+      {
+        "sha": "113c3be871b6ebd12d023d5cab90e22eb9438149",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/113c3be871b6ebd12d023d5cab90e22eb9438149",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/113c3be871b6ebd12d023d5cab90e22eb9438149"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "d726bc096a302d04d0e6c7a051295e9b2242c5fa",
+    "node_id": "C_kwDOWAzAMtoAKGQ3MjZiYzA5NmEzMDJkMDRkMGU2YzdhMDUxMjk1ZTliMjI0MmM1ZmE",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/d726bc096a302d04d0e6c7a051295e9b2242c5fa",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/d726bc096a302d04d0e6c7a051295e9b2242c5fa",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T13:07:51Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T13:07:51Z"
+    },
+    "tree": {
+      "sha": "7a7f7fa9cc84ee0f2de295b6758b68db553a9ab1",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/7a7f7fa9cc84ee0f2de295b6758b68db553a9ab1"
+    },
+    "message": "Close internal optimization candidate checkpoint 07a and sync verified standalone\n\nRecord successful full CI and independent 179-file integrity verification. Synchronize exact verified runtime blob. Retain all release blockers and acceptance caps; no engine, core, source or coverage changes. Fresh CI required for synchronization commit.",
+    "parents": [
+      {
+        "sha": "f0b0c1049ad66c8363604fe8f89fc045062710de",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/f0b0c1049ad66c8363604fe8f89fc045062710de",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/f0b0c1049ad66c8363604fe8f89fc045062710de"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7279485738",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/pull/3#issuecomment-7279485738",
+    "issue_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/3",
+    "id": 7279485738,
+    "node_id": "IC_kwDOWAzAMs8AAAABseQjKg",
+    "user": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-30T13:11:31Z",
+    "updated_at": "2026-11-30T13:11:31Z",
+    "body": "## v1.1 acceptance decision — 2026-11-30\n\n**Candidate handoff accepted; strict release acceptance BLOCKED.** Internal optimization cycle is closed at candidate scope. This is not merge/release approval or a v1.2 transition authorization.\n\nEvidence: synchronized head `d726bc096a302d04d0e6c7a051295e9b2242c5fa`, [CI 46425328903](https://github.com/khoa412729/Rift-Laboratory/actions/runs/46425328903) (workflow status at review: completed, conclusion: success), [candidate 15380587291](https://github.com/khoa412729/Rift-Laboratory/actions/runs/46425328903/artifacts/15380587291), [quality evidence 15380816739](https://github.com/khoa412729/Rift-Laboratory/actions/runs/46425328903/artifacts/15380816739). Downloaded actual candidate: CRC PASS, exact archive membership, 180/180 manifest-listed SHA-256 and byte counts PASS, runtime matches prior verified preview byte-for-byte (SHA-256 `d66cc5a5e65e3600a3163a3e5ade8817f550df0ce44f89716a2cad56a31ac6aa`), ZIP SHA-256 `01ac339a2681f0c80d787aa092b53ca029c4fa9b49a517bb8c1767ee92a9d2d7`. All six mandatory suites plus build and package PASS; finalization 97/97; six pins retained.\n\nCanonical gate decision: 4 PASS (UX, SESSION, CONTEXT, PACKAGE), 6 PARTIAL (STATS, PICKERS, PRESETS, RESULTS, ARCH, QA). TD-10, TD-14, TD-15, TD-25 and EXT-ASSETS, EXT-RUNES, EXT-NATIVE, EXT-CLIENT remain open. File-origin verified in Chromium, not native device or game-client certification. Coverage unchanged: 143 catalog champions, 35 structured champions, 125 action variants, 0 certified full rotations.\n\nKeep PR draft and issue #2 open; no registry/cap/pin changes, no merge/tag/release. Recommended next decision: prioritize concrete remaining acceptance gaps or obtain explicit project scope/transition approval under the existing contract; no more cosmetic optimization loops.",
+    "author_association": "OWNER",
+    "reactions": {
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7279485738/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  },
+  {
+    "sha": "daa91b1dd8a6b4bd2c50016a74883a387cf39ba2",
+    "node_id": "C_kwDOWAzAMtoAKGRhYTkxYjFkZDhhNmI0YmQyYzUwMDE2YTc0ODgzYTM4N2NmMzliYTI",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/daa91b1dd8a6b4bd2c50016a74883a387cf39ba2",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/daa91b1dd8a6b4bd2c50016a74883a387cf39ba2",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T13:22:34Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T13:22:34Z"
+    },
+    "tree": {
+      "sha": "5d6d2036d73865f6e23ad116ed2242dd5a82e0c3",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/5d6d2036d73865f6e23ad116ed2242dd5a82e0c3"
+    },
+    "message": "TD-14a: share canonical inventory inputs across combat consumers\n\nExtract existing stat resolver; pass run-local raw inventory to resource and defense models without changing result shapes or formulas. Local 240/240 full-result differential parity and 65/65 completion QA including 36 single-aggregation runs. Preserve pins, coverage, requirement caps and open debt. Full CI pending.",
+    "parents": [
+      {
+        "sha": "d726bc096a302d04d0e6c7a051295e9b2242c5fa",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/d726bc096a302d04d0e6c7a051295e9b2242c5fa",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/d726bc096a302d04d0e6c7a051295e9b2242c5fa"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "24c8f141421e4bc3fcdc2727995d26ec155d6daf",
+    "node_id": "C_kwDOWAzAMtoAKDI0YzhmMTQxNDIxZTRiYzNmY2RjMjcyNzk5NWQyNmVjMTU1ZDZkYWY",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/24c8f141421e4bc3fcdc2727995d26ec155d6daf",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/24c8f141421e4bc3fcdc2727995d26ec155d6daf",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T13:34:47Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T13:34:47Z"
+    },
+    "tree": {
+      "sha": "72820ed57cb9b2b5bd237785b0aa4abde3132f1d",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/72820ed57cb9b2b5bd237785b0aa4abde3132f1d"
+    },
+    "message": "Parallel remediation round 01: stat, event, architecture and acceptance evidence\n\nUnify resistance stage without changing policies; audit native row bindings, enforce module ownership and mandatory evidence. Add optional external evidence capture and current rights/rune review. Local parity 240/240, finalization 97/97, policy 9/9. All blocker dispositions and pins retained; CI pending.",
+    "parents": [
+      {
+        "sha": "daa91b1dd8a6b4bd2c50016a74883a387cf39ba2",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/daa91b1dd8a6b4bd2c50016a74883a387cf39ba2",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/daa91b1dd8a6b4bd2c50016a74883a387cf39ba2"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "c95f5adc2c81b6e8b498d9f7d9e0381217037a39",
+    "node_id": "C_kwDOWAzAMtoAKGM5NWY1YWRjMmM4MWI2ZThiNDk4ZDlmN2Q5ZTAzODEyMTcwMzdhMzk",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/c95f5adc2c81b6e8b498d9f7d9e0381217037a39",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/c95f5adc2c81b6e8b498d9f7d9e0381217037a39",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T13:46:38Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T13:46:38Z"
+    },
+    "tree": {
+      "sha": "069339084dec7658c735f224f426667852be0cf5",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/069339084dec7658c735f224f426667852be0cf5"
+    },
+    "message": "Parallel remediation round 02: typed causal auditing and external evidence intake\n\nMove inventory entry points; share defense phase helpers and verify module ownership. Validate recorded causal refs and exact gate registry identity. Extend installed-browser delivery checks and structured intake. Local 240/240 differential parity, finalization 99/99, policy 13/13, intake 5/5. Preserve all pins, caps and blockers.",
+    "parents": [
+      {
+        "sha": "24c8f141421e4bc3fcdc2727995d26ec155d6daf",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/24c8f141421e4bc3fcdc2727995d26ec155d6daf",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/24c8f141421e4bc3fcdc2727995d26ec155d6daf"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "38da597a4bb344ed26a6e5c926ee5bcd837533bc",
+    "node_id": "C_kwDOWAzAMtoAKDM4ZGE1OTdhNGJiMzQ0ZWQyNmE2ZTVjOTI2ZWU1YmNkODM3NTMzYmM",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/38da597a4bb344ed26a6e5c926ee5bcd837533bc",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/38da597a4bb344ed26a6e5c926ee5bcd837533bc",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T14:01:10Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T14:01:10Z"
+    },
+    "tree": {
+      "sha": "e3eaa765107bbd6208bc0bab872a97a33b2cc00e",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/e3eaa765107bbd6208bc0bab872a97a33b2cc00e"
+    },
+    "message": "Parallel remediation round 03: enforce trace completeness and evidence integrity\n\nExtract valuation and execution boundaries; preserve legacy compatibility. Detect missing recorded event rows and terminal outcomes, guard blocker scope, check external attachment bytes and negative observations. Local parity 240/240, completion 65/65, finalization 101/101, policy 15/15, intake 10/10. Retain all blockers and pins.",
+    "parents": [
+      {
+        "sha": "c95f5adc2c81b6e8b498d9f7d9e0381217037a39",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/c95f5adc2c81b6e8b498d9f7d9e0381217037a39",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/c95f5adc2c81b6e8b498d9f7d9e0381217037a39"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "631993e2a5bad4c8a1c256cf055889ec85aeacd4",
+    "node_id": "C_kwDOWAzAMtoAKDYzMTk5M2UyYTViYWQ0YzhhMWMyNTZjZjA1NTg4OWVjODVhZWFjZDQ",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/631993e2a5bad4c8a1c256cf055889ec85aeacd4",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/631993e2a5bad4c8a1c256cf055889ec85aeacd4",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T14:27:24Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T14:27:24Z"
+    },
+    "tree": {
+      "sha": "bbc59547faefe8467fb5d60e22c84973d01acedf",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/bbc59547faefe8467fb5d60e22c84973d01acedf"
+    },
+    "message": "Remediation round 04: extract stat primitives, validate trace payload and archive integrity\n\nMove eleven math declarations into combat_stats; enforce ownership. Audit native payload and requested trace presence. Reject duplicate archive members. Local parity 240/240, completion 65/65, finalization 102/102, policy 19/19. Preserve all blockers, pins and coverage.",
+    "parents": [
+      {
+        "sha": "38da597a4bb344ed26a6e5c926ee5bcd837533bc",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/38da597a4bb344ed26a6e5c926ee5bcd837533bc",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/38da597a4bb344ed26a6e5c926ee5bcd837533bc"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "1c0386df62299c146e742d791d374d76790e782f",
+    "node_id": "C_kwDOWAzAMtoAKDFjMDM4NmRmNjIyOTljMTQ2ZTc0MmQ3OTFkMzc0ZDc2NzkwZTc4MmY",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/1c0386df62299c146e742d791d374d76790e782f",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/1c0386df62299c146e742d791d374d76790e782f",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T14:46:06Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T14:46:06Z"
+    },
+    "tree": {
+      "sha": "608e7000ff62911420c47140dffb3d47e8254649",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/608e7000ff62911420c47140dffb3d47e8254649"
+    },
+    "message": "Remediation round 05: explicit inventory policy and fail-closed evidence boundaries\n\nInject roster, group and archetype policy; verify 572 cases. Reject malformed trace and duplicate dispatch. Recheck passed suite artifact hashes before packaging. Local parity 240/240, completion 65/65, finalization 104/104, policy 23/23. All blocker dispositions, pins and caps retained.",
+    "parents": [
+      {
+        "sha": "631993e2a5bad4c8a1c256cf055889ec85aeacd4",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/631993e2a5bad4c8a1c256cf055889ec85aeacd4",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/631993e2a5bad4c8a1c256cf055889ec85aeacd4"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "d252a75dc7415d9458bca9115c524292994d1d2b",
+    "node_id": "C_kwDOWAzAMtoAKGQyNTJhNzVkYzc0MTVkOTQ1OGJjYTkxMTVjNTI0MjkyOTk0ZDFkMmI",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/d252a75dc7415d9458bca9115c524292994d1d2b",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/d252a75dc7415d9458bca9115c524292994d1d2b",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T15:05:11Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T15:05:11Z"
+    },
+    "tree": {
+      "sha": "fea7edb361896659c5183f466b418509765bafdc",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/fea7edb361896659c5183f466b418509765bafdc"
+    },
+    "message": "Remediation round 06: opening stat phase and champion periodic ancestry\n\nRecord Darius Hemorrhage and Brand Blaze application ancestry at producer mutations; preserve formulas and trace-off results. Centralize opening stat modifiers; recheck control logs before packaging. Local 240/240 parity, completion 65/65, finalization 106/106, policy 25/25. Preserve pins, caps and blocker dispositions.",
+    "parents": [
+      {
+        "sha": "1c0386df62299c146e742d791d374d76790e782f",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/1c0386df62299c146e742d791d374d76790e782f",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/1c0386df62299c146e742d791d374d76790e782f"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "9c25d430e44b1a13106d0ef7e4378056ac8b0520",
+    "node_id": "C_kwDOWAzAMtoAKDljMjVkNDMwZTQ0YjFhMTMxMDZkMGVmN2U0Mzc4MDU2YWM4YjA1MjA",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/9c25d430e44b1a13106d0ef7e4378056ac8b0520",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/9c25d430e44b1a13106d0ef7e4378056ac8b0520",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T15:12:03Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T15:12:03Z"
+    },
+    "tree": {
+      "sha": "17a8b37d6e51f5a0cd86a52ff930ac07cec6091f",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/17a8b37d6e51f5a0cd86a52ff930ac07cec6091f"
+    },
+    "message": "Remediation round 07: mandatory cross-subsystem integration stress\n\n144 A/B cases, 288 modeled builds, 3312 assertions, causal integrity, stat conservation, trace-off parity and termination. No engine changes. Record remaining acceptance gaps; preserve all release blockers, pins and caps.",
+    "parents": [
+      {
+        "sha": "d252a75dc7415d9458bca9115c524292994d1d2b",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/d252a75dc7415d9458bca9115c524292994d1d2b",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/d252a75dc7415d9458bca9115c524292994d1d2b"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "6ada55ed3de008a71ceac082ddb451326eaf4edf",
+    "node_id": "C_kwDOWAzAMtoAKDZhZGE1NWVkM2RlMDA4YTcxY2VhYzA4MmRkYjQ1MTMyNmVhZjRlZGY",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/6ada55ed3de008a71ceac082ddb451326eaf4edf",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/6ada55ed3de008a71ceac082ddb451326eaf4edf",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T15:20:08Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T15:20:08Z"
+    },
+    "tree": {
+      "sha": "2ab92a9e642dee285b3d9d1cc946ee33a82c82e3",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/2ab92a9e642dee285b3d9d1cc946ee33a82c82e3"
+    },
+    "message": "Round 08: accept internal candidate handoff and synchronize verified standalone\n\nVerify Round 07 artifact, manifest, input hashes, pins and all mandatory evidence. Record every requirement and residual debt decision; sync exact runtime. Strict release remains BLOCKED; no engine changes, cap changes, blocker waiver or v1.2 transition.",
+    "parents": [
+      {
+        "sha": "9c25d430e44b1a13106d0ef7e4378056ac8b0520",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/9c25d430e44b1a13106d0ef7e4378056ac8b0520",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/9c25d430e44b1a13106d0ef7e4378056ac8b0520"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7282833549",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/pull/3#issuecomment-7282833549",
+    "issue_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/3",
+    "id": 7282833549,
+    "node_id": "IC_kwDOWAzAMs8AAAABshc4jQ",
+    "user": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-30T15:20:26Z",
+    "updated_at": "2026-11-30T15:20:26Z",
+    "body": "Round 08 acceptance: **internal candidate handoff ACCEPTED; strict release BLOCKED**. Verified Round 07 source `9c25d43` / CI [46447566027](https://github.com/khoa412729/Rift-Laboratory/actions/runs/46447566027), artifact 15393440533, 191/191 manifest entries, 63/63 input hashes, six pins, six mandatory suites and build/package PASS. CI finalization 108/108 including offline file-origin Chromium; 288-build integration stress PASS. Standalone synchronized in `6ada55e` (exact blob `e5803f1bf4adf12099f7f10b89a70b32d36d532d`). Four PASS / six PARTIAL requirements; TD-10/14/15/25 and four external blockers remain. No merge, official release or v1.2 transition. [Per-criterion decision and concrete residual work](https://github.com/khoa412729/Rift-Laboratory/blob/6ada55ed3de008a71ceac082ddb451326eaf4edf/docs/parallel-remediation-round08.md). Fresh CI for handoff commit pending; no new CI evidence claimed.",
+    "author_association": "OWNER",
+    "reactions": {
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/issues/comments/7282833549/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "khoa412729",
+      "id": 16910893,
+      "node_id": "MDQ6VXNlcjE2OTEwODkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16910893?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/khoa412729",
+      "html_url": "https://github.com/khoa412729",
+      "followers_url": "https://api.github.com/users/khoa412729/followers",
+      "following_url": "https://api.github.com/users/khoa412729/following{/other_user}",
+      "gists_url": "https://api.github.com/users/khoa412729/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/khoa412729/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/khoa412729/subscriptions",
+      "organizations_url": "https://api.github.com/users/khoa412729/orgs",
+      "repos_url": "https://api.github.com/users/khoa412729/repos",
+      "events_url": "https://api.github.com/users/khoa412729/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/khoa412729/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  },
+  {
+    "sha": "cec8c9ea63b4f3013669e81be55b8c3ad2ecd81e",
+    "node_id": "C_kwDOWAzAMtoAKGNlYzhjOWVhNjNiNGYzMDEzNjY5ZTgxYmU1NWI4YzNhZDJlY2Q4MWU",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/cec8c9ea63b4f3013669e81be55b8c3ad2ecd81e",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/cec8c9ea63b4f3013669e81be55b8c3ad2ecd81e",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T16:28:04Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T16:28:04Z"
+    },
+    "tree": {
+      "sha": "1b241aaa1247e23db91056eb5339bdf9a02b3a6b",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/1b241aaa1247e23db91056eb5339bdf9a02b3a6b"
+    },
+    "message": "Targeted remediation 09: record Twitch poison and pool ancestry\n\nTrace real cast and auto origins, pool tick applications, poison ticks and expiration. Four targeted fixtures; full-result baseline parity 4/4, completion 65/65, finalization 108/108. Document automated vs physical/client evidence responsibilities. Preserve all blockers and pins.",
+    "parents": [
+      {
+        "sha": "6ada55ed3de008a71ceac082ddb451326eaf4edf",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/6ada55ed3de008a71ceac082ddb451326eaf4edf",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/6ada55ed3de008a71ceac082ddb451326eaf4edf"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "24655e08cc13442e5ab83bac25273470d244c30a",
+    "node_id": "C_kwDOWAzAMtoAKDI0NjU1ZTA4Y2MxMzQ0MmU1YWI4M2JhYzI1MjczNDcwZDI0NGMzMGE",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/24655e08cc13442e5ab83bac25273470d244c30a",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/24655e08cc13442e5ab83bac25273470d244c30a",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T17:05:34Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T17:05:34Z"
+    },
+    "tree": {
+      "sha": "c911dbe9fdf224b02ebb5deb2e0d2ad3589899c4",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/c911dbe9fdf224b02ebb5deb2e0d2ad3589899c4"
+    },
+    "message": "Trace Yi Double Strike contributions and record Nimbus owner observation\n\nRecord modeled stack/proc/expiry ancestry in both Yi paths. Preserve trace-off results. Local completion 65/65, finalization 109/109, 240/240 parity. Record Inspire row 3 user report and source conflict without pin or gate change; defer client/device tests.",
+    "parents": [
+      {
+        "sha": "cec8c9ea63b4f3013669e81be55b8c3ad2ecd81e",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/cec8c9ea63b4f3013669e81be55b8c3ad2ecd81e",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/cec8c9ea63b4f3013669e81be55b8c3ad2ecd81e"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "278a28d6fa5446ebb257e5f86ce269426a704d8d",
+    "node_id": "C_kwDOWAzAMtoAKDI3OGEyOGQ2ZmE1NDQ2ZWJiMjU3ZTVmODZjZTI2OTQyNmE3MDRkOGQ",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/278a28d6fa5446ebb257e5f86ce269426a704d8d",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/278a28d6fa5446ebb257e5f86ce269426a704d8d",
+    "author": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T17:35:58Z"
+    },
+    "committer": {
+      "name": "khoa412729",
+      "email": "khoa412729@gmail.com",
+      "date": "2026-11-30T17:35:58Z"
+    },
+    "tree": {
+      "sha": "7d10d1acc4f7aaa920647cc9b31845483a989814",
+      "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/trees/7d10d1acc4f7aaa920647cc9b31845483a989814"
+    },
+    "message": "Apply provisional Nimbus Cloak Sorcery row 3 correction\n\nRecord explicit owner clarification. Derive effective layout without changing pins; preserve unresolved client topology and ranked gate. Local 8436 topology combinations, completion 67/67, finalization 109/109, policy 25/25 and 240/240 parity. Defer client/device testing.",
+    "parents": [
+      {
+        "sha": "24655e08cc13442e5ab83bac25273470d244c30a",
+        "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/git/commits/24655e08cc13442e5ab83bac25273470d244c30a",
+        "html_url": "https://github.com/khoa412729/Rift-Laboratory/commit/24655e08cc13442e5ab83bac25273470d244c30a"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  }
+]

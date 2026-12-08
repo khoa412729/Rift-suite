@@ -1,0 +1,118 @@
+[
+  {
+    "id": 141580796051,
+    "run_id": 46337395480,
+    "workflow_name": "Strategist checkpoint smoke QA",
+    "head_branch": "develop/v1c",
+    "run_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/runs/46337395480",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOWAy9188AAAAg9t-Akw",
+    "head_sha": "f6c188bc43d8870a077b9d3b42b521f0f99ce8d4",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Strategy/actions/jobs/141580796051",
+    "html_url": "https://github.com/khoa412729/Rift-Strategy/actions/runs/46337395480/job/141580796051",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T01:52:05Z",
+    "started_at": "2026-11-30T01:52:06Z",
+    "completed_at": "2026-11-30T01:52:51Z",
+    "name": "smoke",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-11-30T01:52:07Z",
+        "completed_at": "2026-11-30T01:52:08Z"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-11-30T01:52:08Z",
+        "completed_at": "2026-11-30T01:52:09Z"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-11-30T01:52:09Z",
+        "completed_at": "2026-11-30T01:52:10Z"
+      },
+      {
+        "name": "Protected foundation",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-11-30T01:52:10Z",
+        "completed_at": "2026-11-30T01:52:10Z"
+      },
+      {
+        "name": "Research schema and negative controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-11-30T01:52:10Z",
+        "completed_at": "2026-11-30T01:52:10Z"
+      },
+      {
+        "name": "Reproducible HTML",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-11-30T01:52:10Z",
+        "completed_at": "2026-11-30T01:52:10Z"
+      },
+      {
+        "name": "Install browser QA dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-11-30T01:52:10Z",
+        "completed_at": "2026-11-30T01:52:38Z"
+      },
+      {
+        "name": "UI and data contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-11-30T01:52:38Z",
+        "completed_at": "2026-11-30T01:52:49Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-11-30T01:52:49Z",
+        "completed_at": "2026-11-30T01:52:49Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-11-30T01:52:49Z",
+        "completed_at": "2026-11-30T01:52:49Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-11-30T01:52:49Z",
+        "completed_at": "2026-11-30T01:52:49Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/khoa412729/Rift-Strategy/check-runs/141580796051",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "runner_id": 1000000000,
+    "runner_name": "GitHub Actions 1000000000",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  }
+]

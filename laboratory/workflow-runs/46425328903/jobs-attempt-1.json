@@ -1,0 +1,180 @@
+[
+  {
+    "id": 141870695571,
+    "run_id": 46425328903,
+    "workflow_name": "Rift Laboratory quality and gated delivery",
+    "head_branch": "develop/v1.1",
+    "run_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/actions/runs/46425328903",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOWAzAMs8AAAAhCCcEkw",
+    "head_sha": "d726bc096a302d04d0e6c7a051295e9b2242c5fa",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/actions/jobs/141870695571",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/actions/runs/46425328903/job/141870695571",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T13:08:10Z",
+    "started_at": "2026-11-30T13:08:13Z",
+    "completed_at": "2026-11-30T13:10:48Z",
+    "name": "quality",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-11-30T13:08:14Z",
+        "completed_at": "2026-11-30T13:08:15Z"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-11-30T13:08:15Z",
+        "completed_at": "2026-11-30T13:08:17Z"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-11-30T13:08:17Z",
+        "completed_at": "2026-11-30T13:08:17Z"
+      },
+      {
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-11-30T13:08:17Z",
+        "completed_at": "2026-11-30T13:08:23Z"
+      },
+      {
+        "name": "Install pinned test tools",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-11-30T13:08:23Z",
+        "completed_at": "2026-11-30T13:08:52Z"
+      },
+      {
+        "name": "Run fresh quality gate and package candidate",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-11-30T13:08:52Z",
+        "completed_at": "2026-11-30T13:10:40Z"
+      },
+      {
+        "name": "Upload run evidence and checkpoint QA files",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-11-30T13:10:40Z",
+        "completed_at": "2026-11-30T13:10:42Z"
+      },
+      {
+        "name": "Upload candidate package",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-11-30T13:10:42Z",
+        "completed_at": "2026-11-30T13:10:44Z"
+      },
+      {
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-11-30T13:10:44Z",
+        "completed_at": "2026-11-30T13:10:44Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-11-30T13:10:44Z",
+        "completed_at": "2026-11-30T13:10:44Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-11-30T13:10:44Z",
+        "completed_at": "2026-11-30T13:10:45Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-11-30T13:10:45Z",
+        "completed_at": "2026-11-30T13:10:45Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/check-runs/141870695571",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": 1000000084,
+    "runner_name": "GitHub Actions 1000000084",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  {
+    "id": 141872205331,
+    "run_id": 46425328903,
+    "workflow_name": "Rift Laboratory quality and gated delivery",
+    "head_branch": "develop/v1.1",
+    "run_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/actions/runs/46425328903",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOWAzAMs8AAAAhCD4OEw",
+    "head_sha": "d726bc096a302d04d0e6c7a051295e9b2242c5fa",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/actions/jobs/141872205331",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/actions/runs/46425328903/job/141872205331",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-30T13:10:49Z",
+    "started_at": "2026-11-30T13:10:49Z",
+    "completed_at": "2026-11-30T13:10:48Z",
+    "name": "release-eligibility",
+    "steps": [],
+    "check_run_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/check-runs/141872205331",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": null,
+    "runner_name": null,
+    "runner_group_id": null,
+    "runner_group_name": null
+  },
+  {
+    "id": 141872205465,
+    "run_id": 46425328903,
+    "workflow_name": "Rift Laboratory quality and gated delivery",
+    "head_branch": "develop/v1.1",
+    "run_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/actions/runs/46425328903",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOWAzAMs8AAAAhCD4OmQ",
+    "head_sha": "d726bc096a302d04d0e6c7a051295e9b2242c5fa",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/actions/jobs/141872205465",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/actions/runs/46425328903/job/141872205465",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-30T13:10:49Z",
+    "started_at": "2026-11-30T13:10:49Z",
+    "completed_at": "2026-11-30T13:10:48Z",
+    "name": "deliver",
+    "steps": [],
+    "check_run_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/check-runs/141872205465",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": null,
+    "runner_name": null,
+    "runner_group_id": null,
+    "runner_group_name": null
+  }
+]

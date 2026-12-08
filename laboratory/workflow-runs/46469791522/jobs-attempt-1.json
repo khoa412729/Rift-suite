@@ -1,0 +1,126 @@
+[
+  {
+    "id": 142028232019,
+    "run_id": 46469791522,
+    "workflow_name": "Core snapshot projection pilot",
+    "head_branch": "develop/core-snapshot-pilot",
+    "run_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/actions/runs/46469791522",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOWAzAMs8AAAAhEYrVUw",
+    "head_sha": "145d6fd2bbdbd1886d45054ab9a6f68c50735e2d",
+    "url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/actions/jobs/142028232019",
+    "html_url": "https://github.com/khoa412729/Rift-Laboratory/actions/runs/46469791522/job/142028232019",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T17:07:51Z",
+    "started_at": "2026-11-30T17:07:53Z",
+    "completed_at": "2026-11-30T17:08:17Z",
+    "name": "projection",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-11-30T17:07:54Z",
+        "completed_at": "2026-11-30T17:07:55Z"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-11-30T17:07:55Z",
+        "completed_at": "2026-11-30T17:07:58Z"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-11-30T17:07:58Z",
+        "completed_at": "2026-11-30T17:07:58Z"
+      },
+      {
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-11-30T17:07:58Z",
+        "completed_at": "2026-11-30T17:08:04Z"
+      },
+      {
+        "name": "Run node dev/qa_core_projection.cjs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-11-30T17:08:04Z",
+        "completed_at": "2026-11-30T17:08:04Z"
+      },
+      {
+        "name": "Run python dev/qa_quality_gate.py",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-11-30T17:08:04Z",
+        "completed_at": "2026-11-30T17:08:06Z"
+      },
+      {
+        "name": "Run npm install -g typescript@5.8.3",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-11-30T17:08:06Z",
+        "completed_at": "2026-11-30T17:08:07Z"
+      },
+      {
+        "name": "Compare generated runtime with original source build",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-11-30T17:08:07Z",
+        "completed_at": "2026-11-30T17:08:12Z"
+      },
+      {
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-11-30T17:08:12Z",
+        "completed_at": "2026-11-30T17:08:13Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-11-30T17:08:13Z",
+        "completed_at": "2026-11-30T17:08:13Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-11-30T17:08:13Z",
+        "completed_at": "2026-11-30T17:08:13Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-11-30T17:08:13Z",
+        "completed_at": "2026-11-30T17:08:13Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/khoa412729/Rift-Laboratory/check-runs/142028232019",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": 1000000179,
+    "runner_name": "GitHub Actions 1000000179",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  }
+]
