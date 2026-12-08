@@ -37,6 +37,7 @@ jobs:
           NODE_PATH=$(npm root -g) node docs/audit/decoupling-d1/dependency_graph.cjs laboratory /tmp/d1-metadata
       - run: python docs/audit/decoupling-d1/identity_validation.py
       - run: python docs/audit/decoupling-d1/ordered_contract.py
+      - run: python docs/audit/decoupling-d1/exit_assessment.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
