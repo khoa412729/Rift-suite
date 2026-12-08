@@ -1,0 +1,26 @@
+name: Decoupling D4 governance preparation
+on:
+  push:
+    branches: [audit/decoupling-d4-readiness]
+    paths: ['docs/audit/decoupling-d4/**', '.github/workflows/decoupling-d4.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  governance-metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python docs/audit/decoupling-d4/prepare.py
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: d4-rights-review-metadata-only
+          path: /tmp/d4-metadata/*.json
+          if-no-files-found: error
