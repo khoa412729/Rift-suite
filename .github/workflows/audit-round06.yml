@@ -1,0 +1,60 @@
+name: Foundation audit Round 06 snapshot recovery
+on:
+  push:
+    branches: [audit/foundation-round-06-snapshot]
+    paths: ['docs/audit/round06/**', '.github/workflows/audit-round06.yml']
+permissions:
+  contents: read
+jobs:
+  historical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install -g typescript@5.8.3
+      - run: python docs/audit/round06/recover.py historical
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: round06-historical-evidence
+          path: /tmp/r06-historical-evidence.jsonl
+          if-no-files-found: error
+  projection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Verify unchanged canonical source and policies on pilot branch
+        run: git diff --exit-code b9508bc26aca9b59e023c905ce95f4c3368d5f29 HEAD -- core laboratory strategy yi-lab migration AGENTS.md README.md .github/workflows/suite-core.yml .github/workflows/suite-laboratory.yml .github/workflows/suite-strategy.yml .github/workflows/suite-yi-lab.yml
+      - name: Install pinned test tools
+        run: |
+          python -m pip install playwright==1.57.0
+          npm install -g typescript@5.8.3
+          python -m playwright install --with-deps chromium
+          chromium_path=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          test -x "$chromium_path"
+          sudo ln -sf "$chromium_path" /usr/bin/chromium
+      - name: Recover modern projection, candidate regression and rollback
+        run: python docs/audit/round06/recover.py current
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: round06-projection-evidence
+          path: /tmp/r06-current-evidence.jsonl
+          if-no-files-found: error
