@@ -1,0 +1,240 @@
+{
+  "baseline": "6f613fe2d074fe2b5a9391d58fd5acefa55d5038",
+  "d0": "4e755b744b734f7c67a0adcf20c21b53bd07a90b",
+  "tested_commit": "1914cabb44b1c2351024166fdd76dac4ad4d0394",
+  "protected_blobs": 622,
+  "pins": 6,
+  "field_count": 242,
+  "review_queues": {
+    "KNOWLEDGE_CONTEXT_REVIEW": 15,
+    "EXISTING_D0_CANDIDATE_SCOPE_REVIEW": 31,
+    "MODE_VARIANT_REVIEW": 4,
+    "SLOT_COMPONENT_UNIT_CONDITION_REVIEW": 62,
+    "ITEM_STAT_RECIPE_TRIGGER_REVIEW": 41,
+    "RUNE_VARIANT_TRIGGER_REVIEW": 32,
+    "SPELL_EXECUTION_CONTRACT_REVIEW": 21,
+    "MECHANIC_FORMULA_POLICY_REVIEW": 19,
+    "SCENARIO_DEPENDENCY_REVIEW": 17
+  },
+  "windows": [
+    {
+      "from": "initial",
+      "to": "before-1",
+      "site": null,
+      "net_changed_paths": 0,
+      "counts": {}
+    },
+    {
+      "from": "before-1",
+      "to": "after-1",
+      "site": {
+        "file": "laboratory/dev/engine_part3.js",
+        "line": 908,
+        "symbol": "installPurchase104",
+        "ordinal": 1
+      },
+      "net_changed_paths": 308,
+      "counts": {
+        "RIGHT_ONLY": 307,
+        "DIFFERENT": 1
+      }
+    },
+    {
+      "from": "after-1",
+      "to": "before-2",
+      "site": null,
+      "net_changed_paths": 0,
+      "counts": {}
+    },
+    {
+      "from": "before-2",
+      "to": "after-2",
+      "site": {
+        "file": "laboratory/dev/engine_part3.js",
+        "line": 933,
+        "symbol": "installPurchase104",
+        "ordinal": 2
+      },
+      "net_changed_paths": 105,
+      "counts": {
+        "RIGHT_ONLY": 105
+      }
+    },
+    {
+      "from": "after-2",
+      "to": "before-3",
+      "site": null,
+      "net_changed_paths": 0,
+      "counts": {}
+    },
+    {
+      "from": "before-3",
+      "to": "after-3",
+      "site": {
+        "file": "laboratory/dev/engine_part3.js",
+        "line": 976,
+        "symbol": "install1041",
+        "ordinal": 3
+      },
+      "net_changed_paths": 1174,
+      "counts": {
+        "RIGHT_ONLY": 1063,
+        "DIFFERENT": 111
+      }
+    },
+    {
+      "from": "after-3",
+      "to": "before-economy1043",
+      "site": null,
+      "net_changed_paths": 0,
+      "counts": {}
+    },
+    {
+      "from": "before-economy1043",
+      "to": "after-economy1043",
+      "site": {
+        "file": "laboratory/dev/engine_part3.js",
+        "line": 1028,
+        "symbol": "KDB.economy1043",
+        "ordinal": null
+      },
+      "net_changed_paths": 29,
+      "counts": {
+        "RIGHT_ONLY": 29
+      }
+    },
+    {
+      "from": "after-economy1043",
+      "to": "before-mechanisms1044",
+      "site": null,
+      "net_changed_paths": 0,
+      "counts": {}
+    },
+    {
+      "from": "before-mechanisms1044",
+      "to": "after-mechanisms1044",
+      "site": {
+        "file": "laboratory/dev/engine_part3.js",
+        "line": 1071,
+        "symbol": "KDB.mechanisms1044",
+        "ordinal": null
+      },
+      "net_changed_paths": 48,
+      "counts": {
+        "RIGHT_ONLY": 48
+      }
+    },
+    {
+      "from": "after-mechanisms1044",
+      "to": "before-4",
+      "site": null,
+      "net_changed_paths": 0,
+      "counts": {}
+    },
+    {
+      "from": "before-4",
+      "to": "after-4",
+      "site": {
+        "file": "laboratory/dev/engine_part3.js",
+        "line": 1089,
+        "symbol": "installChampion1045",
+        "ordinal": 4
+      },
+      "net_changed_paths": 398,
+      "counts": {
+        "DIFFERENT": 22,
+        "RIGHT_ONLY": 376
+      }
+    },
+    {
+      "from": "after-4",
+      "to": "before-5",
+      "site": null,
+      "net_changed_paths": 0,
+      "counts": {}
+    },
+    {
+      "from": "before-5",
+      "to": "after-5",
+      "site": {
+        "file": "laboratory/dev/engine_part3.js",
+        "line": 1109,
+        "symbol": "install1045B",
+        "ordinal": 5
+      },
+      "net_changed_paths": 202,
+      "counts": {
+        "RIGHT_ONLY": 196,
+        "DIFFERENT": 6
+      }
+    },
+    {
+      "from": "after-5",
+      "to": "frozen",
+      "site": null,
+      "net_changed_paths": 0,
+      "counts": {}
+    }
+  ],
+  "primary_compat_net_parity": true,
+  "entity_rows": 371,
+  "slot_rows": 715,
+  "component_rows": 101,
+  "claim_entity_links": {
+    "NO_EXACT_NORMALIZED_ENTITY_CANDIDATE": 148,
+    "UNIQUE_NORMALIZED_NAME_CANDIDATE": 207,
+    "SLOT_ID_CANDIDATE": 103
+  },
+  "d1_conditional_claims": 5,
+  "claim_exact_locator_links": 342,
+  "local_source_reference_transitions": 2124,
+  "alias_transitions": 77,
+  "activation_allowed": false,
+  "release": "BLOCKED",
+  "d1_acceptance": "PARTIAL_CHARACTERIZATION_ONLY",
+  "run_id": 48033829820,
+  "jobs": [
+    {
+      "name": "compatibility",
+      "id": 147365386396,
+      "conclusion": "success"
+    },
+    {
+      "name": "characterize",
+      "id": 147365386855,
+      "conclusion": "success"
+    }
+  ],
+  "previous_run": {
+    "id": 48030037053,
+    "tested_commit": "1217ab627b825db76aa02fc9d38dfd41af888ddd",
+    "conclusion": "success"
+  },
+  "review_differences": [
+    {
+      "claim_id": "7.3g-nasus-aaa-q",
+      "disposition": "MODE_MISMATCH",
+      "claim_mode": "aaa_aram",
+      "scope_equivalence": "NOT_ESTABLISHED"
+    },
+    {
+      "claim_id": "7.3-caitlyn-as-4",
+      "disposition": "HISTORICAL_PATCH_OVERRIDE_REVIEW",
+      "core_patch": "7.3",
+      "lab_patch": "7.3a",
+      "lab_source_id": "riot10_a",
+      "scope_equivalence": "NOT_ESTABLISHED"
+    },
+    {
+      "claim_id": "7.3d-shyvana-regen-growth",
+      "disposition": "TIME_UNIT_AND_PATCH_REVIEW",
+      "scope_equivalence": "NOT_ESTABLISHED"
+    }
+  ],
+  "limitations": [
+    "Name and slot candidates not canonical identities.",
+    "Local source keys and exact locator matches not evidence review or rights clearance.",
+    "Net snapshots do not prove absence of transient writes, early reads or other side effects.",
+    "D1 remains partial; no extraction or D2 acceptance."
+  ]
+}
