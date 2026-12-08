@@ -16,8 +16,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install -g typescript@5.8.3
       - run: python -m pip install playwright==1.57.0
       - run: python -m playwright install --with-deps chromium
+      - name: Reconstruct compatibility artifact in isolated copy
+        run: |
+          cp -a laboratory "$RUNNER_TEMP/d1-lab"
+          python "$RUNNER_TEMP/d1-lab/dev/build.py"
+          cmp laboratory/Rift_Laboratory_v1_1_preview.html "$RUNNER_TEMP/d1-lab/Rift_Laboratory_v1_1_preview.html"
+          echo "8fe4b0ff420420880f2c697de47f11a019b381ebc4fdba5333e6f987611197b9  $RUNNER_TEMP/d1-lab/qa/v11/legacy_compat.html" | sha256sum -c -
+          mkdir -p laboratory/qa/v11
+          cp "$RUNNER_TEMP/d1-lab/qa/v11/legacy_compat.html" laboratory/qa/v11/legacy_compat.html
+          git diff --exit-code -- laboratory
       - run: python docs/audit/decoupling-d1/characterize.py
       - uses: actions/upload-artifact@v4
         if: always()
