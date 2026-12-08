@@ -1,0 +1,749 @@
+{
+  "schema": "rift-suite-audit-vectors-draft-1",
+  "baseline_commit": "1e70b8b3987ff75a93f56480d4f406a31b94c6e5",
+  "game": "Wild Rift",
+  "patch": "7.3g",
+  "baseline": "R2",
+  "mode": "ranked",
+  "evidence": "synthetic_model_expectations_not_client_observations",
+  "status": "DESIGN_ONLY_NO_ENGINE_EXECUTION",
+  "numeric_comparison": {
+    "absolute_tolerance": 1e-9,
+    "relative_tolerance": 1e-9,
+    "discrete": "exact",
+    "rounding": "only explicitly declared projections; no universal tolerance",
+    "null": "unresolved/not asserted, never zero"
+  },
+  "reference_arithmetic": {
+    "checks": 69,
+    "scope": "Independent JS arithmetic evaluation of numeric expectations in R01-R06, D01-D04, G01-G03, A01-A04; not invoking repository engines."
+  },
+  "vectors": [
+    {
+      "id": "R01",
+      "domain": "resistance",
+      "kind": "numeric_parity",
+      "policy": "signed_penetration_v1",
+      "input": {
+        "resistance": 0,
+        "penetration_fraction": 0,
+        "penetration_flat": 0,
+        "raw_physical": 100
+      },
+      "expected": {
+        "effective_resistance": 0,
+        "multiplier": 1,
+        "post_resistance": 100
+      },
+      "adapters": [
+        "lab:resist10b/dmgFactor6",
+        "yi:Modifiers/effective_resistance/resistance_multiplier"
+      ],
+      "note": "Lab adapter fraction ×100; Yi uses fraction.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R02",
+      "domain": "resistance",
+      "kind": "numeric_parity",
+      "policy": "signed_penetration_v1",
+      "input": {
+        "resistance": 100,
+        "penetration_fraction": 0,
+        "penetration_flat": 0,
+        "raw_physical": 100
+      },
+      "expected": {
+        "effective_resistance": 100,
+        "multiplier": 0.5,
+        "post_resistance": 50
+      },
+      "adapters": [
+        "lab:resist10b/dmgFactor6",
+        "yi:Modifiers/effective_resistance/resistance_multiplier"
+      ],
+      "note": "Lab adapter fraction ×100; Yi uses fraction.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R03",
+      "domain": "resistance",
+      "kind": "numeric_parity",
+      "policy": "signed_penetration_v1",
+      "input": {
+        "resistance": 100,
+        "penetration_fraction": 0.3,
+        "penetration_flat": 10,
+        "raw_physical": 100
+      },
+      "expected": {
+        "effective_resistance": 60,
+        "multiplier": 0.625,
+        "post_resistance": 62.5
+      },
+      "adapters": [
+        "lab:resist10b/dmgFactor6",
+        "yi:Modifiers/effective_resistance/resistance_multiplier"
+      ],
+      "note": "Lab adapter fraction ×100; Yi uses fraction.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R04",
+      "domain": "resistance",
+      "kind": "numeric_parity",
+      "policy": "signed_penetration_v1",
+      "input": {
+        "resistance": 20,
+        "penetration_fraction": 0.5,
+        "penetration_flat": 20,
+        "raw_physical": 100
+      },
+      "expected": {
+        "effective_resistance": 0,
+        "multiplier": 1,
+        "post_resistance": 100
+      },
+      "adapters": [
+        "lab:resist10b/dmgFactor6",
+        "yi:Modifiers/effective_resistance/resistance_multiplier"
+      ],
+      "note": "Lab adapter fraction ×100; Yi uses fraction.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R05",
+      "domain": "resistance",
+      "kind": "numeric_parity",
+      "policy": "signed_penetration_v1",
+      "input": {
+        "resistance": -50,
+        "penetration_fraction": 0.3,
+        "penetration_flat": 10,
+        "raw_physical": 100
+      },
+      "expected": {
+        "effective_resistance": -50,
+        "multiplier": 1.3333333333333333,
+        "post_resistance": 133.33333333333331
+      },
+      "adapters": [
+        "lab:resist10b/dmgFactor6",
+        "yi:Modifiers/effective_resistance/resistance_multiplier"
+      ],
+      "note": "Lab adapter fraction ×100; Yi uses fraction.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R06",
+      "domain": "resistance",
+      "kind": "numeric_parity",
+      "policy": "signed_penetration_v1",
+      "input": {
+        "resistance": 100,
+        "penetration_fraction": 1,
+        "penetration_flat": 0,
+        "raw_physical": 100
+      },
+      "expected": {
+        "effective_resistance": 0,
+        "multiplier": 1,
+        "post_resistance": 100
+      },
+      "adapters": [
+        "lab:resist10b/dmgFactor6",
+        "yi:Modifiers/effective_resistance/resistance_multiplier"
+      ],
+      "note": "Lab adapter fraction ×100; Yi uses fraction.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R07",
+      "domain": "resistance",
+      "kind": "expected_difference",
+      "policy": "legacy_clamp_vs_signed",
+      "input": {
+        "resistance": -50,
+        "raw_physical": 100
+      },
+      "expected": {
+        "lab_legacy": 100,
+        "yi_signed": 133.33333333333334
+      },
+      "adapters": [
+        "lab:resolveLegacyValuationContext/resolveLegacyValuationMetrics",
+        "yi:Target.receive"
+      ],
+      "note": "Intentional difference; not failure, no normalization to equality.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "D01",
+      "domain": "damage_packet",
+      "kind": "numeric_parity",
+      "policy": "raw_packet_no_modifiers_no_shield",
+      "input": {
+        "raw": {
+          "physical": 100,
+          "magic": 100,
+          "true": 100
+        },
+        "armor": 100,
+        "mr": 50,
+        "max_hp": 10000
+      },
+      "expected": {
+        "physical": 50,
+        "magic": 66.66666666666667,
+        "true": 100,
+        "total": 216.66666666666666
+      },
+      "adapters": [
+        "lab:packet10b",
+        "yi:Target.receive + no modifiers/shield"
+      ],
+      "note": "Compare pre-shield components and total; actual_by_type equals mitigated with high HP.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "D02",
+      "domain": "damage_packet",
+      "kind": "numeric_parity",
+      "policy": "raw_packet_no_modifiers_no_shield",
+      "input": {
+        "raw": {
+          "physical": 0,
+          "magic": 0,
+          "true": 50
+        },
+        "armor": 1000,
+        "mr": 1000,
+        "max_hp": 10000
+      },
+      "expected": {
+        "physical": 0,
+        "magic": 0,
+        "true": 50,
+        "total": 50
+      },
+      "adapters": [
+        "lab:packet10b",
+        "yi:Target.receive + no modifiers/shield"
+      ],
+      "note": "Compare pre-shield components and total; actual_by_type equals mitigated with high HP.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "D03",
+      "domain": "damage_packet",
+      "kind": "numeric_parity",
+      "policy": "raw_packet_no_modifiers_no_shield",
+      "input": {
+        "raw": {
+          "physical": 30,
+          "magic": 60,
+          "true": 10
+        },
+        "armor": -50,
+        "mr": -100,
+        "max_hp": 10000
+      },
+      "expected": {
+        "physical": 40,
+        "magic": 90,
+        "true": 10,
+        "total": 140
+      },
+      "adapters": [
+        "lab:packet10b",
+        "yi:Target.receive + no modifiers/shield"
+      ],
+      "note": "Compare pre-shield components and total; actual_by_type equals mitigated with high HP.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "D04",
+      "domain": "damage_packet",
+      "kind": "numeric_parity",
+      "policy": "raw_packet_no_modifiers_no_shield",
+      "input": {
+        "raw": {
+          "physical": 0,
+          "magic": 0,
+          "true": 0
+        },
+        "armor": 0,
+        "mr": 0,
+        "max_hp": 10000
+      },
+      "expected": {
+        "physical": 0,
+        "magic": 0,
+        "true": 0,
+        "total": 0
+      },
+      "adapters": [
+        "lab:packet10b",
+        "yi:Target.receive + no modifiers/shield"
+      ],
+      "note": "Compare pre-shield components and total; actual_by_type equals mitigated with high HP.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "G01",
+      "domain": "growth",
+      "kind": "numeric_parity_with_projection",
+      "policy": "r2_yi_unmodified",
+      "input": {
+        "champion": "Master Yi",
+        "level": 1
+      },
+      "expected": {
+        "growth_sum": 0,
+        "raw": {
+          "hp": 630,
+          "ad": 54,
+          "armor": 40,
+          "mr": 38
+        },
+        "lab_rounded": {
+          "hp": 630,
+          "ad": 54,
+          "armor": 40,
+          "mr": 38
+        }
+      },
+      "adapters": [
+        "lab:championStatsAt using pinned R2",
+        "yi:inherited_stat"
+      ],
+      "note": "Compare Yi unrounded values and explicit 2dp Lab projection; no live stats claim.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "G02",
+      "domain": "growth",
+      "kind": "numeric_parity_with_projection",
+      "policy": "r2_yi_unmodified",
+      "input": {
+        "champion": "Master Yi",
+        "level": 2
+      },
+      "expected": {
+        "growth_sum": 0.74,
+        "raw": {
+          "hp": 726.2,
+          "ad": 56.664,
+          "armor": 43.33,
+          "mr": 39.48
+        },
+        "lab_rounded": {
+          "hp": 726.2,
+          "ad": 56.66,
+          "armor": 43.33,
+          "mr": 39.48
+        }
+      },
+      "adapters": [
+        "lab:championStatsAt using pinned R2",
+        "yi:inherited_stat"
+      ],
+      "note": "Compare Yi unrounded values and explicit 2dp Lab projection; no live stats claim.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "G03",
+      "domain": "growth",
+      "kind": "numeric_parity_with_projection",
+      "policy": "r2_yi_unmodified",
+      "input": {
+        "champion": "Master Yi",
+        "level": 15
+      },
+      "expected": {
+        "growth_sum": 14,
+        "raw": {
+          "hp": 2450,
+          "ad": 104.4,
+          "armor": 103,
+          "mr": 66
+        },
+        "lab_rounded": {
+          "hp": 2450,
+          "ad": 104.4,
+          "armor": 103,
+          "mr": 66
+        }
+      },
+      "adapters": [
+        "lab:championStatsAt using pinned R2",
+        "yi:inherited_stat"
+      ],
+      "note": "Compare Yi unrounded values and explicit 2dp Lab projection; no live stats claim.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "A01",
+      "domain": "attack_speed",
+      "kind": "adapter_parity",
+      "policy": "r2_as_cap3_no_active_r",
+      "input": {
+        "level": 1,
+        "item_bonus_fraction": 0,
+        "base": 0.679,
+        "ratio": 0.679,
+        "base_bonus": 0.18,
+        "growth_per_weight": 0.018,
+        "cap": 3
+      },
+      "expected": {
+        "uncapped": 0.80122,
+        "attacks_per_second": 0.80122
+      },
+      "adapters": [
+        "lab:attackSpeed10 using pinned R2",
+        "yi:Combat.effective_attack_speed with injected uncapped base and explicit cap"
+      ],
+      "note": "Yi consumes injected attack_speed; not independent proof of R2 growth formula. Lab item argument fraction ×100.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "A02",
+      "domain": "attack_speed",
+      "kind": "adapter_parity",
+      "policy": "r2_as_cap3_no_active_r",
+      "input": {
+        "level": 15,
+        "item_bonus_fraction": 0,
+        "base": 0.679,
+        "ratio": 0.679,
+        "base_bonus": 0.18,
+        "growth_per_weight": 0.018,
+        "cap": 3
+      },
+      "expected": {
+        "uncapped": 0.972328,
+        "attacks_per_second": 0.972328
+      },
+      "adapters": [
+        "lab:attackSpeed10 using pinned R2",
+        "yi:Combat.effective_attack_speed with injected uncapped base and explicit cap"
+      ],
+      "note": "Yi consumes injected attack_speed; not independent proof of R2 growth formula. Lab item argument fraction ×100.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "A03",
+      "domain": "attack_speed",
+      "kind": "adapter_parity",
+      "policy": "r2_as_cap3_no_active_r",
+      "input": {
+        "level": 1,
+        "item_bonus_fraction": 0.5,
+        "base": 0.679,
+        "ratio": 0.679,
+        "base_bonus": 0.18,
+        "growth_per_weight": 0.018,
+        "cap": 3
+      },
+      "expected": {
+        "uncapped": 1.14072,
+        "attacks_per_second": 1.14072
+      },
+      "adapters": [
+        "lab:attackSpeed10 using pinned R2",
+        "yi:Combat.effective_attack_speed with injected uncapped base and explicit cap"
+      ],
+      "note": "Yi consumes injected attack_speed; not independent proof of R2 growth formula. Lab item argument fraction ×100.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "A04",
+      "domain": "attack_speed",
+      "kind": "adapter_parity",
+      "policy": "r2_as_cap3_no_active_r",
+      "input": {
+        "level": 1,
+        "item_bonus_fraction": 4,
+        "base": 0.679,
+        "ratio": 0.679,
+        "base_bonus": 0.18,
+        "growth_per_weight": 0.018,
+        "cap": 3
+      },
+      "expected": {
+        "uncapped": 3.51722,
+        "attacks_per_second": 3
+      },
+      "adapters": [
+        "lab:attackSpeed10 using pinned R2",
+        "yi:Combat.effective_attack_speed with injected uncapped base and explicit cap"
+      ],
+      "note": "Yi consumes injected attack_speed; not independent proof of R2 growth formula. Lab item argument fraction ×100.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "A05",
+      "domain": "attack_speed",
+      "kind": "expected_difference",
+      "policy": "yi_legacy_vs_documented",
+      "input": {
+        "attack_speed": 2.8,
+        "active_r": false
+      },
+      "expected": {
+        "yi_legacy": 2.5,
+        "yi_documented": 2.8,
+        "yi_extended": 2.8
+      },
+      "adapters": [
+        "yi:scenario profiles"
+      ],
+      "note": "Explicit profile test, not cross-engine parity; no default-policy rewrite.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "C01",
+      "domain": "critical",
+      "kind": "expected_difference",
+      "policy": "profile_defaults",
+      "input": {
+        "profile_names": [
+          "legacy",
+          "documented",
+          "extended"
+        ]
+      },
+      "expected": {
+        "yi_legacy": 1.75,
+        "yi_documented": 2,
+        "yi_extended": 2,
+        "lab_legacy_valuation_without_IE": 2
+      },
+      "adapters": [
+        "yi:Policy/scenario._build",
+        "lab:resolveLegacyValuationContext"
+      ],
+      "note": "Default metadata check; not champion-specific crit execution.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "S01",
+      "domain": "shield",
+      "kind": "diagnostic",
+      "policy": "typed_before_universal",
+      "input": {
+        "hp": 200,
+        "armor": 0,
+        "physical_shield": 30,
+        "universal_shield": 20,
+        "raw_physical": 60,
+        "expiry_ms": 1000,
+        "hit_at_ms": 500
+      },
+      "expected": {
+        "absorbed": 50,
+        "hp_loss": 10,
+        "hp_remaining": 190,
+        "shield_remaining": 0
+      },
+      "adapters": [
+        "lab:defense1047 scenario",
+        "yi:Target.receive or supported scenario"
+      ],
+      "note": "No lifeline, other modifiers or death floor. Adapter must prove equivalent setup before compare.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "S02",
+      "domain": "shield",
+      "kind": "diagnostic",
+      "policy": "expiry_boundary",
+      "input": {
+        "hp": 200,
+        "magic_shield": 30,
+        "expiry_ms": 1000,
+        "hit_at_ms": 1000,
+        "raw_magic": 40,
+        "mr": 0
+      },
+      "expected": {
+        "yi_expected": {
+          "absorbed": 0,
+          "hp_loss": 40,
+          "hp_remaining": 160
+        },
+        "lab_expected": null
+      },
+      "adapters": [
+        "lab:defense1047",
+        "yi:TimedCombat/Target.receive"
+      ],
+      "note": "Lab exact expiry/order not asserted; capture behavior before selecting common policy.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "T01",
+      "domain": "timing",
+      "kind": "diagnostic",
+      "policy": "trace_precision",
+      "input": {
+        "time_ms": 1234
+      },
+      "expected": {
+        "yi_native_ms": 1234,
+        "lab_rounded_s": 1.23,
+        "lab_original_ms": null
+      },
+      "adapters": [
+        "lab:createCombatEvents",
+        "yi:TimedCombat"
+      ],
+      "note": "Illustrates projection of a representable timestamp, not a claim Lab scheduler supports 1234ms; retain native precision and ordering.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "T02",
+      "domain": "timing",
+      "kind": "diagnostic",
+      "policy": "same_time_order",
+      "input": {
+        "at_ms": 1000,
+        "events": [
+          "shield_expiry",
+          "incoming_damage",
+          "attack_impact"
+        ]
+      },
+      "expected": {
+        "ordered_trace": null
+      },
+      "adapters": [
+        "lab:combat_scheduler/defense1047",
+        "yi:TimedCombat"
+      ],
+      "note": "Collect sequence; no asserted order parity. Distinguish same-time from same-tick.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "V01",
+      "domain": "validation",
+      "kind": "reject_semantic",
+      "policy": "normalized_adapter",
+      "input": {
+        "penetration_fraction": 1.01
+      },
+      "expected": {
+        "normalized": "INVALID_INPUT",
+        "lab_native": "null for resist10b",
+        "yi_native": "ValueError via Modifiers"
+      },
+      "adapters": [
+        "lab:resist10b/dmgFactor6",
+        "yi:Modifiers/effective_resistance/resistance_multiplier"
+      ],
+      "note": "Do not test raw Yi effective_resistance as public validation.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "V02",
+      "domain": "validation",
+      "kind": "reject_semantic",
+      "policy": "normalized_adapter",
+      "input": {
+        "raw": {
+          "physical": -1,
+          "magic": 0,
+          "true": 0
+        },
+        "armor": 0,
+        "mr": 0
+      },
+      "expected": {
+        "normalized": "INVALID_INPUT",
+        "lab_native": "null for packet10b",
+        "yi_native": "ValueError via Damage"
+      },
+      "adapters": [
+        "lab:packet10b",
+        "yi:Damage"
+      ],
+      "note": "No silent clamping or coercion.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "V03",
+      "domain": "validation",
+      "kind": "expected_difference",
+      "policy": "level_validation",
+      "input": {
+        "level": 16
+      },
+      "expected": {
+        "lab_championStatsAt": "clamp to 15",
+        "lab_attackSpeed10": "null",
+        "yi_inherited_stat": "reject"
+      },
+      "adapters": [
+        "lab:championStatsAt/attackSpeed10",
+        "yi:inherited_stat"
+      ],
+      "note": "Shared adapter should reject out of scope before invocation, preserve native behavior.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "K01",
+      "domain": "knowledge",
+      "kind": "diagnostic",
+      "policy": "exact_scope",
+      "input": {
+        "entity": "Master Yi",
+        "patch": "7.3g",
+        "region": "Global",
+        "mode": "ranked",
+        "field": "unknown_fixture_field"
+      },
+      "expected": {
+        "canonical_value": null,
+        "runtime_activation_allowed": false
+      },
+      "adapters": [
+        "core:reference_reader.query",
+        "strategy:claim admission"
+      ],
+      "note": "Use isolated empty/synthetic ledger; no claim promotion or scoring delta.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    },
+    {
+      "id": "K02",
+      "domain": "knowledge",
+      "kind": "diagnostic",
+      "policy": "rune_provenance",
+      "input": {
+        "rune": "Nimbus Cloak"
+      },
+      "expected": {
+        "lab_pinned": {
+          "tree": "Resolve",
+          "row": 3
+        },
+        "lab_build_provisional": {
+          "tree": "Sorcery",
+          "row": 3
+        },
+        "strategy": {
+          "tree": "Sorcery",
+          "row": 3
+        },
+        "canonical": null
+      },
+      "adapters": [
+        "lab:build.py/rune_layout",
+        "strategy:RUNE_TREES",
+        "core:provenance review"
+      ],
+      "note": "Inspect actual built topology and evidence labels in future QA; no client validation.",
+      "status": "DESIGNED_NOT_EXECUTED"
+    }
+  ]
+}
