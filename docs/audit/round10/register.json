@@ -1,0 +1,936 @@
+{
+  "schema": 1,
+  "baseline": "1d342e99f25e4830593c9b24474059a9236a4c95",
+  "scope": "Read-only inventory of named registries; rows overlap across systems and are not a unique debt denominator.",
+  "registries": [
+    {
+      "module": "Core",
+      "path": "core/management/backlog.json",
+      "blob": "b52697606e615d4428f37fa2a03609b87838d940",
+      "key": "items",
+      "status_key": "status",
+      "counts": {
+        "done": 8,
+        "blocked": 3,
+        "in_progress": 8,
+        "open": 1
+      },
+      "rows": [
+        {
+          "id": "RC-001",
+          "status": "done",
+          "title": "Thiết lập quản lý dự án",
+          "priority": "P1",
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "RC-002",
+          "status": "blocked",
+          "title": "Kiểm tra quyền và nguồn Core R2",
+          "priority": "P0",
+          "blocks_release": null,
+          "roadmap": "C1"
+        },
+        {
+          "id": "RC-003",
+          "status": "blocked",
+          "title": "Nhập Core R2 nguyên trạng",
+          "priority": "P1",
+          "blocks_release": null,
+          "roadmap": "C1"
+        },
+        {
+          "id": "RC-004",
+          "status": "in_progress",
+          "title": "Đo độ phủ và dữ liệu còn thiếu",
+          "priority": "P1",
+          "blocks_release": null,
+          "roadmap": "C2"
+        },
+        {
+          "id": "RC-005",
+          "status": "in_progress",
+          "title": "Thiết kế schema và kiểm tra tự động",
+          "priority": "P1",
+          "blocks_release": null,
+          "roadmap": "C2"
+        },
+        {
+          "id": "RC-006",
+          "status": "in_progress",
+          "title": "Đánh giá 19 nguồn ứng viên",
+          "priority": "P0",
+          "blocks_release": null,
+          "roadmap": "C1"
+        },
+        {
+          "id": "RC-007",
+          "status": "in_progress",
+          "title": "Thí điểm đối chiếu nhiều nguồn",
+          "priority": "P1",
+          "blocks_release": null,
+          "roadmap": "C2"
+        },
+        {
+          "id": "RC-008",
+          "status": "in_progress",
+          "title": "Mở rộng cơ chế và nội dung",
+          "priority": "P2",
+          "blocks_release": null,
+          "roadmap": "C2"
+        },
+        {
+          "id": "RC-009",
+          "status": "in_progress",
+          "title": "Quy trình patch và kiểm tra phát hành",
+          "priority": "P1",
+          "blocks_release": null,
+          "roadmap": "C4"
+        },
+        {
+          "id": "RC-010",
+          "status": "in_progress",
+          "title": "Kiểm tra tương thích ba ứng dụng",
+          "priority": "P1",
+          "blocks_release": null,
+          "roadmap": "C4"
+        },
+        {
+          "id": "RC-011",
+          "status": "open",
+          "title": "Nghiệm thu phát hành đầu tiên",
+          "priority": "P1",
+          "blocks_release": null,
+          "roadmap": "C5"
+        },
+        {
+          "id": "RC-012",
+          "status": "done",
+          "title": "Đối chiếu danh sách tướng và xử lý chênh lệch Rek'Sai",
+          "priority": "P1",
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "RC-013",
+          "status": "done",
+          "title": "Kiểm tra tự động hồ sơ nền dữ liệu",
+          "priority": "P1",
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "RC-014",
+          "status": "done",
+          "title": "Xây dựng quy trình nhận kết quả thử nghiệm",
+          "priority": "P1",
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "RC-015",
+          "status": "done",
+          "title": "Theo dõi chuỗi phiên bản và thay đổi",
+          "priority": "P1",
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "RC-016",
+          "status": "done",
+          "title": "Tiếp nhận phiếu đánh giá độc lập và ngăn tự xác nhận",
+          "priority": "P1",
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "RC-017",
+          "status": "done",
+          "title": "Kiểm kê chất lượng và phạm vi kho nghiên cứu",
+          "priority": "P1",
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "RC-018",
+          "status": "blocked",
+          "title": "Xác minh Gươm Vô Danh và Lethal Tempo trong client",
+          "priority": "P1",
+          "blocks_release": null,
+          "roadmap": "C3"
+        },
+        {
+          "id": "RC-019",
+          "status": "done",
+          "title": "Sử dụng R2 trực tiếp từ nguồn riêng tư đã ghim",
+          "priority": "P1",
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "RC-020",
+          "status": "in_progress",
+          "title": "Loại bỏ dư thừa tác giả dữ liệu bằng snapshot ngoại tuyến",
+          "priority": "P1",
+          "blocks_release": null,
+          "roadmap": "C4"
+        }
+      ]
+    },
+    {
+      "module": "Laboratory",
+      "path": "laboratory/quality/debt.json",
+      "blob": "eec0336a818ffa8cbfacb220480a07f602af291b",
+      "key": "items",
+      "status_key": "disposition",
+      "counts": {
+        "CLOSED": 13,
+        "RETAIN": 1,
+        "OPEN": 9,
+        "CONTROLLED": 1,
+        "ARCHIVED": 1
+      },
+      "rows": [
+        {
+          "id": "TD-01",
+          "status": "CLOSED",
+          "title": "Strategist runtime isolation",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": null
+        },
+        {
+          "id": "TD-02",
+          "status": "CLOSED",
+          "title": "Core mutability",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": null
+        },
+        {
+          "id": "TD-03",
+          "status": "CLOSED",
+          "title": "Stale-result identity",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": null
+        },
+        {
+          "id": "TD-04",
+          "status": "CLOSED",
+          "title": "Dead UI declarations",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": null
+        },
+        {
+          "id": "TD-05",
+          "status": "CLOSED",
+          "title": "Obsolete handlers",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": null
+        },
+        {
+          "id": "TD-06",
+          "status": "CLOSED",
+          "title": "Results composition",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": null
+        },
+        {
+          "id": "TD-07",
+          "status": "CLOSED",
+          "title": "Unused aliases/constants",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": null
+        },
+        {
+          "id": "TD-08",
+          "status": "RETAIN",
+          "title": "Historical QA dependencies",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": null
+        },
+        {
+          "id": "TD-09",
+          "status": "OPEN",
+          "title": "Obsolete CSS",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": "L2"
+        },
+        {
+          "id": "TD-10",
+          "status": "OPEN",
+          "title": "Monolithic source architecture",
+          "priority": null,
+          "blocks_release": true,
+          "roadmap": "L1"
+        },
+        {
+          "id": "TD-11",
+          "status": "OPEN",
+          "title": "Legacy wrappers/listeners",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": "L2"
+        },
+        {
+          "id": "TD-12",
+          "status": "CLOSED",
+          "title": "Historical persistence",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": null
+        },
+        {
+          "id": "TD-13",
+          "status": "CLOSED",
+          "title": "Asymmetric validation",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": null
+        },
+        {
+          "id": "TD-14",
+          "status": "OPEN",
+          "title": "Unified Stat Pipeline",
+          "priority": null,
+          "blocks_release": true,
+          "roadmap": "L1"
+        },
+        {
+          "id": "TD-15",
+          "status": "OPEN",
+          "title": "Unified Event Contract",
+          "priority": null,
+          "blocks_release": true,
+          "roadmap": "L1"
+        },
+        {
+          "id": "TD-16",
+          "status": "CLOSED",
+          "title": "Stale preset metadata",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": null
+        },
+        {
+          "id": "TD-17",
+          "status": "CLOSED",
+          "title": "Shared session schema",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": null
+        },
+        {
+          "id": "TD-18",
+          "status": "OPEN",
+          "title": "Rendering efficiency",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": "L2"
+        },
+        {
+          "id": "TD-19",
+          "status": "OPEN",
+          "title": "Input event architecture",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": "L2"
+        },
+        {
+          "id": "TD-20",
+          "status": "CLOSED",
+          "title": "Redundant technical UI",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": null
+        },
+        {
+          "id": "TD-21",
+          "status": "CONTROLLED",
+          "title": "Duplicate artifacts",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": null
+        },
+        {
+          "id": "TD-22",
+          "status": "CLOSED",
+          "title": "Historical fixture aliases",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": null
+        },
+        {
+          "id": "TD-23",
+          "status": "ARCHIVED",
+          "title": "Obsolete build tools",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": null
+        },
+        {
+          "id": "TD-24",
+          "status": "OPEN",
+          "title": "Historical comments",
+          "priority": null,
+          "blocks_release": false,
+          "roadmap": "L2"
+        },
+        {
+          "id": "TD-25",
+          "status": "OPEN",
+          "title": "Acceptance gates",
+          "priority": null,
+          "blocks_release": true,
+          "roadmap": "L4"
+        }
+      ]
+    },
+    {
+      "module": "Laboratory external",
+      "path": "laboratory/quality/sources.json",
+      "blob": "45dd63833c74586451ec73235f261410495b1925",
+      "key": "external_blockers",
+      "status_key": "status",
+      "counts": {
+        "BLOCKED": 4
+      },
+      "rows": [
+        {
+          "id": "EXT-ASSETS",
+          "status": "BLOCKED",
+          "title": "EXT-ASSETS",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": "L4"
+        },
+        {
+          "id": "EXT-RUNES",
+          "status": "BLOCKED",
+          "title": "EXT-RUNES",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": "L4"
+        },
+        {
+          "id": "EXT-NATIVE",
+          "status": "BLOCKED",
+          "title": "EXT-NATIVE",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": "L4"
+        },
+        {
+          "id": "EXT-CLIENT",
+          "status": "BLOCKED",
+          "title": "EXT-CLIENT",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": "L3"
+        }
+      ]
+    },
+    {
+      "module": "Strategist",
+      "path": "strategy/v1c/docs/release_gates.json",
+      "blob": "92e7be6eb356b2f4fc37e614fbf4ae5226fb19ce",
+      "key": "gates",
+      "status_key": "status",
+      "counts": {
+        "PARTIAL": 6,
+        "PASS": 6,
+        "BLOCKED": 1
+      },
+      "rows": [
+        {
+          "id": "product-boundary",
+          "status": "PARTIAL",
+          "title": "product-boundary",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": "S1"
+        },
+        {
+          "id": "protected-foundation",
+          "status": "PASS",
+          "title": "protected-foundation",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "architecture",
+          "status": "PARTIAL",
+          "title": "architecture",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": "S1"
+        },
+        {
+          "id": "roster-audit",
+          "status": "PASS",
+          "title": "roster-audit",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "evidence",
+          "status": "PARTIAL",
+          "title": "evidence",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": "S2"
+        },
+        {
+          "id": "interaction-intelligence",
+          "status": "PARTIAL",
+          "title": "interaction-intelligence",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": "S2"
+        },
+        {
+          "id": "decision-consistency",
+          "status": "PARTIAL",
+          "title": "decision-consistency",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": "S3"
+        },
+        {
+          "id": "build-legality",
+          "status": "PASS",
+          "title": "build-legality",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "uncertainty",
+          "status": "PARTIAL",
+          "title": "uncertainty",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": "S3"
+        },
+        {
+          "id": "regression",
+          "status": "PASS",
+          "title": "regression",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "stress",
+          "status": "PASS",
+          "title": "stress",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "compatibility",
+          "status": "BLOCKED",
+          "title": "compatibility",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": "S4"
+        },
+        {
+          "id": "reproducibility",
+          "status": "PASS",
+          "title": "reproducibility",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        }
+      ]
+    },
+    {
+      "module": "Yi Lab",
+      "path": "yi-lab/quality/debt.json",
+      "blob": "824934d7ff33e0786af762d2f9909fc184fc5b15",
+      "key": "entries",
+      "status_key": "status",
+      "counts": {
+        "resolved": 12,
+        "blocked": 4
+      },
+      "rows": [
+        {
+          "id": "D01",
+          "status": "resolved",
+          "title": "W first tick regression expected stale HP",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "D02",
+          "status": "resolved",
+          "title": "Q cooldown refund trace reported 1000 when actual less",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "D03",
+          "status": "resolved",
+          "title": "Invalid combat configuration and packet types accepted or failed inconsistently",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "D04",
+          "status": "resolved",
+          "title": "Overflow in target damage/heal/shield could poison state",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "D05",
+          "status": "resolved",
+          "title": "Nested trace payload shared with mutable core event",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "D06",
+          "status": "resolved",
+          "title": "Summary omitted shield damage, incoming HP damage and healing",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "D07",
+          "status": "resolved",
+          "title": "Historical docs presented obsolete combat limitations as current",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "D08",
+          "status": "resolved",
+          "title": "Invalid hit callback could mutate passive before failing",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "D09",
+          "status": "resolved",
+          "title": "Combat action transaction safety for extreme inputs and public mutable state",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "D10",
+          "status": "resolved",
+          "title": "Attack cadence lacks windup, dynamic AS rescheduling and range",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "D11",
+          "status": "resolved",
+          "title": "Shield expiry/typed priority, stacking modifiers and lifesteal not implemented",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "D12",
+          "status": "resolved",
+          "title": "Structured evidence registry and strict release gate not yet implemented",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": null
+        },
+        {
+          "id": "B01",
+          "status": "blocked",
+          "title": "Reconcile inherited legacy formula and stats to target patch",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": "Y2"
+        },
+        {
+          "id": "B02",
+          "status": "blocked",
+          "title": "Exact P threshold/retarget, Q refund/cooldown/targeting, E cost and R reset/extension rules",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": "Y2"
+        },
+        {
+          "id": "B03",
+          "status": "blocked",
+          "title": "W later mitigation, missing HP scaling, turret and true damage, reset timing",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": "Y2"
+        },
+        {
+          "id": "B04",
+          "status": "blocked",
+          "title": "Live-client reference traces and patch-specific proc ordering",
+          "priority": null,
+          "blocks_release": null,
+          "roadmap": "Y2"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "FA-01",
+      "priority": "P0",
+      "status": "BLOCKED",
+      "title": "R2 rights and canonical authority",
+      "evidence": "R07–09: internal read-in-place only; external rights and canonical transfer unresolved",
+      "roadmap": [
+        "C1",
+        "C4",
+        "O1",
+        "O5"
+      ]
+    },
+    {
+      "id": "FA-02",
+      "priority": "P1",
+      "status": "TECHNICAL_ACCEPTED_CUTOVER_OPEN",
+      "title": "Snapshot pilot",
+      "evidence": "R06 run 47997401398: historical/current parity, full candidate QA, isolated rollback; governed gates untouched",
+      "roadmap": [
+        "C4"
+      ]
+    },
+    {
+      "id": "FA-03",
+      "priority": "P1",
+      "status": "SCOPED_ACCEPTED_REMAINING_OPEN",
+      "title": "Cross-engine unit/policy compatibility",
+      "evidence": "43 vectors: 30 PASS, 6 expected differences, 6 diagnostic, 1 unsupported; no runtime equivalence claim",
+      "roadmap": [
+        "L1",
+        "Y1"
+      ]
+    },
+    {
+      "id": "FA-04",
+      "priority": "P1",
+      "status": "OPEN",
+      "title": "Stat/event architecture",
+      "evidence": "TD-10/14/15 remain open; ordering and T02 unsupported",
+      "roadmap": [
+        "L1",
+        "Y1"
+      ]
+    },
+    {
+      "id": "FA-05",
+      "priority": "P1",
+      "status": "TEST_ONLY_ACCEPTED",
+      "title": "Evidence semantics and admission",
+      "evidence": "R07 89 PASS, reference-only, no canonical or rank promotion",
+      "roadmap": [
+        "C2",
+        "S2",
+        "Y2"
+      ]
+    },
+    {
+      "id": "FA-06",
+      "priority": "P0",
+      "status": "BLOCKED",
+      "title": "Empirical calibration",
+      "evidence": "Core RC-018, Lab EXT-CLIENT, Yi B01–04; zero real client observations",
+      "roadmap": [
+        "O2",
+        "C3",
+        "L3",
+        "Y2"
+      ]
+    },
+    {
+      "id": "FA-07",
+      "priority": "P1",
+      "status": "RESOLVED_FOUNDATION_SCOPE",
+      "title": "Suite governance and QA status",
+      "evidence": "R01–10 evidence index, compatibility, CI trigger matrix and closure register; future maintenance remains",
+      "roadmap": [
+        "F1"
+      ]
+    },
+    {
+      "id": "FA-08",
+      "priority": "P2",
+      "status": "CONTROLLED_REMAINING_OPEN",
+      "title": "Historical fixtures, artifacts and stale docs",
+      "evidence": "R05 parity, R08 classification, R09 blocked allowlist; historical fixture copies retained; stale evidence explicitly scoped",
+      "roadmap": [
+        "F1",
+        "L2",
+        "L4"
+      ]
+    },
+    {
+      "id": "FA-09",
+      "priority": "P1",
+      "status": "OWNER_VERIFICATION_OPEN",
+      "title": "External integration/access settings",
+      "evidence": "No fresh settings/secrets/webhook verification; no claim of clearance",
+      "roadmap": [
+        "O4"
+      ]
+    },
+    {
+      "id": "FA-10",
+      "priority": "P1",
+      "status": "RESOLVED_CANDIDATE_SCOPE",
+      "title": "Tracked Laboratory artifact drift",
+      "evidence": "R05 exact generated sync; R09 main build parity; future drift requires recheck",
+      "roadmap": [
+        "F1"
+      ]
+    },
+    {
+      "id": "FA-11",
+      "priority": "P1",
+      "status": "RESOLVED",
+      "title": "Core PR dependency trigger",
+      "evidence": "PR #2 merged; postmerge path matrix all four symmetric and Core QA PASS",
+      "roadmap": [
+        "F1"
+      ]
+    },
+    {
+      "id": "FA-12",
+      "priority": "P0 distribution / P1 design",
+      "status": "TEST_ONLY_ACCEPTED_DISTRIBUTION_BLOCKED",
+      "title": "Packaging boundary",
+      "evidence": "R09 20 tests; HTML+manifest only in memory; native QA bundle unchanged",
+      "roadmap": [
+        "L4",
+        "S4",
+        "O1"
+      ]
+    },
+    {
+      "id": "FA-13",
+      "priority": "P1",
+      "status": "TEST_ONLY_ACCEPTED_EMPIRICAL_BLOCKED",
+      "title": "Calibration trust binding",
+      "evidence": "R09 23 tests; synthetic principals and trust anchor; real authentication/capture absent",
+      "roadmap": [
+        "Y2",
+        "O2",
+        "O5"
+      ]
+    }
+  ],
+  "additional": {
+    "laboratory_requirements": {
+      "path": "laboratory/quality/requirements.json",
+      "total": 10,
+      "pass_ceiling": 4,
+      "partial_ceiling": 6
+    },
+    "strategy": {
+      "fields": 2288,
+      "claims": 279,
+      "source_scoped_E3": 262,
+      "inherited_E1": 17,
+      "last_deep_verified_missing": 684,
+      "batch_G_expected_missing": 631,
+      "deep_G_status": "NOT_REVERIFIED_IN_R10",
+      "holdout_open": [
+        "H02",
+        "H04",
+        "H05"
+      ],
+      "historical_intake_candidates": 19
+    },
+    "yi": {
+      "software_resolved": 12,
+      "evidence_blocked": 4,
+      "measurement_groups": 11,
+      "condition_subcases": 39,
+      "observations": 0,
+      "reviews": 0,
+      "comparisons": 0
+    },
+    "core": {
+      "records": 458,
+      "reported_changes": 252,
+      "target_patch_records": 119,
+      "exact_ranked_global": 0,
+      "reference_conflict_groups": 3,
+      "field_vocabulary": 242,
+      "any_patch_fields": 214,
+      "target_patch_fields": 67,
+      "sources_preliminarily_reviewed": 19
+    }
+  },
+  "exit": {
+    "decision": "FOUNDATION_ENGINEERING_ACCEPTED_WITH_OPEN_PRODUCT_AND_GOVERNANCE_BLOCKERS",
+    "criteria": [
+      {
+        "id": "E1",
+        "status": "PASS",
+        "evidence": "main 1d342e9 postmerge jobs 5/5"
+      },
+      {
+        "id": "E2",
+        "status": "PASS",
+        "evidence": "R2 and protected tree identities; six pins"
+      },
+      {
+        "id": "E3",
+        "status": "PASS_SCOPED",
+        "evidence": "R05/R06 parity and rollback; R09 offline smoke"
+      },
+      {
+        "id": "E4",
+        "status": "PASS_SCOPED",
+        "evidence": "43 vectors no FAIL; unsupported and expected differences retained"
+      },
+      {
+        "id": "E5",
+        "status": "PASS_SCOPED",
+        "evidence": "R07/R08/R09 test-only governance, packaging and calibration; no deployment"
+      },
+      {
+        "id": "E6",
+        "status": "PASS",
+        "evidence": "Complete named debt inventory, workstreams, blockers and acceptance criteria"
+      },
+      {
+        "id": "E7",
+        "status": "PASS",
+        "evidence": "Original release and activation gates preserved; no unauthorized cutover"
+      }
+    ],
+    "product_release": "BLOCKED",
+    "source_rights": "BLOCKED",
+    "canonical_transfer": "NOT_COMPLETED",
+    "runtime_approval": "PENDING"
+  }
+}

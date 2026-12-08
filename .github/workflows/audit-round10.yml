@@ -1,0 +1,19 @@
+name: Foundation audit Round 10 closure
+on:
+  push:
+    branches: [audit/foundation-round-10-closure]
+    paths: ['docs/audit/round10/**', 'docs/audit/FOUNDATION_ROUND_10.md', '.github/workflows/audit-round10.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python docs/audit/round10/validate.py

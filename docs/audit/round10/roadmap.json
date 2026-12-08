@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "baseline": "1d342e99f25e4830593c9b24474059a9236a4c95",
+  "sequence": "Prioritize independent technical work and owner/external input in parallel. Dependencies are work planning prerequisites, not new product gates. No dates or promises.",
+  "tasks": [
+    {
+      "id": "F1",
+      "module": "Suite",
+      "kind": "TECHNICAL",
+      "priority": "P1",
+      "depends_on": [],
+      "work": "Maintain evidence index and reproducible audit checkpoints; reconcile stale metadata without editing historical records",
+      "acceptance": "All registry IDs mapped; exact provenance and tested SHA; regression on each new affected candidate"
+    },
+    {
+      "id": "O1",
+      "module": "Owner/external",
+      "kind": "OWNER_EXTERNAL",
+      "priority": "P0",
+      "depends_on": [],
+      "work": "Document intended usage and field-level third-party rights; supply licensed offline asset pack or separately approve rights-compliant product scope",
+      "acceptance": "Rights decision and supporting terms/permissions for raw, derived and embedded content; no blanket owner waiver"
+    },
+    {
+      "id": "O2",
+      "module": "Owner/external",
+      "kind": "OWNER_EXTERNAL",
+      "priority": "P0",
+      "depends_on": [],
+      "work": "Arrange authorized client capture with patch/build, region, mode and independent reviewer; supply original recordings and conditions",
+      "acceptance": "Native evidence intake accepts real distinct captures; independent review actually performed; no practice-to-ranked equivalence assumption"
+    },
+    {
+      "id": "O3",
+      "module": "Owner/external",
+      "kind": "OWNER_EXTERNAL",
+      "priority": "P1",
+      "depends_on": [],
+      "work": "Provide physical iOS/iPadOS Safari and Android device testing",
+      "acceptance": "Record device/OS/browser, actual file open, save/import/export, clipboard fallback, layout, errors; native gate criteria met"
+    },
+    {
+      "id": "O4",
+      "module": "Owner/external",
+      "kind": "OWNER_EXTERNAL",
+      "priority": "P1",
+      "depends_on": [],
+      "work": "Review repository access, rulesets, secrets, hooks and external integrations",
+      "acceptance": "Redacted owner attestation and relevant settings evidence, no secret values"
+    },
+    {
+      "id": "O5",
+      "module": "Owner",
+      "kind": "OWNER_DECISION",
+      "priority": "P0",
+      "depends_on": [
+        "O1",
+        "O2"
+      ],
+      "work": "Separate decisions on authority, consumer activation and release only after relevant product gates",
+      "acceptance": "Document exact scope, reviewed cutover, rollback and explicit owner decision; engineering delegation is not authorization"
+    },
+    {
+      "id": "C1",
+      "module": "Core",
+      "kind": "MIXED",
+      "priority": "P0",
+      "depends_on": [],
+      "work": "RC-002/003/006: per-field source/rights matrix and read-in-place strategy",
+      "acceptance": "19 preliminary source reviews reconciled by intended use; unresolved entries remain restricted; O1 needed for clearance"
+    },
+    {
+      "id": "C2",
+      "module": "Core",
+      "kind": "TECHNICAL",
+      "priority": "P1",
+      "depends_on": [],
+      "work": "RC-004/005/007/008: versioned entity/claim coverage, exact scope and independent upstream/conflict audit",
+      "acceptance": "Report denominators by field/entity/patch; preserve unknown/conflicts; 126+ native tests and R07 admission negatives; no data invention"
+    },
+    {
+      "id": "C3",
+      "module": "Core",
+      "kind": "MIXED",
+      "priority": "P1",
+      "depends_on": [
+        "O2"
+      ],
+      "work": "RC-018: BORK and Lethal Tempo capture and review",
+      "acceptance": "Both predeclared protocols executed with reviewed raw capture; distinguish melee/ranged, stacks, modifiers and scope; conflict resolved only with evidence"
+    },
+    {
+      "id": "C4",
+      "module": "Core",
+      "kind": "MIXED",
+      "priority": "P1",
+      "depends_on": [
+        "C1",
+        "C2"
+      ],
+      "work": "RC-009/010/020: snapshot interface and reference-only consumer readiness",
+      "acceptance": "Exact candidate parity, offline identities, rollback, native consumer contracts; actual cutover separately requires O5 and all existing gates"
+    },
+    {
+      "id": "C5",
+      "module": "Core",
+      "kind": "MIXED",
+      "priority": "P1",
+      "depends_on": [
+        "C3",
+        "C4",
+        "O5"
+      ],
+      "work": "RC-011: release qualification",
+      "acceptance": "Existing strict Core release criteria independently satisfied; owner approval; not automatic from roadmap"
+    },
+    {
+      "id": "L1",
+      "module": "Laboratory",
+      "kind": "TECHNICAL",
+      "priority": "P1",
+      "depends_on": [],
+      "work": "TD-10/14/15: architecture, unified stat pipeline and event contract; prioritize causal order/units",
+      "acceptance": "Source dependency and ownership inventory, golden vectors and T02 native fixture; no unexplained output drift; named behavior changes need evidence; full six QA suites and rollback"
+    },
+    {
+      "id": "L2",
+      "module": "Laboratory",
+      "kind": "TECHNICAL",
+      "priority": "P2",
+      "depends_on": [
+        "L1"
+      ],
+      "work": "TD-09/11/18/19/24: legacy CSS/wrappers, render/input and historical comments",
+      "acceptance": "Prove reachability and compare prior UI/ledger behavior before cleanup; performance observations scoped; preserve historical fixtures"
+    },
+    {
+      "id": "L3",
+      "module": "Laboratory",
+      "kind": "MIXED",
+      "priority": "P0",
+      "depends_on": [
+        "O2",
+        "L1"
+      ],
+      "work": "EXT-CLIENT: targeted empirical calibration",
+      "acceptance": "Reviewed patch-specific combat traces, signed/resist/shield/phase comparisons; unknowns explicit; no claim of full rotation certification"
+    },
+    {
+      "id": "L4",
+      "module": "Laboratory",
+      "kind": "MIXED",
+      "priority": "P0",
+      "depends_on": [
+        "L1",
+        "L3",
+        "O1",
+        "O3"
+      ],
+      "work": "TD-25 and EXT-ASSETS/RUNES/NATIVE: actual release qualification and packaging design",
+      "acceptance": "Licensed assets or separately approved scope, captured rune editor and saved page, physical device QA, native strict gates and distribution rights; owner approval separately"
+    },
+    {
+      "id": "S1",
+      "module": "Strategist",
+      "kind": "TECHNICAL",
+      "priority": "P1",
+      "depends_on": [],
+      "work": "Reconcile batch G current candidate, run full native smoke/stress/holdout and semantic boundary/architecture audit",
+      "acceptance": "Match current HTML identity, report actual E0/E3 scope counts, frozen v1b rollback; preserve 42 editorial fixtures and save 91"
+    },
+    {
+      "id": "S2",
+      "module": "Strategist",
+      "kind": "MIXED",
+      "priority": "P1",
+      "depends_on": [
+        "S1",
+        "C2"
+      ],
+      "work": "Prioritize roster depth and 19 historical intake candidates by actionable decision value",
+      "acceptance": "Exact current gap list, reviewed source-scoped claims, typed rules with wrong-side/unknown controls; no automatic rank weight or full-field promotion"
+    },
+    {
+      "id": "S3",
+      "module": "Strategist",
+      "kind": "MIXED",
+      "priority": "P1",
+      "depends_on": [
+        "S1",
+        "S2"
+      ],
+      "work": "Shared Draft/Build/Game Plan and independent benchmark H02/H04/H05",
+      "acceptance": "Predeclared independent holdouts; isolate confounders; keep failures and no unjustified score tuning; empirical claims only with O2"
+    },
+    {
+      "id": "S4",
+      "module": "Strategist",
+      "kind": "MIXED",
+      "priority": "P0",
+      "depends_on": [
+        "S3",
+        "O1",
+        "O3"
+      ],
+      "work": "Physical compatibility, semantic qualification and release scope",
+      "acceptance": "All existing gates pass with actual device evidence, source rights and owner decision; save 91 migration/rollback"
+    },
+    {
+      "id": "Y1",
+      "module": "Yi Lab",
+      "kind": "TECHNICAL",
+      "priority": "P1",
+      "depends_on": [],
+      "work": "Close diagnostic gaps across 39 subcases; native trace mappings and explicit unsupported semantics",
+      "acceptance": "Measurement-specific controls for retarget, unlearned R, Q/proc order, W mitigation, scheduler phase; 338+ tests and partition/rollback invariants; no invented mechanics"
+    },
+    {
+      "id": "Y2",
+      "module": "Yi Lab",
+      "kind": "MIXED",
+      "priority": "P0",
+      "depends_on": [
+        "Y1",
+        "O2"
+      ],
+      "work": "B01–B04: independently reviewed client capture, calibrated metrics and trust binding",
+      "acceptance": "11 measurement groups, 39 subcases audited; minimum 3 distinct repetitions per applicable condition; predeclared tolerance; mismatch retained; authenticated review/approved scope separately"
+    },
+    {
+      "id": "Y3",
+      "module": "Yi Lab",
+      "kind": "TECHNICAL",
+      "priority": "P2",
+      "depends_on": [
+        "Y1"
+      ],
+      "work": "M2 research expansion only as explicit hypotheses; item/rune/ally/enemy mechanism gaps",
+      "acceptance": "Generic fixtures remain generic; per-champion claims require source/client evidence; no claim all combinations executed"
+    },
+    {
+      "id": "Y4",
+      "module": "Yi Lab",
+      "kind": "MIXED",
+      "priority": "P0",
+      "depends_on": [
+        "Y2",
+        "O5"
+      ],
+      "work": "Strict scenario product qualification",
+      "acceptance": "B01–B04 accepted by actual evidence and existing strict gate, owner release authorization"
+    }
+  ]
+}
