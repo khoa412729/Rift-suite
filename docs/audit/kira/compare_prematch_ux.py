@@ -30,7 +30,14 @@ comparisons=[]
 for a,b in zip(before['runs'],after['runs']):
     aa={x['label']:x for x in a['snapshots']};bb={x['label']:x for x in b['snapshots']}
     assert aa['full_10']['actions']==bb['full_10']['actions']
-    assert bb['full_10']['height']<=aa['full_10']['height']
+    assert bb['full_10']['height']<=aa['full_10']['height'], ('draft height',a['mode'],a['viewport'])
+    for label in ('build','play'):
+        assert bb[label]['height']<=aa[label]['height'], ('surface height',a['mode'],a['viewport'],label)
+    def heading_y(snapshot, name):
+        return next(x['top'] for x in snapshot['headings'] if x['text']==name)
+    assert heading_y(bb['build'],'Rune & skill')<heading_y(bb['build'],'Build đề xuất')
+    if a['viewport'][0]<=700:
+        assert heading_y(bb['play'],'Briefing · đọc trước trận')<heading_y(bb['play'],'Threats & cửa sổ phản công')<heading_y(bb['play'],'Kế hoạch theo giai đoạn')
     for label in ('own_pick','partial_4','full_10'):
         assert bb[label]['boardY']<aa[label]['boardY'], (a['mode'],label)
     if a['mode'].startswith('quick'):
