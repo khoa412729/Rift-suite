@@ -28,9 +28,14 @@ jobs:
           fi
       - name: Native file-origin actual UI smoke
         run: python docs/audit/product-qualification/baseline_smoke.py strategy/Rift_Strategist_v1c_internal.html /tmp/product-smoke.json
+      - name: Extended native UI qualification
+        if: always()
+        run: python docs/audit/product-qualification/extended_ui.py strategy/Rift_Strategist_v1c_internal.html /tmp/product-extended.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: product-qualification-smoke
-          path: /tmp/product-smoke.json
+          path: |
+            /tmp/product-smoke.json
+            /tmp/product-extended.json
           if-no-files-found: error

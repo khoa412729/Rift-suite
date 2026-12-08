@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "artifactSha256": "b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161",
+  "zipSha256": "e738f1eb060b3f2ee59d841f266ceab86e4eb3006d31e18d14fd40558ff9a4f5",
+  "artifactId": 16184453860,
+  "zipCRC": "PASS 34 entries",
+  "branchHead": "b57743fde57a29f481de68aafcbe0a3205c2d3c0",
+  "priorNativeCI": {
+    "run": 48132758007,
+    "job": 147713049308,
+    "conclusion": "success",
+    "scope": "original Quick smoke only"
+  },
+  "browser": "Chromium 144.0.7559.96",
+  "origin": "set_content_storage_shim",
+  "nativeFileError": "ERR_BLOCKED_BY_ADMINISTRATOR",
+  "status": "PASS_ANALYTICAL_ONLY",
+  "totalActions": 106,
+  "totalAssertions": 38,
+  "errors": [],
+  "httpRequestsDuringActions": [],
+  "scenarios": [
+    {
+      "id": "quick_partial",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 21,
+      "assertions": 9,
+      "automatedSeconds": 0.784,
+      "fixture": "B1 Garen/R1 Jax/R2 Rammus/R3 Galio; correct R1 to Malphite; own B2 Master Yi; Build/Game Plan",
+      "views": {
+        "recommendations": {
+          "height": 2056,
+          "words": 325
+        },
+        "corrected": {
+          "height": 2610,
+          "words": 606
+        },
+        "build": {
+          "height": 2917,
+          "words": 702
+        },
+        "play": {
+          "height": 3736,
+          "words": 945
+        }
+      },
+      "observed": "Shen, Gwen, Skarner, Amumu, Jarvan IV; Yi AD Bruiser, Lethal Tempo, Flash + Smite, Kraken Slayer/BotRK, Guardian Angel; partial uncertainty explicit; named Malphite/Rammus/Galio threat."
+    },
+    {
+      "id": "guided_full",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 24,
+      "assertions": 13,
+      "automatedSeconds": 0.698,
+      "fixture": "B2 Master Yi first, then B1 Garen,R1 Jax,R2 Rammus,B3 Ahri,R3 Galio,B4 Jinx,R4 Ashe,B5 Lulu,R5 Braum; every slot verified.",
+      "views": {
+        "draft": {
+          "height": 2554,
+          "words": 563
+        },
+        "build": {
+          "height": 2896,
+          "words": 702
+        },
+        "play": {
+          "height": 3811,
+          "words": 951
+        }
+      },
+      "observed": "10/10; Yi build and plan available; Jax Counter Strike and Rammus/Galio/Ashe lockdown highlighted."
+    },
+    {
+      "id": "sdraft",
+      "viewport": [
+        1280,
+        800
+      ],
+      "actions": 43,
+      "assertions": 8,
+      "automatedSeconds": 2.843,
+      "fixture": "Ban Rammus, unban, reban; B1 Garen,R1 Jax,R2 Ahri,B2 Galio,B3 Jinx,R3 Ashe,R4 Lulu,B4 Braum,B5 Master Yi; undo/re-pick Yi; R5 Skarner; Build/Game Plan.",
+      "views": {
+        "ban": {
+          "height": 2765,
+          "words": 406
+        },
+        "draft": {
+          "height": 3956,
+          "words": 915
+        },
+        "undo": {
+          "height": 3015,
+          "words": 531
+        },
+        "full": {
+          "height": 3336,
+          "words": 770
+        },
+        "build": {
+          "height": 1725,
+          "words": 738
+        },
+        "play": {
+          "height": 2096,
+          "words": 988
+        }
+      },
+      "observed": "Ban/unban, 9→8→10 picks verified, flex matchup unknown retained."
+    },
+    {
+      "id": "pool_save",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 18,
+      "assertions": 8,
+      "automatedSeconds": 0.929,
+      "fixture": "Add Yi, mastery Main=3, onlyPool; B2 Yi; export JSON; clear B2; import JSON and verify B2",
+      "views": {
+        "restricted": {
+          "height": 1410,
+          "words": 249
+        },
+        "data": {
+          "height": 1263,
+          "words": 287
+        },
+        "restored": {
+          "height": 1984,
+          "words": 413
+        }
+      },
+      "observed": "Only Yi recommendation visible; exported version 91, pool Master Yi=3, onlyPool true, B2 Yi; import restored B2."
+    }
+  ],
+  "preliminaryFindings": [
+    {
+      "id": "F1",
+      "finding": "Partial Game Plan repeats exact mission sentence twice in consecutive paragraphs: Reset carry: vào sau cửa sổ lockdown, tìm takedown đầu tiên; không làm tanker mở giao tranh.",
+      "scope": "UI presentation candidate only; preserve briefing/export semantics."
+    },
+    {
+      "id": "F2",
+      "finding": "Game Plan is 3736/3811 CSS px and 945/951 whitespace-delimited words on 390x844 in matched partial/full fixture; Build 2917/2896 px, 702 words. Reading burden observed, not a human latency failure; prioritize essential threat/mission ahead of detail, assess before change."
+    },
+    {
+      "id": "F3",
+      "finding": "Initial guided test used wrong fixture order: guided entry intentionally starts own slot, then lane pairs. Corrected fixture, all ten slots verified. Not an observed product defect; assess picker target clarity separately."
+    }
+  ],
+  "specialistsInspected": [
+    "Galio magic",
+    "Braum peel",
+    "Kog'Maw frontline",
+    "Kog'Maw retaliation",
+    "Yi Wither",
+    "Yi hit cycle",
+    "Renekton shield",
+    "Graves armor",
+    "Varus cycle",
+    "Xayah dive",
+    "Thresh lantern",
+    "Vayne wall"
+  ],
+  "limitations": [
+    "No human or physical-device timing; automated times exclude load and fallback.",
+    "Request/pageerror listeners attached after initial content load; zero during actions only.",
+    "Local storage shim not native persistence, no reload/resume assertion in local run.",
+    "Initial guided fixture corrected; no product change. Full local text inspected, compact excerpts retained here. Native harness will retain complete view text.",
+    "No new strategic/empirical/source rights certification; historical hypotheses/failures unchanged."
+  ]
+}

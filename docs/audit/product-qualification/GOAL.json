@@ -55,13 +55,15 @@
     {
       "id": "Q1",
       "status": "READY",
-      "attempts": 0,
+      "attempts": 1,
       "depends": [
         "Q0"
       ],
       "gate": "Execute actual UI baseline across at least partial/full Quick, guided entry and S-draft; include correction, ban, own pick, Build, Game Plan, pool and persistence when supported. Record origin, action counts, scroll/read burden and failures. Separate scripted timing from human timing.",
       "evidence": [
-        "docs/audit/product-qualification/BASELINE_SMOKE.json (initial Quick scenario only; Q1 not complete)"
+        "docs/audit/product-qualification/BASELINE_SMOKE.json (initial Quick scenario only; Q1 not complete)",
+        "docs/audit/product-qualification/Q1_ANALYTICAL.json",
+        "Native extended UI harness prepared; result not yet observed; no native qualification claim."
       ]
     },
     {
@@ -118,13 +120,13 @@
       "need": "Intended distribution scope, source rights and release authorization; unchanged compatibility and release gates"
     }
   ],
-  "next": "Q1: use exact candidate, extend actual UI interaction baseline, no repeat LC08 attribution; then proceed Q2–Q5 in dependency order without routine confirmation.",
+  "next": "Q1: verify native extended run, including reload/resume, exact candidate and actual controls; then Q2–Q5. Use Q1_ANALYTICAL.json observations, not another LC08 attribution.",
   "stop": "Continue ready work same turn; checkpoint not a stop. Stop only technical slice complete, true external blocker with no ready work, approval boundary, exhausted budget or unavoidable platform limit. Reconcile uncertain effects before retry; no background promise. User-initiated resume can be a short status request with execution intent; read this goal and current branch, verify parent/readback and actual evidence. Status-only questions do not authorize writes.",
   "rollback": "Revert scoped commits in reverse order on development branch; preserve history, old candidate, fixtures and all release gates. No force push.",
   "metrics": {
     "initialUserGoalTurns": 1,
     "additionalContinuationTurns": 0,
-    "taskAttempts": 1,
-    "notes": "Initial Q1 smoke preliminary; two harness invocations due to local browser fallback race, not two completed tasks or organic product failure."
+    "taskAttempts": 2,
+    "notes": "Initial Q1 smoke preliminary; two harness invocations due to local browser fallback race, not two completed tasks or organic product failure. Extended analytical run: 4 scenarios, 106 actions, 38 assertions passed; first guided fixture corrected to own-slot-first, not a product failure. Native file blocked locally."
   }
 }
