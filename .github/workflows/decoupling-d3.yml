@@ -1,0 +1,51 @@
+name: Decoupling D3 native stat event characterization
+on:
+  push:
+    branches: [dev/decoupling-d3-stat-event]
+    paths: ['docs/audit/decoupling-d3/**', '.github/workflows/decoupling-d3.yml']
+permissions:
+  contents: read
+jobs:
+  native-phase:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install -g typescript@5.8.3
+      - run: python -m pip install playwright==1.57.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Reconstruct compatibility HTML in disposable copy
+        run: |
+          cp -a laboratory "$RUNNER_TEMP/d3-lab"
+          python "$RUNNER_TEMP/d3-lab/dev/build.py"
+          cmp laboratory/Rift_Laboratory_v1_1_preview.html "$RUNNER_TEMP/d3-lab/Rift_Laboratory_v1_1_preview.html"
+          mkdir -p laboratory/qa/v11
+          cp "$RUNNER_TEMP/d3-lab/qa/v11/legacy_compat.html" laboratory/qa/v11/legacy_compat.html
+          git diff --exit-code -- laboratory
+      - run: python docs/audit/decoupling-d3/native_phase.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d3-native-phase-metadata
+          path: /tmp/d3-metadata/native_phase.json
+          if-no-files-found: error
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: python docs/audit/harness/run.py /tmp/rift-compatibility-results.json
+      - run: python docs/audit/harness/round04_run.py
