@@ -1,0 +1,31 @@
+name: Decoupling D3 candidate integration
+on:
+  push:
+    branches: [dev/decoupling-d3-candidate]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install -g typescript@5.8.3
+      - run: python -m pip install playwright==1.57.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python docs/audit/decoupling-d3/verify_candidate.py
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: d3-integration-metadata-only
+          path: /tmp/d3-integration-metadata/summary.json
+          if-no-files-found: error
