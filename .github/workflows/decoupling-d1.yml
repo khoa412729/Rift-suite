@@ -32,6 +32,10 @@ jobs:
           cp "$RUNNER_TEMP/d1-lab/qa/v11/legacy_compat.html" laboratory/qa/v11/legacy_compat.html
           git diff --exit-code -- laboratory
       - run: python docs/audit/decoupling-d1/characterize.py
+      - name: D1 initialization dependency candidates
+        run: |
+          NODE_PATH=$(npm root -g) node docs/audit/decoupling-d1/dependency_graph.cjs laboratory /tmp/d1-metadata
+      - run: python docs/audit/decoupling-d1/identity_validation.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
