@@ -1,0 +1,64 @@
+{
+  "archive_branch": "archive/migration-evidence-20261208T025044Z",
+  "archive_commit": "6bb27ab33618c8b824a0c03b9dd3eac4d3fd48e9",
+  "modules": {
+    "core": {
+      "source": "khoa412729/Rift-Core",
+      "active_branch": "develop/m1",
+      "active_commit": "cf678800dcc20202cc947c86c902a5b8fef3f04a",
+      "active_tree": "d6f3cd583b4322f85c5599fda2d5e0d314fafbf1",
+      "branches_and_tags": 2,
+      "issues_including_prs": 0,
+      "pulls": 0,
+      "releases": 0,
+      "artifacts": 14,
+      "downloaded_artifacts": 14,
+      "workflow_runs": 21
+    },
+    "strategy": {
+      "source": "khoa412729/Rift-Strategy",
+      "active_branch": "develop/v1c",
+      "active_commit": "b6c88765f1f89cb8a3628da84524ba3863953ff9",
+      "active_tree": "c2bff5ba699083dad955a3006148789c8c9b36b3",
+      "branches_and_tags": 4,
+      "issues_including_prs": 6,
+      "pulls": 0,
+      "releases": 1,
+      "artifacts": 62,
+      "downloaded_artifacts": 62,
+      "workflow_runs": 66
+    },
+    "laboratory": {
+      "source": "khoa412729/Rift-Laboratory",
+      "active_branch": "develop/v1.1",
+      "active_commit": "278a28d6fa5446ebb257e5f86ce269426a704d8d",
+      "active_tree": "7d10d1acc4f7aaa920647cc9b31845483a989814",
+      "branches_and_tags": 6,
+      "issues_including_prs": 4,
+      "pulls": 3,
+      "releases": 0,
+      "artifacts": 87,
+      "downloaded_artifacts": 87,
+      "workflow_runs": 47
+    }
+  },
+  "legacy_refs": {
+    "refs/heads/legacy/original/core/develop/m1": "cf678800dcc20202cc947c86c902a5b8fef3f04a",
+    "refs/heads/legacy/original/core/main": "9500eb0bbf8458b1779367c4474f5d753ba892b0",
+    "refs/heads/legacy/original/strategy/develop/v1c": "b6c88765f1f89cb8a3628da84524ba3863953ff9",
+    "refs/heads/legacy/original/strategy/main": "0ede6045ed8c9034c6831c33f6d882e08a4a62fd",
+    "refs/heads/legacy/original/strategy/preview/v1c-checkpoint16": "4cc3c588d4caee06b7c911a5bb869b5d7c8f4c63",
+    "refs/tags/legacy/original/strategy/v1c-preview.16": "0333d591a8d97f9718569256eb6ae28fb0d28bcc",
+    "refs/heads/legacy/original/laboratory/consolidate/rift-suite": "a91e64aa326d105a27f2d097262c9dd5e9b59f90",
+    "refs/heads/legacy/original/laboratory/develop/core-snapshot-pilot": "145d6fd2bbdbd1886d45054ab9a6f68c50735e2d",
+    "refs/heads/legacy/original/laboratory/develop/v1.1": "278a28d6fa5446ebb257e5f86ce269426a704d8d",
+    "refs/heads/legacy/original/laboratory/fix/v1.1-ci-responsive": "77fe1fa273f98eb173ba33f7853bd670ed51201f",
+    "refs/heads/legacy/original/laboratory/main": "395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b",
+    "refs/tags/legacy/original/laboratory/v1.1-rc.1": "86ad334afb8d901a2cd2ce4944f7188390f29f8a",
+    "refs/heads/legacy/original/laboratory/pull/4": "a91e64aa326d105a27f2d097262c9dd5e9b59f90",
+    "refs/heads/legacy/original/laboratory/pull/3": "278a28d6fa5446ebb257e5f86ce269426a704d8d",
+    "refs/heads/legacy/original/laboratory/pull/1": "77fe1fa273f98eb173ba33f7853bd670ed51201f"
+  },
+  "unavailable": [],
+  "status": "content and ref validation pending final push"
+}
