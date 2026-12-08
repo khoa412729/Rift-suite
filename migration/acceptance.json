@@ -1,5 +1,5 @@
 {
-  "status": "MODULE_CI_PASS_HISTORY_AND_BINARY_ARCHIVE_INCOMPLETE",
+  "status": "MIGRATION_AND_MODULE_CI_VERIFIED_DECOMMISSION_REVIEW_REQUIRED",
   "source_deletion_authorized": false,
   "active_tree_sha": {
     "core": "d6f3cd583b4322f85c5599fda2d5e0d314fafbf1",
@@ -7,8 +7,8 @@
     "laboratory": "7d10d1acc4f7aaa920647cc9b31845483a989814"
   },
   "archive": {
-    "ref": "archive/source-snapshot-objects",
-    "commit": "6b58bc84541a42f5532942eb2acfbcb4f032070b",
+    "ref": "archive/migration-evidence-20261208T025044Z",
+    "commit": "6bb27ab33618c8b824a0c03b9dd3eac4d3fd48e9",
     "branch_tips_verified": 10,
     "tag_target_trees_verified": 2,
     "original_extra_blobs_verified": 60,
@@ -21,33 +21,85 @@
     "source_workflow_run_metadata": 134,
     "source_artifact_metadata": 163,
     "source_release_metadata": 1,
-    "original_git_objects_imported": false,
-    "source_artifact_zip_archive_verified": false,
-    "source_release_assets_verified": false,
-    "source_ci_logs_verified": false
+    "original_git_objects_imported": true,
+    "source_artifact_zip_archive_verified": true,
+    "source_release_assets_verified": true,
+    "source_ci_logs_verified": true,
+    "snapshot_archive_ref": "archive/source-snapshot-objects",
+    "snapshot_archive_commit": "6b58bc84541a42f5532942eb2acfbcb4f032070b",
+    "manifest_files": 518,
+    "manifest_bytes": 330774716,
+    "artifact_zip_count": 163,
+    "log_zip_count": 135,
+    "release_asset_count": 2,
+    "legacy_refs_verified": 15,
+    "unavailable": []
   },
   "ci": {
     "core": {
-      "run_id": 47819471438,
-      "head": "464fcee99d61360ecc5ec4bbc160f8cb0195691f",
-      "conclusion": "success"
+      "run_id": 47974900465,
+      "head": "e43f09d8a112e00beeff68d81325b0d01368269f",
+      "conclusion": "success",
+      "release": "reference_only"
     },
     "strategy": {
-      "run_id": 47821511608,
-      "head": "358838e57d9491f0d8492698aa23692bf0a92e4f",
-      "conclusion": "success"
+      "run_id": 47974900415,
+      "head": "e43f09d8a112e00beeff68d81325b0d01368269f",
+      "conclusion": "success",
+      "release": "candidate_not_approved"
     },
     "laboratory": {
-      "run_id": 47819471376,
-      "head": "464fcee99d61360ecc5ec4bbc160f8cb0195691f",
-      "conclusion": "success"
+      "run_id": 47974900438,
+      "head": "e43f09d8a112e00beeff68d81325b0d01368269f",
+      "conclusion": "success",
+      "release": "BLOCKED"
+    },
+    "yi_lab": {
+      "run_id": 47972825434,
+      "head": "7ed4cdd405311a71cb6c6f75abd2e6b7e69b43ed",
+      "conclusion": "success",
+      "scope": "source reference cutover only"
     }
   },
   "constraints": [
     "No source repo deletion or modification",
     "No release eligibility implied by CI success",
-    "Module SHA unchanged between successful runs",
-    "Full original Git history and binary archive require cross-repository authenticated migration",
-    "Repository settings, secrets and external dependencies need owner review"
-  ]
+    "Historical source rights, R2 authoring authority and consumer runtime gates unchanged",
+    "All module tree SHAs retained; subsequent documentation-only commits do not change module payload",
+    "Owner review and explicit decommission authorization required"
+  ],
+  "migration": {
+    "run_id": 47974071529,
+    "workflow_commit": "7008ba6d08e16e1d80f4693b704dbf33b0a0d561",
+    "destination_head": "e43f09d8a112e00beeff68d81325b0d01368269f",
+    "conclusion": "success",
+    "verified_at": "2026-12-08T02:57:08Z",
+    "log_status": "VERIFIED_GIT_AND_ARCHIVE",
+    "unavailable": []
+  },
+  "dependency_audit": {
+    "status": "PARTIAL",
+    "verified": [
+      "Suite root QA workflows use local module paths and Suite archive fixtures",
+      "Yi Lab canonical reference cutover and CI passed",
+      "Fundamentals README, .gitmodules, context and cross-project map; Sandbox README and integration doc inspected"
+    ],
+    "historical_contracts": [
+      "core/integration/consumer_contract.json",
+      "core/integration/snapshot_contract.json"
+    ],
+    "limitation": "GitHub code search returned zero even for known matches; exhaustive text scan of all active and external branches was not completed. No external dependencies ruled out by zero search results.",
+    "routing_policy": "../AGENTS.md"
+  },
+  "settings_audit": {
+    "status": "PARTIAL_OWNER_REVIEW_REQUIRED",
+    "verified": "All four repositories private, main default, issues/projects enabled, wiki/pages/discussions disabled, merge options match.",
+    "unverified": [
+      "branch protection (connector 403)",
+      "rulesets (403 plan restriction)",
+      "Actions secrets, environments and permissions",
+      "collaborators, deploy keys, webhooks, integrations, project links and external clients",
+      "native issue/PR/release identities and source-only settings"
+    ]
+  }
 }

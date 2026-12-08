@@ -1,13 +1,18 @@
-# Rift Suite operational cutover — module CI PASS; decommissioning BLOCKED
+# Rift Suite operational cutover — migration and module CI PASS; decommissioning review required
 
 ## Verified
-- All 435 active module files match the original module trees byte-for-byte.
-- All ten source branch-tip trees and both tag target trees match original Git tree SHA.
-- 60 additional exact source blobs and 24 exact historical Strategy regression fixture files were archived. Source branch/tag tips, fixture manifests and full reachable commit metadata (141 source commit records across all branch and tag tips) are in [archive/source-snapshot-objects](https://github.com/khoa412729/Rift-suite/tree/archive/source-snapshot-objects), verified at `6b58bc84541a42f5532942eb2acfbcb4f032070b`.
-- Source metadata: 134 Actions runs, 163 artifacts, one release. These are metadata inventories, not binary archive proof.
-- Fresh Suite Actions: [Core PASS](https://github.com/khoa412729/Rift-suite/actions/runs/47819471438), [Strategy PASS](https://github.com/khoa412729/Rift-suite/actions/runs/47821511608), [Laboratory PASS](https://github.com/khoa412729/Rift-suite/actions/runs/47819471376). Strategy uses pinned, hash-verified archive fixtures without source repository access. Active module trees remained unchanged between the successful runs. Candidate QA is not release approval.
+- [Migration run 47974071529](https://github.com/khoa412729/Rift-suite/actions/runs/47974071529) completed 2026-12-08 02:57 UTC, with final log `VERIFIED_GIT_AND_ARCHIVE` and no unavailable items. Original commit objects, 10 branches, 2 tags and 3 PR head refs preserved; final fresh fetch, git fsck, tree and SHA256 checks passed.
+- All three active module trees match the migration report and original module tree SHAs. The earlier snapshot archive remains intact.
+- [Full evidence archive](https://github.com/khoa412729/Rift-suite/tree/archive/migration-evidence-20261208T025044Z) at `6bb27ab33618c8b824a0c03b9dd3eac4d3fd48e9`: 518 manifest files / 330,774,716 bytes, 163 artifact ZIPs, 135 log ZIPs covering 134 source runs (including attempts), two release assets. Manifest inspected and 15 legacy refs independently matched against GitHub after migration. No unavailable items recorded.
+- Post-migration QA at `e43f09d8a112e00beeff68d81325b0d01368269f`: [Core PASS](https://github.com/khoa412729/Rift-suite/actions/runs/47974900465), [Laboratory PASS](https://github.com/khoa412729/Rift-suite/actions/runs/47974900438) (release BLOCKED), [Strategy PASS](https://github.com/khoa412729/Rift-suite/actions/runs/47974900415) (candidate only). Yi Lab [reference cutover CI PASS](https://github.com/khoa412729/Yi-Lab/actions/runs/47972825434).
+- Module trees are preserved; no game accuracy, source rights or release gate is promoted by repository migration.
 
-## Remaining required cutover
-Original Git commit objects and refs, binary historical CI artifacts, logs, release assets, native GitHub metadata/settings and external consumer dependencies have not been fully migrated or independently verified. Do not delete source repositories. Configure the short-lived fine-grained `RIFT_MIGRATION_TOKEN` in Suite Actions secrets and run the prepared [migration workflow](https://github.com/khoa412729/Rift-suite/actions/workflows/migrate-rift.yml). It preserves original objects and archives evidence with post-fetch validation; review unavailable evidence and source settings before decommissioning. Do not send tokens in chat.
+## Dependency and settings review
+The Suite root CI workflows resolve local modules and Suite archive fixtures. Yi Lab uses Suite Laboratory blobs at unchanged pins. Fundamentals and Sandbox entry-point/integration documents were inspected; no legacy Rift dependency was found there. GitHub code search returned no results even for known matches, so exhaustive source/branch/external-client dependency clearance is NOT established. The Core integration contracts retain historical provenance and unapproved knowledge-authority/consumer-runtime governance, verified by existing tests; use the root [routing policy](../AGENTS.md) for current repository navigation, not a global replacement of historical names.
 
-See [acceptance.json](acceptance.json) for machine-readable evidence. No source repository has been modified or deleted.
+All four repositories are private with main as default branch; issues/projects enabled, wiki/pages/discussions disabled and visible merge options match. Branch protection and rulesets could not be fully read (403); secrets, environments, collaborator/deploy key/webhook settings, external integrations and native GitHub identities remain owner review items.
+
+## Decommissioning gate
+Keep source repositories intact until dependency clearance and owner settings review are complete and explicit approval is recorded. Archival is preferable to irreversible deletion when native records remain valuable. Revoke the short-lived migration token and remove its Actions secret when no further authenticated migration is needed; do not expose credentials. No source repository was modified or deleted by this audit.
+
+See [acceptance.json](acceptance.json) for the current machine-readable decision. [migration-result.json](migration-result.json) retains the original pre-push report plus verified final log evidence.

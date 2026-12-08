@@ -60,5 +60,15 @@
     "refs/heads/legacy/original/laboratory/pull/1": "77fe1fa273f98eb173ba33f7853bd670ed51201f"
   },
   "unavailable": [],
-  "status": "content and ref validation pending final push"
+  "status": "VERIFIED_GIT_AND_ARCHIVE",
+  "pre_push_status": "content and ref validation pending final push",
+  "final_verification": {
+    "run_id": 47974071529,
+    "workflow_commit": "7008ba6d08e16e1d80f4693b704dbf33b0a0d561",
+    "destination_head": "e43f09d8a112e00beeff68d81325b0d01368269f",
+    "conclusion": "success",
+    "verified_at": "2026-12-08T02:57:08Z",
+    "log_status": "VERIFIED_GIT_AND_ARCHIVE",
+    "unavailable": []
+  }
 }
