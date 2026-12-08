@@ -1,0 +1,148 @@
+name: KIRA current knowledge report
+on:
+  push:
+    branches: [audit/prematch-kira-consolidation]
+    paths:
+      - '.github/workflows/kira-knowledge-report.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  report:
+    if: github.ref == 'refs/heads/audit/prematch-kira-consolidation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing QA dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          browser=$(python -c 'from playwright.sync_api import sync_playwright; w=sync_playwright().start(); print(w.chromium.executable_path); w.stop()')
+          sudo ln -sf "$browser" /usr/bin/chromium
+      - name: Regenerate using existing runtime QA in scratch only
+        run: |
+          set -euo pipefail
+          git diff --exit-code 61f4dca16caa202c73925f9608a6fe8a0a3ca0e1 HEAD -- strategy core laboratory yi-lab migration .github/workflows/suite-strategy.yml
+          python strategy/scripts/verify_foundation.py
+          echo '971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6  strategy/Rift_Strategist_v1c_internal.html' | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/kira-scratch/strategy/v1c/research" "$RUNNER_TEMP/kira-scratch/strategy/qa" "$RUNNER_TEMP/kira-report"
+          s="$RUNNER_TEMP/kira-scratch/strategy"
+          cp strategy/Rift_Strategist_v1b_DQ.html strategy/Rift_Strategist_v1c_internal.html "$s/"
+          cp strategy/v1c/qa_intelligence.py "$s/v1c/"
+          cp strategy/v1c/research/claims.json "$s/v1c/research/"
+          cp strategy/qa/v1a_fixture_reference.json "$s/qa/"
+          python "$s/v1c/qa_intelligence.py" "$s/Rift_Strategist_v1b_DQ.html" "$s/Rift_Strategist_v1c_internal.html"
+          cp "$s/v1c/research/"{roster_matrix.json,roster_matrix.csv,review_queue.csv} "$RUNNER_TEMP/kira-report/"
+          cp "$s/v1c/qa/intelligence.json" "$RUNNER_TEMP/kira-report/"
+      - name: Reconcile regenerated records and derive scoped status view
+        run: |
+          python - <<'PY'
+          import collections, csv, hashlib, json, os, pathlib, subprocess
+          root=pathlib.Path.cwd()
+          out=pathlib.Path(os.environ['RUNNER_TEMP'])/'kira-report'
+          research=root/'strategy/v1c/research'
+          def load(p): return json.loads(p.read_text(encoding='utf-8'))
+          def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          def key(r): return (r['champion'],r['field'])
+          def index(rows):
+              result={key(r):r for r in rows}
+              assert len(rows)==len(result), 'duplicate cell'
+              return result
+          def readcsv(p):
+              with p.open(encoding='utf-8-sig',newline='') as f: return list(csv.DictReader(f))
+          old=load(research/'roster_matrix.json')
+          now=load(out/'roster_matrix.json')
+          qa=load(out/'intelligence.json')
+          ledger=load(research/'claims.json')['claims']
+          ontology=load(research/'ontology.json')
+          ids={c['id']:c for c in ledger}
+          assert len(ids)==len(ledger)==279 and now['claims']==279 and old['claims']==17
+          assert collections.Counter(c['level'] for c in ledger)=={'E1':17,'E3':262}
+          assert qa['sha256']=='971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6'
+          assert not qa['pageErrors'] and not qa['httpRequests'] and not now['violations']
+          historic=index(old['records']); current=index(now['records'])
+          assert set(current)==set(historic)=={(n,f) for n in ontology['champions'] for f in ontology['fields']}
+          assert len(current)==2288 and now['levels']==old['levels']=={'E0':786,'E1':1502}
+          mapped=collections.Counter()
+          byfield=collections.defaultdict(collections.Counter)
+          rows=[]
+          baseline_differences=[]
+          for k,r in current.items():
+              prior=historic[k]
+              if {a:v for a,v in r.items() if a!='claims'}!={a:v for a,v in prior.items() if a!='claims'}:
+                  baseline_differences.append(list(k))
+              assert set(prior['claims'])<=set(r['claims']), ('historical claim lost',k)
+              for cid in r['claims']:
+                  assert cid in ids and key(ids[cid])==k, ('incorrect claim mapping',cid)
+                  mapped[cid]+=1
+              scoped=[i for i in r['claims'] if ids[i]['level']=='E3']
+              inherited=[i for i in r['claims'] if ids[i]['level']=='E1']
+              status=('baseline_gap_no_scoped_review' if r['level']=='E0' and not scoped else
+                      'baseline_gap_with_scoped_review' if r['level']=='E0' else
+                      'baseline_with_scoped_review' if scoped else 'baseline_only')
+              rows.append({'champion':k[0],'field':k[1],'baselineLevel':r['level'],
+                           'status':status,'scopedReviewIds':scoped,'inheritedClaimIds':inherited})
+              byfield[k[1]][status]+=1
+          assert mapped==collections.Counter({i:1 for i in ids}), 'claim mapping not exactly once'
+          # Baseline content differences are reported rather than hidden; no tracked snapshot is overwritten.
+          c=index(readcsv(out/'roster_matrix.csv'))
+          assert set(c)==set(current)
+          for k,r in current.items():
+              x=c[k].copy()
+              for col in ('value','source','claims'): x[col]=json.loads(x[col])
+              assert x==r, ('CSV mismatch',k)
+          q=index(readcsv(out/'review_queue.csv'))
+          assert set(q)==set(current)
+          assert all(q[k]['level']==r['level'] and q[k]['current_source']==' | '.join(r['source']) for k,r in current.items())
+          counts=collections.Counter(x['status'] for x in rows)
+          assert counts=={'baseline_gap_no_scoped_review':631,'baseline_gap_with_scoped_review':155,
+                          'baseline_with_scoped_review':106,'baseline_only':1396}, counts
+          consumer=subprocess.run(['git','grep','-n','-I','-E','roster_matrix\\.(json|csv)|review_queue\\.csv',
+                                   '--','strategy','core','laboratory','yi-lab','migration','.github'],
+                                   text=True,capture_output=True)
+          assert consumer.returncode in (0,1)
+          # Only record paths; a textual reference is not runtime reachability.
+          paths=sorted({line.split(':',1)[0] for line in consumer.stdout.splitlines() if ':' in line})
+          meta={'schema':1,'testedCommit':os.environ['GITHUB_SHA'],
+                'baselineCommit':'61f4dca16caa202c73925f9608a6fe8a0a3ca0e1','artifactSha256':qa['sha256'],
+                'scope':'Runtime-derived coverage report; not complete field verification, source approval or efficacy.',
+                'baselineLevels':now['levels'],'claims':len(ledger),'E3Claims':262,'cells':len(rows),
+                'scopedReviewedCells':261,'coverageStatus':dict(counts),
+                'baselineContentDifferences':baseline_differences,
+                'fields':{k:dict(v) for k,v in byfield.items()},
+                'claimMappingExact':True,'csvProjectionExact':True,'queueLevelAndSourceExact':True,
+                'staticReportReferencePaths':paths,
+                'qa':{'checks':qa['checks'],'matrixChecks':qa['matrixChecks'],'pairChecks':qa['pairChecks'],
+                      'pageErrors':qa['pageErrors'],'httpRequests':qa['httpRequests']},
+                'inputSha256':{p:sha(research/p) for p in ('claims.json','ontology.json','roster_matrix.json','review_queue.csv')}}
+          (out/'current_knowledge_status.json').write_text(json.dumps({'metadata':meta,'records':rows},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          with (out/'current_knowledge_status.csv').open('w',encoding='utf-8-sig',newline='') as f:
+              w=csv.DictWriter(f,fieldnames=list(rows[0]))
+              w.writeheader()
+              w.writerows({**r,'scopedReviewIds':json.dumps(r['scopedReviewIds'],ensure_ascii=False),
+                           'inheritedClaimIds':json.dumps(r['inheritedClaimIds'],ensure_ascii=False)} for r in rows)
+          # Validate the derived CSV too.
+          rr=readcsv(out/'current_knowledge_status.csv')
+          for x,r in zip(rr,rows):
+              for col in ('scopedReviewIds','inheritedClaimIds'): x[col]=json.loads(x[col])
+              assert x==r
+          assert len(rr)==len(rows)
+          meta['outputSha256']={p.name:sha(p) for p in sorted(out.iterdir()) if p.is_file()}
+          (out/'summary.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps(meta,ensure_ascii=False))
+          PY
+          git diff --exit-code
+      - name: Retain generated reports and exact QA evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: kira-knowledge-report-${{ github.sha }}
+          path: ${{ runner.temp }}/kira-report/
+          if-no-files-found: error
+          retention-days: 30
