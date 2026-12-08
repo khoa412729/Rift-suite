@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "status": "PARTIAL_READINESS_EXTERNAL_SCOPE_OPEN",
+  "baseline": "7257dc1051b157d0cb7e5c81730649e3b9ac1230",
+  "artifactBlob": "734739f7b663f98284ad04d69544b275322ad104",
+  "observedOn": "2026-12-09",
+  "inputs": {
+    "matrix": "aec6c4ef49a7866989b0b60dd27052b145d9e750",
+    "claims": "073c9864ea3b1e2b36cabdf42dd239095210d19e",
+    "r2": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+    "knowledgeR2": "d598bc6e42be09d8cea9180dc71e65e4395b72d9",
+    "coreData": "2ebc1ddbaa0a32ad22a9c6d4c95f1e453b8fdc63",
+    "coreEngine": "6ea483014b278bd3f3f883235082e6e1c6d9f3b7",
+    "releaseGates": "92e7be6eb356b2f4fc37e614fbf4ae5226fb19ce"
+  },
+  "method": "Read exact GitHub blobs in host, parse JSON, join on champion and field, count E0 without E3/E4 claim; no generated matrix refresh. Existing qa_depth_specialist independently observed in qualification CI. Priority buckets are conditional research triage, not weights or measured importance.",
+  "checks": [
+    "unique 143 x 16 matrix",
+    "reproduce 631 missing baseline and scoped review",
+    "claim levels",
+    "claims target existing cells",
+    "exact R2 data pin",
+    "R2 patch scope",
+    "explicit historical roster exclusion",
+    "four announced item stat values match R2",
+    "Absolute Focus threshold matches R2 text",
+    "complete disjoint priority partition"
+  ],
+  "counts": {
+    "cells": 2288,
+    "roster": 143,
+    "baselineLevels": {
+      "E1": 1502,
+      "E0": 786
+    },
+    "claimLevels": {
+      "E1": 17,
+      "E3": 262
+    },
+    "claimDomains": {
+      "wildrift.leagueoflegends.com": 7,
+      "www.wildriftfire.com": 271,
+      "www.riftpatchnotes.com": 1
+    },
+    "gaps": {
+      "mobility": 56,
+      "crowdControl": 63,
+      "powerCurve": 83,
+      "economy": 132,
+      "macro": 53,
+      "synergy": 59,
+      "resource": 84,
+      "durability": 63,
+      "counter": 38
+    },
+    "totalGaps": 631,
+    "buckets": {
+      "decisionConditional": 363,
+      "contextDemand": 136,
+      "deferUntilNamedNeed": 132
+    }
+  },
+  "priorityFields": {
+    "decisionConditional": [
+      "durability",
+      "mobility",
+      "crowdControl",
+      "counter",
+      "synergy",
+      "resource"
+    ],
+    "contextDemand": [
+      "powerCurve",
+      "macro"
+    ],
+    "deferUntilNamedNeed": [
+      "economy"
+    ]
+  },
+  "pilot": [
+    {
+      "champion": "Galio",
+      "uncovered": [
+        "powerCurve",
+        "economy"
+      ],
+      "claimIds": [
+        "inherited-provider-galio",
+        "review-73g-galio-field-durability",
+        "review-73g-depth-galio-hero",
+        "review-73g-depth-galio-mana"
+      ]
+    },
+    {
+      "champion": "Braum",
+      "uncovered": [
+        "powerCurve",
+        "economy",
+        "macro"
+      ],
+      "claimIds": [
+        "inherited-provider-braum",
+        "review-73g-braum-field-crowdcontrol",
+        "review-73g-depth-braum-ally-leap",
+        "review-73g-depth-braum-mana"
+      ]
+    },
+    {
+      "champion": "Kog'Maw",
+      "uncovered": [
+        "durability",
+        "mobility",
+        "economy"
+      ],
+      "claimIds": [
+        "review-73g-kogmaw-field-damage",
+        "review-73g-depth-kogmaw-ooze",
+        "review-73g-depth-kogmaw-artillery"
+      ]
+    },
+    {
+      "champion": "Master Yi",
+      "uncovered": [
+        "economy"
+      ],
+      "claimIds": [
+        "review-73g-master-yi-delivery",
+        "review-73g-depth-f-yi-meditate",
+        "review-73g-depth-f-yi-alpha",
+        "review-73g-depth-f-yi-alpha-cooldown",
+        "review-73g-depth-f-yi-highlander"
+      ]
+    }
+  ],
+  "legality": {
+    "poolEntries": 103,
+    "missingR2ItemKeys": [],
+    "keystones": 13,
+    "missingR2KeystoneKeys": [],
+    "minorLiteralParseCount": 39,
+    "scope": "Name membership only, not native legality. Runtime compatible and validateRunes enforce inherited rules; no live client evidence. Missing R2 names require individual alias/availability review, not deletion."
+  },
+  "publicSources": [
+    {
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/",
+      "finding": "7.3g dated Nov 25 is latest patch listed in inspected Global index; Rek'Sai announced for Dec 4; no live client confirmation."
+    },
+    {
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+      "finding": "Ranked-relevant item/rune adjustments: boots, Ardent, Harmonic, Guinsoo, Shieldbow, Absolute Focus. Kog'Maw attack-speed and Yi damage-taken modifiers listed under AAA ARAM, exclude from Ranked."
+    },
+    {
+      "url": "https://wildrift.leagueoflegends.com/en-us/champions/reksai/",
+      "finding": "Official champion page exists, internal roster explicitly excludes her. Dated publication is not client unlock proof."
+    },
+    {
+      "url": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-2c/",
+      "finding": "Search metadata suggested Dec 8; opened page dated Aug 12; rejected as latest evidence."
+    }
+  ],
+  "meta": {
+    "snapshot": "2026-11-27 Tencent CN Master+",
+    "globalRankedTransfer": "UNVERIFIED",
+    "native": "NOT_RUN"
+  },
+  "boundaries": {
+    "scoring": "unchanged",
+    "protectedData": "unchanged",
+    "sourcePins": "unchanged",
+    "runtime": "unchanged",
+    "gates": "unchanged",
+    "rights": "reference-only, no bulk collection",
+    "ci": "not yet observed for this slice"
+  },
+  "rollback": "Revert this additive documentation commit on development branch only; no product change."
+}
