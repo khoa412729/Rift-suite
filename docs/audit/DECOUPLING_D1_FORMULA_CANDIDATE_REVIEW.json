@@ -1,0 +1,892 @@
+{
+  "schema": 1,
+  "baseline": "6f613fe2d074fe2b5a9391d58fd5acefa55d5038",
+  "method": "Connector-side explicit field/member/kind/shape candidate review against pinned R2; not fresh CI; no numeric comparison, no semantic or scope equivalence. Scalar vs rank arrays distinguished, no selection across multiple rows; no inference of exact variant even for a unique row.",
+  "source_blobs": {
+    "pack": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+    "ledger": "5a3aa0c006a92409b85d105f2fbeabb90dc76c52",
+    "fields": "3e2287c1bd33db0bb32eb3be40ce97877909efd5",
+    "evaluator": "3bfebdbe794f44fc5e12589e2ec2e2cb7443ca1a"
+  },
+  "field_rules": {
+    "damage.base_by_rank": {
+      "member": "base",
+      "kind": "damage",
+      "unit": "damage",
+      "rank": true
+    },
+    "damage.ap_ratio": {
+      "member": "terms.ap",
+      "kind": "damage",
+      "unit": "ratio",
+      "rank": false
+    },
+    "damage.bonus_ad_ratio": {
+      "member": "terms.bonusAd",
+      "kind": "damage",
+      "unit": "ratio",
+      "rank": false
+    },
+    "damage.attack_damage_ratio": {
+      "member": "terms.ad",
+      "kind": "damage",
+      "unit": "ratio",
+      "rank": false
+    },
+    "damage.ap_ratio_by_rank": {
+      "member": "terms.ap",
+      "kind": "damage",
+      "unit": "ratio",
+      "rank": true
+    },
+    "damage.bonus_ad_ratio_by_rank": {
+      "member": "terms.bonusAd",
+      "kind": "damage",
+      "unit": "ratio",
+      "rank": true
+    },
+    "shield.base_by_rank": {
+      "member": "base",
+      "kind": "shield",
+      "unit": "health",
+      "rank": true
+    },
+    "healing.attack_damage_by_rank": {
+      "member": "terms.ad",
+      "kind": "heal",
+      "unit": "ratio",
+      "rank": true
+    }
+  },
+  "counts": {
+    "MULTIPLE_SHAPE_CANDIDATES_NO_SELECTION": 8,
+    "SINGLE_SHAPE_CANDIDATE_VARIANT_REVIEW": 7,
+    "NO_SHAPE_CANDIDATE": 22
+  },
+  "rows": [
+    {
+      "claim_id": "7.3g-irelia-q-heal",
+      "entity_id": "ability:irelia-q",
+      "field": "healing.attack_damage_by_rank",
+      "unit": "ratio",
+      "patch": "7.3g",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Irelia",
+      "slot_candidate": "Q",
+      "candidates": [
+        {
+          "component_key": "Hồi máu khi Q trúng",
+          "kind": "heal",
+          "member": "terms.ad",
+          "shape": "ARRAY_4",
+          "patch": "7.3g",
+          "status": "reference",
+          "source_id": "riot10_g",
+          "condition_present": true,
+          "shape_compatible": true
+        },
+        {
+          "component_key": "Bladesurge heal",
+          "kind": "heal",
+          "member": "terms.ad",
+          "shape": "ARRAY_4",
+          "patch": "7.3f",
+          "status": "reference",
+          "source_id": "riot10_f",
+          "condition_present": true,
+          "shape_compatible": true
+        }
+      ],
+      "disposition": "MULTIPLE_SHAPE_CANDIDATES_NO_SELECTION",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3f-shen-r-shield",
+      "entity_id": "ability:shen-r",
+      "field": "shield.base_by_rank",
+      "unit": "health",
+      "patch": "7.3f",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Shen",
+      "slot_candidate": "R",
+      "candidates": [
+        {
+          "component_key": "Base shield",
+          "kind": "shield",
+          "member": "base",
+          "shape": "ARRAY_3",
+          "patch": "7.3f",
+          "status": "partial",
+          "source_id": "riot10_f",
+          "condition_present": true,
+          "shape_compatible": true
+        },
+        {
+          "component_key": "Stand United minimum shield",
+          "kind": "shield",
+          "member": "base",
+          "shape": "ARRAY_3",
+          "patch": "7.3f",
+          "status": "baseline",
+          "source_id": "wiki1045b_shen",
+          "condition_present": true,
+          "shape_compatible": true
+        }
+      ],
+      "disposition": "MULTIPLE_SHAPE_CANDIDATES_NO_SELECTION",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3g-garen-e-base",
+      "entity_id": "ability:garen-e",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3g",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Garen",
+      "slot_candidate": "E",
+      "candidates": [
+        {
+          "component_key": "Một vòng xoay",
+          "kind": "physical",
+          "member": "base",
+          "shape": "ARRAY_4",
+          "patch": "7.3g",
+          "status": "reference",
+          "source_id": "riot10_g",
+          "condition_present": true,
+          "shape_compatible": true
+        },
+        {
+          "component_key": "Judgment per spin",
+          "kind": "physical",
+          "member": "base",
+          "shape": "ARRAY_4",
+          "patch": "7.3g",
+          "status": "reference",
+          "source_id": "riot10_g",
+          "condition_present": true,
+          "shape_compatible": true
+        }
+      ],
+      "disposition": "MULTIPLE_SHAPE_CANDIDATES_NO_SELECTION",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "pocket-yi-q-base",
+      "entity_id": "ability:master-yi-q",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.0c",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "entity_name_candidate": "Master Yi",
+      "slot_candidate": "Q",
+      "candidates": [
+        {
+          "component_key": "Alpha Strike primary mark",
+          "kind": "physical",
+          "member": "base",
+          "shape": "ARRAY_4",
+          "patch": "7.0c",
+          "status": "baseline",
+          "source_id": "champ1045_yi",
+          "condition_present": true,
+          "shape_compatible": true
+        },
+        {
+          "component_key": "Alpha Strike single-target maximum",
+          "kind": "physical",
+          "member": "base",
+          "shape": "ARRAY_4",
+          "patch": "7.0c",
+          "status": "baseline",
+          "source_id": "champ1045_yi",
+          "condition_present": true,
+          "shape_compatible": true
+        }
+      ],
+      "disposition": "MULTIPLE_SHAPE_CANDIDATES_NO_SELECTION",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3f-kalista-q-base",
+      "entity_id": "ability:kalista-q",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3f",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Kalista",
+      "slot_candidate": "Q",
+      "candidates": [
+        {
+          "component_key": "Pierce hit",
+          "kind": "physical",
+          "member": "base",
+          "shape": "ARRAY_4",
+          "patch": "7.3f",
+          "status": "baseline",
+          "source_id": "wiki1045b_kalista",
+          "condition_present": true,
+          "shape_compatible": true
+        }
+      ],
+      "disposition": "SINGLE_SHAPE_CANDIDATE_VARIANT_REVIEW",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3f-viktor-r-dot-ap",
+      "entity_id": "ability:viktor-r",
+      "field": "damage.ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3f",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Viktor",
+      "slot_candidate": "R",
+      "candidates": [
+        {
+          "component_key": "Arcane Storm initial",
+          "kind": "magic",
+          "member": "terms.ap",
+          "shape": "SCALAR_NUMBER",
+          "patch": "legacy",
+          "status": "baseline",
+          "source_id": "wiki1045b_viktor",
+          "condition_present": true,
+          "shape_compatible": true
+        },
+        {
+          "component_key": "Arcane Storm tick",
+          "kind": "magic",
+          "member": "terms.ap",
+          "shape": "SCALAR_NUMBER",
+          "patch": "7.3f",
+          "status": "baseline",
+          "source_id": "wiki1045b_viktor",
+          "condition_present": true,
+          "shape_compatible": true
+        }
+      ],
+      "disposition": "MULTIPLE_SHAPE_CANDIDATES_NO_SELECTION",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3f-irelia-p-bonus-ad",
+      "entity_id": "ability:irelia-p",
+      "field": "damage.bonus_ad_ratio",
+      "unit": "ratio",
+      "patch": "7.3f",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Irelia",
+      "slot_candidate": "P",
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3f-irelia-q-ad",
+      "entity_id": "ability:irelia-q",
+      "field": "damage.attack_damage_ratio",
+      "unit": "ratio",
+      "patch": "7.3f",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Irelia",
+      "slot_candidate": "Q",
+      "candidates": [
+        {
+          "component_key": "Phần AD ratio của Q",
+          "kind": "physical",
+          "member": "terms.ad",
+          "shape": "SCALAR_NUMBER",
+          "patch": "7.3f",
+          "status": "partial",
+          "source_id": "riot10_f",
+          "condition_present": true,
+          "shape_compatible": true
+        },
+        {
+          "component_key": "Bladesurge hit",
+          "kind": "physical",
+          "member": "terms.ad",
+          "shape": "SCALAR_NUMBER",
+          "patch": "7.3f",
+          "status": "baseline",
+          "source_id": "wiki1045b_irelia",
+          "condition_present": true,
+          "shape_compatible": true
+        }
+      ],
+      "disposition": "MULTIPLE_SHAPE_CANDIDATES_NO_SELECTION",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3f-irelia-q-heal",
+      "entity_id": "ability:irelia-q",
+      "field": "healing.attack_damage_by_rank",
+      "unit": "ratio",
+      "patch": "7.3f",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Irelia",
+      "slot_candidate": "Q",
+      "candidates": [
+        {
+          "component_key": "Hồi máu khi Q trúng",
+          "kind": "heal",
+          "member": "terms.ad",
+          "shape": "ARRAY_4",
+          "patch": "7.3g",
+          "status": "reference",
+          "source_id": "riot10_g",
+          "condition_present": true,
+          "shape_compatible": true
+        },
+        {
+          "component_key": "Bladesurge heal",
+          "kind": "heal",
+          "member": "terms.ad",
+          "shape": "ARRAY_4",
+          "patch": "7.3f",
+          "status": "reference",
+          "source_id": "riot10_f",
+          "condition_present": true,
+          "shape_compatible": true
+        }
+      ],
+      "disposition": "MULTIPLE_SHAPE_CANDIDATES_NO_SELECTION",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3f-lucian-q-bonus-ad",
+      "entity_id": "ability:lucian-q",
+      "field": "damage.bonus_ad_ratio",
+      "unit": "ratio",
+      "patch": "7.3f",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Lucian",
+      "slot_candidate": "Q",
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3f-rumble-p-ap",
+      "entity_id": "ability:rumble-p",
+      "field": "damage.ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3f",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Rumble",
+      "slot_candidate": "P",
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3f-rumble-r-base",
+      "entity_id": "ability:rumble-r",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3f",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Rumble",
+      "slot_candidate": "R",
+      "candidates": [
+        {
+          "component_key": "The Equalizer total damage",
+          "kind": "magic",
+          "member": "base",
+          "shape": "ARRAY_3",
+          "patch": "7.3f",
+          "status": "reference",
+          "source_id": "riot10_f",
+          "condition_present": true,
+          "shape_compatible": true
+        }
+      ],
+      "disposition": "SINGLE_SHAPE_CANDIDATE_VARIANT_REVIEW",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3f-rumble-r-ap",
+      "entity_id": "ability:rumble-r",
+      "field": "damage.ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3f",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Rumble",
+      "slot_candidate": "R",
+      "candidates": [
+        {
+          "component_key": "The Equalizer total damage",
+          "kind": "magic",
+          "member": "terms.ap",
+          "shape": "SCALAR_NUMBER",
+          "patch": "7.3f",
+          "status": "reference",
+          "source_id": "riot10_f",
+          "condition_present": true,
+          "shape_compatible": true
+        }
+      ],
+      "disposition": "SINGLE_SHAPE_CANDIDATE_VARIANT_REVIEW",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3f-kassadin-e-ap",
+      "entity_id": "ability:kassadin-e",
+      "field": "damage.ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3f",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Kassadin",
+      "slot_candidate": "E",
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3f-yasuo-e-base",
+      "entity_id": "ability:yasuo-e",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3f",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Yasuo",
+      "slot_candidate": "E",
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3a-hwei-p-ap",
+      "entity_id": "ability:hwei-p",
+      "field": "damage.ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Hwei",
+      "slot_candidate": "P",
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3a-hwei-qq-base",
+      "entity_id": "ability:hwei-qq",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3a",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": null,
+      "slot_candidate": null,
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3a-hwei-qq-ap",
+      "entity_id": "ability:hwei-qq",
+      "field": "damage.ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": null,
+      "slot_candidate": null,
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3a-samira-q-ad",
+      "entity_id": "ability:samira-q",
+      "field": "damage.attack_damage_ratio",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Samira",
+      "slot_candidate": "Q",
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3a-samira-r-ad",
+      "entity_id": "ability:samira-r",
+      "field": "damage.attack_damage_ratio",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Samira",
+      "slot_candidate": "R",
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3a-draven-q-bad",
+      "entity_id": "ability:draven-q",
+      "field": "damage.bonus_ad_ratio_by_rank",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Draven",
+      "slot_candidate": "Q",
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3a-draven-r-bad",
+      "entity_id": "ability:draven-r",
+      "field": "damage.bonus_ad_ratio",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Draven",
+      "slot_candidate": "R",
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3a-syndra-w-ap",
+      "entity_id": "ability:syndra-w",
+      "field": "damage.ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3a",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Syndra",
+      "slot_candidate": "W",
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3b-volibear-w-ad",
+      "entity_id": "ability:volibear-w",
+      "field": "damage.attack_damage_ratio",
+      "unit": "ratio",
+      "patch": "7.3b",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Volibear",
+      "slot_candidate": "W",
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3b-tryndamere-e-base",
+      "entity_id": "ability:tryndamere-e",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3b",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Tryndamere",
+      "slot_candidate": "E",
+      "candidates": [
+        {
+          "component_key": "Spinning Slash",
+          "kind": "physical",
+          "member": "base",
+          "shape": "ARRAY_4",
+          "patch": "7.3b",
+          "status": "baseline",
+          "source_id": "riot10_b",
+          "condition_present": true,
+          "shape_compatible": true
+        }
+      ],
+      "disposition": "SINGLE_SHAPE_CANDIDATE_VARIANT_REVIEW",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3b-tryndamere-e-bad",
+      "entity_id": "ability:tryndamere-e",
+      "field": "damage.bonus_ad_ratio",
+      "unit": "ratio",
+      "patch": "7.3b",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Tryndamere",
+      "slot_candidate": "E",
+      "candidates": [
+        {
+          "component_key": "Spinning Slash",
+          "kind": "physical",
+          "member": "terms.bonusAd",
+          "shape": "SCALAR_NUMBER",
+          "patch": "7.3b",
+          "status": "baseline",
+          "source_id": "riot10_b",
+          "condition_present": true,
+          "shape_compatible": true
+        }
+      ],
+      "disposition": "SINGLE_SHAPE_CANDIDATE_VARIANT_REVIEW",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3b-hwei-p-ap",
+      "entity_id": "ability:hwei-p",
+      "field": "damage.ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3b",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Hwei",
+      "slot_candidate": "P",
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3b-hwei-we-base",
+      "entity_id": "ability:hwei-we",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3b",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": null,
+      "slot_candidate": null,
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3b-hwei-ee-base",
+      "entity_id": "ability:hwei-ee",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3b",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": null,
+      "slot_candidate": null,
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3b-hwei-ee-ap",
+      "entity_id": "ability:hwei-ee",
+      "field": "damage.ap_ratio",
+      "unit": "ratio",
+      "patch": "7.3b",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": null,
+      "slot_candidate": null,
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3b-nocturne-q-base",
+      "entity_id": "ability:nocturne-q",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3b",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Nocturne",
+      "slot_candidate": "Q",
+      "candidates": [
+        {
+          "component_key": "Duskbringer hit",
+          "kind": "physical",
+          "member": "base",
+          "shape": "ARRAY_4",
+          "patch": "7.3b",
+          "status": "baseline",
+          "source_id": "wiki1045b_nocturne",
+          "condition_present": true,
+          "shape_compatible": true
+        }
+      ],
+      "disposition": "SINGLE_SHAPE_CANDIDATE_VARIANT_REVIEW",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3b-senna-q-base",
+      "entity_id": "ability:senna-q",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3b",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Senna",
+      "slot_candidate": "Q",
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3d-lee-sin-r-base",
+      "entity_id": "ability:lee-sin-r",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3d",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Lee Sin",
+      "slot_candidate": "R",
+      "candidates": [
+        {
+          "component_key": "Dragon Rage hit",
+          "kind": "physical",
+          "member": "base",
+          "shape": "ARRAY_3",
+          "patch": "7.3d",
+          "status": "partial",
+          "source_id": "wiki1045b_lee_sin",
+          "condition_present": true,
+          "shape_compatible": true
+        }
+      ],
+      "disposition": "SINGLE_SHAPE_CANDIDATE_VARIANT_REVIEW",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3d-nasus-e-base",
+      "entity_id": "ability:nasus-e",
+      "field": "damage.base_by_rank",
+      "unit": "damage",
+      "patch": "7.3d",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Nasus",
+      "slot_candidate": "E",
+      "candidates": [
+        {
+          "component_key": "Spirit Fire initial",
+          "kind": "magic",
+          "member": "base",
+          "shape": "ARRAY_4",
+          "patch": "7.3d",
+          "status": "baseline",
+          "source_id": "wiki1045b_nasus",
+          "condition_present": true,
+          "shape_compatible": true
+        },
+        {
+          "component_key": "Spirit Fire periodic tick",
+          "kind": "magic",
+          "member": "base",
+          "shape": "ARRAY_4",
+          "patch": "legacy",
+          "status": "partial",
+          "source_id": "wiki1045b_nasus",
+          "condition_present": true,
+          "shape_compatible": true
+        }
+      ],
+      "disposition": "MULTIPLE_SHAPE_CANDIDATES_NO_SELECTION",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3d-samira-q-ad",
+      "entity_id": "ability:samira-q",
+      "field": "damage.attack_damage_ratio",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Samira",
+      "slot_candidate": "Q",
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3d-samira-r-ad",
+      "entity_id": "ability:samira-r",
+      "field": "damage.attack_damage_ratio",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Samira",
+      "slot_candidate": "R",
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    },
+    {
+      "claim_id": "7.3d-miss-fortune-p-bonus",
+      "entity_id": "ability:miss-fortune-p",
+      "field": "damage.attack_damage_ratio",
+      "unit": "ratio",
+      "patch": "7.3d",
+      "region": "global",
+      "mode": "standard_balance",
+      "entity_name_candidate": "Miss Fortune",
+      "slot_candidate": "P",
+      "candidates": [],
+      "disposition": "NO_SHAPE_CANDIDATE",
+      "scope_equivalence": "NOT_ESTABLISHED",
+      "activation_allowed": false
+    }
+  ],
+  "activation_allowed": false
+}
