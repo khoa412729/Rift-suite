@@ -6,7 +6,7 @@ LAB=ROOT/"laboratory"
 paths=["Rift_Laboratory_v1_1_preview.html","qa/v11/legacy_compat.html"]
 out=Path("/tmp/round04-drift");out.mkdir(exist_ok=True)
 def sha(b):return hashlib.sha256(b).hexdigest()
-def snapshot():return {p:(LAB/p).read_bytes() for p in paths}
+def snapshot():return {p:(LAB/p).read_bytes() if (LAB/p).exists() else None for p in paths}
 def build():subprocess.run([sys.executable,"dev/build.py"],cwd=LAB,check=True)
 def describe(raw):
     s=raw.decode()
@@ -19,7 +19,11 @@ def describe(raw):
 old=snapshot();build();new=snapshot();build();again=snapshot()
 records=[]
 for p in paths:
-    a,b=old[p],new[p]; aa=a.decode().splitlines(keepends=True);bb=b.decode().splitlines(keepends=True)
+    a,b=old[p],new[p]
+    if a is None:
+        rec={"path":p,"tracked":None,"fresh":describe(b),"fresh_repeat_sha256":sha(again[p]),"reproducible":b==again[p],"byte_equal":None,"changed_blocks":None,"comparison":"NO_TRACKED_BASELINE; generated-only output, not artifact drift"}
+        records.append(rec);print("R04_DRIFT "+json.dumps(rec,ensure_ascii=False,separators=(",",":")));continue
+    aa=a.decode().splitlines(keepends=True);bb=b.decode().splitlines(keepends=True)
     matcher=difflib.SequenceMatcher(None,aa,bb,autojunk=False)
     blocks=[]
     for op,i,j,k,l in matcher.get_opcodes():
