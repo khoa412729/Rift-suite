@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "status": "INTERNAL_CHECKPOINT_NOT_RELEASE",
-  "scope": "Current standalone artifact and exact runtime build/validation inputs, not historical import inventory, release acceptance or source rights certification.",
-  "sourceCommit": "05388bf7ac5f1b74ef6524e7ba7abbbd085e5c93",
+  "scope": "Qualification candidate standalone artifact and exact runtime inputs; Q3 presentation-only repair pending native verification, not release acceptance. LC05C manifest remains at a4f65627eea3a15aaf256de515060dc0f9e9b970.",
+  "sourceCommit": "6253749440ae3699ec9b7d75ead482f8627c3e4d",
   "artifact": "Rift_Strategist_v1c_internal.html",
   "buildCommand": "python v1c/build.py Rift_Strategist_v1c_internal.html",
   "historicalManifest": {
@@ -67,9 +67,9 @@
       "gitBlob": "0f4e85d26a7ab4d6e3035d4387e541e592381481"
     },
     "v1c/src/app_decision.js": {
-      "bytes": 71616,
-      "sha256": "59aa04b263c34c8f9a0b9e1ce6634969b34d0fd00ab13b8f59cb9b69571b962e",
-      "gitBlob": "ba70541f095ccd161a4537dd68edc90dccce6462"
+      "bytes": 71722,
+      "sha256": "07151cc077cad524039e4f486ba55a80c285497181850f1bafea410bba40f5d3",
+      "gitBlob": "7f73e05950f2e07dc31c0b885441d2ec35b3a226"
     },
     "v1c/src/app_knowledge_legacy.js": {
       "bytes": 33962,
@@ -117,9 +117,9 @@
       "gitBlob": "659abbe4a738982d656a93d62c5d5d4e1726c74e"
     },
     "Rift_Strategist_v1c_internal.html": {
-      "bytes": 1295835,
-      "sha256": "b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161",
-      "gitBlob": "e767291d8ef43f8c88bdd1f5ca609fc5bb8fb1b2"
+      "bytes": 1295941,
+      "sha256": "9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0",
+      "gitBlob": "734739f7b663f98284ad04d69544b275322ad104"
     }
   }
 }
