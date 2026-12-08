@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "run_id": 48039582985,
+  "jobs": [
+    {
+      "id": 147385059069,
+      "name": "native-phase",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147385059513,
+      "name": "compatibility",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "native": {
+    "tested_commit": "3ffc6ae82487ecd7b4156278d9dfe75ea4f5dce1",
+    "fixtures": 4,
+    "policy_controls": 3,
+    "reports": [
+      {
+        "file": "Rift_Laboratory_v1_1_preview.html",
+        "cases": [
+          {
+            "label": "same_tick",
+            "order": [
+              "shield-expire",
+              "incoming",
+              "real-auto",
+              "packet"
+            ],
+            "trace": [
+              {
+                "id": "engine:2",
+                "kind": "shield-expire",
+                "t": 1,
+                "source": "Scenario shield"
+              },
+              {
+                "id": "engine:4",
+                "kind": "incoming",
+                "t": 1,
+                "source": "physical"
+              },
+              {
+                "id": "engine:5",
+                "kind": "real-auto",
+                "t": 1,
+                "source": "Lux"
+              },
+              {
+                "id": "engine:6",
+                "kind": "packet",
+                "t": 1,
+                "source": "Basic attack"
+              }
+            ],
+            "hpLoss": 40,
+            "absorbed": 0,
+            "attacks": 1,
+            "deathTime": null,
+            "trace_parity": true,
+            "ledger_audit": "RECORDED"
+          },
+          {
+            "label": "prior_tick",
+            "order": [
+              "real-auto",
+              "packet"
+            ],
+            "trace": [
+              {
+                "id": "engine:4",
+                "kind": "real-auto",
+                "t": 1,
+                "source": "Lux"
+              },
+              {
+                "id": "engine:5",
+                "kind": "packet",
+                "t": 1,
+                "source": "Basic attack"
+              }
+            ],
+            "hpLoss": 10,
+            "absorbed": 30,
+            "attacks": 1,
+            "deathTime": null,
+            "trace_parity": true,
+            "ledger_audit": "RECORDED"
+          },
+          {
+            "label": "later_tick",
+            "order": [
+              "shield-expire",
+              "real-auto",
+              "packet"
+            ],
+            "trace": [
+              {
+                "id": "engine:2",
+                "kind": "shield-expire",
+                "t": 1,
+                "source": "Scenario shield"
+              },
+              {
+                "id": "engine:3",
+                "kind": "real-auto",
+                "t": 1,
+                "source": "Lux"
+              },
+              {
+                "id": "engine:4",
+                "kind": "packet",
+                "t": 1,
+                "source": "Basic attack"
+              }
+            ],
+            "hpLoss": 40,
+            "absorbed": 0,
+            "attacks": 1,
+            "deathTime": null,
+            "trace_parity": true,
+            "ledger_audit": "RECORDED"
+          },
+          {
+            "label": "lethal_same_tick",
+            "order": [
+              "shield-expire",
+              "incoming",
+              "death"
+            ],
+            "trace": [
+              {
+                "id": "engine:2",
+                "kind": "shield-expire",
+                "t": 1,
+                "source": "Scenario shield"
+              },
+              {
+                "id": "engine:4",
+                "kind": "incoming",
+                "t": 1,
+                "source": "true"
+              },
+              {
+                "id": "engine:5",
+                "kind": "death",
+                "t": 1,
+                "source": "Player"
+              }
+            ],
+            "hpLoss": 2280,
+            "absorbed": 0,
+            "attacks": 0,
+            "deathTime": 1,
+            "trace_parity": true,
+            "ledger_audit": "RECORDED"
+          }
+        ],
+        "policy_controls": {
+          "signed_resistance": {
+            "armor": -100,
+            "mr": -50
+          },
+          "legacy_clamp": {
+            "armor": 0,
+            "mr": 0
+          },
+          "as_cap": 3,
+          "legacy_crit_multiplier": 2
+        },
+        "client_verified": false
+      },
+      {
+        "file": "qa/v11/legacy_compat.html",
+        "cases": [
+          {
+            "label": "same_tick",
+            "order": [
+              "shield-expire",
+              "incoming",
+              "real-auto",
+              "packet"
+            ],
+            "trace": [
+              {
+                "id": "engine:2",
+                "kind": "shield-expire",
+                "t": 1,
+                "source": "Scenario shield"
+              },
+              {
+                "id": "engine:4",
+                "kind": "incoming",
+                "t": 1,
+                "source": "physical"
+              },
+              {
+                "id": "engine:5",
+                "kind": "real-auto",
+                "t": 1,
+                "source": "Lux"
+              },
+              {
+                "id": "engine:6",
+                "kind": "packet",
+                "t": 1,
+                "source": "Basic attack"
+              }
+            ],
+            "hpLoss": 40,
+            "absorbed": 0,
+            "attacks": 1,
+            "deathTime": null,
+            "trace_parity": true,
+            "ledger_audit": "RECORDED"
+          },
+          {
+            "label": "prior_tick",
+            "order": [
+              "real-auto",
+              "packet"
+            ],
+            "trace": [
+              {
+                "id": "engine:4",
+                "kind": "real-auto",
+                "t": 1,
+                "source": "Lux"
+              },
+              {
+                "id": "engine:5",
+                "kind": "packet",
+                "t": 1,
+                "source": "Basic attack"
+              }
+            ],
+            "hpLoss": 10,
+            "absorbed": 30,
+            "attacks": 1,
+            "deathTime": null,
+            "trace_parity": true,
+            "ledger_audit": "RECORDED"
+          },
+          {
+            "label": "later_tick",
+            "order": [
+              "shield-expire",
+              "real-auto",
+              "packet"
+            ],
+            "trace": [
+              {
+                "id": "engine:2",
+                "kind": "shield-expire",
+                "t": 1,
+                "source": "Scenario shield"
+              },
+              {
+                "id": "engine:3",
+                "kind": "real-auto",
+                "t": 1,
+                "source": "Lux"
+              },
+              {
+                "id": "engine:4",
+                "kind": "packet",
+                "t": 1,
+                "source": "Basic attack"
+              }
+            ],
+            "hpLoss": 40,
+            "absorbed": 0,
+            "attacks": 1,
+            "deathTime": null,
+            "trace_parity": true,
+            "ledger_audit": "RECORDED"
+          },
+          {
+            "label": "lethal_same_tick",
+            "order": [
+              "shield-expire",
+              "incoming",
+              "death"
+            ],
+            "trace": [
+              {
+                "id": "engine:2",
+                "kind": "shield-expire",
+                "t": 1,
+                "source": "Scenario shield"
+              },
+              {
+                "id": "engine:4",
+                "kind": "incoming",
+                "t": 1,
+                "source": "true"
+              },
+              {
+                "id": "engine:5",
+                "kind": "death",
+                "t": 1,
+                "source": "Player"
+              }
+            ],
+            "hpLoss": 2280,
+            "absorbed": 0,
+            "attacks": 0,
+            "deathTime": 1,
+            "trace_parity": true,
+            "ledger_audit": "RECORDED"
+          }
+        ],
+        "policy_controls": {
+          "signed_resistance": {
+            "armor": -100,
+            "mr": -50
+          },
+          "legacy_clamp": {
+            "armor": 0,
+            "mr": 0
+          },
+          "as_cap": 3,
+          "legacy_crit_multiplier": 2
+        },
+        "client_verified": false
+      }
+    ],
+    "primary_compat_parity": true,
+    "protected_blobs": 622,
+    "pins": 6,
+    "historical_T02": "UNSUPPORTED_UNCHANGED",
+    "new_fixture": "T02-LAB-NATIVE-DISPATCH",
+    "scope": "actual Lab native auto packet at scheduler tick; not Yi delayed impact equivalence",
+    "client_verified": false,
+    "activation_allowed": false,
+    "release": "BLOCKED",
+    "d3_acceptance": "PARTIAL_CHARACTERIZATION_ONLY"
+  },
+  "compatibility": {
+    "round01": {
+      "DIAGNOSTIC": 4,
+      "EXPECTED_DIFFERENCE": 4,
+      "PASS": 20,
+      "UNSUPPORTED": 1
+    },
+    "round04": {
+      "PASS": 10,
+      "EXPECTED_DIFFERENCE": 2,
+      "DIAGNOSTIC": 2
+    }
+  },
+  "d2_checkpoint": "cc7f1adbc086125d62d0f51bc25274db0597932c",
+  "scope_document_commit": "803417736b607638436ba3e1b39c89f8350d1b9a",
+  "limitations": [
+    "Actual Lab same-tick auto dispatch and packet, not equivalent independent delayed attack impact; historical T02 remains unsupported.",
+    "No stat/event code refactor, no new cross-engine policy, no full D3 native QA or rollback claimed. D2 full QA is separate.",
+    "All inputs are synthetic characterization, not client evidence."
+  ],
+  "release": "BLOCKED",
+  "activation_allowed": false
+}
