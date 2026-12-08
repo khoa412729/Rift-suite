@@ -1,0 +1,29 @@
+name: Import Yi Lab (manual, non-destructive)
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type IMPORT-YI to import exact Yi Lab history and evidence"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: yi-lab-migration
+  cancel-in-progress: false
+jobs:
+  migrate:
+    if: inputs.confirm == 'IMPORT-YI'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preserve Yi Lab original history and archive
+        env:
+          GH_TOKEN: ${{ secrets.YI_MIGRATION_TOKEN }}
+        run: |
+          test -n "$GH_TOKEN" || { echo "Configure YI_MIGRATION_TOKEN first."; exit 1; }
+          python3 -m py_compile migration/import_yi_lab.py
+          python3 migration/import_yi_lab.py

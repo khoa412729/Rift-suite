@@ -1,0 +1,60 @@
+name: Suite Yi Lab QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['yi-lab/**', 'laboratory/core/**', '.github/workflows/suite-yi-lab.yml', 'migration/yi-lab-result.json']
+  pull_request:
+    branches: [main]
+    paths: ['yi-lab/**', 'laboratory/core/**', '.github/workflows/suite-yi-lab.yml', 'migration/yi-lab-result.json']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: yi-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify local R2 source pins
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root=Path('..').resolve()
+          catalog=json.loads(Path('data/catalog.json').read_text())
+          expected={
+            'laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json':'daeb85e3e815c2e2d6a00bb7e3261c692064c8ee',
+            'laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json':'d598bc6e42be09d8cea9180dc71e65e4395b72d9',
+          }
+          def walk(x):
+            if isinstance(x,dict):
+              if x.get('repository')=='khoa412729/Rift-suite' and x.get('path') in expected:
+                yield x
+              for v in x.values(): yield from walk(v)
+            elif isinstance(x,list):
+              for v in x: yield from walk(v)
+          entries=list(walk(catalog))
+          assert {x['path']:x['blob'] for x in entries}==expected
+          for path,pin in expected.items():
+            data=(root/path).read_bytes()
+            blob=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\\0'+data).hexdigest()
+            assert blob==pin, (path,blob,pin)
+          print('R2 local source pins PASS')
+          PY
+      - run: python -m unittest discover -s tests -v
+      - run: python -m yilab summary
+      - run: python -m yilab.quality --allow-blocked
+      - run: python -m yilab.client_evidence quality/client_observations.json --attachments quality
+      - run: python -m yilab.client_review quality/client_observations.json quality/client_reviews.json --attachments quality
+      - run: python -m yilab.scenario examples/core_combo.json > /tmp/yi-scenario.json
+      - run: python -m yilab.calibration quality/calibration_plans.json
+      - run: python -m yilab.acceptance
+      - run: python -m yilab.champion_research
+      - run: python -m yilab.scenario examples/multi_ally.json > /tmp/yi-multi-ally.json
+      - run: python -m yilab.champion_mapping
+      - run: python -m yilab.mechanism_fixtures
