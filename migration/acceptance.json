@@ -1,5 +1,5 @@
 {
-  "status": "POST_DECOMMISSION_INTEGRITY_PASS_FRESH_FOUR_MODULE_CI_REQUIRED",
+  "status": "CLOSED_TECHNICAL_MIGRATION",
   "source_deletion_authorized": false,
   "active_tree_sha": {
     "core": "d6f3cd583b4322f85c5599fda2d5e0d314fafbf1",
@@ -38,29 +38,33 @@
   },
   "ci": {
     "core": {
-      "run_id": 47975610979,
-      "head": "7c0e37609adc9d631a96cbf02b2bec663ddfb79a",
+      "run_id": 47980631939,
+      "head": "a972aea6db90a1055892e88f8075bfb71d3b4147",
       "conclusion": "success",
-      "release": "reference_only"
+      "release": "reference_only",
+      "completed_at": "2026-12-08T03:40:34Z"
     },
     "strategy": {
-      "run_id": 47975610932,
-      "head": "7c0e37609adc9d631a96cbf02b2bec663ddfb79a",
+      "run_id": 47980632004,
+      "head": "a972aea6db90a1055892e88f8075bfb71d3b4147",
       "conclusion": "success",
-      "release": "candidate_not_approved"
+      "release": "candidate_not_approved",
+      "completed_at": "2026-12-08T03:45:16Z"
     },
     "laboratory": {
-      "run_id": 47977441479,
-      "head": "d2eba1e0e00609db2a7e5ae1626b8e6af15e9e45",
+      "run_id": 47980631903,
+      "head": "a972aea6db90a1055892e88f8075bfb71d3b4147",
       "conclusion": "success",
-      "release": "BLOCKED"
+      "release": "BLOCKED",
+      "completed_at": "2026-12-08T03:42:39Z"
     },
     "yi_lab": {
-      "run_id": 47980312917,
-      "head": "747e972d9db462c8a5e98f0d944dd622725621b8",
+      "run_id": 47980631882,
+      "head": "a972aea6db90a1055892e88f8075bfb71d3b4147",
       "conclusion": "success",
       "local_r2_pins": "PASS",
-      "scope": "software QA; client verification and release gates unchanged"
+      "scope": "software QA; client verification and release gates unchanged",
+      "completed_at": "2026-12-08T03:40:37Z"
     }
   },
   "constraints": [
@@ -179,7 +183,45 @@
       "strategy": 47975610932,
       "yi-lab": 47980312917
     },
-    "fresh_ci": "REQUIRED_ON_POST_DECOMMISSION_RECORD_COMMIT",
-    "external_dependency_clearance": "TARGETED_ONLY"
+    "fresh_ci": "PASS",
+    "external_dependency_clearance": "TARGETED_ONLY",
+    "final_quality_gate": {
+      "status": "CLOSED_TECHNICAL_MIGRATION",
+      "accepted_commit": "a972aea6db90a1055892e88f8075bfb71d3b4147",
+      "module_tree_sha": {
+        "core": "d6f3cd583b4322f85c5599fda2d5e0d314fafbf1",
+        "laboratory": "272501fb64813e0313ca63a36cb627c1c392f70a",
+        "strategy": "c2bff5ba699083dad955a3006148789c8c9b36b3",
+        "yi-lab": "242c171844c1b61b1cc2b394d439b28e104053dc"
+      },
+      "runs": {
+        "core": {
+          "run_id": 47980631939,
+          "head": "a972aea6db90a1055892e88f8075bfb71d3b4147",
+          "conclusion": "success",
+          "completed_at": "2026-12-08T03:40:34Z"
+        },
+        "laboratory": {
+          "run_id": 47980631903,
+          "head": "a972aea6db90a1055892e88f8075bfb71d3b4147",
+          "conclusion": "success",
+          "completed_at": "2026-12-08T03:42:39Z"
+        },
+        "strategy": {
+          "run_id": 47980632004,
+          "head": "a972aea6db90a1055892e88f8075bfb71d3b4147",
+          "conclusion": "success",
+          "completed_at": "2026-12-08T03:45:16Z"
+        },
+        "yi-lab": {
+          "run_id": 47980631882,
+          "head": "a972aea6db90a1055892e88f8075bfb71d3b4147",
+          "conclusion": "success",
+          "completed_at": "2026-12-08T03:40:37Z"
+        }
+      },
+      "verified_at": "2026-12-08T03:45:16Z",
+      "scope": "Repository migration and post-decommissioning software QA only; external dependency clearance targeted, credential cleanup not independently verified, release and client validation gates unchanged."
+    }
   }
 }
