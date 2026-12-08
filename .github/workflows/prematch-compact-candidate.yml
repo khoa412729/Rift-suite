@@ -1,0 +1,60 @@
+name: Prematch compact candidate QA
+on:
+  push:
+    branches: [dev/prematch-lc05b-compact]
+    paths: ['strategy/v1c/src/**', '.github/workflows/prematch-compact-candidate.yml', 'docs/audit/kira/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/dev/prematch-lc05b-compact'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate protected inputs and build candidate twice
+        run: |
+          set -euo pipefail
+          python strategy/scripts/verify_foundation.py
+          python strategy/v1c/product_boundary.py
+          python strategy/v1c/qa_boundary.py
+          python strategy/v1c/validate_research.py
+          python strategy/v1c/qa_schema.py
+          echo '971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6  strategy/Rift_Strategist_v1c_internal.html' | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/prematch"
+          python strategy/v1c/build.py "$RUNNER_TEMP/prematch/Rift_Strategist_v1c_internal.html"
+          python strategy/v1c/build.py "$RUNNER_TEMP/rebuild.html"
+          cmp "$RUNNER_TEMP/prematch/Rift_Strategist_v1c_internal.html" "$RUNNER_TEMP/rebuild.html"
+          git diff --exit-code
+      - name: Install browser dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          browser=$(python -c 'from playwright.sync_api import sync_playwright; w=sync_playwright().start(); print(w.chromium.executable_path); w.stop()')
+          sudo ln -sf "$browser" /usr/bin/chromium
+      - name: Repeat same UX measurements on baseline and candidate
+        run: |
+          set -euo pipefail
+          export KIRA_PAIR_OUT="$RUNNER_TEMP/prematch"
+          export KIRA_BASELINE="$PWD/strategy/Rift_Strategist_v1c_internal.html"
+          export KIRA_CANDIDATE="$KIRA_PAIR_OUT/Rift_Strategist_v1c_internal.html"
+          KIRA_HTML="$KIRA_BASELINE" KIRA_OUTPUT="$KIRA_PAIR_OUT/before" python docs/audit/kira/measure_prematch_ux.py
+          KIRA_HTML="$KIRA_CANDIDATE" KIRA_OUTPUT="$KIRA_PAIR_OUT/after" python docs/audit/kira/measure_prematch_ux.py
+          python docs/audit/kira/compare_prematch_ux.py
+      - name: Existing setup and UI contracts
+        run: python strategy/dev/qa1163.py "$RUNNER_TEMP/prematch/Rift_Strategist_v1c_internal.html"
+      - name: Preserve candidate and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prematch-compact-candidate-${{ github.sha }}
+          path: ${{ runner.temp }}/prematch/
+          if-no-files-found: warn
+          retention-days: 30
