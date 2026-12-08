@@ -87,7 +87,9 @@
         "Q2"
       ],
       "gate": "Implement at most three supported reversible fixes or record justified no-change; preserve scores, pins, save91 and offline behavior. Separate approval-dependent semantic/scoring changes; no duplicate engine or generic cleanup.",
-      "evidence": []
+      "evidence": [
+        "Single source repair prepared; candidate sha256 9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0; native build and matched QA pending"
+      ]
     },
     {
       "id": "Q4",
@@ -125,7 +127,7 @@
       "need": "Intended distribution scope, source rights and release authorization; unchanged compatibility and release gates"
     }
   ],
-  "next": "Q3: implement single exact duplicate presentation repair; build/verify candidate and proceed Q4, no release.",
+  "next": "Verify canonical build and Q3 repair via existing qualification CI and existing suite-strategy full regression on draft PR.",
   "stop": "Continue ready work same turn; checkpoint not a stop. Stop only technical slice complete, true external blocker with no ready work, approval boundary, exhausted budget or unavoidable platform limit. Reconcile uncertain effects before retry; no background promise. User-initiated resume can be a short status request with execution intent; read this goal and current branch, verify parent/readback and actual evidence. Status-only questions do not authorize writes.",
   "rollback": "Revert scoped commits in reverse order on development branch; preserve history, old candidate, fixtures and all release gates. No force push.",
   "metrics": {

@@ -4,7 +4,7 @@ Pinned baseline a4f65627eea3a15aaf256de515060dc0f9e9b970; native results in Q1_N
 
 | Context | Evidence and disposition |
 |---|---|
-| Partial Quick | Corrected Malphite, Rammus, Galio; own Yi and available rune/spell/build, partial uncertainty and threats (analytical output); native actions pass. Mission appears twice consecutively in top briefing: confirmed source path planBase1c produces win='Chưa kết luận win condition toàn đội; '+mission, shortPlay7 renders win then mission. Remove only exact duplicate in top Game Plan when that prefix matches. Keep uncertainty and mission as gold paragraph; complete win and distinct missions remain. |
+| Partial Quick | Corrected Malphite, Rammus, Galio; own Yi and available rune/spell/build, partial uncertainty and threats (analytical output); native actions pass. Mission appears twice consecutively in top briefing: confirmed source path planBase1c is superseded by planContext1c's returned win: when ally team is not ready it is 'Chưa đủ pick đồng minh để xác định win condition toàn đội. '+mission; shortPlay7 renders win then mission. The earlier base prefix is not the effective output; source trace corrected before implementation. Remove only exact duplicate in top Game Plan when that prefix matches. Keep uncertainty and mission as gold paragraph; complete win and distinct missions remain. |
 | Full guided | 10 slots pass; Yi and Jax/Rammus/Galio/Ashe threat windows present in analytical observation. No guarantee of combat outcome. Complete win/mission must remain distinct. |
 | S-draft | ban/unban and undo/repick pass; unknown flex stays unknown. No change to solver. |
 | Pool/save | v91, mastery, onlyPool, import and native reload/resume pass. No storage changes. |

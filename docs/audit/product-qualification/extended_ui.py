@@ -6,9 +6,10 @@ from playwright.sync_api import sync_playwright
 p=argparse.ArgumentParser()
 p.add_argument('html',type=Path)
 p.add_argument('report',type=Path)
+p.add_argument('--expected-sha256',default='b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161')
 a=p.parse_args()
 h=hashlib.sha256(a.html.read_bytes()).hexdigest()
-assert h=='b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161'
+assert h==a.expected_sha256,(h,a.expected_sha256)
 report={'artifactSha256':h,'scope':'native scripted actual UI, not human or empirical acceptance','scenarios':[]}
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
@@ -50,6 +51,9 @@ with sync_playwright() as pw:
             def snap(n):
                 body=pg.locator('body').inner_text()
                 r['views'][n]={'text':body,'height':pg.evaluate('document.documentElement.scrollHeight'),'scrollY':pg.evaluate('scrollY'),'words':len(body.split())}
+                if n=='play':
+                    r['views'][n]['decision']=pg.evaluate('()=>{const d=stratDecision108();return {mission:d.q.mission,win:d.q.win,brief:stratBrief()}}')
+                    r['views'][n]['paragraphs']=pg.locator('.prematch-plan-grid > .stack').first.locator('section.panel').first.locator('p').all_text_contents()
             if name!='sdraft':
                 sel('select[data-field="mode"]','quick')
             if name=='quick_partial':
