@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "baseline": "6f613fe2d074fe2b5a9391d58fd5acefa55d5038",
+  "tested_commit": "dfafd73111963787a4328a1eca175ce06f41f5ae",
+  "run_id": 48035140004,
+  "jobs": [
+    {
+      "id": 147369887149,
+      "name": "characterize",
+      "conclusion": "success"
+    },
+    {
+      "id": 147369887629,
+      "name": "compatibility",
+      "conclusion": "success"
+    }
+  ],
+  "runtime": {
+    "tested_commit": "dfafd73111963787a4328a1eca175ce06f41f5ae",
+    "checkpoints": 16,
+    "mixed_paths": 77,
+    "mixed_kinds": {
+      "IDENTITY": 4,
+      "FACTUAL_RULE_CANDIDATE": 16,
+      "LAB_SCENARIO_ASSUMPTION": 3,
+      "LOCAL_PROVENANCE": 12,
+      "LAB_MODEL_LIMITATION": 2,
+      "LAB_EXECUTION_POLICY": 1,
+      "MIXED_TEXT_RULE_REVIEW": 39
+    },
+    "identity_parity": true,
+    "validation": {
+      "Rift_Laboratory_v1_1_preview.html": {
+        "bundled_clone": {
+          "accepted": true,
+          "same_input": true
+        },
+        "wrong_patch": {
+          "accepted": false
+        },
+        "missing_required_champion": {
+          "accepted": false
+        },
+        "custom_detached": {
+          "accepted": true,
+          "same_input": true,
+          "custom_retained": true
+        },
+        "alias_spelling": {
+          "accepted": true,
+          "same_input": true,
+          "stat_alias": true,
+          "ability_alias": true
+        }
+      },
+      "qa/v11/legacy_compat.html": {
+        "bundled_clone": {
+          "accepted": true,
+          "same_input": true
+        },
+        "wrong_patch": {
+          "accepted": false
+        },
+        "missing_required_champion": {
+          "accepted": false
+        },
+        "custom_detached": {
+          "accepted": true,
+          "same_input": true,
+          "custom_retained": true
+        },
+        "alias_spelling": {
+          "accepted": true,
+          "same_input": true,
+          "stat_alias": true,
+          "ability_alias": true
+        }
+      }
+    },
+    "ui_lock": {
+      "Rift_Laboratory_v1_1_preview.html": {
+        "import_reset_controls": 0
+      },
+      "qa/v11/legacy_compat.html": {
+        "import": true,
+        "reset": true
+      }
+    },
+    "section_identity_changes": [
+      {
+        "checkpoint": 0,
+        "retained": [
+          "abilities",
+          "combat",
+          "growth",
+          "items",
+          "patch",
+          "runes",
+          "sources",
+          "stats"
+        ]
+      }
+    ],
+    "activation_allowed": false,
+    "release": "BLOCKED"
+  },
+  "ast": [
+    {
+      "file": "Rift_Laboratory_v1_1_preview.html",
+      "functions": 1539,
+      "call_sites": 6034,
+      "direct_call_candidates": 2558,
+      "unresolved_call_sites": 3476,
+      "root_accesses": 30,
+      "pre_freeze_top_level_candidates": 193,
+      "pre_freeze_direct_reachable": 25,
+      "pre_freeze_reachable_root_accesses": 0
+    },
+    {
+      "file": "qa/v11/legacy_compat.html",
+      "functions": 1874,
+      "call_sites": 7817,
+      "direct_call_candidates": 3479,
+      "unresolved_call_sites": 4338,
+      "root_accesses": 40,
+      "pre_freeze_top_level_candidates": 214,
+      "pre_freeze_direct_reachable": 26,
+      "pre_freeze_reachable_root_accesses": 0
+    }
+  ],
+  "formula_review": {
+    "commit": "131a82e6e77bee5720526021db8fb014a3dcbf89",
+    "path": "docs/audit/DECOUPLING_D1_FORMULA_CANDIDATE_REVIEW.json",
+    "method": "separate connector-side pinned source review, not covered by CI run",
+    "claims": 37,
+    "single_shape_candidate": 7,
+    "multiple_shape_candidates": 8,
+    "no_shape_candidate": 22
+  },
+  "acceptance": "PARTIAL_CHARACTERIZATION_ONLY",
+  "limitations": [
+    "AST candidate edges not a complete call graph; db parameter aliases, mutable wrappers, callbacks and dynamic dispatch unresolved. Zero reachable direct root accesses does not establish no early reads.",
+    "Runtime tests use original and instrumented offline HTML; detached validator tests do not activate import. All fixtures synthetic, no gameplay evidence.",
+    "Mixed section owner classes are review candidates, not approved factual ownership.",
+    "Direct-final-R2 bypass, full native Lab QA and D2 not performed."
+  ],
+  "activation_allowed": false,
+  "release": "BLOCKED"
+}
