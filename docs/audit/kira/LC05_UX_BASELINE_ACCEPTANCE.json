@@ -1,0 +1,887 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "status": "LC05_BASELINE_ACCEPTED_PRESENTATION_NOT_CHANGED",
+  "baseline": "61f4dca16caa202c73925f9608a6fe8a0a3ca0e1",
+  "testedCommit": "452b560ec5c736a2031cec0ee494360854b33240",
+  "workflowRun": 48072833669,
+  "job": 147499938067,
+  "workflowConclusion": "success",
+  "artifact": {
+    "id": 16171998950,
+    "name": "kira-ux-baseline-452b560ec5c736a2031cec0ee494360854b33240",
+    "digest": "sha256:089c67a82e0f3bd268fac9627c677094f2af88d5b31b1aa4ed85be4f61a4fda6",
+    "expiredAtLookup": false,
+    "retentionDays": 30
+  },
+  "evidenceSource": "Direct GitHub Actions logs and artifact metadata; ZIP and screenshots not independently downloaded or visually reviewed. Actual UI interactions in desktop Linux Chromium file origin; no runtime modification.",
+  "report": {
+    "schema": 1,
+    "testedCommit": "452b560ec5c736a2031cec0ee494360854b33240",
+    "artifactSha256": "971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6",
+    "chromiumVersion": "159.0.8154.6",
+    "scope": "Automated UI actions in Linux Chromium file origin; no human/device timing or native mobile certification. No bans, pool, or correction steps measured. Synthetic fixed-role fixture; no efficacy inference.",
+    "runs": [
+      {
+        "mode": "quick-direct",
+        "viewport": [
+          390,
+          844
+        ],
+        "snapshots": [
+          {
+            "label": "initial",
+            "picks": 0,
+            "actions": 0,
+            "elapsedMs": 4.62,
+            "height": 2939,
+            "viewport": 844,
+            "boardY": 1997,
+            "pickerY": 1199,
+            "visibleTextChars": 1605,
+            "details": 9,
+            "scroll": {
+              "events": 0,
+              "distance": 0,
+              "last": 0
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "own_pick",
+            "picks": 1,
+            "actions": 4,
+            "elapsedMs": 190.1,
+            "height": 2225,
+            "viewport": 844,
+            "boardY": 1182,
+            "pickerY": 1241,
+            "visibleTextChars": 1879,
+            "details": 6,
+            "scroll": {
+              "events": 1,
+              "distance": 1013,
+              "last": 1013
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "partial_4",
+            "picks": 4,
+            "actions": 13,
+            "elapsedMs": 505.2,
+            "height": 2254,
+            "viewport": 844,
+            "boardY": 1211,
+            "pickerY": 1270,
+            "visibleTextChars": 1902,
+            "details": 6,
+            "scroll": {
+              "events": 1,
+              "distance": 1013,
+              "last": 1013
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "full_10",
+            "picks": 10,
+            "actions": 31,
+            "elapsedMs": 1090.07,
+            "height": 2703,
+            "viewport": 844,
+            "boardY": 1573,
+            "pickerY": 1632,
+            "visibleTextChars": 2615,
+            "details": 6,
+            "scroll": {
+              "events": 2,
+              "distance": 1466,
+              "last": 1466
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "build",
+            "picks": 10,
+            "actions": 32,
+            "elapsedMs": 1267.42,
+            "height": 2724,
+            "viewport": 844,
+            "boardY": null,
+            "pickerY": null,
+            "visibleTextChars": 3101,
+            "details": 3,
+            "scroll": {
+              "events": 2,
+              "distance": 1466,
+              "last": 1466
+            },
+            "controls": {
+              "role": 0,
+              "side": 0
+            }
+          },
+          {
+            "label": "play",
+            "picks": 10,
+            "actions": 33,
+            "elapsedMs": 1438.67,
+            "height": 3756,
+            "viewport": 844,
+            "boardY": null,
+            "pickerY": null,
+            "visibleTextChars": 4413,
+            "details": 5,
+            "scroll": {
+              "events": 3,
+              "distance": 2932,
+              "last": 0
+            },
+            "controls": {
+              "role": 0,
+              "side": 0
+            }
+          }
+        ],
+        "errors": 0,
+        "requests": 0
+      },
+      {
+        "mode": "quick-guided",
+        "viewport": [
+          390,
+          844
+        ],
+        "snapshots": [
+          {
+            "label": "initial",
+            "picks": 0,
+            "actions": 0,
+            "elapsedMs": 3.84,
+            "height": 2939,
+            "viewport": 844,
+            "boardY": 1997,
+            "pickerY": 1199,
+            "visibleTextChars": 1605,
+            "details": 9,
+            "scroll": {
+              "events": 0,
+              "distance": 0,
+              "last": 0
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "own_pick",
+            "picks": 1,
+            "actions": 4,
+            "elapsedMs": 159.62,
+            "height": 2225,
+            "viewport": 844,
+            "boardY": 1182,
+            "pickerY": 1241,
+            "visibleTextChars": 2017,
+            "details": 6,
+            "scroll": {
+              "events": 1,
+              "distance": 908,
+              "last": 908
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "partial_4",
+            "picks": 4,
+            "actions": 10,
+            "elapsedMs": 316.3,
+            "height": 2254,
+            "viewport": 844,
+            "boardY": 1211,
+            "pickerY": 1270,
+            "visibleTextChars": 2023,
+            "details": 6,
+            "scroll": {
+              "events": 1,
+              "distance": 908,
+              "last": 908
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "full_10",
+            "picks": 10,
+            "actions": 22,
+            "elapsedMs": 638.7,
+            "height": 2703,
+            "viewport": 844,
+            "boardY": 1573,
+            "pickerY": 1632,
+            "visibleTextChars": 2615,
+            "details": 6,
+            "scroll": {
+              "events": 1,
+              "distance": 908,
+              "last": 908
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "build",
+            "picks": 10,
+            "actions": 23,
+            "elapsedMs": 796.16,
+            "height": 2724,
+            "viewport": 844,
+            "boardY": null,
+            "pickerY": null,
+            "visibleTextChars": 3101,
+            "details": 3,
+            "scroll": {
+              "events": 1,
+              "distance": 908,
+              "last": 908
+            },
+            "controls": {
+              "role": 0,
+              "side": 0
+            }
+          },
+          {
+            "label": "play",
+            "picks": 10,
+            "actions": 24,
+            "elapsedMs": 947.73,
+            "height": 3756,
+            "viewport": 844,
+            "boardY": null,
+            "pickerY": null,
+            "visibleTextChars": 4413,
+            "details": 5,
+            "scroll": {
+              "events": 2,
+              "distance": 1816,
+              "last": 0
+            },
+            "controls": {
+              "role": 0,
+              "side": 0
+            }
+          }
+        ],
+        "errors": 0,
+        "requests": 0
+      },
+      {
+        "mode": "draft",
+        "viewport": [
+          390,
+          844
+        ],
+        "snapshots": [
+          {
+            "label": "initial",
+            "picks": 0,
+            "actions": 0,
+            "elapsedMs": 4.22,
+            "height": 2939,
+            "viewport": 844,
+            "boardY": 1997,
+            "pickerY": 1199,
+            "visibleTextChars": 1605,
+            "details": 9,
+            "scroll": {
+              "events": 0,
+              "distance": 0,
+              "last": 0
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "own_pick",
+            "picks": 1,
+            "actions": 4,
+            "elapsedMs": 456.41,
+            "height": 3408,
+            "viewport": 844,
+            "boardY": 2064,
+            "pickerY": 1267,
+            "visibleTextChars": 2511,
+            "details": 14,
+            "scroll": {
+              "events": 1,
+              "distance": 738,
+              "last": 738
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "partial_4",
+            "picks": 4,
+            "actions": 16,
+            "elapsedMs": 1237.74,
+            "height": 3716,
+            "viewport": 844,
+            "boardY": 2201,
+            "pickerY": 1296,
+            "visibleTextChars": 2876,
+            "details": 14,
+            "scroll": {
+              "events": 1,
+              "distance": 738,
+              "last": 738
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "full_10",
+            "picks": 10,
+            "actions": 40,
+            "elapsedMs": 2315.56,
+            "height": 3659,
+            "viewport": 844,
+            "boardY": 1674,
+            "pickerY": null,
+            "visibleTextChars": 3400,
+            "details": 7,
+            "scroll": {
+              "events": 2,
+              "distance": 1240,
+              "last": 1240
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "build",
+            "picks": 10,
+            "actions": 41,
+            "elapsedMs": 2497.5,
+            "height": 2724,
+            "viewport": 844,
+            "boardY": null,
+            "pickerY": null,
+            "visibleTextChars": 3101,
+            "details": 3,
+            "scroll": {
+              "events": 4,
+              "distance": 1418,
+              "last": 1240
+            },
+            "controls": {
+              "role": 0,
+              "side": 0
+            }
+          },
+          {
+            "label": "play",
+            "picks": 10,
+            "actions": 42,
+            "elapsedMs": 2660.85,
+            "height": 3756,
+            "viewport": 844,
+            "boardY": null,
+            "pickerY": null,
+            "visibleTextChars": 4413,
+            "details": 5,
+            "scroll": {
+              "events": 5,
+              "distance": 2658,
+              "last": 0
+            },
+            "controls": {
+              "role": 0,
+              "side": 0
+            }
+          }
+        ],
+        "errors": 0,
+        "requests": 0
+      },
+      {
+        "mode": "quick-direct",
+        "viewport": [
+          1280,
+          900
+        ],
+        "snapshots": [
+          {
+            "label": "initial",
+            "picks": 0,
+            "actions": 0,
+            "elapsedMs": 3.51,
+            "height": 2713,
+            "viewport": 900,
+            "boardY": 1792,
+            "pickerY": 1094,
+            "visibleTextChars": 1605,
+            "details": 9,
+            "scroll": {
+              "events": 0,
+              "distance": 0,
+              "last": 0
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "own_pick",
+            "picks": 1,
+            "actions": 4,
+            "elapsedMs": 189.66,
+            "height": 1685,
+            "viewport": 900,
+            "boardY": 998,
+            "pickerY": 1058,
+            "visibleTextChars": 1879,
+            "details": 6,
+            "scroll": {
+              "events": 1,
+              "distance": 736,
+              "last": 736
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "partial_4",
+            "picks": 4,
+            "actions": 13,
+            "elapsedMs": 486.8,
+            "height": 1714,
+            "viewport": 900,
+            "boardY": 1027,
+            "pickerY": 1087,
+            "visibleTextChars": 1902,
+            "details": 6,
+            "scroll": {
+              "events": 1,
+              "distance": 736,
+              "last": 736
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "full_10",
+            "picks": 10,
+            "actions": 31,
+            "elapsedMs": 1087.69,
+            "height": 1998,
+            "viewport": 900,
+            "boardY": 1311,
+            "pickerY": 1371,
+            "visibleTextChars": 2615,
+            "details": 6,
+            "scroll": {
+              "events": 2,
+              "distance": 1080,
+              "last": 1080
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "build",
+            "picks": 10,
+            "actions": 32,
+            "elapsedMs": 1399.96,
+            "height": 1652,
+            "viewport": 900,
+            "boardY": null,
+            "pickerY": null,
+            "visibleTextChars": 3101,
+            "details": 3,
+            "scroll": {
+              "events": 2,
+              "distance": 1080,
+              "last": 1080
+            },
+            "controls": {
+              "role": 0,
+              "side": 0
+            }
+          },
+          {
+            "label": "play",
+            "picks": 10,
+            "actions": 33,
+            "elapsedMs": 1648.01,
+            "height": 2254,
+            "viewport": 900,
+            "boardY": null,
+            "pickerY": null,
+            "visibleTextChars": 4413,
+            "details": 5,
+            "scroll": {
+              "events": 3,
+              "distance": 2160,
+              "last": 0
+            },
+            "controls": {
+              "role": 0,
+              "side": 0
+            }
+          }
+        ],
+        "errors": 0,
+        "requests": 0
+      },
+      {
+        "mode": "quick-guided",
+        "viewport": [
+          1280,
+          900
+        ],
+        "snapshots": [
+          {
+            "label": "initial",
+            "picks": 0,
+            "actions": 0,
+            "elapsedMs": 3.83,
+            "height": 2713,
+            "viewport": 900,
+            "boardY": 1792,
+            "pickerY": 1094,
+            "visibleTextChars": 1605,
+            "details": 9,
+            "scroll": {
+              "events": 0,
+              "distance": 0,
+              "last": 0
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "own_pick",
+            "picks": 1,
+            "actions": 4,
+            "elapsedMs": 182.93,
+            "height": 1685,
+            "viewport": 900,
+            "boardY": 998,
+            "pickerY": 1058,
+            "visibleTextChars": 2017,
+            "details": 6,
+            "scroll": {
+              "events": 1,
+              "distance": 636,
+              "last": 636
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "partial_4",
+            "picks": 4,
+            "actions": 10,
+            "elapsedMs": 359.16,
+            "height": 1714,
+            "viewport": 900,
+            "boardY": 1027,
+            "pickerY": 1087,
+            "visibleTextChars": 2023,
+            "details": 6,
+            "scroll": {
+              "events": 1,
+              "distance": 636,
+              "last": 636
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "full_10",
+            "picks": 10,
+            "actions": 22,
+            "elapsedMs": 738.36,
+            "height": 1998,
+            "viewport": 900,
+            "boardY": 1311,
+            "pickerY": 1371,
+            "visibleTextChars": 2615,
+            "details": 6,
+            "scroll": {
+              "events": 2,
+              "distance": 1080,
+              "last": 1080
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "build",
+            "picks": 10,
+            "actions": 23,
+            "elapsedMs": 1022.77,
+            "height": 1652,
+            "viewport": 900,
+            "boardY": null,
+            "pickerY": null,
+            "visibleTextChars": 3101,
+            "details": 3,
+            "scroll": {
+              "events": 2,
+              "distance": 1080,
+              "last": 1080
+            },
+            "controls": {
+              "role": 0,
+              "side": 0
+            }
+          },
+          {
+            "label": "play",
+            "picks": 10,
+            "actions": 24,
+            "elapsedMs": 1273.73,
+            "height": 2254,
+            "viewport": 900,
+            "boardY": null,
+            "pickerY": null,
+            "visibleTextChars": 4413,
+            "details": 5,
+            "scroll": {
+              "events": 3,
+              "distance": 2160,
+              "last": 0
+            },
+            "controls": {
+              "role": 0,
+              "side": 0
+            }
+          }
+        ],
+        "errors": 0,
+        "requests": 0
+      },
+      {
+        "mode": "draft",
+        "viewport": [
+          1280,
+          900
+        ],
+        "snapshots": [
+          {
+            "label": "initial",
+            "picks": 0,
+            "actions": 0,
+            "elapsedMs": 3.82,
+            "height": 2713,
+            "viewport": 900,
+            "boardY": 1792,
+            "pickerY": 1094,
+            "visibleTextChars": 1605,
+            "details": 9,
+            "scroll": {
+              "events": 0,
+              "distance": 0,
+              "last": 0
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "own_pick",
+            "picks": 1,
+            "actions": 4,
+            "elapsedMs": 469.33,
+            "height": 2957,
+            "viewport": 900,
+            "boardY": 1687,
+            "pickerY": 989,
+            "visibleTextChars": 2511,
+            "details": 14,
+            "scroll": {
+              "events": 1,
+              "distance": 603,
+              "last": 603
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "partial_4",
+            "picks": 4,
+            "actions": 16,
+            "elapsedMs": 1267.72,
+            "height": 3253,
+            "viewport": 900,
+            "boardY": 1824,
+            "pickerY": 1018,
+            "visibleTextChars": 2876,
+            "details": 14,
+            "scroll": {
+              "events": 1,
+              "distance": 603,
+              "last": 603
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "full_10",
+            "picks": 10,
+            "actions": 40,
+            "elapsedMs": 2395.87,
+            "height": 3128,
+            "viewport": 900,
+            "boardY": 1253,
+            "pickerY": null,
+            "visibleTextChars": 3400,
+            "details": 7,
+            "scroll": {
+              "events": 1,
+              "distance": 603,
+              "last": 603
+            },
+            "controls": {
+              "role": 1,
+              "side": 1
+            }
+          },
+          {
+            "label": "build",
+            "picks": 10,
+            "actions": 41,
+            "elapsedMs": 2706.92,
+            "height": 1652,
+            "viewport": 900,
+            "boardY": null,
+            "pickerY": null,
+            "visibleTextChars": 3101,
+            "details": 3,
+            "scroll": {
+              "events": 1,
+              "distance": 603,
+              "last": 603
+            },
+            "controls": {
+              "role": 0,
+              "side": 0
+            }
+          },
+          {
+            "label": "play",
+            "picks": 10,
+            "actions": 42,
+            "elapsedMs": 2937.55,
+            "height": 2254,
+            "viewport": 900,
+            "boardY": null,
+            "pickerY": null,
+            "visibleTextChars": 4413,
+            "details": 5,
+            "scroll": {
+              "events": 2,
+              "distance": 1206,
+              "last": 0
+            },
+            "controls": {
+              "role": 0,
+              "side": 0
+            }
+          }
+        ],
+        "errors": 0,
+        "requests": 0
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "KIRA-030",
+      "observation": "Full Quick guided entry uses 22 automation operations vs direct entry 31, both widths, including one mode change. 29.03% fewer operations. Preserve guided input and prioritize its placement rather than replace it.",
+      "disposition": "KEEP_AND_SURFACE_EXISTING_GUIDED_FLOW"
+    },
+    {
+      "id": "KIRA-031",
+      "observation": "At partial 4 picks Draft Board heading is y=1211/1027 in Quick and 2201/1824 in S-draft (390/1280 widths). At full 10 picks Quick y=1573/1311, S-draft y=1674/1253. All below initial viewport. Current pick control also below fold in partial S-draft. Board and input position require presentation review.",
+      "disposition": "COMPACT_INPUT_AND_BOARD_FIRST_CANDIDATE"
+    },
+    {
+      "id": "KIRA-032",
+      "observation": "Full mobile-sized Build document height 2724px (3.23 viewports) and Game Plan 3756px (4.45 viewports), same fixture across modes. Desktop heights 1652/2254. Text characters 3101/4413 respectively, including visible document text outside viewport.",
+      "disposition": "PROGRESSIVE_DISCLOSURE_RUNE_SPELL_FIRST_CANDIDATE"
+    }
+  ],
+  "acceptance": {
+    "scenarios": "6/6; 36 snapshots",
+    "origin": "file:",
+    "storage": "native localStorage probe passed in each fresh context",
+    "fixture": "own champion Master Yi jungle; fixed roles; all 10 picks retained; complete draft asserted",
+    "decision": "full selected build/rune/spell/mission/brief SHA parity across Draft/Build/Plan within each scenario",
+    "errors": 0,
+    "httpRequests": 0,
+    "protectedFoundation": "7 hashes and exact HTML SHA verified; scoped product diff empty",
+    "main": "not merged",
+    "presentation": "unchanged"
+  },
+  "limitations": [
+    "One fixed composition, one execution per scenario; no statistical latency distribution, no bans, pool, off-role/flex, corrections, or physical touch/keyboard timing.",
+    "Initial snapshots in all modes are the default S-draft screen before mode selection, not empty Quick snapshots.",
+    "elapsedMs is automation wall-clock from initial setup, includes snapshot evaluations and (for Build/Play) intervening screenshots; full_10 is before screenshots. Individual action durations are retained in raw artifact. Not a human 30–60 second test.",
+    "Scroll distance is event-based observed window scroll, not total manual/inner-container scroll or a count of gestures. BoardY/pickerY are absolute document positions, not guarantees of visible controls after scrolling.",
+    "visibleTextChars is app.innerText length, not above-fold text. controls.role/side count only data-field selects and exclude Quick segmented data-act=set buttons; duplicate controls source-confirmed, not measured by this counter.",
+    "No fresh full Strategist regression, physical device or empirical validation. No new ranking/knowledge changes. No authority or release approval."
+  ],
+  "next": "PM-02 presentation candidate on separate workstream after exact baseline reconciliation: predeclare UI deltas and preserve legacy contracts, shared decision output, save schema 91, all contextual advice in accessible details/export. Measure same fixtures plus flex/ban/edit/save controls. Do not claim UX improvement until actual candidate measurements pass."
+}
