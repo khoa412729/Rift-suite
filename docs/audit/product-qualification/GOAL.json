@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "id": "PM-QUAL-01",
-  "status": "ACTIVE",
+  "status": "COMPLETED",
   "branch": "dev/prematch-product-qualification",
   "baseline": "f7543433f16bfe18a0f6ff7a9aa5e377c010185a",
   "main": "61f4dca16caa202c73925f9608a6fe8a0a3ca0e1",
-  "artifactSha256": "b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161",
+  "artifactSha256": "9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0",
   "objective": "Qualify existing Strategist for actual prematch utility and repair observed high-impact defects, not expand the suite.",
   "authority": {
     "basis": "Owner requests preparation and reduced routine continuation prompts, 2026-12-09; future effects require current user scope and connector permission",
@@ -63,7 +63,7 @@
       "evidence": [
         "docs/audit/product-qualification/BASELINE_SMOKE.json (initial Quick scenario only; Q1 not complete)",
         "docs/audit/product-qualification/Q1_ANALYTICAL.json",
-        "Native extended UI harness prepared; result not yet observed; no native qualification claim.",
+        "Historical preparation note superseded by observed native run 48141354169 / job 147743555957 success; five scenarios, 141 actions, 56 assertions.",
         "docs/audit/product-qualification/Q1_NATIVE.json"
       ]
     },
@@ -81,33 +81,40 @@
     },
     {
       "id": "Q3",
-      "status": "RUNNING",
+      "status": "DONE",
       "attempts": 1,
       "depends": [
         "Q2"
       ],
       "gate": "Implement at most three supported reversible fixes or record justified no-change; preserve scores, pins, save91 and offline behavior. Separate approval-dependent semantic/scoring changes; no duplicate engine or generic cleanup.",
       "evidence": [
-        "Single source repair prepared; candidate sha256 9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0; native build and matched QA pending"
+        "6253749440ae3699ec9b7d75ead482f8627c3e4d source repair; 6bc50d8bb9cc3a7b172968241e0e97824f2fa648 candidate",
+        "Q4_EVIDENCE.json; qualification and full regression succeeded"
       ]
     },
     {
       "id": "Q4",
-      "status": "PENDING",
-      "attempts": 0,
+      "status": "DONE",
+      "attempts": 1,
       "depends": [
         "Q3"
       ],
-      "gate": "Matched before/after UI and output comparison, exact candidate identity, deterministic build and required native QA per WORKFLOW for runtime change; preserve original benchmarks/failures; ordinary revert rehearsal; observed CI and evidence."
+      "gate": "Matched before/after UI and output comparison, exact candidate identity, deterministic build and required native QA per WORKFLOW for runtime change; preserve original benchmarks/failures; ordinary revert rehearsal; observed CI and evidence.",
+      "evidence": [
+        "Q4_EVIDENCE.json; both CI runs observed, artifact identity, preserved report-only failures, exact-product-tree rollback rehearsal"
+      ]
     },
     {
       "id": "Q5",
-      "status": "PENDING",
-      "attempts": 0,
+      "status": "DONE",
+      "attempts": 1,
       "depends": [
         "Q4"
       ],
-      "gate": "Close technical qualification slice with exact tested SHA, observed gates, top remaining issues and practical acceptance package; no product release claim."
+      "gate": "Close technical qualification slice with exact tested SHA, observed gates, top remaining issues and practical acceptance package; no product release claim.",
+      "evidence": [
+        "Q5_ACCEPTANCE.md; technical closure and practical acceptance package, external gates unchanged"
+      ]
     }
   ],
   "external": [
@@ -127,13 +134,16 @@
       "need": "Intended distribution scope, source rights and release authorization; unchanged compatibility and release gates"
     }
   ],
-  "next": "Verify canonical build and Q3 repair via existing qualification CI and existing suite-strategy full regression on draft PR.",
+  "next": "No ready technical task in PM-QUAL-01. X1/X2 await external evidence; X3 requires owner authorization. Do not merge or release.",
   "stop": "Continue ready work same turn; checkpoint not a stop. Stop only technical slice complete, true external blocker with no ready work, approval boundary, exhausted budget or unavoidable platform limit. Reconcile uncertain effects before retry; no background promise. User-initiated resume can be a short status request with execution intent; read this goal and current branch, verify parent/readback and actual evidence. Status-only questions do not authorize writes.",
   "rollback": "Revert scoped commits in reverse order on development branch; preserve history, old candidate, fixtures and all release gates. No force push.",
   "metrics": {
     "initialUserGoalTurns": 1,
     "additionalContinuationTurns": 1,
-    "taskAttempts": 4,
-    "notes": "Initial Q1 smoke preliminary; two harness invocations due to local browser fallback race, not two completed tasks or organic product failure. Extended analytical run: 4 scenarios, 106 actions, 38 assertions passed; first guided fixture corrected to own-slot-first, not a product failure. Native file blocked locally."
-  }
+    "taskAttempts": 6,
+    "notes": "Initial Q1 smoke preliminary; two harness invocations due to local browser fallback race, not two completed tasks or organic product failure. Extended analytical run: 4 scenarios, 106 actions, 38 assertions passed; first guided fixture corrected to own-slot-first, not a product failure. Native file blocked locally. Native CI subsequently confirmed baseline and candidate; Q1–Q5 completed in authorized continuation. Off-ref rollback rehearsal, not a live revert."
+  },
+  "baselineArtifactSha256": "b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161",
+  "testedCandidate": "6bc50d8bb9cc3a7b172968241e0e97824f2fa648",
+  "completionScope": "PASS_TECHNICAL_SCOPE_NOT_RELEASE; external gates remain open"
 }
