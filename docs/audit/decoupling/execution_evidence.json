@@ -1,0 +1,1709 @@
+{
+  "schema": 1,
+  "baseline": "6f613fe2d074fe2b5a9391d58fd5acefa55d5038",
+  "tested_commit": "2f3e6d6732a235f6fb0f4b3e43b16ebe424d4f8b",
+  "protected_blobs": 622,
+  "pins": 6,
+  "negative_and_unit_controls": 12,
+  "runtime": {
+    "offline": true,
+    "http_requests": 0,
+    "page_errors": 0,
+    "alias": true,
+    "frozen": true,
+    "identity": {
+      "core": "R2",
+      "patch": "7.3g",
+      "coreSHA256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1",
+      "engineSHA256": "95a9abddb2e5d2c54e3fa8462b7c306b4c1663c3f2e2ea566489aa7294914f56",
+      "modelSHA256": "a1add82215640ac0c2f4d1110e1ea770377cb00a04c88ea0622a60bbb15ba3c1"
+    },
+    "nimbus": {
+      "tree": "Sorcery",
+      "row": 3,
+      "status": "USER_REPORTED",
+      "patch": null,
+      "region": null
+    }
+  },
+  "structural_paths": 5974,
+  "groups": {
+    "abilities": {
+      "paths": 144,
+      "r2_to_initial": {
+        "SAME": 142,
+        "DIFFERENT": 2
+      },
+      "initial_to_runtime": {
+        "SAME": 142,
+        "DIFFERENT": 2
+      },
+      "r2_to_runtime": {
+        "SAME": 144
+      }
+    },
+    "champion1045": {
+      "paths": 230,
+      "r2_to_initial": {
+        "LEFT_ONLY": 230
+      },
+      "initial_to_runtime": {
+        "RIGHT_ONLY": 230
+      },
+      "r2_to_runtime": {
+        "SAME": 228,
+        "SAME_NULL": 2
+      }
+    },
+    "combat": {
+      "paths": 2031,
+      "r2_to_initial": {
+        "SAME": 969,
+        "DIFFERENT": 21,
+        "LEFT_ONLY": 1041
+      },
+      "initial_to_runtime": {
+        "SAME": 969,
+        "DIFFERENT": 21,
+        "RIGHT_ONLY": 1041
+      },
+      "r2_to_runtime": {
+        "SAME": 2031
+      }
+    },
+    "economy1043": {
+      "paths": 29,
+      "r2_to_initial": {
+        "LEFT_ONLY": 29
+      },
+      "initial_to_runtime": {
+        "RIGHT_ONLY": 29
+      },
+      "r2_to_runtime": {
+        "SAME": 29
+      }
+    },
+    "growth": {
+      "paths": 1,
+      "r2_to_initial": {
+        "SAME": 1
+      },
+      "initial_to_runtime": {
+        "SAME": 1
+      },
+      "r2_to_runtime": {
+        "SAME": 1
+      }
+    },
+    "items": {
+      "paths": 1578,
+      "r2_to_initial": {
+        "SAME": 1182,
+        "DIFFERENT": 110,
+        "SAME_NULL": 61,
+        "LEFT_ONLY": 225
+      },
+      "initial_to_runtime": {
+        "SAME": 1182,
+        "DIFFERENT": 110,
+        "SAME_NULL": 61,
+        "RIGHT_ONLY": 225
+      },
+      "r2_to_runtime": {
+        "SAME": 1495,
+        "SAME_NULL": 83
+      }
+    },
+    "mechanisms1044": {
+      "paths": 48,
+      "r2_to_initial": {
+        "LEFT_ONLY": 48
+      },
+      "initial_to_runtime": {
+        "RIGHT_ONLY": 48
+      },
+      "r2_to_runtime": {
+        "SAME": 48
+      }
+    },
+    "patch": {
+      "paths": 1,
+      "r2_to_initial": {
+        "SAME": 1
+      },
+      "initial_to_runtime": {
+        "SAME": 1
+      },
+      "r2_to_runtime": {
+        "SAME": 1
+      }
+    },
+    "purchaseAudit1041": {
+      "paths": 86,
+      "r2_to_initial": {
+        "LEFT_ONLY": 86
+      },
+      "initial_to_runtime": {
+        "RIGHT_ONLY": 86
+      },
+      "r2_to_runtime": {
+        "SAME": 86
+      }
+    },
+    "runes": {
+      "paths": 52,
+      "r2_to_initial": {
+        "SAME": 52
+      },
+      "initial_to_runtime": {
+        "SAME": 52
+      },
+      "r2_to_runtime": {
+        "SAME": 52
+      }
+    },
+    "schema": {
+      "paths": 1,
+      "r2_to_initial": {
+        "SAME": 1
+      },
+      "initial_to_runtime": {
+        "SAME": 1
+      },
+      "r2_to_runtime": {
+        "SAME": 1
+      }
+    },
+    "sourceVersion": {
+      "paths": 1,
+      "r2_to_initial": {
+        "SAME": 1
+      },
+      "initial_to_runtime": {
+        "SAME": 1
+      },
+      "r2_to_runtime": {
+        "SAME": 1
+      }
+    },
+    "sources": {
+      "paths": 619,
+      "r2_to_initial": {
+        "SAME": 154,
+        "LEFT_ONLY": 465
+      },
+      "initial_to_runtime": {
+        "SAME": 154,
+        "RIGHT_ONLY": 465
+      },
+      "r2_to_runtime": {
+        "SAME": 619
+      }
+    },
+    "stats": {
+      "paths": 1152,
+      "r2_to_initial": {
+        "SAME": 1100,
+        "SAME_NULL": 48,
+        "DIFFERENT": 4
+      },
+      "initial_to_runtime": {
+        "SAME": 1100,
+        "SAME_NULL": 48,
+        "DIFFERENT": 4
+      },
+      "r2_to_runtime": {
+        "SAME": 1104,
+        "SAME_NULL": 48
+      }
+    },
+    "targetPatch": {
+      "paths": 1,
+      "r2_to_initial": {
+        "SAME": 1
+      },
+      "initial_to_runtime": {
+        "SAME": 1
+      },
+      "r2_to_runtime": {
+        "SAME": 1
+      }
+    }
+  },
+  "transitions": {
+    "r2_to_initial": {
+      "SAME": 3604,
+      "DIFFERENT": 137,
+      "LEFT_ONLY": 2124,
+      "SAME_NULL": 109
+    },
+    "initial_to_runtime": {
+      "SAME": 3604,
+      "DIFFERENT": 137,
+      "RIGHT_ONLY": 2124,
+      "SAME_NULL": 109
+    },
+    "r2_to_runtime": {
+      "SAME": 5841,
+      "SAME_NULL": 133
+    }
+  },
+  "vocabulary": 242,
+  "mapped_vocabulary_candidates": 31,
+  "claims": 458,
+  "claim_mapping": {
+    "initial": {
+      "UNREVIEWED_SEMANTIC_MAPPING": 338,
+      "EXPLICIT_CANDIDATE_LINK": 95,
+      "ENTITY_OR_VALUE_UNAVAILABLE": 20,
+      "MIXED_MODEL_REVIEW_REQUIRED": 4,
+      "RESOURCE_TYPE_REVIEW_REQUIRED": 1
+    },
+    "runtime": {
+      "UNREVIEWED_SEMANTIC_MAPPING": 338,
+      "EXPLICIT_CANDIDATE_LINK": 95,
+      "ENTITY_OR_VALUE_UNAVAILABLE": 20,
+      "MIXED_MODEL_REVIEW_REQUIRED": 4,
+      "RESOURCE_TYPE_REVIEW_REQUIRED": 1
+    },
+    "r2": {
+      "UNREVIEWED_SEMANTIC_MAPPING": 338,
+      "EXPLICIT_CANDIDATE_LINK": 95,
+      "ENTITY_OR_VALUE_UNAVAILABLE": 20,
+      "MIXED_MODEL_REVIEW_REQUIRED": 4,
+      "RESOURCE_TYPE_REVIEW_REQUIRED": 1
+    }
+  },
+  "claim_comparison": {
+    "initial": {
+      "NOT_COMPARED": 363,
+      "NUMERIC_AGREEMENT": 82,
+      "NUMERIC_DIFFERENCE": 13
+    },
+    "runtime": {
+      "NOT_COMPARED": 363,
+      "NUMERIC_AGREEMENT": 92,
+      "NUMERIC_DIFFERENCE": 3
+    },
+    "r2": {
+      "NOT_COMPARED": 363,
+      "NUMERIC_AGREEMENT": 92,
+      "NUMERIC_DIFFERENCE": 3
+    }
+  },
+  "exact_global_ranked": 0,
+  "knowledge_paths": 19791,
+  "knowledge_path_kinds": {
+    "IDENTITY": 3,
+    "DERIVED_COVERAGE": 11,
+    "PROVENANCE_OR_ANNOTATION": 11648,
+    "MIXED_FORMULA_OR_TIMING": 762,
+    "FACTUAL_CANDIDATE": 6509,
+    "LAB_CAPABILITY": 858
+  },
+  "knowledge_links": 5863,
+  "knowledge_comparisons": {
+    "SAME": 2019,
+    "SAME_NULL": 1800,
+    "RIGHT_ONLY": 1391,
+    "SAME_EMPTY": 653
+  },
+  "knowledge_by_field": {
+    "attackSpeed": {
+      "SAME": 141,
+      "RIGHT_ONLY": 2
+    },
+    "cc": {
+      "SAME_NULL": 706,
+      "SAME": 9
+    },
+    "cooldown": {
+      "SAME_NULL": 154,
+      "SAME": 561
+    },
+    "cost": {
+      "SAME_NULL": 228,
+      "SAME": 487
+    },
+    "duration": {
+      "RIGHT_ONLY": 697,
+      "SAME": 18
+    },
+    "name": {
+      "SAME": 715
+    },
+    "note": {
+      "RIGHT_ONLY": 692,
+      "SAME": 23
+    },
+    "range": {
+      "SAME_NULL": 712,
+      "SAME": 3
+    },
+    "scaling.components": {
+      "SAME_EMPTY": 653,
+      "SAME": 62
+    }
+  },
+  "sources": {
+    "pack_sources": 215,
+    "knowledge_sources": 215,
+    "quality_sources": 215,
+    "runtime_sources": 215,
+    "pack_knowledge_exact": true,
+    "pack_quality_exact": true,
+    "core_registry_count": 19,
+    "core_exact_url_links": 2
+  },
+  "code_candidates": {
+    "EXECUTION_OR_HELPER_REVIEW": 462,
+    "POTENTIAL_DATA_WRITE_REVIEW": 92,
+    "OBSERVED_INSTALL_CALL_SITE": 5
+  },
+  "duplicate_blob_groups": 5,
+  "duplicate_logical_bytes": 2598469,
+  "round06_profile_exact": true,
+  "round06_projection": {
+    "raw_engine_bytes": 225154,
+    "template_bytes": 32595,
+    "overlay_bytes": 30258,
+    "delta_bytes": 29735,
+    "original_engine_blob": "79c21100d444c2a2a3d5e26e5dec128f65abfd33"
+  },
+  "activation_allowed": false,
+  "release": "BLOCKED",
+  "run_id": 48025028533,
+  "jobs": [
+    {
+      "id": 147335423224,
+      "name": "compatibility",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147335423945,
+      "name": "ownership",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "compatibility": {
+    "counts": {
+      "PASS": 30,
+      "EXPECTED_DIFFERENCE": 6,
+      "DIAGNOSTIC": 6,
+      "UNSUPPORTED": 1
+    },
+    "vectors": [
+      {
+        "id": "R01",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "effective_resistance": 0,
+          "multiplier": 1,
+          "post_resistance": 100
+        },
+        "yi_or_core": {
+          "effective_resistance": 0,
+          "multiplier": 1,
+          "post_resistance": 100
+        }
+      },
+      {
+        "id": "R02",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "effective_resistance": 100,
+          "multiplier": 0.5,
+          "post_resistance": 50
+        },
+        "yi_or_core": {
+          "effective_resistance": 100,
+          "multiplier": 0.5,
+          "post_resistance": 50
+        }
+      },
+      {
+        "id": "R03",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "effective_resistance": 60,
+          "multiplier": 0.625,
+          "post_resistance": 62.5
+        },
+        "yi_or_core": {
+          "effective_resistance": 60,
+          "multiplier": 0.625,
+          "post_resistance": 62.5
+        }
+      },
+      {
+        "id": "R04",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "effective_resistance": 0,
+          "multiplier": 1,
+          "post_resistance": 100
+        },
+        "yi_or_core": {
+          "effective_resistance": 0,
+          "multiplier": 1,
+          "post_resistance": 100
+        }
+      },
+      {
+        "id": "R05",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "effective_resistance": -50,
+          "multiplier": 1.3333333333333335,
+          "post_resistance": 133.33333333333334
+        },
+        "yi_or_core": {
+          "effective_resistance": -50,
+          "multiplier": 1.3333333333333335,
+          "post_resistance": 133.33333333333334
+        }
+      },
+      {
+        "id": "R06",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "effective_resistance": 0,
+          "multiplier": 1,
+          "post_resistance": 100
+        },
+        "yi_or_core": {
+          "effective_resistance": 0,
+          "multiplier": 1,
+          "post_resistance": 100
+        }
+      },
+      {
+        "id": "R07",
+        "status": "EXPECTED_DIFFERENCE",
+        "note": "profile-specific result; not common-policy parity",
+        "lab": {
+          "lab_legacy": 100
+        },
+        "yi_or_core": {
+          "yi_signed": 133.33333333333334
+        }
+      },
+      {
+        "id": "D01",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "physical": 50,
+          "magic": 66.66666666666666,
+          "true": 100,
+          "total": 216.66666666666666
+        },
+        "yi_or_core": {
+          "physical": 50,
+          "magic": 66.66666666666666,
+          "true": 100,
+          "total": 216.66666666666666
+        }
+      },
+      {
+        "id": "D02",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "physical": 0,
+          "magic": 0,
+          "true": 50,
+          "total": 50
+        },
+        "yi_or_core": {
+          "physical": 0,
+          "magic": 0,
+          "true": 50,
+          "total": 50
+        }
+      },
+      {
+        "id": "D03",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "physical": 40.00000000000001,
+          "magic": 90,
+          "true": 10,
+          "total": 140
+        },
+        "yi_or_core": {
+          "physical": 40.00000000000001,
+          "magic": 90,
+          "true": 10,
+          "total": 140
+        }
+      },
+      {
+        "id": "D04",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "physical": 0,
+          "magic": 0,
+          "true": 0,
+          "total": 0
+        },
+        "yi_or_core": {
+          "physical": 0,
+          "magic": 0,
+          "true": 0,
+          "total": 0
+        }
+      },
+      {
+        "id": "G01",
+        "status": "PASS",
+        "note": "pinned data; explicit rounding projection",
+        "lab": {
+          "hp": 630,
+          "ad": 54,
+          "armor": 40,
+          "mr": 38
+        },
+        "yi_or_core": {
+          "hp": 630,
+          "ad": 54,
+          "armor": 40,
+          "mr": 38
+        }
+      },
+      {
+        "id": "G02",
+        "status": "PASS",
+        "note": "pinned data; explicit rounding projection",
+        "lab": {
+          "hp": 726.2,
+          "ad": 56.66,
+          "armor": 43.33,
+          "mr": 39.48
+        },
+        "yi_or_core": {
+          "hp": 726.2,
+          "ad": 56.664,
+          "armor": 43.33,
+          "mr": 39.48
+        }
+      },
+      {
+        "id": "G03",
+        "status": "PASS",
+        "note": "pinned data; explicit rounding projection",
+        "lab": {
+          "hp": 2450,
+          "ad": 104.4,
+          "armor": 103,
+          "mr": 66
+        },
+        "yi_or_core": {
+          "hp": 2450,
+          "ad": 104.4,
+          "armor": 103,
+          "mr": 66
+        }
+      },
+      {
+        "id": "A01",
+        "status": "PASS",
+        "note": "adapter parity: Yi uses Lab uncapped input",
+        "lab": {
+          "uncapped": 0.80122,
+          "attacks_per_second": 0.80122
+        },
+        "yi_or_core": {
+          "attacks_per_second": 0.80122,
+          "injected_uncapped": 0.80122
+        }
+      },
+      {
+        "id": "A02",
+        "status": "PASS",
+        "note": "adapter parity: Yi uses Lab uncapped input",
+        "lab": {
+          "uncapped": 0.9723280000000001,
+          "attacks_per_second": 0.9723280000000001
+        },
+        "yi_or_core": {
+          "attacks_per_second": 0.9723280000000001,
+          "injected_uncapped": 0.9723280000000001
+        }
+      },
+      {
+        "id": "A03",
+        "status": "PASS",
+        "note": "adapter parity: Yi uses Lab uncapped input",
+        "lab": {
+          "uncapped": 1.14072,
+          "attacks_per_second": 1.14072
+        },
+        "yi_or_core": {
+          "attacks_per_second": 1.14072,
+          "injected_uncapped": 1.14072
+        }
+      },
+      {
+        "id": "A04",
+        "status": "PASS",
+        "note": "adapter parity: Yi uses Lab uncapped input",
+        "lab": {
+          "uncapped": 3.51722,
+          "attacks_per_second": 3
+        },
+        "yi_or_core": {
+          "attacks_per_second": 3,
+          "injected_uncapped": 3.51722
+        }
+      },
+      {
+        "id": "A05",
+        "status": "EXPECTED_DIFFERENCE",
+        "note": "profile-specific result; not common-policy parity",
+        "lab": {
+          "unsupported": "no equivalent Lab adapter for this vector"
+        },
+        "yi_or_core": {
+          "yi_legacy": 2.5,
+          "yi_documented": 2.8,
+          "yi_extended": 2.8
+        }
+      },
+      {
+        "id": "C01",
+        "status": "EXPECTED_DIFFERENCE",
+        "note": "profile-specific result; not common-policy parity",
+        "lab": {
+          "lab_legacy_valuation_without_IE": 2
+        },
+        "yi_or_core": {
+          "yi_legacy": 1.75,
+          "yi_documented": 2,
+          "yi_extended": 2
+        }
+      },
+      {
+        "id": "S01",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "absorbed": 50,
+          "hp_loss": 10,
+          "hp_remaining": 190,
+          "shield_remaining": 0,
+          "ledger": [
+            {
+              "seq": 1,
+              "t": 0,
+              "kind": "shield",
+              "name": "Scenario physicalshield",
+              "raw": 30,
+              "value": 30,
+              "type": "physical",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 30
+            },
+            {
+              "seq": 2,
+              "t": 0,
+              "kind": "shield",
+              "name": "Scenario shield",
+              "raw": 20,
+              "value": 20,
+              "type": "all",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 50
+            },
+            {
+              "seq": 3,
+              "t": 0.5,
+              "kind": "incoming",
+              "name": "physical",
+              "damageKind": "physical",
+              "raw": 60,
+              "postResist": 60,
+              "damage": 60,
+              "loss": 10,
+              "stored": 0,
+              "boneUsed": false,
+              "armor": 0,
+              "mr": 0,
+              "shieldBefore": 50,
+              "hp": 190,
+              "max": 200,
+              "shield": 0
+            }
+          ]
+        },
+        "yi_or_core": {
+          "absorbed": 50,
+          "hp_loss": 10,
+          "hp_remaining": 190,
+          "shield_remaining": 0
+        }
+      },
+      {
+        "id": "S02",
+        "status": "DIAGNOSTIC",
+        "note": "Yi boundary expected; Lab observed, no expected Lab value asserted",
+        "lab": {
+          "absorbed": 0,
+          "hp_loss": 40,
+          "hp_remaining": 160,
+          "shield_remaining": 0,
+          "ledger": [
+            {
+              "seq": 1,
+              "t": 0,
+              "kind": "shield",
+              "name": "Scenario magicshield",
+              "raw": 30,
+              "value": 30,
+              "type": "magic",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 30
+            },
+            {
+              "seq": 2,
+              "t": 1,
+              "kind": "shield-expire",
+              "name": "Scenario magicshield",
+              "value": 30,
+              "hp": 200,
+              "max": 200,
+              "shield": 0
+            },
+            {
+              "seq": 3,
+              "t": 1,
+              "kind": "incoming",
+              "name": "magic",
+              "damageKind": "magic",
+              "raw": 40,
+              "postResist": 40,
+              "damage": 40,
+              "loss": 40,
+              "stored": 0,
+              "boneUsed": false,
+              "armor": 0,
+              "mr": 0,
+              "shieldBefore": 0,
+              "hp": 160,
+              "max": 200,
+              "shield": 0
+            }
+          ]
+        },
+        "yi_or_core": {
+          "absorbed": 0,
+          "hp_loss": 40,
+          "hp_remaining": 160,
+          "shield_remaining": 0
+        }
+      },
+      {
+        "id": "T01",
+        "status": "DIAGNOSTIC",
+        "note": "native event emission precision, not scheduler equivalence",
+        "lab": {
+          "lab_rounded_s": 1.23,
+          "lab_original_ms": null,
+          "native": {
+            "id": "engine:0",
+            "t": 1.23,
+            "kind": "audit-probe",
+            "source": "synthetic",
+            "actionId": null,
+            "values": {}
+          }
+        },
+        "yi_or_core": {
+          "yi_native_ms": 1234
+        }
+      },
+      {
+        "id": "T02",
+        "status": "UNSUPPORTED",
+        "note": "no proven equivalent same-time scheduler setup; no fabricated trace",
+        "lab": {
+          "unsupported": "no equivalent Lab adapter for this vector"
+        },
+        "yi_or_core": {
+          "unsupported": "no equivalent Yi adapter for this vector"
+        }
+      },
+      {
+        "id": "V01",
+        "status": "PASS",
+        "note": "native rejection via null/ValueError; normalized INVALID_INPUT",
+        "lab": {
+          "native": null
+        },
+        "yi_or_core": {
+          "native": "ValueError"
+        }
+      },
+      {
+        "id": "V02",
+        "status": "PASS",
+        "note": "native rejection via null/ValueError; normalized INVALID_INPUT",
+        "lab": {
+          "native": null
+        },
+        "yi_or_core": {
+          "native": "ValueError"
+        }
+      },
+      {
+        "id": "V03",
+        "status": "EXPECTED_DIFFERENCE",
+        "note": "native clamp/null/exception distinction",
+        "lab": {
+          "clamped": {
+            "hp": 2450,
+            "ad": 104.4,
+            "armor": 103,
+            "mr": 66,
+            "mana": 1031,
+            "hpRegen": 18.52,
+            "manaRegen": 21.8,
+            "ms": 355
+          },
+          "level15": {
+            "hp": 2450,
+            "ad": 104.4,
+            "armor": 103,
+            "mr": 66,
+            "mana": 1031,
+            "hpRegen": 18.52,
+            "manaRegen": 21.8,
+            "ms": 355
+          },
+          "as": null
+        },
+        "yi_or_core": {
+          "native": "ValueError"
+        }
+      },
+      {
+        "id": "K01",
+        "status": "DIAGNOSTIC",
+        "note": "Core reader executed on empty synthetic ledger; Strategy admission not exercised",
+        "lab": {
+          "unsupported": "no equivalent Lab adapter for this vector"
+        },
+        "yi_or_core": {
+          "unsupported": "no equivalent Yi adapter for this vector",
+          "core_reference_result": {
+            "scope": {
+              "entity": "Master Yi",
+              "field": "unknown_fixture_field",
+              "patch": "7.3g",
+              "region": "Global",
+              "mode": "ranked"
+            },
+            "status": "no_exact_scope",
+            "records": [],
+            "groups": [],
+            "other_scope_ids": [],
+            "canonical_value": null,
+            "runtime_activation_allowed": false
+          }
+        }
+      },
+      {
+        "id": "K02",
+        "status": "DIAGNOSTIC",
+        "note": "actual tracked Lab artifact and Strategy table inspected; no canonical/client claim",
+        "lab": {
+          "lab_pinned": {
+            "tree": "Resolve",
+            "row": 3
+          },
+          "lab_build_provisional": {
+            "tree": "Sorcery",
+            "row": 3
+          },
+          "strategy": {
+            "tree": "Sorcery",
+            "row": 3
+          },
+          "provisional": {
+            "tree": "Sorcery",
+            "row": 3,
+            "status": "USER_REPORTED",
+            "patch": null,
+            "region": null
+          }
+        },
+        "yi_or_core": {
+          "unsupported": "no equivalent Yi adapter for this vector"
+        }
+      },
+      {
+        "id": "S03",
+        "status": "PASS",
+        "expected": {
+          "hp": 200,
+          "pools": {
+            "universal": 30,
+            "physical": 10
+          }
+        },
+        "lab": {
+          "hp": 200,
+          "pools": {
+            "universal": 30,
+            "physical": 10
+          },
+          "ledger": [
+            {
+              "seq": 1,
+              "t": 0,
+              "kind": "shield",
+              "name": "universal",
+              "raw": 30,
+              "value": 30,
+              "type": "all",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 30
+            },
+            {
+              "seq": 2,
+              "t": 0,
+              "kind": "shield",
+              "name": "physical",
+              "raw": 30,
+              "value": 30,
+              "type": "physical",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 60
+            },
+            {
+              "seq": 3,
+              "t": 0.5,
+              "kind": "incoming",
+              "name": "physical",
+              "damageKind": "physical",
+              "raw": 20,
+              "postResist": 20,
+              "damage": 20,
+              "loss": 0,
+              "stored": 0,
+              "boneUsed": false,
+              "armor": 0,
+              "mr": 0,
+              "shieldBefore": 60,
+              "hp": 200,
+              "max": 200,
+              "shield": 40
+            }
+          ]
+        },
+        "yi_or_strategy": {
+          "hp": 200,
+          "pools": {
+            "physical": 10,
+            "universal": 30
+          },
+          "native": {
+            "mitigated": 20,
+            "actual": 0,
+            "absorbed": 20,
+            "actual_by_type": {
+              "physical": 0,
+              "magic": 0,
+              "true": 0
+            },
+            "overkill": 0,
+            "prevented": 0,
+            "remaining_hp": 200,
+            "remaining_shield": 40,
+            "effective_armor": 0,
+            "effective_mr": 0
+          }
+        }
+      },
+      {
+        "id": "S04",
+        "status": "PASS",
+        "expected": {
+          "hp": 200,
+          "pools": {
+            "late": 30,
+            "early": 10
+          }
+        },
+        "lab": {
+          "hp": 200,
+          "pools": {
+            "late": 30,
+            "early": 10
+          },
+          "ledger": [
+            {
+              "seq": 1,
+              "t": 0,
+              "kind": "shield",
+              "name": "late",
+              "raw": 30,
+              "value": 30,
+              "type": "physical",
+              "duration": 1.5,
+              "hp": 200,
+              "max": 200,
+              "shield": 30
+            },
+            {
+              "seq": 2,
+              "t": 0,
+              "kind": "shield",
+              "name": "early",
+              "raw": 30,
+              "value": 30,
+              "type": "physical",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 60
+            },
+            {
+              "seq": 3,
+              "t": 0.5,
+              "kind": "incoming",
+              "name": "physical",
+              "damageKind": "physical",
+              "raw": 20,
+              "postResist": 20,
+              "damage": 20,
+              "loss": 0,
+              "stored": 0,
+              "boneUsed": false,
+              "armor": 0,
+              "mr": 0,
+              "shieldBefore": 60,
+              "hp": 200,
+              "max": 200,
+              "shield": 40
+            }
+          ]
+        },
+        "yi_or_strategy": {
+          "hp": 200,
+          "pools": {
+            "early": 10,
+            "late": 30
+          },
+          "native": {
+            "mitigated": 20,
+            "actual": 0,
+            "absorbed": 20,
+            "actual_by_type": {
+              "physical": 0,
+              "magic": 0,
+              "true": 0
+            },
+            "overkill": 0,
+            "prevented": 0,
+            "remaining_hp": 200,
+            "remaining_shield": 40,
+            "effective_armor": 0,
+            "effective_mr": 0
+          }
+        }
+      },
+      {
+        "id": "S05",
+        "status": "EXPECTED_DIFFERENCE",
+        "expected": {
+          "lab": {
+            "hp": 200,
+            "pools": {
+              "z-first": 10,
+              "a-second": 30
+            }
+          },
+          "yi": {
+            "hp": 200,
+            "pools": {
+              "z-first": 30,
+              "a-second": 10
+            }
+          }
+        },
+        "lab": {
+          "hp": 200,
+          "pools": {
+            "z-first": 10,
+            "a-second": 30
+          },
+          "ledger": [
+            {
+              "seq": 1,
+              "t": 0,
+              "kind": "shield",
+              "name": "z-first",
+              "raw": 30,
+              "value": 30,
+              "type": "physical",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 30
+            },
+            {
+              "seq": 2,
+              "t": 0,
+              "kind": "shield",
+              "name": "a-second",
+              "raw": 30,
+              "value": 30,
+              "type": "physical",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 60
+            },
+            {
+              "seq": 3,
+              "t": 0.5,
+              "kind": "incoming",
+              "name": "physical",
+              "damageKind": "physical",
+              "raw": 20,
+              "postResist": 20,
+              "damage": 20,
+              "loss": 0,
+              "stored": 0,
+              "boneUsed": false,
+              "armor": 0,
+              "mr": 0,
+              "shieldBefore": 60,
+              "hp": 200,
+              "max": 200,
+              "shield": 40
+            }
+          ]
+        },
+        "yi_or_strategy": {
+          "hp": 200,
+          "pools": {
+            "a-second": 10,
+            "z-first": 30
+          },
+          "native": {
+            "mitigated": 20,
+            "actual": 0,
+            "absorbed": 20,
+            "actual_by_type": {
+              "physical": 0,
+              "magic": 0,
+              "true": 0
+            },
+            "overkill": 0,
+            "prevented": 0,
+            "remaining_hp": 200,
+            "remaining_shield": 40,
+            "effective_armor": 0,
+            "effective_mr": 0
+          }
+        }
+      },
+      {
+        "id": "T03",
+        "status": "DIAGNOSTIC",
+        "expected": {
+          "lab_order": [
+            "shield-expire",
+            "incoming",
+            "attack-dispatch"
+          ],
+          "yi_order": [
+            "incoming",
+            "damage"
+          ],
+          "lab_hp": 160,
+          "yi_hp": 160,
+          "yi_absorbed": 0
+        },
+        "lab": {
+          "order": [
+            "shield-expire",
+            "incoming",
+            "attack-dispatch"
+          ],
+          "hp": 160,
+          "ledger": [
+            {
+              "seq": 1,
+              "t": 0,
+              "kind": "shield",
+              "name": "Scenario shield",
+              "raw": 30,
+              "value": 30,
+              "type": "all",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 30
+            },
+            {
+              "seq": 2,
+              "t": 1,
+              "kind": "shield-expire",
+              "name": "Scenario shield",
+              "value": 30,
+              "hp": 200,
+              "max": 200,
+              "shield": 0
+            },
+            {
+              "seq": 3,
+              "t": 1,
+              "kind": "incoming",
+              "name": "physical",
+              "damageKind": "physical",
+              "raw": 40,
+              "postResist": 40,
+              "damage": 40,
+              "loss": 40,
+              "stored": 0,
+              "boneUsed": false,
+              "armor": 0,
+              "mr": 0,
+              "shieldBefore": 0,
+              "hp": 160,
+              "max": 200,
+              "shield": 0
+            }
+          ],
+          "request": {
+            "id": "audit",
+            "time": 1,
+            "status": "executed",
+            "reason": null
+          }
+        },
+        "yi_or_strategy": {
+          "order": [
+            "incoming",
+            "damage"
+          ],
+          "hp": 160,
+          "absorbed": 0,
+          "trace": [
+            {
+              "time_ms": 0,
+              "kind": "periodic_damage_start",
+              "name": "audit",
+              "target": null,
+              "ticks": 1,
+              "interval": 1000,
+              "status": "scenario_model"
+            },
+            {
+              "time_ms": 0,
+              "kind": "windup_start",
+              "target": "dummy"
+            },
+            {
+              "time_ms": 1000,
+              "kind": "incoming",
+              "mitigated": 40,
+              "actual": 40,
+              "absorbed": 0,
+              "actual_by_type": {
+                "physical": 40,
+                "magic": 0,
+                "true": 0
+              },
+              "overkill": 0,
+              "prevented": 0,
+              "remaining_hp": 160,
+              "remaining_shield": 0,
+              "effective_armor": 0,
+              "effective_mr": 0,
+              "status": "scenario_model"
+            },
+            {
+              "time_ms": 1000,
+              "kind": "core_event",
+              "event": "auto_hit",
+              "payload": {
+                "target": "dummy",
+                "secondary": false,
+                "physical": 100,
+                "true": 0,
+                "on_hit_candidate": true
+              }
+            },
+            {
+              "time_ms": 1000,
+              "kind": "damage",
+              "target": "dummy",
+              "source": "AA",
+              "source_kind": "primary_auto",
+              "physical": 100,
+              "magic": 0,
+              "true": 0,
+              "mitigated": 100,
+              "actual": 100,
+              "absorbed": 0,
+              "actual_by_type": {
+                "physical": 100,
+                "magic": 0,
+                "true": 0
+              },
+              "overkill": 0,
+              "prevented": 0,
+              "remaining_hp": 9900,
+              "remaining_shield": 0,
+              "effective_armor": 0,
+              "effective_mr": 0,
+              "status": "scenario_model"
+            },
+            {
+              "time_ms": 1000,
+              "kind": "attack_cycle_ready"
+            }
+          ]
+        }
+      },
+      {
+        "id": "T04",
+        "status": "EXPECTED_DIFFERENCE",
+        "expected": {
+          "lab_order": [
+            "shield-expire",
+            "incoming",
+            "attack-dispatch"
+          ],
+          "yi_order": [
+            "damage",
+            "incoming"
+          ],
+          "lab_hp": 160,
+          "yi_hp": 160,
+          "yi_absorbed": 0
+        },
+        "lab": {
+          "order": [
+            "shield-expire",
+            "incoming",
+            "attack-dispatch"
+          ],
+          "hp": 160,
+          "ledger": [
+            {
+              "seq": 1,
+              "t": 0,
+              "kind": "shield",
+              "name": "Scenario shield",
+              "raw": 30,
+              "value": 30,
+              "type": "all",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 30
+            },
+            {
+              "seq": 2,
+              "t": 1,
+              "kind": "shield-expire",
+              "name": "Scenario shield",
+              "value": 30,
+              "hp": 200,
+              "max": 200,
+              "shield": 0
+            },
+            {
+              "seq": 3,
+              "t": 1,
+              "kind": "incoming",
+              "name": "physical",
+              "damageKind": "physical",
+              "raw": 40,
+              "postResist": 40,
+              "damage": 40,
+              "loss": 40,
+              "stored": 0,
+              "boneUsed": false,
+              "armor": 0,
+              "mr": 0,
+              "shieldBefore": 0,
+              "hp": 160,
+              "max": 200,
+              "shield": 0
+            }
+          ],
+          "request": {
+            "id": "audit",
+            "time": 1,
+            "status": "executed",
+            "reason": null
+          }
+        },
+        "yi_or_strategy": {
+          "order": [
+            "damage",
+            "incoming"
+          ],
+          "hp": 160,
+          "absorbed": 0,
+          "trace": [
+            {
+              "time_ms": 0,
+              "kind": "windup_start",
+              "target": "dummy"
+            },
+            {
+              "time_ms": 1000,
+              "kind": "core_event",
+              "event": "auto_hit",
+              "payload": {
+                "target": "dummy",
+                "secondary": false,
+                "physical": 100,
+                "true": 0,
+                "on_hit_candidate": true
+              }
+            },
+            {
+              "time_ms": 1000,
+              "kind": "damage",
+              "target": "dummy",
+              "source": "AA",
+              "source_kind": "primary_auto",
+              "physical": 100,
+              "magic": 0,
+              "true": 0,
+              "mitigated": 100,
+              "actual": 100,
+              "absorbed": 0,
+              "actual_by_type": {
+                "physical": 100,
+                "magic": 0,
+                "true": 0
+              },
+              "overkill": 0,
+              "prevented": 0,
+              "remaining_hp": 9900,
+              "remaining_shield": 0,
+              "effective_armor": 0,
+              "effective_mr": 0,
+              "status": "scenario_model"
+            },
+            {
+              "time_ms": 1000,
+              "kind": "attack_cycle_ready"
+            },
+            {
+              "time_ms": 1000,
+              "kind": "incoming",
+              "mitigated": 40,
+              "actual": 40,
+              "absorbed": 0,
+              "actual_by_type": {
+                "physical": 40,
+                "magic": 0,
+                "true": 0
+              },
+              "overkill": 0,
+              "prevented": 0,
+              "remaining_hp": 160,
+              "remaining_shield": 0,
+              "effective_armor": 0,
+              "effective_mr": 0,
+              "status": "scenario_model"
+            }
+          ]
+        }
+      },
+      {
+        "id": "E01",
+        "status": "PASS",
+        "expected": {
+          "outcome": "ACCEPT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "ACCEPT",
+          "claims": 280,
+          "synthetic": true,
+          "truth_certified": false
+        }
+      },
+      {
+        "id": "E02",
+        "status": "PASS",
+        "expected": {
+          "outcome": "REJECT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "REJECT",
+          "reason": "E3/E4 needs patch-specific review method and reviewer",
+          "truth_certified": false
+        }
+      },
+      {
+        "id": "E03",
+        "status": "PASS",
+        "expected": {
+          "outcome": "REJECT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "REJECT",
+          "reason": "E3/E4 needs patch-specific review method and reviewer",
+          "truth_certified": false
+        }
+      },
+      {
+        "id": "E04",
+        "status": "PASS",
+        "expected": {
+          "outcome": "REJECT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "REJECT",
+          "reason": "E4 needs sample, protocol and limitations",
+          "truth_certified": false
+        }
+      },
+      {
+        "id": "E05",
+        "status": "PASS",
+        "expected": {
+          "outcome": "REJECT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "REJECT",
+          "reason": "unrecognized claim property (no automatic rank weight)",
+          "truth_certified": false
+        }
+      },
+      {
+        "id": "E06",
+        "status": "PASS",
+        "expected": {
+          "outcome": "REJECT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "REJECT",
+          "reason": "activation requires reviewed patch-scoped mechanic and limits",
+          "truth_certified": false
+        }
+      },
+      {
+        "id": "E07",
+        "status": "DIAGNOSTIC",
+        "expected": {
+          "outcome": "ACCEPT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "ACCEPT",
+          "claims": 280,
+          "synthetic": true,
+          "truth_certified": false
+        }
+      },
+      {
+        "id": "E08",
+        "status": "PASS",
+        "expected": {
+          "outcome": "ACCEPT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "ACCEPT",
+          "claims": 279,
+          "synthetic": false,
+          "truth_certified": false
+        }
+      },
+      {
+        "id": "E09",
+        "status": "PASS",
+        "expected": {
+          "outcome": "REJECT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "REJECT",
+          "reason": "'champion'",
+          "truth_certified": false
+        }
+      }
+    ]
+  },
+  "difference_review_candidates": {
+    "method": "independent connector-side explicit mapping against existing R2; final runtime structurally equals R2; no claim values retained; compare authoritative detail artifact",
+    "rows": [
+      {
+        "id": "7.3g-nasus-aaa-q",
+        "field": "cooldown.by_rank",
+        "scope": [
+          "7.3g",
+          "global",
+          "aaa_aram"
+        ],
+        "review": "different mode; do not apply AAA ARAM to inherited ranked model"
+      },
+      {
+        "id": "7.3-caitlyn-as-4",
+        "field": "stats.attack_speed_growth",
+        "scope": [
+          "7.3",
+          "global",
+          "standard_balance"
+        ],
+        "review": "review patch-specific attack-speed definition, source and historical overrides"
+      },
+      {
+        "id": "7.3d-shyvana-regen-growth",
+        "field": "stats.health_regen_growth",
+        "scope": [
+          "7.3d",
+          "global",
+          "standard_balance"
+        ],
+        "review": "review patch progression, regeneration unit/time basis and source; no numeric replacement"
+      }
+    ]
+  },
+  "first_run": {
+    "id": 48024849357,
+    "conclusion": "success",
+    "superseded_by": 48025028533,
+    "reason": "refined absence/null and nested boolean comparisons, added complete stable champion knowledge paths and excluded mixed economy numeric comparison; first run not final evidence"
+  },
+  "full_matrix_artifact": "decoupling-metadata-only",
+  "main_unchanged": true
+}

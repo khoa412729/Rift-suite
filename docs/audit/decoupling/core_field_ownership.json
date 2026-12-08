@@ -1,0 +1,3163 @@
+{
+  "schema": 1,
+  "baseline": "6f613fe2d074fe2b5a9391d58fd5acefa55d5038",
+  "tested_commit": "2f3e6d6732a235f6fb0f4b3e43b16ebe424d4f8b",
+  "fields": [
+    {
+      "domain": "champion",
+      "field": "availability.announced_release_date",
+      "type_unit": [
+        "date",
+        "date_utc"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "champion",
+      "field": "availability.status",
+      "type_unit": [
+        "enum",
+        "state",
+        [
+          "announced",
+          "released",
+          "ranked_eligible",
+          "unavailable"
+        ]
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "champion",
+      "field": "stats.base_attack_damage",
+      "type_unit": [
+        "nonnegative",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "stats base/growth pair; exact unit",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 3,
+      "candidate_links": 3
+    },
+    {
+      "domain": "champion",
+      "field": "stats.base_attack_speed",
+      "type_unit": [
+        "nonnegative",
+        "attacks_per_second"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "combat.attackSpeed; exact unit",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 5,
+      "candidate_links": 5
+    },
+    {
+      "domain": "champion",
+      "field": "stats.base_health",
+      "type_unit": [
+        "nonnegative",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "stats base/growth pair; exact unit",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 1,
+      "candidate_links": 1
+    },
+    {
+      "domain": "champion",
+      "field": "stats.base_armor",
+      "type_unit": [
+        "nonnegative",
+        "armor"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "stats base/growth pair; exact unit",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 3,
+      "candidate_links": 3
+    },
+    {
+      "domain": "champion",
+      "field": "stats.base_magic_resistance",
+      "type_unit": [
+        "nonnegative",
+        "magic_resistance"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "stats base/growth pair; exact unit",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 2,
+      "candidate_links": 2
+    },
+    {
+      "domain": "champion",
+      "field": "stats.armor_growth",
+      "type_unit": [
+        "nonnegative",
+        "armor_per_level"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "stats base/growth pair; exact unit",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 3,
+      "candidate_links": 3
+    },
+    {
+      "domain": "champion",
+      "field": "balance.damage_taken_multiplier",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 15,
+      "candidate_links": 0
+    },
+    {
+      "domain": "champion",
+      "field": "balance.damage_dealt_multiplier",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 8,
+      "candidate_links": 0
+    },
+    {
+      "domain": "champion",
+      "field": "balance.attack_speed_ratio_multiplier",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "champion",
+      "field": "stats.attack_speed_ratio",
+      "type_unit": [
+        "nonnegative",
+        "attacks_per_second"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "combat.attackSpeed; exact unit",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 5,
+      "candidate_links": 5
+    },
+    {
+      "domain": "champion",
+      "field": "stats.base_bonus_attack_speed",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "combat.attackSpeed; exact unit",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 5,
+      "candidate_links": 5
+    },
+    {
+      "domain": "champion",
+      "field": "stats.attack_speed_growth",
+      "type_unit": [
+        "nonnegative",
+        "ratio_per_level"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "combat.attackSpeed; exact unit",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 10,
+      "candidate_links": 10
+    },
+    {
+      "domain": "champion",
+      "field": "stats.health_growth",
+      "type_unit": [
+        "nonnegative",
+        "health_per_level"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "stats base/growth pair; exact unit",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 4,
+      "candidate_links": 4
+    },
+    {
+      "domain": "champion",
+      "field": "balance.ability_cooldown_multiplier",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "champion",
+      "field": "stats.magic_resistance_growth",
+      "type_unit": [
+        "nonnegative",
+        "magic_resistance_per_level"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "stats base/growth pair; exact unit",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 1,
+      "candidate_links": 1
+    },
+    {
+      "domain": "champion",
+      "field": "stats.health_regen_growth",
+      "type_unit": [
+        "nonnegative",
+        "health_regen_per_level"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "stats base/growth pair; exact unit",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 1,
+      "candidate_links": 1
+    },
+    {
+      "domain": "champion",
+      "field": "stats.base_movement_speed",
+      "type_unit": [
+        "nonnegative",
+        "movement_speed"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "stats base/growth pair; exact unit",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 1,
+      "candidate_links": 1
+    },
+    {
+      "domain": "ability",
+      "field": "cooldown",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "abilities by champion and slot; shape and unit checks",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "cost",
+      "type_unit": [
+        "nonnegative",
+        "resource"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "range",
+      "type_unit": [
+        "nonnegative",
+        "game_units"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "duration",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.formula",
+      "type_unit": [
+        "formula",
+        "formula"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "effect.rule",
+      "type_unit": [
+        "rule",
+        "rule"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "cooldown.by_rank",
+      "type_unit": [
+        "rank_series",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "abilities by champion and slot; shape and unit checks",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 14,
+      "candidate_links": 14
+    },
+    {
+      "domain": "ability",
+      "field": "damage.base_by_rank",
+      "type_unit": [
+        "rank_series",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 13,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.bonus_attack_damage_by_rank",
+      "type_unit": [
+        "rank_series",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.armor_shred_ratio",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.minion_multiplier",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "healing.bonus_health_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 3,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "healing.attack_damage_by_rank",
+      "type_unit": [
+        "rank_series",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.attack_damage_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 7,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "shield.base_by_rank",
+      "type_unit": [
+        "rank_series",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.ad_ratio_by_rank",
+      "type_unit": [
+        "rank_series",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.percent_by_rank",
+      "type_unit": [
+        "rank_series",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "buff.bonus_ad_by_rank",
+      "type_unit": [
+        "rank_series",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "cooldown.reduction_per_attack",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "cost.by_rank",
+      "type_unit": [
+        "rank_series",
+        "resource"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "abilities by champion and slot; shape and unit checks",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.bonus_monster_minion_by_rank",
+      "type_unit": [
+        "rank_series",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.extra_crit_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.repeat_target_ratio",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "effect.target_cap",
+      "type_unit": [
+        "integer",
+        "targets"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.initial_base_by_rank",
+      "type_unit": [
+        "rank_series",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.initial_ap_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 3,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.secondary_base_by_rank",
+      "type_unit": [
+        "rank_series",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.secondary_ap_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 3,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.ap_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 9,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.bonus_ad_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 4,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.second_hit_ad_ratio_by_tier",
+      "type_unit": [
+        "rank_series",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.base_range",
+      "type_unit": [
+        "range_pair",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 3,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "buff.attack_speed_range",
+      "type_unit": [
+        "range_pair",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "healing.missing_health_by_rank",
+      "type_unit": [
+        "rank_series",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "crit.standard_multiplier",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 3,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "crit.chance_per_fury",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "crit.chance_per_fury_range",
+      "type_unit": [
+        "range_pair",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.missing_health_ratio_range",
+      "type_unit": [
+        "range_pair",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.target_max_health_by_rank",
+      "type_unit": [
+        "rank_series",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.bonus_ad_ratio_by_rank",
+      "type_unit": [
+        "rank_series",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.ap_ratio_by_rank",
+      "type_unit": [
+        "rank_series",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.lost_health_multiplier_by_rank",
+      "type_unit": [
+        "rank_series",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "shield.initial_base_by_rank",
+      "type_unit": [
+        "rank_series",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "shield.maximum_base_by_rank",
+      "type_unit": [
+        "rank_series",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "shield.initial_ap_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "shield.maximum_ap_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.passive_base_by_rank",
+      "type_unit": [
+        "rank_series",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.active_base_by_rank",
+      "type_unit": [
+        "rank_series",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "buff.ad_per_stack",
+      "type_unit": [
+        "nonnegative",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "shield.base_range",
+      "type_unit": [
+        "range_pair",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "buff.armor_ratio_by_rank",
+      "type_unit": [
+        "rank_series",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.armor_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "buff.attack_speed_by_rank",
+      "type_unit": [
+        "rank_series",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.monster_multiplier",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "shield.max_health_ratio",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.first_attack_base_by_rank",
+      "type_unit": [
+        "rank_series",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.first_attack_armor_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "buff.resistance_by_rank",
+      "type_unit": [
+        "rank_series",
+        "resistance"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.crit_bonus_ratio_range",
+      "type_unit": [
+        "range_pair",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.crit_multiplier_range",
+      "type_unit": [
+        "range_pair",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.crit_stats_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.crit_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "range.published",
+      "type_unit": [
+        "nonnegative",
+        "published_range_units"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.initial_ad_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ability",
+      "field": "damage.secondary_ad_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "price",
+      "type_unit": [
+        "integer",
+        "gold"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "items.gold/stats; explicit unit scaling",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 22,
+      "candidate_links": 16
+    },
+    {
+      "domain": "item",
+      "field": "stats.attack_damage",
+      "type_unit": [
+        "nonnegative",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "items.gold/stats; explicit unit scaling",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 10,
+      "candidate_links": 8
+    },
+    {
+      "domain": "item",
+      "field": "stats.attack_speed_bonus",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "items.gold/stats; explicit unit scaling",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 12,
+      "candidate_links": 5
+    },
+    {
+      "domain": "item",
+      "field": "effect.rule",
+      "type_unit": [
+        "rule",
+        "rule"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "recipe",
+      "type_unit": [
+        "ids",
+        "entity_ids"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "stats.ability_power",
+      "type_unit": [
+        "nonnegative",
+        "ability_power"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "items.gold/stats; explicit unit scaling",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 4,
+      "candidate_links": 1
+    },
+    {
+      "domain": "item",
+      "field": "effect.on_hit_healing",
+      "type_unit": [
+        "nonnegative",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.attack_speed_granted",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.duration",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 4,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.on_hit_magic_damage",
+      "type_unit": [
+        "nonnegative",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 5,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "stats.heal_shield_power",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.bolt_damage",
+      "type_unit": [
+        "nonnegative",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.bolt_movement_speed",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "stats.lifesteal",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "items.gold/stats; explicit unit scaling",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 3,
+      "candidate_links": 3
+    },
+    {
+      "domain": "item",
+      "field": "stats.tenacity",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "items.gold/stats; explicit unit scaling",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "stats.armor_penetration",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "stats.movement_speed_bonus",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.target_current_health_ratio_melee",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 4,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.target_current_health_ratio_ranged",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 4,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.on_hit_monster_cap",
+      "type_unit": [
+        "nonnegative",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.on_hit_minimum",
+      "type_unit": [
+        "nonnegative",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.trigger_hits",
+      "type_unit": [
+        "integer",
+        "hits"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.slow",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.cooldown",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 3,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.attack_speed_per_stack",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 3,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.max_stacks",
+      "type_unit": [
+        "integer",
+        "stacks"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 4,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.extra_on_hit_period",
+      "type_unit": [
+        "integer",
+        "hits"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.critical_multiplier",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.bolt_targets",
+      "type_unit": [
+        "integer",
+        "targets"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.bolt_damage_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.shield_melee_range",
+      "type_unit": [
+        "range_pair",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.shield_ranged_range",
+      "type_unit": [
+        "range_pair",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.penetration_per_stack",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.resistance_per_stack_range",
+      "type_unit": [
+        "range_pair",
+        "resistance"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.first_projectile_damage",
+      "type_unit": [
+        "formula",
+        "formula"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.secondary_projectile_damage",
+      "type_unit": [
+        "formula",
+        "formula"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.mana_refund_ratio",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.health_per_stack",
+      "type_unit": [
+        "nonnegative",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.mana_per_stack",
+      "type_unit": [
+        "nonnegative",
+        "resource"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.spellblade_ap_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "stats.health",
+      "type_unit": [
+        "nonnegative",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "items.gold/stats; explicit unit scaling",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 2,
+      "candidate_links": 2
+    },
+    {
+      "domain": "item",
+      "field": "effect.active_damage",
+      "type_unit": [
+        "formula",
+        "formula"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.gold_per_minute",
+      "type_unit": [
+        "nonnegative",
+        "gold_per_minute"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "stats.critical_chance",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "items.gold/stats; explicit unit scaling",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 1,
+      "candidate_links": 1
+    },
+    {
+      "domain": "item",
+      "field": "effect.trigger_health_threshold",
+      "type_unit": [
+        "nonnegative",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.energized_stacks_per_attack",
+      "type_unit": [
+        "integer",
+        "stacks"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.heal_shield_power_per_stack",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.normal_crit_multiplier",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "item",
+      "field": "effect.true_damage_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "effect.rule",
+      "type_unit": [
+        "rule",
+        "rule"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "cooldown",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "trigger.health_threshold",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "damage.base_range",
+      "type_unit": [
+        "range_pair",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "damage.bonus_ad_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "damage.ap_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "damage.max_health_ratio",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "stack.health_gain",
+      "type_unit": [
+        "nonnegative",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "shield.base_range",
+      "type_unit": [
+        "range_pair",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "shield.bonus_ad_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "shield.ap_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "effect.attack_speed_per_stack_melee",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 3,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "effect.attack_speed_per_stack_ranged",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 4,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "effect.max_stacks",
+      "type_unit": [
+        "integer",
+        "stacks"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 3,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "effect.stack_duration",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 3,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "damage.melee_range",
+      "type_unit": [
+        "range_pair",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "damage.ranged_range",
+      "type_unit": [
+        "range_pair",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "damage.bonus_as_scaling_melee",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "damage.bonus_as_scaling_ranged",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "stats.bonus_ad_per_stack_range",
+      "type_unit": [
+        "range_pair",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "stats.ap_per_stack_range",
+      "type_unit": [
+        "range_pair",
+        "ability_power"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "stats.ability_haste_per_stack",
+      "type_unit": [
+        "nonnegative",
+        "haste"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "stats.ability_haste_cap",
+      "type_unit": [
+        "nonnegative",
+        "haste"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "effect.trigger_hits",
+      "type_unit": [
+        "integer",
+        "hits"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "damage.melee_base",
+      "type_unit": [
+        "nonnegative",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "damage.ranged_base",
+      "type_unit": [
+        "nonnegative",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "damage.melee_max_health_ratio",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "damage.ranged_max_health_ratio",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "stats.bonus_ad_range",
+      "type_unit": [
+        "range_pair",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "stats.ap_range",
+      "type_unit": [
+        "range_pair",
+        "ability_power"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "availability.status",
+      "type_unit": [
+        "enum",
+        "state",
+        [
+          "removed",
+          "introduced"
+        ]
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "effect.full_stack_omnivamp_melee",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "rune",
+      "field": "effect.full_stack_omnivamp_ranged",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "cooldown",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 9,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "effect.rule",
+      "type_unit": [
+        "rule",
+        "rule"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "burn.bonus_armor_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "burn.bonus_magic_resistance_ratio",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "smite.initial_damage",
+      "type_unit": [
+        "integer",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "smite.first_upgrade_damage",
+      "type_unit": [
+        "integer",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "smite.second_upgrade_damage",
+      "type_unit": [
+        "integer",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "smite.first_upgrade_stacks",
+      "type_unit": [
+        "integer",
+        "stacks"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "smite.second_upgrade_stacks",
+      "type_unit": [
+        "integer",
+        "stacks"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "burn.base_damage_range",
+      "type_unit": [
+        "range_pair",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "shield.amount_range",
+      "type_unit": [
+        "range_pair",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "effect.duration",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "effect.damage_reduction",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "effect.slow",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "heal.amount_range",
+      "type_unit": [
+        "range_pair",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "damage.true_range",
+      "type_unit": [
+        "range_pair",
+        "damage"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "effect.healing_reduction",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "effect.channel_time",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "effect.initial_structure_only_time",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "effect.cc_immunity_duration",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "spell",
+      "field": "charges",
+      "type_unit": [
+        "integer",
+        "charges"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "effect.rule",
+      "type_unit": [
+        "rule",
+        "rule"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 4,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "damage.formula",
+      "type_unit": [
+        "formula",
+        "formula"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "attack_speed.growth_step_base",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "attack_speed.growth_step_per_level",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "turret.consecutive_hit_multiplier",
+      "type_unit": [
+        "hit_series",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "baron.melee_caster_reduction_vs_champions",
+      "type_unit": [
+        "range_pair",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "baron.cannon_siege_reduction_vs_champions",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "baron.melee_reduction_vs_minions",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "baron.other_reduction_vs_minions_excluding_super",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "baron.reduction_vs_turrets_excluding_super",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "minion.base_health",
+      "type_unit": [
+        "nonnegative",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "minion.champion_damage_multiplier",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "minion.structure_damage_multiplier",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "minion.ms_start",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "minion.ms_interval",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "minion.ms_gain",
+      "type_unit": [
+        "nonnegative",
+        "movement_speed"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "minion.ms_max_steps",
+      "type_unit": [
+        "integer",
+        "stacks"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "minion.xp_range",
+      "type_unit": [
+        "nonnegative",
+        "published_range_units"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "critical_strike.base_multiplier",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "mechanic",
+      "field": "attack_speed.cap",
+      "type_unit": [
+        "nonnegative",
+        "attacks_per_second"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "combat.asFormula.cap",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 1,
+      "candidate_links": 1
+    },
+    {
+      "domain": "objective",
+      "field": "spawn_time",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "objective",
+      "field": "respawn_time",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "objective",
+      "field": "reward.gold",
+      "type_unit": [
+        "integer",
+        "gold"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "objective",
+      "field": "stats.health_range",
+      "type_unit": [
+        "range_pair",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "objective",
+      "field": "stats.armor_range",
+      "type_unit": [
+        "range_pair",
+        "armor"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "objective",
+      "field": "stats.magic_resistance_range",
+      "type_unit": [
+        "range_pair",
+        "magic_resistance"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "objective",
+      "field": "stats.level_range",
+      "type_unit": [
+        "range_pair",
+        "levels"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "objective",
+      "field": "stats.base_health",
+      "type_unit": [
+        "nonnegative",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "objective",
+      "field": "stats.health_growth",
+      "type_unit": [
+        "nonnegative",
+        "health_per_level"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "map",
+      "field": "objective_ids",
+      "type_unit": [
+        "ids",
+        "entity_ids"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "map",
+      "field": "rule",
+      "type_unit": [
+        "rule",
+        "rule"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "map",
+      "field": "structure.health",
+      "type_unit": [
+        "nonnegative",
+        "health"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 4,
+      "candidate_links": 0
+    },
+    {
+      "domain": "map",
+      "field": "structure.plate_thresholds",
+      "type_unit": [
+        "descending_ratios",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "map",
+      "field": "structure.plate_gold",
+      "type_unit": [
+        "integer",
+        "gold"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 3,
+      "candidate_links": 0
+    },
+    {
+      "domain": "map",
+      "field": "structure.plate_resistance",
+      "type_unit": [
+        "nonnegative",
+        "resistance"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "map",
+      "field": "structure.plate_resistance_duration",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "map",
+      "field": "structure.melee_damage_multiplier",
+      "type_unit": [
+        "nonnegative",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "economy",
+      "field": "starting_gold",
+      "type_unit": [
+        "integer",
+        "gold"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "economy1043; mixed model review",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "economy",
+      "field": "passive_gold_rate",
+      "type_unit": [
+        "nonnegative",
+        "gold_per_second"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "economy1043; mixed model review",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "economy",
+      "field": "conservation.gold",
+      "type_unit": [
+        "integer",
+        "gold"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "economy1043; mixed model review",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "economy",
+      "field": "conservation.gold_when_behind",
+      "type_unit": [
+        "integer",
+        "gold"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "economy1043; mixed model review",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "economy",
+      "field": "conservation.stack_interval",
+      "type_unit": [
+        "nonnegative",
+        "seconds"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "economy1043; mixed model review",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "economy",
+      "field": "conservation.max_stacks",
+      "type_unit": [
+        "integer",
+        "stacks"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": "economy1043; mixed model review",
+      "status": "MAPPING_CANDIDATE",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "game_rule",
+      "field": "rule",
+      "type_unit": [
+        "rule",
+        "rule"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 2,
+      "candidate_links": 0
+    },
+    {
+      "domain": "game_rule",
+      "field": "team_size",
+      "type_unit": [
+        "integer",
+        "players"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "game_rule",
+      "field": "draft.bans_per_team",
+      "type_unit": [
+        "integer",
+        "bans"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "game_rule",
+      "field": "season.start_date",
+      "type_unit": [
+        "date",
+        "date_utc"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 1,
+      "candidate_links": 0
+    },
+    {
+      "domain": "patch",
+      "field": "release_date",
+      "type_unit": [
+        "date",
+        "date_utc"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "patch",
+      "field": "change.rule",
+      "type_unit": [
+        "rule",
+        "rule"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "patch",
+      "field": "publication_date",
+      "type_unit": [
+        "date",
+        "date_utc"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 8,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ranked_stat",
+      "field": "win_rate",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ranked_stat",
+      "field": "pick_rate",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ranked_stat",
+      "field": "ban_rate",
+      "type_unit": [
+        "probability",
+        "ratio"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ranked_stat",
+      "field": "sample_size",
+      "type_unit": [
+        "integer",
+        "matches"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 0,
+      "candidate_links": 0
+    },
+    {
+      "domain": "ranked_stat",
+      "field": "snapshot",
+      "type_unit": [
+        "ranked_snapshot",
+        "snapshot"
+      ],
+      "target_owner": "CORE_TARGET_DEFINITION_OR_REFERENCE",
+      "lab_mapping": null,
+      "status": "UNREVIEWED_OR_NON_SIMULATION",
+      "claim_count": 5,
+      "candidate_links": 0
+    }
+  ]
+}
