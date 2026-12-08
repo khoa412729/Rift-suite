@@ -29,9 +29,9 @@
   },
   "methodReference": {
     "repository": "khoa412729/Fundamentals",
-    "ref": "d6df5a72e18e0ea9f28df0a8d2f57c956424880a",
+    "ref": "a4ba4ab4d3b32758562ff751838a49f132e0be32",
     "path": "agent-harness/PROTOCOL.md",
-    "scope": "Adapt protocol only; do not install engine or reuse grants"
+    "scope": "Personal AI OS v3.2 host-operated protocol; current authorization only, existing runtime fixed ACC routes not repurposed"
   },
   "budget": {
     "maxTasks": 8,
@@ -54,7 +54,7 @@
     },
     {
       "id": "Q1",
-      "status": "READY",
+      "status": "DONE",
       "attempts": 1,
       "depends": [
         "Q0"
@@ -63,26 +63,31 @@
       "evidence": [
         "docs/audit/product-qualification/BASELINE_SMOKE.json (initial Quick scenario only; Q1 not complete)",
         "docs/audit/product-qualification/Q1_ANALYTICAL.json",
-        "Native extended UI harness prepared; result not yet observed; no native qualification claim."
+        "Native extended UI harness prepared; result not yet observed; no native qualification claim.",
+        "docs/audit/product-qualification/Q1_NATIVE.json"
       ]
     },
     {
       "id": "Q2",
-      "status": "PENDING",
-      "attempts": 0,
+      "status": "DONE",
+      "attempts": 1,
       "depends": [
         "Q1"
       ],
-      "gate": "Review outputs against predeclared context-specific qualitative rubric; inspect existing 12 specialist templates before proposing changes. Compare alternatives and counterexamples, label AI review not independent. Record at most three high-impact evidenced defects, or conclude no repair warranted."
+      "gate": "Review outputs against predeclared context-specific qualitative rubric; inspect existing 12 specialist templates before proposing changes. Compare alternatives and counterexamples, label AI review not independent. Record at most three high-impact evidenced defects, or conclude no repair warranted.",
+      "evidence": [
+        "docs/audit/product-qualification/Q2_REVIEW.md"
+      ]
     },
     {
       "id": "Q3",
-      "status": "PENDING",
-      "attempts": 0,
+      "status": "RUNNING",
+      "attempts": 1,
       "depends": [
         "Q2"
       ],
-      "gate": "Implement at most three supported reversible fixes or record justified no-change; preserve scores, pins, save91 and offline behavior. Separate approval-dependent semantic/scoring changes; no duplicate engine or generic cleanup."
+      "gate": "Implement at most three supported reversible fixes or record justified no-change; preserve scores, pins, save91 and offline behavior. Separate approval-dependent semantic/scoring changes; no duplicate engine or generic cleanup.",
+      "evidence": []
     },
     {
       "id": "Q4",
@@ -120,13 +125,13 @@
       "need": "Intended distribution scope, source rights and release authorization; unchanged compatibility and release gates"
     }
   ],
-  "next": "Q1: verify native extended run, including reload/resume, exact candidate and actual controls; then Q2–Q5. Use Q1_ANALYTICAL.json observations, not another LC08 attribution.",
+  "next": "Q3: implement single exact duplicate presentation repair; build/verify candidate and proceed Q4, no release.",
   "stop": "Continue ready work same turn; checkpoint not a stop. Stop only technical slice complete, true external blocker with no ready work, approval boundary, exhausted budget or unavoidable platform limit. Reconcile uncertain effects before retry; no background promise. User-initiated resume can be a short status request with execution intent; read this goal and current branch, verify parent/readback and actual evidence. Status-only questions do not authorize writes.",
   "rollback": "Revert scoped commits in reverse order on development branch; preserve history, old candidate, fixtures and all release gates. No force push.",
   "metrics": {
     "initialUserGoalTurns": 1,
-    "additionalContinuationTurns": 0,
-    "taskAttempts": 2,
+    "additionalContinuationTurns": 1,
+    "taskAttempts": 4,
     "notes": "Initial Q1 smoke preliminary; two harness invocations due to local browser fallback race, not two completed tasks or organic product failure. Extended analytical run: 4 scenarios, 106 actions, 38 assertions passed; first guided fixture corrected to own-slot-first, not a product failure. Native file blocked locally."
   }
 }
