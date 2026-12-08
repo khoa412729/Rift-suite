@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "readiness_checkpoint": "acc519757d5ab1d551b48d0202c72ae2a4dadb6f",
+  "intended_use": {
+    "status": "PROPOSED_FOR_OWNER_REVIEW",
+    "recommended": "Private personal offline prematch decision support; internal research and simulation only",
+    "audience": "owner only, proposed",
+    "runtime_network": false,
+    "monetization": "NOT_SPECIFIED",
+    "public_distribution": "NOT_REQUESTED_NOT_CLEARED",
+    "new_bulk_ingestion": false,
+    "raw_duplication": false,
+    "existing_authorized_internal_read_in_place": true,
+    "notes": "Proposed product scope, not a determination of third-party rights or owner approval. Existing R2 access authorization remains separate."
+  },
+  "O1": {
+    "status": "BLOCKED",
+    "owner_intended_use_confirmation": null,
+    "permission_evidence": [],
+    "field_approvals": [],
+    "licensed_asset_pack": null,
+    "required": [
+      "Confirm intended use, audience and monetization/distribution scope",
+      "Record source-specific access method and rights basis for each proposed raw, derived or embedded use",
+      "Supply supporting terms/permission, reviewer and review date; review upstream rights independently",
+      "Supply licensed asset pack or explicitly choose independently verified rights-compliant asset scope"
+    ],
+    "no_automatic_permission": true
+  },
+  "O2": {
+    "status": "BLOCKED",
+    "capture_records": [],
+    "independent_review_records": [],
+    "required": [
+      "Authorized original capture with patch/build, region, mode and conditions",
+      "Independent reviewer and distinct repetitions under existing protocols",
+      "Preserve unknowns and mismatches; no synthetic substitute"
+    ]
+  },
+  "O5": {
+    "status": "NOT_APPROVED",
+    "requires": [
+      "O1",
+      "O2",
+      "relevant native gates"
+    ],
+    "decisions": [
+      {
+        "id": "O5-A",
+        "subject": "Canonical factual authority",
+        "decision": null,
+        "approved_scope": null,
+        "reviewed_snapshot": null,
+        "evidence_refs": [],
+        "requires": [
+          "O1",
+          "O2",
+          "D1 relevant semantic extraction acceptance",
+          "field-specific reviewed authority"
+        ]
+      },
+      {
+        "id": "O5-B",
+        "subject": "Consumer runtime activation",
+        "decision": null,
+        "approved_scope": null,
+        "consumer": null,
+        "old_commit": null,
+        "new_commit": null,
+        "old_snapshot": null,
+        "new_snapshot": null,
+        "evidence_refs": [],
+        "requires": [
+          "O5-A as applicable",
+          "native consumer compatibility",
+          "reviewed combined candidate",
+          "governed rollback drill",
+          "existing gates"
+        ]
+      },
+      {
+        "id": "O5-C",
+        "subject": "Official release",
+        "decision": null,
+        "approved_scope": null,
+        "evidence_refs": [],
+        "requires": [
+          "O1",
+          "O2",
+          "O3 where applicable",
+          "relevant native strict gates",
+          "explicit release decision"
+        ]
+      }
+    ],
+    "owner_signature": null,
+    "decision_date": null
+  },
+  "rollback": {
+    "status": "NOT_RUN_GOVERNED_CUTOVER",
+    "technical_only": "D2 projection and D3 internal candidate have separate isolated rollback evidence",
+    "procedure": [
+      "Record exact approved previous consumer commit, artifact hash, snapshot pin and save schema",
+      "Reconstruct proposed candidate in isolated checkout; preserve old offline artifact",
+      "Run native gates and relevant combined projection/engine regression",
+      "Exercise rollback to exact previous approved artifact, pin and preserved saves",
+      "Verify identities, offline operation and absence of unintended changes; obtain independent review before activation"
+    ],
+    "approval": null
+  },
+  "invariants": {
+    "canonical_transfer": "NOT_COMPLETED",
+    "raw_distribution": "BLOCKED",
+    "activation_allowed": false,
+    "release": "BLOCKED",
+    "D5": "BLOCKED"
+  }
+}
