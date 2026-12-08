@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "status": "LC03_SCOPED_CLI_ACCEPTED",
+  "baseline": "61f4dca16caa202c73925f9608a6fe8a0a3ca0e1",
+  "testedCommit": "1d94b3bec9b2b508577cf366a5162a7b44d1d85e",
+  "workflowRun": 48070314540,
+  "job": 147491094258,
+  "workflowConclusion": "success",
+  "artifact": {
+    "id": 16172450655,
+    "name": "kira-projection-1d94b3bec9b2b508577cf366a5162a7b44d1d85e",
+    "digest": "sha256:f1b88dec2e0eb63b13a94a1111356de84a2922f38455a82c3e362603052da16f",
+    "expiredAtLookup": false
+  },
+  "environment": {
+    "node": "v24.22.3",
+    "python": "3.14.4"
+  },
+  "evidenceSource": "Direct GitHub Actions job logs and artifact metadata. Artifact ZIP not downloaded. Retain earlier LC03_EXECUTION_EVIDENCE.json as the historical static-only record.",
+  "report": {
+    "commit": "1d94b3bec9b2b508577cf366a5162a7b44d1d85e",
+    "scope": "actual CLI; mutations in temporary local copies only",
+    "controls": [
+      {
+        "name": "clean isolated checkout from different cwd",
+        "exit": 0,
+        "status": "PASS",
+        "diagnostic": ""
+      },
+      {
+        "name": "protected source mutation rejected",
+        "exit": 1,
+        "status": "PASS",
+        "diagnostic": "existing protected foundation gate failed: Protected file changed: v1c/src/core_engine.js: 59f4391f70b4c1ba2ca7fa56cc9889100dc20fa55f3948a245d1936040bdec53"
+      },
+      {
+        "name": "protected JSON mutation rejected",
+        "exit": 1,
+        "status": "PASS",
+        "diagnostic": "existing protected foundation gate failed: Protected file changed: data/Rift_Strategic_Knowledge_7_3g_v11_0_6.json: 549d17f6fbcee6e98fe1f46044b48ac5375f2ead6fc2298ea0669c79efae2c52"
+      },
+      {
+        "name": "duplicate declaration rejected",
+        "exit": 1,
+        "status": "PASS",
+        "diagnostic": "expected exactly one declaration of KN115"
+      },
+      {
+        "name": "missing nonprotected input rejected",
+        "exit": 1,
+        "status": "PASS",
+        "diagnostic": "ENOENT: no such file or directory, lstat '/tmp/kira-isolated-mz1l0k6_/strategy/v1c/src/app_knowledge_legacy.js'"
+      },
+      {
+        "name": "symlinked input rejected",
+        "exit": 1,
+        "status": "PASS",
+        "diagnostic": "symlinked input: strategy/v1c/src/app_knowledge_legacy.js"
+      },
+      {
+        "name": "restored scratch copy exact result",
+        "exit": 0,
+        "status": "PASS",
+        "diagnostic": ""
+      }
+    ],
+    "checkoutUnchanged": true,
+    "protectedFiles": 7,
+    "projectionRecords": [
+      {
+        "name": "FOUNDATION",
+        "status": "PASS",
+        "literalCharacters": 78210
+      },
+      {
+        "name": "KN115",
+        "status": "PASS",
+        "literalCharacters": 18940
+      },
+      {
+        "name": "EVIDENCE113",
+        "status": "PASS",
+        "literalCharacters": 22148
+      }
+    ],
+    "parserControls": [
+      {
+        "name": "exact reconstruction and escaped braces",
+        "status": "PASS"
+      },
+      {
+        "name": "formatted dataset is equivalent",
+        "status": "PASS"
+      },
+      {
+        "name": "changed dataset value",
+        "status": "PASS"
+      },
+      {
+        "name": "changed source value",
+        "status": "PASS"
+      },
+      {
+        "name": "changed key order",
+        "status": "PASS"
+      },
+      {
+        "name": "noncompact literal",
+        "status": "PASS"
+      },
+      {
+        "name": "missing dataset",
+        "status": "PASS"
+      },
+      {
+        "name": "missing source",
+        "status": "PASS"
+      },
+      {
+        "name": "missing declaration",
+        "status": "PASS"
+      },
+      {
+        "name": "duplicate declaration",
+        "status": "PASS"
+      },
+      {
+        "name": "duplicate dataset key",
+        "status": "PASS"
+      },
+      {
+        "name": "escaped duplicate nested key",
+        "status": "PASS"
+      },
+      {
+        "name": "duplicate literal key",
+        "status": "PASS"
+      },
+      {
+        "name": "malformed JSON",
+        "status": "PASS"
+      },
+      {
+        "name": "non-object root",
+        "status": "PASS"
+      },
+      {
+        "name": "trailing input",
+        "status": "PASS"
+      },
+      {
+        "name": "missing terminator",
+        "status": "PASS"
+      },
+      {
+        "name": "nonfinite number",
+        "status": "PASS"
+      },
+      {
+        "name": "ambiguous comment declaration",
+        "status": "PASS"
+      }
+    ]
+  },
+  "acceptance": {
+    "protectedHashGate": "7/7 PASS",
+    "exactProjection": "3/3 PASS",
+    "parserControls": "19/19 PASS",
+    "integrationControls": "7/7 PASS",
+    "baselineProductDiff": "empty for strategy, core, laboratory, yi-lab, migration and existing suite strategy workflow",
+    "scratchRestore": "exact SHA-256 restoration; checkout unchanged",
+    "runtime": "unchanged",
+    "main": "not merged",
+    "release": "not authorized"
+  },
+  "limitations": [
+    "No fresh browser, product or game-client QA; no empirical inference.",
+    "Checker is scoped to three fixed JSON declarations; not general JavaScript parsing or arbitrary future data.",
+    "Branch-only workflow with read-only repository permissions. No automatic sync or deletion.",
+    "LC04 current report generation and consumer reconciliation remain pending."
+  ],
+  "next": "LC04: run existing report generation into isolated scratch output; reconcile candidate identity, baseline levels and scoped review coverage without overwriting tracked historical reports."
+}
