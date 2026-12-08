@@ -5,8 +5,8 @@
   "mode": "ranked",
   "status": "inherited_baseline",
   "source": {
-    "repository": "khoa412729/Rift-Laboratory",
-    "path": "core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+    "repository": "khoa412729/Rift-suite",
+    "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
     "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee"
   },
   "growth": [

@@ -4,7 +4,7 @@ Wild Rift Ranked 7.3g inherited baseline. Separate repository; no changes to Rif
 
 Run with Python 3.11+: `python -m unittest discover -s tests -v`, `python -m yilab summary`, or `python -m yilab export --out interactions.jsonl`. No external dependencies. APIs: `from yilab.mechanics import YiState`, `from yilab.combat import Combat, Target, Policy, Proc, Damage, Modifiers`. Every generated interaction is a research candidate, not proof of interaction or legal loadout.
 
-See quality/debt.json for tracked defects and external evidence blockers. See docs/ROADMAP.md, docs/M1_CORE.md, docs/M1_COMBAT.md, docs/M1_DEFENSE.md and AGENTS.md. Source blobs are recorded in data/catalog.json. Current catalog is inherited, not a claim of full live-patch coverage.
+See quality/debt.json for tracked defects and external evidence blockers. See docs/ROADMAP.md, docs/M1_CORE.md, docs/M1_COMBAT.md, docs/M1_DEFENSE.md and AGENTS.md. Source blobs are recorded in data/catalog.json. The canonical upstream reference is [Rift-suite](https://github.com/khoa412729/Rift-suite), with inherited Laboratory blobs under `laboratory/core/`. Original blob IDs and 7.3g scope are unchanged; the old Rift-Laboratory repository is historical provenance only. Current catalog is inherited, not a claim of full live-patch coverage.
 
 Strict gate: `python -m yilab.quality` (BLOCKED=2); candidate reporting: `python -m yilab.quality --allow-blocked`. Evidence registry: quality/evidence.json. `Policy(documented_yi=True)` opts into documented E reset, differentiated R takedown cooldown reduction, and W guard/late mitigation; legacy scenario defaults remain for compatibility. No client verification.
 

@@ -5,13 +5,13 @@
   "scope": "inherited ranked baseline; not verified live roster or effects",
   "sources": [
     {
-      "repository": "khoa412729/Rift-Laboratory",
-      "path": "core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+      "repository": "khoa412729/Rift-suite",
+      "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
       "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee"
     },
     {
-      "repository": "khoa412729/Rift-Laboratory",
-      "path": "core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+      "repository": "khoa412729/Rift-suite",
+      "path": "laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json",
       "blob": "d598bc6e42be09d8cea9180dc71e65e4395b72d9"
     }
   ],

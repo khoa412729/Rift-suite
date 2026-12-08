@@ -1,6 +1,6 @@
 # M1 — partial Yi core event model
 
-Status: implemented partial model, not client-verified. Source: data/catalog.json, inherited Rift-Laboratory champion knowledge blob d598bc6e42be09d8cea9180dc71e65e4395b72d9. Formula patches include legacy, 7.0 and 7.0c; not independently reconciled to 7.3g.
+Status: implemented partial model, not client-verified. Source: data/catalog.json, inherited Rift-suite/laboratory champion knowledge blob d598bc6e42be09d8cea9180dc71e65e4395b72d9. Formula patches include legacy, 7.0 and 7.0c; not independently reconciled to 7.3g.
 
 | Mechanic | Implemented | Unresolved |
 |---|---|---|
