@@ -1,0 +1,122 @@
+name: KIRA scoped projection audit
+on:
+  push:
+    branches: [audit/prematch-kira-consolidation]
+    paths:
+      - '.github/workflows/kira-projection-audit.yml'
+      - 'docs/audit/kira/check_projection.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  projection:
+    if: github.ref == 'refs/heads/audit/prematch-kira-consolidation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check scoped baseline and run actual CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code 61f4dca16caa202c73925f9608a6fe8a0a3ca0e1 HEAD -- strategy core laboratory yi-lab migration .github/workflows/suite-strategy.yml
+          node --version
+          python3 --version
+          node docs/audit/kira/check_projection.cjs --self-test > "$RUNNER_TEMP/kira-self-test.json"
+          node docs/audit/kira/check_projection.cjs > "$RUNNER_TEMP/kira-cli.json"
+          cat "$RUNNER_TEMP/kira-cli.json"
+      - name: Isolated CLI negative controls and restoration
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil, subprocess, tempfile
+          root = pathlib.Path.cwd()
+          temp = pathlib.Path(os.environ['RUNNER_TEMP'])
+          checker = pathlib.Path('docs/audit/kira/check_projection.cjs')
+          protected = [
+              'strategy/v1c/src/core_data.js',
+              'strategy/v1c/src/core_engine.js',
+              'strategy/Rift_Strategist_v1b_DQ.html',
+              'strategy/baseline/Rift_Strat_Data_Pack_7_3g_v11_0_1.json',
+              'strategy/data/Rift_Strat_Data_Pack_7_3g_v11_0_6.json',
+              'strategy/data/Rift_Strategic_Evidence_7_3g_v11_0_4.json',
+              'strategy/data/Rift_Strategic_Knowledge_7_3g_v11_0_6.json',
+          ]
+          files = [str(checker), 'strategy/scripts/verify_foundation.py', *protected,
+                   'strategy/v1c/src/app_knowledge_legacy.js', 'strategy/v1c/src/app_decision.js']
+          def sha(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+          original = {p: sha(root/p) for p in files}
+          report = {'commit': os.environ['GITHUB_SHA'], 'scope': 'actual CLI; mutations in temporary local copies only',
+                    'controls': []}
+          def check(ok, message):
+              if not ok:
+                  raise RuntimeError(message)
+          full = json.loads((temp/'kira-cli.json').read_text())
+          self_test = json.loads((temp/'kira-self-test.json').read_text())
+          check(full['protectedGate'] == 'Protected hashes verified: 7', 'foundation gate count')
+          check(len(full['records']) == 3 and all(x['status']=='PASS' for x in full['records']), 'projection count')
+          check(len(self_test['tests']) == 19 and all(x['status']=='PASS' for x in self_test['tests']), 'self-test count')
+          with tempfile.TemporaryDirectory(prefix='kira-isolated-') as tmp:
+              work = pathlib.Path(tmp).resolve()
+              for p in files:
+                  dest=work/p
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copyfile(root/p, dest)
+              def invoke(name, expected, diagnostic=None):
+                  result = subprocess.run(['node', str(work/checker)], cwd=temp, capture_output=True, text=True)
+                  check(result.returncode == expected, f'{name}: unexpected exit {result.returncode}: {result.stderr}')
+                  if diagnostic:
+                      check(diagnostic in result.stderr, f'{name}: missing diagnostic: {result.stderr}')
+                  else:
+                      got=json.loads(result.stdout)
+                      check(got==full, f'{name}: full result mismatch')
+                  report['controls'].append({'name':name,'exit':result.returncode,'status':'PASS','diagnostic':result.stderr.strip()})
+              invoke('clean isolated checkout from different cwd', 0)
+              target=work/protected[1]
+              pristine=target.read_bytes()
+              target.write_bytes(pristine+b'\n// scratch mutation\n')
+              invoke('protected source mutation rejected', 1, 'existing protected foundation gate failed')
+              target.write_bytes(pristine)
+              target=work/protected[-1]
+              pristine=target.read_bytes()
+              target.write_bytes(pristine+b'\n')
+              invoke('protected JSON mutation rejected', 1, 'existing protected foundation gate failed')
+              target.write_bytes(pristine)
+              target=work/'strategy/v1c/src/app_knowledge_legacy.js'
+              pristine=target.read_bytes()
+              target.write_bytes(pristine+b'\nconst KN115 = {};\n')
+              invoke('duplicate declaration rejected', 1, 'expected exactly one declaration of KN115')
+              target.write_bytes(pristine)
+              target.unlink()
+              invoke('missing nonprotected input rejected', 1, 'ENOENT')
+              target.write_bytes(pristine)
+              target.unlink()
+              target.symlink_to(root/'strategy/v1c/src/app_knowledge_legacy.js')
+              invoke('symlinked input rejected', 1, 'symlinked input')
+              target.unlink()
+              target.write_bytes(pristine)
+              invoke('restored scratch copy exact result', 0)
+              check(all(sha(work/p)==original[p] for p in files), 'scratch restore hashes')
+          check(all(sha(root/p)==original[p] for p in files), 'checkout hashes changed')
+          report['checkoutUnchanged']=True
+          report['protectedFiles']=7
+          report['projectionRecords']=full['records']
+          report['parserControls']=self_test['tests']
+          (temp/'kira-cli-integration.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          PY
+          git diff --exit-code
+      - name: Retain audit results
+        uses: actions/upload-artifact@v4
+        with:
+          name: kira-projection-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/kira-self-test.json
+            ${{ runner.temp }}/kira-cli.json
+            ${{ runner.temp }}/kira-cli-integration.json
+          if-no-files-found: error
+          retention-days: 14
