@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "run_id": 48038548334,
+  "source": "actual GitHub Actions job logs",
+  "jobs": [
+    {
+      "id": 147381519424,
+      "name": "projection",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "summary": {
+    "schema": 1,
+    "tested_commit": "0151f123ea9f234e97e45c2731b37afa5586381c",
+    "rehearsal_base": "6f613fe2d074fe2b5a9391d58fd5acefa55d5038",
+    "d1_checkpoint": "ab5b21ec4387f8a848db3629a80a67e64c406b88",
+    "original_engine_blob": "79c21100d444c2a2a3d5e26e5dec128f65abfd33",
+    "protected_blobs": 622,
+    "protected_d1_blobs": 644,
+    "phases": [
+      {
+        "phase": "baseline",
+        "status": "PASS",
+        "sha256": {
+          "Rift_Laboratory_v1_1_preview.html": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+          "qa/v11/legacy_compat.html": "8fe4b0ff420420880f2c697de47f11a019b381ebc4fdba5333e6f987611197b9"
+        },
+        "identity": {
+          "core": "R2",
+          "patch": "7.3g",
+          "coreSHA256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1",
+          "engineSHA256": "95a9abddb2e5d2c54e3fa8462b7c306b4c1663c3f2e2ea566489aa7294914f56",
+          "modelSHA256": "a1add82215640ac0c2f4d1110e1ea770377cb00a04c88ea0622a60bbb15ba3c1"
+        },
+        "nimbus": {
+          "positions": [
+            [
+              "Sorcery",
+              3
+            ]
+          ],
+          "provisional": {
+            "tree": "Sorcery",
+            "row": 3,
+            "status": "USER_REPORTED",
+            "patch": null,
+            "region": null
+          }
+        },
+        "pins_verified": 6,
+        "reproducible": true
+      },
+      {
+        "phase": "projection_parity",
+        "status": "PASS",
+        "sha256": {
+          "Rift_Laboratory_v1_1_preview.html": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+          "qa/v11/legacy_compat.html": "8fe4b0ff420420880f2c697de47f11a019b381ebc4fdba5333e6f987611197b9"
+        },
+        "identity": {
+          "core": "R2",
+          "patch": "7.3g",
+          "coreSHA256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1",
+          "engineSHA256": "95a9abddb2e5d2c54e3fa8462b7c306b4c1663c3f2e2ea566489aa7294914f56",
+          "modelSHA256": "a1add82215640ac0c2f4d1110e1ea770377cb00a04c88ea0622a60bbb15ba3c1"
+        },
+        "nimbus": {
+          "positions": [
+            [
+              "Sorcery",
+              3
+            ]
+          ],
+          "provisional": {
+            "tree": "Sorcery",
+            "row": 3,
+            "status": "USER_REPORTED",
+            "patch": null,
+            "region": null
+          }
+        },
+        "byte_equal": true,
+        "reproducible": true,
+        "projection_assertions": 10,
+        "architecture_input": "reconstructed source mirror"
+      },
+      {
+        "phase": "candidate_regression",
+        "status": "PASS",
+        "release_status": "BLOCKED",
+        "runtime_sha256": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+        "suites": {
+          "build": "PASS",
+          "completion": "PASS",
+          "consolidation": "PASS",
+          "finalization": "PASS",
+          "focused": "PASS",
+          "inherited": "PASS",
+          "manual_stress": "PASS",
+          "package": "PASS"
+        },
+        "policy_test": "PASS",
+        "blocking_debt": [
+          "TD-10",
+          "TD-14",
+          "TD-15",
+          "TD-25"
+        ],
+        "external_blockers": [
+          "EXT-ASSETS",
+          "EXT-RUNES",
+          "EXT-NATIVE",
+          "EXT-CLIENT"
+        ]
+      },
+      {
+        "phase": "rollback",
+        "status": "PASS",
+        "sha256": {
+          "Rift_Laboratory_v1_1_preview.html": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+          "qa/v11/legacy_compat.html": "8fe4b0ff420420880f2c697de47f11a019b381ebc4fdba5333e6f987611197b9"
+        },
+        "identity": {
+          "core": "R2",
+          "patch": "7.3g",
+          "coreSHA256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1",
+          "engineSHA256": "95a9abddb2e5d2c54e3fa8462b7c306b4c1663c3f2e2ea566489aa7294914f56",
+          "modelSHA256": "a1add82215640ac0c2f4d1110e1ea770377cb00a04c88ea0622a60bbb15ba3c1"
+        },
+        "byte_equal": true,
+        "reproducible": true,
+        "restored_source": true,
+        "pins_verified": 6
+      }
+    ],
+    "worktree_removed": true,
+    "runner_local_pilot_files_removed": true,
+    "source_reconstruction": "EXACT_R06_CONTRACT",
+    "semantic_extraction": "NOT_ACCEPTED",
+    "canonical_transfer": "NOT_COMPLETED",
+    "source_rights": "BLOCKED",
+    "activation_allowed": false,
+    "release": "BLOCKED",
+    "d2_disposition": "BYTE_IDENTICAL_REHEARSAL_ACCEPTED_ONLY"
+  },
+  "projection": {
+    "schema": 1,
+    "base_commit": "6f613fe2d074fe2b5a9391d58fd5acefa55d5038",
+    "source_sha256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1",
+    "original_engine_blob": "79c21100d444c2a2a3d5e26e5dec128f65abfd33",
+    "template_sha256": "02f5297c3c55e245bbfc92bc67702975c488a438d0c374e2f4c9f436db4a7bf1",
+    "overlay_sha256": "b38f719abcb08fa278b221aba4528580e7ed0e2bdd8ea7ec6fd33e19e598adf3",
+    "raw_engine_bytes": 225154,
+    "template_bytes": 32595,
+    "literal_utf16_units": 189773,
+    "delta_bytes": 29735,
+    "overlay_bytes": 30258,
+    "sections": {
+      "sources": {
+        "embedded": 54,
+        "pinned": 215,
+        "changed_shared": 0,
+        "pinned_only": 161
+      },
+      "stats": {
+        "embedded": 144,
+        "pinned": 144,
+        "changed_shared": 4,
+        "pinned_only": 0
+      },
+      "abilities": {
+        "embedded": 144,
+        "pinned": 144,
+        "changed_shared": 2,
+        "pinned_only": 0
+      },
+      "items": {
+        "embedded": 147,
+        "pinned": 175,
+        "changed_shared": 88,
+        "pinned_only": 28
+      },
+      "runes": {
+        "embedded": 52,
+        "pinned": 52,
+        "changed_shared": 0,
+        "pinned_only": 0
+      },
+      "combat": {
+        "embedded": 10,
+        "pinned": 10,
+        "changed_shared": 5,
+        "pinned_only": 0
+      }
+    },
+    "exact_reconstruction": true,
+    "authority": "consumer-local legacy compatibility only"
+  },
+  "limitations": [
+    "D2 accepted only as byte-identical build-time rehearsal in disposable worktree. No production integration, no source clearance, no semantic extraction or removal of legacy authoring.",
+    "Overlay hash differs from Round 06 because source_commit metadata is current baseline; template, delta byte count, original engine blob and output identities match. No claim of delta-byte equality based on size alone.",
+    "Native candidate gate is BLOCKED; no gameplay or client validation, physical device verification or actual cutover rollback."
+  ],
+  "activation_allowed": false,
+  "release": "BLOCKED"
+}
