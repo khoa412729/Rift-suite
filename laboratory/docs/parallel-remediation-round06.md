@@ -1,5 +1,7 @@
 # Remediation round 06 — stat and event consolidation
-Baseline `1c0386df62299c146e742d791d374d76790e782f`, [CI 46442659810](https://github.com/khoa412729/Rift-Laboratory/actions/runs/46442659810) SUCCESS; downloaded candidate 15390935914 and verified CRC, exact membership, all 188 manifest file hashes and byte counts. Strict release remains BLOCKED.
+
+> Historical evidence is preserved in Rift Suite. Original run IDs and source commits retain their provenance. See the [legacy evidence index](https://github.com/khoa412729/Rift-suite/blob/main/migration/LEGACY_EVIDENCE_INDEX.md) for artifact lookup and [Suite Actions](https://github.com/khoa412729/Rift-suite/actions) for current CI.
+Baseline `1c0386df62299c146e742d791d374d76790e782f`, [CI 46442659810](https://github.com/khoa412729/Rift-suite/tree/archive/migration-evidence-20261208T025044Z/laboratory/workflow-runs/46442659810) SUCCESS; downloaded candidate 15390935914 and verified CRC, exact membership, all 188 manifest file hashes and byte counts. Strict release remains BLOCKED.
 
 | Workstream | Outcome | Remaining |
 |---|---|---|

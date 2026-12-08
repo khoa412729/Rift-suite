@@ -1,4 +1,6 @@
-# Git migration and release workflow
+# Git migration and release workflow (historical)
+
+> Superseded by the verified Rift Suite consolidation. Do not run the original bootstrap or push commands below. Current development uses [Rift Suite](https://github.com/khoa412729/Rift-suite), module `laboratory/`, and root Suite CI. Original commands are retained solely as historical evidence. See [current cutover](../../../migration/OPERATIONAL_CUTOVER.md).
 
 The initial commit is the byte-for-byte Finalization Candidate bundle. The next commit adds migration metadata and CI, without moving files or changing source/test behavior. Every original manifest-listed file is unchanged. Original MANIFEST.json remains checkpoint evidence; a successful candidate pipeline regenerates its package manifest including new files. The archived QA evidence is not a substitute for a fresh CI run.
 

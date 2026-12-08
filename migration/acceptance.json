@@ -1,5 +1,5 @@
 {
-  "status": "MIGRATION_AND_MODULE_CI_VERIFIED_DECOMMISSION_REVIEW_REQUIRED",
+  "status": "MIGRATION_VERIFIED_TARGETED_DEPENDENCY_CLEANUP_DECOMMISSION_REVIEW_REQUIRED",
   "source_deletion_authorized": false,
   "active_tree_sha": {
     "core": "d6f3cd583b4322f85c5599fda2d5e0d314fafbf1",
@@ -89,7 +89,14 @@
       "core/integration/snapshot_contract.json"
     ],
     "limitation": "GitHub code search returned zero even for known matches; exhaustive text scan of all active and external branches was not completed. No external dependencies ruled out by zero search results.",
-    "routing_policy": "../AGENTS.md"
+    "routing_policy": "../AGENTS.md",
+    "cleanup": {
+      "status": "TARGETED_CLEANUP_APPLIED_EXHAUSTIVE_CLEARANCE_NOT_ESTABLISHED",
+      "laboratory_documentation_files": 15,
+      "archive_index": "migration/LEGACY_EVIDENCE_INDEX.md",
+      "migration_workflow": "retired from active workflows; historical copy retained in migration/retired-workflows/migrate-rift.yml",
+      "scope": "Documentation and retired migration workflow only. Original module tree hashes remain historical acceptance pins; Laboratory documentation now differs deliberately. New Laboratory CI must verify candidate packaging. No runtime, pins, source governance or release gate changed."
+    }
   },
   "settings_audit": {
     "status": "PARTIAL_OWNER_REVIEW_REQUIRED",

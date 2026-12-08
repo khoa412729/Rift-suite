@@ -1,5 +1,7 @@
 # Targeted remediation 09 — Twitch event provenance and independent testing
-Baseline: Round 08 handoff `6ada55ed3de008a71ceac082ddb451326eaf4edf`, [CI 46449145562](https://github.com/khoa412729/Rift-Laboratory/actions/runs/46449145562) SUCCESS.
+
+> Historical evidence is preserved in Rift Suite. Original run IDs and source commits retain their provenance. See the [legacy evidence index](https://github.com/khoa412729/Rift-suite/blob/main/migration/LEGACY_EVIDENCE_INDEX.md) for artifact lookup and [Suite Actions](https://github.com/khoa412729/Rift-suite/actions) for current CI.
+Baseline: Round 08 handoff `6ada55ed3de008a71ceac082ddb451326eaf4edf`, [CI 46449145562](https://github.com/khoa412729/Rift-suite/tree/archive/migration-evidence-20261208T025044Z/laboratory/workflow-runs/46449145562) SUCCESS.
 
 ## Resolved scoped gap
 TD-15: Twitch W-pool now records the actual cast application, three pool tick dispatches, and poison applications linked to their originating pool tick or real auto. Deadly Venom ticks reference the current recorded application; expiry closes the effect and a later application starts a new lifecycle. Trace-only handles are not serialized in champion model state. Causality version 10. No change to modeled damage, durations or stack rules; this is not client calibration or exhaustive individual-stack provenance.

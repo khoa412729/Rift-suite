@@ -1,5 +1,7 @@
 # Remediation round 04 — four workstreams
-Baseline `38da597a4bb344ed26a6e5c926ee5bcd837533bc`, [CI 46434373169](https://github.com/khoa412729/Rift-Laboratory/actions/runs/46434373169) SUCCESS; downloaded candidate 15386472890, verified CRC and all 186 manifest SHA-256 values. Release gate BLOCKED.
+
+> Historical evidence is preserved in Rift Suite. Original run IDs and source commits retain their provenance. See the [legacy evidence index](https://github.com/khoa412729/Rift-suite/blob/main/migration/LEGACY_EVIDENCE_INDEX.md) for artifact lookup and [Suite Actions](https://github.com/khoa412729/Rift-suite/actions) for current CI.
+Baseline `38da597a4bb344ed26a6e5c926ee5bcd837533bc`, [CI 46434373169](https://github.com/khoa412729/Rift-suite/tree/archive/migration-evidence-20261208T025044Z/laboratory/workflow-runs/46434373169) SUCCESS; downloaded candidate 15386472890, verified CRC and all 186 manifest SHA-256 values. Release gate BLOCKED.
 
 | Workstream | Outcome | Remaining |
 |---|---|---|

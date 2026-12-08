@@ -1,6 +1,8 @@
 # Parallel remediation — round 01
 
-Baseline: `daa91b1dd8a6b4bd2c50016a74883a387cf39ba2` / [CI 46427777639](https://github.com/khoa412729/Rift-Laboratory/actions/runs/46427777639) SUCCESS. All eight workstreams remain open; this round advances their evidence rather than waiving criteria. Core R2, Ranked 7.3g, coverage, requirement caps and pins unchanged.
+> Historical CI and artifact references resolve to the preserved Rift Suite evidence archive; run IDs and original source commits retain their original provenance. For current CI use [Suite Actions](https://github.com/khoa412729/Rift-suite/actions). To locate any recorded artifact or run ID, see the [archive index](https://github.com/khoa412729/Rift-suite/blob/main/migration/LEGACY_EVIDENCE_INDEX.md).
+
+Baseline: `daa91b1dd8a6b4bd2c50016a74883a387cf39ba2` / [CI 46427777639](https://github.com/khoa412729/Rift-suite/tree/archive/migration-evidence-20261208T025044Z/laboratory/workflow-runs/46427777639) SUCCESS. All eight workstreams remain open; this round advances their evidence rather than waiving criteria. Core R2, Ranked 7.3g, coverage, requirement caps and pins unchanged.
 
 | Workstream | Round 01 outcome | Remaining |
 |---|---|---|

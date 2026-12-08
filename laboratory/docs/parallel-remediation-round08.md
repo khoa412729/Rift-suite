@@ -1,10 +1,12 @@
 # Round 08 — final acceptance decision
 
+> Historical CI and artifact references resolve to the preserved Rift Suite evidence archive; run IDs and original source commits retain their original provenance. For current CI use [Suite Actions](https://github.com/khoa412729/Rift-suite/actions). To locate any recorded artifact or run ID, see the [archive index](https://github.com/khoa412729/Rift-suite/blob/main/migration/LEGACY_EVIDENCE_INDEX.md).
+
 **Internal candidate handoff: ACCEPTED. Official release: BLOCKED.** This is a documentation and generated standalone synchronization checkpoint, not completion of the strict v1.1 milestone. Do not merge, tag an official release, deploy or begin v1.2 without the required acceptance and explicit transition.
 
 ## Verified evidence
 
-- Source commit: `9c25d430e44b1a13106d0ef7e4378056ac8b0520`; [CI 46447566027](https://github.com/khoa412729/Rift-Laboratory/actions/runs/46447566027) completed SUCCESS. Candidate artifact [15393440533](https://github.com/khoa412729/Rift-Laboratory/actions/runs/46447566027/artifacts/15393440533); quality-evidence artifact 15391729554.
+- Source commit: `9c25d430e44b1a13106d0ef7e4378056ac8b0520`; [CI 46447566027](https://github.com/khoa412729/Rift-suite/tree/archive/migration-evidence-20261208T025044Z/laboratory/workflow-runs/46447566027) completed SUCCESS. Candidate artifact [15393440533](https://github.com/khoa412729/Rift-suite/blob/archive/migration-evidence-20261208T025044Z/laboratory/artifacts/15393440533-rift-laboratory-candidate.zip); quality-evidence artifact 15391729554.
 - Inner candidate ZIP SHA-256 `88c679d2180f836b09fd8dd428299c8478dbf4ddf4ab90827177310283f109f0`; CRC and exact unique archive membership verified; 191/191 manifest-listed files match byte counts and SHA-256.
 - Runtime SHA-256 `5ffc496698c899e6cbfe488a977fae511305f4a4ba6ac5e99e5de073bdc10ec8`; 965644 bytes; Git blob `e5803f1bf4adf12099f7f10b89a70b32d36d532d`. Reconstructed tracked standalone from source and verified the exact Git blob against extracted CI runtime before commit.
 - All 63 recorded build/QA input hashes and six pinned input hashes independently matched; all recorded suite logs/evidence and policy/rebuild log hashes matched. Build reproducible; package PASS.

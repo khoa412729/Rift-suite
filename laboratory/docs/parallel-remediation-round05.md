@@ -1,5 +1,7 @@
 # Remediation round 05 — dependency isolation
-Baseline `631993e2a5bad4c8a1c256cf055889ec85aeacd4`, [CI 46439176215](https://github.com/khoa412729/Rift-Laboratory/actions/runs/46439176215) SUCCESS; downloaded candidate 15388127820, verified CRC, exact ZIP membership and all 187 manifest entries (SHA-256 and byte counts). Release BLOCKED.
+
+> Historical evidence is preserved in Rift Suite. Original run IDs and source commits retain their provenance. See the [legacy evidence index](https://github.com/khoa412729/Rift-suite/blob/main/migration/LEGACY_EVIDENCE_INDEX.md) for artifact lookup and [Suite Actions](https://github.com/khoa412729/Rift-suite/actions) for current CI.
+Baseline `631993e2a5bad4c8a1c256cf055889ec85aeacd4`, [CI 46439176215](https://github.com/khoa412729/Rift-suite/tree/archive/migration-evidence-20261208T025044Z/laboratory/workflow-runs/46439176215) SUCCESS; downloaded candidate 15388127820, verified CRC, exact ZIP membership and all 187 manifest entries (SHA-256 and byte counts). Release BLOCKED.
 
 | Workstream | Outcome | Remaining |
 |---|---|---|

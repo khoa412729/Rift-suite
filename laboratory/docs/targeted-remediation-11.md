@@ -1,5 +1,7 @@
 # Targeted remediation 11 — Nimbus Cloak layout correction
-Baseline `24655e08cc13442e5ab83bac25273470d244c30a`, [CI 46469383866](https://github.com/khoa412729/Rift-Laboratory/actions/runs/46469383866) SUCCESS, candidate 15401744100. Targeted remediation 10 (Double Strike) is CI-verified.
+
+> Historical CI and artifact references resolve to the preserved Rift Suite evidence archive; run IDs and original source commits retain their original provenance. For current CI use [Suite Actions](https://github.com/khoa412729/Rift-suite/actions). To locate any recorded artifact or run ID, see the [archive index](https://github.com/khoa412729/Rift-suite/blob/main/migration/LEGACY_EVIDENCE_INDEX.md).
+Baseline `24655e08cc13442e5ab83bac25273470d244c30a`, [CI 46469383866](https://github.com/khoa412729/Rift-suite/tree/archive/migration-evidence-20261208T025044Z/laboratory/workflow-runs/46469383866) SUCCESS, candidate 15401744100. Targeted remediation 10 (Double Strike) is CI-verified.
 
 The owner explicitly corrected the earlier branch wording: **Sorcery, row 3**. The prior report's "Inspire" wording is superseded. Scope: apply the user-reported placement provisionally in Laboratory; do not change mechanic parameters, Core R2, pinned historical layout or any release criteria. The owner deferred combat/client measurements and real-device testing.
 

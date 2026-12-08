@@ -1,5 +1,7 @@
 # Parallel remediation — round 03
-Baseline `c95f5adc2c81b6e8b498d9f7d9e0381217037a39`, [CI 46431864216](https://github.com/khoa412729/Rift-Laboratory/actions/runs/46431864216) SUCCESS; downloaded candidate 15385845340. No pin, coverage, acceptance cap or blocker disposition change.
+
+> Historical evidence is preserved in Rift Suite. Original run IDs and source commits retain their provenance. See the [legacy evidence index](https://github.com/khoa412729/Rift-suite/blob/main/migration/LEGACY_EVIDENCE_INDEX.md) for artifact lookup and [Suite Actions](https://github.com/khoa412729/Rift-suite/actions) for current CI.
+Baseline `c95f5adc2c81b6e8b498d9f7d9e0381217037a39`, [CI 46431864216](https://github.com/khoa412729/Rift-suite/tree/archive/migration-evidence-20261208T025044Z/laboratory/workflow-runs/46431864216) SUCCESS; downloaded candidate 15385845340. No pin, coverage, acceptance cap or blocker disposition change.
 
 | Workstream | Outcome | Remaining |
 |---|---|---|

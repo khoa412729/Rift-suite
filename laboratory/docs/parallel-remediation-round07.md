@@ -1,6 +1,8 @@
 # Remediation round 07 — integration and stress testing
 
-Baseline `d252a75dc7415d9458bca9115c524292994d1d2b`, [CI 46446224555](https://github.com/khoa412729/Rift-Laboratory/actions/runs/46446224555) SUCCESS. Downloaded candidate 15392890451; verified CRC, exact archive membership and 189 manifest SHA-256/byte counts. Strict gate BLOCKED.
+> Historical evidence is preserved in Rift Suite. Original run IDs and source commits retain their provenance. See the [legacy evidence index](https://github.com/khoa412729/Rift-suite/blob/main/migration/LEGACY_EVIDENCE_INDEX.md) for artifact lookup and [Suite Actions](https://github.com/khoa412729/Rift-suite/actions) for current CI.
+
+Baseline `d252a75dc7415d9458bca9115c524292994d1d2b`, [CI 46446224555](https://github.com/khoa412729/Rift-suite/tree/archive/migration-evidence-20261208T025044Z/laboratory/workflow-runs/46446224555) SUCCESS. Downloaded candidate 15392890451; verified CRC, exact archive membership and 189 manifest SHA-256/byte counts. Strict gate BLOCKED.
 
 ## Mandatory cross-subsystem stress
 

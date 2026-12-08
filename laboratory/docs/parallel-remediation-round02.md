@@ -1,6 +1,8 @@
 # Parallel remediation — round 02
 
-Baseline `24c8f141421e4bc3fcdc2727995d26ec155d6daf`, [CI 46429837683](https://github.com/khoa412729/Rift-Laboratory/actions/runs/46429837683) SUCCESS, candidate 15383987505. Baseline runtime SHA-256 f28d7c128c03d27b8283edee38bb7307eb4687f05f46ba50db48ce156bb2d612. Downloaded exact candidate and used its runtime for differential tests.
+> Historical CI and artifact references resolve to the preserved Rift Suite evidence archive; run IDs and original source commits retain their original provenance. For current CI use [Suite Actions](https://github.com/khoa412729/Rift-suite/actions). To locate any recorded artifact or run ID, see the [archive index](https://github.com/khoa412729/Rift-suite/blob/main/migration/LEGACY_EVIDENCE_INDEX.md).
+
+Baseline `24c8f141421e4bc3fcdc2727995d26ec155d6daf`, [CI 46429837683](https://github.com/khoa412729/Rift-suite/tree/archive/migration-evidence-20261208T025044Z/laboratory/workflow-runs/46429837683) SUCCESS, candidate 15383987505. Baseline runtime SHA-256 f28d7c128c03d27b8283edee38bb7307eb4687f05f46ba50db48ce156bb2d612. Downloaded exact candidate and used its runtime for differential tests.
 
 | Workstream | Round 02 evidence | Open acceptance gap |
 |---|---|---|
