@@ -1,0 +1,48 @@
+name: LC-05C integrated artifact verification
+on:
+  push:
+    branches: [dev/prematch-lc05b-compact]
+    paths: ['strategy/Rift_Strategist_v1c_internal.html','strategy/manifest.current.json','.github/workflows/prematch-integrated-verification.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/dev/prematch-lc05b-compact'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact unchanged source, protected hashes and reproducible integrated HTML
+        run: |
+          set -euo pipefail
+          git diff --exit-code 05388bf7ac5f1b74ef6524e7ba7abbbd085e5c93 -- strategy/v1c strategy/dev strategy/scripts strategy/data strategy/baseline strategy/archives strategy/manifest.json
+          python strategy/scripts/verify_foundation.py
+          python strategy/v1c/product_boundary.py
+          python strategy/v1c/validate_research.py
+          python strategy/v1c/build.py "$RUNNER_TEMP/rebuilt.html"
+          cmp "$RUNNER_TEMP/rebuilt.html" strategy/Rift_Strategist_v1c_internal.html
+          echo 'b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161  strategy/Rift_Strategist_v1c_internal.html' | sha256sum -c -
+          echo 'de218934216839cddce540543130e6e30f14e122037aaa192a1de1a5bdd9222e  strategy/manifest.current.json' | sha256sum -c -
+          test "$(git rev-parse HEAD:strategy/manifest.json)" = 0081d082ef7d564e422daf603a76bb04f8631424
+          test "$(git rev-parse HEAD:strategy/Rift_Strategist_v1c_internal.html)" = e767291d8ef43f8c88bdd1f5ca609fc5bb8fb1b2
+      - name: Verify every current manifest entry
+        run: |
+          python - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          root=Path('strategy')
+          m=json.loads((root/'manifest.current.json').read_text())
+          assert m['status']=='INTERNAL_CHECKPOINT_NOT_RELEASE' and m['sourceCommit']=='05388bf7ac5f1b74ef6524e7ba7abbbd085e5c93' and len(m['files'])==22
+          for n,v in m['files'].items():
+              p=root/n
+              b=p.read_bytes()
+              assert len(b)==v['bytes'] and hashlib.sha256(b).hexdigest()==v['sha256'],n
+              assert subprocess.check_output(['git','hash-object',str(p)],text=True).strip()==v['gitBlob'],n
+          print('Current manifest: 22/22 exact; historical manifest unchanged; integrated artifact byte-identical to official build. No release approval.')
+          PY

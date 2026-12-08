@@ -27,11 +27,15 @@ jobs:
           python strategy/v1c/qa_boundary.py
           python strategy/v1c/validate_research.py
           python strategy/v1c/qa_schema.py
-          echo '971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6  strategy/Rift_Strategist_v1c_internal.html' | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/prematch-baseline"
+          git show 61f4dca16caa202c73925f9608a6fe8a0a3ca0e1:strategy/Rift_Strategist_v1c_internal.html > "$RUNNER_TEMP/prematch-baseline/Rift_Strategist_v1c_internal.html"
+          echo '971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6  '"$RUNNER_TEMP/prematch-baseline/Rift_Strategist_v1c_internal.html" | sha256sum --check
+          echo 'b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161  strategy/Rift_Strategist_v1c_internal.html' | sha256sum --check
           mkdir -p "$RUNNER_TEMP/prematch"
           python strategy/v1c/build.py "$RUNNER_TEMP/prematch/Rift_Strategist_v1c_internal.html"
           python strategy/v1c/build.py "$RUNNER_TEMP/rebuild.html"
           cmp "$RUNNER_TEMP/prematch/Rift_Strategist_v1c_internal.html" "$RUNNER_TEMP/rebuild.html"
+          cmp "$RUNNER_TEMP/prematch/Rift_Strategist_v1c_internal.html" strategy/Rift_Strategist_v1c_internal.html
           git diff --exit-code
       - name: Install browser dependencies
         run: |
@@ -43,7 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           export KIRA_PAIR_OUT="$RUNNER_TEMP/prematch"
-          export KIRA_BASELINE="$PWD/strategy/Rift_Strategist_v1c_internal.html"
+          export KIRA_BASELINE="$RUNNER_TEMP/prematch-baseline/Rift_Strategist_v1c_internal.html"
           export KIRA_CANDIDATE="$KIRA_PAIR_OUT/Rift_Strategist_v1c_internal.html"
           KIRA_HTML="$KIRA_BASELINE" KIRA_OUTPUT="$KIRA_PAIR_OUT/before" python docs/audit/kira/measure_prematch_ux.py
           KIRA_HTML="$KIRA_CANDIDATE" KIRA_OUTPUT="$KIRA_PAIR_OUT/after" python docs/audit/kira/measure_prematch_ux.py
