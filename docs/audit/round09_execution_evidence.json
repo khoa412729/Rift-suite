@@ -1,0 +1,3676 @@
+{
+  "schema": 1,
+  "tested_commit": "0d79a9e2f029a2925c766b3af9511d9eecab3fde",
+  "counts": {
+    "PASS": 45
+  },
+  "groups": {
+    "integration": 2,
+    "package": 20,
+    "calibration": 23
+  },
+  "client_verified": 0,
+  "release_certified": false,
+  "distribution_allowed": false,
+  "baseline": "b9508bc26aca9b59e023c905ce95f4c3368d5f29",
+  "run_id": 48010827370,
+  "source": "actual GitHub Actions logs",
+  "jobs": [
+    {
+      "id": 147288064522,
+      "name": "native-targeted",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147288064909,
+      "name": "remediation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147288064972,
+      "name": "governance-compatibility",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147288065047,
+      "name": "isolation",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "core_pr": {
+    "number": 2,
+    "run_id": 48010850475,
+    "jobs": [
+      {
+        "id": 147288141714,
+        "name": "metadata",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "I01",
+      "group": "integration",
+      "status": "PASS",
+      "details": {
+        "protected": "PASS",
+        "changed_original_workflow": ".github/workflows/suite-core.yml",
+        "pins_verified": 6,
+        "baseline": "b9508bc26aca9b59e023c905ce95f4c3368d5f29"
+      }
+    },
+    {
+      "id": "I02",
+      "group": "integration",
+      "status": "PASS",
+      "details": {
+        "cases": [
+          {
+            "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+            "push": [
+              "core",
+              "laboratory",
+              "yi-lab"
+            ],
+            "pull_request": [
+              "core",
+              "laboratory",
+              "yi-lab"
+            ]
+          },
+          {
+            "path": "laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+            "push": [
+              "core",
+              "laboratory",
+              "yi-lab"
+            ],
+            "pull_request": [
+              "core",
+              "laboratory",
+              "yi-lab"
+            ]
+          },
+          {
+            "path": "laboratory/dev/combat_stats.js",
+            "push": [
+              "laboratory"
+            ],
+            "pull_request": [
+              "laboratory"
+            ]
+          },
+          {
+            "path": "core/knowledge/research.json",
+            "push": [
+              "core"
+            ],
+            "pull_request": [
+              "core"
+            ]
+          },
+          {
+            "path": "strategy/v1c/src/core_engine.js",
+            "push": [
+              "strategy"
+            ],
+            "pull_request": [
+              "strategy"
+            ]
+          },
+          {
+            "path": "yi-lab/yilab/combat.py",
+            "push": [
+              "yi-lab"
+            ],
+            "pull_request": [
+              "yi-lab"
+            ]
+          },
+          {
+            "path": "migration/read_checkpoint.py",
+            "push": [
+              "strategy"
+            ],
+            "pull_request": [
+              "strategy"
+            ]
+          },
+          {
+            "path": "migration/strategy-checkpoints.json",
+            "push": [
+              "strategy"
+            ],
+            "pull_request": [
+              "strategy"
+            ]
+          },
+          {
+            "path": "docs/audit/round09/README.md",
+            "push": [],
+            "pull_request": []
+          }
+        ],
+        "all_four_symmetric": true
+      }
+    },
+    {
+      "id": "Z01",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "product": "laboratory",
+        "members": 2,
+        "payload_sha256": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+        "archive_sha256": "bf5a1b95dd943c1aca60aa720eeb18517ca193067030d5a6109cd70e903244fc",
+        "release": "BLOCKED",
+        "distribution_allowed": false
+      }
+    },
+    {
+      "id": "Z03",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "actual": true
+      }
+    },
+    {
+      "id": "Z02",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "product": "strategy",
+        "members": 2,
+        "payload_sha256": "971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6",
+        "archive_sha256": "12cbc9236f88cc104f2159bfe901a3afbd5b2d59cad8035c860ff636aa9dea98",
+        "release": "BLOCKED",
+        "distribution_allowed": false
+      }
+    },
+    {
+      "id": "Z04",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "actual": true
+      }
+    },
+    {
+      "id": "Z05",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "rejected": "archive allowlist"
+      }
+    },
+    {
+      "id": "Z06",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "rejected": "archive allowlist"
+      }
+    },
+    {
+      "id": "Z07",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "rejected": "archive allowlist"
+      }
+    },
+    {
+      "id": "Z08",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "rejected": "archive allowlist"
+      }
+    },
+    {
+      "id": "Z09",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "rejected": "archive allowlist"
+      }
+    },
+    {
+      "id": "Z10",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "rejected": "manifest mismatch"
+      }
+    },
+    {
+      "id": "Z11",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "rejected": "manifest mismatch"
+      }
+    },
+    {
+      "id": "Z12",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "rejected": "manifest mismatch"
+      }
+    },
+    {
+      "id": "Z13",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "rejected": "manifest mismatch"
+      }
+    },
+    {
+      "id": "Z14",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "rejected": "manifest mismatch"
+      }
+    },
+    {
+      "id": "Z15",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "rejected": "payload mismatch"
+      }
+    },
+    {
+      "id": "Z16",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "rejected": "archive allowlist"
+      }
+    },
+    {
+      "id": "Z17",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "rejected": "archive allowlist"
+      }
+    },
+    {
+      "id": "Z18",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "rejected": "unsupported product"
+      }
+    },
+    {
+      "id": "Z19",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "rejected": "File is not a zip file"
+      }
+    },
+    {
+      "id": "Z20",
+      "group": "package",
+      "status": "PASS",
+      "details": {
+        "rejected": "nonregular/encrypted member"
+      }
+    },
+    {
+      "id": "C01",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "actual": [
+          "within_tolerance"
+        ]
+      }
+    },
+    {
+      "id": "C02",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "envelope content mismatch"
+      }
+    },
+    {
+      "id": "C03",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "envelope content mismatch"
+      }
+    },
+    {
+      "id": "C04",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "envelope content mismatch"
+      }
+    },
+    {
+      "id": "C05",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "envelope content mismatch"
+      }
+    },
+    {
+      "id": "C06",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "envelope content mismatch"
+      }
+    },
+    {
+      "id": "C07",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "trusted envelope digest mismatch"
+      }
+    },
+    {
+      "id": "C08",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "predeclared plan mismatch"
+      }
+    },
+    {
+      "id": "C09",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "registration must predate capture day in fixture"
+      }
+    },
+    {
+      "id": "C10",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "independent principals"
+      }
+    },
+    {
+      "id": "C11",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "region mismatch"
+      }
+    },
+    {
+      "id": "C12",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "collector/region mismatch"
+      }
+    },
+    {
+      "id": "C13",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "reviewer principal mismatch"
+      }
+    },
+    {
+      "id": "C14",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "approver binding"
+      }
+    },
+    {
+      "id": "C15",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "engine commit mismatch"
+      }
+    },
+    {
+      "id": "C16",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "setup mismatch"
+      }
+    },
+    {
+      "id": "C17",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "comparison requires complete reviewed group"
+      }
+    },
+    {
+      "id": "C18",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "scenario hash mismatch"
+      }
+    },
+    {
+      "id": "C19",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "envelope content mismatch"
+      }
+    },
+    {
+      "id": "C20",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "attachment digest mismatch"
+      }
+    },
+    {
+      "id": "C21",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "actual": [
+          "mismatch"
+        ]
+      }
+    },
+    {
+      "id": "C22",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "rejected": "envelope content mismatch"
+      }
+    },
+    {
+      "id": "C23",
+      "group": "calibration",
+      "status": "PASS",
+      "details": {
+        "actual": []
+      }
+    }
+  ],
+  "isolation": [
+    {
+      "group": "static_import_inventory",
+      "python_files": {
+        "core": 32,
+        "laboratory": 32,
+        "migration": 3,
+        "strategy": 40,
+        "yi-lab": 57
+      },
+      "import_declarations": 768,
+      "parse_errors": []
+    },
+    {
+      "group": "ci_trigger_inventory",
+      "workflows": {
+        "core": {
+          "push": [
+            "core/**",
+            "laboratory/core/**",
+            ".github/workflows/suite-core.yml",
+            "migration/migration-result.json"
+          ],
+          "pull_request": [
+            "core/**",
+            "laboratory/core/**",
+            ".github/workflows/suite-core.yml",
+            "migration/migration-result.json"
+          ]
+        },
+        "laboratory": {
+          "push": [
+            "laboratory/**",
+            ".github/workflows/suite-laboratory.yml",
+            "migration/migration-result.json"
+          ],
+          "pull_request": [
+            "laboratory/**",
+            ".github/workflows/suite-laboratory.yml",
+            "migration/migration-result.json"
+          ]
+        },
+        "strategy": {
+          "push": [
+            "strategy/**",
+            ".github/workflows/suite-strategy.yml",
+            "migration/migration-result.json",
+            "migration/read_checkpoint.py",
+            "migration/strategy-checkpoints.json"
+          ],
+          "pull_request": [
+            "strategy/**",
+            ".github/workflows/suite-strategy.yml",
+            "migration/migration-result.json",
+            "migration/read_checkpoint.py",
+            "migration/strategy-checkpoints.json"
+          ]
+        },
+        "yi-lab": {
+          "push": [
+            "yi-lab/**",
+            "laboratory/core/**",
+            ".github/workflows/suite-yi-lab.yml",
+            "migration/yi-lab-result.json"
+          ],
+          "pull_request": [
+            "yi-lab/**",
+            "laboratory/core/**",
+            ".github/workflows/suite-yi-lab.yml",
+            "migration/yi-lab-result.json"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "push": [
+            "core",
+            "laboratory",
+            "yi-lab"
+          ],
+          "pull_request": [
+            "core",
+            "laboratory",
+            "yi-lab"
+          ]
+        },
+        {
+          "path": "laboratory/dev/combat_stats.js",
+          "push": [
+            "laboratory"
+          ],
+          "pull_request": [
+            "laboratory"
+          ]
+        },
+        {
+          "path": "core/knowledge/research.json",
+          "push": [
+            "core"
+          ],
+          "pull_request": [
+            "core"
+          ]
+        },
+        {
+          "path": "strategy/v1c/src/core_engine.js",
+          "push": [
+            "strategy"
+          ],
+          "pull_request": [
+            "strategy"
+          ]
+        },
+        {
+          "path": "yi-lab/yilab/combat.py",
+          "push": [
+            "yi-lab"
+          ],
+          "pull_request": [
+            "yi-lab"
+          ]
+        },
+        {
+          "path": "migration/read_checkpoint.py",
+          "push": [
+            "strategy"
+          ],
+          "pull_request": [
+            "strategy"
+          ]
+        },
+        {
+          "path": "migration/strategy-checkpoints.json",
+          "push": [
+            "strategy"
+          ],
+          "pull_request": [
+            "strategy"
+          ]
+        },
+        {
+          "path": "docs/audit/round07/contract.json",
+          "push": [],
+          "pull_request": []
+        }
+      ],
+      "findings": [
+        {
+          "id": "FA-11",
+          "status": "NO_GAP",
+          "missing_pr": [],
+          "detail": "Pinned Laboratory input PR trigger asymmetry; proposed symmetry only; no workflow changed."
+        }
+      ]
+    },
+    {
+      "group": "core_package",
+      "result": {
+        "bundle": "PASS",
+        "release": "BLOCKED",
+        "files": 23,
+        "sha256": "7c8a20aff04eff739202cd7eb1ac59754e5bb8514a83607e369504cddae512e5",
+        "raw_r2_members": 0,
+        "members": [
+          "baseline/owner_authorization.json",
+          "baseline/r2_coverage.json",
+          "baseline/r2_deep_audit.json",
+          "baseline/r2_manifest.json",
+          "baseline/r2_structural_audit.json",
+          "bundle-manifest.json",
+          "docs/EVIDENCE_GUIDE.md",
+          "evidence/verification_queue.json",
+          "integration/consumer_contract.json",
+          "integration/snapshot_contract.json",
+          "knowledge/comparison_audit.json",
+          "knowledge/contract.json",
+          "knowledge/field_presence.json",
+          "knowledge/fields.json",
+          "knowledge/quality_audit.json",
+          "knowledge/research.json",
+          "knowledge/research_summary.json",
+          "patches/history_audit.json",
+          "patches/lineage.json",
+          "patches/publications.json",
+          "patches/reported_changes.json",
+          "sources/registry.json",
+          "sources/rights_review.json",
+          "sources/use_policy.json"
+        ]
+      },
+      "python_reads": [
+        "core/baseline/owner_authorization.json",
+        "core/baseline/r2_coverage.json",
+        "core/baseline/r2_deep_audit.json",
+        "core/baseline/r2_manifest.json",
+        "core/baseline/r2_structural_audit.json",
+        "core/docs/EVIDENCE_GUIDE.md",
+        "core/evidence/verification_queue.json",
+        "core/integration/consumer_contract.json",
+        "core/integration/snapshot_contract.json",
+        "core/knowledge/comparison_audit.json",
+        "core/knowledge/contract.json",
+        "core/knowledge/field_presence.json",
+        "core/knowledge/fields.json",
+        "core/knowledge/quality_audit.json",
+        "core/knowledge/research.json",
+        "core/knowledge/research_summary.json",
+        "core/patches/history_audit.json",
+        "core/patches/lineage.json",
+        "core/patches/publications.json",
+        "core/patches/reported_changes.json",
+        "core/sources/registry.json",
+        "core/sources/rights_review.json",
+        "core/sources/use_policy.json",
+        "core/tools/__pycache__/build_reference.cpython-313.pyc",
+        "core/tools/__pycache__/r2_local_reader.cpython-313.pyc",
+        "core/tools/__pycache__/reference_reader.cpython-313.pyc",
+        "core/tools/build_reference.py",
+        "core/tools/r2_local_reader.py",
+        "core/tools/reference_reader.py",
+        "laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+        "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json"
+      ],
+      "python_writes": [
+        "core/tools/__pycache__/build_reference.cpython-313.pyc.139846905748272",
+        "core/tools/__pycache__/r2_local_reader.cpython-313.pyc.139846905752304",
+        "core/tools/__pycache__/reference_reader.cpython-313.pyc.139846905752304"
+      ],
+      "subprocess_executables": []
+    },
+    {
+      "group": "lab_candidate_packaging_only",
+      "result": {
+        "members": 198,
+        "member_names": [
+          ".gitattributes",
+          ".github/workflows/quality.yml",
+          ".gitignore",
+          "AGENTS.md",
+          "CHANGELOG.md",
+          "MANIFEST.json",
+          "README.md",
+          "Rift_Laboratory_v10_4_6_R21_Inherited_R2_QA.json",
+          "Rift_Laboratory_v10_4_6_R21_Item_Rune_Audit.json",
+          "Rift_Laboratory_v10_4_6_R21_QA.json",
+          "Rift_Laboratory_v10_4_7_1.html",
+          "Rift_Laboratory_v1_1_Completion_QA.md",
+          "Rift_Laboratory_v1_1_Consolidation_QA.md",
+          "Rift_Laboratory_v1_1_Context_Transfer.md",
+          "Rift_Laboratory_v1_1_Finalization_QA.md",
+          "Rift_Laboratory_v1_1_Technical_Debt_Audit.md",
+          "Rift_Laboratory_v1_1_preview.html",
+          "core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+          "core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "dev/build.py",
+          "dev/check_architecture.cjs",
+          "dev/combat_advanced_effects.js",
+          "dev/combat_champion_adapters.js",
+          "dev/combat_damage.js",
+          "dev/combat_defense.js",
+          "dev/combat_effects.js",
+          "dev/combat_events.js",
+          "dev/combat_execution.js",
+          "dev/combat_inventory.js",
+          "dev/combat_onhit.js",
+          "dev/combat_resources.js",
+          "dev/combat_scheduler.js",
+          "dev/combat_stats.js",
+          "dev/engine_part1.js",
+          "dev/engine_part2.js",
+          "dev/engine_part3.js",
+          "dev/legacy_ui.js",
+          "dev/parity_fixture.py",
+          "dev/product.js",
+          "dev/product_experience.js",
+          "dev/prune_runtime.cjs",
+          "dev/qa_1047.py",
+          "dev/qa_completion.py",
+          "dev/qa_consolidation.py",
+          "dev/qa_delivery.py",
+          "dev/qa_dynamic_defense.py",
+          "dev/qa_external.py",
+          "dev/qa_external_intake.py",
+          "dev/qa_finalization.py",
+          "dev/qa_manual_stress.py",
+          "dev/qa_off_parity.py",
+          "dev/qa_quality_gate.py",
+          "dev/qa_r21.py",
+          "dev/qa_r2_on_r21.py",
+          "dev/qa_v11.py",
+          "dev/quality_gate.py",
+          "dev/regression/qa.py",
+          "dev/regression/qa_1046.py",
+          "dev/regression/qa_champion.py",
+          "dev/regression/qa_economy.py",
+          "dev/regression/qa_legacy.py",
+          "dev/regression/qa_mechanism.py",
+          "dev/regression/qa_r3.py",
+          "dev/regression/qa_r4.py",
+          "dev/regression/qa_r5.py",
+          "dev/regression/qa_r6.py",
+          "dev/regression/qa_r7.py",
+          "dev/regression/qa_r8.py",
+          "dev/regression/qa_r9.py",
+          "dev/research_api.js",
+          "dev/run_inherited_v11.py",
+          "dev/run_regression.py",
+          "dev/shell.html",
+          "dev/stress_integration.js",
+          "dev/stress_twitch_trace.js",
+          "dev/stress_yi_trace.js",
+          "dev/workspace.css",
+          "dev/workspace.js",
+          "dev/workspace_compat.js",
+          "docs/migration/README.md",
+          "docs/parallel-remediation-round01.md",
+          "docs/parallel-remediation-round02.md",
+          "docs/parallel-remediation-round03.md",
+          "docs/parallel-remediation-round04.md",
+          "docs/parallel-remediation-round05.md",
+          "docs/parallel-remediation-round06.md",
+          "docs/parallel-remediation-round07.md",
+          "docs/parallel-remediation-round08.md",
+          "docs/targeted-remediation-09.md",
+          "docs/targeted-remediation-10.md",
+          "docs/targeted-remediation-11.md",
+          "docs/v1.1-checkpoint-07a.md",
+          "docs/v1.1-consolidation.md",
+          "qa/QA.json",
+          "qa/dedup_references.json",
+          "qa/defense_off_parity.json",
+          "qa/dynamic_defense.json",
+          "qa/quality/build.log",
+          "qa/quality/completion.log",
+          "qa/quality/consolidation.log",
+          "qa/quality/file_origin.json",
+          "qa/quality/finalization.log",
+          "qa/quality/focused.log",
+          "qa/quality/inherited.log",
+          "qa/quality/manual_stress.log",
+          "qa/quality/policy.log",
+          "qa/quality/rebuild.log",
+          "qa/quality/release_gate.json",
+          "qa/r21_ui_export.json",
+          "qa/regression/R3_static_QA.json",
+          "qa/regression/R3_static_catalog.json",
+          "qa/regression/R4_regression_Action_Catalog.json",
+          "qa/regression/R4_regression_QA.json",
+          "qa/regression/R5_regression_QA.json",
+          "qa/regression/R6_regression_QA.json",
+          "qa/regression/R7_regression_QA.json",
+          "qa/regression/R8_regression_QA.json",
+          "qa/regression/R9_Coverage_Audit.json",
+          "qa/regression/R9_regression_QA.json",
+          "qa/regression/Rift_Champion_Knowledge_v10_4_5_R2.json",
+          "qa/regression/Rift_Champion_Knowledge_v10_4_5_R2_champion_test.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2_champion_test.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2_runtime_test.json",
+          "qa/regression/Rift_Laboratory_v10_4_6_Item_Rune_Audit.json",
+          "qa/regression/Rift_Laboratory_v10_4_6_QA.json",
+          "qa/regression/Rift_Strategist_v10_4_5_R2_QA_results.json",
+          "qa/regression/Rift_Strategist_v10_4_5_R2_champion_regression.json",
+          "qa/regression/Rift_Strategist_v10_4_5_R2_economy_regression.json",
+          "qa/regression/Rift_Strategist_v10_4_5_R2_legacy_regression.json",
+          "qa/regression/Rift_Strategist_v10_4_5_R2_mechanism_regression.json",
+          "qa/regression/qa.log",
+          "qa/regression/qa.status",
+          "qa/regression/qa_1046.log",
+          "qa/regression/qa_1046.status",
+          "qa/regression/qa_champion.log",
+          "qa/regression/qa_champion.status",
+          "qa/regression/qa_economy.log",
+          "qa/regression/qa_economy.status",
+          "qa/regression/qa_legacy.log",
+          "qa/regression/qa_legacy.status",
+          "qa/regression/qa_mechanism.log",
+          "qa/regression/qa_mechanism.status",
+          "qa/regression/qa_r3.log",
+          "qa/regression/qa_r3.status",
+          "qa/regression/qa_r4.log",
+          "qa/regression/qa_r4.status",
+          "qa/regression/qa_r5.log",
+          "qa/regression/qa_r5.status",
+          "qa/regression/qa_r6.log",
+          "qa/regression/qa_r6.status",
+          "qa/regression/qa_r7.log",
+          "qa/regression/qa_r7.status",
+          "qa/regression/qa_r8.log",
+          "qa/regression/qa_r8.status",
+          "qa/regression/qa_r9.log",
+          "qa/regression/qa_r9.status",
+          "qa/regression/status.json",
+          "qa/ui_export.json",
+          "qa/ui_export_sample.json",
+          "qa/v11/architecture.json",
+          "qa/v11/build_desktop.png",
+          "qa/v11/builds_390.png",
+          "qa/v11/combat_390.png",
+          "qa/v11/completion.json",
+          "qa/v11/consolidation.json",
+          "qa/v11/diagnostics_390.png",
+          "qa/v11/economy_390.png",
+          "qa/v11/economy_desktop.png",
+          "qa/v11/export_sample.json",
+          "qa/v11/finalization.json",
+          "qa/v11/finalization_keyboard.png",
+          "qa/v11/focused.json",
+          "qa/v11/inherited/qa_1047.log",
+          "qa/v11/inherited/qa_dynamic_defense.log",
+          "qa/v11/inherited/qa_off_parity.log",
+          "qa/v11/inherited/qa_r21.log",
+          "qa/v11/inherited/qa_r2_on_r21.log",
+          "qa/v11/inherited/run_regression.log",
+          "qa/v11/inherited/status.json",
+          "qa/v11/knowledge_390.png",
+          "qa/v11/manual_aa_390.png",
+          "qa/v11/manual_aa_desktop.png",
+          "qa/v11/manual_stress.json",
+          "qa/v11/pruned_css.json",
+          "qa/v11/pruned_symbols.json",
+          "qa/v11/result_desktop.png",
+          "qa/v11/rune_page_desktop.png",
+          "qa/v11/settings_desktop.png",
+          "quality/coverage.json",
+          "quality/debt.json",
+          "quality/pins.json",
+          "quality/regression.json",
+          "quality/requirements.json",
+          "quality/sources.json",
+          "source/Rift_Laboratory_v10_4_6_R21.html",
+          "source/Rift_Laboratory_v10_4_7_Item_Rune_Audit.json",
+          "source/rune_layout_7_3g.json"
+        ],
+        "manifest_status": "BLOCKED",
+        "raw_r2_copies": [
+          "core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+          "core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "qa/regression/Rift_Champion_Knowledge_v10_4_5_R2.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2_champion_test.json",
+          "qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2_runtime_test.json"
+        ],
+        "compat_excluded": true,
+        "primary_sha256": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+        "compat_sha256": "8fe4b0ff420420880f2c697de47f11a019b381ebc4fdba5333e6f987611197b9",
+        "architecture": [
+          {
+            "name": "engine_part1.js",
+            "sha256": "7f2eff844be3e9b4abb2e7bcaa8d335dcbf4a55609fe6500c6194cb5af0821f7",
+            "byteStart": 0,
+            "byteEndExclusive": 31091,
+            "topLevelStatements": 25
+          },
+          {
+            "name": "engine_part2.js",
+            "sha256": "14185f67c30fc500086153b51dfc0a3d1267c84cde3a58789b3986dfbf90c0d4",
+            "byteStart": 31092,
+            "byteEndExclusive": 256246,
+            "topLevelStatements": 47
+          },
+          {
+            "name": "combat_events.js",
+            "sha256": "f72cda875a214f6d52d4c28fa3c210dcad0d6136d7d83c54135bd5aa8b66bc24",
+            "byteStart": 256247,
+            "byteEndExclusive": 278756,
+            "topLevelStatements": 3
+          },
+          {
+            "name": "combat_inventory.js",
+            "sha256": "bd612d185609847af3e9402e78a6f89d0283e924496fbc5fa4549c695730a402",
+            "byteStart": 278757,
+            "byteEndExclusive": 283197,
+            "topLevelStatements": 7
+          },
+          {
+            "name": "combat_defense.js",
+            "sha256": "516e65b3cec2c1de2bf0647a57eb8abd1c7949669f54c5afd4dc71b69c7f01ff",
+            "byteStart": 283198,
+            "byteEndExclusive": 300071,
+            "topLevelStatements": 6
+          },
+          {
+            "name": "combat_stats.js",
+            "sha256": "3371d556c10a89628ff781df5b63865e69a27519295fc77cde9b2258bcbc424d",
+            "byteStart": 300072,
+            "byteEndExclusive": 310547,
+            "topLevelStatements": 23
+          },
+          {
+            "name": "combat_damage.js",
+            "sha256": "7dafdc93548692b673ca05cf086de2654160c2db7ccde7338bb659c40c262f06",
+            "byteStart": 310548,
+            "byteEndExclusive": 311878,
+            "topLevelStatements": 2
+          },
+          {
+            "name": "combat_scheduler.js",
+            "sha256": "a453c4abf3660502354e82bdd42313f20c2fd3443f558974761a3cfe984c1aea",
+            "byteStart": 311879,
+            "byteEndExclusive": 315581,
+            "topLevelStatements": 3
+          },
+          {
+            "name": "combat_effects.js",
+            "sha256": "cbb3c6c91c71925647949e7759b6554ed054746ef678c26c4ec08e0ae16dc693",
+            "byteStart": 315582,
+            "byteEndExclusive": 321197,
+            "topLevelStatements": 1
+          },
+          {
+            "name": "combat_advanced_effects.js",
+            "sha256": "2595628d582e2cda298eda42a866e4559635f139c02fe2ba6d8100d2b98bcb2f",
+            "byteStart": 321198,
+            "byteEndExclusive": 326111,
+            "topLevelStatements": 1
+          },
+          {
+            "name": "combat_onhit.js",
+            "sha256": "bac0cde02dec610e1bbdcac7642d45b207193f0d692013b7893b3f69aba3d5a5",
+            "byteStart": 326112,
+            "byteEndExclusive": 329085,
+            "topLevelStatements": 1
+          },
+          {
+            "name": "combat_resources.js",
+            "sha256": "f39e56092e7abb3ec8dba57eccd07dde2cc3c9b5f1179532043f9f5a6a77834c",
+            "byteStart": 329086,
+            "byteEndExclusive": 340733,
+            "topLevelStatements": 10
+          },
+          {
+            "name": "combat_champion_adapters.js",
+            "sha256": "957ceef90f052afe2265c2f07d0d834dbc229bb09b4d3357bcfdf9b33d97d3f3",
+            "byteStart": 340734,
+            "byteEndExclusive": 358388,
+            "topLevelStatements": 50
+          },
+          {
+            "name": "combat_execution.js",
+            "sha256": "b4249b160d1d357016d576c1ee182f8330bfa3d7253b0d9f0d977d6c9045fdaa",
+            "byteStart": 358389,
+            "byteEndExclusive": 388608,
+            "topLevelStatements": 3
+          },
+          {
+            "name": "engine_part3.js",
+            "sha256": "48f1de5f0a0ba2b0671afce6dc5e4a85652d655b01a2ab764815d3b5d53fa216",
+            "byteStart": 388609,
+            "byteEndExclusive": 928730,
+            "topLevelStatements": 563
+          },
+          {
+            "name": "legacy_ui.js",
+            "sha256": "9f8707c58c1cb691d7cb1a006797955672de06b39fcf634c9f78b84249d9919d",
+            "byteStart": 928731,
+            "byteEndExclusive": 931603,
+            "topLevelStatements": 6
+          }
+        ]
+      },
+      "python_reads": [
+        "laboratory/.gitattributes",
+        "laboratory/.github/workflows/quality.yml",
+        "laboratory/.gitignore",
+        "laboratory/AGENTS.md",
+        "laboratory/CHANGELOG.md",
+        "laboratory/MANIFEST.json",
+        "laboratory/README.md",
+        "laboratory/Rift_Laboratory_v10_4_6_R21_Inherited_R2_QA.json",
+        "laboratory/Rift_Laboratory_v10_4_6_R21_Item_Rune_Audit.json",
+        "laboratory/Rift_Laboratory_v10_4_6_R21_QA.json",
+        "laboratory/Rift_Laboratory_v10_4_7_1.html",
+        "laboratory/Rift_Laboratory_v1_1_Completion_QA.md",
+        "laboratory/Rift_Laboratory_v1_1_Consolidation_QA.md",
+        "laboratory/Rift_Laboratory_v1_1_Context_Transfer.md",
+        "laboratory/Rift_Laboratory_v1_1_Finalization_QA.md",
+        "laboratory/Rift_Laboratory_v1_1_Technical_Debt_Audit.md",
+        "laboratory/Rift_Laboratory_v1_1_preview.html",
+        "laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+        "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+        "laboratory/dev/__pycache__/quality_gate.cpython-313.pyc",
+        "laboratory/dev/build.py",
+        "laboratory/dev/check_architecture.cjs",
+        "laboratory/dev/combat_advanced_effects.js",
+        "laboratory/dev/combat_champion_adapters.js",
+        "laboratory/dev/combat_damage.js",
+        "laboratory/dev/combat_defense.js",
+        "laboratory/dev/combat_effects.js",
+        "laboratory/dev/combat_events.js",
+        "laboratory/dev/combat_execution.js",
+        "laboratory/dev/combat_inventory.js",
+        "laboratory/dev/combat_onhit.js",
+        "laboratory/dev/combat_resources.js",
+        "laboratory/dev/combat_scheduler.js",
+        "laboratory/dev/combat_stats.js",
+        "laboratory/dev/engine_part1.js",
+        "laboratory/dev/engine_part2.js",
+        "laboratory/dev/engine_part3.js",
+        "laboratory/dev/legacy_ui.js",
+        "laboratory/dev/parity_fixture.py",
+        "laboratory/dev/product.js",
+        "laboratory/dev/product_experience.js",
+        "laboratory/dev/prune_runtime.cjs",
+        "laboratory/dev/qa_1047.py",
+        "laboratory/dev/qa_completion.py",
+        "laboratory/dev/qa_consolidation.py",
+        "laboratory/dev/qa_delivery.py",
+        "laboratory/dev/qa_dynamic_defense.py",
+        "laboratory/dev/qa_external.py",
+        "laboratory/dev/qa_external_intake.py",
+        "laboratory/dev/qa_finalization.py",
+        "laboratory/dev/qa_manual_stress.py",
+        "laboratory/dev/qa_off_parity.py",
+        "laboratory/dev/qa_quality_gate.py",
+        "laboratory/dev/qa_r21.py",
+        "laboratory/dev/qa_r2_on_r21.py",
+        "laboratory/dev/qa_v11.py",
+        "laboratory/dev/quality_gate.py",
+        "laboratory/dev/regression/qa.py",
+        "laboratory/dev/regression/qa_1046.py",
+        "laboratory/dev/regression/qa_champion.py",
+        "laboratory/dev/regression/qa_economy.py",
+        "laboratory/dev/regression/qa_legacy.py",
+        "laboratory/dev/regression/qa_mechanism.py",
+        "laboratory/dev/regression/qa_r3.py",
+        "laboratory/dev/regression/qa_r4.py",
+        "laboratory/dev/regression/qa_r5.py",
+        "laboratory/dev/regression/qa_r6.py",
+        "laboratory/dev/regression/qa_r7.py",
+        "laboratory/dev/regression/qa_r8.py",
+        "laboratory/dev/regression/qa_r9.py",
+        "laboratory/dev/research_api.js",
+        "laboratory/dev/run_inherited_v11.py",
+        "laboratory/dev/run_regression.py",
+        "laboratory/dev/shell.html",
+        "laboratory/dev/stress_integration.js",
+        "laboratory/dev/stress_twitch_trace.js",
+        "laboratory/dev/stress_yi_trace.js",
+        "laboratory/dev/workspace.css",
+        "laboratory/dev/workspace.js",
+        "laboratory/dev/workspace_compat.js",
+        "laboratory/docs/migration/README.md",
+        "laboratory/docs/parallel-remediation-round01.md",
+        "laboratory/docs/parallel-remediation-round02.md",
+        "laboratory/docs/parallel-remediation-round03.md",
+        "laboratory/docs/parallel-remediation-round04.md",
+        "laboratory/docs/parallel-remediation-round05.md",
+        "laboratory/docs/parallel-remediation-round06.md",
+        "laboratory/docs/parallel-remediation-round07.md",
+        "laboratory/docs/parallel-remediation-round08.md",
+        "laboratory/docs/targeted-remediation-09.md",
+        "laboratory/docs/targeted-remediation-10.md",
+        "laboratory/docs/targeted-remediation-11.md",
+        "laboratory/docs/v1.1-checkpoint-07a.md",
+        "laboratory/docs/v1.1-consolidation.md",
+        "laboratory/qa/QA.json",
+        "laboratory/qa/dedup_references.json",
+        "laboratory/qa/defense_off_parity.json",
+        "laboratory/qa/dynamic_defense.json",
+        "laboratory/qa/quality/build.log",
+        "laboratory/qa/quality/completion.log",
+        "laboratory/qa/quality/consolidation.log",
+        "laboratory/qa/quality/file_origin.json",
+        "laboratory/qa/quality/finalization.log",
+        "laboratory/qa/quality/focused.log",
+        "laboratory/qa/quality/inherited.log",
+        "laboratory/qa/quality/manual_stress.log",
+        "laboratory/qa/quality/policy.log",
+        "laboratory/qa/quality/rebuild.log",
+        "laboratory/qa/quality/release_gate.json",
+        "laboratory/qa/r21_ui_export.json",
+        "laboratory/qa/regression/R3_static_QA.json",
+        "laboratory/qa/regression/R3_static_catalog.json",
+        "laboratory/qa/regression/R4_regression_Action_Catalog.json",
+        "laboratory/qa/regression/R4_regression_QA.json",
+        "laboratory/qa/regression/R5_regression_QA.json",
+        "laboratory/qa/regression/R6_regression_QA.json",
+        "laboratory/qa/regression/R7_regression_QA.json",
+        "laboratory/qa/regression/R8_regression_QA.json",
+        "laboratory/qa/regression/R9_Coverage_Audit.json",
+        "laboratory/qa/regression/R9_regression_QA.json",
+        "laboratory/qa/regression/Rift_Champion_Knowledge_v10_4_5_R2.json",
+        "laboratory/qa/regression/Rift_Champion_Knowledge_v10_4_5_R2_champion_test.json",
+        "laboratory/qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+        "laboratory/qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2_champion_test.json",
+        "laboratory/qa/regression/Rift_Data_Pack_7_3g_v10_4_5_R2_runtime_test.json",
+        "laboratory/qa/regression/Rift_Laboratory_v10_4_6_Item_Rune_Audit.json",
+        "laboratory/qa/regression/Rift_Laboratory_v10_4_6_QA.json",
+        "laboratory/qa/regression/Rift_Strategist_v10_4_5_R2_QA_results.json",
+        "laboratory/qa/regression/Rift_Strategist_v10_4_5_R2_champion_regression.json",
+        "laboratory/qa/regression/Rift_Strategist_v10_4_5_R2_economy_regression.json",
+        "laboratory/qa/regression/Rift_Strategist_v10_4_5_R2_legacy_regression.json",
+        "laboratory/qa/regression/Rift_Strategist_v10_4_5_R2_mechanism_regression.json",
+        "laboratory/qa/regression/qa.log",
+        "laboratory/qa/regression/qa.status",
+        "laboratory/qa/regression/qa_1046.log",
+        "laboratory/qa/regression/qa_1046.status",
+        "laboratory/qa/regression/qa_champion.log",
+        "laboratory/qa/regression/qa_champion.status",
+        "laboratory/qa/regression/qa_economy.log",
+        "laboratory/qa/regression/qa_economy.status",
+        "laboratory/qa/regression/qa_legacy.log",
+        "laboratory/qa/regression/qa_legacy.status",
+        "laboratory/qa/regression/qa_mechanism.log",
+        "laboratory/qa/regression/qa_mechanism.status",
+        "laboratory/qa/regression/qa_r3.log",
+        "laboratory/qa/regression/qa_r3.status",
+        "laboratory/qa/regression/qa_r4.log",
+        "laboratory/qa/regression/qa_r4.status",
+        "laboratory/qa/regression/qa_r5.log",
+        "laboratory/qa/regression/qa_r5.status",
+        "laboratory/qa/regression/qa_r6.log",
+        "laboratory/qa/regression/qa_r6.status",
+        "laboratory/qa/regression/qa_r7.log",
+        "laboratory/qa/regression/qa_r7.status",
+        "laboratory/qa/regression/qa_r8.log",
+        "laboratory/qa/regression/qa_r8.status",
+        "laboratory/qa/regression/qa_r9.log",
+        "laboratory/qa/regression/qa_r9.status",
+        "laboratory/qa/regression/status.json",
+        "laboratory/qa/ui_export.json",
+        "laboratory/qa/ui_export_sample.json",
+        "laboratory/qa/v11/architecture.json",
+        "laboratory/qa/v11/build_desktop.png",
+        "laboratory/qa/v11/builds_390.png",
+        "laboratory/qa/v11/combat_390.png",
+        "laboratory/qa/v11/completion.json",
+        "laboratory/qa/v11/consolidation.json",
+        "laboratory/qa/v11/diagnostics_390.png",
+        "laboratory/qa/v11/economy_390.png",
+        "laboratory/qa/v11/economy_desktop.png",
+        "laboratory/qa/v11/export_sample.json",
+        "laboratory/qa/v11/finalization.json",
+        "laboratory/qa/v11/finalization_keyboard.png",
+        "laboratory/qa/v11/focused.json",
+        "laboratory/qa/v11/inherited/qa_1047.log",
+        "laboratory/qa/v11/inherited/qa_dynamic_defense.log",
+        "laboratory/qa/v11/inherited/qa_off_parity.log",
+        "laboratory/qa/v11/inherited/qa_r21.log",
+        "laboratory/qa/v11/inherited/qa_r2_on_r21.log",
+        "laboratory/qa/v11/inherited/run_regression.log",
+        "laboratory/qa/v11/inherited/status.json",
+        "laboratory/qa/v11/knowledge_390.png",
+        "laboratory/qa/v11/legacy_compat.html",
+        "laboratory/qa/v11/manual_aa_390.png",
+        "laboratory/qa/v11/manual_aa_desktop.png",
+        "laboratory/qa/v11/manual_stress.json",
+        "laboratory/qa/v11/pruned_css.json",
+        "laboratory/qa/v11/pruned_symbols.json",
+        "laboratory/qa/v11/result_desktop.png",
+        "laboratory/qa/v11/rune_page_desktop.png",
+        "laboratory/qa/v11/settings_desktop.png",
+        "laboratory/quality/coverage.json",
+        "laboratory/quality/debt.json",
+        "laboratory/quality/pins.json",
+        "laboratory/quality/regression.json",
+        "laboratory/quality/requirements.json",
+        "laboratory/quality/sources.json",
+        "laboratory/source/Rift_Laboratory_v10_4_6_R21.html",
+        "laboratory/source/Rift_Laboratory_v10_4_7_Item_Rune_Audit.json",
+        "laboratory/source/rune_layout_7_3g.json"
+      ],
+      "python_writes": [
+        "laboratory/MANIFEST.json",
+        "laboratory/Rift_Laboratory_v1_1_preview.html",
+        "laboratory/dev/__pycache__/quality_gate.cpython-313.pyc.140647642599408",
+        "laboratory/qa/v11/legacy_compat.html"
+      ],
+      "subprocess_executables": [
+        "node",
+        "npm"
+      ]
+    },
+    {
+      "group": "strategy_build",
+      "result": {
+        "sha256": "971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6",
+        "repeat_equal": true,
+        "script_blocks": 3,
+        "modules": 9,
+        "tracked_equal": true
+      },
+      "python_reads": [
+        "strategy/Rift_Strategist_v1c_internal.html",
+        "strategy/v1c/__pycache__/mechanism_engine.cpython-313.pyc",
+        "strategy/v1c/__pycache__/product_boundary.cpython-313.pyc",
+        "strategy/v1c/__pycache__/validate_research.cpython-313.pyc",
+        "strategy/v1c/build.py",
+        "strategy/v1c/layout.json",
+        "strategy/v1c/mechanism_engine.py",
+        "strategy/v1c/product_boundary.py",
+        "strategy/v1c/product_scope.json",
+        "strategy/v1c/research/claims.json",
+        "strategy/v1c/research/interaction_rules.json",
+        "strategy/v1c/research/ontology.json",
+        "strategy/v1c/src/app_build.js",
+        "strategy/v1c/src/app_context.js",
+        "strategy/v1c/src/app_decision.js",
+        "strategy/v1c/src/app_knowledge_legacy.js",
+        "strategy/v1c/src/app_legacy.js",
+        "strategy/v1c/src/bootstrap.js",
+        "strategy/v1c/src/core_data.js",
+        "strategy/v1c/src/core_engine.js",
+        "strategy/v1c/src/knowledge.js",
+        "strategy/v1c/src/shell_after.html",
+        "strategy/v1c/src/shell_before.html",
+        "strategy/v1c/validate_research.py"
+      ],
+      "python_writes": [
+        "strategy/v1c/__pycache__/mechanism_engine.cpython-313.pyc.140050679709200",
+        "strategy/v1c/__pycache__/product_boundary.cpython-313.pyc.140050678682016",
+        "strategy/v1c/__pycache__/validate_research.cpython-313.pyc.140050679702864"
+      ],
+      "subprocess_executables": []
+    },
+    {
+      "group": "yi_runtime",
+      "result": {
+        "repeat_equal": true,
+        "client_verified": false,
+        "result_sha256": "1f89be9cc66ff12b3720324fa88c015b71841e89dc571ec2bc8f92d5ff5190f1",
+        "inherited_hp": 2450,
+        "catalog_source_pins": [
+          {
+            "repository": "khoa412729/Rift-suite",
+            "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+            "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee"
+          },
+          {
+            "repository": "khoa412729/Rift-suite",
+            "path": "laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+            "blob": "d598bc6e42be09d8cea9180dc71e65e4395b72d9"
+          }
+        ]
+      },
+      "python_reads": [
+        "yi-lab/data/catalog.json",
+        "yi-lab/data/yi_stats.json",
+        "yi-lab/examples/core_combo.json",
+        "yi-lab/yilab/__init__.py",
+        "yi-lab/yilab/__pycache__/__init__.cpython-313.pyc",
+        "yi-lab/yilab/__pycache__/client_evidence.cpython-313.pyc",
+        "yi-lab/yilab/__pycache__/combat.cpython-313.pyc",
+        "yi-lab/yilab/__pycache__/mechanics.cpython-313.pyc",
+        "yi-lab/yilab/__pycache__/profile.cpython-313.pyc",
+        "yi-lab/yilab/__pycache__/scenario.cpython-313.pyc",
+        "yi-lab/yilab/__pycache__/stats.cpython-313.pyc",
+        "yi-lab/yilab/__pycache__/timing.cpython-313.pyc",
+        "yi-lab/yilab/client_evidence.py",
+        "yi-lab/yilab/combat.py",
+        "yi-lab/yilab/mechanics.py",
+        "yi-lab/yilab/profile.py",
+        "yi-lab/yilab/scenario.py",
+        "yi-lab/yilab/stats.py",
+        "yi-lab/yilab/timing.py"
+      ],
+      "python_writes": [
+        "yi-lab/yilab/__pycache__/__init__.cpython-313.pyc.140546060557104",
+        "yi-lab/yilab/__pycache__/client_evidence.cpython-313.pyc.140546059260752",
+        "yi-lab/yilab/__pycache__/combat.cpython-313.pyc.140546058242736",
+        "yi-lab/yilab/__pycache__/mechanics.cpython-313.pyc.140546059270544",
+        "yi-lab/yilab/__pycache__/profile.cpython-313.pyc.140546059262192",
+        "yi-lab/yilab/__pycache__/scenario.cpython-313.pyc.140546060557248",
+        "yi-lab/yilab/__pycache__/stats.cpython-313.pyc.140546058857264",
+        "yi-lab/yilab/__pycache__/timing.cpython-313.pyc.140546058243504"
+      ],
+      "subprocess_executables": []
+    },
+    {
+      "group": "strategy_qa_archive",
+      "result": {
+        "verified": 24
+      },
+      "python_reads": [
+        "migration/__pycache__/read_checkpoint.cpython-313.pyc",
+        "migration/read_checkpoint.py",
+        "migration/strategy-checkpoints.json"
+      ],
+      "python_writes": [
+        "migration/__pycache__/read_checkpoint.cpython-313.pyc.140202325809968"
+      ],
+      "subprocess_executables": [
+        "git"
+      ]
+    },
+    {
+      "group": "offline_file_origin",
+      "module": "laboratory",
+      "sha256": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+      "outcome": {
+        "ok": true,
+        "core": "R2",
+        "patch": "7.3g"
+      },
+      "http_requests": [],
+      "page_errors": [],
+      "isolated_files": 1,
+      "browser": "143.0.7499.4"
+    },
+    {
+      "group": "offline_file_origin",
+      "module": "strategy",
+      "sha256": "971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6",
+      "outcome": {
+        "ok": true,
+        "save_version": 91
+      },
+      "http_requests": [],
+      "page_errors": [],
+      "isolated_files": 1,
+      "browser": "143.0.7499.4"
+    }
+  ],
+  "compatibility": {
+    "counts": {
+      "PASS": 30,
+      "EXPECTED_DIFFERENCE": 6,
+      "DIAGNOSTIC": 6,
+      "UNSUPPORTED": 1
+    },
+    "vectors": [
+      {
+        "id": "R01",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "effective_resistance": 0,
+          "multiplier": 1,
+          "post_resistance": 100
+        },
+        "yi_or_core": {
+          "effective_resistance": 0,
+          "multiplier": 1,
+          "post_resistance": 100
+        }
+      },
+      {
+        "id": "R02",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "effective_resistance": 100,
+          "multiplier": 0.5,
+          "post_resistance": 50
+        },
+        "yi_or_core": {
+          "effective_resistance": 100,
+          "multiplier": 0.5,
+          "post_resistance": 50
+        }
+      },
+      {
+        "id": "R03",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "effective_resistance": 60,
+          "multiplier": 0.625,
+          "post_resistance": 62.5
+        },
+        "yi_or_core": {
+          "effective_resistance": 60,
+          "multiplier": 0.625,
+          "post_resistance": 62.5
+        }
+      },
+      {
+        "id": "R04",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "effective_resistance": 0,
+          "multiplier": 1,
+          "post_resistance": 100
+        },
+        "yi_or_core": {
+          "effective_resistance": 0,
+          "multiplier": 1,
+          "post_resistance": 100
+        }
+      },
+      {
+        "id": "R05",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "effective_resistance": -50,
+          "multiplier": 1.3333333333333335,
+          "post_resistance": 133.33333333333334
+        },
+        "yi_or_core": {
+          "effective_resistance": -50,
+          "multiplier": 1.3333333333333335,
+          "post_resistance": 133.33333333333334
+        }
+      },
+      {
+        "id": "R06",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "effective_resistance": 0,
+          "multiplier": 1,
+          "post_resistance": 100
+        },
+        "yi_or_core": {
+          "effective_resistance": 0,
+          "multiplier": 1,
+          "post_resistance": 100
+        }
+      },
+      {
+        "id": "R07",
+        "status": "EXPECTED_DIFFERENCE",
+        "note": "profile-specific result; not common-policy parity",
+        "lab": {
+          "lab_legacy": 100
+        },
+        "yi_or_core": {
+          "yi_signed": 133.33333333333334
+        }
+      },
+      {
+        "id": "D01",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "physical": 50,
+          "magic": 66.66666666666666,
+          "true": 100,
+          "total": 216.66666666666666
+        },
+        "yi_or_core": {
+          "physical": 50,
+          "magic": 66.66666666666666,
+          "true": 100,
+          "total": 216.66666666666666
+        }
+      },
+      {
+        "id": "D02",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "physical": 0,
+          "magic": 0,
+          "true": 50,
+          "total": 50
+        },
+        "yi_or_core": {
+          "physical": 0,
+          "magic": 0,
+          "true": 50,
+          "total": 50
+        }
+      },
+      {
+        "id": "D03",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "physical": 40.00000000000001,
+          "magic": 90,
+          "true": 10,
+          "total": 140
+        },
+        "yi_or_core": {
+          "physical": 40.00000000000001,
+          "magic": 90,
+          "true": 10,
+          "total": 140
+        }
+      },
+      {
+        "id": "D04",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "physical": 0,
+          "magic": 0,
+          "true": 0,
+          "total": 0
+        },
+        "yi_or_core": {
+          "physical": 0,
+          "magic": 0,
+          "true": 0,
+          "total": 0
+        }
+      },
+      {
+        "id": "G01",
+        "status": "PASS",
+        "note": "pinned data; explicit rounding projection",
+        "lab": {
+          "hp": 630,
+          "ad": 54,
+          "armor": 40,
+          "mr": 38
+        },
+        "yi_or_core": {
+          "hp": 630,
+          "ad": 54,
+          "armor": 40,
+          "mr": 38
+        }
+      },
+      {
+        "id": "G02",
+        "status": "PASS",
+        "note": "pinned data; explicit rounding projection",
+        "lab": {
+          "hp": 726.2,
+          "ad": 56.66,
+          "armor": 43.33,
+          "mr": 39.48
+        },
+        "yi_or_core": {
+          "hp": 726.2,
+          "ad": 56.664,
+          "armor": 43.33,
+          "mr": 39.48
+        }
+      },
+      {
+        "id": "G03",
+        "status": "PASS",
+        "note": "pinned data; explicit rounding projection",
+        "lab": {
+          "hp": 2450,
+          "ad": 104.4,
+          "armor": 103,
+          "mr": 66
+        },
+        "yi_or_core": {
+          "hp": 2450,
+          "ad": 104.4,
+          "armor": 103,
+          "mr": 66
+        }
+      },
+      {
+        "id": "A01",
+        "status": "PASS",
+        "note": "adapter parity: Yi uses Lab uncapped input",
+        "lab": {
+          "uncapped": 0.80122,
+          "attacks_per_second": 0.80122
+        },
+        "yi_or_core": {
+          "attacks_per_second": 0.80122,
+          "injected_uncapped": 0.80122
+        }
+      },
+      {
+        "id": "A02",
+        "status": "PASS",
+        "note": "adapter parity: Yi uses Lab uncapped input",
+        "lab": {
+          "uncapped": 0.9723280000000001,
+          "attacks_per_second": 0.9723280000000001
+        },
+        "yi_or_core": {
+          "attacks_per_second": 0.9723280000000001,
+          "injected_uncapped": 0.9723280000000001
+        }
+      },
+      {
+        "id": "A03",
+        "status": "PASS",
+        "note": "adapter parity: Yi uses Lab uncapped input",
+        "lab": {
+          "uncapped": 1.14072,
+          "attacks_per_second": 1.14072
+        },
+        "yi_or_core": {
+          "attacks_per_second": 1.14072,
+          "injected_uncapped": 1.14072
+        }
+      },
+      {
+        "id": "A04",
+        "status": "PASS",
+        "note": "adapter parity: Yi uses Lab uncapped input",
+        "lab": {
+          "uncapped": 3.51722,
+          "attacks_per_second": 3
+        },
+        "yi_or_core": {
+          "attacks_per_second": 3,
+          "injected_uncapped": 3.51722
+        }
+      },
+      {
+        "id": "A05",
+        "status": "EXPECTED_DIFFERENCE",
+        "note": "profile-specific result; not common-policy parity",
+        "lab": {
+          "unsupported": "no equivalent Lab adapter for this vector"
+        },
+        "yi_or_core": {
+          "yi_legacy": 2.5,
+          "yi_documented": 2.8,
+          "yi_extended": 2.8
+        }
+      },
+      {
+        "id": "C01",
+        "status": "EXPECTED_DIFFERENCE",
+        "note": "profile-specific result; not common-policy parity",
+        "lab": {
+          "lab_legacy_valuation_without_IE": 2
+        },
+        "yi_or_core": {
+          "yi_legacy": 1.75,
+          "yi_documented": 2,
+          "yi_extended": 2
+        }
+      },
+      {
+        "id": "S01",
+        "status": "PASS",
+        "note": "both native functions match declared expectations",
+        "lab": {
+          "absorbed": 50,
+          "hp_loss": 10,
+          "hp_remaining": 190,
+          "shield_remaining": 0,
+          "ledger": [
+            {
+              "seq": 1,
+              "t": 0,
+              "kind": "shield",
+              "name": "Scenario physicalshield",
+              "raw": 30,
+              "value": 30,
+              "type": "physical",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 30
+            },
+            {
+              "seq": 2,
+              "t": 0,
+              "kind": "shield",
+              "name": "Scenario shield",
+              "raw": 20,
+              "value": 20,
+              "type": "all",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 50
+            },
+            {
+              "seq": 3,
+              "t": 0.5,
+              "kind": "incoming",
+              "name": "physical",
+              "damageKind": "physical",
+              "raw": 60,
+              "postResist": 60,
+              "damage": 60,
+              "loss": 10,
+              "stored": 0,
+              "boneUsed": false,
+              "armor": 0,
+              "mr": 0,
+              "shieldBefore": 50,
+              "hp": 190,
+              "max": 200,
+              "shield": 0
+            }
+          ]
+        },
+        "yi_or_core": {
+          "absorbed": 50,
+          "hp_loss": 10,
+          "hp_remaining": 190,
+          "shield_remaining": 0
+        }
+      },
+      {
+        "id": "S02",
+        "status": "DIAGNOSTIC",
+        "note": "Yi boundary expected; Lab observed, no expected Lab value asserted",
+        "lab": {
+          "absorbed": 0,
+          "hp_loss": 40,
+          "hp_remaining": 160,
+          "shield_remaining": 0,
+          "ledger": [
+            {
+              "seq": 1,
+              "t": 0,
+              "kind": "shield",
+              "name": "Scenario magicshield",
+              "raw": 30,
+              "value": 30,
+              "type": "magic",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 30
+            },
+            {
+              "seq": 2,
+              "t": 1,
+              "kind": "shield-expire",
+              "name": "Scenario magicshield",
+              "value": 30,
+              "hp": 200,
+              "max": 200,
+              "shield": 0
+            },
+            {
+              "seq": 3,
+              "t": 1,
+              "kind": "incoming",
+              "name": "magic",
+              "damageKind": "magic",
+              "raw": 40,
+              "postResist": 40,
+              "damage": 40,
+              "loss": 40,
+              "stored": 0,
+              "boneUsed": false,
+              "armor": 0,
+              "mr": 0,
+              "shieldBefore": 0,
+              "hp": 160,
+              "max": 200,
+              "shield": 0
+            }
+          ]
+        },
+        "yi_or_core": {
+          "absorbed": 0,
+          "hp_loss": 40,
+          "hp_remaining": 160,
+          "shield_remaining": 0
+        }
+      },
+      {
+        "id": "T01",
+        "status": "DIAGNOSTIC",
+        "note": "native event emission precision, not scheduler equivalence",
+        "lab": {
+          "lab_rounded_s": 1.23,
+          "lab_original_ms": null,
+          "native": {
+            "id": "engine:0",
+            "t": 1.23,
+            "kind": "audit-probe",
+            "source": "synthetic",
+            "actionId": null,
+            "values": {}
+          }
+        },
+        "yi_or_core": {
+          "yi_native_ms": 1234
+        }
+      },
+      {
+        "id": "T02",
+        "status": "UNSUPPORTED",
+        "note": "no proven equivalent same-time scheduler setup; no fabricated trace",
+        "lab": {
+          "unsupported": "no equivalent Lab adapter for this vector"
+        },
+        "yi_or_core": {
+          "unsupported": "no equivalent Yi adapter for this vector"
+        }
+      },
+      {
+        "id": "V01",
+        "status": "PASS",
+        "note": "native rejection via null/ValueError; normalized INVALID_INPUT",
+        "lab": {
+          "native": null
+        },
+        "yi_or_core": {
+          "native": "ValueError"
+        }
+      },
+      {
+        "id": "V02",
+        "status": "PASS",
+        "note": "native rejection via null/ValueError; normalized INVALID_INPUT",
+        "lab": {
+          "native": null
+        },
+        "yi_or_core": {
+          "native": "ValueError"
+        }
+      },
+      {
+        "id": "V03",
+        "status": "EXPECTED_DIFFERENCE",
+        "note": "native clamp/null/exception distinction",
+        "lab": {
+          "clamped": {
+            "hp": 2450,
+            "ad": 104.4,
+            "armor": 103,
+            "mr": 66,
+            "mana": 1031,
+            "hpRegen": 18.52,
+            "manaRegen": 21.8,
+            "ms": 355
+          },
+          "level15": {
+            "hp": 2450,
+            "ad": 104.4,
+            "armor": 103,
+            "mr": 66,
+            "mana": 1031,
+            "hpRegen": 18.52,
+            "manaRegen": 21.8,
+            "ms": 355
+          },
+          "as": null
+        },
+        "yi_or_core": {
+          "native": "ValueError"
+        }
+      },
+      {
+        "id": "K01",
+        "status": "DIAGNOSTIC",
+        "note": "Core reader executed on empty synthetic ledger; Strategy admission not exercised",
+        "lab": {
+          "unsupported": "no equivalent Lab adapter for this vector"
+        },
+        "yi_or_core": {
+          "unsupported": "no equivalent Yi adapter for this vector",
+          "core_reference_result": {
+            "scope": {
+              "entity": "Master Yi",
+              "field": "unknown_fixture_field",
+              "patch": "7.3g",
+              "region": "Global",
+              "mode": "ranked"
+            },
+            "status": "no_exact_scope",
+            "records": [],
+            "groups": [],
+            "other_scope_ids": [],
+            "canonical_value": null,
+            "runtime_activation_allowed": false
+          }
+        }
+      },
+      {
+        "id": "K02",
+        "status": "DIAGNOSTIC",
+        "note": "actual tracked Lab artifact and Strategy table inspected; no canonical/client claim",
+        "lab": {
+          "lab_pinned": {
+            "tree": "Resolve",
+            "row": 3
+          },
+          "lab_build_provisional": {
+            "tree": "Sorcery",
+            "row": 3
+          },
+          "strategy": {
+            "tree": "Sorcery",
+            "row": 3
+          },
+          "provisional": {
+            "tree": "Sorcery",
+            "row": 3,
+            "status": "USER_REPORTED",
+            "patch": null,
+            "region": null
+          }
+        },
+        "yi_or_core": {
+          "unsupported": "no equivalent Yi adapter for this vector"
+        }
+      },
+      {
+        "id": "S03",
+        "status": "PASS",
+        "expected": {
+          "hp": 200,
+          "pools": {
+            "universal": 30,
+            "physical": 10
+          }
+        },
+        "lab": {
+          "hp": 200,
+          "pools": {
+            "universal": 30,
+            "physical": 10
+          },
+          "ledger": [
+            {
+              "seq": 1,
+              "t": 0,
+              "kind": "shield",
+              "name": "universal",
+              "raw": 30,
+              "value": 30,
+              "type": "all",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 30
+            },
+            {
+              "seq": 2,
+              "t": 0,
+              "kind": "shield",
+              "name": "physical",
+              "raw": 30,
+              "value": 30,
+              "type": "physical",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 60
+            },
+            {
+              "seq": 3,
+              "t": 0.5,
+              "kind": "incoming",
+              "name": "physical",
+              "damageKind": "physical",
+              "raw": 20,
+              "postResist": 20,
+              "damage": 20,
+              "loss": 0,
+              "stored": 0,
+              "boneUsed": false,
+              "armor": 0,
+              "mr": 0,
+              "shieldBefore": 60,
+              "hp": 200,
+              "max": 200,
+              "shield": 40
+            }
+          ]
+        },
+        "yi_or_strategy": {
+          "hp": 200,
+          "pools": {
+            "physical": 10,
+            "universal": 30
+          },
+          "native": {
+            "mitigated": 20,
+            "actual": 0,
+            "absorbed": 20,
+            "actual_by_type": {
+              "physical": 0,
+              "magic": 0,
+              "true": 0
+            },
+            "overkill": 0,
+            "prevented": 0,
+            "remaining_hp": 200,
+            "remaining_shield": 40,
+            "effective_armor": 0,
+            "effective_mr": 0
+          }
+        }
+      },
+      {
+        "id": "S04",
+        "status": "PASS",
+        "expected": {
+          "hp": 200,
+          "pools": {
+            "late": 30,
+            "early": 10
+          }
+        },
+        "lab": {
+          "hp": 200,
+          "pools": {
+            "late": 30,
+            "early": 10
+          },
+          "ledger": [
+            {
+              "seq": 1,
+              "t": 0,
+              "kind": "shield",
+              "name": "late",
+              "raw": 30,
+              "value": 30,
+              "type": "physical",
+              "duration": 1.5,
+              "hp": 200,
+              "max": 200,
+              "shield": 30
+            },
+            {
+              "seq": 2,
+              "t": 0,
+              "kind": "shield",
+              "name": "early",
+              "raw": 30,
+              "value": 30,
+              "type": "physical",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 60
+            },
+            {
+              "seq": 3,
+              "t": 0.5,
+              "kind": "incoming",
+              "name": "physical",
+              "damageKind": "physical",
+              "raw": 20,
+              "postResist": 20,
+              "damage": 20,
+              "loss": 0,
+              "stored": 0,
+              "boneUsed": false,
+              "armor": 0,
+              "mr": 0,
+              "shieldBefore": 60,
+              "hp": 200,
+              "max": 200,
+              "shield": 40
+            }
+          ]
+        },
+        "yi_or_strategy": {
+          "hp": 200,
+          "pools": {
+            "early": 10,
+            "late": 30
+          },
+          "native": {
+            "mitigated": 20,
+            "actual": 0,
+            "absorbed": 20,
+            "actual_by_type": {
+              "physical": 0,
+              "magic": 0,
+              "true": 0
+            },
+            "overkill": 0,
+            "prevented": 0,
+            "remaining_hp": 200,
+            "remaining_shield": 40,
+            "effective_armor": 0,
+            "effective_mr": 0
+          }
+        }
+      },
+      {
+        "id": "S05",
+        "status": "EXPECTED_DIFFERENCE",
+        "expected": {
+          "lab": {
+            "hp": 200,
+            "pools": {
+              "z-first": 10,
+              "a-second": 30
+            }
+          },
+          "yi": {
+            "hp": 200,
+            "pools": {
+              "z-first": 30,
+              "a-second": 10
+            }
+          }
+        },
+        "lab": {
+          "hp": 200,
+          "pools": {
+            "z-first": 10,
+            "a-second": 30
+          },
+          "ledger": [
+            {
+              "seq": 1,
+              "t": 0,
+              "kind": "shield",
+              "name": "z-first",
+              "raw": 30,
+              "value": 30,
+              "type": "physical",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 30
+            },
+            {
+              "seq": 2,
+              "t": 0,
+              "kind": "shield",
+              "name": "a-second",
+              "raw": 30,
+              "value": 30,
+              "type": "physical",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 60
+            },
+            {
+              "seq": 3,
+              "t": 0.5,
+              "kind": "incoming",
+              "name": "physical",
+              "damageKind": "physical",
+              "raw": 20,
+              "postResist": 20,
+              "damage": 20,
+              "loss": 0,
+              "stored": 0,
+              "boneUsed": false,
+              "armor": 0,
+              "mr": 0,
+              "shieldBefore": 60,
+              "hp": 200,
+              "max": 200,
+              "shield": 40
+            }
+          ]
+        },
+        "yi_or_strategy": {
+          "hp": 200,
+          "pools": {
+            "a-second": 10,
+            "z-first": 30
+          },
+          "native": {
+            "mitigated": 20,
+            "actual": 0,
+            "absorbed": 20,
+            "actual_by_type": {
+              "physical": 0,
+              "magic": 0,
+              "true": 0
+            },
+            "overkill": 0,
+            "prevented": 0,
+            "remaining_hp": 200,
+            "remaining_shield": 40,
+            "effective_armor": 0,
+            "effective_mr": 0
+          }
+        }
+      },
+      {
+        "id": "T03",
+        "status": "DIAGNOSTIC",
+        "expected": {
+          "lab_order": [
+            "shield-expire",
+            "incoming",
+            "attack-dispatch"
+          ],
+          "yi_order": [
+            "incoming",
+            "damage"
+          ],
+          "lab_hp": 160,
+          "yi_hp": 160,
+          "yi_absorbed": 0
+        },
+        "lab": {
+          "order": [
+            "shield-expire",
+            "incoming",
+            "attack-dispatch"
+          ],
+          "hp": 160,
+          "ledger": [
+            {
+              "seq": 1,
+              "t": 0,
+              "kind": "shield",
+              "name": "Scenario shield",
+              "raw": 30,
+              "value": 30,
+              "type": "all",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 30
+            },
+            {
+              "seq": 2,
+              "t": 1,
+              "kind": "shield-expire",
+              "name": "Scenario shield",
+              "value": 30,
+              "hp": 200,
+              "max": 200,
+              "shield": 0
+            },
+            {
+              "seq": 3,
+              "t": 1,
+              "kind": "incoming",
+              "name": "physical",
+              "damageKind": "physical",
+              "raw": 40,
+              "postResist": 40,
+              "damage": 40,
+              "loss": 40,
+              "stored": 0,
+              "boneUsed": false,
+              "armor": 0,
+              "mr": 0,
+              "shieldBefore": 0,
+              "hp": 160,
+              "max": 200,
+              "shield": 0
+            }
+          ],
+          "request": {
+            "id": "audit",
+            "time": 1,
+            "status": "executed",
+            "reason": null
+          }
+        },
+        "yi_or_strategy": {
+          "order": [
+            "incoming",
+            "damage"
+          ],
+          "hp": 160,
+          "absorbed": 0,
+          "trace": [
+            {
+              "time_ms": 0,
+              "kind": "periodic_damage_start",
+              "name": "audit",
+              "target": null,
+              "ticks": 1,
+              "interval": 1000,
+              "status": "scenario_model"
+            },
+            {
+              "time_ms": 0,
+              "kind": "windup_start",
+              "target": "dummy"
+            },
+            {
+              "time_ms": 1000,
+              "kind": "incoming",
+              "mitigated": 40,
+              "actual": 40,
+              "absorbed": 0,
+              "actual_by_type": {
+                "physical": 40,
+                "magic": 0,
+                "true": 0
+              },
+              "overkill": 0,
+              "prevented": 0,
+              "remaining_hp": 160,
+              "remaining_shield": 0,
+              "effective_armor": 0,
+              "effective_mr": 0,
+              "status": "scenario_model"
+            },
+            {
+              "time_ms": 1000,
+              "kind": "core_event",
+              "event": "auto_hit",
+              "payload": {
+                "target": "dummy",
+                "secondary": false,
+                "physical": 100,
+                "true": 0,
+                "on_hit_candidate": true
+              }
+            },
+            {
+              "time_ms": 1000,
+              "kind": "damage",
+              "target": "dummy",
+              "source": "AA",
+              "source_kind": "primary_auto",
+              "physical": 100,
+              "magic": 0,
+              "true": 0,
+              "mitigated": 100,
+              "actual": 100,
+              "absorbed": 0,
+              "actual_by_type": {
+                "physical": 100,
+                "magic": 0,
+                "true": 0
+              },
+              "overkill": 0,
+              "prevented": 0,
+              "remaining_hp": 9900,
+              "remaining_shield": 0,
+              "effective_armor": 0,
+              "effective_mr": 0,
+              "status": "scenario_model"
+            },
+            {
+              "time_ms": 1000,
+              "kind": "attack_cycle_ready"
+            }
+          ]
+        }
+      },
+      {
+        "id": "T04",
+        "status": "EXPECTED_DIFFERENCE",
+        "expected": {
+          "lab_order": [
+            "shield-expire",
+            "incoming",
+            "attack-dispatch"
+          ],
+          "yi_order": [
+            "damage",
+            "incoming"
+          ],
+          "lab_hp": 160,
+          "yi_hp": 160,
+          "yi_absorbed": 0
+        },
+        "lab": {
+          "order": [
+            "shield-expire",
+            "incoming",
+            "attack-dispatch"
+          ],
+          "hp": 160,
+          "ledger": [
+            {
+              "seq": 1,
+              "t": 0,
+              "kind": "shield",
+              "name": "Scenario shield",
+              "raw": 30,
+              "value": 30,
+              "type": "all",
+              "duration": 1,
+              "hp": 200,
+              "max": 200,
+              "shield": 30
+            },
+            {
+              "seq": 2,
+              "t": 1,
+              "kind": "shield-expire",
+              "name": "Scenario shield",
+              "value": 30,
+              "hp": 200,
+              "max": 200,
+              "shield": 0
+            },
+            {
+              "seq": 3,
+              "t": 1,
+              "kind": "incoming",
+              "name": "physical",
+              "damageKind": "physical",
+              "raw": 40,
+              "postResist": 40,
+              "damage": 40,
+              "loss": 40,
+              "stored": 0,
+              "boneUsed": false,
+              "armor": 0,
+              "mr": 0,
+              "shieldBefore": 0,
+              "hp": 160,
+              "max": 200,
+              "shield": 0
+            }
+          ],
+          "request": {
+            "id": "audit",
+            "time": 1,
+            "status": "executed",
+            "reason": null
+          }
+        },
+        "yi_or_strategy": {
+          "order": [
+            "damage",
+            "incoming"
+          ],
+          "hp": 160,
+          "absorbed": 0,
+          "trace": [
+            {
+              "time_ms": 0,
+              "kind": "windup_start",
+              "target": "dummy"
+            },
+            {
+              "time_ms": 1000,
+              "kind": "core_event",
+              "event": "auto_hit",
+              "payload": {
+                "target": "dummy",
+                "secondary": false,
+                "physical": 100,
+                "true": 0,
+                "on_hit_candidate": true
+              }
+            },
+            {
+              "time_ms": 1000,
+              "kind": "damage",
+              "target": "dummy",
+              "source": "AA",
+              "source_kind": "primary_auto",
+              "physical": 100,
+              "magic": 0,
+              "true": 0,
+              "mitigated": 100,
+              "actual": 100,
+              "absorbed": 0,
+              "actual_by_type": {
+                "physical": 100,
+                "magic": 0,
+                "true": 0
+              },
+              "overkill": 0,
+              "prevented": 0,
+              "remaining_hp": 9900,
+              "remaining_shield": 0,
+              "effective_armor": 0,
+              "effective_mr": 0,
+              "status": "scenario_model"
+            },
+            {
+              "time_ms": 1000,
+              "kind": "attack_cycle_ready"
+            },
+            {
+              "time_ms": 1000,
+              "kind": "incoming",
+              "mitigated": 40,
+              "actual": 40,
+              "absorbed": 0,
+              "actual_by_type": {
+                "physical": 40,
+                "magic": 0,
+                "true": 0
+              },
+              "overkill": 0,
+              "prevented": 0,
+              "remaining_hp": 160,
+              "remaining_shield": 0,
+              "effective_armor": 0,
+              "effective_mr": 0,
+              "status": "scenario_model"
+            }
+          ]
+        }
+      },
+      {
+        "id": "E01",
+        "status": "PASS",
+        "expected": {
+          "outcome": "ACCEPT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "ACCEPT",
+          "claims": 280,
+          "synthetic": true,
+          "truth_certified": false
+        }
+      },
+      {
+        "id": "E02",
+        "status": "PASS",
+        "expected": {
+          "outcome": "REJECT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "REJECT",
+          "reason": "E3/E4 needs patch-specific review method and reviewer",
+          "truth_certified": false
+        }
+      },
+      {
+        "id": "E03",
+        "status": "PASS",
+        "expected": {
+          "outcome": "REJECT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "REJECT",
+          "reason": "E3/E4 needs patch-specific review method and reviewer",
+          "truth_certified": false
+        }
+      },
+      {
+        "id": "E04",
+        "status": "PASS",
+        "expected": {
+          "outcome": "REJECT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "REJECT",
+          "reason": "E4 needs sample, protocol and limitations",
+          "truth_certified": false
+        }
+      },
+      {
+        "id": "E05",
+        "status": "PASS",
+        "expected": {
+          "outcome": "REJECT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "REJECT",
+          "reason": "unrecognized claim property (no automatic rank weight)",
+          "truth_certified": false
+        }
+      },
+      {
+        "id": "E06",
+        "status": "PASS",
+        "expected": {
+          "outcome": "REJECT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "REJECT",
+          "reason": "activation requires reviewed patch-scoped mechanic and limits",
+          "truth_certified": false
+        }
+      },
+      {
+        "id": "E07",
+        "status": "DIAGNOSTIC",
+        "expected": {
+          "outcome": "ACCEPT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "ACCEPT",
+          "claims": 280,
+          "synthetic": true,
+          "truth_certified": false
+        }
+      },
+      {
+        "id": "E08",
+        "status": "PASS",
+        "expected": {
+          "outcome": "ACCEPT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "ACCEPT",
+          "claims": 279,
+          "synthetic": false,
+          "truth_certified": false
+        }
+      },
+      {
+        "id": "E09",
+        "status": "PASS",
+        "expected": {
+          "outcome": "REJECT"
+        },
+        "lab": null,
+        "yi_or_strategy": {
+          "outcome": "REJECT",
+          "reason": "'champion'",
+          "truth_certified": false
+        }
+      }
+    ]
+  },
+  "governance": {
+    "counts": {
+      "PASS": 89
+    },
+    "cases": [
+      {
+        "id": "I01",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "descriptor_sha256": "da3ddd7e9430b8bba8ae7981d56614d1bfd792d84a9506519cc25f1b568e8df3",
+          "files_verified": 2,
+          "reference_only": true,
+          "activation_allowed": false
+        }
+      },
+      {
+        "id": "I02",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "external digest mismatch"
+        }
+      },
+      {
+        "id": "I03",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "external digest mismatch"
+        }
+      },
+      {
+        "id": "I04",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I05",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I06",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I07",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I08",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I09",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I10",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I11",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I12",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I13",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I14",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I15",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I16",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I17",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I18",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I19",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I20",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I21",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I22",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "descriptor differs from pinned policy/identity"
+        }
+      },
+      {
+        "id": "I23",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "duplicate JSON key"
+        }
+      },
+      {
+        "id": "I24",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "nonfinite JSON"
+        }
+      },
+      {
+        "id": "I25",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "missing/external original"
+        }
+      },
+      {
+        "id": "I26",
+        "group": "identity",
+        "status": "PASS",
+        "details": {
+          "rejected": "source hash/blob mismatch"
+        }
+      },
+      {
+        "id": "D01",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": true
+        }
+      },
+      {
+        "id": "D02",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": true
+        }
+      },
+      {
+        "id": "D03",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": true
+        }
+      },
+      {
+        "id": "D04",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": true
+        }
+      },
+      {
+        "id": "D05",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": true
+        }
+      },
+      {
+        "id": "D06",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": true
+        }
+      },
+      {
+        "id": "D07",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": true
+        }
+      },
+      {
+        "id": "D08",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": false
+        }
+      },
+      {
+        "id": "D09",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": false
+        }
+      },
+      {
+        "id": "D10",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": false
+        }
+      },
+      {
+        "id": "D11",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": false
+        }
+      },
+      {
+        "id": "D12",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": false
+        }
+      },
+      {
+        "id": "D13",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": false
+        }
+      },
+      {
+        "id": "D14",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": false
+        }
+      },
+      {
+        "id": "D15",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": false
+        }
+      },
+      {
+        "id": "D16",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": false
+        }
+      },
+      {
+        "id": "D17",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": true
+        }
+      },
+      {
+        "id": "D18",
+        "group": "dependency",
+        "status": "PASS",
+        "details": {
+          "actual": true
+        }
+      },
+      {
+        "id": "E01",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "REFERENCE_ONLY"
+        }
+      },
+      {
+        "id": "E02",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "SCOPE_MISMATCH"
+        }
+      },
+      {
+        "id": "E03",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "SCOPE_MISMATCH"
+        }
+      },
+      {
+        "id": "E04",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "SCOPE_MISMATCH"
+        }
+      },
+      {
+        "id": "E05",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "SCOPE_MISMATCH"
+        }
+      },
+      {
+        "id": "E06",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "REJECTED"
+        }
+      },
+      {
+        "id": "E07",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "REJECTED"
+        }
+      },
+      {
+        "id": "E08",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "REJECTED"
+        }
+      },
+      {
+        "id": "E09",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "REJECTED"
+        }
+      },
+      {
+        "id": "E10",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "REJECTED"
+        }
+      },
+      {
+        "id": "E11",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "REJECTED"
+        }
+      },
+      {
+        "id": "E12",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "REJECTED"
+        }
+      },
+      {
+        "id": "E13",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "REJECTED"
+        }
+      },
+      {
+        "id": "E14",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "TEST_ONLY"
+        }
+      },
+      {
+        "id": "E15",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "REJECTED"
+        }
+      },
+      {
+        "id": "E16",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "TEST_ONLY"
+        }
+      },
+      {
+        "id": "E17",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "REJECTED"
+        }
+      },
+      {
+        "id": "E18",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "UNKNOWN"
+        }
+      },
+      {
+        "id": "E19",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "CONFLICT"
+        }
+      },
+      {
+        "id": "E20",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "REJECTED"
+        }
+      },
+      {
+        "id": "E21",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "REJECTED"
+        }
+      },
+      {
+        "id": "E22",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "CONFLICT"
+        }
+      },
+      {
+        "id": "E23",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "REFERENCE_ONLY"
+        }
+      },
+      {
+        "id": "E24",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "REJECTED"
+        }
+      },
+      {
+        "id": "E25",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "SCOPE_MISMATCH"
+        }
+      },
+      {
+        "id": "E26",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "SCOPE_MISMATCH"
+        }
+      },
+      {
+        "id": "E27",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "SCOPE_MISMATCH"
+        }
+      },
+      {
+        "id": "E28",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "SCOPE_MISMATCH"
+        }
+      },
+      {
+        "id": "E29",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "SCOPE_MISMATCH"
+        }
+      },
+      {
+        "id": "E30",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "SCOPE_MISMATCH"
+        }
+      },
+      {
+        "id": "E31",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "REFERENCE_ONLY"
+        }
+      },
+      {
+        "id": "E32",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "CONFLICT"
+        }
+      },
+      {
+        "id": "E33",
+        "group": "admission",
+        "status": "PASS",
+        "details": {
+          "actual": "REJECTED"
+        }
+      },
+      {
+        "id": "N01",
+        "group": "native",
+        "status": "PASS",
+        "details": {
+          "pins": 2,
+          "read_in_place": true
+        }
+      },
+      {
+        "id": "N02",
+        "group": "native",
+        "status": "PASS",
+        "details": {
+          "reference_bundle_sha256": "7c8a20aff04eff739202cd7eb1ac59754e5bb8514a83607e369504cddae512e5",
+          "records": 458,
+          "ranked_global_exact_records": 0,
+          "runtime_activation": false
+        }
+      },
+      {
+        "id": "N03",
+        "group": "native",
+        "status": "PASS",
+        "details": {
+          "rejected": "trusted external digest mismatch"
+        }
+      },
+      {
+        "id": "N04",
+        "group": "native",
+        "status": "PASS",
+        "details": {
+          "snapshot_governance": "PASS",
+          "lab_build_parity": "PASS",
+          "lab_full_quality": "PENDING",
+          "source_transfer": "NOT_COMPLETED",
+          "release": "BLOCKED"
+        }
+      },
+      {
+        "id": "N05",
+        "group": "native",
+        "status": "PASS",
+        "details": {
+          "native_structural_accepts_synthetic": true,
+          "runtime_promotion": false,
+          "real_claims": 279
+        }
+      },
+      {
+        "id": "N06",
+        "group": "native",
+        "status": "PASS",
+        "details": {
+          "scenario_status": "scenario_model",
+          "client_verified": false,
+          "observations": 0
+        }
+      },
+      {
+        "id": "G01",
+        "group": "cutover",
+        "status": "PASS",
+        "details": {
+          "actual": "PASS"
+        }
+      },
+      {
+        "id": "G02",
+        "group": "cutover",
+        "status": "PASS",
+        "details": {
+          "actual": "HOLD"
+        }
+      },
+      {
+        "id": "G03",
+        "group": "cutover",
+        "status": "PASS",
+        "details": {
+          "actual": "HOLD"
+        }
+      },
+      {
+        "id": "G04",
+        "group": "cutover",
+        "status": "PASS",
+        "details": {
+          "actual": "HOLD"
+        }
+      },
+      {
+        "id": "G05",
+        "group": "cutover",
+        "status": "PASS",
+        "details": {
+          "actual": {
+            "byte_parity": "PASS",
+            "full_lab_quality": "PENDING",
+            "source_rights": "BLOCKED",
+            "canonical_source_transfer": "NOT_COMPLETED",
+            "consumer_runtime_approval": "PENDING",
+            "rollback_test": "NOT_RUN",
+            "official_release": "BLOCKED"
+          }
+        }
+      },
+      {
+        "id": "G06",
+        "group": "cutover",
+        "status": "PASS",
+        "details": {
+          "actual": "ISOLATED_TECHNICAL_ACCEPTANCE_ONLY"
+        }
+      }
+    ]
+  },
+  "pipeline": {
+    "counts": {
+      "PASS": 24
+    },
+    "cases": [
+      {
+        "id": "P01",
+        "status": "PASS",
+        "details": {
+          "observations": 0,
+          "reviews": 0,
+          "comparisons": 0,
+          "measurement_groups": 11,
+          "minimum_repetitions": 3,
+          "core_protocols": 2
+        }
+      },
+      {
+        "id": "P02",
+        "status": "PASS",
+        "details": {
+          "actual": 3
+        }
+      },
+      {
+        "id": "P03",
+        "status": "PASS",
+        "details": {
+          "actual": 1
+        }
+      },
+      {
+        "id": "P04",
+        "status": "PASS",
+        "details": {
+          "actual": "within_tolerance"
+        }
+      },
+      {
+        "id": "P05",
+        "status": "PASS",
+        "details": {
+          "rejected": "only declared client recordings accepted"
+        }
+      },
+      {
+        "id": "P06",
+        "status": "PASS",
+        "details": {
+          "rejected": "unit mismatch"
+        }
+      },
+      {
+        "id": "P07",
+        "status": "PASS",
+        "details": {
+          "rejected": "attachment missing/outside root"
+        }
+      },
+      {
+        "id": "P08",
+        "status": "PASS",
+        "details": {
+          "rejected": "attachment digest mismatch"
+        }
+      },
+      {
+        "id": "P09",
+        "status": "PASS",
+        "details": {
+          "rejected": "duplicate repetition"
+        }
+      },
+      {
+        "id": "P10",
+        "status": "PASS",
+        "details": {
+          "rejected": "attachment reused; independent repetitions require distinct recordings"
+        }
+      },
+      {
+        "id": "P11",
+        "status": "PASS",
+        "details": {
+          "rejected": "independent reviewer required"
+        }
+      },
+      {
+        "id": "P12",
+        "status": "PASS",
+        "details": {
+          "rejected": "review does not match observation"
+        }
+      },
+      {
+        "id": "P13",
+        "status": "PASS",
+        "details": {
+          "rejected": "accepted review needs all attestations"
+        }
+      },
+      {
+        "id": "P14",
+        "status": "PASS",
+        "details": {
+          "rejected": "review predates recording"
+        }
+      },
+      {
+        "id": "P15",
+        "status": "PASS",
+        "details": {
+          "rejected": "comparison requires complete reviewed group"
+        }
+      },
+      {
+        "id": "P16",
+        "status": "PASS",
+        "details": {
+          "rejected": "scenario hash mismatch"
+        }
+      },
+      {
+        "id": "P17",
+        "status": "PASS",
+        "details": {
+          "rejected": "group binding mismatch"
+        }
+      },
+      {
+        "id": "P18",
+        "status": "PASS",
+        "details": {
+          "rejected": "unsupported metric for measurement"
+        }
+      },
+      {
+        "id": "P19",
+        "status": "PASS",
+        "details": {
+          "rejected": "tolerance rationale required"
+        }
+      },
+      {
+        "id": "P20",
+        "status": "PASS",
+        "details": {
+          "rejected": "engine commit not selected baseline"
+        }
+      },
+      {
+        "id": "P21",
+        "status": "PASS",
+        "details": {
+          "rejected": "setup mismatch"
+        }
+      },
+      {
+        "id": "P22",
+        "status": "PASS",
+        "details": {
+          "rejected": "approved plan digest mismatch"
+        }
+      },
+      {
+        "id": "P23",
+        "status": "PASS",
+        "details": {
+          "actual": "mismatch"
+        }
+      },
+      {
+        "id": "P24",
+        "status": "PASS",
+        "details": {
+          "actual": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    ]
+  },
+  "native_regression_log_extracts": [
+    "2026-12-08T07:27:50.3360534Z Ran 126 tests in 0.348s",
+    "2026-12-08T07:27:50.5448221Z Validated structure: 143 champions; 6 rules; 279 claims. No source truth certification.",
+    "2026-12-08T07:27:51.1869730Z   \"checks\": 68,",
+    "2026-12-08T07:27:52.8795604Z Ran 338 tests in 1.507s",
+    "2026-12-08T07:27:52.9589368Z   \"decision\": \"BLOCKED\","
+  ],
+  "first_attempt": {
+    "run_id": 48010759041,
+    "remediation": "FAIL: bytes not JSON serializable in audit output Z03; fixed boolean serialization before rerun",
+    "not_product_failure": true
+  },
+  "protected_baseline": {
+    "original_blobs": 587,
+    "unchanged": 586,
+    "modified_only": ".github/workflows/suite-core.yml",
+    "old_blob": "a9bd12f986756c8ac0e06e1317881e6a6f23a594",
+    "new_blob": "a36cbd5e1cbf7e213f5b4110b9fbb645b81f76cb"
+  },
+  "findings": [
+    {
+      "id": "FA-11",
+      "status": "REMEDIATED_PENDING_MERGE",
+      "scope": "Core pull_request path filter only",
+      "evidence": "I02 and isolation NO_GAP; official Core PR QA PASS"
+    },
+    {
+      "id": "FA-12",
+      "status": "TEST_ONLY_ACCEPTED_DISTRIBUTION_BLOCKED",
+      "scope": "20 tests, two in-memory blocked standalone packages; no native package gate changes",
+      "remaining": "Third-party rights, embedded data rights, actual development/release packaging decisions"
+    },
+    {
+      "id": "FA-13",
+      "status": "TEST_ONLY_ACCEPTED_EMPIRICAL_BLOCKED",
+      "scope": "23 synthetic calibration binding tests",
+      "remaining": "Authenticated independent principals and review authority, real capture, predeclared empirical tolerance, production policy"
+    }
+  ],
+  "merge_decision": "eligible for internal audit integration, subject to PR final head and checks",
+  "runtime_activation_allowed": false
+}
