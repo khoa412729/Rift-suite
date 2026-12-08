@@ -1,0 +1,56 @@
+name: Foundation audit Round 08 isolation and evidence
+on:
+  push:
+    branches: [audit/foundation-round-06-snapshot]
+    paths: ['docs/audit/round08/**', '.github/workflows/audit-round08.yml']
+permissions:
+  contents: read
+jobs:
+  isolation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Protected tree guard
+        run: git diff --exit-code b9508bc26aca9b59e023c905ce95f4c3368d5f29 HEAD -- core laboratory strategy yi-lab migration AGENTS.md README.md .github/workflows/suite-core.yml .github/workflows/suite-laboratory.yml .github/workflows/suite-strategy.yml .github/workflows/suite-yi-lab.yml
+      - name: Install test tools
+        run: |
+          python -m pip install playwright==1.57.0
+          npm install -g typescript@5.8.3
+          python -m playwright install --with-deps chromium
+      - run: python docs/audit/round08/isolation.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: round08-isolation-evidence
+          path: |
+            /tmp/r08-isolation.json
+            /tmp/r08-python-imports.json
+          if-no-files-found: error
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python docs/audit/round08/evidence.py
+      - run: cd yi-lab && python -m unittest discover -s tests -v
+      - run: cd yi-lab && python -m yilab.quality --allow-blocked
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: round08-evidence-tests
+          path: /tmp/r08-evidence.json
+          if-no-files-found: error

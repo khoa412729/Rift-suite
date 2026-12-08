@@ -1,0 +1,3 @@
+# Round 08 audit-only isolation and evidence pipeline
+
+Run isolation.py and evidence.py in a full private Suite checkout. Tool installation is online; observed runtime smoke is offline. Builds/package generation are disposable CI checkout only; package contents not uploaded, only metadata and import inventory. Python audit hook traces observed Python file opens and blocks Python socket connects, not an OS sandbox or exhaustive transitive graph. Node and browser have separate scope. CI paths evaluated for actual existing simple patterns; no workflow edits outside new audit workflow. Evidence fixtures are synthetic and never written to authoring ledgers. Native calibration is diagnostic only. All gates remain untouched.
