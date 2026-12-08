@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "status": "D4_READINESS_REVIEW_ONLY_CUTOVER_BLOCKED",
+  "base_commit": "5d3fa672422acf5e01c94aae47a72c652effe732",
+  "main_baseline": "6f613fe2d074fe2b5a9391d58fd5acefa55d5038",
+  "source_blobs": {
+    "core/sources/registry.json": "8549f361969d4f4778be4f1f39b3e007aaee7eef",
+    "core/sources/rights_review.json": "1cb43d93eda1883a21a60d46108ad2c404ee36a7",
+    "core/sources/use_policy.json": "69e1c3b5ea3f27ee3e42fd009f35be085ccaa8e7",
+    "core/baseline/owner_authorization.json": "fa545e6c96f2ab369d95c83e4057b6138ac88090",
+    "core/integration/consumer_contract.json": "10173e3e0ab43e8b7c29ac4f883fd5f0a405ca9a",
+    "core/integration/snapshot_contract.json": "b0b9f1c21b282a7faca4337b09c0a0c01a8fda17",
+    "core/knowledge/research.json": "5a3aa0c006a92409b85d105f2fbeabb90dc76c52",
+    "docs/audit/DECOUPLING_D3_FINAL_ACCEPTANCE.json": "43480b04711d017d820081d45e3252e4d001dd91",
+    "docs/audit/DECOUPLING_D2_EXECUTION_EVIDENCE.json": "f01de9da7fd448f70b85292a1acf777334550324",
+    "docs/audit/decoupling/execution_evidence.json": "8cfc4817c24dd8d93174616f83e1bc97ef63f1b6"
+  },
+  "source_review": {
+    "count": 19,
+    "counts": {
+      "conditional": 4,
+      "unresolved": 8,
+      "restricted": 7
+    },
+    "rights_review_rows": 19,
+    "field_approvals": 0,
+    "claims": 458,
+    "claim_source_counts": {
+      "riot_global": 364,
+      "wrstats": 70,
+      "wrpocket": 19,
+      "wildriftcore_external": 1,
+      "riftpatchnotes": 2,
+      "wildrifter": 2
+    },
+    "rows": [
+      {
+        "source_id": "riot_global",
+        "upstream_family": "riot",
+        "registry_rights": "conditional",
+        "review_status": "conditional",
+        "claim_count": 364,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "terms_page_retrieved_not_data_endpoint",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "tencent_cn",
+        "upstream_family": "tencent_cn",
+        "registry_rights": "unresolved",
+        "review_status": "unresolved",
+        "claim_count": 0,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "public_documentation_found",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "client_observations",
+        "upstream_family": "client_observation",
+        "registry_rights": "conditional",
+        "review_status": "conditional",
+        "claim_count": 0,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "case_by_case_no_endpoint",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "liquipedia_wr",
+        "upstream_family": "liquipedia",
+        "registry_rights": "conditional",
+        "review_status": "conditional",
+        "claim_count": 0,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "terms_search_only_direct_403",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "wildrift_tools",
+        "upstream_family": "wildrift_tools",
+        "registry_rights": "unresolved",
+        "review_status": "unresolved",
+        "claim_count": 0,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "listing_found_terms_unavailable",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "wrstats",
+        "upstream_family": "wrstats",
+        "registry_rights": "restricted",
+        "review_status": "restricted",
+        "claim_count": 70,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "terms_page_retrieved_not_data_endpoint",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "wildrifter",
+        "upstream_family": "mixed_upstream",
+        "registry_rights": "restricted",
+        "review_status": "restricted",
+        "claim_count": 2,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "terms_page_retrieved_not_data_endpoint",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "wildriftfire",
+        "upstream_family": "mixed_upstream",
+        "registry_rights": "restricted",
+        "review_status": "restricted",
+        "claim_count": 0,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "terms_page_retrieved_not_data_endpoint",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "riftpatchnotes",
+        "upstream_family": "riot",
+        "registry_rights": "unresolved",
+        "review_status": "unresolved",
+        "claim_count": 2,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "public_documentation_found",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "wrpocket",
+        "upstream_family": "mixed_upstream",
+        "registry_rights": "unresolved",
+        "review_status": "unresolved",
+        "claim_count": 19,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "public_documentation_found",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "wrstat",
+        "upstream_family": "mixed_upstream",
+        "registry_rights": "unresolved",
+        "review_status": "unresolved",
+        "claim_count": 0,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "public_documentation_found",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "hub_game",
+        "upstream_family": "mixed_upstream",
+        "registry_rights": "restricted",
+        "review_status": "restricted",
+        "claim_count": 0,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "public_documentation_found",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "timlindeijer",
+        "upstream_family": "tencent_cn",
+        "registry_rights": "restricted",
+        "review_status": "restricted",
+        "claim_count": 0,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "public_documentation_found",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "ry2x",
+        "upstream_family": "tencent_cn",
+        "registry_rights": "unresolved",
+        "review_status": "unresolved",
+        "claim_count": 0,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "public_documentation_found",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "wrchina",
+        "upstream_family": "tencent_cn",
+        "registry_rights": "restricted",
+        "review_status": "restricted",
+        "claim_count": 0,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "public_documentation_found",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "wildriftmeta",
+        "upstream_family": "mixed_upstream",
+        "registry_rights": "unresolved",
+        "review_status": "unresolved",
+        "claim_count": 0,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "public_documentation_found",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "community_reports",
+        "upstream_family": "unresolved",
+        "registry_rights": "conditional",
+        "review_status": "conditional",
+        "claim_count": 0,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "case_by_case_no_endpoint",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "leagueoflegends_wiki",
+        "upstream_family": "unresolved",
+        "registry_rights": "unresolved",
+        "review_status": "unresolved",
+        "claim_count": 0,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "robots_blocked",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      },
+      {
+        "source_id": "wildriftcore_external",
+        "upstream_family": "tencent_cn",
+        "registry_rights": "restricted",
+        "review_status": "restricted",
+        "claim_count": 1,
+        "review_ref": "sources/rights_review.json",
+        "access_review": "public_documentation_found",
+        "field_approval_count": 0,
+        "cutover": "NOT_AUTHORIZED"
+      }
+    ],
+    "limitations": "Existing internal preliminary records, not fresh external legal assessment or permission. Conditional is not cleared."
+  },
+  "O1": {
+    "status": "BLOCKED_FIELD_RIGHTS",
+    "existing_owner_authorization": "R2-OWNER-20261130",
+    "internal_actions": [
+      "read",
+      "validate",
+      "analyze",
+      "compare",
+      "develop adapters",
+      "test against the original pinned files"
+    ],
+    "distribution": "not_cleared_for_third_party_content",
+    "field_requirements": [
+      "source_id",
+      "exact_locator",
+      "field",
+      "access_method",
+      "rights_basis",
+      "upstream_identity",
+      "scope",
+      "reviewer",
+      "review_date"
+    ],
+    "intended_use": "OWNER_TO_SPECIFY",
+    "actual_permissions": "NOT_ESTABLISHED"
+  },
+  "O2": {
+    "status": "BLOCKED_REAL_CAPTURE_AND_INDEPENDENT_REVIEW",
+    "note": "Synthetic engine evidence is not client evidence."
+  },
+  "O5": {
+    "status": "NOT_APPROVED",
+    "prerequisites": [
+      "O1",
+      "O2"
+    ],
+    "decisions": [
+      {
+        "id": "canonical_authority",
+        "status": "NOT_COMPLETED"
+      },
+      {
+        "id": "consumer_activation",
+        "status": "NOT_APPROVED"
+      },
+      {
+        "id": "release",
+        "status": "BLOCKED"
+      }
+    ],
+    "note": "General engineering delegation and existing private R2 owner authorization do not constitute O5."
+  },
+  "consumers": [
+    {
+      "repository": "khoa412729/Rift-Laboratory",
+      "role": "simulation and legacy compatibility",
+      "existing_contract_migration": "pilot",
+      "runtime_activation": false,
+      "readiness": "D2_PROJECTION_AND_D3_INTERNAL_REFACTOR_TECHNICALLY_ACCEPTED_SEPARATELY",
+      "cutover": "BLOCKED"
+    },
+    {
+      "repository": "khoa412729/Rift-Strategy",
+      "role": "decision support and local strategic model",
+      "existing_contract_migration": "not_started",
+      "runtime_activation": false,
+      "readiness": "REFERENCE_ONLY_NO_D4_CUTOVER",
+      "cutover": "BLOCKED"
+    },
+    {
+      "repository": "khoa412729/Yi-Lab",
+      "role": "specialized interaction model and client observations",
+      "existing_contract_migration": "not_started",
+      "runtime_activation": false,
+      "readiness": "REFERENCE_ONLY_NO_D4_CUTOVER",
+      "cutover": "BLOCKED"
+    }
+  ],
+  "technical_evidence": {
+    "D2": {
+      "status": "BYTE_IDENTICAL_REHEARSAL_ACCEPTED_ONLY",
+      "run_id": 48038548334,
+      "scope": "baseline projection rehearsal"
+    },
+    "D3": {
+      "status": "TECHNICAL_D3_ACCEPTED_SCOPED_CANDIDATE_ONLY",
+      "run_id": 48044333706,
+      "scope": "internal helper refactor; candidate hashes are different from D2 baseline; no combined cutover test"
+    },
+    "D1": "BOUNDED_REVIEW_COMPLETE_NO_SEMANTIC_EXTRACTION",
+    "d0_exact_registry_url_links": 2
+  },
+  "rollback": {
+    "status": "ISOLATED_TECHNICAL_REHEARSAL_ONLY",
+    "governed_cutover_rollback": "NOT_RUN",
+    "requirements": [
+      "approved prior consumer commits and snapshot identities",
+      "offline native compatibility",
+      "authorized migration rollback drill",
+      "separate owner decision"
+    ]
+  },
+  "preserve": {
+    "pins": true,
+    "source_rights": true,
+    "authority": "Lab pinned originals; Core target only",
+    "native_gates": true,
+    "raw_distribution": "BLOCKED",
+    "activation_allowed": false,
+    "release": "BLOCKED"
+  },
+  "next": "O1 intended-use and field-level permissions evidence, O2 client captures and independent review; prepare O5 separate decision records only after prerequisites. No D5 removal."
+}
