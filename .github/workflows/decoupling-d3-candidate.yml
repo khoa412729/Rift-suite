@@ -2,6 +2,7 @@ name: Decoupling D3 candidate integration
 on:
   push:
     branches: [dev/decoupling-d3-candidate]
+    paths: ['laboratory/**', 'docs/audit/decoupling-d3/verify_candidate.py', '.github/workflows/decoupling-d3-candidate.yml']
   workflow_dispatch:
 permissions:
   contents: read
