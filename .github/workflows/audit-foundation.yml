@@ -1,0 +1,401 @@
+name: Foundation audit compatibility and regression
+on:
+  push:
+    branches: [audit/foundation-round-01]
+    paths: ['docs/audit/harness/**', '.github/workflows/audit-foundation.yml']
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Verify protected module trees and existing workflows unchanged
+        run: |
+          git diff --exit-code 1e70b8b3987ff75a93f56480d4f406a31b94c6e5 HEAD -- core laboratory strategy yi-lab migration AGENTS.md README.md .github/workflows/suite-core.yml .github/workflows/suite-laboratory.yml .github/workflows/suite-strategy.yml .github/workflows/suite-yi-lab.yml
+      - name: Execute compatibility vectors
+        run: python docs/audit/harness/run.py /tmp/rift-compatibility-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: round03-compatibility-results
+          path: /tmp/rift-compatibility-results.json
+          if-no-files-found: error
+  metadata:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -v
+      - run: python tools/check_baseline.py
+      - run: python tools/check_knowledge.py
+      - run: python -m tools.check_evidence
+      - run: python -m tools.check_patches
+      - run: python -m tools.check_research_batch
+      - run: python -m tools.research_lookup
+      - run: python -m tools.quality_inventory
+      - run: python -m tools.check_reviews
+      - run: python -m tools.patch_history
+      - run: python -m tools.field_presence
+      - run: python -m tools.check_snapshot_contract
+      - run: python -m tools.r2_local_reader ../laboratory
+      - run: python -m tools.build_reference --out out/rift-core-reference.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rift-core-reference-only
+          path: core/out/rift-core-reference.zip
+
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: laboratory
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Install pinned test tools
+        run: |
+          python -m pip install playwright==1.57.0
+          npm install -g typescript@5.8.3
+          python -m playwright install --with-deps chromium
+          chromium_path=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          test -x "$chromium_path"
+          sudo ln -sf "$chromium_path" /usr/bin/chromium
+          /usr/bin/chromium --version
+      - name: Run fresh quality gate and package candidate
+        id: gate
+        shell: bash
+        run: |
+          set +e
+          python dev/quality_gate.py --allow-blocked --out "$RUNNER_TEMP/Rift_Laboratory_candidate.zip"
+          rc=$?
+          set -e
+          python - "$rc" <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          path = Path('qa/quality/release_gate.json')
+          report = json.loads(path.read_text()) if path.exists() else {}
+          status = report.get('status', 'FAIL')
+          required = {'build', 'package', 'focused', 'consolidation', 'completion', 'manual_stress', 'finalization', 'inherited'}
+          suites = report.get('suites', {})
+          if any(suites.get(name, {}).get('status') != 'PASS' for name in required):
+              status = 'FAIL'
+          if status not in ('PASS', 'BLOCKED', 'FAIL'):
+              status = 'FAIL'
+          if int(sys.argv[1]) != 0:
+              status = 'FAIL'
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f'release_status={status}\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write(f'## Release status: {status}\n\nBLOCKED is candidate-only; it is not release eligibility.\n')
+          if status == 'FAIL':
+              sys.exit(1)
+          PY
+          test -s "$RUNNER_TEMP/Rift_Laboratory_candidate.zip"
+      - name: Upload run evidence and checkpoint QA files
+        if: ${{ always() && steps.gate.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-evidence
+          path: |
+            laboratory/qa/quality/
+            laboratory/qa/v11/*.json
+            laboratory/qa/v11/inherited/
+            laboratory/qa/regression/*.json
+            laboratory/qa/regression/*.log
+            laboratory/qa/regression/*.status
+            laboratory/MANIFEST.json
+          if-no-files-found: error
+      - name: Upload candidate package
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rift-laboratory-candidate
+          path: ${{ runner.temp }}/Rift_Laboratory_candidate.zip
+          if-no-files-found: error
+
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: strategy
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify all pinned historical regression fixtures from Suite
+        run: |
+          git fetch --no-tags origin refs/heads/archive/source-snapshot-objects
+          python ../migration/read_checkpoint.py --verify-all
+      - name: Protected foundation
+        run: python scripts/verify_foundation.py
+      - name: Product boundary packaging and negative controls
+        run: |
+          python v1c/product_boundary.py
+          python v1c/qa_boundary.py
+      - name: Research schema and negative controls
+        run: |
+          python v1c/validate_research.py
+          python v1c/qa_schema.py
+      - name: Reproducible HTML
+        run: |
+          python v1c/build.py /tmp/strategist-rebuilt.html
+          cmp /tmp/strategist-rebuilt.html Rift_Strategist_v1c_internal.html
+      - name: Editorial fixture preflight
+        run: python v1c/qa_fixture_preflight.py
+      - name: Install browser QA dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          browser=$(python -c 'from playwright.sync_api import sync_playwright; w=sync_playwright().start(); print(w.chromium.executable_path); w.stop()')
+          sudo ln -sf "$browser" /usr/bin/chromium
+      - name: UI and data contracts
+        run: |
+          python dev/qa1162.py Rift_Strategist_v1c_internal.html
+          python dev/qa1163.py Rift_Strategist_v1c_internal.html
+          python dev/qa_contract_v1b.py Rift_Strategist_v1c_internal.html baseline/Rift_Strat_Data_Pack_7_3g_v11_0_1.json
+      - name: Decision context controls
+        run: |
+          set -o pipefail
+          python v1c/qa_decision_context.py Rift_Strategist_v1c_internal.html | tee /tmp/decision-context.json
+      - name: Reviewed control-window decision controls
+        run: |
+          set -o pipefail
+          python v1c/qa_control_windows.py Rift_Strategist_v1c_internal.html | tee /tmp/control-windows.json
+      - name: Intelligence and all-role regression
+        if: success() || failure()
+        run: python v1c/qa_intelligence.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html
+      - name: Full sampled stress
+        if: success() || failure()
+        run: python dev/stress1163.py Rift_Strategist_v1c_internal.html
+      - name: Version-aware all-role and import compatibility
+        if: success() || failure()
+        run: python v1c/qa110_v1c.py Rift_Strategist_v1c_internal.html
+      - name: Ranking A/B and decision fixture regression
+        if: success() || failure()
+        run: |
+          mkdir -p qa/completion
+          python dev/qa_ranking_completion.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html
+      - name: Historical Draft and briefing exact parity (frozen checkpoint)
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          python ../migration/read_checkpoint.py 104cf5df7931a2c30a2138e0cb6fa110510a9d71 Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-draft-consolidation.html
+          python ../migration/read_checkpoint.py 0803965d55aad6f8b40108854e8cc034afe80a61 Rift_Strategist_v1c_internal.html > /tmp/v1c-verified-draft-consolidation.html
+          python v1c/qa_draft_consolidation.py /tmp/v1c-pre-draft-consolidation.html /tmp/v1c-verified-draft-consolidation.html | tee /tmp/draft-consolidation.json
+      - name: Historical runtime lifecycle exact parity (frozen checkpoint)
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          python ../migration/read_checkpoint.py 14c4d239aa3f8351585e8afb43bc7b5f576357a3 Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-lifecycle.html
+          python ../migration/read_checkpoint.py ba6756b9503c34e291ab6a92f5de3ee4b52e5794 Rift_Strategist_v1c_internal.html > /tmp/v1c-verified-lifecycle.html
+          python v1c/qa_lifecycle.py /tmp/v1c-pre-lifecycle.html /tmp/v1c-verified-lifecycle.html | tee /tmp/lifecycle.json
+      - name: Reviewed target-access decision benchmark
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          python ../migration/read_checkpoint.py 4eccffc8f2034d2d57a306f400877c3b6001f6d8 Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-access.html
+          python v1c/qa_access_windows.py /tmp/v1c-pre-access.html Rift_Strategist_v1c_internal.html | tee /tmp/access-windows.json
+      - name: Reviewed damage-delivery decision benchmark
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          python ../migration/read_checkpoint.py ba6756b9503c34e291ab6a92f5de3ee4b52e5794 Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-delivery.html
+          python v1c/qa_damage_windows.py /tmp/v1c-pre-delivery.html Rift_Strategist_v1c_internal.html | tee /tmp/damage-windows.json
+      - name: Reviewed survivability decision benchmark
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          python ../migration/read_checkpoint.py 0803965d55aad6f8b40108854e8cc034afe80a61 Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-survival.html
+          python v1c/qa_survival_windows.py /tmp/v1c-pre-survival.html Rift_Strategist_v1c_internal.html | tee /tmp/survival-windows.json
+      - name: Reviewed power-window decision benchmark
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          python ../migration/read_checkpoint.py 1f844fc38423c64e317f582b43ded5081bfafb7a Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-power.html
+          python v1c/qa_power_windows.py /tmp/v1c-pre-power.html Rift_Strategist_v1c_internal.html | tee /tmp/power-windows.json
+      - name: Conditional strategic decision synthesis
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          python ../migration/read_checkpoint.py 3284e2b83fb94379a9e70bd99706c738ebf83371 Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-synthesis.html
+          python v1c/qa_synthesis.py /tmp/v1c-pre-synthesis.html Rift_Strategist_v1c_internal.html | tee /tmp/synthesis.json
+      - name: Champion intelligence coverage and reviewed advice
+        if: success() || failure()
+        run: |
+          python ../migration/read_checkpoint.py dfeb24d0aa62e430da1cfa16cf6a611f9943eed5 v1c/research/claims.json > /tmp/roster-prior-claims.json
+          python ../migration/read_checkpoint.py 5e1a5bd7ba5c73c7ca6ec2bfeba44cecea6b4134 v1c/research/claims.json > /tmp/roster-batch-d-claims.json
+          python v1c/qa_roster_completion.py Rift_Strategist_v1c_internal.html /tmp/roster-prior-claims.json /tmp/roster-batch-d-claims.json
+      - name: Scoped two-claim interaction benchmark
+        if: success() || failure()
+        run: |
+          python ../migration/read_checkpoint.py b1c4933026dd9041c1dda42e856dec93c4e3a380 Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-reviewed-pairs.html
+          python ../migration/read_checkpoint.py b1c4933026dd9041c1dda42e856dec93c4e3a380 v1c/research/interaction_rules.json > /tmp/v1c-prior-pair-rules.json
+          python ../migration/read_checkpoint.py e04f162ebcd1f5bc95d00bade85fcbb7446cd6b7 v1c/qa/mechanism_engine_manifest.json > /tmp/v1c-prior-mechanism-manifest.json
+          python ../migration/read_checkpoint.py e04f162ebcd1f5bc95d00bade85fcbb7446cd6b7 Rift_Strategist_v1c_internal.html > /tmp/v1c-prior-mechanism.html
+          python v1c/qa_reviewed_pairs.py /tmp/v1c-pre-reviewed-pairs.html Rift_Strategist_v1c_internal.html /tmp/v1c-prior-pair-rules.json /tmp/v1c-prior-mechanism-manifest.json /tmp/v1c-prior-mechanism.html
+      - name: Super batch context and exact previous pair preservation
+        if: success() || failure()
+        run: |
+          python ../migration/read_checkpoint.py 62fcb3ddc3dabef178f806c040bbeb42198c7010 Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-superbatch.html
+          python v1c/qa_superbatch.py /tmp/v1c-pre-superbatch.html Rift_Strategist_v1c_internal.html
+      - name: Debt consolidation exact parity and uncertainty
+        if: success() || failure()
+        run: |
+          python ../migration/read_checkpoint.py 1f4f1160e3ba3613726fd783ce790aa3de77e72c Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-debt-consolidation.html
+          python ../migration/read_checkpoint.py bd431035c6b7d365bfab5fe11e735dcc10960798 Rift_Strategist_v1c_internal.html > /tmp/v1c-verified-debt-consolidation.html
+          python v1c/qa_debt_consolidation.py /tmp/v1c-pre-debt-consolidation.html /tmp/v1c-verified-debt-consolidation.html
+      - name: Knowledge depth and specialist tradeoff parity
+        if: success() || failure()
+        run: |
+          python ../migration/read_checkpoint.py 79e2119dcfa37142af80b4efb77ec87faccb0173 v1c/research/claims.json > /tmp/v1c-depth-e-claims.json
+          python ../migration/read_checkpoint.py 79e2119dcfa37142af80b4efb77ec87faccb0173 v1c/research/interaction_rules.json > /tmp/v1c-depth-e-rules.json
+          python ../migration/read_checkpoint.py 9ef3f1afd780fcad18b86d64a5ade87745f71d89 v1c/research/claims.json > /tmp/v1c-depth-f-claims.json
+          python ../migration/read_checkpoint.py 9ef3f1afd780fcad18b86d64a5ade87745f71d89 v1c/research/interaction_rules.json > /tmp/v1c-depth-f-rules.json
+          python v1c/qa_depth_specialist.py /tmp/v1c-verified-debt-consolidation.html Rift_Strategist_v1c_internal.html /tmp/v1c-depth-e-claims.json /tmp/v1c-depth-e-rules.json /tmp/v1c-depth-f-claims.json /tmp/v1c-depth-f-rules.json
+      - name: Independent editorial decision quality audit (report, not release acceptance)
+        if: success() || failure()
+        run: |
+          python v1c/qa_decision_quality.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html --trace --out /tmp/decision-quality.json
+      - name: Expanded editorial holdout (report, not release acceptance)
+        if: success() || failure()
+        run: python v1c/qa_decision_quality.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html --fixture v1c/qa/decision_quality_holdout.json --trace --out /tmp/decision-quality-holdout.json
+      - name: Single-slot strategic debt attribution (diagnostic report only)
+        if: success() || failure()
+        run: python v1c/qa_decision_quality.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html --fixture v1c/qa/decision_quality_debt_diagnostics.json --trace --out /tmp/decision-quality-debt-diagnostics.json
+      - name: Historical regression reconciliation
+        if: success() || failure()
+        run: python v1c/qa_historical_reconciliation.py Rift_Strategist_v1b_DQ.html Rift_Strategist_v1c_internal.html
+      - name: Current coverage, CSV and storage fallback
+        if: success() || failure()
+        run: python v1c/qa_coverage_contract.py
+      - name: Actual desktop Chromium file-origin compatibility (report)
+        if: success() || failure()
+        run: python v1c/qa_native_file.py
+      - name: Historical architecture exact parity (frozen checkpoint)
+        if: success() || failure()
+        run: |
+          python ../migration/read_checkpoint.py 2f149f721bb9047bf160cde8177ab4d87fd6d5b6 Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-integrity.html
+          python ../migration/read_checkpoint.py 21a25da6ed3840d0d97e1508c9744fb661772f87 Rift_Strategist_v1c_internal.html > /tmp/v1c-verified-integrity.html
+          python v1c/qa_integrity.py /tmp/v1c-pre-integrity.html /tmp/v1c-verified-integrity.html
+      - name: Historical exact role-local threat repair (frozen checkpoint)
+        if: success() || failure()
+        run: |
+          python ../migration/read_checkpoint.py 43b1ae6053e084c9f5b9824533977737cbf807d3 Rift_Strategist_v1c_internal.html > /tmp/v1c-verified-uncertainty.html
+          python v1c/qa_uncertainty.py /tmp/v1c-verified-integrity.html /tmp/v1c-verified-uncertainty.html
+      - name: Current role and build assignment consistency
+        if: success() || failure()
+        run: python v1c/qa_assignment_consistency.py /tmp/v1c-verified-uncertainty.html Rift_Strategist_v1c_internal.html
+      - name: Current carry peel and side assignment controls
+        if: success() || failure()
+        run: |
+          python ../migration/read_checkpoint.py 2f5836cfb62ce2d79fddce122e57ff5180f7ddca Rift_Strategist_v1c_internal.html > /tmp/v1c-pre-team-assignment.html
+          python v1c/qa_team_assignment.py /tmp/v1c-pre-team-assignment.html Rift_Strategist_v1c_internal.html
+      - name: Retain current candidate test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v1c-qa-${{ github.sha }}
+          path: |
+            /tmp/decision-context.json
+            /tmp/control-windows.json
+            /tmp/draft-consolidation.json
+            /tmp/lifecycle.json
+            /tmp/access-windows.json
+            /tmp/damage-windows.json
+            /tmp/survival-windows.json
+            /tmp/power-windows.json
+            /tmp/synthesis.json
+            /tmp/roster-completion.json
+            /tmp/reviewed-pairs.json
+            /tmp/decision-quality.json
+            /tmp/decision-quality-holdout.json
+            /tmp/decision-quality-debt-diagnostics.json
+            /tmp/superbatch.json
+            /tmp/debt-consolidation.json
+            /tmp/depth-specialist.json
+            /tmp/historical-reconciliation.json
+            /tmp/integrity.json
+            /tmp/uncertainty.json
+            /tmp/assignment-consistency.json
+            /tmp/team-assignment.json
+            strategy/v1c/qa/coverage_contract.json
+            strategy/v1c/qa/native_file.json
+            strategy/v1c/qa/intelligence.json
+            strategy/Rift_Strategist_v11_0_6_3_stress_results.json
+            strategy/Rift_Strategist_v11_0_6_final_QA.json
+            strategy/qa/completion/
+          if-no-files-found: warn
+
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: yi-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify local R2 source pins
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root=Path('..').resolve()
+          catalog=json.loads(Path('data/catalog.json').read_text())
+          expected={
+            'laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json':'daeb85e3e815c2e2d6a00bb7e3261c692064c8ee',
+            'laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json':'d598bc6e42be09d8cea9180dc71e65e4395b72d9',
+          }
+          def walk(x):
+            if isinstance(x,dict):
+              if x.get('repository')=='khoa412729/Rift-suite' and x.get('path') in expected:
+                yield x
+              for v in x.values(): yield from walk(v)
+            elif isinstance(x,list):
+              for v in x: yield from walk(v)
+          entries=list(walk(catalog))
+          assert {x['path']:x['blob'] for x in entries}==expected
+          for path,pin in expected.items():
+            data=(root/path).read_bytes()
+            blob=hashlib.sha1(b'blob '+str(len(data)).encode()+bytes([0])+data).hexdigest()
+            assert blob==pin, (path,blob,pin)
+          print('R2 local source pins PASS')
+          PY
+      - run: python -m unittest discover -s tests -v
+      - run: python -m yilab summary
+      - run: python -m yilab.quality --allow-blocked
+      - run: python -m yilab.client_evidence quality/client_observations.json --attachments quality
+      - run: python -m yilab.client_review quality/client_observations.json quality/client_reviews.json --attachments quality
+      - run: python -m yilab.scenario examples/core_combo.json > /tmp/yi-scenario.json
+      - run: python -m yilab.calibration quality/calibration_plans.json
+      - run: python -m yilab.acceptance
+      - run: python -m yilab.champion_research
+      - run: python -m yilab.scenario examples/multi_ally.json > /tmp/yi-multi-ally.json
+      - run: python -m yilab.champion_mapping
+      - run: python -m yilab.mechanism_fixtures
