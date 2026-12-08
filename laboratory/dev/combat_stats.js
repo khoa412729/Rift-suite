@@ -53,6 +53,10 @@ function resolveLegacyValuationMetrics(snap,target,settings,context=null){if(!sn
 const labNum=(x,min,max)=>Math.max(min,Math.min(max,Number.isFinite(+x)?+x:min));
 const dmgFactor6=r=>r>=0?100/(100+r):2-100/(100-r);
 const stat6=(s,k)=>Number.isFinite(s[k])?s[k]:0;
+// Live generic expected crit; distinct from static and champion-specific policy.
+function genericLiveCritFactor(crit,hasInfinityEdge){return 1+Math.min(100,crit)/100*(hasInfinityEdge?1.3:1);}
+// Shared packet resistance dispatch; non-physical/magic remains unmitigated.
+function packetResistanceFactor(kind,armor,mr){return kind==='physical'?dmgFactor6(armor):kind==='magic'?dmgFactor6(mr):1;}
 function attackSpeed10(n,level,itemAsPct=0,db=KDB){const r=db.combat?.attackSpeed?.[n];if(!r||r.status==='conflict'||r.status==='partial'||!Number.isFinite(level)||level<1||level>15||!Number.isInteger(level)||!Number.isFinite(itemAsPct)||itemAsPct<0)return null;const growth=db.growth.slice(0,level).reduce((z,x)=>z+x,0),bonus=r.bonus+r.growth*growth+itemAsPct/100;return {base:r.base,ratio:r.ratio,bonus,uncapped:r.base+r.ratio*bonus,value:Math.min(db.combat.asFormula.cap,r.base+r.ratio*bonus),patch:r.patch,status:r.status,source:r.source};}
 function rank10(v,rank){if(!Array.isArray(v))return Number.isFinite(v)?v:null;if(v.length===1)return v[0];return Number.isInteger(rank)&&rank>=1&&rank<=v.length?v[rank-1]:null;}
 function evaluateEffect10(r,snap,target,rank){if(!r||!snap||['conflict','partial'].includes(r.status))return null;const s=snap.s,b=snap.base;const x={ad:s.ad,baseAd:b.ad,bonusAd:s.ad-b.ad,ap:s.ap,bonusAp:s.ap-(b.ap||0),bonusHp:s.hp-b.hp,maxHp:s.hp,targetMaxHp:target?.hp,targetCurrentHp:target?.currentHp,targetMissingHp:target?.missingHp,armor:s.armor,bonusArmor:s.armor-b.armor,mr:s.mr,bonusMr:s.mr-b.mr,mana:s.mana,crit:s.crit/100};let v=rank10(r.base,rank);if(v===null)return null;for(const [k,coef] of Object.entries(r.terms)){const c=rank10(coef,rank);if(c===null||!Number.isFinite(x[k]))return null;v+=c*x[k]}return Number.isFinite(v)?Math.max(0,v):null;}
