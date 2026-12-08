@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "run_id": 48041972795,
+  "job_id": 147393344555,
+  "conclusion": "success",
+  "summary": {
+    "tested_commit": "0eb6143b7057356ebafbe7537d3c166d2b362d80",
+    "candidate_source_commit": "0e9479bc82556940fdb06cad4161ada9ea0a4c90",
+    "baseline": "6f613fe2d074fe2b5a9391d58fd5acefa55d5038",
+    "changed_paths": [
+      "laboratory/Rift_Laboratory_v1_1_preview.html",
+      "laboratory/dev/combat_damage.js",
+      "laboratory/dev/combat_defense.js",
+      "laboratory/dev/combat_execution.js",
+      "laboratory/dev/combat_stats.js"
+    ],
+    "protected_baseline_blobs": 617,
+    "pins": 6,
+    "sha256": {
+      "Rift_Laboratory_v1_1_preview.html": "b9ece3beb16cb0a9678ed3e8eefcfc3ab396e3313f778ee59836c1a581bb3f2c",
+      "qa/v11/legacy_compat.html": "0133eb92626b6f5828c4607b30f504417a9974440b0e590576585b2f4fc6a249"
+    },
+    "rebuild_parity": true,
+    "native_suites": {
+      "build": "PASS",
+      "completion": "PASS",
+      "consolidation": "PASS",
+      "finalization": "PASS",
+      "focused": "PASS",
+      "inherited": "PASS",
+      "manual_stress": "PASS",
+      "package": "PASS"
+    },
+    "compatibility_counts": [
+      {
+        "PASS": 20,
+        "EXPECTED_DIFFERENCE": 4,
+        "DIAGNOSTIC": 4,
+        "UNSUPPORTED": 1
+      },
+      {
+        "PASS": 10,
+        "EXPECTED_DIFFERENCE": 2,
+        "DIAGNOSTIC": 2
+      }
+    ],
+    "policy": "PASS",
+    "blocking_debt": [
+      "TD-10",
+      "TD-14",
+      "TD-15",
+      "TD-25"
+    ],
+    "external_blockers": [
+      "EXT-ASSETS",
+      "EXT-RUNES",
+      "EXT-NATIVE",
+      "EXT-CLIENT"
+    ],
+    "release": "BLOCKED",
+    "activation_allowed": false,
+    "worktree_removed": true
+  },
+  "scope": "exact integrated candidate, fresh build and native gate; differential and rollback evidence bound by both artifact hashes to Slice 02 rehearsal run 48040247942",
+  "limitations": [
+    "No exhaustive gameplay equivalence, client verification or governed cutover rollback.",
+    "D1 semantic extraction and D4 authority approval remain open.",
+    "No native debt or release status promoted."
+  ],
+  "activation_allowed": false,
+  "release": "BLOCKED"
+}
