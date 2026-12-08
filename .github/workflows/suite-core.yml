@@ -6,7 +6,7 @@ on:
     paths: ['core/**', 'laboratory/core/**', '.github/workflows/suite-core.yml', 'migration/migration-result.json']
   pull_request:
     branches: [main]
-    paths: ['core/**', '.github/workflows/suite-core.yml', 'migration/migration-result.json']
+    paths: ['core/**', 'laboratory/core/**', '.github/workflows/suite-core.yml', 'migration/migration-result.json']
 permissions:
   contents: read
 jobs:

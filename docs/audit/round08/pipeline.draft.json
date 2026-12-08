@@ -1,0 +1,77 @@
+{
+  "schema": "rift-suite.evidence-pipeline.draft/1",
+  "status": "TEST_ONLY",
+  "stages": [
+    {
+      "id": "REGISTER_PROTOCOL",
+      "owner": "Core / consumer",
+      "requires": [
+        "exact patch, region, mode and client build",
+        "measurement definition, conditions, unit, tolerance rationale fixed before observations"
+      ]
+    },
+    {
+      "id": "CAPTURE",
+      "owner": "authorized human collector",
+      "requires": [
+        "distinct original recording per repetition",
+        "capture time, collector, setup, conditions and SHA-256",
+        "privacy and rights review"
+      ]
+    },
+    {
+      "id": "INTAKE",
+      "owner": "native evidence validator",
+      "requires": [
+        "hash, scope, attachment path, unit, repetition and completeness"
+      ]
+    },
+    {
+      "id": "REVIEW",
+      "owner": "independent human reviewer",
+      "requires": [
+        "actual recording examination",
+        "conditions confirmation",
+        "measurement reproduction",
+        "review bound to observation digest",
+        "reviewer identity separately authenticated in future"
+      ]
+    },
+    {
+      "id": "CALIBRATE",
+      "owner": "consumer",
+      "requires": [
+        "approved plan digest, exact tested source commit",
+        "complete reviewed group, setup, conditions and client build",
+        "input/result hash, metric, predeclared tolerance",
+        "mismatch preserved; diagnostic only"
+      ]
+    },
+    {
+      "id": "ADMIT_REFERENCE",
+      "owner": "Core",
+      "requires": [
+        "Round07 exact claim identity and scope",
+        "rights and provenance review",
+        "no canonical selection"
+      ]
+    },
+    {
+      "id": "ACTIVATE",
+      "owner": "project owner",
+      "status": "BLOCKED",
+      "requires": [
+        "separate rights/authority/consumer approval",
+        "native release and runtime gates unchanged"
+      ]
+    }
+  ],
+  "invariants": {
+    "synthetic": "fixtures only; never persisted as client observations",
+    "client_verified": 0,
+    "release_certified": false,
+    "automatic_promotion": false,
+    "raw_redistribution": false
+  },
+  "notes": "Native Yi review metadata checks are attestations, not authentication. Native calibration engine_commit is declared syntax; test-only wrapper binds selected Git commit, setup and plan digest. Production approvals and independent capture remain unresolved. Core BORK/Lethal protocols remain unexecuted; no new tolerance asserted."
+}

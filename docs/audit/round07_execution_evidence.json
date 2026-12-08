@@ -1,0 +1,849 @@
+{
+  "schema": 1,
+  "tested_commit": "70c8b86b96aa3c7662c030d8dceb0e5bea85f99a",
+  "baseline": "b9508bc26aca9b59e023c905ce95f4c3368d5f29",
+  "evidence_commit": "2e45e70efc96d90738ff956625d4eafd3ae13deb",
+  "counts": {
+    "PASS": 89
+  },
+  "groups": {
+    "identity": 26,
+    "dependency": 18,
+    "admission": 33,
+    "native": 6,
+    "cutover": 6
+  },
+  "descriptor": {
+    "schema": "rift-suite.snapshot-descriptor/1",
+    "version": 1,
+    "kind": "reference_only",
+    "baseline": "R2",
+    "game": "Wild Rift",
+    "patch": "7.3g",
+    "mode": "ranked",
+    "region": "unspecified",
+    "repository": "khoa412729/Rift-suite",
+    "checkout_commit": "b9508bc26aca9b59e023c905ce95f4c3368d5f29",
+    "historical_origin": {
+      "repository": "khoa412729/Rift-Laboratory",
+      "commit": "395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b"
+    },
+    "files": [
+      {
+        "path": "laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+        "blob": "d598bc6e42be09d8cea9180dc71e65e4395b72d9",
+        "bytes": 945599,
+        "sha256": "26c5387361463b107f852be4efa1015f8adfc0c5c66f42b1b7bdd33ad0a0f55d"
+      },
+      {
+        "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+        "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+        "bytes": 550916,
+        "sha256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1"
+      }
+    ],
+    "authority": "inherited_reference_only",
+    "rights": "unresolved_mixed_sources_no_bulk_copy",
+    "raw_payload": false,
+    "activation_allowed": false,
+    "automatic_pin_upgrade": false,
+    "network": false,
+    "release": "BLOCKED"
+  },
+  "descriptor_sha256": "da3ddd7e9430b8bba8ae7981d56614d1bfd792d84a9506519cc25f1b568e8df3",
+  "cutover": {
+    "technical": "PASS",
+    "governance": {
+      "byte_parity": "PASS",
+      "full_lab_quality": "PENDING",
+      "source_rights": "BLOCKED",
+      "canonical_source_transfer": "NOT_COMPLETED",
+      "consumer_runtime_approval": "PENDING",
+      "rollback_test": "NOT_RUN",
+      "official_release": "BLOCKED"
+    },
+    "runtime_activation_allowed": false,
+    "canonical_transfer_allowed": false,
+    "release_allowed": false,
+    "decision": "ISOLATED_TECHNICAL_ACCEPTANCE_ONLY"
+  },
+  "run_id": 47999096088,
+  "source": "parsed actual GitHub Actions logs",
+  "jobs": [
+    {
+      "id": 147249555443,
+      "name": "governance",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147249555787,
+      "name": "consumer-regression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147249555843,
+      "name": "core-regression",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "cases": [
+    {
+      "id": "I01",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "descriptor_sha256": "da3ddd7e9430b8bba8ae7981d56614d1bfd792d84a9506519cc25f1b568e8df3",
+        "files_verified": 2,
+        "reference_only": true,
+        "activation_allowed": false
+      }
+    },
+    {
+      "id": "I02",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "external digest mismatch"
+      }
+    },
+    {
+      "id": "I03",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "external digest mismatch"
+      }
+    },
+    {
+      "id": "I04",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I05",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I06",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I07",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I08",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I09",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I10",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I11",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I12",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I13",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I14",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I15",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I16",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I17",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I18",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I19",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I20",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I21",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I22",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "descriptor differs from pinned policy/identity"
+      }
+    },
+    {
+      "id": "I23",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "duplicate JSON key"
+      }
+    },
+    {
+      "id": "I24",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "nonfinite JSON"
+      }
+    },
+    {
+      "id": "I25",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "missing/external original"
+      }
+    },
+    {
+      "id": "I26",
+      "group": "identity",
+      "status": "PASS",
+      "details": {
+        "rejected": "source hash/blob mismatch"
+      }
+    },
+    {
+      "id": "D01",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": true
+      }
+    },
+    {
+      "id": "D02",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": true
+      }
+    },
+    {
+      "id": "D03",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": true
+      }
+    },
+    {
+      "id": "D04",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": true
+      }
+    },
+    {
+      "id": "D05",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": true
+      }
+    },
+    {
+      "id": "D06",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": true
+      }
+    },
+    {
+      "id": "D07",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": true
+      }
+    },
+    {
+      "id": "D08",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": false
+      }
+    },
+    {
+      "id": "D09",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": false
+      }
+    },
+    {
+      "id": "D10",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": false
+      }
+    },
+    {
+      "id": "D11",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": false
+      }
+    },
+    {
+      "id": "D12",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": false
+      }
+    },
+    {
+      "id": "D13",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": false
+      }
+    },
+    {
+      "id": "D14",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": false
+      }
+    },
+    {
+      "id": "D15",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": false
+      }
+    },
+    {
+      "id": "D16",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": false
+      }
+    },
+    {
+      "id": "D17",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": true
+      }
+    },
+    {
+      "id": "D18",
+      "group": "dependency",
+      "status": "PASS",
+      "details": {
+        "actual": true
+      }
+    },
+    {
+      "id": "E01",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "REFERENCE_ONLY"
+      }
+    },
+    {
+      "id": "E02",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "SCOPE_MISMATCH"
+      }
+    },
+    {
+      "id": "E03",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "SCOPE_MISMATCH"
+      }
+    },
+    {
+      "id": "E04",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "SCOPE_MISMATCH"
+      }
+    },
+    {
+      "id": "E05",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "SCOPE_MISMATCH"
+      }
+    },
+    {
+      "id": "E06",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "REJECTED"
+      }
+    },
+    {
+      "id": "E07",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "REJECTED"
+      }
+    },
+    {
+      "id": "E08",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "REJECTED"
+      }
+    },
+    {
+      "id": "E09",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "REJECTED"
+      }
+    },
+    {
+      "id": "E10",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "REJECTED"
+      }
+    },
+    {
+      "id": "E11",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "REJECTED"
+      }
+    },
+    {
+      "id": "E12",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "REJECTED"
+      }
+    },
+    {
+      "id": "E13",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "REJECTED"
+      }
+    },
+    {
+      "id": "E14",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "TEST_ONLY"
+      }
+    },
+    {
+      "id": "E15",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "REJECTED"
+      }
+    },
+    {
+      "id": "E16",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "TEST_ONLY"
+      }
+    },
+    {
+      "id": "E17",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "REJECTED"
+      }
+    },
+    {
+      "id": "E18",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "UNKNOWN"
+      }
+    },
+    {
+      "id": "E19",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "CONFLICT"
+      }
+    },
+    {
+      "id": "E20",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "REJECTED"
+      }
+    },
+    {
+      "id": "E21",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "REJECTED"
+      }
+    },
+    {
+      "id": "E22",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "CONFLICT"
+      }
+    },
+    {
+      "id": "E23",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "REFERENCE_ONLY"
+      }
+    },
+    {
+      "id": "E24",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "REJECTED"
+      }
+    },
+    {
+      "id": "E25",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "SCOPE_MISMATCH"
+      }
+    },
+    {
+      "id": "E26",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "SCOPE_MISMATCH"
+      }
+    },
+    {
+      "id": "E27",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "SCOPE_MISMATCH"
+      }
+    },
+    {
+      "id": "E28",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "SCOPE_MISMATCH"
+      }
+    },
+    {
+      "id": "E29",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "SCOPE_MISMATCH"
+      }
+    },
+    {
+      "id": "E30",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "SCOPE_MISMATCH"
+      }
+    },
+    {
+      "id": "E31",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "REFERENCE_ONLY"
+      }
+    },
+    {
+      "id": "E32",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "CONFLICT"
+      }
+    },
+    {
+      "id": "E33",
+      "group": "admission",
+      "status": "PASS",
+      "details": {
+        "actual": "REJECTED"
+      }
+    },
+    {
+      "id": "N01",
+      "group": "native",
+      "status": "PASS",
+      "details": {
+        "pins": 2,
+        "read_in_place": true
+      }
+    },
+    {
+      "id": "N02",
+      "group": "native",
+      "status": "PASS",
+      "details": {
+        "reference_bundle_sha256": "7c8a20aff04eff739202cd7eb1ac59754e5bb8514a83607e369504cddae512e5",
+        "records": 458,
+        "ranked_global_exact_records": 0,
+        "runtime_activation": false
+      }
+    },
+    {
+      "id": "N03",
+      "group": "native",
+      "status": "PASS",
+      "details": {
+        "rejected": "trusted external digest mismatch"
+      }
+    },
+    {
+      "id": "N04",
+      "group": "native",
+      "status": "PASS",
+      "details": {
+        "snapshot_governance": "PASS",
+        "lab_build_parity": "PASS",
+        "lab_full_quality": "PENDING",
+        "source_transfer": "NOT_COMPLETED",
+        "release": "BLOCKED"
+      }
+    },
+    {
+      "id": "N05",
+      "group": "native",
+      "status": "PASS",
+      "details": {
+        "native_structural_accepts_synthetic": true,
+        "runtime_promotion": false,
+        "real_claims": 279
+      }
+    },
+    {
+      "id": "N06",
+      "group": "native",
+      "status": "PASS",
+      "details": {
+        "scenario_status": "scenario_model",
+        "client_verified": false,
+        "observations": 0
+      }
+    },
+    {
+      "id": "G01",
+      "group": "cutover",
+      "status": "PASS",
+      "details": {
+        "actual": "PASS"
+      }
+    },
+    {
+      "id": "G02",
+      "group": "cutover",
+      "status": "PASS",
+      "details": {
+        "actual": "HOLD"
+      }
+    },
+    {
+      "id": "G03",
+      "group": "cutover",
+      "status": "PASS",
+      "details": {
+        "actual": "HOLD"
+      }
+    },
+    {
+      "id": "G04",
+      "group": "cutover",
+      "status": "PASS",
+      "details": {
+        "actual": "HOLD"
+      }
+    },
+    {
+      "id": "G05",
+      "group": "cutover",
+      "status": "PASS",
+      "details": {
+        "actual": {
+          "byte_parity": "PASS",
+          "full_lab_quality": "PENDING",
+          "source_rights": "BLOCKED",
+          "canonical_source_transfer": "NOT_COMPLETED",
+          "consumer_runtime_approval": "PENDING",
+          "rollback_test": "NOT_RUN",
+          "official_release": "BLOCKED"
+        }
+      }
+    },
+    {
+      "id": "G06",
+      "group": "cutover",
+      "status": "PASS",
+      "details": {
+        "actual": "ISOLATED_TECHNICAL_ACCEPTANCE_ONLY"
+      }
+    }
+  ],
+  "regression_log_extracts": {
+    "core": [
+      "2026-12-08T06:03:43.4757599Z Ran 126 tests in 0.253s",
+      "2026-12-08T06:03:43.5172662Z {\"lab_build_parity\": \"PASS\", \"lab_full_quality\": \"PENDING\", \"release\": \"BLOCKED\", \"snapshot_governance\": \"PASS\", \"source_transfer\": \"NOT_COMPLETED\"}"
+    ],
+    "consumers": [
+      "2026-12-08T06:03:42.0232394Z Validated structure: 143 champions; 6 rules; 279 claims. No source truth certification.",
+      "2026-12-08T06:03:42.4012598Z   \"checks\": 68,",
+      "2026-12-08T06:03:43.4283392Z Ran 338 tests in 0.853s",
+      "2026-12-08T06:03:43.4635260Z   \"decision\": \"BLOCKED\","
+    ]
+  },
+  "first_run": {
+    "run_id": 47998877136,
+    "tested_commit": "095ecbcdef58a76ae55a3a16272b11a11a34d87e",
+    "governance_pass": 78,
+    "all_three_jobs": "SUCCESS"
+  },
+  "client_verified": false,
+  "main_unchanged": true
+}

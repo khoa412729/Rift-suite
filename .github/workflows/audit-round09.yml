@@ -1,0 +1,89 @@
+name: Foundation audit Round 09 remediation
+on:
+  push:
+    branches: [audit/foundation-round-06-snapshot, main]
+    paths: ['docs/audit/round09/**', '.github/workflows/audit-round09.yml', '.github/workflows/suite-core.yml']
+permissions:
+  contents: read
+jobs:
+  remediation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python docs/audit/round09/test_remediation.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: round09-remediation
+          path: /tmp/r09-remediation.json
+          if-no-files-found: error
+  governance-compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: python docs/audit/harness/run.py /tmp/rift-compatibility-results.json
+      - run: python docs/audit/harness/round04_run.py
+      - run: python docs/audit/round07/test_governance.py
+      - run: python docs/audit/round08/evidence.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: round09-compatibility-governance
+          path: |
+            /tmp/rift-compatibility-results.json
+            /tmp/round04-vectors.json
+            /tmp/round07-evidence.json
+            /tmp/r08-evidence.json
+          if-no-files-found: error
+  isolation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: |
+          python -m pip install playwright==1.57.0
+          npm install -g typescript@5.8.3
+          python -m playwright install --with-deps chromium
+      - run: python docs/audit/round08/isolation.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: round09-isolation
+          path: |
+            /tmp/r08-isolation.json
+            /tmp/r08-python-imports.json
+          if-no-files-found: error
+  native-targeted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: cd core && python -m unittest discover -s tests -v && python -m tools.check_snapshot_contract && python -m tools.r2_local_reader ../laboratory
+      - run: python strategy/v1c/validate_research.py && python strategy/v1c/qa_schema.py
+      - run: cd yi-lab && python -m unittest discover -s tests -v && python -m yilab.quality --allow-blocked

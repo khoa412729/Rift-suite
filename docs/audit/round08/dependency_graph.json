@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "baseline": "b9508bc26aca9b59e023c905ce95f4c3368d5f29",
+  "observed_edges": [
+    {
+      "from": "core:read_originals",
+      "to": "laboratory/core",
+      "kind": "read-in-place",
+      "evidence": [
+        "laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+        "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json"
+      ]
+    },
+    {
+      "from": "laboratory:build",
+      "to": "laboratory/dev",
+      "kind": "assembly",
+      "evidence": [
+        "engine_part1.js",
+        "engine_part2.js",
+        "combat_events.js",
+        "combat_inventory.js",
+        "combat_defense.js",
+        "combat_stats.js",
+        "combat_damage.js",
+        "combat_scheduler.js",
+        "combat_effects.js",
+        "combat_advanced_effects.js",
+        "combat_onhit.js",
+        "combat_resources.js",
+        "combat_champion_adapters.js",
+        "combat_execution.js",
+        "engine_part3.js",
+        "legacy_ui.js"
+      ]
+    },
+    {
+      "from": "laboratory:build",
+      "to": "node/typescript",
+      "kind": "build-tool",
+      "evidence": [
+        "node",
+        "npm"
+      ]
+    },
+    {
+      "from": "strategy:build",
+      "to": "strategy/v1c/research",
+      "kind": "local authoring",
+      "evidence": [
+        "strategy/v1c/research/claims.json",
+        "strategy/v1c/research/interaction_rules.json",
+        "strategy/v1c/research/ontology.json"
+      ]
+    },
+    {
+      "from": "strategy:regression",
+      "to": "Suite archive",
+      "kind": "historical Git fixture",
+      "verified": 24
+    },
+    {
+      "from": "yi-lab:scenario/inherited_stat",
+      "to": "yi-lab/data",
+      "kind": "local derived input",
+      "evidence": [
+        "yi-lab/data/catalog.json",
+        "yi-lab/data/yi_stats.json"
+      ]
+    },
+    {
+      "from": "yi-lab:catalog/CI",
+      "to": "laboratory/core",
+      "kind": "declared pinned upstream provenance, CI check; not observed scenario read",
+      "evidence": [
+        {
+          "repository": "khoa412729/Rift-suite",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee"
+        },
+        {
+          "repository": "khoa412729/Rift-suite",
+          "path": "laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+          "blob": "d598bc6e42be09d8cea9180dc71e65e4395b72d9"
+        }
+      ]
+    }
+  ],
+  "scope": "Observed selected Python file opens, actual JS assembly membership, static import declarations and native file-origin smoke. No exhaustive transitive import resolution, Node instrumentation, or OS sandbox."
+}

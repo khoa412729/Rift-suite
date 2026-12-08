@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "baseline_commit": "b9508bc26aca9b59e023c905ce95f4c3368d5f29",
+  "tested_commit": "4138eb1a6f52d052bd598dadf9d57e337623ba4d",
+  "run_id": 47997401398,
+  "source": "parsed actual GitHub Actions job logs",
+  "jobs": [
+    {
+      "id": 147244009129,
+      "name": "projection",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147244009652,
+      "name": "historical",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "historical": {
+    "phase": "historical_reproduction",
+    "status": "PASS",
+    "pilot_commit": "145d6fd2bbdbd1886d45054ab9a6f68c50735e2d",
+    "original_commit": "395ca6787c14eb0f26b04c23a02ff5c56fdd3a5b",
+    "projection_assertions": 10,
+    "output_sha256": {
+      "Rift_Laboratory_v1_1_preview.html": "5aee0a80e6d5cbaf0baaa67113a36e35133ee2fd8abf4a0ad9e66cc712275d32",
+      "qa/v11/legacy_compat.html": "d3445956c6b6fc5340a52e5b09176bd0426df60fb66607e19d3ab516dda432d5"
+    },
+    "byte_equal": true,
+    "policy": "original policy test executed"
+  },
+  "projection": {
+    "schema": 1,
+    "base_commit": "b9508bc26aca9b59e023c905ce95f4c3368d5f29",
+    "source_sha256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1",
+    "original_engine_blob": "79c21100d444c2a2a3d5e26e5dec128f65abfd33",
+    "template_sha256": "02f5297c3c55e245bbfc92bc67702975c488a438d0c374e2f4c9f436db4a7bf1",
+    "overlay_sha256": "4350c1f0bc8bc95cfae64ee619167503be1579cf6670b9560164e39558447275",
+    "raw_engine_bytes": 225154,
+    "template_bytes": 32595,
+    "literal_utf16_units": 189773,
+    "delta_bytes": 29735,
+    "overlay_bytes": 30258,
+    "sections": {
+      "sources": {
+        "embedded": 54,
+        "pinned": 215,
+        "changed_shared": 0,
+        "pinned_only": 161
+      },
+      "stats": {
+        "embedded": 144,
+        "pinned": 144,
+        "changed_shared": 4,
+        "pinned_only": 0
+      },
+      "abilities": {
+        "embedded": 144,
+        "pinned": 144,
+        "changed_shared": 2,
+        "pinned_only": 0
+      },
+      "items": {
+        "embedded": 147,
+        "pinned": 175,
+        "changed_shared": 88,
+        "pinned_only": 28
+      },
+      "runes": {
+        "embedded": 52,
+        "pinned": 52,
+        "changed_shared": 0,
+        "pinned_only": 0
+      },
+      "combat": {
+        "embedded": 10,
+        "pinned": 10,
+        "changed_shared": 5,
+        "pinned_only": 0
+      }
+    },
+    "exact_reconstruction": true,
+    "authority": "consumer-local legacy compatibility only"
+  },
+  "current": [
+    {
+      "phase": "baseline",
+      "status": "PASS",
+      "sha256": {
+        "Rift_Laboratory_v1_1_preview.html": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+        "qa/v11/legacy_compat.html": "8fe4b0ff420420880f2c697de47f11a019b381ebc4fdba5333e6f987611197b9"
+      },
+      "identity": {
+        "core": "R2",
+        "patch": "7.3g",
+        "coreSHA256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1",
+        "engineSHA256": "95a9abddb2e5d2c54e3fa8462b7c306b4c1663c3f2e2ea566489aa7294914f56",
+        "modelSHA256": "a1add82215640ac0c2f4d1110e1ea770377cb00a04c88ea0622a60bbb15ba3c1"
+      },
+      "nimbus": {
+        "positions": [
+          [
+            "Sorcery",
+            3
+          ]
+        ],
+        "provisional": {
+          "tree": "Sorcery",
+          "row": 3,
+          "status": "USER_REPORTED",
+          "patch": null,
+          "region": null
+        }
+      },
+      "pins_verified": 6,
+      "reproducible": true
+    },
+    {
+      "phase": "projection_parity",
+      "status": "PASS",
+      "sha256": {
+        "Rift_Laboratory_v1_1_preview.html": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+        "qa/v11/legacy_compat.html": "8fe4b0ff420420880f2c697de47f11a019b381ebc4fdba5333e6f987611197b9"
+      },
+      "identity": {
+        "core": "R2",
+        "patch": "7.3g",
+        "coreSHA256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1",
+        "engineSHA256": "95a9abddb2e5d2c54e3fa8462b7c306b4c1663c3f2e2ea566489aa7294914f56",
+        "modelSHA256": "a1add82215640ac0c2f4d1110e1ea770377cb00a04c88ea0622a60bbb15ba3c1"
+      },
+      "nimbus": {
+        "positions": [
+          [
+            "Sorcery",
+            3
+          ]
+        ],
+        "provisional": {
+          "tree": "Sorcery",
+          "row": 3,
+          "status": "USER_REPORTED",
+          "patch": null,
+          "region": null
+        }
+      },
+      "byte_equal": true,
+      "reproducible": true,
+      "projection_assertions": 10,
+      "architecture_input": "reconstructed source mirror"
+    },
+    {
+      "phase": "candidate_regression",
+      "status": "PASS",
+      "release_status": "BLOCKED",
+      "runtime_sha256": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+      "suites": {
+        "build": "PASS",
+        "completion": "PASS",
+        "consolidation": "PASS",
+        "finalization": "PASS",
+        "focused": "PASS",
+        "inherited": "PASS",
+        "manual_stress": "PASS",
+        "package": "PASS"
+      },
+      "policy_test": "PASS",
+      "blocking_debt": [
+        "TD-10",
+        "TD-14",
+        "TD-15",
+        "TD-25"
+      ],
+      "external_blockers": [
+        "EXT-ASSETS",
+        "EXT-RUNES",
+        "EXT-NATIVE",
+        "EXT-CLIENT"
+      ]
+    },
+    {
+      "phase": "rollback",
+      "status": "PASS",
+      "sha256": {
+        "Rift_Laboratory_v1_1_preview.html": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+        "qa/v11/legacy_compat.html": "8fe4b0ff420420880f2c697de47f11a019b381ebc4fdba5333e6f987611197b9"
+      },
+      "identity": {
+        "core": "R2",
+        "patch": "7.3g",
+        "coreSHA256": "cea3e1b537d14535190218814b261b34857765a838e19bb55714fa0befbbdcf1",
+        "engineSHA256": "95a9abddb2e5d2c54e3fa8462b7c306b4c1663c3f2e2ea566489aa7294914f56",
+        "modelSHA256": "a1add82215640ac0c2f4d1110e1ea770377cb00a04c88ea0622a60bbb15ba3c1"
+      },
+      "byte_equal": true,
+      "reproducible": true,
+      "restored_source": true,
+      "pins_verified": 6
+    }
+  ],
+  "connector_independent_check": {
+    "semantic_equal": true,
+    "lexical_equal": true,
+    "delta_matches_historical": true,
+    "scope": "independent connector evaluation of freshly generated structural delta vs preserved historical delta; not a CI assertion"
+  },
+  "scope": "isolated build-time pilot in disposable worktrees; no runtime activation",
+  "client_verified": false,
+  "source_rights": "BLOCKED",
+  "canonical_transfer": "NOT_COMPLETED",
+  "main_unchanged": true
+}
