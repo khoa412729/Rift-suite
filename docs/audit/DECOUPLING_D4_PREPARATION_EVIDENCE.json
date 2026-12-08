@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "run_id": 48047732264,
+  "jobs": [
+    {
+      "id": 147413147871,
+      "name": "governance-metadata",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "summary": {
+    "tested_commit": "9289b725e2c4d65f96012df8f2181392454b7735",
+    "D4_checkpoint": "acc519757d5ab1d551b48d0202c72ae2a4dadb6f",
+    "protected_baseline_blobs": 617,
+    "inherited_D3_changes": 5,
+    "pins": 6,
+    "sources": 19,
+    "source_rights": {
+      "conditional": 4,
+      "restricted": 7,
+      "unresolved": 8
+    },
+    "claims": 458,
+    "claim_rights": {
+      "conditional": 364,
+      "restricted": 73,
+      "unresolved": 21
+    },
+    "fields": 242,
+    "fields_with_claims": 214,
+    "fields_without_claims": 28,
+    "source_field_groups": 261,
+    "distinct_locators": 30,
+    "field_approvals": 0,
+    "reviewer_approved": 0,
+    "negative_controls": 8,
+    "O1": "BLOCKED",
+    "O2": "BLOCKED",
+    "O5": "NOT_APPROVED",
+    "cutover": "BLOCKED",
+    "canonical_transfer": "NOT_COMPLETED",
+    "governed_rollback": "NOT_RUN",
+    "activation_allowed": false,
+    "release": "BLOCKED",
+    "scope": "metadata-only governance preparation; existing preliminary dispositions, no fresh legal assessment, no source payloads"
+  },
+  "scope": "metadata completeness and fail-closed draft validation only",
+  "limitations": [
+    "Existing preliminary rights dispositions only; no current legal verification or new permission.",
+    "No owner confirmation, client captures, source authority transfer, combined cutover or native release acceptance. Proposed scope remains unsigned.",
+    "Metadata matrices contain claim identifiers and locators, not raw values or source content. Existing native gates and inherited D3 candidate unchanged."
+  ],
+  "release": "BLOCKED",
+  "activation_allowed": false
+}
