@@ -30261,7 +30261,8 @@
         "stats.mana",
         "effect.cc_ability_haste",
         "effect.chain_heal_ratio",
-        "effect.chain_shield_ratio"
+        "effect.chain_shield_ratio",
+        "stats.physical_vamp"
       ]
     },
     "duplicate_scopes_skipped": [],
@@ -30328,7 +30329,7 @@
       "spell_added": 9,
       "item_added": 224,
       "item_entities": 32,
-      "new_fields": 54,
+      "new_fields": 55,
       "exact_ranked_admissions": 0
     },
     "spell_boundaries": {
@@ -30377,7 +30378,7 @@
     "source_boundaries": [
       "Mikael published immunity exclusions do not establish Cleanse spell exclusions.",
       "Original small-scale distances are not converted to later distance convention.",
-      "Physical vamp uses existing lifesteal field only where publisher explicitly says Physical Vamp; no omnivamp substitution.",
+      "Physical Vamp is separately typed from lifesteal and omnivamp; do not infer their eligible damage classes.",
       "7.2 historical values retained even when later patches adjust them. No runtime activation."
     ],
     "validation": {
@@ -30386,6 +30387,18 @@
       "local_native_refresh_run": false,
       "reason": "Connector-only repository access; existing derived report algorithms reproduced, native CI required.",
       "protected_pin_read_in_place": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee"
+    },
+    "semantic_correction": {
+      "baseline": "b3f2d6ddcd912b376bacca6d09b8b7cb7d8497f8",
+      "claim_ids": [
+        "assetdepth-7.2-item-mercurial-scimitar-stats-lifesteal-20261209",
+        "assetdepth-7.2-item-gunmetal-greaves-stats-lifesteal-20261209"
+      ],
+      "field_before": "stats.lifesteal",
+      "field_after": "stats.physical_vamp",
+      "scope": "Only two new 7.2 publisher claims; prior historical lifesteal records untouched. Stable IDs preserve references.",
+      "native_ci": "pending",
+      "validation": "Field vocabulary and field presence recomputed; no ledger count, patch, source, unit or value change."
     }
   }
 }

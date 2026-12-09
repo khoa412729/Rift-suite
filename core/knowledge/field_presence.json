@@ -105,8 +105,8 @@
       ]
     },
     "item": {
-      "defined": 97,
-      "represented_any_patch": 96,
+      "defined": 98,
+      "represented_any_patch": 97,
       "represented_target_patch": 24,
       "missing_any_patch": [
         "recipe"
@@ -184,6 +184,7 @@
         "stats.mana_regen_ratio",
         "stats.movement_speed_bonus",
         "stats.omnivamp",
+        "stats.physical_vamp",
         "stats.tenacity"
       ]
     },

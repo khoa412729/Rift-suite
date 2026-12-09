@@ -760,6 +760,10 @@
       "effect.chain_shield_ratio": [
         "probability",
         "ratio"
+      ],
+      "stats.physical_vamp": [
+        "probability",
+        "ratio"
       ]
     },
     "rune": {

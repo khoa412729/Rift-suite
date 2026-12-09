@@ -456,6 +456,10 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "Spell/item followup 2340→2573; 9 spell and 224 item claims. Pinned catalog any-reference 86→107/175. Native CI pending."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "Separated two 7.2 Physical Vamp claims from lifesteal; preserved IDs and historical records. Native CI pending."
         }
       ],
       "next_action": "C3: retain unresolved exact-scope rune mechanisms; continue equipment, summoner spells, combat and quantitative consumer demands."

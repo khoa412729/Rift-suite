@@ -47323,7 +47323,7 @@
       "id": "assetdepth-7.2-item-mercurial-scimitar-stats-lifesteal-20261209",
       "entity_id": "item:mercurial-scimitar",
       "domain": "item",
-      "field": "stats.lifesteal",
+      "field": "stats.physical_vamp",
       "value": 0.1,
       "unit": "ratio",
       "patch": "7.2",
@@ -47335,7 +47335,7 @@
       "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
       "retrieved_at": "2026-12-09",
       "upstream_identity": "riot",
-      "limitations": "Publisher-reported historical balance fact; no current Ranked carry-forward or client verification."
+      "limitations": "Publisher-reported historical balance fact; no current Ranked carry-forward or client verification. Publisher labels this Physical Vamp; no assumption of basic-attack-only lifesteal. Stable claim ID retains original suffix for reference continuity."
     },
     {
       "id": "assetdepth-7.2-item-mercurial-scimitar-effect-cc-immunity-duration-20261209",
@@ -50008,7 +50008,7 @@
       "id": "assetdepth-7.2-item-gunmetal-greaves-stats-lifesteal-20261209",
       "entity_id": "item:gunmetal-greaves",
       "domain": "item",
-      "field": "stats.lifesteal",
+      "field": "stats.physical_vamp",
       "value": 0.05,
       "unit": "ratio",
       "patch": "7.2",
@@ -50020,7 +50020,7 @@
       "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
       "retrieved_at": "2026-12-09",
       "upstream_identity": "riot",
-      "limitations": "Publisher-reported historical balance fact; no current Ranked carry-forward or client verification."
+      "limitations": "Publisher-reported historical balance fact; no current Ranked carry-forward or client verification. Publisher labels this Physical Vamp; no assumption of basic-attack-only lifesteal. Stable claim ID retains original suffix for reference continuity."
     },
     {
       "id": "assetdepth-7.2-item-gunmetal-greaves-effect-on-hit-healing-20261209",

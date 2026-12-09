@@ -121,3 +121,6 @@ Spell first integrated batch (2026-12-09): baseline 9a9af24d8b40dfeceecee22dacb1
 
 
 Spell/item depth follow-up (2026-12-09): prior a8d15f6eeebad474a4c333799293b08aa9757dc3 all four CI PASS. Ledger 2340→2573 (+233; spell 9, item 224), 32 equipment identities, 54 typed fields. Pinned item any-reference 86→107/175, publisher rule 70→89/175, numeric 70→95/175. 0 duplicate scopes skipped, 3 existing-scope alternatives withheld. Distinguish item cleanses from Cleanse spell; Flash numeric official reference and Warden's Mail publisher effect remain unresolved. Warden discovery retained reference-only. Three reports recomputed; native refresh not executed locally, CI pending. Zero exact Ranked admissions; no scoring/runtime/pin/rights/release changes.
+
+
+Semantic correction: two new 7.2 Physical Vamp claims (Mercurial Scimitar 10%, Gunmetal Greaves 5%) now use distinct stats.physical_vamp field, not lifesteal. Claim IDs retained; prior historical claims unchanged. Ledger count remains 2573; 55 total newly registered fields. Field presence regenerated; native candidate QA pending.
