@@ -794,12 +794,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "Target5 native acceptance and remaining exact formula/defense gaps",
+    "active_batch": "Target6 publisher-scoped mechanism expansion",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "TARGET5_CORE_YI_PASS_CONSUMER_PENDING",
+    "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "54 numerical reference gaps: 28 discovery-only, 5 unverified zero bases, 4 coefficient-identity reviews, 17 no usable source; 39 Core-native rules remain but all 50 initial slots have exact existing E3 linkage (92 roles); six exact defenses remain unverified. No further broad count-driven ingestion.",
+    "next": "Resolve remaining component parameters, native mechanism gaps and exact defense scope with source-backed evidence.",
     "tested_commit": "44e6dd714d72da317a94b1b7dc6b4cbb15cfb8c5",
     "core_ci": 48245104169
   }

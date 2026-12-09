@@ -32109,6 +32109,486 @@
       "retrieved_at": "2026-12-09",
       "upstream_identity": "riot",
       "limitations": "Selected publisher reference; no target Ranked scope, canonical admission or client verification."
+    },
+    {
+      "id": "target6-2.4a-ability-seraphine-e-effect-rule-20261209",
+      "entity_id": "ability:seraphine-e",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Beat Drop damage",
+        "conditions": [
+          "Target receives a slow from Rylai's before the slow check."
+        ],
+        "effect": "Damage is resolved first; the resulting slow allows Beat Drop to root."
+      },
+      "patch": "2.4a",
+      "region": "global",
+      "mode": "standard_balance",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4a/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-4.4-item-recurve-bow-effect-rule-20261209",
+      "entity_id": "item:recurve-bow",
+      "domain": "item",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Attack",
+        "conditions": [
+          "Historical Reinforced passive."
+        ],
+        "effect": "Adds 15 physical on-hit damage."
+      },
+      "patch": "4.4",
+      "region": "global",
+      "mode": "standard_balance",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-4-4/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-6.0c-ability-corki-r-effect-rule-20261209",
+      "entity_id": "ability:corki-r",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Missile cast or champion hit",
+        "conditions": [
+          "Up to four stored missiles; normal and empowered missiles differ."
+        ],
+        "effect": "Physical missiles consume charges; champion-hitting basic attacks shorten recharge, with reduction scaling with critical strike chance."
+      },
+      "patch": "6.0c",
+      "region": "global",
+      "mode": "standard_balance",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0c/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-6.3e-ability-morgana-w-effect-rule-20261209",
+      "entity_id": "ability:morgana-w",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Soul Siphon activation",
+        "conditions": [
+          "Tormented Shadow has remaining cooldown."
+        ],
+        "effect": "Reduces remaining cooldown by 3.5% of total cooldown."
+      },
+      "patch": "6.3e",
+      "region": "global",
+      "mode": "standard_balance",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3e/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-2.1-ability-jarvan-iv-q-effect-rule-20261209",
+      "entity_id": "ability:jarvan-iv-q",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Dragon Strike intersects Demacian Standard",
+        "conditions": [
+          "Flag combo; historical collision geometry."
+        ],
+        "effect": "Combo dash collision hitbox size was increased to 2.5 in publisher units."
+      },
+      "patch": "2.1",
+      "region": "global",
+      "mode": "standard_balance",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-1/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-6.0c-ability-gwen-w-effect-rule-20261209",
+      "entity_id": "ability:gwen-w",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Hallowed Mist activation",
+        "conditions": [
+          "Rank-dependent defensive bonus; mist boundary rules not established here."
+        ],
+        "effect": "Grants 18/20/22/24 armor and magic resistance."
+      },
+      "patch": "6.0c",
+      "region": "global",
+      "mode": "standard_balance",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0c/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-7.3-ability-tristana-e-effect-rule-20261209",
+      "entity_id": "ability:tristana-e",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Active Explosive Charge accumulates stacks",
+        "conditions": [
+          "Active explosion only; passive explosion excluded."
+        ],
+        "effect": "Explosion scales with critical strike chance and critical damage; announced damage increase per stack is 25%."
+      },
+      "patch": "7.3",
+      "region": "global",
+      "mode": "standard_balance",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-6.0e-ability-twitch-e-effect-rule-20261209",
+      "entity_id": "ability:twitch-e",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Contaminate resolves on poisoned target",
+        "conditions": [
+          "Historical per-stack base bonus; other coefficients and stack cap not established."
+        ],
+        "effect": "Adds 20/25/30/35 damage per poison stack by rank."
+      },
+      "patch": "6.0e",
+      "region": "global",
+      "mode": "standard_balance",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0e/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-unknown-ability-ekko-p-effect-rule-20261209",
+      "entity_id": "ability:ekko-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Third qualifying hit",
+        "conditions": [
+          "Attacks or damaging abilities against the same target."
+        ],
+        "effect": "Deals bonus magic damage; hitting a champion also grants movement speed."
+      },
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/ekko/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-unknown-ability-ekko-w-effect-rule-20261209",
+      "entity_id": "ability:ekko-w",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Delayed anomaly or attack on low-health enemy",
+        "conditions": [
+          "Ekko enters anomaly; low-health bonus is separate passive."
+        ],
+        "effect": "Anomaly slows enemies; entry grants Ekko a shield and stuns enemies inside; passive attacks add magic damage against low-health enemies."
+      },
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/ekko/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-unknown-ability-sona-p-effect-rule-20261209",
+      "entity_id": "ability:sona-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Three ability casts",
+        "conditions": [
+          "Next basic attack."
+        ],
+        "effect": "Adds magic damage and stuns."
+      },
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/sona/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-unknown-ability-sona-q-effect-rule-20261209",
+      "entity_id": "ability:sona-q",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Hymn of Valor cast",
+        "conditions": [
+          "Prioritizes champions and monsters; allies tagged by aura."
+        ],
+        "effect": "Damages two nearby enemies; aura empowers tagged allies' next attacks."
+      },
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/sona/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-unknown-ability-soraka-p-effect-rule-20261209",
+      "entity_id": "ability:soraka-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Movement toward ally",
+        "conditions": [
+          "Ally has low health."
+        ],
+        "effect": "Increases movement speed."
+      },
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/soraka/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-unknown-ability-soraka-q-effect-rule-20261209",
+      "entity_id": "ability:soraka-q",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Starcall hits target area",
+        "conditions": [
+          "Champion hit heals Soraka; healing three allies empowers next cast."
+        ],
+        "effect": "Deals magic damage and slows; empowered cast expands area and damage."
+      },
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/soraka/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-unknown-ability-lulu-e-effect-rule-20261209",
+      "entity_id": "ability:lulu-e",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Help, Pix! targets unit",
+        "conditions": [
+          "Ally and enemy targeting differ."
+        ],
+        "effect": "Shields allied target and aids attacks; damages enemy target and grants vision."
+      },
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/lulu/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-unknown-ability-urgot-p-effect-rule-20261209",
+      "entity_id": "ability:urgot-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Attack or Purge triggers leg",
+        "conditions": [
+          "Individual leg blast availability."
+        ],
+        "effect": "Periodic leg blasts deal physical damage."
+      },
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/urgot/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-unknown-ability-urgot-w-effect-rule-20261209",
+      "entity_id": "ability:urgot-w",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Purge active",
+        "conditions": [
+          "Prioritizes champions recently hit by other abilities."
+        ],
+        "effect": "Slows Urgot while attacking nearby enemies and can trigger leg blasts."
+      },
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/urgot/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-unknown-ability-milio-p-effect-rule-20261209",
+      "entity_id": "ability:milio-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Ability contacts ally",
+        "conditions": [
+          "Next damage from enchanted ally."
+        ],
+        "effect": "Adds burst damage and burn."
+      },
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/milio/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-unknown-ability-fizz-p-effect-rule-20261209",
+      "entity_id": "ability:fizz-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Basic attack hits",
+        "conditions": [
+          "Additional damage over time."
+        ],
+        "effect": "Applies bonus damage over time."
+      },
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/fizz/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
+    },
+    {
+      "id": "target6-unknown-ability-teemo-p-effect-rule-20261209",
+      "entity_id": "ability:teemo-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "unit": "rule",
+      "value": {
+        "trigger": "Basic attack hits",
+        "conditions": [
+          "Poison on attack."
+        ],
+        "effect": "Adds magic damage over time."
+      },
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "source_id": "riot_global",
+      "upstream_identity": "riot",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/teemo/",
+      "retrieved_at": "2026-12-09",
+      "limitations": "Publisher reference scoped to stated patch or unversioned description; partial rule, no live Ranked verification, canonical admission or cross-patch inference."
     }
   ]
 }
