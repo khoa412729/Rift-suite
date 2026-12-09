@@ -138,7 +138,7 @@ def live_demand_updates():
         raise ValueError("capability identity review required")
     queue=actual["ready_mechanism_rule_queue"]
     return dict(inventory=dict(rec["inventory"],after=actual["coverage"]),
-                ready_mechanism_rule_queue=queue,model_demand=current_models(queue))
+                ready_mechanism_rule_queue=queue,model_demand=dict(rec["model_demand"],**current_models(queue)))
 
 def main():
     k,c,m,l,rec=current()

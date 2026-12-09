@@ -40,6 +40,8 @@ Component demand refinement: six typed ability vocabulary additions (target curr
 
 Component-demand future-ready refinement: keep the 740-record historical prefix fixed by ordered claim IDs, retain old batch assertions on their historical inputs, and regenerate current model/roster/demand projections with the existing refresh command. Tests now admit new valid reference fields and exact-scope candidates without ever treating them as admitted model facts; synthetic future-reference test verifies healing and damage isolation. No research values added, no validator/gate lowered; CI pending.
 
+Component refresh CI repair: 48233034498 failed one idempotence assertion; preserving existing model-demand metadata while replacing derived lab/yi keys. No research, source pins or test changes. Re-run pending.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)

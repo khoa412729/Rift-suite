@@ -10775,6 +10775,13 @@
       ],
       "policy": "Historical batch receipts refer to this append-only prefix; changes to existing claims require explicit correction/migration review. Current demand projection is separate."
     },
-    "refresh_policy": "Existing refresh_research updates current slot, asset, Yi seed and component projections from live ledger; immutable historical batch receipts remain untouched; identity drift fails closed. New exact-scope candidate records remain reference only."
+    "refresh_policy": "Existing refresh_research updates current slot, asset, Yi seed and component projections from live ledger; immutable historical batch receipts remain untouched; identity drift fails closed. New exact-scope candidate records remain reference only.",
+    "ci_repair": {
+      "failed_commit": "c248b562c3a5443d9f45df2dc48c894608b25319",
+      "run": 48233034498,
+      "job": 148061310466,
+      "failure": "test_refresh_current detected metadata drift: live projection dropped model_demand status/pins/limitations",
+      "repair": "Merge only regenerated lab/yi projections into existing model_demand metadata; retain exact pins, limitations and status. No test relaxation."
+    }
   }
 }
