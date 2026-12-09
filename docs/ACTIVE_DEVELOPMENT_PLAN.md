@@ -180,3 +180,5 @@ Accelerated breadth + follow-up: 845→1183 reference records (338 additions), f
 
 
 Breadth follow-up acceptance: Core 156/156 PASS at f44bc63eb9d0afe6f481d6388b76df36806fb74a, run 48236044470; CI artifact 16252334011, internal bundle and upload digests recorded. Rollback reconstruction exactly matches initial tree fd145d3d9a41398344e3891073d55a59673158b0. CI snapshot: Suite strategy QA in_progress; Suite laboratory QA in_progress; Suite Yi Lab QA success; Suite core QA success. Independent artifact download not performed. No source admission, protected pins, runtime or release changes. Remaining scope and source identity gaps explicitly open.
+
+Component-focus candidate: 1183→1201 records (+18); missing parameter references 64→59, other-scope 110, zero admitted. Selected publisher historical damage, shield, cooldown and conditional effect references; total/bonus AD kept separate, disputed Orianna W duplicated formula withheld, Kog'Maw Q/R attribution remains unverified. Prior candidate Strategy PASS, Laboratory cancelled (not PASS), Core/Yi PASS. Native QA pending; no scoring, runtime, pin or release changes.

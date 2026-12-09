@@ -794,12 +794,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "Accelerated breadth and follow-up reference ingestion",
+    "active_batch": "Component-focused publisher references and source attribution review",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "BREADTH_CORE_YI_PASS_OTHER_CONSUMER_CI_PENDING",
+    "status": "COMPONENT_FOCUS_CANDIDATE_QA_PENDING",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Prioritize 64 no-reference parameters and six shared exact defensive/cleanse semantics. Distinguish historical/magnitude-only references from complete or current models; follow up remaining Recurve Bow, Sheen and Warden's Mail and Brand/Kog'Maw review.",
+    "next": "Verify native QA; continue missing parameter references and six shared exact mechanisms. Resolve source identity and three item passive gaps without inferring missing effects.",
     "tested_commit": "f44bc63eb9d0afe6f481d6388b76df36806fb74a",
     "core_ci": 48236044470
   }

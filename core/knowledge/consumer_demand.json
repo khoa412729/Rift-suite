@@ -51,8 +51,8 @@
       "unresolved_ability_ids": []
     },
     "after": {
-      "nominal_slots_with_any_reference": 168,
-      "nominal_slots_with_effect_rule": 64,
+      "nominal_slots_with_any_reference": 170,
+      "nominal_slots_with_effect_rule": 68,
       "nominal_slots_exact_ranked_global": 0,
       "distinct_subability_ids": [
         "ability:hwei-ee",
@@ -501,16 +501,6 @@
       "entity_id": "ability:lucian-e",
       "roles": [
         "dash"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
-      "entity_id": "ability:lucian-p",
-      "roles": [
-        "attack",
-        "attack_resource",
-        "ranged_attack"
       ],
       "scope": "reference_rule_missing",
       "consumer": "strategist_existing_mechanism_index"
@@ -4918,18 +4908,18 @@
         "ability:senna-q"
       ],
       "parameters": 169,
-      "parameters_with_candidate": 105,
+      "parameters_with_candidate": 110,
       "schema_mapping_review": 0,
       "mechanism_questions": 209,
       "admitted_components": 0,
       "admitted_slots": 0,
       "parameter_states": {
-        "other_scope_only": 105,
-        "no_reference": 64
+        "other_scope_only": 110,
+        "no_reference": 59
       },
       "slot_rule_states": {
-        "no_reference": 37,
-        "other_scope_only": 29
+        "no_reference": 33,
+        "other_scope_only": 33
       }
     },
     "slots": [
@@ -4960,10 +4950,23 @@
           "effect_rule",
           "passive_interaction"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "focus3-3.2c-ability-brand-q-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "3.2c",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "focus3-3.2c-ability-brand-q-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:brand-r",
@@ -5494,10 +5497,21 @@
           "shield"
         ],
         "rule_candidate_ids": [
+          "focus3-4.0b-ability-jarvan-iv-w-effect-rule-20261209",
           "parameter-5.1b-ability-jarvan-iv-w-effect-rule-20261209"
         ],
         "admitted": false,
         "rule_reference_scopes": [
+          {
+            "scope": [
+              "4.0b",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "focus3-4.0b-ability-jarvan-iv-w-effect-rule-20261209"
+            ]
+          },
           {
             "scope": [
               "5.1b",
@@ -5801,10 +5815,23 @@
           "effect_rule",
           "empowered_attack"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "focus3-6.3d-ability-lucian-p-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "6.3d",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "focus3-6.3d-ability-lucian-p-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:lucian-q",
@@ -5876,10 +5903,23 @@
           "crowd_control",
           "effect_rule"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "focus3-3.0-ability-morgana-q-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "3.0",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "focus3-3.0-ability-morgana-q-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:morgana-r",
@@ -6305,10 +6345,23 @@
           "effect_rule",
           "missing_health_scaling"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "focus3-4.1c-ability-veigar-r-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "4.1c",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "focus3-4.1c-ability-veigar-r-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:veigar-w",
@@ -6355,10 +6408,21 @@
           "mobility"
         ],
         "rule_candidate_ids": [
+          "focus3-6.1b-ability-vi-q-effect-rule-20261209",
           "parameter-7.2e-ability-vi-q-effect-rule-20261209"
         ],
         "admitted": false,
         "rule_reference_scopes": [
+          {
+            "scope": [
+              "6.1b",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "focus3-6.1b-ability-vi-q-effect-rule-20261209"
+            ]
+          },
           {
             "scope": [
               "7.2e",
@@ -7049,7 +7113,8 @@
               "damage.active_base_by_rank"
             ],
             "candidate_claim_ids": [
-              "breadth-3.3-ability-diana-e-damage-base-by-rank-20261209"
+              "breadth-3.3-ability-diana-e-damage-base-by-rank-20261209",
+              "focus3-6.1d-ability-diana-e-damage-base-by-rank-20261209"
             ],
             "state": "other_scope_only",
             "reference_scopes": [
@@ -7062,6 +7127,16 @@
                 "claim_ids": [
                   "breadth-3.3-ability-diana-e-damage-base-by-rank-20261209"
                 ]
+              },
+              {
+                "scope": [
+                  "6.1d",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "focus3-6.1d-ability-diana-e-damage-base-by-rank-20261209"
+                ]
               }
             ]
           },
@@ -7071,9 +7146,22 @@
               "damage.ap_ratio",
               "damage.ap_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "focus3-6.1d-ability-diana-e-damage-ap-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "6.1d",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "focus3-6.1d-ability-diana-e-damage-ap-ratio-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -8000,11 +8088,22 @@
               "shield.maximum_base_by_rank"
             ],
             "candidate_claim_ids": [
+              "focus3-4.0b-ability-jarvan-iv-w-shield-base-by-rank-20261209",
               "parameter-4.3b-ability-jarvan-iv-w-shield-base-by-rank-20261209",
               "parameter-5.1b-ability-jarvan-iv-w-shield-base-by-rank-20261209"
             ],
             "state": "other_scope_only",
             "reference_scopes": [
+              {
+                "scope": [
+                  "4.0b",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "focus3-4.0b-ability-jarvan-iv-w-shield-base-by-rank-20261209"
+                ]
+              },
               {
                 "scope": [
                   "4.3b",
@@ -8761,9 +8860,22 @@
               "damage.attack_damage_ratio",
               "damage.ad_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "focus3-6.3d-ability-lucian-p-damage-ad-ratio-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "6.3d",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "focus3-6.3d-ability-lucian-p-damage-ad-ratio-by-rank-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -8819,22 +8931,22 @@
             "reference_scopes": [
               {
                 "scope": [
-                  "7.3",
-                  "global",
-                  "standard_balance"
-                ],
-                "claim_ids": [
-                  "core-c4-73-lucian-q-damage-bonus-ad-ratio-20261209"
-                ]
-              },
-              {
-                "scope": [
                   "7.3f",
                   "global",
                   "standard_balance"
                 ],
                 "claim_ids": [
                   "7.3f-lucian-q-bonus-ad"
+                ]
+              },
+              {
+                "scope": [
+                  "7.3",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "core-c4-73-lucian-q-damage-bonus-ad-ratio-20261209"
                 ]
               }
             ]
@@ -9532,6 +9644,7 @@
               "damage.active_base_by_rank"
             ],
             "candidate_claim_ids": [
+              "focus3-6.1d-ability-pantheon-q-damage-base-by-rank-20261209",
               "parameter-5.3a-ability-pantheon-q-damage-base-by-rank-20261209"
             ],
             "state": "other_scope_only",
@@ -9544,6 +9657,16 @@
                 ],
                 "claim_ids": [
                   "parameter-5.3a-ability-pantheon-q-damage-base-by-rank-20261209"
+                ]
+              },
+              {
+                "scope": [
+                  "6.1d",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "focus3-6.1d-ability-pantheon-q-damage-base-by-rank-20261209"
                 ]
               }
             ]
@@ -9582,6 +9705,7 @@
               "damage.active_base_by_rank"
             ],
             "candidate_claim_ids": [
+              "focus3-6.1d-ability-pantheon-q-damage-base-by-rank-20261209",
               "parameter-5.3a-ability-pantheon-q-damage-base-by-rank-20261209"
             ],
             "state": "other_scope_only",
@@ -9594,6 +9718,16 @@
                 ],
                 "claim_ids": [
                   "parameter-5.3a-ability-pantheon-q-damage-base-by-rank-20261209"
+                ]
+              },
+              {
+                "scope": [
+                  "6.1d",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "focus3-6.1d-ability-pantheon-q-damage-base-by-rank-20261209"
                 ]
               }
             ]
@@ -9720,18 +9854,19 @@
             ],
             "candidate_claim_ids": [
               "7.3b-senna-q-base",
-              "core-c4-73-senna-q-damage-base-by-rank-20261209"
+              "core-c4-73-senna-q-damage-base-by-rank-20261209",
+              "focus3-3.4b-ability-senna-q-damage-base-by-rank-20261209"
             ],
             "state": "other_scope_only",
             "reference_scopes": [
               {
                 "scope": [
-                  "7.3",
+                  "3.4b",
                   "global",
                   "standard_balance"
                 ],
                 "claim_ids": [
-                  "core-c4-73-senna-q-damage-base-by-rank-20261209"
+                  "focus3-3.4b-ability-senna-q-damage-base-by-rank-20261209"
                 ]
               },
               {
@@ -9742,6 +9877,16 @@
                 ],
                 "claim_ids": [
                   "7.3b-senna-q-base"
+                ]
+              },
+              {
+                "scope": [
+                  "7.3",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "core-c4-73-senna-q-damage-base-by-rank-20261209"
                 ]
               }
             ]
@@ -9918,9 +10063,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "focus3-3.5-ability-senna-w-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "3.5",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "focus3-3.5-ability-senna-w-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ad",
@@ -9975,6 +10133,16 @@
               },
               {
                 "scope": [
+                  "7.3a",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "accel-7.3a-ability-tristana-e-damage-active-base-by-rank-20261209"
+                ]
+              },
+              {
+                "scope": [
                   "7.3",
                   "global",
                   "standard_balance"
@@ -9982,16 +10150,6 @@
                 "claim_ids": [
                   "accel-7.3-ability-tristana-e-damage-active-base-by-rank-20261209",
                   "accel-7.3-ability-tristana-e-damage-passive-base-by-rank-20261209"
-                ]
-              },
-              {
-                "scope": [
-                  "7.3a",
-                  "global",
-                  "standard_balance"
-                ],
-                "claim_ids": [
-                  "accel-7.3a-ability-tristana-e-damage-active-base-by-rank-20261209"
                 ]
               }
             ]
@@ -10682,9 +10840,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "focus3-6.1b-ability-vi-q-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "6.1b",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "focus3-6.1b-ability-vi-q-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "bonusAd",
@@ -10732,9 +10903,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "focus3-6.1b-ability-vi-q-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "6.1b",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "focus3-6.1b-ability-vi-q-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "bonusAd",
@@ -13095,5 +13279,194 @@
         "exact_match": true
       }
     }
+  },
+  "component_focus_batch": {
+    "baseline": "d6afdd391b871e7d2740ed3f0ce769578b5ebdf1",
+    "ledger_before": 1183,
+    "ledger_after": 1201,
+    "new_claim_ids": [
+      "focus3-6.1d-ability-diana-e-damage-base-by-rank-20261209",
+      "focus3-6.1d-ability-diana-e-damage-ap-ratio-20261209",
+      "focus3-6.1d-ability-pantheon-q-damage-base-by-rank-20261209",
+      "focus3-6.1b-ability-vi-q-damage-base-by-rank-20261209",
+      "focus3-6.1b-ability-vi-q-effect-rule-20261209",
+      "focus3-3.5-ability-senna-w-damage-base-by-rank-20261209",
+      "focus3-6.3d-ability-lucian-p-damage-ad-ratio-by-rank-20261209",
+      "focus3-6.3d-ability-lucian-p-effect-rule-20261209",
+      "focus3-3.4b-ability-senna-q-damage-base-by-rank-20261209",
+      "focus3-4.2a-ability-pantheon-q-damage-bonus-ad-ratio-20261209",
+      "focus3-4.2a-ability-pantheon-r-damage-bonus-ad-ratio-20261209",
+      "focus3-3.2c-ability-brand-q-effect-rule-20261209",
+      "focus3-3.0-ability-morgana-q-effect-rule-20261209",
+      "focus3-4.1c-ability-veigar-r-effect-rule-20261209",
+      "focus3-4.0b-ability-jarvan-iv-w-shield-base-by-rank-20261209",
+      "focus3-4.0b-ability-jarvan-iv-w-effect-rule-20261209",
+      "focus3-2.2-item-sheen-price-20261209",
+      "focus3-2.2-item-warden-s-mail-price-20261209"
+    ],
+    "source_pages": [
+      "https://wildrift.leagueoflegends.com/en-gb/news/dev/wild-rift-patch-notes-3-2c/",
+      "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-3-4b/",
+      "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-6-3d/",
+      "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-2-2/",
+      "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-4-2a/",
+      "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-6-1b/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-0/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-5/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-0b/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-1c/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-1d/"
+    ],
+    "skipped_existing_scope": [
+      "ability:orianna-e|damage.base_by_rank|2.2|global|standard_balance",
+      "ability:senna-q|damage.bonus_ad_ratio|3.4b|global|standard_balance",
+      "ability:senna-q|damage.bonus_ad_ratio|6.1f|global|standard_balance",
+      "ability:senna-q|effect.rule|4.0b|global|standard_balance",
+      "ability:pantheon-r|effect.rule|2.2|global|standard_balance",
+      "ability:morgana-e|shield.base_by_rank|4.0b|global|standard_balance",
+      "ability:morgana-e|shield.ap_ratio|4.0b|global|standard_balance",
+      "ability:morgana-e|cooldown.by_rank|4.0b|global|standard_balance",
+      "ability:morgana-e|effect.rule|4.0b|global|standard_balance",
+      "ability:morgana-e|shield.base_by_rank|3.2b|global|standard_balance",
+      "ability:morgana-e|shield.ap_ratio|3.2b|global|standard_balance",
+      "ability:sivir-r|effect.rule|unknown|unspecified|unspecified",
+      "ability:shen-q|effect.rule|unknown|unspecified|unspecified",
+      "ability:fizz-r|effect.rule|unknown|unspecified|unspecified",
+      "ability:milio-q|effect.rule|unknown|unspecified|unspecified",
+      "ability:alistar-e|effect.rule|unknown|unspecified|unspecified"
+    ],
+    "component_before": {
+      "local_only_slots": 66,
+      "components": 78,
+      "component_families": {
+        "damage": 74,
+        "shield": 3,
+        "healing": 1
+      },
+      "slots_by_model_family": {
+        "damage": 64,
+        "shield": 3,
+        "healing": 1
+      },
+      "non_damage_only_slots": [
+        "ability:jarvan-iv-w",
+        "ability:morgana-e"
+      ],
+      "mixed_family_slots": [
+        "ability:orianna-e",
+        "ability:senna-q"
+      ],
+      "parameters": 169,
+      "parameters_with_candidate": 105,
+      "schema_mapping_review": 0,
+      "mechanism_questions": 209,
+      "admitted_components": 0,
+      "admitted_slots": 0,
+      "parameter_states": {
+        "other_scope_only": 105,
+        "no_reference": 64
+      },
+      "slot_rule_states": {
+        "no_reference": 37,
+        "other_scope_only": 29
+      }
+    },
+    "component_after": {
+      "local_only_slots": 66,
+      "components": 78,
+      "component_families": {
+        "damage": 74,
+        "shield": 3,
+        "healing": 1
+      },
+      "slots_by_model_family": {
+        "damage": 64,
+        "shield": 3,
+        "healing": 1
+      },
+      "non_damage_only_slots": [
+        "ability:jarvan-iv-w",
+        "ability:morgana-e"
+      ],
+      "mixed_family_slots": [
+        "ability:orianna-e",
+        "ability:senna-q"
+      ],
+      "parameters": 169,
+      "parameters_with_candidate": 110,
+      "schema_mapping_review": 0,
+      "mechanism_questions": 209,
+      "admitted_components": 0,
+      "admitted_slots": 0,
+      "parameter_states": {
+        "other_scope_only": 110,
+        "no_reference": 59
+      },
+      "slot_rule_states": {
+        "no_reference": 33,
+        "other_scope_only": 33
+      }
+    },
+    "coverage_before": {
+      "nominal_slots_with_any_reference": 168,
+      "nominal_slots_with_effect_rule": 64,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    },
+    "coverage_after": {
+      "nominal_slots_with_any_reference": 170,
+      "nominal_slots_with_effect_rule": 68,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    },
+    "prior_ci": {
+      "strategy": {
+        "run_id": 48236044441,
+        "result": "success"
+      },
+      "laboratory": {
+        "run_id": 48236044437,
+        "result": "cancelled"
+      },
+      "core": {
+        "run_id": 48236044470,
+        "result": "success"
+      },
+      "yi": {
+        "run_id": 48236044452,
+        "result": "success"
+      }
+    },
+    "review_candidates": [
+      {
+        "entity_id": "ability:kog-maw-q",
+        "question": "Publisher champion page mixes passive attack speed with acid area, low-health damage and Living Artillery mana text; Q attribution is not confirmed. Keep historical record unchanged and exclude as verified Q mechanism.",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/kogmaw/"
+      },
+      {
+        "entity_id": "ability:orianna-w",
+        "question": "Publisher 4.1c Command: Dissonance line repeats adjacent damage formula with inconsistent label; two proposed numeric entries withheld.",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-1c/"
+      }
+    ],
+    "limitations": [
+      "Six shared defense/cleanse rules still lack exact source evidence. Three item effect rules remain open; price references are not passive coverage.",
+      "Historical partial references do not establish exact component or total/bonus AD equivalence. No canonical admission, protected inputs, runtime, scoring or release changes.",
+      "Reports recomputed from existing projection records through connector; native refresh and full QA pending. No local Python execution claimed."
+    ]
   }
 }
