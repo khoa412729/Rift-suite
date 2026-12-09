@@ -15,7 +15,7 @@ class ConsumerDemandTests(unittest.TestCase):
         self.assertEqual(actual["unresolved_capability_rows"],self.rec["unresolved_capability_rows"])
         self.assertEqual(actual["ready_mechanism_rule_queue"],self.rec["ready_mechanism_rule_queue"])
     def test_before_after(self):
-        new=set(self.rec["new_claim_ids"] + self.rec["continuation"]["new_claim_ids"] + self.rec["numerical_reference_batch"]["new_claim_ids"])
+        new=set(self.rec["new_claim_ids"] + self.rec["continuation"]["new_claim_ids"] + self.rec["numerical_reference_batch"]["new_claim_ids"] + self.rec["accelerated_batch"]["new_claim_ids"])
         before=[r for r in self.l if r["id"] not in new]
         self.assertEqual(len(self.l)-len(before),len(new))
         self.assertEqual(project(self.k,self.c,self.m,before,self.rec["identity_aliases"])["coverage"],self.rec["inventory"]["before"])
@@ -70,7 +70,7 @@ class ConsumerDemandTests(unittest.TestCase):
             self.assertIn(r["patch"],("unknown","7.3","7.3g"))
         self.assertEqual(batch["shared_before"]-batch["shared_after"],4)
         self.assertEqual(batch["after"],self.rec["numerical_reference_batch"]["before"])
-        prior=[r for r in self.l if r["id"] not in batch["new_claim_ids"] + self.rec["numerical_reference_batch"]["new_claim_ids"]]
+        prior=[r for r in self.l if r["id"] not in batch["new_claim_ids"] + self.rec["numerical_reference_batch"]["new_claim_ids"] + self.rec["accelerated_batch"]["new_claim_ids"]]
         self.assertEqual(project(self.k,self.c,self.m,prior,self.rec["identity_aliases"])["coverage"],batch["before"])
 
     def test_c4_rank_parameters(self):
@@ -88,6 +88,20 @@ class ConsumerDemandTests(unittest.TestCase):
             self.assertIn(r["entity_id"],self.rec["model_demand"]["lab"]["local_only_formula_queue"])
             self.assertIsNone(lookup(self.l,r["entity_id"],r["field"],"7.3g","global","ranked")["canonical_value"])
         self.assertEqual(batch["formula_queue_before"],batch["formula_queue_after"])
+        self.assertEqual(batch["after"],self.rec["accelerated_batch"]["before"])
+        prior=[r for r in self.l if r["id"] not in batch["new_claim_ids"] + self.rec["accelerated_batch"]["new_claim_ids"]]
+        self.assertEqual(project(self.k,self.c,self.m,prior,self.rec["identity_aliases"])["coverage"],batch["before"])
+
+    def test_accelerated_batch(self):
+        batch=self.rec["accelerated_batch"]
+        rows=[r for r in self.l if r["id"] in batch["new_claim_ids"]]
+        self.assertEqual(len(rows),batch["ledger_after"]-batch["ledger_before"])
+        self.assertEqual(batch["ledger_after"],len(self.l))
+        self.assertTrue(all(r["mode"]=="standard_balance" and r["region"]=="global" for r in rows))
         self.assertEqual(batch["after"],self.rec["inventory"]["after"])
         prior=[r for r in self.l if r["id"] not in batch["new_claim_ids"]]
         self.assertEqual(project(self.k,self.c,self.m,prior,self.rec["identity_aliases"])["coverage"],batch["before"])
+        self.assertEqual(batch["shared_before"],batch["shared_after"])
+        self.assertEqual(batch["formula_queue_unchanged"],len(self.rec["model_demand"]["lab"]["local_only_formula_queue"]))
+        for r in rows:
+            self.assertIsNone(lookup(self.l,r["entity_id"],r["field"],"7.3g","global","ranked")["canonical_value"])

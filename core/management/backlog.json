@@ -794,12 +794,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C1/C2/C3/C4",
+    "active_batch": "C1/C2/C3/C4 accelerated",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "C2_C3_C4_CORE_QA_PASS_CONSUMER_CI_PENDING",
+    "status": "ACCELERATED_INTEGRATED_CANDIDATE_CI_PENDING",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Continue C1 identity/scope and C2 shared mechanisms, C3 equipment/rune rules, C4 typed numerical references; no gate changes.",
+    "next": "Verify integrated QA, then continue five concurrent source-review queues; prioritize unresolved shared mechanism conditions and typed formula/asset dependencies.",
     "tested_commit": "a080a7daba26b8652c6fcedb0a64d212a73ad042",
     "core_ci": 48223600779
   }

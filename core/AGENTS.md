@@ -33,3 +33,9 @@
 
 ## Snapshot architecture
 - Core is the target shared factual authoring authority; generated offline snapshots are not independent knowledge sources. Until rights, parity, full consumer gates and explicit cutover approval are satisfied, retain original R2 location and pins. Never replace a consumer legacy adapter with unverified research. Workstream-only migration pilots are allowed.
+
+## Accelerated Core delivery (owner direction 2026-12-09)
+- Run five independent research queues (champions, equipment/runes/spells, combat, systems, quantitative) against the existing C1–C4 and RC registry; consolidate one coherent candidate per integrated batch. Do not add a competing roadmap or database.
+- Use pinned R2 read-in-place lookup for existing inherited information; no raw export or implicit promotion. Prefer precise source-backed facts and resolve shared dependencies, not record-count quotas.
+- Before a commit, regenerate all three existing derived reports with `python -m tools.refresh_research --write` from Core, then run its normal QA. One integrated CI run per candidate, retaining mandatory checks and regression gates; do not disable consumer workflows. Evidence receipts can be folded into the next substantive change where safe.
+- Parallelize independent source review and read-only projections; serialize branch writes with expected-head checks. Report by accepted milestone, preserve failures and blockers, no recurring small permission requests.

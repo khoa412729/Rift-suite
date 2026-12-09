@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "CORE_QA_PASS_CONSUMER_CI_PENDING",
+  "status": "ACCELERATED_REFERENCE_CANDIDATE_CI_PENDING",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -51,7 +51,7 @@
       "unresolved_ability_ids": []
     },
     "after": {
-      "nominal_slots_with_any_reference": 86,
+      "nominal_slots_with_any_reference": 88,
       "nominal_slots_with_effect_rule": 24,
       "nominal_slots_exact_ranked_global": 0,
       "distinct_subability_ids": [
@@ -1077,7 +1077,7 @@
           "catalog": 175,
           "existing_partial_model": 60,
           "other": 115,
-          "partial_model_with_rule_reference": 7,
+          "partial_model_with_rule_reference": 19,
           "partial_model_rule_queue": [
             {
               "entity_id": "item:amaranth-s-twinguard",
@@ -1096,10 +1096,6 @@
               "model_status": "overlay-partial"
             },
             {
-              "entity_id": "item:bloodthirster",
-              "model_status": "defense-partial"
-            },
-            {
               "entity_id": "item:divine-sunderer",
               "model_status": "legacy-partial"
             },
@@ -1110,10 +1106,6 @@
             {
               "entity_id": "item:eclipse",
               "model_status": "defense-partial"
-            },
-            {
-              "entity_id": "item:essence-reaver",
-              "model_status": "legacy-partial"
             },
             {
               "entity_id": "item:executioner-s-calling",
@@ -1140,20 +1132,12 @@
               "model_status": "legacy-partial"
             },
             {
-              "entity_id": "item:infinity-edge",
-              "model_status": "legacy-partial"
-            },
-            {
               "entity_id": "item:infinity-orb",
               "model_status": "overlay-partial"
             },
             {
               "entity_id": "item:kircheis-shard",
               "model_status": "overlay-partial"
-            },
-            {
-              "entity_id": "item:kraken-slayer",
-              "model_status": "legacy-partial"
             },
             {
               "entity_id": "item:liandry-s-torment",
@@ -1180,10 +1164,6 @@
               "model_status": "legacy-partial"
             },
             {
-              "entity_id": "item:mortal-reminder",
-              "model_status": "legacy-partial"
-            },
-            {
               "entity_id": "item:nashor-s-tooth",
               "model_status": "legacy-partial"
             },
@@ -1200,20 +1180,12 @@
               "model_status": "overlay-partial"
             },
             {
-              "entity_id": "item:phantom-dancer",
-              "model_status": "overlay-partial"
-            },
-            {
               "entity_id": "item:rabadon-s-deathcap",
               "model_status": "legacy-partial"
             },
             {
               "entity_id": "item:randuin-s-omen",
               "model_status": "defense-partial"
-            },
-            {
-              "entity_id": "item:rapid-firecannon",
-              "model_status": "overlay-partial"
             },
             {
               "entity_id": "item:recurve-bow",
@@ -1236,16 +1208,8 @@
               "model_status": "overlay-partial"
             },
             {
-              "entity_id": "item:statikk-shiv",
-              "model_status": "overlay-charge-partial"
-            },
-            {
               "entity_id": "item:sterak-s-gage",
               "model_status": "defense-partial"
-            },
-            {
-              "entity_id": "item:stormrazor",
-              "model_status": "overlay-partial"
             },
             {
               "entity_id": "item:stormsurge",
@@ -1257,14 +1221,6 @@
             },
             {
               "entity_id": "item:sunfire-aegis",
-              "model_status": "overlay-partial"
-            },
-            {
-              "entity_id": "item:terminus",
-              "model_status": "legacy-partial"
-            },
-            {
-              "entity_id": "item:the-collector",
               "model_status": "overlay-partial"
             },
             {
@@ -1286,10 +1242,6 @@
             {
               "entity_id": "item:warmog-s-armor",
               "model_status": "defense-partial"
-            },
-            {
-              "entity_id": "item:wit-s-end",
-              "model_status": "legacy-partial"
             }
           ]
         },
@@ -1297,7 +1249,7 @@
           "catalog": 52,
           "existing_partial_model": 23,
           "other": 29,
-          "partial_model_with_rule_reference": 3,
+          "partial_model_with_rule_reference": 4,
           "partial_model_rule_queue": [
             {
               "entity_id": "rune:aery",
@@ -1350,10 +1302,6 @@
             {
               "entity_id": "rune:grasp-of-the-undying",
               "model_status": "overlay-partial"
-            },
-            {
-              "entity_id": "rune:legend-alacrity",
-              "model_status": "legacy-partial"
             },
             {
               "entity_id": "rune:legend-bloodline",
@@ -2608,5 +2556,176 @@
       },
       "scope": "Technical reference-only acceptance; no client or independent strategic evidence, no canonical or runtime admission."
     }
+  },
+  "accelerated_batch": {
+    "baseline": "64e68a4ba2d734089970eaae277b9dc0d2f38012",
+    "scope": "Five concurrent work queues, one integrated change; C1-C4 with direct R2 lookup and selective publisher references",
+    "prior_head_ci": {
+      "core": 48223767027,
+      "strategy": 48223767083,
+      "laboratory": 48223767176,
+      "yi": 48223767214,
+      "conclusion": "all success"
+    },
+    "new_claim_ids": [
+      "accel-7.3-item-stormrazor-effect-rule-20261209",
+      "accel-7.3-item-rapid-firecannon-effect-rule-20261209",
+      "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+      "accel-7.3-item-bloodthirster-effect-rule-20261209",
+      "accel-7.3-item-essence-reaver-effect-rule-20261209",
+      "accel-7.3-item-the-collector-effect-rule-20261209",
+      "accel-7.3-item-kraken-slayer-effect-rule-20261209",
+      "accel-7.3-item-wit-s-end-effect-rule-20261209",
+      "accel-7.3-item-terminus-effect-rule-20261209",
+      "accel-7.3-item-phantom-dancer-effect-rule-20261209",
+      "accel-7.3-item-mortal-reminder-effect-rule-20261209",
+      "accel-7.3-item-infinity-edge-effect-rule-20261209",
+      "accel-7.3d-item-stormrazor-effect-rule-20261209",
+      "accel-7.3b-item-statikk-shiv-effect-rule-20261209",
+      "accel-7.3-rune-legend-alacrity-effect-rule-20261209",
+      "accel-7.3-rune-legend-haste-effect-rule-20261209",
+      "accel-7.3-rune-demolish-effect-rule-20261209",
+      "accel-7.3d-mechanic-baron-minion-protection-effect-rule-20261209",
+      "accel-7.3-mechanic-crystalline-overgrowth-effect-rule-20261209",
+      "accel-7.3-mechanic-jungle-monster-level-effect-rule-20261209",
+      "accel-7.3-ability-tristana-w-cooldown-by-rank-20261209",
+      "accel-7.3-ability-tristana-e-cooldown-by-rank-20261209",
+      "accel-7.3-ability-tristana-e-damage-passive-base-by-rank-20261209",
+      "accel-7.3-ability-tristana-e-damage-active-base-by-rank-20261209",
+      "accel-7.3a-ability-tristana-e-damage-active-base-by-rank-20261209",
+      "accel-7.3a-ability-tristana-e-damage-bonus-ad-ratio-20261209",
+      "accel-7.3-ability-senna-r-shield-base-by-rank-20261209",
+      "accel-7.3d-ability-singed-w-cooldown-by-rank-20261209",
+      "accel-7.3b-item-warmog-s-armor-effect-trigger-health-threshold-20261209",
+      "accel-7.3f-item-luden-s-echo-effect-first-projectile-damage-20261209",
+      "accel-7.3f-item-luden-s-echo-effect-secondary-projectile-damage-20261209",
+      "accel-7.3d-mechanic-baron-minion-protection-baron-melee-caster-reduction-vs-champions-20261209",
+      "accel-7.3d-mechanic-baron-minion-protection-baron-cannon-siege-reduction-vs-champions-20261209",
+      "accel-7.3d-mechanic-baron-minion-protection-baron-melee-reduction-vs-minions-20261209",
+      "accel-7.3d-mechanic-baron-minion-protection-baron-other-reduction-vs-minions-excluding-super-20261209",
+      "accel-7.3d-mechanic-baron-minion-protection-baron-reduction-vs-turrets-excluding-super-20261209",
+      "accel-7.3-champion-garen-stats-base-attack-speed-20261209",
+      "accel-7.3-champion-garen-stats-attack-speed-ratio-20261209",
+      "accel-7.3-champion-garen-stats-base-bonus-attack-speed-20261209",
+      "accel-7.3-champion-garen-stats-attack-speed-growth-20261209",
+      "accel-7.3-champion-aatrox-stats-base-attack-speed-20261209",
+      "accel-7.3-champion-aatrox-stats-attack-speed-ratio-20261209",
+      "accel-7.3-champion-aatrox-stats-base-bonus-attack-speed-20261209",
+      "accel-7.3-champion-aatrox-stats-attack-speed-growth-20261209",
+      "accel-7.3-champion-lux-stats-base-attack-speed-20261209",
+      "accel-7.3-champion-lux-stats-attack-speed-ratio-20261209",
+      "accel-7.3-champion-lux-stats-base-bonus-attack-speed-20261209",
+      "accel-7.3-champion-lux-stats-attack-speed-growth-20261209",
+      "accel-7.3-champion-amumu-stats-base-attack-speed-20261209",
+      "accel-7.3-champion-amumu-stats-attack-speed-ratio-20261209",
+      "accel-7.3-champion-amumu-stats-base-bonus-attack-speed-20261209",
+      "accel-7.3-champion-amumu-stats-attack-speed-growth-20261209",
+      "accel-7.3-champion-kayn-stats-base-attack-speed-20261209",
+      "accel-7.3-champion-kayn-stats-attack-speed-ratio-20261209",
+      "accel-7.3-champion-kayn-stats-base-bonus-attack-speed-20261209",
+      "accel-7.3-champion-kayn-stats-attack-speed-growth-20261209",
+      "accel-7.3-champion-rengar-stats-base-attack-speed-20261209",
+      "accel-7.3-champion-rengar-stats-attack-speed-ratio-20261209",
+      "accel-7.3-champion-rengar-stats-base-bonus-attack-speed-20261209",
+      "accel-7.3-champion-rengar-stats-attack-speed-growth-20261209",
+      "accel-7.3-champion-karma-stats-base-attack-speed-20261209",
+      "accel-7.3-champion-karma-stats-attack-speed-ratio-20261209",
+      "accel-7.3-champion-karma-stats-base-bonus-attack-speed-20261209",
+      "accel-7.3-champion-karma-stats-attack-speed-growth-20261209",
+      "accel-7.3-champion-nunu-willump-stats-base-attack-speed-20261209",
+      "accel-7.3-champion-nunu-willump-stats-attack-speed-ratio-20261209",
+      "accel-7.3-champion-nunu-willump-stats-base-bonus-attack-speed-20261209",
+      "accel-7.3-champion-nunu-willump-stats-attack-speed-growth-20261209",
+      "accel-7.3-champion-wukong-stats-base-attack-speed-20261209",
+      "accel-7.3-champion-wukong-stats-attack-speed-ratio-20261209",
+      "accel-7.3-champion-wukong-stats-base-bonus-attack-speed-20261209",
+      "accel-7.3-champion-wukong-stats-attack-speed-growth-20261209",
+      "accel-7.3-champion-zoe-stats-base-attack-speed-20261209",
+      "accel-7.3-champion-zoe-stats-attack-speed-ratio-20261209",
+      "accel-7.3-champion-zoe-stats-base-bonus-attack-speed-20261209",
+      "accel-7.3-champion-zoe-stats-attack-speed-growth-20261209",
+      "accel-7.3-champion-tryndamere-stats-base-attack-speed-20261209",
+      "accel-7.3-champion-tryndamere-stats-attack-speed-ratio-20261209",
+      "accel-7.3-champion-tryndamere-stats-base-bonus-attack-speed-20261209",
+      "accel-7.3-champion-tryndamere-stats-attack-speed-growth-20261209"
+    ],
+    "skipped_existing_scope": [
+      "ability:senna-q|damage.base_by_rank|7.3b|global|standard_balance",
+      "ability:lucian-q|damage.bonus_ad_ratio|7.3f|global|standard_balance",
+      "ability:lucian-p|damage.second_hit_ad_ratio_by_tier|7.3f|global|standard_balance",
+      "ability:malphite-e|damage.armor_ratio|7.3a|global|standard_balance",
+      "ability:nasus-e|damage.base_by_rank|7.3d|global|standard_balance",
+      "ability:nasus-r|buff.resistance_by_rank|7.3d|global|standard_balance",
+      "ability:singed-e|cooldown|7.3d|global|standard_balance",
+      "item:statikk-shiv|effect.energized_stacks_per_attack|7.3b|global|standard_balance",
+      "item:stormrazor|effect.bolt_damage|7.3d|global|standard_balance",
+      "item:stormrazor|effect.bolt_movement_speed|7.3d|global|standard_balance",
+      "item:lich-bane|effect.spellblade_ap_ratio|7.3f|global|standard_balance",
+      "rune:electrocute|damage.base_range|7.3b|global|standard_balance",
+      "rune:electrocute|damage.bonus_ad_ratio|7.3b|global|standard_balance",
+      "rune:electrocute|damage.ap_ratio|7.3b|global|standard_balance",
+      "rune:cheap-shot|cooldown|7.3b|global|standard_balance",
+      "rune:grasp-of-the-undying|damage.max_health_ratio|7.3b|global|standard_balance",
+      "rune:grasp-of-the-undying|stack.health_gain|7.3b|global|standard_balance",
+      "rune:aery|shield.base_range|7.3b|global|standard_balance",
+      "rune:aery|shield.bonus_ad_ratio|7.3b|global|standard_balance",
+      "rune:aery|shield.ap_ratio|7.3b|global|standard_balance",
+      "mechanic:turret-consecutive-attacks|turret.consecutive_hit_multiplier|7.3d|global|standard_balance",
+      "spell:smite|burn.base_damage_range|7.3f|global|standard_balance",
+      "spell:smite|burn.bonus_armor_ratio|7.3f|global|standard_balance",
+      "spell:smite|burn.bonus_magic_resistance_ratio|7.3f|global|standard_balance"
+    ],
+    "before": {
+      "nominal_slots_with_any_reference": 86,
+      "nominal_slots_with_effect_rule": 24,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    },
+    "after": {
+      "nominal_slots_with_any_reference": 88,
+      "nominal_slots_with_effect_rule": 24,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    },
+    "ledger_before": 505,
+    "ledger_after": 585,
+    "asset_rule_gaps_before": {
+      "items": 53,
+      "runes": 20
+    },
+    "asset_rule_gaps_after": {
+      "items": 41,
+      "runes": 19
+    },
+    "shared_before": 12,
+    "shared_after": 12,
+    "formula_queue_unchanged": 66,
+    "source_pages": [
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/"
+    ],
+    "limitations": [
+      "Selected original factual summaries and numeric data; no bulk source copy. Existing exact-scope claims skipped, not overridden.",
+      "Presence of historical rules is not full current mechanism coverage. No closure of shared mechanism or full formula gaps without matching evidence.",
+      "Inherited lookup is on demand against immutable pins, no copied R2 dataset, no automatic fallback or consumer activation.",
+      "All new publisher records standard_balance, not exact Ranked; prior release gates retained."
+    ]
   }
 }
