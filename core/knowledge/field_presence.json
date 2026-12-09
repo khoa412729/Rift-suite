@@ -29,7 +29,7 @@
     },
     "ability": {
       "defined": 71,
-      "represented_any_patch": 62,
+      "represented_any_patch": 64,
       "represented_target_patch": 10,
       "missing_any_patch": [
         "crit.chance_per_fury",
@@ -37,9 +37,7 @@
         "damage.bonus_attack_damage_by_rank",
         "damage.formula",
         "damage.target_current_health_ratio",
-        "healing.ap_ratio",
         "healing.attack_damage_ratio",
-        "healing.base_by_rank",
         "range"
       ],
       "missing_target_patch": [
@@ -215,12 +213,10 @@
     },
     "objective": {
       "defined": 9,
-      "represented_any_patch": 6,
+      "represented_any_patch": 8,
       "represented_target_patch": 0,
       "missing_any_patch": [
-        "respawn_time",
-        "reward.gold",
-        "spawn_time"
+        "respawn_time"
       ],
       "missing_target_patch": [
         "respawn_time",

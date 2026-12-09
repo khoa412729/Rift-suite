@@ -192,3 +192,5 @@ Target5 execution: all 50 initial Strategist gaps linked in-place to existing E3
 ### Target6 — C2–C4 publisher mechanism expansion (2026-12-09)
 
 Baseline `7ce8e77`; all four baseline workflows passed. Added 20 nonduplicate publisher-scoped effect rules (5 exact-scope duplicates skipped). Ledger 1588 → 1608; nominal slot references 286 → 298; effect-rule slots 170 → 189; Strategist rule gaps 39 → 37; Laboratory no-reference rule slots 27 → 22. Numerical no-reference parameter gaps 54; shared defense gaps 6. Partial historical/undated references only; no scoring, runtime, pinned data, canonical or release changes. Native CI pending; see consumer demand target6 receipt.
+
+Wide5 candidate (2026-12-09): 227 publisher-scoped historical references across 8 domains, 64 duplicate scopes skipped; ledger 1608→1835; nominal references 298→335/715; rule slots 189→210; Strategist missing rules 37→35; Lab parameter no-reference 54→54; Lab missing rules 22→22. Target6 all four CI passed at 6b345b3c81dfd28f4dfff3221f6abd0353fb4854. No canonical, runtime, pin, scoring or release changes; Wide5 native CI pending.

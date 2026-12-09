@@ -794,13 +794,13 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "Target6 publisher-scoped mechanism expansion",
+    "active_batch": "Wide5 integrated historical source expansion",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Resolve remaining component parameters, native mechanism gaps and exact defense scope with source-backed evidence.",
-    "tested_commit": "44e6dd714d72da317a94b1b7dc6b4cbb15cfb8c5",
-    "core_ci": 48245104169
+    "next": "Verify integrated Wide5 native CI, then prioritize exact scope, missing defense rules and outstanding component fields.",
+    "tested_commit": "6b345b3c81dfd28f4dfff3221f6abd0353fb4854",
+    "core_ci": 48247707472
   }
 }
