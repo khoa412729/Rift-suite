@@ -794,13 +794,13 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "Rune-depth C3 publisher scope and full inherited pointer inventory",
+    "active_batch": "Rune resolution C3 individual factual gap matrix",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Resolve Manaflow Band effect, exact current rune legality and per-rune trigger, magnitude, timing, stack/reset, exceptions and consumer acceptance; prioritize all 52 runes.",
-    "tested_commit": "344cd263a6929f2edd3da080cfae5f24ff265a44",
-    "core_ci": 48251755439
+    "next": "Resolve individual questions from source evidence and exact legality; preserve client-deferred gates.",
+    "tested_commit": "058a5cb8793308aab9f70b72c5bdab2c5468d532",
+    "core_ci": 48252701316
   }
 }

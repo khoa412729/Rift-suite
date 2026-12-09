@@ -164,3 +164,52 @@ class ConsumerDemandTests(unittest.TestCase):
         self.assertEqual(history_ids,self.rec["component_demand"]["historical_ledger"]["ordered_claim_ids"])
         self.assertEqual(len(history_ids),len(set(history_ids)))
         self.assertEqual(len(history_ids),self.rec["family_batch"]["ledger_after"])
+
+    def test_rune_resolution_catalog_and_source_boundaries(self):
+        from tools.r2_local_reader import read_originals
+        from tools.check_research_batch import load
+        from tools.consumer_demand import ROOT
+        batch = self.rec["rune_resolution"]
+        _, pack = read_originals(ROOT.parent / "laboratory", load("baseline/r2_manifest.json"))
+        catalog = {"rune:" + slug(name): name for name in pack["runes"]}
+        inventory = batch["inventory"]
+        self.assertEqual(len(inventory), 52)
+        self.assertEqual({r["entity_id"] for r in inventory}, set(catalog))
+        self.assertEqual(batch["stats"]["catalog"], len(catalog))
+        snapshot = self.l[:batch["ledger_prefix"]]
+        claims = {r["id"]: r for r in snapshot}
+        self.assertTrue(set(batch["added_claim_ids"]) <= set(claims))
+        for row in inventory:
+            entity = row["entity_id"]
+            ptr = row["inherited_pointer"]
+            self.assertEqual(ptr["locator"], ["runes", catalog[entity]])
+            self.assertEqual(ptr["blob"], "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee")
+            self.assertEqual(ptr["state"], "inherited_reference")
+            self.assertNotIn("value", ptr)
+            self.assertEqual(row["exact_current_scope"], "unverified")
+            self.assertEqual(row["consumer_admission"], "blocked")
+            self.assertEqual(len(row["open_questions"]), 2)
+            publisher = [r for r in snapshot if r["entity_id"] == entity and r["source_id"] == "riot_global" and r["value"] is not None]
+            self.assertEqual(row["publisher_claim_ids"], sorted(r["id"] for r in publisher))
+            self.assertEqual(row["publisher_effect_rule_ids"], sorted(r["id"] for r in publisher if r["field"] == "effect.rule"))
+            self.assertEqual(row["availability_ids"], sorted(r["id"] for r in publisher if r["field"] == "availability.status"))
+            for claim_id in row["publisher_numeric_ids"]:
+                claim = claims[claim_id]
+                self.assertEqual(claim["entity_id"], entity)
+                self.assertTrue(type(claim["value"]) in (int, float, list))
+            if row["layout"]:
+                layout = row["layout"]
+                claim = claims[layout["claim_id"]]
+                self.assertEqual(claim["entity_id"], "game_rule:rune-path-layout")
+                self.assertEqual(claim["patch"], layout["patch"])
+        self.assertEqual(batch["stats"]["publisher_effect"], sum(bool(r["publisher_effect_rule_ids"]) for r in inventory))
+        self.assertEqual(batch["stats"]["typed_numeric"], sum(bool(r["publisher_numeric_ids"]) for r in inventory))
+        self.assertEqual(batch["stats"]["availability_history"], sum(bool(r["availability_ids"]) for r in inventory))
+        self.assertEqual(batch["stats"]["known_layout_rows"], sum(bool(r["layout"]) for r in inventory))
+        self.assertEqual(batch["stats"]["explicit_questions"], sum(len(r["open_questions"]) for r in inventory))
+        self.assertEqual(batch["stats"]["admitted"], 0)
+        indexed = {r["entity_id"]: r for r in inventory}
+        self.assertEqual(indexed["rune:manaflow-band"]["layout"]["path"], "sorcery")
+        self.assertEqual(indexed["rune:manaflow-band"]["publisher_effect_rule_ids"], [])
+        self.assertEqual(indexed["rune:nimbus-cloak"]["layout"]["path"], "resolve")
+        self.assertEqual(indexed["rune:nimbus-cloak"]["layout"]["row"], 3)
