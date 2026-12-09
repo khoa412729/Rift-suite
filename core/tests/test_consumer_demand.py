@@ -213,3 +213,33 @@ class ConsumerDemandTests(unittest.TestCase):
         self.assertEqual(indexed["rune:manaflow-band"]["publisher_effect_rule_ids"], [])
         self.assertEqual(indexed["rune:nimbus-cloak"]["layout"]["path"], "resolve")
         self.assertEqual(indexed["rune:nimbus-cloak"]["layout"]["row"], 3)
+
+
+    def test_rune_numeric_batch_same_source_and_scope(self):
+        from tools.field_types import validate_field
+        batch = self.rec["rune_numeric_batch"]
+        snapshot = self.l[:batch["ledger_prefix"]]
+        claims = {r["id"]: r for r in snapshot}
+        prior = {r["id"] for r in snapshot[:batch["ledger_before"]]}
+        added = batch["added_claim_ids"]
+        self.assertEqual(len(added), batch["ledger_prefix"] - batch["ledger_before"])
+        self.assertEqual(set(added), set(claims) - prior)
+        self.assertEqual(set(added), set(batch["source_parent_claim_ids"]))
+        for claim_id in added:
+            row = claims[claim_id]
+            parent = claims[batch["source_parent_claim_ids"][claim_id]]
+            self.assertIn(parent["id"], prior)
+            self.assertEqual(parent["field"], "effect.rule")
+            for key in ("entity_id", "patch", "region", "mode", "source_id", "source_locator", "upstream_identity"):
+                self.assertEqual(row[key], parent[key])
+            self.assertTrue(type(row["value"]) in (int, float, list))
+            validate_field(row)
+            self.assertIsNone(lookup(snapshot, row["entity_id"], row["field"], "7.3g", "global", "ranked")["canonical_value"])
+        self.assertEqual({r["entity_id"] for r in batch["inventory"]}, {r["entity_id"] for r in self.rec["rune_resolution"]["inventory"]})
+        for row in batch["inventory"]:
+            expected = sorted(r["id"] for r in snapshot if r["entity_id"] == row["entity_id"] and r["source_id"] == "riot_global" and (type(r["value"]) in (int, float) or isinstance(r["value"], list) and all(type(v) in (int, float) for v in r["value"])))
+            self.assertEqual(row["numeric_claim_ids"], expected)
+            self.assertEqual(row["consumer_admission"], "blocked")
+        self.assertEqual(batch["stats"]["typed_numeric_after"], sum(bool(r["numeric_claim_ids"]) for r in batch["inventory"]))
+        self.assertEqual(batch["stats"]["missing_numeric"], ["rune:manaflow-band"])
+        self.assertEqual(batch["stats"]["admitted"], 0)

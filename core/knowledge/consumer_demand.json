@@ -23685,5 +23685,795 @@
     ],
     "scope": "Historical evidence and exact unresolved questions only; never use as executable effects or current legal loadout.",
     "verification": "Validate against immutable pinned R2 and the recorded ledger prefix in native tests."
+  },
+  "rune_numeric_batch": {
+    "baseline": "9b2bde28f954c546e977f6569444b678867b9065",
+    "status": "candidate_native_ci_pending",
+    "ledger_before": 2041,
+    "ledger_prefix": 2086,
+    "added_claim_ids": [
+      "runes4-7.2-first-strike-effect-gold-conversion-melee-20261209",
+      "runes4-7.2-first-strike-effect-gold-conversion-ranged-20261209",
+      "runes4-4.3-first-strike-effect-initial-gold-20261209",
+      "runes4-4.3-first-strike-effect-duration-20261209",
+      "runes4-4.3-first-strike-effect-bonus-true-damage-ratio-20261209",
+      "runes4-4.3-first-strike-trigger-combat-entry-window-20261209",
+      "runes4-4.3-first-strike-cooldown-range-20261209",
+      "runes4-7.2-fleet-footwork-healing-base-range-20261209",
+      "runes4-7.2-fleet-footwork-healing-bonus-ad-ratio-20261209",
+      "runes4-7.2-fleet-footwork-healing-ap-ratio-20261209",
+      "runes4-7.1-hubris-trigger-damage-window-20261209",
+      "runes4-7.1-hubris-effect-duration-20261209",
+      "runes4-7.1-hubris-stats-adaptive-force-base-20261209",
+      "runes4-7.1-hubris-stats-adaptive-force-per-kill-20261209",
+      "runes4-7.1-battle-zeal-effect-basic-ability-damage-amp-per-step-20261209",
+      "runes4-7.1-battle-zeal-effect-basic-ability-damage-amp-cap-20261209",
+      "runes4-7.1-battle-zeal-effect-step-interval-20261209",
+      "runes4-7.2-battle-zeal-effect-basic-ability-damage-amp-per-step-20261209",
+      "runes4-7.1-triumph-healing-missing-health-ratio-20261209",
+      "runes4-7.1-triumph-effect-max-mana-energy-restore-ratio-20261209",
+      "runes4-7.1-triumph-stats-bonus-movement-speed-flat-20261209",
+      "runes4-7.1-triumph-effect-duration-20261209",
+      "runes4-4.3-legend-alacrity-stats-attack-speed-initial-20261209",
+      "runes4-4.3-legend-alacrity-stats-attack-speed-cap-20261209",
+      "runes4-7.2-legend-alacrity-stats-attack-speed-cap-20261209",
+      "runes4-4.3-legend-bloodline-stats-omnivamp-initial-20261209",
+      "runes4-4.3-legend-bloodline-stats-omnivamp-cap-20261209",
+      "runes4-7.2-second-wind-healing-base-20261209",
+      "runes4-7.2-second-wind-healing-missing-health-ratio-20261209",
+      "runes4-7.2-perseverance-stats-armor-mr-bonus-range-20261209",
+      "runes4-6.3a-axiom-arcanist-effect-ultimate-damage-heal-shield-amp-20261209",
+      "runes4-6.3a-axiom-arcanist-effect-ultimate-aoe-damage-amp-20261209",
+      "runes4-6.3a-axiom-arcanist-effect-ultimate-remaining-cooldown-refund-20261209",
+      "runes4-7.1-botanist-effect-plant-gold-20261209",
+      "runes4-7.2-botanist-effect-fruit-gold-20261209",
+      "runes4-6.3a-celerity-effect-bonus-movement-speed-amp-20261209",
+      "runes4-6.3a-celerity-stats-bonus-movement-speed-ratio-20261209",
+      "runes4-7.1-gathering-storm-time-first-growth-20261209",
+      "runes4-7.1-gathering-storm-time-growth-interval-20261209",
+      "runes4-7.1-gathering-storm-stats-adaptive-force-first-growth-20261209",
+      "runes4-7.1-gathering-storm-stats-adaptive-force-second-growth-20261209",
+      "runes4-7.1-gathering-storm-stats-adaptive-force-third-growth-20261209",
+      "runes4-7.1-gathering-storm-stats-adaptive-force-fourth-growth-20261209",
+      "runes4-3.2-nimbus-cloak-stats-bonus-movement-speed-ratio-range-20261209",
+      "runes4-3.2-nimbus-cloak-effect-duration-20261209"
+    ],
+    "source_parent_claim_ids": {
+      "runes4-7.2-first-strike-effect-gold-conversion-melee-20261209": "parameter-7.2-rune-first-strike-effect-rule-20261209",
+      "runes4-7.2-first-strike-effect-gold-conversion-ranged-20261209": "parameter-7.2-rune-first-strike-effect-rule-20261209",
+      "runes4-4.3-first-strike-effect-initial-gold-20261209": "runes2-4.3-rune-first-strike-effect-rule-20261209",
+      "runes4-4.3-first-strike-effect-duration-20261209": "runes2-4.3-rune-first-strike-effect-rule-20261209",
+      "runes4-4.3-first-strike-effect-bonus-true-damage-ratio-20261209": "runes2-4.3-rune-first-strike-effect-rule-20261209",
+      "runes4-4.3-first-strike-trigger-combat-entry-window-20261209": "runes2-4.3-rune-first-strike-effect-rule-20261209",
+      "runes4-4.3-first-strike-cooldown-range-20261209": "runes2-4.3-rune-first-strike-effect-rule-20261209",
+      "runes4-7.2-fleet-footwork-healing-base-range-20261209": "parameter-7.2-rune-fleet-footwork-effect-rule-20261209",
+      "runes4-7.2-fleet-footwork-healing-bonus-ad-ratio-20261209": "parameter-7.2-rune-fleet-footwork-effect-rule-20261209",
+      "runes4-7.2-fleet-footwork-healing-ap-ratio-20261209": "parameter-7.2-rune-fleet-footwork-effect-rule-20261209",
+      "runes4-7.1-hubris-trigger-damage-window-20261209": "runes1-7.1-hubris-effect-rule-20261209",
+      "runes4-7.1-hubris-effect-duration-20261209": "runes1-7.1-hubris-effect-rule-20261209",
+      "runes4-7.1-hubris-stats-adaptive-force-base-20261209": "runes1-7.1-hubris-effect-rule-20261209",
+      "runes4-7.1-hubris-stats-adaptive-force-per-kill-20261209": "runes1-7.1-hubris-effect-rule-20261209",
+      "runes4-7.1-battle-zeal-effect-basic-ability-damage-amp-per-step-20261209": "runes1-7.1-battle-zeal-effect-rule-20261209",
+      "runes4-7.1-battle-zeal-effect-basic-ability-damage-amp-cap-20261209": "runes1-7.1-battle-zeal-effect-rule-20261209",
+      "runes4-7.1-battle-zeal-effect-step-interval-20261209": "runes1-7.1-battle-zeal-effect-rule-20261209",
+      "runes4-7.2-battle-zeal-effect-basic-ability-damage-amp-per-step-20261209": "runes1-7.2-battle-zeal-effect-rule-20261209",
+      "runes4-7.1-triumph-healing-missing-health-ratio-20261209": "runes1-7.1-triumph-effect-rule-20261209",
+      "runes4-7.1-triumph-effect-max-mana-energy-restore-ratio-20261209": "runes1-7.1-triumph-effect-rule-20261209",
+      "runes4-7.1-triumph-stats-bonus-movement-speed-flat-20261209": "runes1-7.1-triumph-effect-rule-20261209",
+      "runes4-7.1-triumph-effect-duration-20261209": "runes1-7.1-triumph-effect-rule-20261209",
+      "runes4-4.3-legend-alacrity-stats-attack-speed-initial-20261209": "runes2-4.3-rune-legend-alacrity-effect-rule-20261209",
+      "runes4-4.3-legend-alacrity-stats-attack-speed-cap-20261209": "runes2-4.3-rune-legend-alacrity-effect-rule-20261209",
+      "runes4-7.2-legend-alacrity-stats-attack-speed-cap-20261209": "runes2-7.2-rune-legend-alacrity-effect-rule-20261209",
+      "runes4-4.3-legend-bloodline-stats-omnivamp-initial-20261209": "breadth-4.3-rune-legend-bloodline-effect-rule-20261209",
+      "runes4-4.3-legend-bloodline-stats-omnivamp-cap-20261209": "breadth-4.3-rune-legend-bloodline-effect-rule-20261209",
+      "runes4-7.2-second-wind-healing-base-20261209": "parameter-7.2-rune-second-wind-effect-rule-20261209",
+      "runes4-7.2-second-wind-healing-missing-health-ratio-20261209": "parameter-7.2-rune-second-wind-effect-rule-20261209",
+      "runes4-7.2-perseverance-stats-armor-mr-bonus-range-20261209": "breadth-7.2-rune-perseverance-effect-rule-20261209",
+      "runes4-6.3a-axiom-arcanist-effect-ultimate-damage-heal-shield-amp-20261209": "runes1-6.3a-axiom-arcanist-effect-rule-20261209",
+      "runes4-6.3a-axiom-arcanist-effect-ultimate-aoe-damage-amp-20261209": "runes1-6.3a-axiom-arcanist-effect-rule-20261209",
+      "runes4-6.3a-axiom-arcanist-effect-ultimate-remaining-cooldown-refund-20261209": "runes1-6.3a-axiom-arcanist-effect-rule-20261209",
+      "runes4-7.1-botanist-effect-plant-gold-20261209": "runes1-7.1-botanist-effect-rule-20261209",
+      "runes4-7.2-botanist-effect-fruit-gold-20261209": "runes1-7.2-botanist-effect-rule-20261209",
+      "runes4-6.3a-celerity-effect-bonus-movement-speed-amp-20261209": "runes1-6.3a-celerity-effect-rule-20261209",
+      "runes4-6.3a-celerity-stats-bonus-movement-speed-ratio-20261209": "runes1-6.3a-celerity-effect-rule-20261209",
+      "runes4-7.1-gathering-storm-time-first-growth-20261209": "runes1-7.1-gathering-storm-effect-rule-20261209",
+      "runes4-7.1-gathering-storm-time-growth-interval-20261209": "runes1-7.1-gathering-storm-effect-rule-20261209",
+      "runes4-7.1-gathering-storm-stats-adaptive-force-first-growth-20261209": "runes1-7.1-gathering-storm-effect-rule-20261209",
+      "runes4-7.1-gathering-storm-stats-adaptive-force-second-growth-20261209": "runes1-7.1-gathering-storm-effect-rule-20261209",
+      "runes4-7.1-gathering-storm-stats-adaptive-force-third-growth-20261209": "runes1-7.1-gathering-storm-effect-rule-20261209",
+      "runes4-7.1-gathering-storm-stats-adaptive-force-fourth-growth-20261209": "runes1-7.1-gathering-storm-effect-rule-20261209",
+      "runes4-3.2-nimbus-cloak-stats-bonus-movement-speed-ratio-range-20261209": "wide5-3.2-rune-nimbus-cloak-effect-rule-20261209",
+      "runes4-3.2-nimbus-cloak-effect-duration-20261209": "wide5-3.2-rune-nimbus-cloak-effect-rule-20261209"
+    },
+    "stats": {
+      "catalog": 52,
+      "typed_numeric_before": 37,
+      "typed_numeric_after": 51,
+      "missing_numeric": [
+        "rune:manaflow-band"
+      ],
+      "admitted": 0
+    },
+    "inventory": [
+      {
+        "entity_id": "rune:aery",
+        "numeric_claim_ids": [
+          "7.3b-aery-ap",
+          "7.3b-aery-bad",
+          "7.3b-aery-shield",
+          "family-7.2-rune-aery-damage-ap-ratio-20261209",
+          "family-7.2-rune-aery-damage-bonus-ad-ratio-20261209",
+          "family-7.2-rune-aery-shield-ap-ratio-20261209",
+          "family-7.2-rune-aery-shield-base-range-20261209",
+          "family-7.2-rune-aery-shield-bonus-ad-ratio-20261209",
+          "runes2-7.1-rune-aery-damage-ap_ratio-20261209",
+          "runes2-7.1-rune-aery-damage-base_range-20261209",
+          "runes2-7.1-rune-aery-damage-bonus_ad_ratio-20261209",
+          "runes2-7.1-rune-aery-shield-ap_ratio-20261209",
+          "runes2-7.1-rune-aery-shield-base_range-20261209",
+          "runes2-7.1-rune-aery-shield-bonus_ad_ratio-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:arcane-comet",
+        "numeric_claim_ids": [
+          "family-7.2-rune-arcane-comet-damage-ap-ratio-20261209",
+          "family-7.2-rune-arcane-comet-damage-base-range-20261209",
+          "family-7.2-rune-arcane-comet-damage-bonus-ad-ratio-20261209",
+          "runes2-5.1-rune-arcane-comet-damage-ap_ratio-20261209",
+          "runes2-5.1-rune-arcane-comet-damage-base_range-20261209",
+          "runes2-5.1-rune-arcane-comet-damage-bonus_ad_ratio-20261209",
+          "runes2-6.0-rune-arcane-comet-damage-ap_ratio-20261209",
+          "runes2-6.0-rune-arcane-comet-damage-base_range-20261209",
+          "runes2-6.0-rune-arcane-comet-damage-bonus_ad_ratio-20261209",
+          "runes2-6.3c-rune-arcane-comet-damage-base_range-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:conqueror",
+        "numeric_claim_ids": [
+          "7.3-conqueror-ad",
+          "7.3-conqueror-ap",
+          "runes2-7.2-rune-conqueror-stats-ap_per_stack_range-20261209",
+          "runes2-7.2-rune-conqueror-stats-bonus_ad_per_stack_range-20261209",
+          "wide5-3.3-rune-conqueror-effect-max_stacks-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:dark-harvest",
+        "numeric_claim_ids": [
+          "family-7.2-rune-dark-harvest-damage-ap-ratio-20261209",
+          "family-7.2-rune-dark-harvest-damage-bonus-ad-ratio-20261209",
+          "runes1-6.3a-dark-harvest-cooldown-20261209",
+          "runes1-6.3a-dark-harvest-trigger-health_threshold-20261209",
+          "runes2-6.3a-rune-dark-harvest-damage-ap_ratio-20261209",
+          "runes2-6.3a-rune-dark-harvest-damage-bonus_ad_ratio-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:electrocute",
+        "numeric_claim_ids": [
+          "7.3b-electrocute-ap",
+          "7.3b-electrocute-bad",
+          "7.3b-electrocute-base",
+          "breadth2-6.3d-rune-electrocute-damage-ap-ratio-20261209",
+          "breadth2-6.3d-rune-electrocute-damage-base-range-20261209",
+          "breadth2-6.3d-rune-electrocute-damage-bonus-ad-ratio-20261209",
+          "family-7.2-rune-electrocute-damage-ap-ratio-20261209",
+          "family-7.2-rune-electrocute-damage-base-range-20261209",
+          "family-7.2-rune-electrocute-damage-bonus-ad-ratio-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:empowerment",
+        "numeric_claim_ids": [
+          "breadth2-5.1-rune-empowerment-damage-base-range-20261209",
+          "breadth2-5.1-rune-empowerment-effect-stack-duration-20261209",
+          "breadth2-5.1-rune-empowerment-effect-trigger-hits-20261209",
+          "breadth2-7.1-rune-empowerment-damage-base-range-20261209",
+          "breadth2-7.1-rune-empowerment-effect-trigger-hits-20261209",
+          "family-7.2-rune-empowerment-damage-base-range-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:first-strike",
+        "numeric_claim_ids": [
+          "runes4-4.3-first-strike-cooldown-range-20261209",
+          "runes4-4.3-first-strike-effect-bonus-true-damage-ratio-20261209",
+          "runes4-4.3-first-strike-effect-duration-20261209",
+          "runes4-4.3-first-strike-effect-initial-gold-20261209",
+          "runes4-4.3-first-strike-trigger-combat-entry-window-20261209",
+          "runes4-7.2-first-strike-effect-gold-conversion-melee-20261209",
+          "runes4-7.2-first-strike-effect-gold-conversion-ranged-20261209"
+        ],
+        "added_claim_ids": [
+          "runes4-7.2-first-strike-effect-gold-conversion-melee-20261209",
+          "runes4-7.2-first-strike-effect-gold-conversion-ranged-20261209",
+          "runes4-4.3-first-strike-effect-initial-gold-20261209",
+          "runes4-4.3-first-strike-effect-duration-20261209",
+          "runes4-4.3-first-strike-effect-bonus-true-damage-ratio-20261209",
+          "runes4-4.3-first-strike-trigger-combat-entry-window-20261209",
+          "runes4-4.3-first-strike-cooldown-range-20261209"
+        ],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:fleet-footwork",
+        "numeric_claim_ids": [
+          "runes4-7.2-fleet-footwork-healing-ap-ratio-20261209",
+          "runes4-7.2-fleet-footwork-healing-base-range-20261209",
+          "runes4-7.2-fleet-footwork-healing-bonus-ad-ratio-20261209"
+        ],
+        "added_claim_ids": [
+          "runes4-7.2-fleet-footwork-healing-base-range-20261209",
+          "runes4-7.2-fleet-footwork-healing-bonus-ad-ratio-20261209",
+          "runes4-7.2-fleet-footwork-healing-ap-ratio-20261209"
+        ],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:grasp-of-the-undying",
+        "numeric_claim_ids": [
+          "7.3b-grasp-dmg",
+          "7.3b-grasp-health",
+          "family-7.2-rune-grasp-of-the-undying-damage-max-health-ratio-20261209",
+          "runes2-6.0-rune-grasp-of-the-undying-damage-max_health_ratio-20261209",
+          "runes2-6.0-rune-grasp-of-the-undying-stack-health_gain-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:guardian",
+        "numeric_claim_ids": [
+          "runes1-7.2-guardian-shield-ap_ratio-20261209",
+          "runes1-7.2-guardian-shield-base_range-20261209",
+          "runes2-7.1-rune-guardian-shield-ap_ratio-20261209",
+          "runes2-7.1-rune-guardian-shield-base_range-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:ice-overlord",
+        "numeric_claim_ids": [
+          "runes1-7.2-ice-overlord-damage-base_range-20261209",
+          "runes2-7.1-rune-ice-overlord-damage-base_range-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:lethal-tempo",
+        "numeric_claim_ids": [
+          "7.3-lethal-duration",
+          "7.3-lethal-melee-as",
+          "7.3-lethal-melee-dmg",
+          "7.3-lethal-melee-scaling",
+          "7.3-lethal-ranged-as",
+          "7.3-lethal-ranged-dmg",
+          "7.3-lethal-ranged-scaling",
+          "7.3-lethal-stacks",
+          "wide5-3.2-rune-lethal-tempo-effect-max_stacks-20261209",
+          "wide5-3.2-rune-lethal-tempo-effect-stack_duration-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:phase-rush",
+        "numeric_claim_ids": [
+          "runes1-3.5-phase-rush-cooldown-20261209",
+          "runes3-2.3-rune-phase-rush-effect-trigger_hits-20261209",
+          "runes3-3.0b-rune-phase-rush-cooldown-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:cheap-shot",
+        "numeric_claim_ids": [
+          "7.3b-cheap-shot-cd",
+          "breadth-4.3-rune-cheap-shot-cooldown-20261209",
+          "breadth-4.3-rune-cheap-shot-damage-base-range-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:empowered-attack",
+        "numeric_claim_ids": [
+          "breadth-7.2-rune-empowered-attack-damage-base-range-20261209",
+          "runes2-5.1-rune-empowered-attack-cooldown-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:sudden-impact",
+        "numeric_claim_ids": [
+          "runes1-6.0-sudden-impact-cooldown-20261209",
+          "runes1-7.2-sudden-impact-damage-base_range-20261209",
+          "runes2-3.5-rune-sudden-impact-cooldown-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:chain-assault",
+        "numeric_claim_ids": [
+          "runes1-6.3a-chain-assault-cooldown-20261209",
+          "runes1-6.3a-chain-assault-damage-ap_ratio-20261209",
+          "runes1-6.3a-chain-assault-damage-base_range-20261209",
+          "runes1-6.3a-chain-assault-damage-bonus_ad_ratio-20261209",
+          "runes1-7.2-chain-assault-damage-ap_ratio-20261209",
+          "runes1-7.2-chain-assault-damage-base_range-20261209",
+          "runes1-7.2-chain-assault-damage-bonus_ad_ratio-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:hubris",
+        "numeric_claim_ids": [
+          "runes4-7.1-hubris-effect-duration-20261209",
+          "runes4-7.1-hubris-stats-adaptive-force-base-20261209",
+          "runes4-7.1-hubris-stats-adaptive-force-per-kill-20261209",
+          "runes4-7.1-hubris-trigger-damage-window-20261209"
+        ],
+        "added_claim_ids": [
+          "runes4-7.1-hubris-trigger-damage-window-20261209",
+          "runes4-7.1-hubris-effect-duration-20261209",
+          "runes4-7.1-hubris-stats-adaptive-force-base-20261209",
+          "runes4-7.1-hubris-stats-adaptive-force-per-kill-20261209"
+        ],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:tyrant",
+        "numeric_claim_ids": [
+          "runes1-6.3a-tyrant-cooldown-20261209",
+          "runes1-6.3a-tyrant-damage-ap_ratio-20261209",
+          "runes1-6.3a-tyrant-damage-base_range-20261209",
+          "runes1-6.3a-tyrant-damage-bonus_ad_ratio-20261209",
+          "runes1-6.3a-tyrant-trigger-health_threshold-20261209",
+          "runes1-7.2-tyrant-damage-ap_ratio-20261209",
+          "runes1-7.2-tyrant-damage-base_range-20261209",
+          "runes1-7.2-tyrant-damage-bonus_ad_ratio-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:eyeball-collector",
+        "numeric_claim_ids": [
+          "runes1-7.1-eyeball-collector-effect-max_stacks-20261209",
+          "runes2-4.3-rune-eyeball-collector-effect-max_stacks-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:relentless-hunter",
+        "numeric_claim_ids": [
+          "runes1-7.1-relentless-hunter-effect-max_stacks-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:zombie-ward",
+        "numeric_claim_ids": [
+          "runes1-7.1-zombie-ward-effect-max_stacks-20261209",
+          "runes2-4.3-rune-zombie-ward-effect-max_stacks-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:battle-zeal",
+        "numeric_claim_ids": [
+          "runes4-7.1-battle-zeal-effect-basic-ability-damage-amp-cap-20261209",
+          "runes4-7.1-battle-zeal-effect-basic-ability-damage-amp-per-step-20261209",
+          "runes4-7.1-battle-zeal-effect-step-interval-20261209",
+          "runes4-7.2-battle-zeal-effect-basic-ability-damage-amp-per-step-20261209"
+        ],
+        "added_claim_ids": [
+          "runes4-7.1-battle-zeal-effect-basic-ability-damage-amp-per-step-20261209",
+          "runes4-7.1-battle-zeal-effect-basic-ability-damage-amp-cap-20261209",
+          "runes4-7.1-battle-zeal-effect-step-interval-20261209",
+          "runes4-7.2-battle-zeal-effect-basic-ability-damage-amp-per-step-20261209"
+        ],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:brutal",
+        "numeric_claim_ids": [
+          "family-7.2-rune-brutal-damage-ap-ratio-20261209",
+          "family-7.2-rune-brutal-damage-bonus-ad-ratio-20261209",
+          "runes2-3.5-rune-brutal-damage-base_range-20261209",
+          "runes2-6.0-rune-brutal-damage-base_range-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:triumph",
+        "numeric_claim_ids": [
+          "runes4-7.1-triumph-effect-duration-20261209",
+          "runes4-7.1-triumph-effect-max-mana-energy-restore-ratio-20261209",
+          "runes4-7.1-triumph-healing-missing-health-ratio-20261209",
+          "runes4-7.1-triumph-stats-bonus-movement-speed-flat-20261209"
+        ],
+        "added_claim_ids": [
+          "runes4-7.1-triumph-healing-missing-health-ratio-20261209",
+          "runes4-7.1-triumph-effect-max-mana-energy-restore-ratio-20261209",
+          "runes4-7.1-triumph-stats-bonus-movement-speed-flat-20261209",
+          "runes4-7.1-triumph-effect-duration-20261209"
+        ],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:coup-de-grace",
+        "numeric_claim_ids": [
+          "breadth-4.3-rune-coup-de-grace-trigger-health-threshold-20261209",
+          "breadth-5.2a-rune-coup-de-grace-trigger-health-threshold-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:cut-down",
+        "numeric_claim_ids": [
+          "breadth2-7.1-rune-cut-down-trigger-health-threshold-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:last-stand",
+        "numeric_claim_ids": [
+          "runes1-4.3-last-stand-trigger-health_threshold-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:legend-alacrity",
+        "numeric_claim_ids": [
+          "runes4-4.3-legend-alacrity-stats-attack-speed-cap-20261209",
+          "runes4-4.3-legend-alacrity-stats-attack-speed-initial-20261209",
+          "runes4-7.2-legend-alacrity-stats-attack-speed-cap-20261209"
+        ],
+        "added_claim_ids": [
+          "runes4-4.3-legend-alacrity-stats-attack-speed-initial-20261209",
+          "runes4-4.3-legend-alacrity-stats-attack-speed-cap-20261209",
+          "runes4-7.2-legend-alacrity-stats-attack-speed-cap-20261209"
+        ],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:legend-bloodline",
+        "numeric_claim_ids": [
+          "runes4-4.3-legend-bloodline-stats-omnivamp-cap-20261209",
+          "runes4-4.3-legend-bloodline-stats-omnivamp-initial-20261209"
+        ],
+        "added_claim_ids": [
+          "runes4-4.3-legend-bloodline-stats-omnivamp-initial-20261209",
+          "runes4-4.3-legend-bloodline-stats-omnivamp-cap-20261209"
+        ],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:legend-haste",
+        "numeric_claim_ids": [
+          "7.3-legend-haste-cap",
+          "7.3-legend-haste-per",
+          "runes2-7.3-rune-legend-haste-effect-max_stacks-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:courage-of-the-colossus",
+        "numeric_claim_ids": [
+          "runes1-4.3-courage-of-the-colossus-cooldown-20261209",
+          "runes1-4.3-courage-of-the-colossus-shield-base_range-20261209",
+          "runes1-7.2-courage-of-the-colossus-cooldown-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:demolish",
+        "numeric_claim_ids": [
+          "7.3-demolish-hits",
+          "7.3-demolish-melee-base",
+          "7.3-demolish-melee-ratio",
+          "7.3-demolish-ranged-base",
+          "7.3-demolish-ranged-ratio",
+          "wide5-3.2-rune-demolish-cooldown-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:font-of-life",
+        "numeric_claim_ids": [
+          "breadth2-7.1-rune-font-of-life-cooldown-20261209",
+          "runes1-7.2-font-of-life-cooldown-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:unshakeable",
+        "numeric_claim_ids": [
+          "runes1-6.3a-unshakeable-effect-max_stacks-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:bone-plating",
+        "numeric_claim_ids": [
+          "family-7.2-rune-bone-plating-cooldown-20261209",
+          "runes3-2.3-rune-bone-plating-effect-trigger_hits-20261209",
+          "runes3-3.0b-rune-bone-plating-cooldown-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:nullifying-orb",
+        "numeric_claim_ids": [
+          "breadth-3.2-rune-nullifying-orb-cooldown-20261209",
+          "breadth-3.2-rune-nullifying-orb-shield-ap-ratio-20261209",
+          "breadth-3.2-rune-nullifying-orb-shield-bonus-ad-ratio-20261209",
+          "breadth-3.2-rune-nullifying-orb-trigger-health-threshold-20261209",
+          "breadth-4.3-rune-nullifying-orb-shield-base-range-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:second-wind",
+        "numeric_claim_ids": [
+          "runes4-7.2-second-wind-healing-base-20261209",
+          "runes4-7.2-second-wind-healing-missing-health-ratio-20261209"
+        ],
+        "added_claim_ids": [
+          "runes4-7.2-second-wind-healing-base-20261209",
+          "runes4-7.2-second-wind-healing-missing-health-ratio-20261209"
+        ],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:overgrowth",
+        "numeric_claim_ids": [
+          "runes1-4.3-overgrowth-stack-health_gain-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:perseverance",
+        "numeric_claim_ids": [
+          "runes4-7.2-perseverance-stats-armor-mr-bonus-range-20261209"
+        ],
+        "added_claim_ids": [
+          "runes4-7.2-perseverance-stats-armor-mr-bonus-range-20261209"
+        ],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:revitalize",
+        "numeric_claim_ids": [
+          "breadth-4.3-rune-revitalize-trigger-health-threshold-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:axiom-arcanist",
+        "numeric_claim_ids": [
+          "runes4-6.3a-axiom-arcanist-effect-ultimate-aoe-damage-amp-20261209",
+          "runes4-6.3a-axiom-arcanist-effect-ultimate-damage-heal-shield-amp-20261209",
+          "runes4-6.3a-axiom-arcanist-effect-ultimate-remaining-cooldown-refund-20261209"
+        ],
+        "added_claim_ids": [
+          "runes4-6.3a-axiom-arcanist-effect-ultimate-damage-heal-shield-amp-20261209",
+          "runes4-6.3a-axiom-arcanist-effect-ultimate-aoe-damage-amp-20261209",
+          "runes4-6.3a-axiom-arcanist-effect-ultimate-remaining-cooldown-refund-20261209"
+        ],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:botanist",
+        "numeric_claim_ids": [
+          "runes4-7.1-botanist-effect-plant-gold-20261209",
+          "runes4-7.2-botanist-effect-fruit-gold-20261209"
+        ],
+        "added_claim_ids": [
+          "runes4-7.1-botanist-effect-plant-gold-20261209",
+          "runes4-7.2-botanist-effect-fruit-gold-20261209"
+        ],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:hextech-flashtraption",
+        "numeric_claim_ids": [
+          "runes1-4.3-hextech-flashtraption-cooldown-20261209",
+          "runes1-7.2-hextech-flashtraption-cooldown-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:manaflow-band",
+        "numeric_claim_ids": [],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:absolute-focus",
+        "numeric_claim_ids": [
+          "7.3g-absolute-focus-ad",
+          "7.3g-absolute-focus-ap",
+          "7.3g-absolute-focus-hp",
+          "runes2-7.1-rune-absolute-focus-trigger-health_threshold-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:celerity",
+        "numeric_claim_ids": [
+          "runes4-6.3a-celerity-effect-bonus-movement-speed-amp-20261209",
+          "runes4-6.3a-celerity-stats-bonus-movement-speed-ratio-20261209"
+        ],
+        "added_claim_ids": [
+          "runes4-6.3a-celerity-effect-bonus-movement-speed-amp-20261209",
+          "runes4-6.3a-celerity-stats-bonus-movement-speed-ratio-20261209"
+        ],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:transcendence",
+        "numeric_claim_ids": [
+          "runes2-4.2-rune-transcendence-cooldown-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:gathering-storm",
+        "numeric_claim_ids": [
+          "runes4-7.1-gathering-storm-stats-adaptive-force-first-growth-20261209",
+          "runes4-7.1-gathering-storm-stats-adaptive-force-fourth-growth-20261209",
+          "runes4-7.1-gathering-storm-stats-adaptive-force-second-growth-20261209",
+          "runes4-7.1-gathering-storm-stats-adaptive-force-third-growth-20261209",
+          "runes4-7.1-gathering-storm-time-first-growth-20261209",
+          "runes4-7.1-gathering-storm-time-growth-interval-20261209"
+        ],
+        "added_claim_ids": [
+          "runes4-7.1-gathering-storm-time-first-growth-20261209",
+          "runes4-7.1-gathering-storm-time-growth-interval-20261209",
+          "runes4-7.1-gathering-storm-stats-adaptive-force-first-growth-20261209",
+          "runes4-7.1-gathering-storm-stats-adaptive-force-second-growth-20261209",
+          "runes4-7.1-gathering-storm-stats-adaptive-force-third-growth-20261209",
+          "runes4-7.1-gathering-storm-stats-adaptive-force-fourth-growth-20261209"
+        ],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:ixtali-seedjar",
+        "numeric_claim_ids": [
+          "runes1-7.1-ixtali-seedjar-cooldown-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:nimbus-cloak",
+        "numeric_claim_ids": [
+          "runes4-3.2-nimbus-cloak-effect-duration-20261209",
+          "runes4-3.2-nimbus-cloak-stats-bonus-movement-speed-ratio-range-20261209"
+        ],
+        "added_claim_ids": [
+          "runes4-3.2-nimbus-cloak-stats-bonus-movement-speed-ratio-range-20261209",
+          "runes4-3.2-nimbus-cloak-effect-duration-20261209"
+        ],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      },
+      {
+        "entity_id": "rune:scorch",
+        "numeric_claim_ids": [
+          "breadth2-3.2-rune-scorch-cooldown-20261209",
+          "breadth2-3.2-rune-scorch-damage-base-range-20261209",
+          "breadth2-3.5-rune-scorch-cooldown-20261209",
+          "breadth2-3.5-rune-scorch-damage-base-range-20261209",
+          "breadth2-6.3d-rune-scorch-damage-base-range-20261209"
+        ],
+        "added_claim_ids": [],
+        "exact_current_scope": "unverified",
+        "consumer_admission": "blocked"
+      }
+    ],
+    "limitations": [
+      "Same-source typed extraction, not additional independent observations.",
+      "Manaflow Band has publisher purpose and row discovery but no sourced numeric effect. No exact 7.3g Ranked legality or effect verification.",
+      "Existing historical receipts preserved; no ability/item rule changes. Native refresh and QA not executed in a checkout; derived reports recomputed from the existing algorithms, CI must verify."
+    ],
+    "discovery": [
+      {
+        "entity_id": "rune:manaflow-band",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/dev/dev-runes-in-patch-2-3/",
+        "finding": "Publisher identifies mana support purpose only; no trigger, numeric amount, cap or eligibility. Do not infer effect."
+      }
+    ]
   }
 }

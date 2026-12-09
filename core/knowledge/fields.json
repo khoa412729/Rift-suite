@@ -706,6 +706,162 @@
       "effect.full_stack_omnivamp_ranged": [
         "probability",
         "ratio"
+      ],
+      "effect.gold_conversion_melee": [
+        "probability",
+        "ratio"
+      ],
+      "effect.gold_conversion_ranged": [
+        "probability",
+        "ratio"
+      ],
+      "effect.initial_gold": [
+        "nonnegative",
+        "gold"
+      ],
+      "effect.duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.bonus_true_damage_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "trigger.combat_entry_window": [
+        "nonnegative",
+        "seconds"
+      ],
+      "cooldown.range": [
+        "range_pair",
+        "seconds"
+      ],
+      "healing.base_range": [
+        "range_pair",
+        "health"
+      ],
+      "healing.bonus_ad_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "healing.ap_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "trigger.damage_window": [
+        "nonnegative",
+        "seconds"
+      ],
+      "stats.adaptive_force_base": [
+        "nonnegative",
+        "adaptive_force"
+      ],
+      "stats.adaptive_force_per_kill": [
+        "nonnegative",
+        "adaptive_force"
+      ],
+      "effect.basic_ability_damage_amp_per_step": [
+        "probability",
+        "ratio"
+      ],
+      "effect.basic_ability_damage_amp_cap": [
+        "probability",
+        "ratio"
+      ],
+      "effect.step_interval": [
+        "nonnegative",
+        "seconds"
+      ],
+      "healing.missing_health_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.max_mana_energy_restore_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "stats.bonus_movement_speed_flat": [
+        "nonnegative",
+        "movement_speed"
+      ],
+      "stats.attack_speed_initial": [
+        "probability",
+        "ratio"
+      ],
+      "stats.attack_speed_cap": [
+        "probability",
+        "ratio"
+      ],
+      "stats.omnivamp_initial": [
+        "probability",
+        "ratio"
+      ],
+      "stats.omnivamp_cap": [
+        "probability",
+        "ratio"
+      ],
+      "healing.base": [
+        "nonnegative",
+        "health"
+      ],
+      "stats.armor_mr_bonus_range": [
+        "range_pair",
+        "resistance"
+      ],
+      "effect.ultimate_damage_heal_shield_amp": [
+        "probability",
+        "ratio"
+      ],
+      "effect.ultimate_aoe_damage_amp": [
+        "probability",
+        "ratio"
+      ],
+      "effect.ultimate_remaining_cooldown_refund": [
+        "probability",
+        "ratio"
+      ],
+      "effect.plant_gold": [
+        "nonnegative",
+        "gold"
+      ],
+      "effect.fruit_gold": [
+        "nonnegative",
+        "gold"
+      ],
+      "effect.bonus_movement_speed_amp": [
+        "probability",
+        "ratio"
+      ],
+      "stats.bonus_movement_speed_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "time.first_growth": [
+        "nonnegative",
+        "seconds"
+      ],
+      "time.growth_interval": [
+        "nonnegative",
+        "seconds"
+      ],
+      "stats.adaptive_force_first_growth": [
+        "nonnegative",
+        "adaptive_force"
+      ],
+      "stats.adaptive_force_second_growth": [
+        "nonnegative",
+        "adaptive_force"
+      ],
+      "stats.adaptive_force_third_growth": [
+        "nonnegative",
+        "adaptive_force"
+      ],
+      "stats.adaptive_force_fourth_growth": [
+        "nonnegative",
+        "adaptive_force"
+      ],
+      "stats.bonus_movement_speed_ratio_range": [
+        "range_pair",
+        "ratio"
       ]
     },
     "spell": {

@@ -794,12 +794,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "Rune resolution C3 individual factual gap matrix",
+    "active_batch": "Rune numeric C3 historical typed parameters",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Resolve individual questions from source evidence and exact legality; preserve client-deferred gates.",
+    "next": "Source exact rune selection matrix, Manaflow Band effect, proc exceptions and patch applicability; maintain scope/rights gates.",
     "tested_commit": "058a5cb8793308aab9f70b72c5bdab2c5468d532",
     "core_ci": 48252701316
   }
