@@ -757,8 +757,8 @@
     "active_batch": "C0/C1/C2",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "implementation_candidate_ci_pending",
+    "status": "implementation_repair_candidate_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "verify native Core CI; complete Lab/Yi exact dependency mapping; resolve composite identities; expand mechanism-family reference facts across roster"
+    "next": "verify repaired native Core CI; continue C1 composite/variant identity and C2 prioritized shared mechanism-family rules; review C3/C4 local formulas and asset gaps"
   }
 }

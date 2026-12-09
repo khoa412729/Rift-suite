@@ -1,5 +1,5 @@
 import unittest
-from tools.consumer_demand import current,project
+from tools.consumer_demand import current,project,current_models
 from tools.research_lookup import lookup
 
 class ConsumerDemandTests(unittest.TestCase):
@@ -34,3 +34,11 @@ class ConsumerDemandTests(unittest.TestCase):
         self.assertEqual(p["unresolved_rows"],self.rec["inventory"]["unresolved_rows"]+self.rec["inventory"]["explicit_name_alias"])
         self.assertTrue(any(r["ability"]=="Fling / Mega Adhesive" for r in p["unresolved_capability_rows"]))
         self.assertTrue(all(s.startswith("ability:hwei-") and len(s.split("-")[-1])==2 for s in p["coverage"]["distinct_subability_ids"]))
+    def test_model_dependencies(self):
+        result=current_models()
+        for consumer in ("lab","yi"):
+            self.assertEqual(result[consumer],self.rec["model_demand"][consumer])
+        self.assertEqual(len(result["yi"]["outside_pinned_slots"]),5)
+        self.assertTrue(all(x.startswith("ability:rek-sai-") for x in result["yi"]["outside_pinned_slots"]))
+        self.assertEqual(result["lab"]["assets"]["items"]["catalog"],175)
+        self.assertEqual(result["lab"]["assets"]["runes"]["catalog"],52)

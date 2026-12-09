@@ -1049,8 +1049,1099 @@
   "limitations": [
     "Exact ability-name identity joins only, not semantic equivalence; alias labels match inherited name/slot, no evidence promotion.",
     "Hwei subabilities remain distinct, no automatic projection to nominal slot.",
-    "Queue covers existing Strategist capability references, not full cross-consumer demand. Lab STATS/PRESETS/RESULTS and Yi B01–B04 need exact per-field dependency mapping next; no client prerequisite for internal work.",
+    "C0 includes named Strategist ability demands, Lab local formula/asset coverage and Yi curated question/identity projections; not exhaustive semantic field dependency audit. Remaining scope and component questions stay explicit.",
     "13 original reference summaries from seven publisher pages. All patch/region/mode unspecified, no current-patch claim; no raw text copied. No source or runtime promotion.",
     "R2 read in place; host source JSON read by connector with exact blob; native tests re-read exact bytes."
-  ]
+  ],
+  "model_demand": {
+    "status": "REFERENCE_ONLY_DEPENDENCY_PROJECTION",
+    "pins": {
+      "lab_coverage": "11880373b6d4b16910618aaac5ea969d84c3f7bf",
+      "yi_metadata": "dccf26b6700eeb7c47168fac63ef4f70593ac789",
+      "yi_research": "f4aa4c487ad2e727d1e2d5e10c7618dab5cf9bb1",
+      "yi_mechanism_map": "fb778335fbe83564ef5bb3db0b692ecab63f5b13",
+      "r2_pack": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee"
+    },
+    "lab": {
+      "roster": 143,
+      "distinct_formula_slots": 128,
+      "local_only_formula_slots": 66,
+      "local_only_formula_refs": 0,
+      "local_only_formula_queue": [
+        "ability:brand-e",
+        "ability:brand-q",
+        "ability:brand-r",
+        "ability:brand-w",
+        "ability:corki-r",
+        "ability:darius-q",
+        "ability:darius-r",
+        "ability:darius-w",
+        "ability:diana-e",
+        "ability:diana-q",
+        "ability:diana-w",
+        "ability:gragas-e",
+        "ability:gragas-q",
+        "ability:gragas-r",
+        "ability:gragas-w",
+        "ability:graves-q",
+        "ability:graves-r",
+        "ability:graves-w",
+        "ability:jarvan-iv-e",
+        "ability:jarvan-iv-p",
+        "ability:jarvan-iv-q",
+        "ability:jarvan-iv-r",
+        "ability:jarvan-iv-w",
+        "ability:jax-e",
+        "ability:jax-q",
+        "ability:jax-r",
+        "ability:jax-w",
+        "ability:jhin-q",
+        "ability:jhin-r",
+        "ability:jhin-w",
+        "ability:kog-maw-e",
+        "ability:kog-maw-q",
+        "ability:kog-maw-r",
+        "ability:kog-maw-w",
+        "ability:lucian-p",
+        "ability:lucian-q",
+        "ability:lucian-w",
+        "ability:morgana-e",
+        "ability:morgana-q",
+        "ability:morgana-r",
+        "ability:morgana-w",
+        "ability:nasus-q",
+        "ability:orianna-e",
+        "ability:orianna-q",
+        "ability:orianna-r",
+        "ability:orianna-w",
+        "ability:pantheon-e",
+        "ability:pantheon-q",
+        "ability:pantheon-r",
+        "ability:pantheon-w",
+        "ability:senna-q",
+        "ability:senna-r",
+        "ability:senna-w",
+        "ability:tristana-e",
+        "ability:tristana-r",
+        "ability:tristana-w",
+        "ability:twitch-e",
+        "ability:veigar-q",
+        "ability:veigar-r",
+        "ability:veigar-w",
+        "ability:vi-e",
+        "ability:vi-q",
+        "ability:zeri-e",
+        "ability:zeri-q",
+        "ability:zeri-r",
+        "ability:zeri-w"
+      ],
+      "assets": {
+        "items": {
+          "catalog": 175,
+          "existing_partial_model": 60,
+          "other": 115,
+          "partial_model_with_rule_reference": 0,
+          "partial_model_rule_queue": [
+            {
+              "entity_id": "item:amaranth-s-twinguard",
+              "model_status": "defense-partial"
+            },
+            {
+              "entity_id": "item:berserker-s-greaves",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:black-cleaver",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:blackfire-torch",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:blade-of-the-ruined-king",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:bloodletter-s-curse",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:bloodthirster",
+              "model_status": "defense-partial"
+            },
+            {
+              "entity_id": "item:death-s-dance",
+              "model_status": "defense-partial"
+            },
+            {
+              "entity_id": "item:divine-sunderer",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:dusk-and-dawn",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:eclipse",
+              "model_status": "defense-partial"
+            },
+            {
+              "entity_id": "item:essence-reaver",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:executioner-s-calling",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:force-of-nature",
+              "model_status": "defense-partial"
+            },
+            {
+              "entity_id": "item:frozen-heart",
+              "model_status": "defense-partial"
+            },
+            {
+              "entity_id": "item:guinsoo-s-rageblade",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:gunmetal-greaves",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:haunting-guise",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:heartsteel",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:hextech-alternator",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:iceborn-gauntlet",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:immortal-shieldbow",
+              "model_status": "defense-partial"
+            },
+            {
+              "entity_id": "item:infinity-edge",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:infinity-orb",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:kircheis-shard",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:kraken-slayer",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:liandry-s-torment",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:lich-bane",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:luden-s-echo",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:malignance",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:maw-of-malmortius",
+              "model_status": "defense-partial"
+            },
+            {
+              "entity_id": "item:morellonomicon",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:mortal-reminder",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:nashor-s-tooth",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:navori-quickblades",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:oceanid-s-trident",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:overlord-s-bloodmail",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:phantom-dancer",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:rabadon-s-deathcap",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:randuin-s-omen",
+              "model_status": "defense-partial"
+            },
+            {
+              "entity_id": "item:rapid-firecannon",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:recurve-bow",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:riftmaker",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:serpent-s-fang",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:sheen",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:spear-of-shojin",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:statikk-shiv",
+              "model_status": "overlay-charge-partial"
+            },
+            {
+              "entity_id": "item:sterak-s-gage",
+              "model_status": "defense-partial"
+            },
+            {
+              "entity_id": "item:stormrazor",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:stormsurge",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:sundered-sky",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:sunfire-aegis",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:terminus",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:the-collector",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:titanic-hydra",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "item:trinity-force",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:unending-despair",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "item:warden-s-mail",
+              "model_status": "defense-partial"
+            },
+            {
+              "entity_id": "item:warmog-s-armor",
+              "model_status": "defense-partial"
+            },
+            {
+              "entity_id": "item:wit-s-end",
+              "model_status": "legacy-partial"
+            }
+          ]
+        },
+        "runes": {
+          "catalog": 52,
+          "existing_partial_model": 23,
+          "other": 29,
+          "partial_model_with_rule_reference": 0,
+          "partial_model_rule_queue": [
+            {
+              "entity_id": "rune:absolute-focus",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "rune:aery",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "rune:arcane-comet",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "rune:bone-plating",
+              "model_status": "defense-partial"
+            },
+            {
+              "entity_id": "rune:brutal",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "rune:cheap-shot",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "rune:conqueror",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "rune:coup-de-grace",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "rune:cut-down",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "rune:dark-harvest",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "rune:electrocute",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "rune:empowerment",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "rune:first-strike",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "rune:fleet-footwork",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "rune:grasp-of-the-undying",
+              "model_status": "overlay-partial"
+            },
+            {
+              "entity_id": "rune:legend-alacrity",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "rune:legend-bloodline",
+              "model_status": "defense-partial"
+            },
+            {
+              "entity_id": "rune:lethal-tempo",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "rune:nullifying-orb",
+              "model_status": "defense-partial"
+            },
+            {
+              "entity_id": "rune:perseverance",
+              "model_status": "defense-partial"
+            },
+            {
+              "entity_id": "rune:revitalize",
+              "model_status": "defense-partial"
+            },
+            {
+              "entity_id": "rune:scorch",
+              "model_status": "legacy-partial"
+            },
+            {
+              "entity_id": "rune:second-wind",
+              "model_status": "defense-partial"
+            }
+          ]
+        }
+      }
+    },
+    "yi": {
+      "metadata_slots": 720,
+      "nominal_matches": 715,
+      "outside_pinned_slots": [
+        "ability:rek-sai-e",
+        "ability:rek-sai-p",
+        "ability:rek-sai-q",
+        "ability:rek-sai-r",
+        "ability:rek-sai-w"
+      ],
+      "name_mismatches": [],
+      "research_seeds": 60,
+      "source_question_count": 146,
+      "seed_rule_refs": 2,
+      "seeds": [
+        {
+          "entity_id": "ability:alistar-r",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "cleanse",
+            "damage_reduction"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:amumu-e",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "cooldown_reset",
+            "damage_reduction"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:amumu-p",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "conditional_damage",
+            "target_mark"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:brand-p",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "area_damage",
+            "periodic_damage",
+            "stack_proc"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:braum-e",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "directional_defense",
+            "first_hit_negation",
+            "projectile_intercept"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:braum-p",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "control",
+            "stack_proc"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:braum-w",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "resistance_buff",
+            "shield"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:corki-e",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "resistance_reduction"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:darius-p",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "periodic_damage",
+            "stack_proc",
+            "stat_buff"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:darius-r",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "conditional_damage",
+            "cooldown_reset",
+            "true_damage"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:fiora-w",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "control_shield",
+            "damage_immunity",
+            "parry"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:fizz-e",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "untargetability"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:garen-p",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "heal"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:garen-q",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "attack_modifier",
+            "cleanse",
+            "control",
+            "stat_buff"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:jarvan-iv-e",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "stat_buff",
+            "stat_zone"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:jarvan-iv-q",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "resistance_reduction"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:jax-e",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "attack_prevention",
+            "on_hit_classification"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:karma-e",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "shield",
+            "stat_buff"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:karma-w",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "control",
+            "tether"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:kayle-r",
+          "identity": "nominal_match",
+          "question_count": 5,
+          "families": [
+            "damage_immunity",
+            "shield"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:leona-e",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "control",
+            "movement"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:leona-p",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "stack_proc",
+            "target_mark"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:lulu-e",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "ally_hit",
+            "shield"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:lulu-w",
+          "identity": "nominal_match",
+          "question_count": 4,
+          "families": [
+            "control",
+            "stat_buff"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:lux-p",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "attack_modifier",
+            "target_mark"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:lux-r",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "area_damage",
+            "target_mark"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:malphite-e",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "slow"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:milio-p",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "ally_hit",
+            "periodic_damage"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:milio-r",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "cleanse",
+            "heal",
+            "tenacity"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:milio-w",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "heal",
+            "stat_buff"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:morgana-e",
+          "identity": "nominal_match",
+          "question_count": 4,
+          "families": [
+            "control_shield",
+            "shield"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:nami-e",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "ally_hit"
+          ],
+          "core_rule_refs": [
+            "publisher-undated-nami-e-rule-20261209"
+          ]
+        },
+        {
+          "entity_id": "ability:nami-p",
+          "identity": "nominal_match",
+          "question_count": 1,
+          "families": [
+            "stat_buff"
+          ],
+          "core_rule_refs": [
+            "publisher-undated-nami-p-rule-20261209"
+          ]
+        },
+        {
+          "entity_id": "ability:nasus-w",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "slow"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:nocturne-w",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "spell_shield"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:nunu-willump-p",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "stat_buff",
+            "target_selection"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:pantheon-e",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "directional_defense"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:rakan-e",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "shield"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:rakan-q",
+          "identity": "nominal_match",
+          "question_count": 1,
+          "families": [
+            "heal"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:rammus-w",
+          "identity": "nominal_match",
+          "question_count": 4,
+          "families": [
+            "resistance_buff",
+            "retaliation",
+            "slow"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:rek-sai-e",
+          "identity": "outside_pinned_roster",
+          "question_count": 2,
+          "families": [
+            "form_variant",
+            "resource_state",
+            "terrain",
+            "true_damage"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:rek-sai-p",
+          "identity": "outside_pinned_roster",
+          "question_count": 2,
+          "families": [
+            "heal",
+            "resource_state"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:rek-sai-q",
+          "identity": "outside_pinned_roster",
+          "question_count": 2,
+          "families": [
+            "attack_modifier",
+            "form_variant",
+            "vision"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:rek-sai-r",
+          "identity": "outside_pinned_roster",
+          "question_count": 2,
+          "families": [
+            "conditional_damage",
+            "movement",
+            "target_mark"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:rek-sai-w",
+          "identity": "outside_pinned_roster",
+          "question_count": 3,
+          "families": [
+            "control",
+            "form_variant",
+            "stat_buff"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:riven-e",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "movement",
+            "shield"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:shen-w",
+          "identity": "nominal_match",
+          "question_count": 4,
+          "families": [
+            "attack_prevention",
+            "protective_zone"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:singed-e",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "control",
+            "movement"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:singed-p",
+          "identity": "nominal_match",
+          "question_count": 1,
+          "families": [
+            "stat_buff",
+            "target_selection"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:sivir-e",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "heal",
+            "spell_shield"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:soraka-w",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "heal",
+            "overheal_shield"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:teemo-q",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "attack_prevention"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:tryndamere-r",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "death_floor"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:twitch-p",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "periodic_damage",
+            "true_damage"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:twitch-q",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "cooldown_reset",
+            "stat_buff",
+            "vision"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:vi-p",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "resistance_reduction",
+            "stack_proc"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:vladimir-w",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "untargetability"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:yasuo-w",
+          "identity": "nominal_match",
+          "question_count": 2,
+          "families": [
+            "projectile_intercept"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:zilean-p",
+          "identity": "nominal_match",
+          "question_count": 1,
+          "families": [
+            "experience",
+            "target_selection"
+          ],
+          "core_rule_refs": []
+        },
+        {
+          "entity_id": "ability:zilean-r",
+          "identity": "nominal_match",
+          "question_count": 3,
+          "families": [
+            "heal",
+            "revive",
+            "untargetability"
+          ],
+          "core_rule_refs": []
+        }
+      ],
+      "shared_strategy_yi_missing_rule": [
+        "ability:alistar-r",
+        "ability:amumu-p",
+        "ability:brand-p",
+        "ability:corki-e",
+        "ability:darius-r",
+        "ability:fizz-e",
+        "ability:jax-e",
+        "ability:leona-p",
+        "ability:lux-r",
+        "ability:malphite-e",
+        "ability:milio-r",
+        "ability:morgana-e",
+        "ability:rammus-w",
+        "ability:shen-w",
+        "ability:sivir-e",
+        "ability:teemo-q",
+        "ability:tryndamere-r",
+        "ability:twitch-p",
+        "ability:vladimir-w",
+        "ability:zilean-r"
+      ]
+    },
+    "limitations": [
+      "Model status read from existing Lab coverage and Yi mapping/seed records, not recomputed simulation, not evidence of gameplay.",
+      "Local-only formula queue means no Core damage.formula field for that exact nominal identity; some effects need a typed non-damage formula instead. Do not assert these  slots all require damage.",
+      "Asset match is R2 identity; normalized Core lookup is conservative, possible aliases remain reviewable. Existing model statuses are not current legality.",
+      "Yi extra Rek'Sai slots remain outside 143 pinned roster; do not add roster. Curated source questions are not outcomes. No new cross-runtime dependency."
+    ]
+  },
+  "previous_ci_failure": {
+    "run": 48217474023,
+    "job": 148008920305,
+    "failed_test": "test_knowledge.KnowledgeTests.test_future_retrieval",
+    "reason": "fixed date 2026-12-01 is no longer future after ledger as_of advanced to 2026-12-09",
+    "repair": "derive fixture date from ledger as_of plus one day; same validation rule",
+    "status": "REPAIR_CANDIDATE"
+  }
 }

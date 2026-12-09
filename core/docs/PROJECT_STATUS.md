@@ -8,6 +8,8 @@ C0 READY, C1–C4 theo nhóm đủ điều kiện, C5–C6 theo đầu ra. Kế 
 
 Candidate: roster 715 nominal slots / 143 champions, 199 existing capability rows, 188 matched identities (185 exact + 3 explicit aliases), 11 unresolved composite/variant names. 103 distinct demanded slots; 101 lack an ability effect.rule reference in Core. Before/after nominal slots with any reference 61→74; ability effect.rule references 0→13. Ledger 458→471; 13 original factual rules from seven Riot champion pages, patch/region/mode unknown or unspecified. All 7.3g exact Ranked Global counts remain zero. C0 strategy dependency slice executed by host; C0 Lab/Yi exact field mapping and broader C1/C2 remain open. [Receipt](../knowledge/consumer_demand.json), [projector](../tools/consumer_demand.py). Reuse Fundamentals v3.2 protocol pinned at 580a10c6f1b6162387ef985ec81a6ae68c4a2ca5; no new runtime. Previous planning CI Core 48215985709 success; candidate CI pending. No R2/scoring/gate changes, no release.
 
+C0 cross-consumer continuation: Lab existing 128 formula-linked nominal slots, 66 local-only; 66 without exact Core damage.formula reference. Item/rune catalogs 175/52 joined by exact names; existing partial models 60/23. Yi metadata 720 slots, 715 name/slot matches, 5 outside pinned roster, 0 identity mismatch; 60 source seeds and 146 questions; 20 shared Strategist+Yi mechanism-rule gaps. These are research dependencies, not new simulations or outcomes. First CI failed one stale fixed-date negative fixture (run 48217474023); repaired to relative future date without altering validator. New native CI pending.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)

@@ -4,7 +4,6 @@ from collections import defaultdict, Counter
 from pathlib import Path
 from tools.check_research_batch import load
 from tools.r2_local_reader import read_originals
-from tools.research_lookup import lookup
 import json
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -66,8 +65,57 @@ def current():
     ledger=load("knowledge/research.json")["records"]
     return k,claims,rules,ledger,rec
 
+
+def model_projection(k,p,lab,metadata,research,tags,ledger,strategy_queue):
+    """Join existing consumer inventories to factual reference IDs. No simulation."""
+    def eid(n,s):return "ability:"+slug(n)+"-"+s.lower()
+    def refs(entity,field):
+        return sorted(r["id"] for r in ledger if r["entity_id"]==entity and r["field"]==field and r["value"] is not None)
+    slots={eid(c["name"],a["slot"]):a for c in k["champions"] for a in c["abilities"]}
+    local=sorted(eid(c["name"],s) for c in lab["roster"]["details"] for s in c["localSlots"] if s not in c["coreSlots"])
+    all_lab={eid(c["name"],s) for c in lab["roster"]["details"] for s in set(c["coreSlots"]+c["localSlots"])}
+    assert set(local)<=set(slots)
+    assets={}
+    for kind,domain in (("items","item"),("runes","rune")):
+        rows=lab["item_rune_records"][kind]
+        assert len({r["name"] for r in rows})==len(rows) and {r["name"] for r in rows}==set(p[kind])
+        active=[r for r in rows if r["status"] not in ("not-executed","unclassified")]
+        queue=sorted((dict(entity_id=domain+":"+slug(r["name"]),model_status=r["status"]) for r in active
+                    if not refs(domain+":"+slug(r["name"]),"effect.rule")),key=lambda x:x["entity_id"])
+        assets[kind]=dict(catalog=len(rows),existing_partial_model=len(active),other=len(rows)-len(active),
+                          partial_model_with_rule_reference=len(active)-len(queue),partial_model_rule_queue=queue)
+    by_id={eid(x["champion"],x["slot"]):x for x in metadata["slots"]}
+    assert len(by_id)==len(metadata["slots"])
+    outside=sorted(set(by_id)-set(slots))
+    mismatch=sorted(i for i in set(by_id)&set(slots) if slug(by_id[i]["name"])!=slug(slots[i]["name"]))
+    seeds=[]
+    for s in research["seeds"]:
+        i=eid(s["champion"],s["slot"])
+        assert i in by_id and set(s["tags"])<=set(tags["tags"])
+        seeds.append(dict(entity_id=i,identity="outside_pinned_roster" if i not in slots else "name_mismatch" if i in mismatch else "nominal_match",
+                          question_count=sum(len(q) for q in s["questions"].values()),families=sorted({tags["tags"][t][0] for t in s["tags"]}),
+                          core_rule_refs=refs(i,"effect.rule")))
+    seeds.sort(key=lambda x:x["entity_id"])
+    queue_ids={r["entity_id"] for r in strategy_queue}
+    shared=[s["entity_id"] for s in seeds if s["identity"]=="nominal_match" and not s["core_rule_refs"] and s["entity_id"] in queue_ids]
+    local_queue=[i for i in local if not refs(i,"damage.formula")]
+    return dict(lab=dict(roster=len(lab["roster"]["details"]),distinct_formula_slots=len(all_lab),local_only_formula_slots=len(local),
+                         local_only_formula_refs=len(local)-len(local_queue),local_only_formula_queue=local_queue,assets=assets),
+                yi=dict(metadata_slots=len(by_id),nominal_matches=len(by_id)-len(outside)-len(mismatch),outside_pinned_slots=outside,
+                        name_mismatches=mismatch,research_seeds=len(seeds),source_question_count=sum(x["question_count"] for x in seeds),
+                        seed_rule_refs=sum(bool(x["core_rule_refs"]) for x in seeds),seeds=seeds,shared_strategy_yi_missing_rule=shared))
+
+def current_models():
+    root=ROOT.parent
+    k,p=read_originals(root/"laboratory",load("baseline/r2_manifest.json"))
+    def read(relative):return json.loads((root/relative).read_text())
+    rec=load("knowledge/consumer_demand.json")
+    return model_projection(k,p,read("laboratory/quality/coverage.json"),read("yi-lab/data/champion_metadata.json"),
+         read("yi-lab/data/champion_research.json"),read("yi-lab/data/mechanism_map.json"),load("knowledge/research.json")["records"],
+         rec["ready_mechanism_rule_queue"])
+
 def main():
     k,c,m,l,rec=current()
-    print(json.dumps(project(k,c,m,l,rec["identity_aliases"]),sort_keys=True))
+    print(json.dumps({"strategy":project(k,c,m,l,rec["identity_aliases"]),"models":current_models()},sort_keys=True))
 if __name__=="__main__":
     main()
