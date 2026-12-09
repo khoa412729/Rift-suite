@@ -27319,5 +27319,1862 @@
       "No independent review or permission for raw media redistribution established; record minimal factual observations and fingerprint only.",
       "Do not add to validated gameplay submissions or research ledger as exact-scope client evidence; no runtime or release change."
     ]
+  },
+  "rune_question_reference_followup": {
+    "baseline": "eb7cea83d01ad81870742e5f94b0bd565b5819a5",
+    "status": "reference_receipt_candidate_native_ci_pending",
+    "baseline_ci": {
+      "core": 48256920790,
+      "strategist": 48256921031,
+      "laboratory": 48256921120,
+      "yi_lab": 48256920818,
+      "conclusion": "success_all_four"
+    },
+    "scope": "C3 rune question-level linkage and targeted historical source gap review; no ledger promotion",
+    "manaflow_band": {
+      "entity_id": "rune:manaflow-band",
+      "publisher_role_reference": {
+        "patch": "2.3",
+        "url": "https://wildrift.leagueoflegends.com/en-gb/news/dev/dev-runes-in-patch-2-3/",
+        "finding": "Publisher distinguishes Manaflow Band as mana-support rune; does not give trigger, growth or cap."
+      },
+      "publisher_layout_claim": "runes5-7.1-manaflow-band-selection-row-20261209",
+      "discovery": {
+        "source_ids": [
+          "wrstats",
+          "liquipedia_wr"
+        ],
+        "locators": [
+          "https://wrstats.app/en/runes/manaflow-band",
+          "https://liquipedia.net/wildrift/Manaflow_Band",
+          "https://wrmeta.net/en/runes/manaflow-band/"
+        ],
+        "source_scope": "WRstats claims 7.3g; Liquipedia page unversioned; wrmeta claims Tencent upstream not independently retrieved; not independent publisher evidence",
+        "minimal_candidate_facts": {
+          "trigger": "ability or empowered attack hits enemy champion",
+          "max_mana_per_eligible_activation": 30,
+          "max_mana_gain_cap": 300,
+          "implied_eligible_activations_to_cap": 10,
+          "per_activation_internal_cooldown": null,
+          "resource_less_game_eligibility": null
+        },
+        "state": "reference_only_no_raw_ingestion_no_publisher_effect_or_numeric_credit",
+        "limitations": "The 10 activations is arithmetic conditional on each activation granting 30; no assertion about hits per cast, current mana change, cooldown or actual runtime."
+      }
+    },
+    "historical_publisher_facts": [
+      {
+        "id": "rune-depth-receipt-nimbus-duration",
+        "entity_id": "rune:nimbus-cloak",
+        "patch": "3.3b",
+        "field": "effect.duration",
+        "value": 3,
+        "unit": "seconds",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-3-3b/",
+        "region": "global",
+        "mode": "standard_balance",
+        "evidence_kind": "publisher_announcement",
+        "verification_status": "documented_historical_reference",
+        "retrieved_at": "2026-12-09",
+        "upstream_identity": "riot",
+        "admitted": false,
+        "ledger_status": "staged_not_inserted_pending_native_refresh_and_field_validation"
+      },
+      {
+        "id": "rune-depth-receipt-nimbus-speed",
+        "entity_id": "rune:nimbus-cloak",
+        "patch": "3.3b",
+        "field": "stats.bonus_movement_speed_ratio_range",
+        "value": [
+          0.1,
+          0.4
+        ],
+        "unit": "ratio",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-3-3b/",
+        "region": "global",
+        "mode": "standard_balance",
+        "evidence_kind": "publisher_announcement",
+        "verification_status": "documented_historical_reference",
+        "retrieved_at": "2026-12-09",
+        "upstream_identity": "riot",
+        "admitted": false,
+        "ledger_status": "staged_not_inserted_pending_native_refresh_and_field_validation"
+      },
+      {
+        "id": "rune-depth-receipt-demolish-health",
+        "entity_id": "rune:demolish",
+        "patch": "3.3b",
+        "field": "damage.max_health_ratio",
+        "value": 0.3,
+        "unit": "ratio",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-3-3b/",
+        "region": "global",
+        "mode": "standard_balance",
+        "evidence_kind": "publisher_announcement",
+        "verification_status": "documented_historical_reference",
+        "retrieved_at": "2026-12-09",
+        "upstream_identity": "riot",
+        "admitted": false,
+        "ledger_status": "staged_not_inserted_pending_native_refresh_and_field_validation"
+      },
+      {
+        "id": "rune-depth-receipt-orb-base",
+        "entity_id": "rune:nullifying-orb",
+        "patch": "3.3b",
+        "field": "shield.base",
+        "value": 60,
+        "unit": "shield",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-3-3b/",
+        "region": "global",
+        "mode": "standard_balance",
+        "evidence_kind": "publisher_announcement",
+        "verification_status": "documented_historical_reference",
+        "retrieved_at": "2026-12-09",
+        "upstream_identity": "riot",
+        "admitted": false,
+        "ledger_status": "staged_not_inserted_pending_native_refresh_and_field_validation"
+      },
+      {
+        "id": "rune-depth-receipt-conqueror-decay",
+        "entity_id": "rune:conqueror",
+        "patch": "5.0",
+        "field": "effect.stack_decay_interval",
+        "value": 0.5,
+        "unit": "seconds_per_stack",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0/",
+        "region": "global",
+        "mode": "standard_balance",
+        "evidence_kind": "publisher_announcement",
+        "verification_status": "documented_historical_reference",
+        "retrieved_at": "2026-12-09",
+        "upstream_identity": "riot",
+        "admitted": false,
+        "ledger_status": "staged_not_inserted_pending_native_refresh_and_field_validation"
+      },
+      {
+        "id": "rune-depth-receipt-lethal-decay",
+        "entity_id": "rune:lethal-tempo",
+        "patch": "5.0",
+        "field": "effect.stack_decay_interval",
+        "value": 0.5,
+        "unit": "seconds_per_stack",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0/",
+        "region": "global",
+        "mode": "standard_balance",
+        "evidence_kind": "publisher_announcement",
+        "verification_status": "documented_historical_reference",
+        "retrieved_at": "2026-12-09",
+        "upstream_identity": "riot",
+        "admitted": false,
+        "ledger_status": "staged_not_inserted_pending_native_refresh_and_field_validation"
+      },
+      {
+        "id": "rune-depth-receipt-empowerment-vulnerable-damage",
+        "entity_id": "rune:empowerment",
+        "patch": "5.1a",
+        "field": "damage.vulnerable_target_true_damage_range",
+        "value": [
+          8,
+          24
+        ],
+        "unit": "damage",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-5-1a/",
+        "region": "global",
+        "mode": "standard_balance",
+        "evidence_kind": "publisher_announcement",
+        "verification_status": "documented_historical_reference",
+        "retrieved_at": "2026-12-09",
+        "upstream_identity": "riot",
+        "admitted": false,
+        "ledger_status": "staged_not_inserted_pending_native_refresh_and_field_validation"
+      },
+      {
+        "id": "rune-depth-receipt-empowerment-vulnerable-cooldown",
+        "entity_id": "rune:empowerment",
+        "patch": "5.1a",
+        "field": "cooldown.after_vulnerability_ends",
+        "value": 4,
+        "unit": "seconds",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-5-1a/",
+        "region": "global",
+        "mode": "standard_balance",
+        "evidence_kind": "publisher_announcement",
+        "verification_status": "documented_historical_reference",
+        "retrieved_at": "2026-12-09",
+        "upstream_identity": "riot",
+        "admitted": false,
+        "ledger_status": "staged_not_inserted_pending_native_refresh_and_field_validation"
+      }
+    ],
+    "question_inventory": [
+      {
+        "entity_id": "rune:aery",
+        "groups": [
+          {
+            "question": "attack/ability source filters; ally shield trigger",
+            "reference_claim_ids": [
+              "parameter-7.3b-rune-aery-effect-rule-20261209",
+              "runes2-7.2-rune-aery-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical damage/shield scope only; source event filters absent.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "travel and return lockout, target selection",
+            "reference_claim_ids": [
+              "7.3b-aery-shield",
+              "7.3b-aery-bad",
+              "7.3b-aery-ap",
+              "family-7.2-rune-aery-damage-bonus-ad-ratio-20261209",
+              "family-7.2-rune-aery-damage-ap-ratio-20261209",
+              "family-7.2-rune-aery-shield-base-range-20261209",
+              "family-7.2-rune-aery-shield-bonus-ad-ratio-20261209",
+              "family-7.2-rune-aery-shield-ap-ratio-20261209",
+              "runes2-7.1-rune-aery-damage-base_range-20261209",
+              "runes2-7.1-rune-aery-damage-bonus_ad_ratio-20261209",
+              "runes2-7.1-rune-aery-damage-ap_ratio-20261209",
+              "runes2-7.1-rune-aery-shield-base_range-20261209",
+              "runes2-7.1-rune-aery-shield-bonus_ad_ratio-20261209",
+              "runes2-7.1-rune-aery-shield-ap_ratio-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Magnitude references do not establish travel or return lockout.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:arcane-comet",
+        "groups": [
+          {
+            "question": "impact can miss; travel timing, hit count lifetime",
+            "reference_claim_ids": [
+              "parameter-7.2-rune-arcane-comet-effect-rule-20261209",
+              "runes2-5.1-rune-arcane-comet-effect-rule-20261209",
+              "runes2-6.0-rune-arcane-comet-effect-rule-20261209",
+              "runes5-7.2-arcane-comet-damage-per-prior-hit-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Prior hit scaling documented; travel and hit-count lifetime absent.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "level-dependent cooldown curve and multi-hit eligibility",
+            "reference_claim_ids": [
+              "family-7.2-rune-arcane-comet-damage-base-range-20261209",
+              "family-7.2-rune-arcane-comet-damage-bonus-ad-ratio-20261209",
+              "family-7.2-rune-arcane-comet-damage-ap-ratio-20261209",
+              "runes2-5.1-rune-arcane-comet-damage-base_range-20261209",
+              "runes2-5.1-rune-arcane-comet-damage-bonus_ad_ratio-20261209",
+              "runes2-5.1-rune-arcane-comet-damage-ap_ratio-20261209",
+              "runes2-6.3c-rune-arcane-comet-damage-base_range-20261209",
+              "runes2-6.0-rune-arcane-comet-damage-base_range-20261209",
+              "runes2-6.0-rune-arcane-comet-damage-bonus_ad_ratio-20261209",
+              "runes2-6.0-rune-arcane-comet-damage-ap_ratio-20261209",
+              "runes5-7.2-arcane-comet-damage-per-prior-hit-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Damage parameters only; cooldown curve and multi-hit behavior open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:conqueror",
+        "groups": [
+          {
+            "question": "stack-generating attack/ability events and cooldown",
+            "reference_claim_ids": [
+              "core-c2c3-7.3-conqueror-rule-20261209",
+              "wide5-3.3-rune-conqueror-effect-max_stacks-20261209",
+              "wide5-3.3-rune-conqueror-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [
+              "rune-depth-receipt-conqueror-decay"
+            ],
+            "disposition": "Stack references and historical decay interval; eligible events unresolved.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "full-stack benefits, stack expiry and melee/ranged rules",
+            "reference_claim_ids": [
+              "7.3-conqueror-ap",
+              "7.3-conqueror-ad",
+              "wide5-3.3-rune-conqueror-effect-max_stacks-20261209",
+              "runes2-7.2-rune-conqueror-stats-bonus_ad_per_stack_range-20261209",
+              "runes2-7.2-rune-conqueror-stats-ap_per_stack_range-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical vamp and per-stack stats; exact current expiration and class modifiers open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:dark-harvest",
+        "groups": [
+          {
+            "question": "threshold before or after triggering hit, soul stacking",
+            "reference_claim_ids": [
+              "parameter-7.2-rune-dark-harvest-effect-rule-20261209",
+              "runes1-6.3a-dark-harvest-effect-rule-20261209",
+              "runes1-6.3a-dark-harvest-trigger-health_threshold-20261209",
+              "runes2-6.3c-rune-dark-harvest-effect-rule-20261209",
+              "runes5-7.2-dark-harvest-damage-per-soul-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Threshold/soul terms, not threshold evaluation order.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "takedown reset ordering and per-target eligibility",
+            "reference_claim_ids": [
+              "runes1-6.3a-dark-harvest-cooldown-20261209",
+              "runes5-6.3a-dark-harvest-cooldown-on-takedown-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Takedown cooldown term only; reset order and target scope unknown.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:electrocute",
+        "groups": [
+          {
+            "question": "distinct attack/cast identity, event window",
+            "reference_claim_ids": [
+              "breadth2-7.2-rune-electrocute-effect-rule-20261209",
+              "runes2-3.5-rune-electrocute-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "No distinct-event or cast-window definition in linked claims.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "level cooldown curve, multi-hit/on-hit exceptions",
+            "reference_claim_ids": [
+              "7.3b-electrocute-base",
+              "7.3b-electrocute-bad",
+              "7.3b-electrocute-ap",
+              "family-7.2-rune-electrocute-damage-base-range-20261209",
+              "family-7.2-rune-electrocute-damage-bonus-ad-ratio-20261209",
+              "family-7.2-rune-electrocute-damage-ap-ratio-20261209",
+              "breadth2-7.2-rune-electrocute-effect-rule-20261209",
+              "breadth2-6.3d-rune-electrocute-damage-base-range-20261209",
+              "breadth2-6.3d-rune-electrocute-damage-bonus-ad-ratio-20261209",
+              "breadth2-6.3d-rune-electrocute-damage-ap-ratio-20261209",
+              "runes2-3.5-rune-electrocute-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical cooldown and magnitude only; current curve/eligibility open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:empowerment",
+        "groups": [
+          {
+            "question": "three consecutive real attacks, interruption and target switching",
+            "reference_claim_ids": [
+              "breadth2-7.1-rune-empowerment-effect-rule-20261209",
+              "breadth2-7.1-rune-empowerment-effect-trigger-hits-20261209",
+              "breadth2-7.2-rune-empowerment-effect-rule-20261209",
+              "breadth2-5.1-rune-empowerment-effect-rule-20261209",
+              "breadth2-5.1-rune-empowerment-effect-trigger-hits-20261209",
+              "breadth2-5.1-rune-empowerment-effect-stack-duration-20261209",
+              "runes3-6.0d-rune-empowerment-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical three-hit rule; interruption/target switching unknown.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "post-proc damage amplification applicability and reset",
+            "reference_claim_ids": [
+              "breadth2-7.1-rune-empowerment-effect-rule-20261209",
+              "breadth2-7.2-rune-empowerment-effect-rule-20261209",
+              "breadth2-5.1-rune-empowerment-effect-rule-20261209",
+              "runes3-6.0d-rune-empowerment-effect-rule-20261209",
+              "runes5-7.1-empowerment-effect-damage-amp-20261209",
+              "runes5-7.2-empowerment-effect-damage-amp-20261209"
+            ],
+            "additional_receipt_ids": [
+              "rune-depth-receipt-empowerment-vulnerable-damage",
+              "rune-depth-receipt-empowerment-vulnerable-cooldown"
+            ],
+            "disposition": "7.1/7.2 amp references and older Vulnerable model, not interchangeable.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:first-strike",
+        "groups": [
+          {
+            "question": "combat initiative and incoming interruption; projectile order",
+            "reference_claim_ids": [
+              "parameter-7.2-rune-first-strike-effect-rule-20261209",
+              "runes2-7.1-rune-first-strike-effect-rule-20261209",
+              "runes2-4.3-rune-first-strike-effect-rule-20261209",
+              "runes2-5.1a-rune-first-strike-effect-rule-20261209",
+              "runes2-5.3d-rune-first-strike-effect-rule-20261209",
+              "runes2-6.3c-rune-first-strike-effect-rule-20261209",
+              "runes4-4.3-first-strike-effect-duration-20261209",
+              "runes4-4.3-first-strike-trigger-combat-entry-window-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical entry window/duration; initiative ordering unresolved.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "gold conversion, post-mitigation basis and level cooldown",
+            "reference_claim_ids": [
+              "runes4-7.2-first-strike-effect-gold-conversion-melee-20261209",
+              "runes4-7.2-first-strike-effect-gold-conversion-ranged-20261209",
+              "runes4-4.3-first-strike-effect-bonus-true-damage-ratio-20261209",
+              "runes4-4.3-first-strike-cooldown-range-20261209",
+              "runes5-5.1a-first-strike-effect-bonus-true-damage-ratio-20261209",
+              "runes5-6.3c-first-strike-effect-bonus-true-damage-ratio-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Conversion and damage terms exist; mitigation basis and cooldown scope unresolved.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:fleet-footwork",
+        "groups": [
+          {
+            "question": "charge accrual from movement and attacks; reset",
+            "reference_claim_ids": [
+              "parameter-7.2-rune-fleet-footwork-effect-rule-20261209",
+              "wide5-3.2-rune-fleet-footwork-effect-rule-20261209",
+              "wide5-3.3-rune-fleet-footwork-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "No charging/reset schedule established.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "healing target modifiers, resource restoration and attack speed timing",
+            "reference_claim_ids": [
+              "runes4-7.2-fleet-footwork-healing-base-range-20261209",
+              "runes4-7.2-fleet-footwork-healing-bonus-ad-ratio-20261209",
+              "runes4-7.2-fleet-footwork-healing-ap-ratio-20261209",
+              "runes5-7.2-fleet-footwork-stats-bonus-attack-speed-ratio-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Heal, target modifiers and AS references; resource restoration/timing open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:grasp-of-the-undying",
+        "groups": [
+          {
+            "question": "combat state/ready timer and attack trigger",
+            "reference_claim_ids": [
+              "parameter-7.3b-rune-grasp-of-the-undying-effect-rule-20261209",
+              "wide5-3.3-rune-grasp-of-the-undying-effect-rule-20261209",
+              "runes2-7.2-rune-grasp-of-the-undying-effect-rule-20261209",
+              "runes2-6.0-rune-grasp-of-the-undying-effect-rule-20261209",
+              "runes3-3.2-rune-grasp-of-the-undying-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical combat readiness reference; current attack predicate open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "melee/ranged health gain, healing and damage distinctions",
+            "reference_claim_ids": [
+              "7.3b-grasp-dmg",
+              "7.3b-grasp-health",
+              "family-7.2-rune-grasp-of-the-undying-damage-max-health-ratio-20261209",
+              "runes2-6.0-rune-grasp-of-the-undying-damage-max_health_ratio-20261209",
+              "runes2-6.0-rune-grasp-of-the-undying-stack-health_gain-20261209",
+              "runes5-7.2-grasp-of-the-undying-healing-max-health-ratio-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Separate historical damage/heal/health gain terms; class modifiers unverified.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:guardian",
+        "groups": [
+          {
+            "question": "damage threshold and range exit, simultaneous targets",
+            "reference_claim_ids": [
+              "runes1-7.1-guardian-effect-rule-20261209",
+              "runes1-7.2-guardian-effect-rule-20261209",
+              "runes5-7.1-guardian-trigger-guard-radius-20261209",
+              "runes5-7.1-guardian-effect-guard-window-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Range and guard window known historically; damage threshold and ties unknown.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "shield scaling by level, shared cooldown and repeat guard selection",
+            "reference_claim_ids": [
+              "runes1-7.2-guardian-shield-base_range-20261209",
+              "runes1-7.2-guardian-shield-ap_ratio-20261209",
+              "runes2-7.1-rune-guardian-shield-base_range-20261209",
+              "runes2-7.1-rune-guardian-shield-ap_ratio-20261209",
+              "runes5-7.1-guardian-shield-duration-20261209",
+              "runes5-7.1-guardian-shield-bonus-health-ratio-20261209",
+              "runes5-7.1-guardian-cooldown-range-20261209",
+              "runes5-7.2-guardian-shield-bonus-health-ratio-20261209",
+              "runes5-7.2-guardian-cooldown-range-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Shield/cooldown magnitude references; shared cooldown and selection unresolved.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:ice-overlord",
+        "groups": [
+          {
+            "question": "qualifying immobilization and zone placement",
+            "reference_claim_ids": [
+              "runes1-7.1-ice-overlord-effect-rule-20261209",
+              "runes1-7.2-ice-overlord-effect-rule-20261209",
+              "runes5-7.1-ice-overlord-effect-ice-zone-duration-20261209",
+              "runes5-7.1-ice-overlord-effect-slow-linger-20261209",
+              "runes5-7.1-ice-overlord-effect-explosion-delay-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical CC/zone and explosion timing; exact CC taxonomy and placement open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "slow/resist scaling units, explosion targeting and cooldown",
+            "reference_claim_ids": [
+              "runes1-7.2-ice-overlord-damage-base_range-20261209",
+              "runes2-7.1-rune-ice-overlord-damage-base_range-20261209",
+              "runes5-7.1-ice-overlord-effect-slow-linger-20261209",
+              "runes5-7.1-ice-overlord-stats-armor-mr-flat-20261209",
+              "runes5-7.1-ice-overlord-stats-bonus-armor-mr-ratio-20261209",
+              "runes5-7.1-ice-overlord-damage-bonus-health-ratio-20261209",
+              "runes5-7.2-ice-overlord-stats-armor-mr-flat-20261209",
+              "runes5-7.2-ice-overlord-stats-bonus-armor-mr-ratio-20261209",
+              "runes5-7.2-ice-overlord-damage-bonus-health-ratio-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Resistance and damage terms; exact slow arithmetic and cooldown open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:lethal-tempo",
+        "groups": [
+          {
+            "question": "stack refresh rules; attack/projectile eligibility",
+            "reference_claim_ids": [
+              "7.3-lethal-stacks",
+              "7.3-lethal-duration",
+              "core-c2c3-7.3-lethal-tempo-rule-20261209",
+              "wide5-3.2-rune-lethal-tempo-effect-rule-20261209",
+              "wide5-3.2-rune-lethal-tempo-effect-max_stacks-20261209",
+              "wide5-3.2-rune-lethal-tempo-effect-stack_duration-20261209"
+            ],
+            "additional_receipt_ids": [
+              "rune-depth-receipt-lethal-decay"
+            ],
+            "disposition": "Historical trigger/cap/duration/decay; projectile and refresh order open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "max-stack bonus packet order, crit/on-hit eligibility and AS scaling",
+            "reference_claim_ids": [
+              "7.3-lethal-melee-as",
+              "7.3-lethal-ranged-as",
+              "7.3-lethal-melee-dmg",
+              "7.3-lethal-ranged-dmg",
+              "7.3-lethal-melee-scaling",
+              "7.3-lethal-ranged-scaling"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Damage/AS scaling documented by patch; packet order, crit/on-hit unverified.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:phase-rush",
+        "groups": [
+          {
+            "question": "distinct-hit timing, ability-cast deduplication",
+            "reference_claim_ids": [
+              "runes1-7.2-phase-rush-effect-rule-20261209",
+              "runes1-3.5-phase-rush-effect-rule-20261209",
+              "runes3-2.3-rune-phase-rush-effect-rule-20261209",
+              "runes3-2.3-rune-phase-rush-effect-trigger_hits-20261209",
+              "runes5-3.5-phase-rush-trigger-combat-entry-window-20261209",
+              "runes5-3.5-phase-rush-effect-trigger-hits-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical separate-hit count/window; cast deduplication open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "melee/ranged speed, level cooldown and slow resistance duration",
+            "reference_claim_ids": [
+              "runes1-3.5-phase-rush-cooldown-20261209",
+              "runes3-3.0b-rune-phase-rush-cooldown-20261209",
+              "runes5-7.2-phase-rush-stats-ranged-movement-speed-ratio-range-20261209",
+              "runes5-7.2-phase-rush-stats-ability-haste-20261209",
+              "runes5-7.2-phase-rush-stats-slow-resistance-20261209",
+              "runes5-7.2-phase-rush-cooldown-range-20261209",
+              "runes5-3.5-phase-rush-effect-duration-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Speed, haste, slow resistance and cooldown references; exact current durations open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:cheap-shot",
+        "groups": [
+          {
+            "question": "qualifying CC types and damage event ordering",
+            "reference_claim_ids": [
+              "breadth-4.3-rune-cheap-shot-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical impaired-movement predicate; precise CC taxonomy/order open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "per-target vs global cooldown and damage curve",
+            "reference_claim_ids": [
+              "7.3b-cheap-shot-cd",
+              "breadth-4.3-rune-cheap-shot-cooldown-20261209",
+              "breadth-4.3-rune-cheap-shot-damage-base-range-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical cooldown and damage; per-target scope unresolved.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:empowered-attack",
+        "groups": [
+          {
+            "question": "eligible basic/empowered attack and on-hit ability",
+            "reference_claim_ids": [
+              "breadth-4.3-rune-empowered-attack-effect-rule-20261209",
+              "runes2-5.1-rune-empowered-attack-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical ready-hit definition; on-hit classification unresolved.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "cooldown start and whether nonchampion consumes charge",
+            "reference_claim_ids": [
+              "breadth-7.2-rune-empowered-attack-damage-base-range-20261209",
+              "runes2-5.1-rune-empowered-attack-cooldown-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical cooldown and damage; start and nonchampion consumption open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:sudden-impact",
+        "groups": [
+          {
+            "question": "stealth/dash/blink/teleport event window",
+            "reference_claim_ids": [
+              "runes1-7.2-sudden-impact-effect-rule-20261209",
+              "runes1-6.0-sudden-impact-effect-rule-20261209",
+              "runes2-3.5-rune-sudden-impact-effect-rule-20261209",
+              "runes5-6.0-sudden-impact-trigger-damage-window-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical qualifying movement and window; newer damage implementation distinct.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "level breakpoints, multi-hit deduplication and cooldown",
+            "reference_claim_ids": [
+              "runes1-7.2-sudden-impact-damage-base_range-20261209",
+              "runes1-6.0-sudden-impact-cooldown-20261209",
+              "runes2-3.5-rune-sudden-impact-cooldown-20261209",
+              "runes5-7.2-sudden-impact-damage-level5-extra-20261209",
+              "runes5-7.2-sudden-impact-damage-level9-extra-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Breakpoints and historical cooldown; multi-hit/current cooldown open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:chain-assault",
+        "groups": [
+          {
+            "question": "mark lifetime, next-two event eligibility",
+            "reference_claim_ids": [
+              "runes1-6.3a-chain-assault-effect-rule-20261209",
+              "runes1-7.2-chain-assault-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical mark rule; hit eligibility and lifetime incompletely specified.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "same-target vs global cooldown and overlapping marks",
+            "reference_claim_ids": [
+              "runes1-6.3a-chain-assault-cooldown-20261209",
+              "runes1-6.3a-chain-assault-damage-base_range-20261209",
+              "runes1-6.3a-chain-assault-damage-bonus_ad_ratio-20261209",
+              "runes1-6.3a-chain-assault-damage-ap_ratio-20261209",
+              "runes1-7.2-chain-assault-damage-base_range-20261209",
+              "runes1-7.2-chain-assault-damage-bonus_ad_ratio-20261209",
+              "runes1-7.2-chain-assault-damage-ap_ratio-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical cooldown and formula; target scope and overlapping marks open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:hubris",
+        "groups": [
+          {
+            "question": "kill count vs takedown count, adaptive conversion",
+            "reference_claim_ids": [
+              "runes1-7.1-hubris-effect-rule-20261209",
+              "runes4-7.1-hubris-trigger-damage-window-20261209",
+              "runes4-7.1-hubris-stats-adaptive-force-base-20261209",
+              "runes4-7.1-hubris-stats-adaptive-force-per-kill-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical kill counter versus takedown trigger distinction; conversion open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "buff refresh/expiry and same-takedown ordering",
+            "reference_claim_ids": [
+              "runes1-7.1-hubris-effect-rule-20261209",
+              "runes4-7.1-hubris-effect-duration-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "30s duration in 7.1; refresh and same-takedown order open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:tyrant",
+        "groups": [
+          {
+            "question": "HP threshold pre/post hit, eligible attack event",
+            "reference_claim_ids": [
+              "runes1-6.3a-tyrant-effect-rule-20261209",
+              "runes1-6.3a-tyrant-trigger-health_threshold-20261209",
+              "runes1-7.2-tyrant-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical threshold and proc; pre/post order and attack predicate open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "cooldown scope and level progression",
+            "reference_claim_ids": [
+              "runes1-6.3a-tyrant-cooldown-20261209",
+              "runes1-6.3a-tyrant-damage-base_range-20261209",
+              "runes1-6.3a-tyrant-damage-bonus_ad_ratio-20261209",
+              "runes1-6.3a-tyrant-damage-ap_ratio-20261209",
+              "runes1-7.2-tyrant-damage-base_range-20261209",
+              "runes1-7.2-tyrant-damage-bonus_ad_ratio-20261209",
+              "runes1-7.2-tyrant-damage-ap_ratio-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical cooldown and damage curve; scope open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:eyeball-collector",
+        "groups": [
+          {
+            "question": "takedown attribution, repeat kills and epic monsters",
+            "reference_claim_ids": [
+              "runes1-7.1-eyeball-collector-effect-rule-20261209",
+              "runes1-7.2-eyeball-collector-effect-rule-20261209",
+              "runes2-4.3-rune-eyeball-collector-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical champion/epic takedown source; repeat attribution open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "cap and adaptive force conversion",
+            "reference_claim_ids": [
+              "runes1-7.1-eyeball-collector-effect-max_stacks-20261209",
+              "runes2-4.3-rune-eyeball-collector-effect-max_stacks-20261209",
+              "runes5-7.1-eyeball-collector-stats-adaptive-force-per-stack-20261209",
+              "runes5-7.2-eyeball-collector-stats-bonus-ad-per-stack-20261209",
+              "runes5-7.2-eyeball-collector-stats-ap-per-stack-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical cap/stat terms; adaptive conversion not established for current patch.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:relentless-hunter",
+        "groups": [
+          {
+            "question": "out-of-combat timer and reset",
+            "reference_claim_ids": [
+              "runes1-7.1-relentless-hunter-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Out-of-combat condition; timer and resets unknown.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "takedown attribution, stack cap and flat vs percent speed",
+            "reference_claim_ids": [
+              "runes1-7.1-relentless-hunter-effect-max_stacks-20261209",
+              "runes5-7.1-relentless-hunter-stats-out-of-combat-movement-speed-base-20261209",
+              "runes5-7.1-relentless-hunter-stats-out-of-combat-movement-speed-per-stack-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "7.1 flat speed, cap and takedown trigger; exact attribution open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:zombie-ward",
+        "groups": [
+          {
+            "question": "ward kill/assist attribution and ward-limit interactions",
+            "reference_claim_ids": [
+              "runes1-7.1-zombie-ward-effect-rule-20261209",
+              "runes1-7.2-zombie-ward-effect-rule-20261209",
+              "runes2-4.3-rune-zombie-ward-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical ward takedown/assist; ward limit unresolved.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "vision duration and stack gain/cap",
+            "reference_claim_ids": [
+              "runes1-7.1-zombie-ward-effect-max_stacks-20261209",
+              "runes2-4.3-rune-zombie-ward-effect-max_stacks-20261209",
+              "runes5-7.1-zombie-ward-effect-vision-duration-20261209",
+              "runes5-7.1-zombie-ward-stats-bonus-ad-per-stack-20261209",
+              "runes5-7.1-zombie-ward-stats-ap-per-stack-20261209",
+              "runes5-7.2-zombie-ward-stats-bonus-ad-per-stack-20261209",
+              "runes5-7.2-zombie-ward-stats-ap-per-stack-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical duration, cap and stats, no carry-forward.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:battle-zeal",
+        "groups": [
+          {
+            "question": "combat enter/exit per target, stack timing",
+            "reference_claim_ids": [
+              "runes1-7.1-battle-zeal-effect-rule-20261209",
+              "runes1-7.2-battle-zeal-effect-rule-20261209",
+              "runes4-7.1-battle-zeal-effect-step-interval-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical tick interval; per-target state/reset open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "basic-ability amplification cap and true-damage applicability",
+            "reference_claim_ids": [
+              "runes4-7.1-battle-zeal-effect-basic-ability-damage-amp-per-step-20261209",
+              "runes4-7.1-battle-zeal-effect-basic-ability-damage-amp-cap-20261209",
+              "runes4-7.2-battle-zeal-effect-basic-ability-damage-amp-per-step-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Step and cap published in different patches; true-damage effect open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:brutal",
+        "groups": [
+          {
+            "question": "real attack vs on-hit ability eligibility",
+            "reference_claim_ids": [
+              "parameter-7.2-rune-brutal-effect-rule-20261209",
+              "wide5-3.3-rune-brutal-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical attack trigger; on-hit ability eligibility open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "adaptive damage type and coefficient basis",
+            "reference_claim_ids": [
+              "family-7.2-rune-brutal-damage-bonus-ad-ratio-20261209",
+              "family-7.2-rune-brutal-damage-ap-ratio-20261209",
+              "runes2-3.5-rune-brutal-damage-base_range-20261209",
+              "runes2-6.0-rune-brutal-damage-base_range-20261209",
+              "runes5-7.2-brutal-damage-base-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Adaptive magnitude and ratios by patch; conversion behavior open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:triumph",
+        "groups": [
+          {
+            "question": "takedown event ordering and missing-health basis",
+            "reference_claim_ids": [
+              "runes1-7.1-triumph-effect-rule-20261209",
+              "runes2-4.3-rune-triumph-effect-rule-20261209",
+              "runes3-3.0b-rune-triumph-effect-rule-20261209",
+              "runes4-7.1-triumph-healing-missing-health-ratio-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical missing-HP ratio; takedown ordering open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "mana/energy restoration, movement speed duration",
+            "reference_claim_ids": [
+              "runes4-7.1-triumph-effect-max-mana-energy-restore-ratio-20261209",
+              "runes4-7.1-triumph-stats-bonus-movement-speed-flat-20261209",
+              "runes4-7.1-triumph-effect-duration-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "7.1 resource restoration and movement duration documented; current scope open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:coup-de-grace",
+        "groups": [
+          {
+            "question": "target HP comparison and damage ordering",
+            "reference_claim_ids": [
+              "breadth-4.3-rune-coup-de-grace-trigger-health-threshold-20261209",
+              "breadth-5.2a-rune-coup-de-grace-trigger-health-threshold-20261209",
+              "breadth-4.3-rune-coup-de-grace-effect-rule-20261209",
+              "breadth-5.2a-rune-coup-de-grace-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical threshold; pre/post damage comparison open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "damage-type eligibility and exact modifier",
+            "reference_claim_ids": [
+              "breadth-4.3-rune-coup-de-grace-effect-rule-20261209",
+              "breadth-5.2a-rune-coup-de-grace-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical adaptive modifier; damage type and current value open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:cut-down",
+        "groups": [
+          {
+            "question": "target HP comparison and eligible attack type",
+            "reference_claim_ids": [
+              "breadth-7.2-rune-cut-down-effect-rule-20261209",
+              "breadth2-7.1-rune-cut-down-effect-rule-20261209",
+              "breadth2-7.1-rune-cut-down-trigger-health-threshold-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical target-health predicate; attack classification open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "true damage, abilities and adaptive packet semantics",
+            "reference_claim_ids": [
+              "breadth-7.2-rune-cut-down-effect-rule-20261209",
+              "breadth2-7.1-rune-cut-down-effect-rule-20261209",
+              "runes5-7.1-cut-down-effect-damage-amp-20261209",
+              "runes5-7.2-cut-down-effect-damage-amp-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical amp; adaptive and true-damage semantics open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:last-stand",
+        "groups": [
+          {
+            "question": "owner HP threshold, low-health interpolation",
+            "reference_claim_ids": [
+              "runes1-4.3-last-stand-effect-rule-20261209",
+              "runes1-4.3-last-stand-trigger-health_threshold-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical HP bounds; interpolation not specified.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "damage-event type and cap applicability",
+            "reference_claim_ids": [
+              "runes1-4.3-last-stand-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical damage amp range; damage type/cap ordering open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:legend-alacrity",
+        "groups": [
+          {
+            "question": "champion/monster/minion stack point weights",
+            "reference_claim_ids": [
+              "accel-7.3-rune-legend-alacrity-effect-rule-20261209",
+              "runes2-7.2-rune-legend-alacrity-effect-rule-20261209",
+              "runes2-4.3-rune-legend-alacrity-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical eligible unit classes; point weights open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "max stacks, starting AS and scaling",
+            "reference_claim_ids": [
+              "runes4-4.3-legend-alacrity-stats-attack-speed-initial-20261209",
+              "runes4-4.3-legend-alacrity-stats-attack-speed-cap-20261209",
+              "runes4-7.2-legend-alacrity-stats-attack-speed-cap-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Starting and cap values by patch; stack schedule open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:legend-bloodline",
+        "groups": [
+          {
+            "question": "stack point weights and maximum omnivamp",
+            "reference_claim_ids": [
+              "breadth-4.3-rune-legend-bloodline-effect-rule-20261209",
+              "runes4-4.3-legend-bloodline-stats-omnivamp-initial-20261209",
+              "runes4-4.3-legend-bloodline-stats-omnivamp-cap-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical unit classes and vamp cap; point weights open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "damage type and AoE healing efficiency",
+            "reference_claim_ids": [
+              "runes4-4.3-legend-bloodline-stats-omnivamp-initial-20261209",
+              "runes4-4.3-legend-bloodline-stats-omnivamp-cap-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Magnitude only; AoE and damage-class efficiency unknown.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:legend-haste",
+        "groups": [
+          {
+            "question": "takedown and minion/monster stack weights",
+            "reference_claim_ids": [
+              "accel-7.3-rune-legend-haste-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "7.3 unit classes; exact point weights open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "cap timing and base/ultimate ability haste applicability",
+            "reference_claim_ids": [
+              "7.3-legend-haste-per",
+              "7.3-legend-haste-cap",
+              "runes2-7.3-rune-legend-haste-effect-max_stacks-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "7.3 stack count and haste values; ultimate applicability unverified.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:courage-of-the-colossus",
+        "groups": [
+          {
+            "question": "eligible CC and shield refresh rules",
+            "reference_claim_ids": [
+              "breadth-7.2-rune-courage-of-the-colossus-effect-rule-20261209",
+              "runes1-4.3-courage-of-the-colossus-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical immobilize trigger; CC taxonomy/refresh open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "shield formula, duration and cooldown starts",
+            "reference_claim_ids": [
+              "runes1-7.2-courage-of-the-colossus-cooldown-20261209",
+              "runes1-4.3-courage-of-the-colossus-shield-base_range-20261209",
+              "runes1-4.3-courage-of-the-colossus-cooldown-20261209",
+              "runes5-4.3-courage-of-the-colossus-shield-max-health-ratio-20261209",
+              "runes5-4.3-courage-of-the-colossus-shield-duration-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical shield formula, duration and cooldown; start semantics open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:demolish",
+        "groups": [
+          {
+            "question": "three real attacks, interruption and turret target changes",
+            "reference_claim_ids": [
+              "7.3-demolish-hits",
+              "accel-7.3-rune-demolish-effect-rule-20261209",
+              "breadth-7.1g-rune-demolish-effect-rule-20261209",
+              "wide5-3.2-rune-demolish-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "7.3 three turret hits; interruption/target change unresolved.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "melee/ranged scaling, turret immunity and crystal independence",
+            "reference_claim_ids": [
+              "7.3-demolish-melee-base",
+              "7.3-demolish-ranged-base",
+              "7.3-demolish-melee-ratio",
+              "7.3-demolish-ranged-ratio",
+              "wide5-3.2-rune-demolish-cooldown-20261209"
+            ],
+            "additional_receipt_ids": [
+              "rune-depth-receipt-demolish-health"
+            ],
+            "disposition": "Melee/ranged terms in 7.3 and older 3.3b coefficient; immunity/crystal semantics open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:font-of-life",
+        "groups": [
+          {
+            "question": "target/ally eligibility and lowest-HP tie handling",
+            "reference_claim_ids": [
+              "breadth-7.2-rune-font-of-life-effect-rule-20261209",
+              "breadth2-7.1-rune-font-of-life-effect-rule-20261209",
+              "runes3-2.3-rune-font-of-life-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical target selection; tie handling open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "self/ally heal ratios, melee modifier and cooldown",
+            "reference_claim_ids": [
+              "breadth2-7.1-rune-font-of-life-cooldown-20261209",
+              "runes1-7.2-font-of-life-cooldown-20261209",
+              "runes5-7.1-font-of-life-healing-self-max-health-ratio-20261209",
+              "runes5-7.1-font-of-life-healing-self-ap-ratio-20261209",
+              "runes5-7.1-font-of-life-healing-ally-owner-max-health-ratio-20261209",
+              "runes5-7.1-font-of-life-healing-ally-owner-ap-ratio-20261209",
+              "runes5-7.1-font-of-life-effect-melee-multiplier-20261209",
+              "runes5-7.2-font-of-life-healing-ally-owner-max-health-ratio-20261209",
+              "runes5-7.2-font-of-life-healing-ally-owner-ap-ratio-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Self/ally ratios and melee multiplier by patch, cooldown known historically.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:unshakeable",
+        "groups": [
+          {
+            "question": "nearby radius and enemy-count update timing",
+            "reference_claim_ids": [
+              "runes1-6.3a-unshakeable-effect-rule-20261209",
+              "runes1-7.2-unshakeable-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Nearby enemy count referenced; radius/tick timing open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "base/resist conversion, cap and slow resist",
+            "reference_claim_ids": [
+              "runes1-6.3a-unshakeable-effect-max_stacks-20261209",
+              "runes5-7.2-unshakeable-stats-armor-mr-bonus-base-ratio-20261209",
+              "runes5-7.2-unshakeable-stats-armor-mr-bonus-per-enemy-ratio-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Base/per-enemy and cap references; resist conversion and slow resist open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:bone-plating",
+        "groups": [
+          {
+            "question": "trigger packet vs subsequent packets; multi-hit counting",
+            "reference_claim_ids": [
+              "parameter-2.3-rune-bone-plating-effect-rule-20261209",
+              "runes2-7.2-rune-bone-plating-effect-rule-20261209",
+              "runes3-2.3-rune-bone-plating-effect-trigger_hits-20261209",
+              "runes3-4.1b-rune-bone-plating-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical hit count; first packet and multi-hit semantics open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "duration and cooldown, damage type eligibility and mitigation",
+            "reference_claim_ids": [
+              "family-7.2-rune-bone-plating-cooldown-20261209",
+              "parameter-2.3-rune-bone-plating-effect-rule-20261209",
+              "runes2-7.2-rune-bone-plating-effect-rule-20261209",
+              "runes3-3.0b-rune-bone-plating-cooldown-20261209",
+              "runes3-4.1b-rune-bone-plating-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical mitigation and cooldown; current duration/types open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:nullifying-orb",
+        "groups": [
+          {
+            "question": "threshold crossing and lethal hit ordering",
+            "reference_claim_ids": [
+              "breadth-3.2-rune-nullifying-orb-trigger-health-threshold-20261209",
+              "breadth-3.2-rune-nullifying-orb-effect-rule-20261209",
+              "breadth-4.3-rune-nullifying-orb-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical threshold; lethal hit ordering unknown.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "shield amount, duration and reset",
+            "reference_claim_ids": [
+              "breadth-3.2-rune-nullifying-orb-cooldown-20261209",
+              "breadth-3.2-rune-nullifying-orb-shield-bonus-ad-ratio-20261209",
+              "breadth-3.2-rune-nullifying-orb-shield-ap-ratio-20261209",
+              "breadth-4.3-rune-nullifying-orb-shield-base-range-20261209"
+            ],
+            "additional_receipt_ids": [
+              "rune-depth-receipt-orb-base"
+            ],
+            "disposition": "Shield values across patches plus new 3.3b base reference; reset/duration open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:second-wind",
+        "groups": [
+          {
+            "question": "champion damage trigger, refresh vs stack",
+            "reference_claim_ids": [
+              "parameter-2.3-rune-second-wind-effect-rule-20261209",
+              "parameter-3.0b-rune-second-wind-effect-rule-20261209",
+              "parameter-7.2-rune-second-wind-effect-rule-20261209",
+              "runes3-4.1b-rune-second-wind-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical damage trigger; refresh vs stack unresolved.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "base regeneration, missing HP snapshot/dynamic, melee modifier",
+            "reference_claim_ids": [
+              "parameter-2.3-rune-second-wind-effect-rule-20261209",
+              "parameter-3.0b-rune-second-wind-effect-rule-20261209",
+              "parameter-7.2-rune-second-wind-effect-rule-20261209",
+              "runes3-4.1b-rune-second-wind-effect-rule-20261209",
+              "runes4-7.2-second-wind-healing-base-20261209",
+              "runes4-7.2-second-wind-healing-missing-health-ratio-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Heal base/ratio and historical interval; snapshot and melee current rules open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:overgrowth",
+        "groups": [
+          {
+            "question": "nearby death radius and minion/monster accounting",
+            "reference_claim_ids": [
+              "runes1-7.2-overgrowth-effect-rule-20261209",
+              "runes1-4.3-overgrowth-effect-rule-20261209",
+              "runes5-7.2-overgrowth-trigger-minions-per-growth-20261209",
+              "runes5-7.2-overgrowth-trigger-monsters-per-growth-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical death counts; radius open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "per-growth health, percentage bonus and cap",
+            "reference_claim_ids": [
+              "runes1-7.2-overgrowth-effect-rule-20261209",
+              "runes1-4.3-overgrowth-effect-rule-20261209",
+              "runes1-4.3-overgrowth-stack-health_gain-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical flat and threshold bonus; cap/current formula open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:perseverance",
+        "groups": [
+          {
+            "question": "qualifying immobilization and refresh",
+            "reference_claim_ids": [
+              "breadth-7.2-rune-perseverance-effect-rule-20261209",
+              "runes2-4.2-rune-perseverance-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical repeated immobilization refresh; taxonomy open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "tenacity, level-scaled armor/MR and duration",
+            "reference_claim_ids": [
+              "runes4-7.2-perseverance-stats-armor-mr-bonus-range-20261209",
+              "runes5-4.2-perseverance-stats-tenacity-ratio-20261209",
+              "runes5-4.2-perseverance-stats-armor-mr-bonus-range-20261209",
+              "runes5-4.2-perseverance-effect-duration-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical resist/tenacity/duration; exact current level curve open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:revitalize",
+        "groups": [
+          {
+            "question": "source vs target HP, self/ally eligibility",
+            "reference_claim_ids": [
+              "breadth-4.3-rune-revitalize-trigger-health-threshold-20261209",
+              "breadth-4.3-rune-revitalize-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical target HP threshold; self/ally distinction open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "healing and shielding modifier order and threshold",
+            "reference_claim_ids": [
+              "breadth-4.3-rune-revitalize-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical heal/shield modifier; stacking order open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:axiom-arcanist",
+        "groups": [
+          {
+            "question": "ultimate component classification, AoE vs single-target",
+            "reference_claim_ids": [
+              "runes1-6.3a-axiom-arcanist-effect-rule-20261209",
+              "runes2-6.3c-rune-axiom-arcanist-effect-rule-20261209",
+              "runes4-6.3a-axiom-arcanist-effect-ultimate-damage-heal-shield-amp-20261209",
+              "runes4-6.3a-axiom-arcanist-effect-ultimate-aoe-damage-amp-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical single/AoE terms; full component classification open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "healing/shield exceptions, executes and takedown cooldown refund",
+            "reference_claim_ids": [
+              "runes1-6.3a-axiom-arcanist-effect-rule-20261209",
+              "runes2-6.3c-rune-axiom-arcanist-effect-rule-20261209",
+              "runes4-6.3a-axiom-arcanist-effect-ultimate-remaining-cooldown-refund-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical refund and specific champion fixes; remaining exceptions open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:botanist",
+        "groups": [
+          {
+            "question": "plant type and kill attribution",
+            "reference_claim_ids": [
+              "runes1-7.1-botanist-effect-rule-20261209",
+              "runes1-7.2-botanist-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical plant/fruit descriptions; attribution unknown.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "per-plant bonus, gold, control effects and seasonal restrictions",
+            "reference_claim_ids": [
+              "runes4-7.1-botanist-effect-plant-gold-20261209",
+              "runes4-7.2-botanist-effect-fruit-gold-20261209",
+              "runes5-7.1-botanist-effect-cryoblossom-slow-duration-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical gold and slow terms; per-plant/seasonal restrictions open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:hextech-flashtraption",
+        "groups": [
+          {
+            "question": "Flash cooldown replacement, channel interruption",
+            "reference_claim_ids": [
+              "runes1-7.2-hextech-flashtraption-effect-rule-20261209",
+              "runes1-4.3-hextech-flashtraption-effect-rule-20261209",
+              "runes5-4.3-hextech-flashtraption-effect-channel-duration-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical replacement/channel; interruption rules open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "combat lockout, range and regular cooldown",
+            "reference_claim_ids": [
+              "runes1-7.2-hextech-flashtraption-cooldown-20261209",
+              "runes1-4.3-hextech-flashtraption-cooldown-20261209",
+              "runes5-7.2-hextech-flashtraption-cooldown-on-combat-entry-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical normal/combat cooldown; exact range open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:manaflow-band",
+        "groups": [
+          {
+            "question": "publisher effect trigger and mana growth/cap",
+            "reference_claim_ids": [],
+            "additional_receipt_ids": [],
+            "disposition": "Community discovery reports +30 maximum mana per valid hit, +300 cap; no primary quantitative evidence.",
+            "state": "discovery_only"
+          },
+          {
+            "question": "resource-less champion eligibility and stacking cooldown",
+            "reference_claim_ids": [],
+            "additional_receipt_ids": [],
+            "disposition": "Manaless normalization is consumer policy; no client eligibility or cooldown evidence.",
+            "state": "unresolved"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:absolute-focus",
+        "groups": [
+          {
+            "question": "owner HP boundary and level curve",
+            "reference_claim_ids": [
+              "7.3g-absolute-focus-hp",
+              "7.3g-absolute-focus-ad",
+              "7.3g-absolute-focus-ap",
+              "core-c2c3-7.3g-absolute-focus-rule-20261209",
+              "runes2-7.1-rune-absolute-focus-trigger-health_threshold-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Threshold and endpoint curves known within respective sources; exact boundary/curve open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "adaptive choice and recalculation timing",
+            "reference_claim_ids": [
+              "core-c2c3-7.3g-absolute-focus-rule-20261209",
+              "runes5-7.1-absolute-focus-stats-adaptive-force-range-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Adaptive magnitude terms; recalculation timing open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:celerity",
+        "groups": [
+          {
+            "question": "eligible movement-speed bonus sources",
+            "reference_claim_ids": [
+              "runes1-6.3a-celerity-effect-rule-20261209",
+              "runes4-6.3a-celerity-effect-bonus-movement-speed-amp-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical bonus amplification; eligible sources open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "percent modifier order and caps",
+            "reference_claim_ids": [
+              "runes4-6.3a-celerity-effect-bonus-movement-speed-amp-20261209",
+              "runes4-6.3a-celerity-stats-bonus-movement-speed-ratio-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical 2% speed and 7% amp; calculation order/caps open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:transcendence",
+        "groups": [
+          {
+            "question": "level gates and basic-ability hit eligibility",
+            "reference_claim_ids": [
+              "runes1-7.2-transcendence-effect-rule-20261209",
+              "runes2-4.2-rune-transcendence-effect-rule-20261209",
+              "runes5-7.2-transcendence-stats-haste-at-level1-20261209",
+              "runes5-7.2-transcendence-stats-haste-at-level5-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical level gates and basic-ability hit conditions; repeated cast behavior open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "refund basis, cooldown and repeated casts",
+            "reference_claim_ids": [
+              "runes1-7.2-transcendence-effect-rule-20261209",
+              "runes2-4.2-rune-transcendence-effect-rule-20261209",
+              "runes2-4.2-rune-transcendence-cooldown-20261209",
+              "runes5-7.2-transcendence-effect-on-hit-cooldown-refund-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical current-cooldown refund and 7.2 magnitude; exact current scope open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:gathering-storm",
+        "groups": [
+          {
+            "question": "first and later timer ticks; exact progression",
+            "reference_claim_ids": [
+              "runes1-7.1-gathering-storm-effect-rule-20261209",
+              "runes3-2.3-rune-gathering-storm-effect-rule-20261209",
+              "runes4-7.1-gathering-storm-time-first-growth-20261209",
+              "runes4-7.1-gathering-storm-time-growth-interval-20261209",
+              "runes4-7.1-gathering-storm-stats-adaptive-force-first-growth-20261209",
+              "runes4-7.1-gathering-storm-stats-adaptive-force-second-growth-20261209",
+              "runes4-7.1-gathering-storm-stats-adaptive-force-third-growth-20261209",
+              "runes4-7.1-gathering-storm-stats-adaptive-force-fourth-growth-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "7.1 first tick 360s, interval 180s and first four terms; later sequence not specified.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "adaptive conversion and mid-match timing",
+            "reference_claim_ids": [
+              "runes1-7.1-gathering-storm-effect-rule-20261209",
+              "runes3-2.3-rune-gathering-storm-effect-rule-20261209",
+              "runes4-7.1-gathering-storm-stats-adaptive-force-first-growth-20261209",
+              "runes4-7.1-gathering-storm-stats-adaptive-force-second-growth-20261209",
+              "runes4-7.1-gathering-storm-stats-adaptive-force-third-growth-20261209",
+              "runes4-7.1-gathering-storm-stats-adaptive-force-fourth-growth-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical AD/AP progression; conversion and exact tick processing open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:ixtali-seedjar",
+        "groups": [
+          {
+            "question": "plant ownership, seed pickup, mature plant type",
+            "reference_claim_ids": [
+              "runes1-7.1-ixtali-seedjar-effect-rule-20261209",
+              "runes5-7.1-ixtali-seedjar-time-first-eligible-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical own/allied plant attack and 120s eligibility; pickup/maturation details open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "trinket replacement and cooldown/availability",
+            "reference_claim_ids": [
+              "runes1-7.1-ixtali-seedjar-cooldown-20261209",
+              "runes5-7.1-ixtali-seedjar-effect-trinket-replacement-duration-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "7.1 replacement duration/cooldown; later patch conflicts to review.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:nimbus-cloak",
+        "groups": [
+          {
+            "question": "summoner spell cooldown basis and qualifying cast",
+            "reference_claim_ids": [
+              "wide5-3.2-rune-nimbus-cloak-effect-rule-20261209",
+              "runes4-3.2-nimbus-cloak-stats-bonus-movement-speed-ratio-range-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical summoner-cast trigger and cooldown basis plus owner UI; per-spell mapping unknown.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "movement speed duration, stacking, Resolve row applicability",
+            "reference_claim_ids": [
+              "runes4-3.2-nimbus-cloak-stats-bonus-movement-speed-ratio-range-20261209",
+              "runes4-3.2-nimbus-cloak-effect-duration-20261209"
+            ],
+            "additional_receipt_ids": [
+              "rune-depth-receipt-nimbus-duration",
+              "rune-depth-receipt-nimbus-speed"
+            ],
+            "disposition": "3.3b 10–40% / 3s agrees with owner UI; current exact scope and stacking remain open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:scorch",
+        "groups": [
+          {
+            "question": "ability damage eligibility, delay, target selection",
+            "reference_claim_ids": [
+              "breadth2-3.2-rune-scorch-effect-rule-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical ability hit/delay; deduplication and target selection open.",
+            "state": "partial_scoped_reference_not_closed"
+          },
+          {
+            "question": "cooldown and damage level curve",
+            "reference_claim_ids": [
+              "breadth2-3.2-rune-scorch-damage-base-range-20261209",
+              "breadth2-3.2-rune-scorch-cooldown-20261209",
+              "breadth2-3.5-rune-scorch-damage-base-range-20261209",
+              "breadth2-3.5-rune-scorch-cooldown-20261209",
+              "breadth2-6.3d-rune-scorch-damage-base-range-20261209"
+            ],
+            "additional_receipt_ids": [],
+            "disposition": "Historical cooldown/damage by patch; current exact curve open.",
+            "state": "partial_scoped_reference_not_closed"
+          }
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      }
+    ],
+    "source_conflicts": [
+      {
+        "entity_id": "rune:nimbus-cloak",
+        "scope": "3.2 versus 3.3b",
+        "finding": "3.2 reference in ledger says 5–25%; 3.3b announcement states prior range 5–35%. Preserve both; do not infer missing transition. New 3.3b value 10–40% / 3s matches owner UI. 7.1 position conflict remains separately scoped.",
+        "existing_ids": [
+          "runes4-3.2-nimbus-cloak-stats-bonus-movement-speed-ratio-range-20261209",
+          "runes4-3.2-nimbus-cloak-effect-duration-20261209"
+        ],
+        "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-3-3b/"
+      },
+      {
+        "entity_id": "rune:empowerment",
+        "scope": "5.1a",
+        "finding": "Official heading is Keystone: Empowerment; explanatory paragraph calls it Empowered Attack, but numeric bullets explicitly refer to Vulnerable. Retain under Empowerment as historical candidate, not minor rune; do not carry forward to 7.1 redesign.",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-5-1a/"
+      }
+    ],
+    "stats": {
+      "catalog": 52,
+      "question_groups": 104,
+      "groups_with_linked_publisher_claims": 102,
+      "groups_without_linked_publisher_claims": 2,
+      "historical_staged_facts": 8,
+      "ledger_records_unchanged": 2227,
+      "exact_ranked_admissions": 0,
+      "closed_question_groups": 0
+    },
+    "validation": {
+      "json_parse": true,
+      "question_count": 104,
+      "unique_rune_ids": 52,
+      "all_reference_ids_exist": true,
+      "local_native_refresh_or_tests_run": false,
+      "reason": "No local authenticated repository checkout; only GitHub connector access. Ledger and derived files deliberately unchanged; candidate receipts await native field validation and refresh before insertion."
+    },
+    "limitations": [
+      "No bulk extraction of restricted source data; discovery locators only with minimal candidate facts.",
+      "Question-level links are partial evidence, not claim that full question is resolved. Historical observations and current exact Ranked mechanics separate.",
+      "No scoring, runtime, protected pin, rights or release change."
+    ]
   }
 }

@@ -436,9 +436,13 @@
           "commit": "ecc6be0ffd885d20f9621c38809e66f46e4a4612",
           "run_id": 48218384347,
           "check": "Core 133 tests and reference artifact verified; scoped C0 accepted; C1/C2 partial, no canonical release."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "C3 rune_question_reference_followup: 52 identities / 104 scoped groups, eight historical staged facts; Manaflow discovery only. Native CI pending; no canonical admission."
         }
       ],
-      "next_action": "C2–C4: breadth-first all roster and asset/rule families by named consumer needs; no pilot-only work."
+      "next_action": "C3: validate and insert staged historical rune facts with native refresh/QA; retain unresolved exact-scope mechanics; then expand equipment, spells, combat and quantitative demands."
     },
     {
       "id": "RC-009",
