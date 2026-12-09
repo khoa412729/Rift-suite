@@ -30,3 +30,24 @@ function diPreviewSummary(rows){
  }).join('');
  return '<details data-di-preview class="note"><summary>So sánh 2 lựa chọn đầu · thử nghiệm</summary><p>'+H(labels[info.status])+'</p>'+content+'<small>'+H(note)+' Giữ nguyên thứ hạng bên dưới; chưa xác thực client.</small></details>';
 }
+
+/* Context-matched alternatives: existing reviewed rules, legal candidates only.
+   Positive affordance allowlist is NOT a new score or a capability inventory. */
+function diPreviewAlternatives(allRows,allyNames,enemyNames,knownAdc){
+ if(!enemyNames.length)return [];
+ const positive=new Set(['1c-context-specialist-magic','1c-context-specialist-peel','1c-context-specialist-frontline']);
+ return allRows.flatMap((x,i)=>{
+  if(i<5)return []; // alternatives hidden by the ordinary five-row limit only
+  const notes=specialistWindows1c({n:x.n,allyNames,enemyNames});
+  const matched=notes.filter(z=>positive.has(z.id)&&(z.id!=='1c-context-specialist-peel'||knownAdc));
+  if(!matched.length)return [];
+  return [{n:x.n,rank:i+1,matched,tradeoffs:notes.filter(z=>!positive.has(z.id))}];
+ });
+}
+function diPreviewAlternativeUI(allRows){
+ const a=ns(S.picks,S.side),e=ns(S.picks,opp(S.side));
+ const rows=diPreviewAlternatives(allRows,a,e,!!S.picks[S.side+'4']);
+ if(!rows.length)return '';
+ const renderNotes=ns=>ns.map(z=>'<p class="caption">'+H(z.text)+' '+z.sourceUrls.map((u,i)=>'<a href="'+H(u)+'" target="_blank" rel="noopener noreferrer">Nguồn '+(i+1)+'</a>').join(' ')+'</p>').join('');
+ return '<details class="note" data-di-alternatives><summary>Ngoài top 5 · '+rows.length+' lựa chọn có cơ chế phù hợp</summary><p class="caption">Gợi ý xem xét thêm, không nâng hạng. Chỉ xét tướng hợp lệ và cơ chế có nguồn khớp đội hình; không khẳng định pick tốt hơn.</p>'+rows.map(x=>'<div data-di-alternative="'+H(x.n)+'" class="strat-pick"><span class="caption">'+x.rank+'</span><div><b>'+H(x.n)+'</b>'+renderNotes(x.matched)+renderNotes(x.tradeoffs)+'</div><button data-strat="pick" data-name="'+H(x.n)+'">Chọn</button></div>').join('')+'</details>';
+}

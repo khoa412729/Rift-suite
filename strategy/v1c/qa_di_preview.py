@@ -80,12 +80,48 @@ def run(browser,baseline,artifact_dir):
     b.evaluate(state_js,{**next(c for c in fixture["cases"] if c["id"]=="K-denial"),"side":"B","weight":30})
     b.locator("[data-di-preview] summary").click()
     b.locator("[data-di-preview]").screenshot(path=str(artifact_dir/"DI_preview_comparison.png"))
+
+    # Full legal roster, not a fabricated two-option restriction.
+    full=[]
+    for cid in ("H02-test","H04-test","H05-test","K-denial","G-empty","G-ban","B-pool","B-no-carry"):
+        case=next(c for c in fixture["cases"] if c["id"]==cid)
+        x={**case,"side":"B","weight":30}
+        unrestricted=state_js.replace("onlyPool:true,pool,","onlyPool:!!x.onlyPool,pool,")
+        orig=a.evaluate(unrestricted,x);candidate=b.evaluate(unrestricted,x)
+        assert orig==candidate and not candidate["htmlError"],cid
+        actual=b.evaluate("""()=>{const k=S.side+(S.role+1),all=draftCandidates106(S.picks,k);
+          return {all:all.map(x=>x.n),alternatives:diPreviewAlternatives(all,ns(S.picks,S.side),ns(S.picks,opp(S.side)),!!S.picks[S.side+'4'])};}""")
+        alt=actual["alternatives"];names=[z["n"] for z in alt]
+        assert len(names)==len(set(names))
+        for z in alt:
+            assert z["rank"]>5 and actual["all"][z["rank"]-1]==z["n"]
+            assert z["matched"]
+        assert b.locator("[data-di-alternative]").count()==len(alt)
+        assert not a.locator("[data-di-alternative]").count()
+        if cid=="H02-test":assert "Galio" in names,cid
+        if cid=="H05-test":
+            kog=next(z for z in alt if z["n"]=="Kog'Maw")
+            assert any(z["id"]=="1c-context-specialist-retaliation" for z in kog["tradeoffs"])
+        if cid in ("K-denial","G-empty","G-ban","B-pool","B-no-carry"):assert not names,cid
+        full.append({"case":cid,"rankTop5":actual["all"][:5],"alternatives":alt})
+    # Test the new actual click path for a candidate not in the visible top five.
+    x={**next(c for c in fixture["cases"] if c["id"]=="H02-test"),"side":"B","weight":30}
+    b.evaluate(unrestricted,x)
+    b.locator("[data-di-alternatives] summary").click()
+    card=b.locator("[data-di-alternative='Galio']")
+    assert card.count()==1 and card.is_visible()
+    card.locator("button").click()
+    assert b.evaluate("S.picks[S.side+(S.role+1)].n")== "Galio"
+    assert b.locator("[data-di-alternatives]").count()==0
+    b.evaluate(unrestricted,x)
+    b.locator("[data-di-alternatives] summary").click()
+    b.locator("[data-di-alternatives]").screenshot(path=str(artifact_dir/"DI_preview_alternative.png"))
     assert "DI INTERNAL PREVIEW" in b.locator("header").inner_text()
     assert not errors and not requests,(errors,requests)
     for ctx,_ in contexts:ctx.close()
     report={**result,"status":"PASS_INTERNAL_PREVIEW_ONLY","cases":len(observed),
-            "rankParity":True,"pickedDecisionParity":True,"observed":observed,
+            "rankParity":True,"pickedDecisionParity":True,"observed":observed,"fullRosterControls":full,
             "pageErrors":errors,"httpRequests":requests,"clientVerified":False,
-            "scope":"Quick unpicked top-two review; restricted pair pool fixtures; no production rank or runtime change"}
+            "scope":"Quick unpicked top-two review and contextual outside-top-five alternatives; no production rank or runtime change"}
     (artifact_dir/"DI_preview_receipt.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     return report
