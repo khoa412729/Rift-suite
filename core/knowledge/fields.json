@@ -568,6 +568,198 @@
       "effect.true_damage_ratio": [
         "nonnegative",
         "ratio"
+      ],
+      "stats.magic_resistance": [
+        "nonnegative",
+        "resistance"
+      ],
+      "effect.cc_immunity_duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.tenacity_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.slow_resistance_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "stats.ability_haste": [
+        "nonnegative",
+        "haste"
+      ],
+      "stats.mana_regen_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.heal_range": [
+        "range_pair",
+        "health"
+      ],
+      "stats.armor": [
+        "nonnegative",
+        "resistance"
+      ],
+      "effect.shield_base": [
+        "nonnegative",
+        "health"
+      ],
+      "effect.shield_bonus_health_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.delay": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.target_max_health_true_damage_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.shield_range": [
+        "range_pair",
+        "health"
+      ],
+      "effect.repeat_shield_window": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.repeat_shield_multiplier": [
+        "probability",
+        "ratio"
+      ],
+      "effect.movement_speed_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "stats.omnivamp": [
+        "probability",
+        "ratio"
+      ],
+      "effect.active_damage_total_ad_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.heal_total_ad_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.heal_missing_health_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.missile_count": [
+        "integer",
+        "projectiles"
+      ],
+      "effect.active_damage_base_range": [
+        "range_pair",
+        "damage"
+      ],
+      "effect.active_damage_bonus_ad_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.additional_missile_multiplier": [
+        "probability",
+        "ratio"
+      ],
+      "stats.health_regen_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.champion_attack_damage_reduction": [
+        "probability",
+        "ratio"
+      ],
+      "effect.takedown_omnivamp_per_stack": [
+        "probability",
+        "ratio"
+      ],
+      "effect.omnivamp_cap": [
+        "probability",
+        "ratio"
+      ],
+      "stats.flat_armor_penetration": [
+        "nonnegative",
+        "penetration"
+      ],
+      "stats.flat_magic_penetration": [
+        "nonnegative",
+        "penetration"
+      ],
+      "stats.magic_penetration_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.minion_bonus_true_damage": [
+        "nonnegative",
+        "damage"
+      ],
+      "effect.shield_max_health_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.movement_speed_melee_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.movement_speed_ranged_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.health_threshold_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.damage_amp": [
+        "probability",
+        "ratio"
+      ],
+      "effect.heal_shield_amp": [
+        "probability",
+        "ratio"
+      ],
+      "effect.bonus_movement_speed_flat": [
+        "nonnegative",
+        "movement_speed"
+      ],
+      "effect.summoner_spell_haste": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.same_ability_proc_interval": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.ap_max_mana_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.shield_max_mana_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.ap_amp_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "stats.mana": [
+        "nonnegative",
+        "resource"
+      ],
+      "effect.cc_ability_haste": [
+        "nonnegative",
+        "haste"
+      ],
+      "effect.chain_heal_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.chain_shield_ratio": [
+        "probability",
+        "ratio"
       ]
     },
     "rune": {
@@ -1358,6 +1550,30 @@
         "ratio"
       ],
       "effect.lane_penalty_end_time": [
+        "nonnegative",
+        "seconds"
+      ],
+      "heal.base_intercept": [
+        "nonnegative",
+        "health"
+      ],
+      "heal.per_level": [
+        "nonnegative",
+        "health"
+      ],
+      "effect.cast_range_publisher_scale": [
+        "nonnegative",
+        "publisher_distance_scale"
+      ],
+      "effect.mana_per_second": [
+        "nonnegative",
+        "resource"
+      ],
+      "effect.minion_gold_xp_reduction": [
+        "probability",
+        "ratio"
+      ],
+      "effect.minion_penalty_duration": [
         "nonnegative",
         "seconds"
       ]

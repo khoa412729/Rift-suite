@@ -452,6 +452,10 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "Spell batch 2274→2340, 66 scoped records; 9/9 publisher rule references, 8/9 publisher numeric references. Native CI pending."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "Spell/item followup 2340→2573; 9 spell and 224 item claims. Pinned catalog any-reference 86→107/175. Native CI pending."
         }
       ],
       "next_action": "C3: retain unresolved exact-scope rune mechanisms; continue equipment, summoner spells, combat and quantitative consumer demands."
@@ -810,13 +814,13 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3 spell first integrated research batch",
+    "active_batch": "C3 spell exception and equipment depth followup",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Resolve Flash numerical primary reference and 18 exact-scope question groups; continue equipment and combat demands without waiting for client.",
-    "tested_commit": "9a9af24d8b40dfeceecee22dacb16ac40b37fcf1",
-    "core_ci": 48260395421
+    "next": "Expand remaining pinned item identities by primary sources; retain Flash quantitative, Cleanse exact exclusions and Warden Mail evidence blockers without runtime promotion.",
+    "tested_commit": "a8d15f6eeebad474a4c333799293b08aa9757dc3",
+    "core_ci": 48282733470
   }
 }
