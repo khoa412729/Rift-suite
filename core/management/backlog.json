@@ -794,13 +794,13 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "Accelerated breadth reference ingestion",
+    "active_batch": "Accelerated breadth and follow-up reference ingestion",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "BREADTH_REFERENCE_CANDIDATE_CI_PENDING",
+    "status": "BREADTH_FOLLOWUP_CANDIDATE_CI_PENDING",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Verify integrated QA and continue specific parameter and effect trigger gaps; exact 7.3g shared defensive/cleanse semantics open. Review Brand P and Kog'Maw Q/R identity discrepancy.",
-    "tested_commit": "36f02779e872b16a2b0569c728b2462888977785",
-    "core_ci": 48233942114
+    "next": "Verify integrated CI; resolve remaining asset and component-specific scope gaps, shared defensive semantics, and Brand/Kog'Maw identity review.",
+    "tested_commit": "74c99c3d8130b2db39e95161dc7145626462cae4",
+    "core_ci": 48235337513
   }
 }

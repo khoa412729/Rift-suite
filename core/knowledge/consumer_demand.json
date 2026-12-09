@@ -51,8 +51,8 @@
       "unresolved_ability_ids": []
     },
     "after": {
-      "nominal_slots_with_any_reference": 166,
-      "nominal_slots_with_effect_rule": 63,
+      "nominal_slots_with_any_reference": 168,
+      "nominal_slots_with_effect_rule": 64,
       "nominal_slots_exact_ranked_global": 0,
       "distinct_subability_ids": [
         "ability:hwei-ee",
@@ -991,50 +991,14 @@
           "catalog": 175,
           "existing_partial_model": 60,
           "other": 115,
-          "partial_model_with_rule_reference": 48,
+          "partial_model_with_rule_reference": 57,
           "partial_model_rule_queue": [
-            {
-              "entity_id": "item:amaranth-s-twinguard",
-              "model_status": "defense-partial"
-            },
-            {
-              "entity_id": "item:executioner-s-calling",
-              "model_status": "legacy-partial"
-            },
-            {
-              "entity_id": "item:haunting-guise",
-              "model_status": "legacy-partial"
-            },
-            {
-              "entity_id": "item:kircheis-shard",
-              "model_status": "overlay-partial"
-            },
-            {
-              "entity_id": "item:morellonomicon",
-              "model_status": "legacy-partial"
-            },
-            {
-              "entity_id": "item:navori-quickblades",
-              "model_status": "overlay-partial"
-            },
-            {
-              "entity_id": "item:overlord-s-bloodmail",
-              "model_status": "overlay-partial"
-            },
             {
               "entity_id": "item:recurve-bow",
               "model_status": "legacy-partial"
             },
             {
               "entity_id": "item:sheen",
-              "model_status": "legacy-partial"
-            },
-            {
-              "entity_id": "item:trinity-force",
-              "model_status": "legacy-partial"
-            },
-            {
-              "entity_id": "item:unending-despair",
               "model_status": "legacy-partial"
             },
             {
@@ -1047,21 +1011,8 @@
           "catalog": 52,
           "existing_partial_model": 23,
           "other": 29,
-          "partial_model_with_rule_reference": 20,
-          "partial_model_rule_queue": [
-            {
-              "entity_id": "rune:electrocute",
-              "model_status": "legacy-partial"
-            },
-            {
-              "entity_id": "rune:empowerment",
-              "model_status": "overlay-partial"
-            },
-            {
-              "entity_id": "rune:scorch",
-              "model_status": "legacy-partial"
-            }
-          ]
+          "partial_model_with_rule_reference": 23,
+          "partial_model_rule_queue": []
         }
       }
     },
@@ -4967,18 +4918,18 @@
         "ability:senna-q"
       ],
       "parameters": 169,
-      "parameters_with_candidate": 102,
+      "parameters_with_candidate": 105,
       "schema_mapping_review": 0,
       "mechanism_questions": 209,
       "admitted_components": 0,
       "admitted_slots": 0,
       "parameter_states": {
-        "other_scope_only": 102,
-        "no_reference": 67
+        "other_scope_only": 105,
+        "no_reference": 64
       },
       "slot_rule_states": {
-        "no_reference": 38,
-        "other_scope_only": 28
+        "no_reference": 37,
+        "other_scope_only": 29
       }
     },
     "slots": [
@@ -6143,6 +6094,7 @@
           "variant"
         ],
         "rule_candidate_ids": [
+          "breadth2-3.5b-ability-pantheon-r-effect-rule-20261209",
           "parameter-2.2-ability-pantheon-r-effect-rule-20261209"
         ],
         "admitted": false,
@@ -6155,6 +6107,16 @@
             ],
             "claim_ids": [
               "parameter-2.2-ability-pantheon-r-effect-rule-20261209"
+            ]
+          },
+          {
+            "scope": [
+              "3.5b",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "breadth2-3.5b-ability-pantheon-r-effect-rule-20261209"
             ]
           }
         ],
@@ -6172,10 +6134,23 @@
           "mobility",
           "passive_interaction"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "breadth2-2.2-ability-pantheon-w-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "2.2",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "breadth2-2.2-ability-pantheon-w-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:senna-q",
@@ -6526,10 +6501,21 @@
               "damage.active_base_by_rank"
             ],
             "candidate_claim_ids": [
+              "breadth2-4.4a-ability-brand-e-damage-base-by-rank-20261209",
               "family-5.1d-ability-brand-e-damage-base-by-rank-20261209"
             ],
             "state": "other_scope_only",
             "reference_scopes": [
+              {
+                "scope": [
+                  "4.4a",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "breadth2-4.4a-ability-brand-e-damage-base-by-rank-20261209"
+                ]
+              },
               {
                 "scope": [
                   "5.1d",
@@ -6549,10 +6535,21 @@
               "damage.ap_ratio_by_rank"
             ],
             "candidate_claim_ids": [
+              "breadth2-4.4a-ability-brand-e-damage-ap-ratio-20261209",
               "family-5.1d-ability-brand-e-damage-ap-ratio-20261209"
             ],
             "state": "other_scope_only",
             "reference_scopes": [
+              {
+                "scope": [
+                  "4.4a",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "breadth2-4.4a-ability-brand-e-damage-ap-ratio-20261209"
+                ]
+              },
               {
                 "scope": [
                   "5.1d",
@@ -6625,9 +6622,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "breadth2-4.4a-ability-brand-r-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "4.4a",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "breadth2-4.4a-ability-brand-r-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ap",
@@ -6635,9 +6645,22 @@
               "damage.ap_ratio",
               "damage.ap_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "breadth2-4.4a-ability-brand-r-damage-ap-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "4.4a",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "breadth2-4.4a-ability-brand-r-damage-ap-ratio-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -9645,9 +9668,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "breadth2-2.2c-ability-pantheon-w-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "2.2c",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "breadth2-2.2c-ability-pantheon-w-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ap",
@@ -12701,6 +12737,320 @@
       "Selected original factual references across historical patches; no bulk source collection or imported descriptions; no automatic carry-forward. Historical endurance cohort contributes only historical stat references, not current values.",
       "Candidate field pointers do not establish exact component matching. Partial effect rules may document magnitude only; six shared defensive/cleanse semantics not resolved by unrelated rule changes.",
       "Ambiguous mislabeled Ryze E line excluded; Empowered Attack not merged into Empowerment. Source scope and legacy record identity reviews remain open. No protected inputs, runtime, scoring or release changes."
+    ],
+    "core_acceptance": {
+      "tested_commit": "74c99c3d8130b2db39e95161dc7145626462cae4",
+      "run_id": 48235337513,
+      "job_id": 148068901691,
+      "result": "success",
+      "artifact_id": 16251163086,
+      "internal_bundle_sha256": "4b20c061d0a27ee29c89e4464ae77548ac1da9d9a7b54719b31f33aed5bf5e0a",
+      "uploaded_zip_sha256": "c9b82fad6237b64b1d3da23478f92eabbf57e0a7c040546fdaaf0858ea2c5e37",
+      "artifact_verification": "CI integrity and upload metadata; independent download not performed"
+    }
+  },
+  "breadth_followup": {
+    "baseline": "74c99c3d8130b2db39e95161dc7145626462cae4",
+    "new_claim_ids": [
+      "breadth2-7.3-item-amaranth-s-twinguard-effect-rule-20261209",
+      "breadth2-7.3-item-amaranth-s-twinguard-price-20261209",
+      "breadth2-7.3-item-amaranth-s-twinguard-stats-health-20261209",
+      "breadth2-7.3-item-amaranth-s-twinguard-effect-max-stacks-20261209",
+      "breadth2-7.3-item-force-of-nature-effect-rule-20261209",
+      "breadth2-7.3-item-force-of-nature-price-20261209",
+      "breadth2-7.3-item-force-of-nature-stats-health-20261209",
+      "breadth2-7.3-item-force-of-nature-effect-max-stacks-20261209",
+      "breadth2-7.3-item-force-of-nature-effect-duration-20261209",
+      "breadth2-7.3-item-winter-s-approach-effect-rule-20261209",
+      "breadth2-7.3-item-winter-s-approach-stats-health-20261209",
+      "breadth2-7.3-item-winter-s-approach-effect-mana-per-stack-20261209",
+      "breadth2-7.3-item-winter-s-approach-effect-mana-refund-ratio-20261209",
+      "breadth2-7.3-item-kircheis-shard-effect-rule-20261209",
+      "breadth2-7.3-item-kircheis-shard-price-20261209",
+      "breadth2-7.3-item-kircheis-shard-stats-attack-damage-20261209",
+      "breadth2-7.3-item-kircheis-shard-stats-attack-speed-bonus-20261209",
+      "breadth2-7.3-item-kircheis-shard-effect-cooldown-20261209",
+      "breadth2-7.3-item-recurve-bow-price-20261209",
+      "breadth2-7.3-item-recurve-bow-stats-attack-speed-bonus-20261209",
+      "breadth2-7.3-item-dagger-price-20261209",
+      "breadth2-7.3-item-dagger-stats-attack-speed-bonus-20261209",
+      "breadth2-7.3-item-pickaxe-price-20261209",
+      "breadth2-7.3-item-pickaxe-stats-attack-damage-20261209",
+      "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209",
+      "breadth2-7.1b-item-navori-quickblades-price-20261209",
+      "breadth2-7.1b-item-navori-quickblades-stats-attack-damage-20261209",
+      "breadth2-7.1b-item-navori-quickblades-stats-attack-speed-bonus-20261209",
+      "breadth2-7.1b-item-navori-quickblades-stats-movement-speed-bonus-20261209",
+      "breadth2-7.2b-item-navori-quickblades-price-20261209",
+      "breadth2-7.1b-item-trinity-force-effect-rule-20261209",
+      "breadth2-7.1b-item-trinity-force-stats-health-20261209",
+      "breadth2-7.0d-item-overlord-s-bloodmail-effect-rule-20261209",
+      "breadth2-7.0d-item-overlord-s-bloodmail-price-20261209",
+      "breadth2-7.0d-item-overlord-s-bloodmail-stats-attack-damage-20261209",
+      "breadth2-7.0d-item-overlord-s-bloodmail-stats-health-20261209",
+      "breadth2-7.0d-item-unending-despair-effect-rule-20261209",
+      "breadth2-7.0d-item-unending-despair-price-20261209",
+      "breadth2-7.0d-item-unending-despair-stats-health-20261209",
+      "breadth2-7.2e-item-unending-despair-stats-health-20261209",
+      "breadth2-7.0d-item-titanic-hydra-effect-rule-20261209",
+      "breadth2-7.0d-item-titanic-hydra-stats-attack-damage-20261209",
+      "breadth2-7.2-item-haunting-guise-effect-rule-20261209",
+      "breadth2-7.2-item-haunting-guise-price-20261209",
+      "breadth2-7.2-item-haunting-guise-stats-health-20261209",
+      "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209",
+      "breadth2-2.4-item-morellonomicon-effect-rule-20261209",
+      "breadth2-2.4-item-morellonomicon-price-20261209",
+      "breadth2-4.4-item-morellonomicon-effect-rule-20261209",
+      "breadth2-3.5-item-morellonomicon-price-20261209",
+      "breadth2-3.5-item-morellonomicon-stats-ability-power-20261209",
+      "breadth2-2.4-item-oblivion-orb-effect-rule-20261209",
+      "breadth2-2.4-item-oblivion-orb-price-20261209",
+      "breadth2-2.4-item-oblivion-orb-stats-ability-power-20261209",
+      "breadth2-7.1-rune-empowerment-effect-rule-20261209",
+      "breadth2-7.1-rune-empowerment-effect-trigger-hits-20261209",
+      "breadth2-7.1-rune-empowerment-damage-base-range-20261209",
+      "breadth2-7.2-rune-empowerment-effect-rule-20261209",
+      "breadth2-5.1-rune-empowerment-effect-rule-20261209",
+      "breadth2-5.1-rune-empowerment-damage-base-range-20261209",
+      "breadth2-5.1-rune-empowerment-effect-trigger-hits-20261209",
+      "breadth2-5.1-rune-empowerment-effect-stack-duration-20261209",
+      "breadth2-3.2-rune-scorch-effect-rule-20261209",
+      "breadth2-3.2-rune-scorch-damage-base-range-20261209",
+      "breadth2-3.2-rune-scorch-cooldown-20261209",
+      "breadth2-3.5-rune-scorch-damage-base-range-20261209",
+      "breadth2-3.5-rune-scorch-cooldown-20261209",
+      "breadth2-6.3d-rune-scorch-damage-base-range-20261209",
+      "breadth2-7.2-rune-electrocute-effect-rule-20261209",
+      "breadth2-6.3d-rune-electrocute-damage-base-range-20261209",
+      "breadth2-6.3d-rune-electrocute-damage-bonus-ad-ratio-20261209",
+      "breadth2-6.3d-rune-electrocute-damage-ap-ratio-20261209",
+      "breadth2-4.4a-ability-brand-r-damage-base-by-rank-20261209",
+      "breadth2-4.4a-ability-brand-r-damage-ap-ratio-20261209",
+      "breadth2-4.4a-ability-brand-e-damage-base-by-rank-20261209",
+      "breadth2-4.4a-ability-brand-e-damage-ap-ratio-20261209",
+      "breadth2-4.4a-champion-brand-stats-base-health-20261209",
+      "breadth2-2.2c-ability-pantheon-w-damage-base-by-rank-20261209",
+      "breadth2-2.2c-champion-pantheon-stats-armor-growth-20261209",
+      "breadth2-3.5b-ability-pantheon-e-cooldown-by-rank-20261209",
+      "breadth2-3.5b-ability-pantheon-r-effect-rule-20261209",
+      "breadth2-2.2-ability-pantheon-w-effect-rule-20261209",
+      "breadth2-6.0d-spell-cleanse-cooldown-20261209",
+      "breadth2-6.0d-spell-cleanse-effect-cc-immunity-duration-20261209",
+      "breadth2-7.1-rune-cut-down-effect-rule-20261209",
+      "breadth2-7.1-rune-cut-down-trigger-health-threshold-20261209",
+      "breadth2-7.1-rune-font-of-life-effect-rule-20261209",
+      "breadth2-7.1-rune-font-of-life-cooldown-20261209",
+      "breadth2-6.0-champion-brand-stats-base-health-20261209",
+      "breadth2-6.0-champion-brand-stats-health-growth-20261209",
+      "breadth2-6.0-champion-brand-stats-base-armor-20261209",
+      "breadth2-6.0-champion-brand-stats-armor-growth-20261209",
+      "breadth2-6.0-champion-brand-stats-base-magic-resistance-20261209",
+      "breadth2-6.0-champion-brand-stats-magic-resistance-growth-20261209",
+      "breadth2-6.0-champion-twisted-fate-stats-base-health-20261209",
+      "breadth2-6.0-champion-twisted-fate-stats-health-growth-20261209",
+      "breadth2-6.0-champion-twisted-fate-stats-base-armor-20261209",
+      "breadth2-6.0-champion-twisted-fate-stats-armor-growth-20261209",
+      "breadth2-6.0-champion-twisted-fate-stats-base-magic-resistance-20261209",
+      "breadth2-6.0-champion-twisted-fate-stats-magic-resistance-growth-20261209",
+      "breadth2-6.0-champion-vladimir-stats-base-health-20261209",
+      "breadth2-6.0-champion-vladimir-stats-health-growth-20261209",
+      "breadth2-6.0-champion-vladimir-stats-base-armor-20261209",
+      "breadth2-6.0-champion-vladimir-stats-armor-growth-20261209",
+      "breadth2-6.0-champion-vladimir-stats-base-magic-resistance-20261209",
+      "breadth2-6.0-champion-vladimir-stats-magic-resistance-growth-20261209",
+      "breadth2-6.0-champion-ziggs-stats-base-health-20261209",
+      "breadth2-6.0-champion-ziggs-stats-health-growth-20261209",
+      "breadth2-6.0-champion-ziggs-stats-base-armor-20261209",
+      "breadth2-6.0-champion-ziggs-stats-armor-growth-20261209",
+      "breadth2-6.0-champion-ziggs-stats-base-magic-resistance-20261209",
+      "breadth2-6.0-champion-ziggs-stats-magic-resistance-growth-20261209",
+      "breadth2-6.0-champion-galio-stats-base-health-20261209",
+      "breadth2-6.0-champion-galio-stats-health-growth-20261209",
+      "breadth2-6.0-champion-galio-stats-base-armor-20261209",
+      "breadth2-6.0-champion-galio-stats-armor-growth-20261209",
+      "breadth2-6.0-champion-galio-stats-base-magic-resistance-20261209",
+      "breadth2-6.0-champion-galio-stats-magic-resistance-growth-20261209",
+      "breadth2-6.0-champion-zyra-stats-base-health-20261209",
+      "breadth2-6.0-champion-zyra-stats-health-growth-20261209",
+      "breadth2-6.0-champion-zyra-stats-base-armor-20261209",
+      "breadth2-6.0-champion-zyra-stats-armor-growth-20261209",
+      "breadth2-6.0-champion-zyra-stats-base-magic-resistance-20261209",
+      "breadth2-6.0-champion-karma-stats-base-health-20261209",
+      "breadth2-6.0-champion-karma-stats-health-growth-20261209",
+      "breadth2-6.0-champion-karma-stats-base-armor-20261209",
+      "breadth2-6.0-champion-karma-stats-armor-growth-20261209",
+      "breadth2-6.0-champion-karma-stats-base-magic-resistance-20261209",
+      "breadth2-6.0-champion-karma-stats-magic-resistance-growth-20261209"
+    ],
+    "ledger_before": 1054,
+    "ledger_after": 1183,
+    "by_domain": {
+      "item": 54,
+      "rune": 22,
+      "ability": 8,
+      "champion": 43,
+      "spell": 2
+    },
+    "source_pages": [
+      "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-3-5/",
+      "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-4-4/",
+      "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-6-3d/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-2/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-2c/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-2/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-5b/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4a/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0d/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0d/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1b/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2b/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-72e/"
+    ],
+    "component_before": {
+      "local_only_slots": 66,
+      "components": 78,
+      "component_families": {
+        "damage": 74,
+        "shield": 3,
+        "healing": 1
+      },
+      "slots_by_model_family": {
+        "damage": 64,
+        "shield": 3,
+        "healing": 1
+      },
+      "non_damage_only_slots": [
+        "ability:jarvan-iv-w",
+        "ability:morgana-e"
+      ],
+      "mixed_family_slots": [
+        "ability:orianna-e",
+        "ability:senna-q"
+      ],
+      "parameters": 169,
+      "parameters_with_candidate": 102,
+      "schema_mapping_review": 0,
+      "mechanism_questions": 209,
+      "admitted_components": 0,
+      "admitted_slots": 0,
+      "parameter_states": {
+        "other_scope_only": 102,
+        "no_reference": 67
+      },
+      "slot_rule_states": {
+        "no_reference": 38,
+        "other_scope_only": 28
+      }
+    },
+    "component_after": {
+      "local_only_slots": 66,
+      "components": 78,
+      "component_families": {
+        "damage": 74,
+        "shield": 3,
+        "healing": 1
+      },
+      "slots_by_model_family": {
+        "damage": 64,
+        "shield": 3,
+        "healing": 1
+      },
+      "non_damage_only_slots": [
+        "ability:jarvan-iv-w",
+        "ability:morgana-e"
+      ],
+      "mixed_family_slots": [
+        "ability:orianna-e",
+        "ability:senna-q"
+      ],
+      "parameters": 169,
+      "parameters_with_candidate": 105,
+      "schema_mapping_review": 0,
+      "mechanism_questions": 209,
+      "admitted_components": 0,
+      "admitted_slots": 0,
+      "parameter_states": {
+        "other_scope_only": 105,
+        "no_reference": 64
+      },
+      "slot_rule_states": {
+        "no_reference": 37,
+        "other_scope_only": 29
+      }
+    },
+    "coverage_before": {
+      "nominal_slots_with_any_reference": 166,
+      "nominal_slots_with_effect_rule": 63,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    },
+    "coverage_after": {
+      "nominal_slots_with_any_reference": 168,
+      "nominal_slots_with_effect_rule": 64,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    },
+    "shared_before": [
+      "ability:alistar-r",
+      "ability:fizz-e",
+      "ability:milio-r",
+      "ability:shen-w",
+      "ability:sivir-e",
+      "ability:teemo-q"
+    ],
+    "shared_after": [
+      "ability:alistar-r",
+      "ability:fizz-e",
+      "ability:milio-r",
+      "ability:shen-w",
+      "ability:sivir-e",
+      "ability:teemo-q"
+    ],
+    "asset_rule_gaps_before": {
+      "items": 12,
+      "runes": 3
+    },
+    "asset_rule_gaps_after": {
+      "items": 3,
+      "runes": 0
+    },
+    "skipped_existing_scope": [
+      "rune:empowerment|damage.base_range|7.2|global|standard_balance",
+      "rune:electrocute|damage.base_range|7.2|global|standard_balance",
+      "rune:electrocute|damage.bonus_ad_ratio|7.2|global|standard_balance",
+      "rune:electrocute|damage.ap_ratio|7.2|global|standard_balance"
+    ],
+    "outside_pinned_catalog": [
+      "item:fimbulwinter|effect.rule|7.3|global|standard_balance",
+      "item:fimbulwinter|stats.health|7.3|global|standard_balance",
+      "item:fimbulwinter|effect.cooldown|7.3|global|standard_balance",
+      "item:fimbulwinter|effect.duration|7.3|global|standard_balance",
+      "item:fimbulwinter|effect.mana_refund_ratio|7.3|global|standard_balance"
+    ],
+    "limitations": [
+      "Historical references only. Rune effect-rule coverage includes magnitude-only Electrocute reference; no claim of complete trigger behavior.",
+      "Recurve Bow numeric fields do not close its effect-rule gap. Trinity Force removal-only reference is not a full effect model.",
+      "Brand P and Kog'Maw Q/R unresolved; six shared exact defensive/cleanse semantics remain open. No canonical admission, runtime or protected pin changes."
     ]
   }
 }
