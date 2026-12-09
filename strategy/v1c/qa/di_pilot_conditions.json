@@ -1,0 +1,509 @@
+{
+  "schema": 1,
+  "patch": "7.3g",
+  "scope": "research-only conditional advice, not ranking or game accuracy",
+  "pilots": [
+    {
+      "champion": "Galio",
+      "role": 2,
+      "allies": {},
+      "enemies": {
+        "0": "Gwen",
+        "1": "Evelynn"
+      },
+      "source": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-6-2b/",
+      "atoms": [
+        "galio-w-shield",
+        "galio-w-reduction",
+        "galio-r-shield"
+      ],
+      "rules": [
+        {
+          "id": "self_magic_shield",
+          "requires": {
+            "recipient": "self",
+            "packet": "magic",
+            "wShield": true
+          },
+          "yes": "Có thể tính khiên W tự thân vào phần sát thương phép đủ điều kiện.",
+          "no": "Không tính khiên W tự thân cho gói sát thương/mục tiêu này.",
+          "unknown": "Kiểm tra loại sát thương, mục tiêu và khiên W; không tính chắc chắn."
+        },
+        {
+          "id": "charge_reduction",
+          "requires": {
+            "recipient": "self",
+            "wCharging": true,
+            "eligibleReduction": true
+          },
+          "yes": "Xét giảm sát thương khi đang gồng W; tách tỷ lệ vật lý và phép.",
+          "no": "Không tính giảm sát thương khi gồng W cho gói này.",
+          "unknown": "Kiểm tra trạng thái gồng, CC và loại sát thương trước khi dựa vào W."
+        },
+        {
+          "id": "ally_r_shield",
+          "requires": {
+            "recipient": "ally",
+            "packet": "magic",
+            "rShield": true
+          },
+          "yes": "Xét khiên phép R trên đồng minh đủ điều kiện, không gộp với W tự thân.",
+          "no": "Không tính khiên phép R cho mục tiêu/gói này.",
+          "unknown": "Kiểm tra đồng minh có thực sự nhận khiên R đúng thời điểm."
+        }
+      ],
+      "cases": [
+        {
+          "id": "self_magic",
+          "facts": {
+            "recipient": "self",
+            "packet": "magic",
+            "wShield": true,
+            "wCharging": false,
+            "eligibleReduction": true,
+            "rShield": false
+          },
+          "expected": [
+            "yes",
+            "no",
+            "no"
+          ]
+        },
+        {
+          "id": "self_physical_charge",
+          "facts": {
+            "recipient": "self",
+            "packet": "physical",
+            "wShield": true,
+            "wCharging": true,
+            "eligibleReduction": true,
+            "rShield": false
+          },
+          "expected": [
+            "no",
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "id": "self_true",
+          "facts": {
+            "recipient": "self",
+            "packet": "true",
+            "wShield": true,
+            "wCharging": true,
+            "eligibleReduction": false,
+            "rShield": false
+          },
+          "expected": [
+            "no",
+            "no",
+            "no"
+          ]
+        },
+        {
+          "id": "ally_magic",
+          "facts": {
+            "recipient": "ally",
+            "packet": "magic",
+            "wShield": true,
+            "wCharging": false,
+            "eligibleReduction": true,
+            "rShield": true
+          },
+          "expected": [
+            "no",
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "id": "unknown",
+          "facts": {},
+          "expected": [
+            "unknown",
+            "unknown",
+            "unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "champion": "Braum",
+      "role": 4,
+      "allies": {
+        "3": "Jinx"
+      },
+      "enemies": {
+        "0": "Camille",
+        "1": "Nocturne",
+        "3": "Ashe"
+      },
+      "source": "https://www.wildriftfire.com/guide/braum",
+      "atoms": [
+        "braum-w-leap",
+        "braum-w-defense",
+        "braum-r-airborne",
+        "braum-r-slow"
+      ],
+      "rules": [
+        {
+          "id": "interception",
+          "requires": {
+            "eActive": true,
+            "eligibleProjectile": true,
+            "intersectsFacingShield": true
+          },
+          "yes": "Cân nhắc đứng chắn projectile đủ điều kiện; không suy ra mọi hiệu ứng phụ bị chặn.",
+          "no": "Không tính E là công cụ chặn đường tiếp cận này; giữ công cụ phản mở khác.",
+          "unknown": "Kiểm tra projectile, hướng khiên, vị trí và E còn hiệu lực; không mặc định chặn dive."
+        },
+        {
+          "id": "w_ally_defense",
+          "requires": {
+            "wAvailable": true,
+            "validAlly": true,
+            "arrived": true
+          },
+          "yes": "Xét phần giáp/kháng phép được cấp sau khi đến đồng minh.",
+          "no": "Không tính bảo vệ từ W nếu chưa đáp hoặc không có mục tiêu hợp lệ.",
+          "unknown": "Kiểm tra khả năng tiếp cận và thời điểm đến đồng minh."
+        },
+        {
+          "id": "r_control",
+          "requires": {
+            "rAvailable": true,
+            "eligibleHit": true,
+            "interruptible": true
+          },
+          "yes": "Cân nhắc R phản mở nếu hiệu ứng khống chế đủ điều kiện; không bảo đảm cắt mọi kỹ năng.",
+          "no": "Không dựa vào giả định R chắc chắn ngắt lần tiếp cận này.",
+          "unknown": "Kiểm tra điểm trúng, trạng thái khống chế và khả năng ngắt; giữ phương án khác."
+        }
+      ],
+      "cases": [
+        {
+          "id": "projectile",
+          "facts": {
+            "eActive": true,
+            "eligibleProjectile": true,
+            "intersectsFacingShield": true,
+            "wAvailable": true,
+            "validAlly": true,
+            "arrived": true,
+            "rAvailable": true,
+            "eligibleHit": false,
+            "interruptible": true
+          },
+          "expected": [
+            "yes",
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "id": "wrong_direction",
+          "facts": {
+            "eActive": true,
+            "eligibleProjectile": true,
+            "intersectsFacingShield": false,
+            "wAvailable": true,
+            "validAlly": true,
+            "arrived": false,
+            "rAvailable": true,
+            "eligibleHit": true,
+            "interruptible": true
+          },
+          "expected": [
+            "no",
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "id": "nonprojectile_uninterruptible",
+          "facts": {
+            "eActive": true,
+            "eligibleProjectile": false,
+            "intersectsFacingShield": true,
+            "wAvailable": false,
+            "validAlly": true,
+            "arrived": false,
+            "rAvailable": true,
+            "eligibleHit": true,
+            "interruptible": false
+          },
+          "expected": [
+            "no",
+            "no",
+            "no"
+          ]
+        },
+        {
+          "id": "e_expired",
+          "facts": {
+            "eActive": false,
+            "eligibleProjectile": true,
+            "intersectsFacingShield": true,
+            "wAvailable": true,
+            "validAlly": true,
+            "arrived": true,
+            "rAvailable": false
+          },
+          "expected": [
+            "no",
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "id": "unknown",
+          "facts": {},
+          "expected": [
+            "unknown",
+            "unknown",
+            "unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "champion": "Kog'Maw",
+      "role": 3,
+      "allies": {
+        "4": "Lulu"
+      },
+      "enemies": {
+        "0": "Ornn",
+        "1": "Rammus",
+        "4": "Nautilus"
+      },
+      "source": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-1f/",
+      "atoms": [
+        "kog-w-damage",
+        "kog-w-range"
+      ],
+      "rules": [
+        {
+          "id": "w_delivery",
+          "requires": {
+            "wActive": true,
+            "targetAccessible": true,
+            "eligibleHit": true
+          },
+          "yes": "Tính phần W trên đòn đủ điều kiện; so sánh số đòn trúng và kháng phép, không chỉ HP mục tiêu.",
+          "no": "Không tính sát thương W từ đòn không tới mục tiêu hoặc ngoài cửa sổ W.",
+          "unknown": "Kiểm tra W, tầm và khả năng đánh trúng trước khi coi lợi thế chống frontline là thực hiện được."
+        },
+        {
+          "id": "retaliation_cost",
+          "requires": {
+            "targetAccessible": true,
+            "eligibleHit": true,
+            "retaliationActive": true
+          },
+          "yes": "Tách sát thương nhận lại khỏi lượng sát thương gây ra; không đồng nhất phản đòn với né đòn.",
+          "no": "Không gán chi phí phản đòn đã nêu cho hành động này.",
+          "unknown": "Kiểm tra phản đòn và khả năng sống sót."
+        }
+      ],
+      "cases": [
+        {
+          "id": "delivered",
+          "facts": {
+            "wActive": true,
+            "targetAccessible": true,
+            "eligibleHit": true,
+            "retaliationActive": false
+          },
+          "expected": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "id": "denied",
+          "facts": {
+            "wActive": true,
+            "targetAccessible": true,
+            "eligibleHit": false,
+            "retaliationActive": true
+          },
+          "expected": [
+            "no",
+            "no"
+          ]
+        },
+        {
+          "id": "reflection",
+          "facts": {
+            "wActive": true,
+            "targetAccessible": true,
+            "eligibleHit": true,
+            "retaliationActive": true
+          },
+          "expected": [
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "id": "out_of_range",
+          "facts": {
+            "wActive": true,
+            "targetAccessible": false,
+            "eligibleHit": false
+          },
+          "expected": [
+            "no",
+            "no"
+          ]
+        },
+        {
+          "id": "w_expired",
+          "facts": {
+            "wActive": false,
+            "targetAccessible": true,
+            "eligibleHit": true,
+            "retaliationActive": false
+          },
+          "expected": [
+            "no",
+            "no"
+          ]
+        },
+        {
+          "id": "unknown",
+          "facts": {},
+          "expected": [
+            "unknown",
+            "unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "champion": "Master Yi",
+      "role": 1,
+      "allies": {},
+      "enemies": {
+        "0": "Jax",
+        "1": "Rammus"
+      },
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/",
+      "atoms": [
+        "jax-e-dodge"
+      ],
+      "rules": [
+        {
+          "id": "q_refund",
+          "requires": {
+            "qCooling": true,
+            "targetAccessible": true,
+            "eligibleHit": true
+          },
+          "yes": "Xét hồi Q từ đòn đủ điều kiện; không gán hoàn chiêu chính xác khi chưa xác thực client.",
+          "no": "Không kỳ vọng hoàn Q từ hành động thiếu điều kiện.",
+          "unknown": "Kiểm tra Q đang hồi, khả năng tiếp cận và đòn đủ điều kiện."
+        },
+        {
+          "id": "retaliation_cost",
+          "requires": {
+            "targetAccessible": true,
+            "eligibleHit": true,
+            "retaliationActive": true
+          },
+          "yes": "Đòn có thể trúng và hỗ trợ nhịp Q nhưng phải xét máu nhận lại.",
+          "no": "Không gán phản sát thương đã nêu cho hành động này.",
+          "unknown": "Kiểm tra cửa sổ phản đòn và lượng máu an toàn."
+        },
+        {
+          "id": "alternate",
+          "requires": {
+            "primaryDenied": true,
+            "alternativeAccessible": true,
+            "alternativeEligible": true,
+            "alternativeSafe": true
+          },
+          "yes": "Cân nhắc đổi mục tiêu nếu thực sự an toàn và tiếp cận được.",
+          "no": "Không đề xuất đổi mục tiêu chỉ vì có tướng counter.",
+          "unknown": "Chưa đủ thông tin để chọn mục tiêu thay thế; chỉ nêu điều kiện."
+        }
+      ],
+      "cases": [
+        {
+          "id": "denied_safe_alt",
+          "facts": {
+            "qCooling": true,
+            "targetAccessible": true,
+            "eligibleHit": false,
+            "retaliationActive": false,
+            "primaryDenied": true,
+            "alternativeAccessible": true,
+            "alternativeEligible": true,
+            "alternativeSafe": true
+          },
+          "expected": [
+            "no",
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "id": "denied_no_alt",
+          "facts": {
+            "qCooling": true,
+            "targetAccessible": true,
+            "eligibleHit": false,
+            "primaryDenied": true,
+            "alternativeAccessible": false
+          },
+          "expected": [
+            "no",
+            "no",
+            "no"
+          ]
+        },
+        {
+          "id": "reflection",
+          "facts": {
+            "qCooling": true,
+            "targetAccessible": true,
+            "eligibleHit": true,
+            "retaliationActive": true,
+            "primaryDenied": false
+          },
+          "expected": [
+            "yes",
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "id": "ready_q",
+          "facts": {
+            "qCooling": false,
+            "targetAccessible": true,
+            "eligibleHit": true,
+            "retaliationActive": false,
+            "primaryDenied": false
+          },
+          "expected": [
+            "no",
+            "no",
+            "no"
+          ]
+        },
+        {
+          "id": "unknown",
+          "facts": {},
+          "expected": [
+            "unknown",
+            "unknown",
+            "unknown"
+          ]
+        }
+      ]
+    }
+  ]
+}

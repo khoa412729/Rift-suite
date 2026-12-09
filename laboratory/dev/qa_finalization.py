@@ -137,5 +137,37 @@ for(const [n,actions] of [['Brand',[[0,'Q'],[2,'W'],[4,'E']]],['Darius',[[0,'Q-o
  ck(yi_trace['cases']==4 and yi_trace['procs']==8 and yi_trace['transitions']==40 and yi_trace['expirations']==4,'Master Yi Double Strike stack ancestry, expiry and trace-off parity')
  stress=p.evaluate((P/'dev/stress_integration.js').read_text())
  ck(stress['cases']==144 and stress['builds']==288 and stress['partial']==288 and stress['checks']==3312 and stress['targetKills']>0 and stress['playerDeaths']>0,'cross-subsystem stress matrix: conservation, causal integrity, trace-off parity, A/B swap and manual outcomes')
+ # DI research-only supplied defense events, no Galio/Braum ability automation.
+ di_defense=p.evaluate(r"""()=>{const ck=(v,m)=>{if(!v)throw Error(m)},near=(a,b)=>Math.abs(a-b)<1e-6;
+   const sim=(text)=>{const s={...defaultLabR3('Lux'),level:7,seconds:4,mode:'auto',uptime:0,
+     hp:100000,itemsA:[],runesA:[],allowTemplate:true,allowBaseline:true,defEnabled:true,
+     defText:text,defAS:0,defAuto:0,defRegen:0,defVamp:0};
+     const run=ResearchAPI.simulate(s),d=run.result.defense;ck(run.result.status==='partial'&&!!d,'partial defense model');
+     const again=ResearchAPI.simulate(s).result.defense;ck(JSON.stringify(d)===JSON.stringify(again),'defense deterministic');
+     return {hpLoss:d.totals.hpLoss,absorbed:d.totals.shieldAbsorbed,received:d.totals.received,
+       reduced:d.totals.reduced,ledger:d.ledger.filter(x=>x.kind==='incoming'||x.kind==='shield'||x.kind==='debuff')};};
+   const rows={};
+   for(const kind of ['magic','physical','true']){
+     rows[kind]={baseline:sim('1 '+kind+' 300 ability'),typed:sim('0 magicshield 50 2\n1 '+kind+' 300 ability'),
+       expired:sim('0 magicshield 50 0.5\n1 '+kind+' 300 ability'),
+       reduced:sim('0 reduce 25 2\n1 '+kind+' 300 ability')};
+     const z=rows[kind];ck(near(z.expired.hpLoss,z.baseline.hpLoss),'expired shield '+kind);
+     ck(near(z.typed.absorbed,kind==='magic'?50:0),'typed shield '+kind);
+     ck(near(z.baseline.hpLoss-z.typed.hpLoss,z.typed.absorbed),'shield conservation '+kind);
+     ck(near(z.reduced.hpLoss,z.baseline.hpLoss*(kind==='true'?1:.75)),'generic reduction '+kind);
+   }
+   // Braum W: only model a supplied resistance increment, not its actual coefficient.
+   const resist=[];
+   for(const kind of ['physical','magic','true']){
+     const base=resolveCombatDamage({raw:300,amp:0,kind,prev:1000,armor:100,mr:100});
+     const raised=resolveCombatDamage({raw:300,amp:0,kind,prev:1000,armor:120,mr:120});
+     ck(kind==='true'?near(base.eff,raised.eff):raised.eff<base.eff,'supplied resistance '+kind);
+     resist.push({kind,baseline:base.eff,raised:raised.eff});
+   }
+   return {status:'GENERIC_DEFENSE_MODEL_ONLY',clientVerified:false,shieldAmount:50,damagePacket:300,reductionPct:25,
+     resistanceBase:100,resistanceRaised:120,rows,resist,
+     excluded:['Galio shield trigger and exact coefficients','Braum projectile geometry, redirection and first hit','champion-specific CC interactions']};}""")
+ ck(len(di_defense['rows'])==3 and len(di_defense['resist'])==3,'DI supplied defense and resistance scenarios')
+ print("DI_DEFENSE " + json.dumps(di_defense,sort_keys=True))
  ck(p.evaluate('''()=>{let m=ResearchAPI.metrics({result:{status:'partial'}});return Object.values(m).every(x=>x===null)}'''),'unknown metrics serialize explicitly as null');ck(not errors,'no uncaught browser errors');p.screenshot(path=str(Q/'finalization_keyboard.png'));delivery=delivery_audit(b,H,ck);b.close()
-(Q/'finalization.json').write_text(json.dumps({'status':'PASS','checks':checks,'assertions':len(checks),'delivery_audit':delivery,'acceptance_matrix':acceptance,'parallel_contract_audit':cross,'integration_stress':stress,'twitch_trace':twitch,'yi_trace':yi_trace,'html_sha256':hashlib.sha256(H.read_bytes()).hexdigest()},indent=2));print(len(checks),'PASS')
+(Q/'finalization.json').write_text(json.dumps({'status':'PASS','checks':checks,'assertions':len(checks),'delivery_audit':delivery,'acceptance_matrix':acceptance,'parallel_contract_audit':cross,'integration_stress':stress,'twitch_trace':twitch,'yi_trace':yi_trace,'di_defense':di_defense,'html_sha256':hashlib.sha256(H.read_bytes()).hexdigest()},indent=2));print(len(checks),'PASS')

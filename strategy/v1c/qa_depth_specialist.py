@@ -121,6 +121,10 @@ with sync_playwright() as w:
                 ck(not row['specialist'] and not row['threats'],'DI unknown enemy abstention '+side)
             di_rows.append({'side':side,'enemy':name,**{k:v for k,v in row.items() if k!='brief'}})
     print("DI_YI_STRATEGY " + json.dumps({'rows':di_rows,'scope':'actual prematch output; no live readiness or target-selection policy'},ensure_ascii=False,sort_keys=True))
+    from qa_di_pilot import run as run_di_pilot
+    di_pilot=run_di_pilot(p)
+    ck(di_pilot['matchedCases']==42 and di_pilot['draftContexts']==8,'DI four-pilot conditional shadow')
+    print("DI_SHADOW " + json.dumps(di_pilot,ensure_ascii=False,sort_keys=True))
     ck(not errors and not requests,'offline no page errors')
     browser.close()
 report={'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'checks':len(checks),'newScopedClaims':len(newclaims),'batchFClaims':39,'batchGClaims':len(newclaims)-65,'remainingNoBaselineOrReview':new_missing,'specialistTemplates':len(post['contextRules']['specialists']),'scope':'Scoped source review and qualitative decision support; no numeric calibration or live combat certification.','pageErrors':errors,'httpRequests':requests}
