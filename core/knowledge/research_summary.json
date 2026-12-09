@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "as_of": "2026-12-09",
-  "records": 493,
+  "records": 505,
   "reported_changes": 252,
   "domains": {
     "champion": 70,
-    "ability": 139,
+    "ability": 151,
     "item": 134,
     "rune": 51,
     "spell": 32,
@@ -20,7 +20,7 @@
   "patches": {
     "7.3g": 123,
     "7.3f": 51,
-    "7.3": 133,
+    "7.3": 145,
     "7.3d": 46,
     "7.3a": 41,
     "7.3b": 50,

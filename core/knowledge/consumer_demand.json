@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "REFERENCE_ONLY_CANDIDATE_CI_PENDING",
+  "status": "REFERENCE_ONLY_C4_CANDIDATE_CI_PENDING",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -51,7 +51,7 @@
       "unresolved_ability_ids": []
     },
     "after": {
-      "nominal_slots_with_any_reference": 84,
+      "nominal_slots_with_any_reference": 86,
       "nominal_slots_with_effect_rule": 24,
       "nominal_slots_exact_ranked_global": 0,
       "distinct_subability_ids": [
@@ -2403,6 +2403,156 @@
       "Four shared qualitative references, not complete mechanism semantics; twelve shared identities remain.",
       "Asset reference presence is not full mechanics coverage; 7.3 and 7.3g standard balance are distinct; no silent carry-forward.",
       "Owner grants broad internal development authority 2026-12-09; third-party rights and native release gates remain binding."
+    ],
+    "acceptance": {
+      "tested_commit": "82ab5e894600b9ed2fa751f998589d9de097e1e9",
+      "tree": "af1f947604d116d5ded19df675c89faa244a91db",
+      "merge_ref": "d7c60c9",
+      "core_ci": {
+        "run": 48223177989,
+        "job": 148028237319,
+        "tests": 134,
+        "steps": 21,
+        "conclusion": "success",
+        "log_readback": true
+      },
+      "previous_failure": {
+        "run": 48223080889,
+        "job": 148027908292,
+        "errors": [
+          "quality inventory drift",
+          "field presence inventory drift",
+          "research summary drift"
+        ],
+        "repair": "Recomputed derived reports without modifying validators or acceptance gates."
+      },
+      "artifact": {
+        "id": 16246181813,
+        "outer_sha256_reported": "642f8c0ef3e2c5f19dd6752591e1957647771d6114fc2ee567b13475c3d80d83",
+        "inner_sha256_from_ci": "37035aefafabe5a5f9162932bd37f798e65fb1a2c6d52c5bdb21ec84734f0fa0",
+        "files": 23,
+        "records": 493,
+        "ci_integrity": "PASS",
+        "independent_download_verified": false
+      },
+      "consumer_ci_at_readback": [
+        {
+          "name": "Yi Lab",
+          "run": 48223177970,
+          "status": "success"
+        },
+        {
+          "name": "Strategist",
+          "run": 48223178230,
+          "status": "in_progress"
+        },
+        {
+          "name": "Laboratory",
+          "run": 48223178061,
+          "status": "in_progress"
+        }
+      ],
+      "scope": "C2/C3 reference-only technical acceptance; no independent semantic or gameplay approval."
+    }
+  },
+  "numerical_reference_batch": {
+    "baseline": "82ab5e894600b9ed2fa751f998589d9de097e1e9",
+    "scope": "C4 historical rank parameters for five actual Laboratory local-only demand identities; no executable formula or runtime promotion.",
+    "new_claim_ids": [
+      "core-c4-73-tristana-w-damage-base-by-rank-20261209",
+      "core-c4-73-tristana-w-damage-bonus-ad-ratio-20261209",
+      "core-c4-73-tristana-w-damage-ap-ratio-20261209",
+      "core-c4-73-tristana-r-damage-base-by-rank-20261209",
+      "core-c4-73-tristana-r-damage-bonus-ad-ratio-20261209",
+      "core-c4-73-tristana-r-damage-ap-ratio-20261209",
+      "core-c4-73-lucian-q-damage-base-by-rank-20261209",
+      "core-c4-73-lucian-q-damage-bonus-ad-ratio-20261209",
+      "core-c4-73-senna-r-damage-base-by-rank-20261209",
+      "core-c4-73-senna-r-damage-bonus-ad-ratio-20261209",
+      "core-c4-73-senna-r-damage-ap-ratio-20261209",
+      "core-c4-73-senna-q-damage-base-by-rank-20261209"
+    ],
+    "before": {
+      "nominal_slots_with_any_reference": 84,
+      "nominal_slots_with_effect_rule": 24,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    },
+    "after": {
+      "nominal_slots_with_any_reference": 86,
+      "nominal_slots_with_effect_rule": 24,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    },
+    "parameter_groups": [
+      {
+        "entity_id": "ability:tristana-w",
+        "fields": [
+          "damage.base_by_rank",
+          "damage.bonus_ad_ratio",
+          "damage.ap_ratio"
+        ],
+        "component": "Rocket Jump announced damage",
+        "completeness": "announced_damage_terms_only"
+      },
+      {
+        "entity_id": "ability:tristana-r",
+        "fields": [
+          "damage.base_by_rank",
+          "damage.bonus_ad_ratio",
+          "damage.ap_ratio"
+        ],
+        "component": "Buster Shot announced damage",
+        "completeness": "announced_damage_terms_only"
+      },
+      {
+        "entity_id": "ability:lucian-q",
+        "fields": [
+          "damage.base_by_rank",
+          "damage.bonus_ad_ratio"
+        ],
+        "component": "Piercing Light announced damage",
+        "completeness": "announced_damage_terms_only"
+      },
+      {
+        "entity_id": "ability:senna-r",
+        "fields": [
+          "damage.base_by_rank",
+          "damage.bonus_ad_ratio",
+          "damage.ap_ratio"
+        ],
+        "component": "Dawning Shadow damage component only",
+        "completeness": "announced_damage_terms_only"
+      },
+      {
+        "entity_id": "ability:senna-q",
+        "fields": [
+          "damage.base_by_rank"
+        ],
+        "component": "Piercing Darkness base damage only",
+        "completeness": "partial_base_only"
+      }
+    ],
+    "formula_queue_before": 66,
+    "formula_queue_after": 66,
+    "limitations": [
+      "Historical 7.3 standard balance only. Do not combine with later or other-mode records.",
+      "Four groups have all terms of the cited announced damage component; Senna Q has base only. No target mitigation, event order, other effects or current-patch assumptions.",
+      "Local-only damage.formula queue intentionally unchanged because rank parameters are not full normalized formula records."
     ]
   }
 }

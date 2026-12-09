@@ -15,7 +15,7 @@ class ConsumerDemandTests(unittest.TestCase):
         self.assertEqual(actual["unresolved_capability_rows"],self.rec["unresolved_capability_rows"])
         self.assertEqual(actual["ready_mechanism_rule_queue"],self.rec["ready_mechanism_rule_queue"])
     def test_before_after(self):
-        new=set(self.rec["new_claim_ids"] + self.rec["continuation"]["new_claim_ids"])
+        new=set(self.rec["new_claim_ids"] + self.rec["continuation"]["new_claim_ids"] + self.rec["numerical_reference_batch"]["new_claim_ids"])
         before=[r for r in self.l if r["id"] not in new]
         self.assertEqual(len(self.l)-len(before),len(new))
         self.assertEqual(project(self.k,self.c,self.m,before,self.rec["identity_aliases"])["coverage"],self.rec["inventory"]["before"])
@@ -69,6 +69,25 @@ class ConsumerDemandTests(unittest.TestCase):
             self.assertIn(r["id"],q["historical_or_other_scope_ids"])
             self.assertIn(r["patch"],("unknown","7.3","7.3g"))
         self.assertEqual(batch["shared_before"]-batch["shared_after"],4)
+        self.assertEqual(batch["after"],self.rec["numerical_reference_batch"]["before"])
+        prior=[r for r in self.l if r["id"] not in batch["new_claim_ids"] + self.rec["numerical_reference_batch"]["new_claim_ids"]]
+        self.assertEqual(project(self.k,self.c,self.m,prior,self.rec["identity_aliases"])["coverage"],batch["before"])
+
+    def test_c4_rank_parameters(self):
+        batch=self.rec["numerical_reference_batch"]
+        rows=[r for r in self.l if r["id"] in batch["new_claim_ids"]]
+        self.assertEqual(len(rows),12)
+        by={(r["entity_id"],r["field"]):r["value"] for r in rows}
+        self.assertEqual(by[("ability:tristana-w","damage.base_by_rank")],[80,120,160,200])
+        self.assertEqual(by[("ability:tristana-r","damage.bonus_ad_ratio")],0.7)
+        self.assertEqual(by[("ability:lucian-q","damage.base_by_rank")],[75,125,175,225])
+        self.assertEqual(by[("ability:senna-r","damage.ap_ratio")],0.7)
+        self.assertEqual({f for e,f in by if e=="ability:senna-q"},{"damage.base_by_rank"})
+        for r in rows:
+            self.assertEqual((r["patch"],r["region"],r["mode"]),("7.3","global","standard_balance"))
+            self.assertIn(r["entity_id"],self.rec["model_demand"]["lab"]["local_only_formula_queue"])
+            self.assertIsNone(lookup(self.l,r["entity_id"],r["field"],"7.3g","global","ranked")["canonical_value"])
+        self.assertEqual(batch["formula_queue_before"],batch["formula_queue_after"])
         self.assertEqual(batch["after"],self.rec["inventory"]["after"])
         prior=[r for r in self.l if r["id"] not in batch["new_claim_ids"]]
         self.assertEqual(project(self.k,self.c,self.m,prior,self.rec["identity_aliases"])["coverage"],batch["before"])

@@ -152,3 +152,5 @@ First preview CI 48207799215 PASS 43/43; 60 offline contexts, rank and picked-de
 Core C0 scoped demand projection passed native Core CI 48217870389 (131 tests), reference ZIP verified. Continue C1/C2 shared mechanism research rather than repeated audit; 8 additional rules and explicit composite parent associations in new candidate, CI pending. Preserve 7.3g scope, no release.
 
 Core first C0–C2 batch verified: Core CI 48218384347, 133 tests; 479 reference records, exact rollback and protected paths verified. C1/C2 remains partial. [Receipt](../core/knowledge/consumer_demand.json).
+
+Core C2/C3 reference batch: 493 records, Core CI 48223177989 PASS (134 tests). First C4 candidate: 12 typed historical parameters across five Lab demand slots; 505 records. See [receipt](../core/knowledge/consumer_demand.json). Full formula queue unchanged, new candidate CI pending. No runtime or release change.

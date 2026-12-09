@@ -69,3 +69,5 @@ C0 strategy identity/demand slice + C1 name aliases + C2 first conditional mecha
 C0 scoped projection accepted at 478afa7cf9a793907b43135a87f49d55c30350d7 (131 tests, verified reference ZIP, exact rollback). C1 unresolved composite/variant candidates recorded without equivalence. C2 shared consumer demand priority now drives source research; four shared missing rule identities received official unversioned references plus related and historical Twitch rules. Next verify candidate and advance remaining shared gaps; expand C3/C4 using Lab formula/asset queue. No native client prerequisite for internal work.
 
 C0 scoped and first C1/C2 reference batches passed Core CI 48218384347 (133 tests); verified 479-record bundle. Next remaining shared rule gaps and C3/C4 factual dependencies; see current receipt. No canonical transfer.
+
+C2/C3 reference batch Core QA PASS at 82ab5e8 (134 tests); 493 records. C4 first parameter batch adds 12 typed historical 7.3 terms across five local-only Laboratory ability demands; 505 records, full formula queue unchanged. Native candidate CI pending. No activation or release.

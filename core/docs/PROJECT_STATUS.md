@@ -16,6 +16,8 @@ Final Core evidence: candidate ecc6be0ffd885d20f9621c38809e66f46e4a4612, Core CI
 
 C2/C3 continuation candidate: 14 bounded publisher reference rules (4 shared ability identities, 7 items, 3 runes); ledger 479→493; shared rule gaps 16→12; item/rune partial-model reference queues 60→53 and 23→20. Patch 7.3/7.3g and undated claims stay distinct. C4 formula queue remains 66; C1 unresolved labels remain 11. Native CI pending; no production admission. Owner grants broad internal development authority; third-party rights, empirical evidence and release gates unchanged.
 
+C2/C3 accepted technically at 82ab5e8: Core CI 48223177989, 134 tests, all 21 steps; inner bundle digest logged by CI, outer digest from GitHub artifact metadata (not independently downloaded). First CI had three derived inventory drifts, repaired without weakening checks. Yi Lab passed; Strategy/Laboratory were pending at readback. C4 candidate adds 12 historical 7.3 typed parameters across five Laboratory-demanded slots; ledger 493→505. Four announced damage-component parameter sets and one base-only partial set. The 66 full formula-reference gaps remain; no current patch assumption, no canonical admission. New native CI pending.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)
