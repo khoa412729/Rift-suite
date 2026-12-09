@@ -18904,6 +18904,2630 @@
       "All 52 identities dispositioned; Manaflow Band position-only source, effect missing.",
       "No complete rune formulas, current client validation, scoring or runtime changes.",
       "Native precommit refresh unavailable in connector; equivalent summary and audit updated; native CI required."
+    ],
+    "acceptance": {
+      "tested_commit": "344cd263a6929f2edd3da080cfae5f24ff265a44",
+      "core_ci": 48251755439,
+      "yi_lab_ci": 48251754914,
+      "laboratory_ci": 48251754899,
+      "core": "success",
+      "yi_lab": "success",
+      "laboratory": "success",
+      "strategy": "in_progress at readback"
+    }
+  },
+  "rune_depth_batch": {
+    "baseline": "344cd263a6929f2edd3da080cfae5f24ff265a44",
+    "status": "candidate_native_ci_pending",
+    "before": {
+      "total": 1908,
+      "rune_records": 225,
+      "pinned_references": 51,
+      "pinned_effect_rules": 51
+    },
+    "after": {
+      "total": 2015,
+      "rune_records": 331,
+      "pinned_references": 51,
+      "pinned_effect_rules": 51,
+      "pinned_inherited_pointers": 52,
+      "publisher_layout_rows": 13,
+      "exact_ranked_global": 0
+    },
+    "added_claim_ids": [
+      "runes2-7.1-game_rule-rune-path-layout-rule-20261209",
+      "runes2-7.1-rune-manaflow-band-effect-rule-20261209",
+      "runes2-7.1-rune-guardian-shield-base_range-20261209",
+      "runes2-7.1-rune-guardian-shield-ap_ratio-20261209",
+      "runes2-7.1-rune-ice-overlord-damage-base_range-20261209",
+      "runes2-7.1-rune-aery-damage-base_range-20261209",
+      "runes2-7.1-rune-aery-damage-bonus_ad_ratio-20261209",
+      "runes2-7.1-rune-aery-damage-ap_ratio-20261209",
+      "runes2-7.1-rune-aery-shield-base_range-20261209",
+      "runes2-7.1-rune-aery-shield-bonus_ad_ratio-20261209",
+      "runes2-7.1-rune-aery-shield-ap_ratio-20261209",
+      "runes2-7.1-rune-absolute-focus-trigger-health_threshold-20261209",
+      "runes2-7.1-rune-first-strike-effect-rule-20261209",
+      "runes2-7.1-rune-guardian-availability-status-20261209",
+      "runes2-7.1-rune-battle-zeal-availability-status-20261209",
+      "runes2-7.1-rune-botanist-availability-status-20261209",
+      "runes2-7.1-rune-absolute-focus-availability-status-20261209",
+      "runes2-7.1-rune-hubris-availability-status-20261209",
+      "runes2-7.1-rune-glacial-augment-availability-status-20261209",
+      "runes2-7.1-rune-aftershock-availability-status-20261209",
+      "runes2-7.1-rune-psychic-wave-availability-status-20261209",
+      "runes2-7.1-rune-shield-bash-availability-status-20261209",
+      "runes2-7.1-rune-loyalty-availability-status-20261209",
+      "runes2-7.1-rune-item-crafting-availability-status-20261209",
+      "runes2-7.1-rune-futures-market-availability-status-20261209",
+      "runes2-7.1-rune-sweet-tooth-availability-status-20261209",
+      "runes2-6.3a-rune-dark-harvest-damage-bonus_ad_ratio-20261209",
+      "runes2-6.3a-rune-dark-harvest-damage-ap_ratio-20261209",
+      "runes2-6.3a-rune-dark-harvest-availability-status-20261209",
+      "runes2-6.3a-rune-chain-assault-availability-status-20261209",
+      "runes2-6.3a-rune-tyrant-availability-status-20261209",
+      "runes2-6.3a-rune-unshakeable-availability-status-20261209",
+      "runes2-6.3a-rune-celerity-availability-status-20261209",
+      "runes2-6.3a-rune-axiom-arcanist-availability-status-20261209",
+      "runes2-6.3a-rune-mark-of-the-weak-availability-status-20261209",
+      "runes2-6.3a-rune-onslaught-availability-status-20261209",
+      "runes2-6.3a-rune-pathfinder-availability-status-20261209",
+      "runes2-7.2-rune-conqueror-stats-bonus_ad_per_stack_range-20261209",
+      "runes2-7.2-rune-conqueror-stats-ap_per_stack_range-20261209",
+      "runes2-7.2-rune-aery-effect-rule-20261209",
+      "runes2-7.2-rune-legend-alacrity-effect-rule-20261209",
+      "runes2-7.2-rune-grasp-of-the-undying-effect-rule-20261209",
+      "runes2-7.2-rune-bone-plating-effect-rule-20261209",
+      "runes2-7.3-rune-legend-haste-availability-status-20261209",
+      "runes2-7.3-rune-legend-haste-effect-max_stacks-20261209",
+      "runes2-4.3-rune-first-strike-effect-rule-20261209",
+      "runes2-4.3-rune-legend-alacrity-effect-rule-20261209",
+      "runes2-4.3-rune-triumph-effect-rule-20261209",
+      "runes2-4.3-rune-eyeball-collector-effect-rule-20261209",
+      "runes2-4.3-rune-eyeball-collector-effect-max_stacks-20261209",
+      "runes2-4.3-rune-zombie-ward-effect-rule-20261209",
+      "runes2-4.3-rune-zombie-ward-effect-max_stacks-20261209",
+      "runes2-4.3-rune-first-strike-availability-status-20261209",
+      "runes2-4.3-rune-last-stand-availability-status-20261209",
+      "runes2-4.3-rune-legend-alacrity-availability-status-20261209",
+      "runes2-4.3-rune-legend-bloodline-availability-status-20261209",
+      "runes2-4.3-rune-empowered-attack-availability-status-20261209",
+      "runes2-4.3-rune-cheap-shot-availability-status-20261209",
+      "runes2-4.3-rune-eyeball-collector-availability-status-20261209",
+      "runes2-4.3-rune-zombie-ward-availability-status-20261209",
+      "runes2-4.3-rune-courage-of-the-colossus-availability-status-20261209",
+      "runes2-4.3-rune-revitalize-availability-status-20261209",
+      "runes2-4.3-rune-overgrowth-availability-status-20261209",
+      "runes2-4.3-rune-hextech-flashtraption-availability-status-20261209",
+      "runes2-4.3-rune-coup-de-grace-availability-status-20261209",
+      "runes2-4.3-rune-legend-tenacity-availability-status-20261209",
+      "runes2-4.3-rune-shield-bash-availability-status-20261209",
+      "runes2-4.3-rune-mark-of-the-weak-availability-status-20261209",
+      "runes2-4.3-rune-ingenious-hunter-availability-status-20261209",
+      "runes2-4.3-rune-item-crafting-availability-status-20261209",
+      "runes2-4.3-rune-futures-market-availability-status-20261209",
+      "runes2-4.3-rune-glacial-augment-availability-status-20261209",
+      "runes2-4.2-rune-transcendence-effect-rule-20261209",
+      "runes2-4.2-rune-transcendence-cooldown-20261209",
+      "runes2-4.2-rune-perseverance-effect-rule-20261209",
+      "runes2-4.2-rune-perseverance-availability-status-20261209",
+      "runes2-4.2-rune-transcendence-availability-status-20261209",
+      "runes2-5.1-rune-arcane-comet-effect-rule-20261209",
+      "runes2-5.1-rune-arcane-comet-damage-base_range-20261209",
+      "runes2-5.1-rune-arcane-comet-damage-bonus_ad_ratio-20261209",
+      "runes2-5.1-rune-arcane-comet-damage-ap_ratio-20261209",
+      "runes2-5.1-rune-empowered-attack-effect-rule-20261209",
+      "runes2-5.1-rune-empowered-attack-cooldown-20261209",
+      "runes2-5.1-rune-arcane-comet-availability-status-20261209",
+      "runes2-5.1-rune-empowerment-availability-status-20261209",
+      "runes2-5.1-rune-kraken-slayer-availability-status-20261209",
+      "runes2-5.1-rune-onslaught-availability-status-20261209",
+      "runes2-5.1-rune-psychic-wave-availability-status-20261209",
+      "runes2-5.1a-rune-first-strike-effect-rule-20261209",
+      "runes2-5.3d-rune-first-strike-effect-rule-20261209",
+      "runes2-6.3c-rune-first-strike-effect-rule-20261209",
+      "runes2-6.3c-rune-arcane-comet-damage-base_range-20261209",
+      "runes2-6.3c-rune-axiom-arcanist-effect-rule-20261209",
+      "runes2-6.3c-rune-dark-harvest-effect-rule-20261209",
+      "runes2-3.5-rune-sudden-impact-effect-rule-20261209",
+      "runes2-3.5-rune-sudden-impact-cooldown-20261209",
+      "runes2-3.5-rune-electrocute-effect-rule-20261209",
+      "runes2-3.5-rune-brutal-damage-base_range-20261209",
+      "runes2-3.5-rune-sudden-impact-availability-status-20261209",
+      "runes2-6.0-rune-grasp-of-the-undying-damage-max_health_ratio-20261209",
+      "runes2-6.0-rune-grasp-of-the-undying-stack-health_gain-20261209",
+      "runes2-6.0-rune-grasp-of-the-undying-effect-rule-20261209",
+      "runes2-6.0-rune-brutal-damage-base_range-20261209",
+      "runes2-6.0-rune-arcane-comet-damage-base_range-20261209",
+      "runes2-6.0-rune-arcane-comet-damage-bonus_ad_ratio-20261209",
+      "runes2-6.0-rune-arcane-comet-damage-ap_ratio-20261209",
+      "runes2-6.0-rune-arcane-comet-effect-rule-20261209"
+    ],
+    "duplicate_scopes_skipped": [
+      "rune:empowered-attack|rune|damage.base_range|damage|7.2|global|standard_balance",
+      "rune:fleet-footwork|rune|effect.rule|rule|7.2|global|standard_balance",
+      "rune:scorch|rune|damage.base_range|damage|3.5|global|standard_balance",
+      "rune:scorch|rune|cooldown|seconds|3.5|global|standard_balance"
+    ],
+    "withheld": [
+      "Legend Haste ten-stack cap is arithmetic inference rather than explicitly stated; no publisher claim.",
+      "Manaflow effect magnitude and proc not found in allowed publisher sources; R2 inherited text pointer only.",
+      "Riot Support legacy rune guide describes earlier three-secondary structure; not used to assert current legality."
+    ],
+    "publisher_review": {
+      "patches": [
+        "7.1",
+        "6.3a",
+        "7.2",
+        "7.3",
+        "4.3",
+        "4.2",
+        "5.1",
+        "5.1a",
+        "5.3d",
+        "6.3c",
+        "3.5",
+        "6.0"
+      ],
+      "layout_source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1/",
+      "layout_disposition": "Nimbus Cloak is Resolve row 3 in published 7.1; prior grouping under Sorcery must not be used as row evidence.",
+      "r2_catalog_is_not_legal_roster": true,
+      "scope_rule": "No automatic carry-forward. Historical availability records outside pinned catalog are not extra current runes."
+    },
+    "inventory": [
+      {
+        "entity_id": "rune:aery",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Aery"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "7.3b-aery-ap",
+          "7.3b-aery-bad",
+          "7.3b-aery-shield",
+          "family-7.2-rune-aery-damage-ap-ratio-20261209",
+          "family-7.2-rune-aery-damage-bonus-ad-ratio-20261209",
+          "family-7.2-rune-aery-shield-ap-ratio-20261209",
+          "family-7.2-rune-aery-shield-base-range-20261209",
+          "family-7.2-rune-aery-shield-bonus-ad-ratio-20261209",
+          "parameter-7.3b-rune-aery-effect-rule-20261209",
+          "runes2-7.1-rune-aery-damage-ap_ratio-20261209",
+          "runes2-7.1-rune-aery-damage-base_range-20261209",
+          "runes2-7.1-rune-aery-damage-bonus_ad_ratio-20261209",
+          "runes2-7.1-rune-aery-shield-ap_ratio-20261209",
+          "runes2-7.1-rune-aery-shield-base_range-20261209",
+          "runes2-7.1-rune-aery-shield-bonus_ad_ratio-20261209",
+          "runes2-7.2-rune-aery-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "damage.ap_ratio",
+          "damage.base_range",
+          "damage.bonus_ad_ratio",
+          "effect.rule",
+          "shield.ap_ratio",
+          "shield.base_range",
+          "shield.bonus_ad_ratio"
+        ],
+        "publisher_patches": [
+          "7.1",
+          "7.2",
+          "7.3b"
+        ],
+        "effect_rule_ids": [
+          "parameter-7.3b-rune-aery-effect-rule-20261209",
+          "runes2-7.2-rune-aery-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "overlay-partial"
+      },
+      {
+        "entity_id": "rune:arcane-comet",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Arcane Comet"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "family-7.2-rune-arcane-comet-damage-ap-ratio-20261209",
+          "family-7.2-rune-arcane-comet-damage-base-range-20261209",
+          "family-7.2-rune-arcane-comet-damage-bonus-ad-ratio-20261209",
+          "parameter-7.2-rune-arcane-comet-effect-rule-20261209",
+          "runes2-5.1-rune-arcane-comet-availability-status-20261209",
+          "runes2-5.1-rune-arcane-comet-damage-ap_ratio-20261209",
+          "runes2-5.1-rune-arcane-comet-damage-base_range-20261209",
+          "runes2-5.1-rune-arcane-comet-damage-bonus_ad_ratio-20261209",
+          "runes2-5.1-rune-arcane-comet-effect-rule-20261209",
+          "runes2-6.0-rune-arcane-comet-damage-ap_ratio-20261209",
+          "runes2-6.0-rune-arcane-comet-damage-base_range-20261209",
+          "runes2-6.0-rune-arcane-comet-damage-bonus_ad_ratio-20261209",
+          "runes2-6.0-rune-arcane-comet-effect-rule-20261209",
+          "runes2-6.3c-rune-arcane-comet-damage-base_range-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "damage.ap_ratio",
+          "damage.base_range",
+          "damage.bonus_ad_ratio",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "5.1",
+          "6.0",
+          "6.3c",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "parameter-7.2-rune-arcane-comet-effect-rule-20261209",
+          "runes2-5.1-rune-arcane-comet-effect-rule-20261209",
+          "runes2-6.0-rune-arcane-comet-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "overlay-partial"
+      },
+      {
+        "entity_id": "rune:conqueror",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Conqueror"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "7.3-conqueror-ad",
+          "7.3-conqueror-ap",
+          "core-c2c3-7.3-conqueror-rule-20261209",
+          "runes2-7.2-rune-conqueror-stats-ap_per_stack_range-20261209",
+          "runes2-7.2-rune-conqueror-stats-bonus_ad_per_stack_range-20261209",
+          "wide5-3.3-rune-conqueror-effect-max_stacks-20261209",
+          "wide5-3.3-rune-conqueror-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "effect.max_stacks",
+          "effect.rule",
+          "stats.ap_per_stack_range",
+          "stats.bonus_ad_per_stack_range"
+        ],
+        "publisher_patches": [
+          "3.3",
+          "7.2",
+          "7.3"
+        ],
+        "effect_rule_ids": [
+          "core-c2c3-7.3-conqueror-rule-20261209",
+          "wide5-3.3-rune-conqueror-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "legacy-partial"
+      },
+      {
+        "entity_id": "rune:dark-harvest",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Dark Harvest"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "family-7.2-rune-dark-harvest-damage-ap-ratio-20261209",
+          "family-7.2-rune-dark-harvest-damage-bonus-ad-ratio-20261209",
+          "parameter-7.2-rune-dark-harvest-effect-rule-20261209",
+          "runes1-6.3a-dark-harvest-cooldown-20261209",
+          "runes1-6.3a-dark-harvest-effect-rule-20261209",
+          "runes1-6.3a-dark-harvest-trigger-health_threshold-20261209",
+          "runes2-6.3a-rune-dark-harvest-availability-status-20261209",
+          "runes2-6.3a-rune-dark-harvest-damage-ap_ratio-20261209",
+          "runes2-6.3a-rune-dark-harvest-damage-bonus_ad_ratio-20261209",
+          "runes2-6.3c-rune-dark-harvest-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "cooldown",
+          "damage.ap_ratio",
+          "damage.bonus_ad_ratio",
+          "effect.rule",
+          "trigger.health_threshold"
+        ],
+        "publisher_patches": [
+          "6.3a",
+          "6.3c",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "parameter-7.2-rune-dark-harvest-effect-rule-20261209",
+          "runes1-6.3a-dark-harvest-effect-rule-20261209",
+          "runes2-6.3c-rune-dark-harvest-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "overlay-partial"
+      },
+      {
+        "entity_id": "rune:electrocute",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Electrocute"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "7.3b-electrocute-ap",
+          "7.3b-electrocute-bad",
+          "7.3b-electrocute-base",
+          "breadth2-6.3d-rune-electrocute-damage-ap-ratio-20261209",
+          "breadth2-6.3d-rune-electrocute-damage-base-range-20261209",
+          "breadth2-6.3d-rune-electrocute-damage-bonus-ad-ratio-20261209",
+          "breadth2-7.2-rune-electrocute-effect-rule-20261209",
+          "family-7.2-rune-electrocute-damage-ap-ratio-20261209",
+          "family-7.2-rune-electrocute-damage-base-range-20261209",
+          "family-7.2-rune-electrocute-damage-bonus-ad-ratio-20261209",
+          "runes2-3.5-rune-electrocute-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "damage.ap_ratio",
+          "damage.base_range",
+          "damage.bonus_ad_ratio",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "3.5",
+          "6.3d",
+          "7.2",
+          "7.3b"
+        ],
+        "effect_rule_ids": [
+          "breadth2-7.2-rune-electrocute-effect-rule-20261209",
+          "runes2-3.5-rune-electrocute-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "legacy-partial"
+      },
+      {
+        "entity_id": "rune:empowerment",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Empowerment"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "breadth2-5.1-rune-empowerment-damage-base-range-20261209",
+          "breadth2-5.1-rune-empowerment-effect-rule-20261209",
+          "breadth2-5.1-rune-empowerment-effect-stack-duration-20261209",
+          "breadth2-5.1-rune-empowerment-effect-trigger-hits-20261209",
+          "breadth2-7.1-rune-empowerment-damage-base-range-20261209",
+          "breadth2-7.1-rune-empowerment-effect-rule-20261209",
+          "breadth2-7.1-rune-empowerment-effect-trigger-hits-20261209",
+          "breadth2-7.2-rune-empowerment-effect-rule-20261209",
+          "family-7.2-rune-empowerment-damage-base-range-20261209",
+          "runes2-5.1-rune-empowerment-availability-status-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "damage.base_range",
+          "effect.rule",
+          "effect.stack_duration",
+          "effect.trigger_hits"
+        ],
+        "publisher_patches": [
+          "5.1",
+          "7.1",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "breadth2-5.1-rune-empowerment-effect-rule-20261209",
+          "breadth2-7.1-rune-empowerment-effect-rule-20261209",
+          "breadth2-7.2-rune-empowerment-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "overlay-partial"
+      },
+      {
+        "entity_id": "rune:first-strike",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "First Strike"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "parameter-7.2-rune-first-strike-effect-rule-20261209",
+          "runes2-4.3-rune-first-strike-availability-status-20261209",
+          "runes2-4.3-rune-first-strike-effect-rule-20261209",
+          "runes2-5.1a-rune-first-strike-effect-rule-20261209",
+          "runes2-5.3d-rune-first-strike-effect-rule-20261209",
+          "runes2-6.3c-rune-first-strike-effect-rule-20261209",
+          "runes2-7.1-rune-first-strike-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "4.3",
+          "5.1a",
+          "5.3d",
+          "6.3c",
+          "7.1",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "parameter-7.2-rune-first-strike-effect-rule-20261209",
+          "runes2-4.3-rune-first-strike-effect-rule-20261209",
+          "runes2-5.1a-rune-first-strike-effect-rule-20261209",
+          "runes2-5.3d-rune-first-strike-effect-rule-20261209",
+          "runes2-6.3c-rune-first-strike-effect-rule-20261209",
+          "runes2-7.1-rune-first-strike-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "overlay-partial"
+      },
+      {
+        "entity_id": "rune:fleet-footwork",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Fleet Footwork"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "parameter-7.2-rune-fleet-footwork-effect-rule-20261209",
+          "wide5-3.2-rune-fleet-footwork-effect-rule-20261209",
+          "wide5-3.3-rune-fleet-footwork-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "3.2",
+          "3.3",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "parameter-7.2-rune-fleet-footwork-effect-rule-20261209",
+          "wide5-3.2-rune-fleet-footwork-effect-rule-20261209",
+          "wide5-3.3-rune-fleet-footwork-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "overlay-partial"
+      },
+      {
+        "entity_id": "rune:grasp-of-the-undying",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Grasp of the Undying"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "7.3b-grasp-dmg",
+          "7.3b-grasp-health",
+          "family-7.2-rune-grasp-of-the-undying-damage-max-health-ratio-20261209",
+          "parameter-7.3b-rune-grasp-of-the-undying-effect-rule-20261209",
+          "runes2-6.0-rune-grasp-of-the-undying-damage-max_health_ratio-20261209",
+          "runes2-6.0-rune-grasp-of-the-undying-effect-rule-20261209",
+          "runes2-6.0-rune-grasp-of-the-undying-stack-health_gain-20261209",
+          "runes2-7.2-rune-grasp-of-the-undying-effect-rule-20261209",
+          "wide5-3.3-rune-grasp-of-the-undying-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "damage.max_health_ratio",
+          "effect.rule",
+          "stack.health_gain"
+        ],
+        "publisher_patches": [
+          "3.3",
+          "6.0",
+          "7.2",
+          "7.3b"
+        ],
+        "effect_rule_ids": [
+          "parameter-7.3b-rune-grasp-of-the-undying-effect-rule-20261209",
+          "runes2-6.0-rune-grasp-of-the-undying-effect-rule-20261209",
+          "runes2-7.2-rune-grasp-of-the-undying-effect-rule-20261209",
+          "wide5-3.3-rune-grasp-of-the-undying-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "overlay-partial"
+      },
+      {
+        "entity_id": "rune:guardian",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Guardian"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-7.1-guardian-effect-rule-20261209",
+          "runes1-7.2-guardian-effect-rule-20261209",
+          "runes1-7.2-guardian-shield-ap_ratio-20261209",
+          "runes1-7.2-guardian-shield-base_range-20261209",
+          "runes2-7.1-rune-guardian-availability-status-20261209",
+          "runes2-7.1-rune-guardian-shield-ap_ratio-20261209",
+          "runes2-7.1-rune-guardian-shield-base_range-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.rule",
+          "shield.ap_ratio",
+          "shield.base_range"
+        ],
+        "publisher_patches": [
+          "7.1",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "runes1-7.1-guardian-effect-rule-20261209",
+          "runes1-7.2-guardian-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:ice-overlord",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Ice Overlord"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-7.1-ice-overlord-effect-rule-20261209",
+          "runes1-7.2-ice-overlord-damage-base_range-20261209",
+          "runes1-7.2-ice-overlord-effect-rule-20261209",
+          "runes2-7.1-rune-ice-overlord-damage-base_range-20261209"
+        ],
+        "publisher_fields": [
+          "damage.base_range",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "7.1",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "runes1-7.1-ice-overlord-effect-rule-20261209",
+          "runes1-7.2-ice-overlord-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:lethal-tempo",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Lethal Tempo"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "7.3-lethal-duration",
+          "7.3-lethal-melee-as",
+          "7.3-lethal-melee-dmg",
+          "7.3-lethal-melee-scaling",
+          "7.3-lethal-ranged-as",
+          "7.3-lethal-ranged-dmg",
+          "7.3-lethal-ranged-scaling",
+          "7.3-lethal-stacks",
+          "core-c2c3-7.3-lethal-tempo-rule-20261209",
+          "wide5-3.2-rune-lethal-tempo-effect-max_stacks-20261209",
+          "wide5-3.2-rune-lethal-tempo-effect-rule-20261209",
+          "wide5-3.2-rune-lethal-tempo-effect-stack_duration-20261209"
+        ],
+        "publisher_fields": [
+          "damage.bonus_as_scaling_melee",
+          "damage.bonus_as_scaling_ranged",
+          "damage.melee_range",
+          "damage.ranged_range",
+          "effect.attack_speed_per_stack_melee",
+          "effect.attack_speed_per_stack_ranged",
+          "effect.max_stacks",
+          "effect.rule",
+          "effect.stack_duration"
+        ],
+        "publisher_patches": [
+          "3.2",
+          "7.3"
+        ],
+        "effect_rule_ids": [
+          "core-c2c3-7.3-lethal-tempo-rule-20261209",
+          "wide5-3.2-rune-lethal-tempo-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "legacy-partial"
+      },
+      {
+        "entity_id": "rune:phase-rush",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Phase Rush"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-3.5-phase-rush-cooldown-20261209",
+          "runes1-3.5-phase-rush-effect-rule-20261209",
+          "runes1-7.2-phase-rush-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "cooldown",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "3.5",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "runes1-3.5-phase-rush-effect-rule-20261209",
+          "runes1-7.2-phase-rush-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:cheap-shot",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Cheap Shot"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "7.3b-cheap-shot-cd",
+          "breadth-4.3-rune-cheap-shot-cooldown-20261209",
+          "breadth-4.3-rune-cheap-shot-damage-base-range-20261209",
+          "breadth-4.3-rune-cheap-shot-effect-rule-20261209",
+          "runes2-4.3-rune-cheap-shot-availability-status-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "cooldown",
+          "damage.base_range",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "4.3",
+          "7.3b"
+        ],
+        "effect_rule_ids": [
+          "breadth-4.3-rune-cheap-shot-effect-rule-20261209"
+        ],
+        "layout": {
+          "patch": "7.1",
+          "path": "domination",
+          "row": 1,
+          "claim_id": "runes2-7.1-game_rule-rune-path-layout-rule-20261209"
+        },
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "legacy-partial"
+      },
+      {
+        "entity_id": "rune:empowered-attack",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Empowered Attack"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "breadth-4.3-rune-empowered-attack-effect-rule-20261209",
+          "breadth-7.2-rune-empowered-attack-damage-base-range-20261209",
+          "runes2-4.3-rune-empowered-attack-availability-status-20261209",
+          "runes2-5.1-rune-empowered-attack-cooldown-20261209",
+          "runes2-5.1-rune-empowered-attack-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "cooldown",
+          "damage.base_range",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "4.3",
+          "5.1",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "breadth-4.3-rune-empowered-attack-effect-rule-20261209",
+          "runes2-5.1-rune-empowered-attack-effect-rule-20261209"
+        ],
+        "layout": {
+          "patch": "7.1",
+          "path": "domination",
+          "row": 1,
+          "claim_id": "runes2-7.1-game_rule-rune-path-layout-rule-20261209"
+        },
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:sudden-impact",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Sudden Impact"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-6.0-sudden-impact-cooldown-20261209",
+          "runes1-6.0-sudden-impact-effect-rule-20261209",
+          "runes1-7.2-sudden-impact-damage-base_range-20261209",
+          "runes1-7.2-sudden-impact-effect-rule-20261209",
+          "runes2-3.5-rune-sudden-impact-availability-status-20261209",
+          "runes2-3.5-rune-sudden-impact-cooldown-20261209",
+          "runes2-3.5-rune-sudden-impact-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "cooldown",
+          "damage.base_range",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "3.5",
+          "6.0",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "runes1-6.0-sudden-impact-effect-rule-20261209",
+          "runes1-7.2-sudden-impact-effect-rule-20261209",
+          "runes2-3.5-rune-sudden-impact-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:chain-assault",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Chain Assault"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-6.3a-chain-assault-cooldown-20261209",
+          "runes1-6.3a-chain-assault-damage-ap_ratio-20261209",
+          "runes1-6.3a-chain-assault-damage-base_range-20261209",
+          "runes1-6.3a-chain-assault-damage-bonus_ad_ratio-20261209",
+          "runes1-6.3a-chain-assault-effect-rule-20261209",
+          "runes1-7.2-chain-assault-damage-ap_ratio-20261209",
+          "runes1-7.2-chain-assault-damage-base_range-20261209",
+          "runes1-7.2-chain-assault-damage-bonus_ad_ratio-20261209",
+          "runes1-7.2-chain-assault-effect-rule-20261209",
+          "runes2-6.3a-rune-chain-assault-availability-status-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "cooldown",
+          "damage.ap_ratio",
+          "damage.base_range",
+          "damage.bonus_ad_ratio",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "6.3a",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "runes1-6.3a-chain-assault-effect-rule-20261209",
+          "runes1-7.2-chain-assault-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:hubris",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Hubris"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-7.1-hubris-effect-rule-20261209",
+          "runes2-7.1-rune-hubris-availability-status-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "7.1"
+        ],
+        "effect_rule_ids": [
+          "runes1-7.1-hubris-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:tyrant",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Tyrant"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-6.3a-tyrant-cooldown-20261209",
+          "runes1-6.3a-tyrant-damage-ap_ratio-20261209",
+          "runes1-6.3a-tyrant-damage-base_range-20261209",
+          "runes1-6.3a-tyrant-damage-bonus_ad_ratio-20261209",
+          "runes1-6.3a-tyrant-effect-rule-20261209",
+          "runes1-6.3a-tyrant-trigger-health_threshold-20261209",
+          "runes1-7.2-tyrant-damage-ap_ratio-20261209",
+          "runes1-7.2-tyrant-damage-base_range-20261209",
+          "runes1-7.2-tyrant-damage-bonus_ad_ratio-20261209",
+          "runes1-7.2-tyrant-effect-rule-20261209",
+          "runes2-6.3a-rune-tyrant-availability-status-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "cooldown",
+          "damage.ap_ratio",
+          "damage.base_range",
+          "damage.bonus_ad_ratio",
+          "effect.rule",
+          "trigger.health_threshold"
+        ],
+        "publisher_patches": [
+          "6.3a",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "runes1-6.3a-tyrant-effect-rule-20261209",
+          "runes1-7.2-tyrant-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:eyeball-collector",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Eyeball Collector"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-7.1-eyeball-collector-effect-max_stacks-20261209",
+          "runes1-7.1-eyeball-collector-effect-rule-20261209",
+          "runes1-7.2-eyeball-collector-effect-rule-20261209",
+          "runes2-4.3-rune-eyeball-collector-availability-status-20261209",
+          "runes2-4.3-rune-eyeball-collector-effect-max_stacks-20261209",
+          "runes2-4.3-rune-eyeball-collector-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.max_stacks",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "4.3",
+          "7.1",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "runes1-7.1-eyeball-collector-effect-rule-20261209",
+          "runes1-7.2-eyeball-collector-effect-rule-20261209",
+          "runes2-4.3-rune-eyeball-collector-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:relentless-hunter",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Relentless Hunter"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-7.1-relentless-hunter-effect-max_stacks-20261209",
+          "runes1-7.1-relentless-hunter-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "effect.max_stacks",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "7.1"
+        ],
+        "effect_rule_ids": [
+          "runes1-7.1-relentless-hunter-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:zombie-ward",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Zombie Ward"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-7.1-zombie-ward-effect-max_stacks-20261209",
+          "runes1-7.1-zombie-ward-effect-rule-20261209",
+          "runes1-7.2-zombie-ward-effect-rule-20261209",
+          "runes2-4.3-rune-zombie-ward-availability-status-20261209",
+          "runes2-4.3-rune-zombie-ward-effect-max_stacks-20261209",
+          "runes2-4.3-rune-zombie-ward-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.max_stacks",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "4.3",
+          "7.1",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "runes1-7.1-zombie-ward-effect-rule-20261209",
+          "runes1-7.2-zombie-ward-effect-rule-20261209",
+          "runes2-4.3-rune-zombie-ward-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:battle-zeal",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Battle Zeal"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-7.1-battle-zeal-effect-rule-20261209",
+          "runes1-7.2-battle-zeal-effect-rule-20261209",
+          "runes2-7.1-rune-battle-zeal-availability-status-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "7.1",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "runes1-7.1-battle-zeal-effect-rule-20261209",
+          "runes1-7.2-battle-zeal-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:brutal",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Brutal"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "family-7.2-rune-brutal-damage-ap-ratio-20261209",
+          "family-7.2-rune-brutal-damage-bonus-ad-ratio-20261209",
+          "parameter-7.2-rune-brutal-effect-rule-20261209",
+          "runes2-3.5-rune-brutal-damage-base_range-20261209",
+          "runes2-6.0-rune-brutal-damage-base_range-20261209",
+          "wide5-3.3-rune-brutal-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "damage.ap_ratio",
+          "damage.base_range",
+          "damage.bonus_ad_ratio",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "3.3",
+          "3.5",
+          "6.0",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "parameter-7.2-rune-brutal-effect-rule-20261209",
+          "wide5-3.3-rune-brutal-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "legacy-partial"
+      },
+      {
+        "entity_id": "rune:triumph",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Triumph"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-7.1-triumph-effect-rule-20261209",
+          "runes2-4.3-rune-triumph-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "4.3",
+          "7.1"
+        ],
+        "effect_rule_ids": [
+          "runes1-7.1-triumph-effect-rule-20261209",
+          "runes2-4.3-rune-triumph-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:coup-de-grace",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Coup de Grace"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "breadth-4.3-rune-coup-de-grace-effect-rule-20261209",
+          "breadth-4.3-rune-coup-de-grace-trigger-health-threshold-20261209",
+          "breadth-5.2a-rune-coup-de-grace-effect-rule-20261209",
+          "breadth-5.2a-rune-coup-de-grace-trigger-health-threshold-20261209",
+          "runes2-4.3-rune-coup-de-grace-availability-status-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.rule",
+          "trigger.health_threshold"
+        ],
+        "publisher_patches": [
+          "4.3",
+          "5.2a"
+        ],
+        "effect_rule_ids": [
+          "breadth-4.3-rune-coup-de-grace-effect-rule-20261209",
+          "breadth-5.2a-rune-coup-de-grace-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "legacy-partial"
+      },
+      {
+        "entity_id": "rune:cut-down",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Cut Down"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "breadth-7.2-rune-cut-down-effect-rule-20261209",
+          "breadth2-7.1-rune-cut-down-effect-rule-20261209",
+          "breadth2-7.1-rune-cut-down-trigger-health-threshold-20261209"
+        ],
+        "publisher_fields": [
+          "effect.rule",
+          "trigger.health_threshold"
+        ],
+        "publisher_patches": [
+          "7.1",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "breadth-7.2-rune-cut-down-effect-rule-20261209",
+          "breadth2-7.1-rune-cut-down-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "legacy-partial"
+      },
+      {
+        "entity_id": "rune:last-stand",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Last Stand"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-4.3-last-stand-effect-rule-20261209",
+          "runes1-4.3-last-stand-trigger-health_threshold-20261209",
+          "runes2-4.3-rune-last-stand-availability-status-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.rule",
+          "trigger.health_threshold"
+        ],
+        "publisher_patches": [
+          "4.3"
+        ],
+        "effect_rule_ids": [
+          "runes1-4.3-last-stand-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:legend-alacrity",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Legend: Alacrity"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "accel-7.3-rune-legend-alacrity-effect-rule-20261209",
+          "runes2-4.3-rune-legend-alacrity-availability-status-20261209",
+          "runes2-4.3-rune-legend-alacrity-effect-rule-20261209",
+          "runes2-7.2-rune-legend-alacrity-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "4.3",
+          "7.2",
+          "7.3"
+        ],
+        "effect_rule_ids": [
+          "accel-7.3-rune-legend-alacrity-effect-rule-20261209",
+          "runes2-4.3-rune-legend-alacrity-effect-rule-20261209",
+          "runes2-7.2-rune-legend-alacrity-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "legacy-partial"
+      },
+      {
+        "entity_id": "rune:legend-bloodline",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Legend: Bloodline"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "breadth-4.3-rune-legend-bloodline-effect-rule-20261209",
+          "runes2-4.3-rune-legend-bloodline-availability-status-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "4.3"
+        ],
+        "effect_rule_ids": [
+          "breadth-4.3-rune-legend-bloodline-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "defense-partial"
+      },
+      {
+        "entity_id": "rune:legend-haste",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Legend: Haste"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "7.3-legend-haste-cap",
+          "7.3-legend-haste-per",
+          "accel-7.3-rune-legend-haste-effect-rule-20261209",
+          "runes2-7.3-rune-legend-haste-availability-status-20261209",
+          "runes2-7.3-rune-legend-haste-effect-max_stacks-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.max_stacks",
+          "effect.rule",
+          "stats.ability_haste_cap",
+          "stats.ability_haste_per_stack"
+        ],
+        "publisher_patches": [
+          "7.3"
+        ],
+        "effect_rule_ids": [
+          "accel-7.3-rune-legend-haste-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:courage-of-the-colossus",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Courage of the Colossus"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "breadth-7.2-rune-courage-of-the-colossus-effect-rule-20261209",
+          "runes1-4.3-courage-of-the-colossus-cooldown-20261209",
+          "runes1-4.3-courage-of-the-colossus-effect-rule-20261209",
+          "runes1-4.3-courage-of-the-colossus-shield-base_range-20261209",
+          "runes1-7.2-courage-of-the-colossus-cooldown-20261209",
+          "runes2-4.3-rune-courage-of-the-colossus-availability-status-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "cooldown",
+          "effect.rule",
+          "shield.base_range"
+        ],
+        "publisher_patches": [
+          "4.3",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "breadth-7.2-rune-courage-of-the-colossus-effect-rule-20261209",
+          "runes1-4.3-courage-of-the-colossus-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:demolish",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Demolish"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "7.3-demolish-hits",
+          "7.3-demolish-melee-base",
+          "7.3-demolish-melee-ratio",
+          "7.3-demolish-ranged-base",
+          "7.3-demolish-ranged-ratio",
+          "accel-7.3-rune-demolish-effect-rule-20261209",
+          "breadth-7.1g-rune-demolish-effect-rule-20261209",
+          "wide5-3.2-rune-demolish-cooldown-20261209",
+          "wide5-3.2-rune-demolish-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "cooldown",
+          "damage.melee_base",
+          "damage.melee_max_health_ratio",
+          "damage.ranged_base",
+          "damage.ranged_max_health_ratio",
+          "effect.rule",
+          "effect.trigger_hits"
+        ],
+        "publisher_patches": [
+          "3.2",
+          "7.1g",
+          "7.3"
+        ],
+        "effect_rule_ids": [
+          "accel-7.3-rune-demolish-effect-rule-20261209",
+          "breadth-7.1g-rune-demolish-effect-rule-20261209",
+          "wide5-3.2-rune-demolish-effect-rule-20261209"
+        ],
+        "layout": {
+          "patch": "7.1",
+          "path": "resolve",
+          "row": 1,
+          "claim_id": "runes2-7.1-game_rule-rune-path-layout-rule-20261209"
+        },
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:font-of-life",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Font of Life"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "breadth-7.2-rune-font-of-life-effect-rule-20261209",
+          "breadth2-7.1-rune-font-of-life-cooldown-20261209",
+          "breadth2-7.1-rune-font-of-life-effect-rule-20261209",
+          "runes1-7.2-font-of-life-cooldown-20261209"
+        ],
+        "publisher_fields": [
+          "cooldown",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "7.1",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "breadth-7.2-rune-font-of-life-effect-rule-20261209",
+          "breadth2-7.1-rune-font-of-life-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:unshakeable",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Unshakeable"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-6.3a-unshakeable-effect-max_stacks-20261209",
+          "runes1-6.3a-unshakeable-effect-rule-20261209",
+          "runes1-7.2-unshakeable-effect-rule-20261209",
+          "runes2-6.3a-rune-unshakeable-availability-status-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.max_stacks",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "6.3a",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "runes1-6.3a-unshakeable-effect-rule-20261209",
+          "runes1-7.2-unshakeable-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:bone-plating",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Bone Plating"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "family-7.2-rune-bone-plating-cooldown-20261209",
+          "parameter-2.3-rune-bone-plating-effect-rule-20261209",
+          "runes2-7.2-rune-bone-plating-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "cooldown",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "2.3",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "parameter-2.3-rune-bone-plating-effect-rule-20261209",
+          "runes2-7.2-rune-bone-plating-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "defense-partial"
+      },
+      {
+        "entity_id": "rune:nullifying-orb",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Nullifying Orb"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "breadth-3.2-rune-nullifying-orb-cooldown-20261209",
+          "breadth-3.2-rune-nullifying-orb-effect-rule-20261209",
+          "breadth-3.2-rune-nullifying-orb-shield-ap-ratio-20261209",
+          "breadth-3.2-rune-nullifying-orb-shield-bonus-ad-ratio-20261209",
+          "breadth-3.2-rune-nullifying-orb-trigger-health-threshold-20261209",
+          "breadth-4.3-rune-nullifying-orb-effect-rule-20261209",
+          "breadth-4.3-rune-nullifying-orb-shield-base-range-20261209"
+        ],
+        "publisher_fields": [
+          "cooldown",
+          "effect.rule",
+          "shield.ap_ratio",
+          "shield.base_range",
+          "shield.bonus_ad_ratio",
+          "trigger.health_threshold"
+        ],
+        "publisher_patches": [
+          "3.2",
+          "4.3"
+        ],
+        "effect_rule_ids": [
+          "breadth-3.2-rune-nullifying-orb-effect-rule-20261209",
+          "breadth-4.3-rune-nullifying-orb-effect-rule-20261209"
+        ],
+        "layout": {
+          "patch": "7.1",
+          "path": "resolve",
+          "row": 2,
+          "claim_id": "runes2-7.1-game_rule-rune-path-layout-rule-20261209"
+        },
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "defense-partial"
+      },
+      {
+        "entity_id": "rune:second-wind",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Second Wind"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "parameter-2.3-rune-second-wind-effect-rule-20261209",
+          "parameter-3.0b-rune-second-wind-effect-rule-20261209",
+          "parameter-7.2-rune-second-wind-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "2.3",
+          "3.0b",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "parameter-2.3-rune-second-wind-effect-rule-20261209",
+          "parameter-3.0b-rune-second-wind-effect-rule-20261209",
+          "parameter-7.2-rune-second-wind-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "defense-partial"
+      },
+      {
+        "entity_id": "rune:overgrowth",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Overgrowth"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-4.3-overgrowth-effect-rule-20261209",
+          "runes1-4.3-overgrowth-stack-health_gain-20261209",
+          "runes1-7.2-overgrowth-effect-rule-20261209",
+          "runes2-4.3-rune-overgrowth-availability-status-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.rule",
+          "stack.health_gain"
+        ],
+        "publisher_patches": [
+          "4.3",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "runes1-4.3-overgrowth-effect-rule-20261209",
+          "runes1-7.2-overgrowth-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:perseverance",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Perseverance"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "breadth-7.2-rune-perseverance-effect-rule-20261209",
+          "runes2-4.2-rune-perseverance-availability-status-20261209",
+          "runes2-4.2-rune-perseverance-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "4.2",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "breadth-7.2-rune-perseverance-effect-rule-20261209",
+          "runes2-4.2-rune-perseverance-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "defense-partial"
+      },
+      {
+        "entity_id": "rune:revitalize",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Revitalize"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "breadth-4.3-rune-revitalize-effect-rule-20261209",
+          "breadth-4.3-rune-revitalize-trigger-health-threshold-20261209",
+          "runes2-4.3-rune-revitalize-availability-status-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.rule",
+          "trigger.health_threshold"
+        ],
+        "publisher_patches": [
+          "4.3"
+        ],
+        "effect_rule_ids": [
+          "breadth-4.3-rune-revitalize-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "defense-partial"
+      },
+      {
+        "entity_id": "rune:axiom-arcanist",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Axiom Arcanist"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-6.3a-axiom-arcanist-effect-rule-20261209",
+          "runes2-6.3a-rune-axiom-arcanist-availability-status-20261209",
+          "runes2-6.3c-rune-axiom-arcanist-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "6.3a",
+          "6.3c"
+        ],
+        "effect_rule_ids": [
+          "runes1-6.3a-axiom-arcanist-effect-rule-20261209",
+          "runes2-6.3c-rune-axiom-arcanist-effect-rule-20261209"
+        ],
+        "layout": {
+          "patch": "7.1",
+          "path": "sorcery",
+          "row": 1,
+          "claim_id": "runes2-7.1-game_rule-rune-path-layout-rule-20261209"
+        },
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:botanist",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Botanist"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-7.1-botanist-effect-rule-20261209",
+          "runes1-7.2-botanist-effect-rule-20261209",
+          "runes2-7.1-rune-botanist-availability-status-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "7.1",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "runes1-7.1-botanist-effect-rule-20261209",
+          "runes1-7.2-botanist-effect-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:hextech-flashtraption",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Hextech Flashtraption"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-4.3-hextech-flashtraption-cooldown-20261209",
+          "runes1-4.3-hextech-flashtraption-effect-rule-20261209",
+          "runes1-7.2-hextech-flashtraption-cooldown-20261209",
+          "runes1-7.2-hextech-flashtraption-effect-rule-20261209",
+          "runes2-4.3-rune-hextech-flashtraption-availability-status-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "cooldown",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "4.3",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "runes1-4.3-hextech-flashtraption-effect-rule-20261209",
+          "runes1-7.2-hextech-flashtraption-effect-rule-20261209"
+        ],
+        "layout": {
+          "patch": "7.1",
+          "path": "sorcery",
+          "row": 1,
+          "claim_id": "runes2-7.1-game_rule-rune-path-layout-rule-20261209"
+        },
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:manaflow-band",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Manaflow Band"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [],
+        "publisher_fields": [],
+        "publisher_patches": [],
+        "effect_rule_ids": [],
+        "layout": {
+          "patch": "7.1",
+          "path": "sorcery",
+          "row": 1,
+          "claim_id": "runes2-7.1-game_rule-rune-path-layout-rule-20261209"
+        },
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "publisher_effect_unknown",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:absolute-focus",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Absolute Focus"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "7.3g-absolute-focus-ad",
+          "7.3g-absolute-focus-ap",
+          "7.3g-absolute-focus-hp",
+          "core-c2c3-7.3g-absolute-focus-rule-20261209",
+          "runes2-7.1-rune-absolute-focus-availability-status-20261209",
+          "runes2-7.1-rune-absolute-focus-trigger-health_threshold-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.rule",
+          "stats.ap_range",
+          "stats.bonus_ad_range",
+          "trigger.health_threshold"
+        ],
+        "publisher_patches": [
+          "7.1",
+          "7.3g"
+        ],
+        "effect_rule_ids": [
+          "core-c2c3-7.3g-absolute-focus-rule-20261209"
+        ],
+        "layout": null,
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "legacy-partial"
+      },
+      {
+        "entity_id": "rune:celerity",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Celerity"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-6.3a-celerity-effect-rule-20261209",
+          "runes2-6.3a-rune-celerity-availability-status-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "6.3a"
+        ],
+        "effect_rule_ids": [
+          "runes1-6.3a-celerity-effect-rule-20261209"
+        ],
+        "layout": {
+          "patch": "7.1",
+          "path": "sorcery",
+          "row": 2,
+          "claim_id": "runes2-7.1-game_rule-rune-path-layout-rule-20261209"
+        },
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:transcendence",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Transcendence"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-7.2-transcendence-effect-rule-20261209",
+          "runes2-4.2-rune-transcendence-availability-status-20261209",
+          "runes2-4.2-rune-transcendence-cooldown-20261209",
+          "runes2-4.2-rune-transcendence-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "availability.status",
+          "cooldown",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "4.2",
+          "7.2"
+        ],
+        "effect_rule_ids": [
+          "runes1-7.2-transcendence-effect-rule-20261209",
+          "runes2-4.2-rune-transcendence-effect-rule-20261209"
+        ],
+        "layout": {
+          "patch": "7.1",
+          "path": "sorcery",
+          "row": 2,
+          "claim_id": "runes2-7.1-game_rule-rune-path-layout-rule-20261209"
+        },
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:gathering-storm",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Gathering Storm"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-7.1-gathering-storm-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "7.1"
+        ],
+        "effect_rule_ids": [
+          "runes1-7.1-gathering-storm-effect-rule-20261209"
+        ],
+        "layout": {
+          "patch": "7.1",
+          "path": "sorcery",
+          "row": 3,
+          "claim_id": "runes2-7.1-game_rule-rune-path-layout-rule-20261209"
+        },
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:ixtali-seedjar",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Ixtali Seedjar"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "runes1-7.1-ixtali-seedjar-cooldown-20261209",
+          "runes1-7.1-ixtali-seedjar-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "cooldown",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "7.1"
+        ],
+        "effect_rule_ids": [
+          "runes1-7.1-ixtali-seedjar-effect-rule-20261209"
+        ],
+        "layout": {
+          "patch": "7.1",
+          "path": "sorcery",
+          "row": 3,
+          "claim_id": "runes2-7.1-game_rule-rune-path-layout-rule-20261209"
+        },
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:nimbus-cloak",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Nimbus Cloak"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "wide5-3.2-rune-nimbus-cloak-effect-rule-20261209"
+        ],
+        "publisher_fields": [
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "3.2"
+        ],
+        "effect_rule_ids": [
+          "wide5-3.2-rune-nimbus-cloak-effect-rule-20261209"
+        ],
+        "layout": {
+          "patch": "7.1",
+          "path": "resolve",
+          "row": 3,
+          "claim_id": "runes2-7.1-game_rule-rune-path-layout-rule-20261209"
+        },
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "not-executed"
+      },
+      {
+        "entity_id": "rune:scorch",
+        "source_pointer": {
+          "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+          "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "locator": [
+            "runes",
+            "Scorch"
+          ],
+          "state": "inherited_reference",
+          "value_shape": "string"
+        },
+        "publisher_claim_ids": [
+          "breadth2-3.2-rune-scorch-cooldown-20261209",
+          "breadth2-3.2-rune-scorch-damage-base-range-20261209",
+          "breadth2-3.2-rune-scorch-effect-rule-20261209",
+          "breadth2-3.5-rune-scorch-cooldown-20261209",
+          "breadth2-3.5-rune-scorch-damage-base-range-20261209",
+          "breadth2-6.3d-rune-scorch-damage-base-range-20261209"
+        ],
+        "publisher_fields": [
+          "cooldown",
+          "damage.base_range",
+          "effect.rule"
+        ],
+        "publisher_patches": [
+          "3.2",
+          "3.5",
+          "6.3d"
+        ],
+        "effect_rule_ids": [
+          "breadth2-3.2-rune-scorch-effect-rule-20261209"
+        ],
+        "layout": {
+          "patch": "7.1",
+          "path": "sorcery",
+          "row": 3,
+          "claim_id": "runes2-7.1-game_rule-rune-path-layout-rule-20261209"
+        },
+        "exact_ranked_global_claim_ids": [],
+        "effect_status": "partial_scoped_rule_reference",
+        "review_status": "unadmitted",
+        "outstanding": [
+          "current patch applicability and legal row",
+          "complete trigger and target filters",
+          "formula and units where applicable",
+          "timing, stacking and reset where applicable",
+          "exceptions and cross-consumer acceptance"
+        ],
+        "lab_status": "legacy-partial"
+      }
+    ],
+    "limits": [
+      "R2 reference text remains in private pin; only locators and shapes retained.",
+      "51 pinned non-null publisher effect rules; no exact Ranked admissions.",
+      "No native precommit Python execution available; connector-side derived JSON requires native CI."
     ]
   }
 }
