@@ -121,3 +121,7 @@ Temporal refinement: separate Braum W active defense from previous arrival and R
 ### Four-pilot conditional shadow execution — observed
 
 [Execution receipt](audit/di04/FOUR_PILOT_EXECUTION.json): both candidate iterations completed all three existing CI workflows; final shadow 46 matched cases, 960 truth controls, 8 draft contexts, Strategy 43/43 steps, unchanged 24/18/8 outcomes and HTML. Laboratory 6/6 suites, 111 finalization checks; both downloaded ZIPs verified against GitHub SHA-256 and generic defense outputs exactly equal. No rank alternative admitted: current Strat already includes contextual caveats, and hypothetical live facts are unavailable prematch. DI-04 technical conditional advice slice passed; rank comparison and DI-05 independent/client/owner validation remain open; DI-06 approval remains required. Correct Nimbus runtime interpretation per scope note. No scoring/runtime/pin/gate changes. Evidence receipt is documentation-only after the tested commit.
+
+### Prematch-only decision review slice (DI-04/05 preparation)
+
+[Predeclared policy and observability scope](audit/di05/PREMATCH_REVIEW_SCOPE.md): compare actual legal candidate pairs, record both candidates' reviewed evidence, and flag unstable pair preference via arithmetic sensitivity of existing score groups. 20 contexts, 120 observations. No post-draft facts, new weights, causal inference or rank admission. The previous holdout's relative-gain criterion is not a winner-accuracy metric. Technical CI pending; independent efficacy and client/owner gates remain open.

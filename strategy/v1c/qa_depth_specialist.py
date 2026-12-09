@@ -125,8 +125,12 @@ with sync_playwright() as w:
     di_pilot=run_di_pilot(p)
     ck(di_pilot['matchedCases']==46 and di_pilot['draftContexts']==8,'DI four-pilot conditional shadow')
     print("DI_SHADOW " + json.dumps(di_pilot,ensure_ascii=False,sort_keys=True))
+    from qa_di_pilot import run_prematch
+    prematch_review=run_prematch(p)
+    ck(prematch_review['observations']==120,'DI prematch-only review policy')
+    print("DI_PREMATCH " + json.dumps({k:v for k,v in prematch_review.items() if k!='rows'},sort_keys=True))
     ck(not errors and not requests,'offline no page errors')
     browser.close()
-report={'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'checks':len(checks),'newScopedClaims':len(newclaims),'batchFClaims':39,'batchGClaims':len(newclaims)-65,'remainingNoBaselineOrReview':new_missing,'specialistTemplates':len(post['contextRules']['specialists']),'scope':'Scoped source review and qualitative decision support; no numeric calibration or live combat certification.','pageErrors':errors,'httpRequests':requests}
+report={'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'checks':len(checks),'newScopedClaims':len(newclaims),'batchFClaims':39,'batchGClaims':len(newclaims)-65,'remainingNoBaselineOrReview':new_missing,'specialistTemplates':len(post['contextRules']['specialists']),'scope':'Scoped source review and qualitative decision support; no numeric calibration or live combat certification.','pageErrors':errors,'httpRequests':requests,'prematchReview':prematch_review}
 Path('/tmp/depth-specialist.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(report,ensure_ascii=False))
