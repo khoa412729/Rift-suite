@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "TARGETED_REFERENCE_CANDIDATE_CI_PENDING",
+  "status": "CORE_QA_PASS_CONSUMER_CI_PENDING",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -3731,6 +3731,61 @@
       "All new records are explicit publisher patch announcements; old patch parameters are not silently carried into 7.3g.",
       "The two shared abilities with historical rule references are still semantically and current-patch unresolved; 10 remain without any effect.rule reference. Community source URLs are discovery only; no text or numeric import.",
       "66 local-only formula identities remain: numeric terms and reference groups are not complete executable or current formulas. No downstream change."
-    ]
+    ],
+    "acceptance": {
+      "tested_commit": "e01c8e89a7441c8f3c60dbc21b33525380236612",
+      "tree": "9144ef42d4ce30641b860787ecfc2258c2bfb132",
+      "core_ci": {
+        "run": 48229493964,
+        "job": 148049419396,
+        "tests": 145,
+        "conclusion": "success",
+        "log_readback": true
+      },
+      "ci": [
+        {
+          "name": "Suite laboratory QA",
+          "id": 48229494656,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48229494022,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48229493969,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite core QA",
+          "id": 48229493964,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifact": {
+        "id": 16249851261,
+        "outer_sha256_reported": "765786c6b5e597ea1b90a4e3ee6ead1ff3a8cb625de7e5f90cc0a480e9f7713c",
+        "inner_sha256_from_ci": "4c171c79dbb343546bf2b846daa99bb4739f41ce1ffb91f0b5859f4624923d5f",
+        "records": 635,
+        "files": 23,
+        "ci_integrity": "PASS",
+        "independent_download_verified": false
+      },
+      "rollback": {
+        "baseline": "051eb9a393d96aa56882b1e11c2efabaf2c6bd0f",
+        "reconstructed_tree": "a16241cb28dbec0497fded9ccb2df9fae07f76a2",
+        "baseline_tree": "a16241cb28dbec0497fded9ccb2df9fae07f76a2",
+        "exact": true,
+        "ref_not_moved": true
+      },
+      "protected_paths": "Compared 11 files, only Core and active plan; no R2, consumer, workflow, scoring or release gate changes.",
+      "scope": "Reference-only technical acceptance; all 12 current exact mechanism semantics remain open; no complete formula or canonical admission."
+    }
   }
 }

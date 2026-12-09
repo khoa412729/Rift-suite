@@ -26,6 +26,8 @@ Accelerated technical acceptance: tested 7c1cae3; Core 144/144 tests, all 21 ste
 
 Accelerated targeted continuation candidate: ledger 579→635, 56 new source-backed records and 8 existing scope keys skipped. All 12 shared gaps reviewed; Corki E and Malphite E gained historical effect.rule references, ten still without any rule reference and all exact current semantics open. Item/rune reference queues 41→36, 19→19. All 66 Lab local-only formula demands receive exact-scope reference-pointer projection; 10→19 have some reference, 10 gain new numeric terms, none claimed as full formula. Community links are discovery only, no raw ingestion. Native CI pending; no runtime, protected data or release change.
 
+Targeted continuation technical acceptance: tested e01c8e8; Core QA 145/145 PASS (48229493964); ledger 635 (+56), rollback exact to 051eb9a. Artifact integrity passed in CI (23 files); outer digest observed from GitHub metadata, not independently downloaded. Consumer statuses at readback: Suite laboratory QA in_progress; Suite strategy QA in_progress; Suite Yi Lab QA success. All 12 shared semantics remain open for exact scope; ten lack any rule reference; 36 item and 19 rune rule-reference gaps; 19/66 local-only formula identities have some scope-grouped reference, full formula queue remains 66. No client, runtime, source-pin or release admission.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)
