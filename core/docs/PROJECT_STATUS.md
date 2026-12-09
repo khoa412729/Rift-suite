@@ -1,3 +1,13 @@
+# Bảng điều hành — Core-first (09/12/2026)
+
+**Ưu tiên: Core.** Strategist tạm đủ chức năng chính; đóng băng mở rộng, chỉ sửa lỗi và truy vết nhu cầu. [Roadmap C0–C6](ROADMAP.md), [backlog RC](../management/backlog.json). Checkpoint `69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6`; Strategy, Laboratory, Yi Lab CI 48211279058 / 48211279053 / 48211279087 success. Core cần CI riêng khi thực thi; không suy từ CI consumer.
+
+C0 READY, C1–C4 theo nhóm đủ điều kiện, C5–C6 theo đầu ra. Kế hoạch chưa thực thi C0. 20 RC giữ nguyên: 8 done, 8 in_progress, 3 blocked, 1 open. RC-002/003 chặn sao chép/quyền bên thứ ba, không chặn read-in-place; RC-018 hoãn vì không có client. Không đổi dữ liệu/pin/scoring/quyền/gate. Đo bằng đầu vào quyết định/mô hình có thể trả lời với provenance/phạm vi rõ. 458 bản ghi, 715 slot và 62 slot có công thức là số kiểm kê đã lưu, chưa tái đo.
+
+---
+
+## Lịch sử trạng thái (giữ nguyên)
+
 # Bảng điều hành — Research I (30/11/2026)
 - 458 bản ghi, 252 thay đổi, 242 trường/12 nhóm. Bổ sung 7.3a/b/d, tướng và trang bị. Hwei tách QQ/QW/WW/WE/EE; không áp một thông số cho toàn bộ kỹ năng.
 - Kiểm kê 7.3g vẫn 119 bản ghi, 0 đúng Ranked Global; 3 nhóm mâu thuẫn tham chiếu chưa giải quyết; 0 thực nghiệm. 19 nguồn, chưa nhập R2; 3 blocker giữ nguyên.

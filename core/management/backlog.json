@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-09",
   "priority_definition": {
     "P0": "Chặn dữ liệu an toàn hoặc phát hành",
     "P1": "Cần cho mốc hiện tại hoặc tiếp theo",
@@ -40,7 +40,8 @@
           "check": "Owner permission recorded; both repos private; external rights not waived."
         }
       ],
-      "blocker": "Third-party mixed-source duplication/distribution rights unresolved; owner-side authorization received, internal read-in-place allowed."
+      "blocker": "Third-party mixed-source duplication/distribution rights unresolved; owner-side authorization received, internal read-in-place allowed.",
+      "next_action": "Rights hold stays; authorized internal read-in-place proceeds."
     },
     {
       "id": "RC-003",
@@ -62,7 +63,8 @@
           "check": "Alternative internal read-in-place loader; no original file committed. Raw materialization acceptance not met."
         }
       ],
-      "blocker": "Raw duplicate not necessary for internal usage; separate read-in-place route implemented, raw copy still restricted pending external rights."
+      "blocker": "Raw duplicate not necessary for internal usage; separate read-in-place route implemented, raw copy still restricted pending external rights.",
+      "next_action": "Raw copy stays blocked; use RC-019."
     },
     {
       "id": "RC-004",
@@ -90,7 +92,8 @@
           "check": "Re-read pinned blobs, counted structure and execution statuses; no raw data duplication."
         }
       ],
-      "blocker": "No internal access blocker; comprehensive audit and field provenance mapping still in progress."
+      "blocker": "No internal access blocker; comprehensive audit and field provenance mapping still in progress.",
+      "next_action": "C0: refresh existing inventory and join read-in-place R2 to consumer factual dependencies, applicability denominators and unique gaps."
     },
     {
       "id": "RC-005",
@@ -186,7 +189,8 @@
           "tests_passed": 107,
           "check": "8 publication dates, 246 series, 6 transitions, 3 nonadjacent, 0 mismatches; bundle PASS."
         }
-      ]
+      ],
+      "next_action": "C1–C4: reuse contract/fields/typed validation; extend only necessary identity/component/condition semantics."
     },
     {
       "id": "RC-006",
@@ -210,7 +214,8 @@
           "check": "19 preliminary dispositions; external Wild Rift Core source reviewed, restricted. No scraping."
         }
       ],
-      "blocker": "Source-specific access/rights and field-level upstream assessment not complete."
+      "blocker": "Source-specific access/rights and field-level upstream assessment not complete.",
+      "next_action": "C0/C1: reconcile registry/rights; prioritize permitted reference facts; no bulk acquisition."
     },
     {
       "id": "RC-007",
@@ -282,7 +287,8 @@
           "tests_passed": 96,
           "check": "355 records, 149 changes, 346 scope groups; quality inventory and reference bundle PASS."
         }
-      ]
+      ],
+      "next_action": "C1–C4: scoped factual review and historical changes; distinguish mirrors/conflicts/unknowns."
     },
     {
       "id": "RC-008",
@@ -375,7 +381,8 @@
           "tests_passed": 107,
           "check": "8 publication dates, 246 series, 6 transitions, 3 nonadjacent, 0 mismatches; bundle PASS."
         }
-      ]
+      ],
+      "next_action": "C2–C4: breadth-first all roster and asset/rule families by named consumer needs; no pilot-only work."
     },
     {
       "id": "RC-009",
@@ -457,7 +464,8 @@
           "tests_passed": 107,
           "check": "8 publication dates, 246 series, 6 transitions, 3 nonadjacent, 0 mismatches; bundle PASS."
         }
-      ]
+      ],
+      "next_action": "C1/C5: maintain patch lineage, reproducible reference bundle and provenance."
     },
     {
       "id": "RC-010",
@@ -490,7 +498,8 @@
           "run_id": 46469601706,
           "check": "Both primary and legacy HTML builds byte-identical by SHA-256; 10 projection and 7 gate policy assertions passed; full QA pending; main untouched."
         }
-      ]
+      ],
+      "next_action": "C5/C6: offline reader/adapter parity and rollback; no pin change."
     },
     {
       "id": "RC-011",
@@ -503,7 +512,8 @@
         "RC-008",
         "RC-010"
       ],
-      "evidence": []
+      "evidence": [],
+      "next_action": "C6: internal readiness distinct from release; existing gates and owner approval."
     },
     {
       "id": "RC-012",
@@ -670,7 +680,8 @@
           "check": "Two explicit verification protocols, not executed."
         }
       ],
-      "blocker": "No authorized in-game observations or raw capture available."
+      "blocker": "No authorized in-game observations or raw capture available.",
+      "next_action": "Deferred: no client; retain protocol/conflicts; no invented observations."
     },
     {
       "id": "RC-019",
@@ -719,7 +730,16 @@
           "check": "Byte parity PASS; Lab-only adapter."
         }
       ],
-      "blocker": "Full product gate, source-rights clearance and source ownership transfer remain outstanding."
+      "blocker": "Full product gate, source-rights clearance and source ownership transfer remain outstanding.",
+      "next_action": "C5/C6: reuse projection evidence; authority/activation gated."
     }
-  ]
+  ],
+  "active_development": {
+    "focus": "Core-first",
+    "roadmap": "docs/ROADMAP.md",
+    "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
+    "active_batch": "C0",
+    "client_observations": "deferred_for_internal_development_only",
+    "planning_only": true
+  }
 }

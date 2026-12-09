@@ -1,4 +1,6 @@
-# Rift Suite — Active Development Plan: Prematch-first
+# Rift Suite — Active Development Plan
+
+> **Active priority — Core-first, 2026-12-09.** Owner directs development toward Core; Strategist core feature scope is provisionally complete. Follow [Core roadmap C0–C6](../core/docs/ROADMAP.md) and existing RC backlog. Freeze new Strategist features; preserve candidate and allow bug fixes, demand tracing, compatibility. Labs demand-driven. No client prerequisite for internal development; no rights, scoring, runtime activation, pins, release or main merge. Prior PM/DI sections below are historical sequencing/evidence, not current queue. Baseline `69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6`, three consumer CI workflows passed. Planning only, C0 ready.
 
 **Decision date:** 2026-12-08  
 **Status:** ACTIVE DEVELOPMENT PRIORITY; planning only, no product release or runtime authorization.  

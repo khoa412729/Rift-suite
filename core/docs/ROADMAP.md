@@ -1,3 +1,47 @@
+# Rift Core — Core-first knowledge development
+
+**Decision 2026-12-09: ACTIVE.** Baseline Suite `69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6`. Owner shifts development priority to Core after Strategist's core feature scope is provisionally complete. This is planning, not empirical evidence, canonical ownership transfer or release. Existing M0–M7 and RC task IDs remain; previous roadmap preserved below. Suite is the active repository.
+
+## Objective and boundaries
+
+Build shared, patch-scoped factual knowledge for champions, abilities, equipment, runes, spells, combat interactions, map/objectives/economy and rules. Core owns facts and provenance; Strategist owns tactical decisions and scores; Laboratory and Yi Lab own numerical models and simulation. Freeze Strategist feature expansion; allow bug fixes, demand tracing and compatibility work. Labs are demand-driven. No duplicate database/engine, UI, automatic runtime link, change to scoring, R2 pins, save 91, permissions or release gates. No game client available: defer native observations for internal development; never call reference/model results client verification.
+
+## Starting inventory — recorded, not newly verified
+
+- Core: 458 research records, 252 reported changes, 242 fields/12 domains; 119 records labelled 7.3g, 29 standard-balance Global, zero exact Ranked Global, zero canonical/client-verified values (30 Nov audits). 19 registered sources; reference-only policy, field approvals empty.
+- R2: 143 knowledge champions, 715 nominal slots, 144 stats/ability entries (Rek'Sai mismatch), 175 item and 52 rune keys (not legality). Formula slots 62/715; cooldown present 561, cost 487, range 3, CC 9, duration 18. Presence is not correctness; multi-part abilities and N/A require explicit denominators. Read original pins at laboratory/core, no copy.
+- Strategist demand: 143 × 16 = 2,288 cells, 631 without baseline/scoped review; 587 existing pair relations, 106 participants, 37 without pair relations; 279 claims (262 E3, 17 E1), none E4. These are distinct inventories, not 631 missing Core facts. Tactical judgments are not automatically Core facts. Reuse LC06/DI01, no new ontology or competing graph. All three consumer CI workflows passed at baseline; not Core release acceptance.
+
+## Execution order — existing RC registry
+
+| Batch | RC tasks | Deliverable and acceptance |
+|---|---|---|
+| C0 — Baseline & demand | RC-004, RC-006, reuse RC-019 | Read pins in place; refresh existing inventory tools; map consumer factual dependencies to field/entity/scope/source and present/unknown/conflict/N/A. Prioritized queue with denominators by domain, champion/role and consumer; identify duplicates and upstream mirrors. No repeated foundation audit. |
+| C1 — Identity, scope & patch | RC-005/007/009; preserve RC-012 | Resolve alias/slot/form/component identity and Ranked/ARAM/AAA, Global/CN, historical/target patch distinctions. Reconcile patch lineage and roster/asset availability references; retain disputed values. Extend current schema only for missing semantics with positive/negative checks. |
+| C2 — Roster-wide mechanisms | RC-005/007/008 | First pass every pinned champion and nominal ability slot, then forms/sub-abilities where applicable. Delivery, damage type, targets, scaling, CC, access, immunity, shields/healing, resource, cooldown, timing, proc/reset. Reuse LC06 atoms and existing reviewed factual portions with exact locator; retain tactical text in Strategy. Work by shared mechanism family across five roles, not fixed pilots. Typed records, provenance, conditions/exceptions, unknown/N/A and validation. |
+| C3 — Equipment, runes, spells & combat rules | RC-005/007/008 | Classify all R2 keys against target availability/legality references: aliases, tier, recipe, price, stats, effect conditions, stacking, exclusivity, limits/exceptions. Separate damage/resistance/penetration, shields/heal, attack/proc order, movement/CC, cooldown rules. Preserve BORK/Lethal Tempo conflicts; RC-018 client protocol deferred. |
+| C4 — Numerical/system knowledge | RC-007/008 | Missing coefficients, rank, base/growth stats, range, duration, cost and timing required by consumer formulas. Units, target types, event order, level/rank and validity scope; unknown is not zero. Map/economy/objectives/vision/waves/respawn follow high-impact combat gaps, earlier where demand warrants. Existing Lab/Yi Lab API for bounded analytical consistency, not empirical truth. |
+| C5 — Consistency & reference snapshots | RC-009/010/020 | Reuse readers/build_reference and snapshot contracts. Reconcile aliases, duplicate source families, contradictions, scope and dimensional validity. Deterministic reference-only artifact, exact hashes, unsupported/unknown/conflict disposition, consumer read-only adapter tests, exact rollback. Reuse D2/D3 evidence; no activation or authority transfer. |
+| C6 — Consumer readiness | RC-010/011/020 | Offline compatibility, exact baseline behavior parity, traceable candidate factual deltas, unresolved risks. Return research candidates to Strategist/Labs. Internal readiness distinct from production: rights/field approvals, independent review, native gates and owner authorization remain necessary. |
+
+C0 first. C1–C4 can proceed in independent slices after scope/identity preconditions; do not wait for unrelated gaps. C5 follows usable slices; C6 after reference and compatibility evidence. RC-002/003 remain blocked for raw copy/rights and RC-018 for client; none prevents authorized internal read-in-place work. C0–C6 are execution batches, not a new registry or replacement release gate.
+
+## Useful progress
+
+Each batch must improve a named factual consumer dependency. Measure unique entity×field×scope (slot/component as applicable), with applicable denominator, inherited/documented/inferred/observed/reproduced/disputed/unknown categories, source family and consumer eligibility. Distinguish present, model-ready and admitted. Report roster/five-role breadth, asset/rule families, conflict disposition, and which decision/model input is answerable. Target complete disposition of all in-scope entities, not 100% verified numbers or all pair combinations. Prioritize legality/correctness impact, shared reuse and reduction of unsupported inputs; no invented percentage completion, speculative relations or test-count goals.
+
+Use current knowledge contract, field validation and evidence kind; exact source/locator, date, patch/region/mode, upstream, units/conditions, limitations, permitted use. Mirrors count once. Minimal original reference summaries only; no bulk scrape/copy, inferred permission, or automatic evidence promotion from agreement/simulation/CI. Keep historical patch facts. Reuse reference_reader/research_lookup conflict and exact-scope behavior. Fix source/identity/scope defects before expanding affected data.
+
+## Working protocol
+
+Continue initially on `dev/prematch-decision-intelligence`, preserve prior candidate and draft PR #5; no merge main. Read live HEAD, root/Core AGENTS, roadmap, PROJECT_STATUS and backlog. Execute coherent ready batches without routine confirmation, use Core CI (unittest, baseline, knowledge, evidence, patches, research, quality, reviews, field presence, snapshot, read-in-place, reference bundle); focused additional tests only for new functionality, relevant consumer regression if reference contract changes. Record actual CI/hash/rollback and decision-linked delta; update existing status/backlog, no competing tracker. No background execution promises. Continue independent work when one slice blocked.
+
+**First ready batch: C0, then C1 and C2 highest cross-consumer demand.** Planning only; no claim these executed.
+
+---
+
+## Historical M0–M7 roadmap (preserved)
+
 # Lộ trình Rift Core
 
 Mục tiêu: một kho tri thức Wild Rift đa nguồn, có thể truy xuất bằng chứng, quản lý theo phiên bản và dùng chung cho các ứng dụng độc lập.

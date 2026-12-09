@@ -8,4 +8,4 @@
 
 - `yi-lab/` owns specialized Master Yi simulation and evidence. Resolve its R2 pins locally under `laboratory/core/` in Suite, without network fallback. Keep Yi Lab's own QA, client evidence and model boundaries independent.
 
-- Active development priorities: read [Prematch-first plan](docs/ACTIVE_DEVELOPMENT_PLAN.md) before selecting work. Preserve historical Foundation/Decoupling evidence and existing gates. Strategist is the primary product; Core/Laboratory/Yi Lab work is demand-driven. This routing note does not authorize runtime activation, canonical transfer, or release.
+- Active development priorities: read [Prematch-first plan](docs/ACTIVE_DEVELOPMENT_PLAN.md) before selecting work. Preserve historical Foundation/Decoupling evidence and existing gates. Core is the current development priority (Core-first roadmap in core/docs/ROADMAP.md); Strategist remains the primary product but new feature expansion is frozen. Laboratory/Yi Lab work is demand-driven. This routing note does not authorize runtime activation, canonical transfer, or release.
