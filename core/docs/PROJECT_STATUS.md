@@ -34,6 +34,8 @@ Mechanism family CI repair: run 48230666861 failed one projection assertion on o
 
 Mechanism-family technical acceptance: tested 89263b5; Core 146/146 PASS (48230784169), ledger 740 (+105), rollback exact to a1458fe; 34 rule identities and 118 nominal slots with research references; 30/66 Lab formula identities have some reference, complete formula gap remains 66. Missing-any-rule queues: shared 7, items 25, runes 19. First CI failed one scope tuple ordering assertion, corrected receipt only. Core bundle integrity passed in CI; artifact digest from metadata, not independently downloaded. Consumer statuses at readback: Suite strategy QA in_progress; Suite laboratory QA in_progress; Suite Yi Lab QA success. Tryndamere AS rank discrepancy identified: no direct matching claim ID in interaction_rules.json, indirect usage not established. No scoring/runtime/pin/release changes.
 
+Component demand correction (owner approved): legacy 66-slot damage.formula queue remains historical diagnostic only, not a completeness denominator. Actual local R4–R9 declarations cover 66 slots / 78 components (74 damage, 3 shield, 1 heal), 169 model parameter needs, 43 with discovery pointers and 3 requiring field-mapping review. 209 separately scoped gameplay research questions; no model parameter, effect or slot admitted. Read-only source locator projection, no copied model values or engine. New QA checks source blob and complete slot coverage; native CI pending. Prior HEAD 33ec1b2 all four CI workflows passed at entry. Prioritize component/condition-specific research, not adding generic damage.formula to shield-only slots.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)

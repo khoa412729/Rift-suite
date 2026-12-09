@@ -794,12 +794,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "Accelerated mechanism families C1–C4",
+    "active_batch": "C4 component-level demand correction",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "MECHANISM_FAMILY_CORE_QA_PASS_CONSUMER_CI_PENDING",
+    "status": "COMPONENT_DEMAND_CANDIDATE_CI_PENDING",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Resolve seven shared missing-any-rule identities (all exact-scope semantics open), 25 item/19 rune rule references and 66 complete formula demands; verify Tryndamere consumer discrepancy before correction.",
+    "next": "Use component parameter and mechanism question queues in consumer_demand.component_demand. Resolve candidate component/scope matching, schema gaps and actual model omissions; retain legacy 66 diagnostic, no admission or runtime change.",
     "tested_commit": "89263b5e3a374a02af24f8be352c9c64c7b1f8fc",
     "core_ci": 48230784169
   }

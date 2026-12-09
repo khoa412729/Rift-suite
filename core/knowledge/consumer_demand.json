@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "CORE_QA_PASS_CONSUMER_CI_PENDING",
+  "status": "COMPONENT_DEMAND_CANDIDATE_CI_PENDING",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -5073,5 +5073,4085 @@
       "protected_paths": "Compare final implementation diff: only Core and active plan; no consumer code, R2, scoring, runtime, CI or release gates changed.",
       "scope": "Technical acceptance only; all exact 7.3g shared mechanism semantics still open; no complete formula or client evidence."
     }
+  },
+  "component_demand": {
+    "schema": 1,
+    "baseline": "33ec1b2215edb0cf079229857da7feeb31059672",
+    "source": {
+      "path": "laboratory/dev/engine_part3.js",
+      "blob": "717adbf9a5a6ac23567457e3d8cf860e60445c17",
+      "coverage_path": "laboratory/quality/coverage.json",
+      "coverage_blob": "11880373b6d4b16910618aaac5ea969d84c3f7bf",
+      "read_in_place": true
+    },
+    "legacy_metric": {
+      "field": "damage.formula",
+      "queue_count": 66,
+      "disposition": "historical diagnostic only; not a completeness denominator"
+    },
+    "classification": "component declarations from local model tables R4–R9; separate manually selected gameplay research questions, not runtime certification",
+    "summary": {
+      "local_only_slots": 66,
+      "components": 78,
+      "component_families": {
+        "damage": 74,
+        "shield": 3,
+        "healing": 1
+      },
+      "slots_by_model_family": {
+        "damage": 64,
+        "shield": 3,
+        "healing": 1
+      },
+      "non_damage_only_slots": [
+        "ability:jarvan-iv-w",
+        "ability:morgana-e"
+      ],
+      "mixed_family_slots": [
+        "ability:orianna-e",
+        "ability:senna-q"
+      ],
+      "parameters": 169,
+      "parameters_with_candidate": 43,
+      "schema_mapping_review": 3,
+      "mechanism_questions": 209,
+      "admitted_components": 0,
+      "admitted_slots": 0
+    },
+    "slots": [
+      {
+        "entity_id": "ability:brand-e",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "passive_interaction",
+          "target_selection"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:brand-q",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "crowd_control",
+          "effect_rule",
+          "passive_interaction"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:brand-r",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "bounce",
+          "effect_rule",
+          "passive_interaction"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:brand-w",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "passive_interaction"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:corki-r",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "ammo",
+          "effect_rule",
+          "recharge",
+          "resource",
+          "variant"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:darius-q",
+        "component_count": 2,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "bleed",
+          "effect_rule",
+          "healing",
+          "variant"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:darius-r",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "reset",
+          "stack_scaling"
+        ],
+        "rule_candidate_ids": [
+          "core-c2c3-unknown-darius-r-rule-20261209"
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:darius-w",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "crowd_control",
+          "effect_rule",
+          "empowered_attack"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:diana-e",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "mark",
+          "mobility",
+          "reset"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:diana-q",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "mark"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:diana-w",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "hit_sequence",
+          "shield"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:gragas-e",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "cooldown_refund",
+          "crowd_control",
+          "effect_rule",
+          "mobility"
+        ],
+        "rule_candidate_ids": [
+          "family-5.0-ability-gragas-e-effect-rule-20261209"
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:gragas-q",
+        "component_count": 2,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "charge",
+          "crowd_control",
+          "effect_rule"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:gragas-r",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "crowd_control",
+          "effect_rule"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:gragas-w",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "damage_reduction",
+          "effect_rule",
+          "empowered_attack"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:graves-q",
+        "component_count": 2,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "hit_sequence",
+          "terrain"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:graves-r",
+        "component_count": 2,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "mobility",
+          "variant"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:graves-w",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "crowd_control",
+          "effect_rule",
+          "vision"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jarvan-iv-e",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "buff",
+          "crowd_control",
+          "effect_rule",
+          "mobility"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jarvan-iv-p",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "per_target_cooldown"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jarvan-iv-q",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "crowd_control",
+          "effect_rule",
+          "mobility",
+          "resistance_shred"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jarvan-iv-r",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "mobility",
+          "terrain"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jarvan-iv-w",
+        "component_count": 1,
+        "model_families": [
+          "shield"
+        ],
+        "mechanism_questions": [
+          "crowd_control",
+          "effect_rule",
+          "shield"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jax-e",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "attack_prevention",
+          "crowd_control",
+          "damage_reduction",
+          "effect_rule"
+        ],
+        "rule_candidate_ids": [
+          "family-2.4a-ability-jax-e-effect-rule-20261209",
+          "family-6.1b-ability-jax-e-effect-rule-20261209"
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jax-q",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "mobility",
+          "target_selection"
+        ],
+        "rule_candidate_ids": [
+          "family-6.1b-ability-jax-q-effect-rule-20261209"
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jax-r",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "buff",
+          "damage_reduction",
+          "effect_rule",
+          "passive_interaction"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jax-w",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "empowered_attack"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jhin-q",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "bounce",
+          "effect_rule"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jhin-r",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "crit",
+          "effect_rule",
+          "hit_sequence",
+          "missing_health_scaling"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jhin-w",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "crowd_control",
+          "effect_rule",
+          "mark"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-e",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "crowd_control",
+          "effect_rule"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-q",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "resistance_shred"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-r",
+        "component_count": 2,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "missing_health_scaling",
+          "resource",
+          "variant"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-w",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "duration",
+          "effect_rule",
+          "empowered_attack",
+          "range"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:lucian-p",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "cooldown_refund",
+          "effect_rule",
+          "empowered_attack"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:lucian-q",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "target_selection"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:lucian-w",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "buff",
+          "effect_rule",
+          "mark"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:morgana-e",
+        "component_count": 1,
+        "model_families": [
+          "shield"
+        ],
+        "mechanism_questions": [
+          "cc_immunity",
+          "effect_rule",
+          "shield"
+        ],
+        "rule_candidate_ids": [
+          "family-4.0b-ability-morgana-e-effect-rule-20261209"
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:morgana-q",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "crowd_control",
+          "effect_rule"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:morgana-r",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "crowd_control",
+          "effect_rule",
+          "hit_sequence"
+        ],
+        "rule_candidate_ids": [
+          "publisher-undated-morgana-r-rule-20261209"
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:morgana-w",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "missing_health_scaling",
+          "tick_sequence"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:nasus-q",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "empowered_attack",
+          "reset",
+          "stack_scaling"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:orianna-e",
+        "component_count": 2,
+        "model_families": [
+          "damage",
+          "shield"
+        ],
+        "mechanism_questions": [
+          "buff",
+          "effect_rule",
+          "position",
+          "shield"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:orianna-q",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "position",
+          "target_selection"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:orianna-r",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "crowd_control",
+          "effect_rule",
+          "position"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:orianna-w",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "buff",
+          "crowd_control",
+          "effect_rule",
+          "position"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-e",
+        "component_count": 2,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "damage_reduction",
+          "effect_rule",
+          "hit_sequence"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-q",
+        "component_count": 2,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "charge",
+          "crit",
+          "effect_rule",
+          "variant"
+        ],
+        "rule_candidate_ids": [
+          "family-7.2d-ability-pantheon-q-effect-rule-20261209"
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-r",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "mobility",
+          "variant"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-w",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "crowd_control",
+          "effect_rule",
+          "mobility",
+          "passive_interaction"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:senna-q",
+        "component_count": 2,
+        "model_families": [
+          "damage",
+          "healing"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "healing",
+          "on_hit"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:senna-r",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "shield",
+          "target_selection"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:senna-w",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "crowd_control",
+          "effect_rule"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:tristana-e",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "crit",
+          "duration",
+          "effect_rule",
+          "stack_scaling"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:tristana-r",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "crowd_control",
+          "effect_rule",
+          "stack_scaling"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:tristana-w",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "mobility",
+          "reset",
+          "stack_scaling"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:twitch-e",
+        "component_count": 3,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "stack_scaling",
+          "target_selection"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:veigar-q",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "stack_scaling",
+          "target_selection"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:veigar-r",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "missing_health_scaling"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:veigar-w",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "effect_rule",
+          "stack_scaling",
+          "timing"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:vi-e",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "charges",
+          "effect_rule",
+          "empowered_attack"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:vi-q",
+        "component_count": 2,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "charge",
+          "crowd_control",
+          "effect_rule",
+          "mobility"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:zeri-e",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "charges",
+          "crit",
+          "effect_rule",
+          "empowered_attack",
+          "mobility"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:zeri-q",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "charge",
+          "effect_rule",
+          "variant"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:zeri-r",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "buff",
+          "effect_rule",
+          "hit_sequence"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:zeri-w",
+        "component_count": 1,
+        "model_families": [
+          "damage"
+        ],
+        "mechanism_questions": [
+          "crowd_control",
+          "effect_rule",
+          "terrain",
+          "variant"
+        ],
+        "rule_candidate_ids": [],
+        "admitted": false
+      }
+    ],
+    "components": [
+      {
+        "entity_id": "ability:brand-e",
+        "locator": {
+          "round": 5,
+          "champion": "Brand",
+          "index": 2,
+          "slot": "E"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "family-5.1d-ability-brand-e-damage-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "family-5.1d-ability-brand-e-damage-ap-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:brand-q",
+        "locator": {
+          "round": 5,
+          "champion": "Brand",
+          "index": 0,
+          "slot": "Q"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:brand-r",
+        "locator": {
+          "round": 5,
+          "champion": "Brand",
+          "index": 3,
+          "slot": "R"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:brand-w",
+        "locator": {
+          "round": 5,
+          "champion": "Brand",
+          "index": 1,
+          "slot": "W"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "family-5.1d-ability-brand-w-damage-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "family-5.1d-ability-brand-w-damage-ap-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:corki-r",
+        "locator": {
+          "round": 4,
+          "champion": "Corki",
+          "index": 0,
+          "slot": "R"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "targeted-6.0c-ability-corki-r-damage-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "targeted-6.0c-ability-corki-r-damage-bonus-ad-ratio-20261209",
+              "targeted-7.3-ability-corki-r-damage-bonus-ad-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:darius-q",
+        "locator": {
+          "round": 6,
+          "champion": "Darius",
+          "index": 0,
+          "slot": "Q"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ad",
+            "candidate_fields": [
+              "damage.attack_damage_ratio",
+              "damage.ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:darius-q",
+        "locator": {
+          "round": 6,
+          "champion": "Darius",
+          "index": 1,
+          "slot": "Q"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ad",
+            "candidate_fields": [
+              "damage.attack_damage_ratio",
+              "damage.ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:darius-r",
+        "locator": {
+          "round": 6,
+          "champion": "Darius",
+          "index": 3,
+          "slot": "R"
+        },
+        "kind": "true",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:darius-w",
+        "locator": {
+          "round": 6,
+          "champion": "Darius",
+          "index": 2,
+          "slot": "W"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ad",
+            "candidate_fields": [
+              "damage.attack_damage_ratio",
+              "damage.ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:diana-e",
+        "locator": {
+          "round": 6,
+          "champion": "Diana",
+          "index": 2,
+          "slot": "E"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:diana-q",
+        "locator": {
+          "round": 6,
+          "champion": "Diana",
+          "index": 0,
+          "slot": "Q"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:diana-w",
+        "locator": {
+          "round": 6,
+          "champion": "Diana",
+          "index": 1,
+          "slot": "W"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:gragas-e",
+        "locator": {
+          "round": 5,
+          "champion": "Gragas",
+          "index": 3,
+          "slot": "E"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:gragas-q",
+        "locator": {
+          "round": 5,
+          "champion": "Gragas",
+          "index": 0,
+          "slot": "Q"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:gragas-q",
+        "locator": {
+          "round": 5,
+          "champion": "Gragas",
+          "index": 1,
+          "slot": "Q"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:gragas-r",
+        "locator": {
+          "round": 5,
+          "champion": "Gragas",
+          "index": 4,
+          "slot": "R"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:gragas-w",
+        "locator": {
+          "round": 5,
+          "champion": "Gragas",
+          "index": 2,
+          "slot": "W"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "family-6.3d-ability-gragas-w-damage-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "targetMaxHp",
+            "candidate_fields": [
+              "damage.target_max_health_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:graves-q",
+        "locator": {
+          "round": 9,
+          "champion": "Graves",
+          "index": 0,
+          "slot": "Q"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "family-5.1d-ability-graves-q-damage-initial-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "family-5.1d-ability-graves-q-damage-bonus-ad-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:graves-q",
+        "locator": {
+          "round": 9,
+          "champion": "Graves",
+          "index": 1,
+          "slot": "Q"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "family-5.1d-ability-graves-q-damage-initial-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "family-5.1d-ability-graves-q-damage-bonus-ad-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:graves-r",
+        "locator": {
+          "round": 9,
+          "champion": "Graves",
+          "index": 3,
+          "slot": "R"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "targeted-3.5a-ability-graves-r-damage-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:graves-r",
+        "locator": {
+          "round": 9,
+          "champion": "Graves",
+          "index": 4,
+          "slot": "R"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "targeted-3.5a-ability-graves-r-damage-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:graves-w",
+        "locator": {
+          "round": 9,
+          "champion": "Graves",
+          "index": 2,
+          "slot": "W"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jarvan-iv-e",
+        "locator": {
+          "round": 5,
+          "champion": "Jarvan IV",
+          "index": 3,
+          "slot": "E"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jarvan-iv-p",
+        "locator": {
+          "round": 5,
+          "champion": "Jarvan IV",
+          "index": 0,
+          "slot": "P"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "targetCurrentHp",
+            "candidate_fields": [],
+            "candidate_claim_ids": [],
+            "state": "schema_mapping_review"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jarvan-iv-q",
+        "locator": {
+          "round": 5,
+          "champion": "Jarvan IV",
+          "index": 1,
+          "slot": "Q"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jarvan-iv-r",
+        "locator": {
+          "round": 5,
+          "champion": "Jarvan IV",
+          "index": 4,
+          "slot": "R"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jarvan-iv-w",
+        "locator": {
+          "round": 5,
+          "champion": "Jarvan IV",
+          "index": 2,
+          "slot": "W"
+        },
+        "kind": "shield",
+        "family": "shield",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "shield.base_by_rank",
+              "shield.initial_base_by_rank",
+              "shield.maximum_base_by_rank",
+              "shield.base_range"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "maxHp",
+            "candidate_fields": [
+              "shield.max_health_ratio"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jax-e",
+        "locator": {
+          "round": 5,
+          "champion": "Jax",
+          "index": 2,
+          "slot": "E"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "targeted-5.1c-ability-jax-e-damage-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "targeted-5.1c-ability-jax-e-damage-ap-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "targetMaxHp",
+            "candidate_fields": [
+              "damage.target_max_health_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "family-5.1c-ability-jax-e-damage-target-max-health-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jax-q",
+        "locator": {
+          "round": 5,
+          "champion": "Jax",
+          "index": 0,
+          "slot": "Q"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "targeted-5.1c-ability-jax-q-damage-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "targeted-5.1c-ability-jax-q-damage-bonus-ad-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jax-r",
+        "locator": {
+          "round": 5,
+          "champion": "Jax",
+          "index": 3,
+          "slot": "R"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "targeted-5.1c-ability-jax-r-damage-active-base-by-rank-20261209",
+              "targeted-5.1c-ability-jax-r-damage-passive-base-by-rank-20261209",
+              "targeted-7.1b-ability-jax-r-damage-active-base-by-rank-20261209",
+              "targeted-7.1b-ability-jax-r-damage-passive-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jax-w",
+        "locator": {
+          "round": 5,
+          "champion": "Jax",
+          "index": 1,
+          "slot": "W"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jhin-q",
+        "locator": {
+          "round": 9,
+          "champion": "Jhin",
+          "index": 0,
+          "slot": "Q"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ad",
+            "candidate_fields": [
+              "damage.attack_damage_ratio",
+              "damage.ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jhin-r",
+        "locator": {
+          "round": 9,
+          "champion": "Jhin",
+          "index": 2,
+          "slot": "R"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ad",
+            "candidate_fields": [
+              "damage.attack_damage_ratio",
+              "damage.ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jhin-w",
+        "locator": {
+          "round": 9,
+          "champion": "Jhin",
+          "index": 1,
+          "slot": "W"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ad",
+            "candidate_fields": [
+              "damage.attack_damage_ratio",
+              "damage.ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-e",
+        "locator": {
+          "round": 8,
+          "champion": "Kog'Maw",
+          "index": 2,
+          "slot": "E"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-q",
+        "locator": {
+          "round": 8,
+          "champion": "Kog'Maw",
+          "index": 0,
+          "slot": "Q"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-r",
+        "locator": {
+          "round": 8,
+          "champion": "Kog'Maw",
+          "index": 3,
+          "slot": "R"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-r",
+        "locator": {
+          "round": 8,
+          "champion": "Kog'Maw",
+          "index": 4,
+          "slot": "R"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-w",
+        "locator": {
+          "round": 8,
+          "champion": "Kog'Maw",
+          "index": 1,
+          "slot": "W"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "targetMaxHp",
+            "candidate_fields": [
+              "damage.target_max_health_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "family-7.1f-ability-kog-maw-w-damage-target-max-health-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:lucian-p",
+        "locator": {
+          "round": 8,
+          "champion": "Lucian",
+          "index": 2,
+          "slot": "P"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ad",
+            "candidate_fields": [
+              "damage.attack_damage_ratio",
+              "damage.ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:lucian-q",
+        "locator": {
+          "round": 8,
+          "champion": "Lucian",
+          "index": 0,
+          "slot": "Q"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "core-c4-73-lucian-q-damage-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "7.3f-lucian-q-bonus-ad",
+              "core-c4-73-lucian-q-damage-bonus-ad-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:lucian-w",
+        "locator": {
+          "round": 8,
+          "champion": "Lucian",
+          "index": 1,
+          "slot": "W"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:morgana-e",
+        "locator": {
+          "round": 5,
+          "champion": "Morgana",
+          "index": 2,
+          "slot": "E"
+        },
+        "kind": "shield",
+        "family": "shield",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "shield.base_by_rank",
+              "shield.initial_base_by_rank",
+              "shield.maximum_base_by_rank",
+              "shield.base_range"
+            ],
+            "candidate_claim_ids": [
+              "family-4.0b-ability-morgana-e-shield-base-by-rank-20261209",
+              "targeted-3.2b-ability-morgana-e-shield-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "shield.initial_ap_ratio",
+              "shield.maximum_ap_ratio"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:morgana-q",
+        "locator": {
+          "round": 5,
+          "champion": "Morgana",
+          "index": 0,
+          "slot": "Q"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:morgana-r",
+        "locator": {
+          "round": 5,
+          "champion": "Morgana",
+          "index": 3,
+          "slot": "R"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:morgana-w",
+        "locator": {
+          "round": 5,
+          "champion": "Morgana",
+          "index": 1,
+          "slot": "W"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:nasus-q",
+        "locator": {
+          "round": 8,
+          "champion": "Nasus",
+          "index": 0,
+          "slot": "Q"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:orianna-e",
+        "locator": {
+          "round": 5,
+          "champion": "Orianna",
+          "index": 2,
+          "slot": "E"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:orianna-e",
+        "locator": {
+          "round": 5,
+          "champion": "Orianna",
+          "index": 3,
+          "slot": "E"
+        },
+        "kind": "shield",
+        "family": "shield",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "shield.base_by_rank",
+              "shield.initial_base_by_rank",
+              "shield.maximum_base_by_rank",
+              "shield.base_range"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "shield.initial_ap_ratio",
+              "shield.maximum_ap_ratio"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:orianna-q",
+        "locator": {
+          "round": 5,
+          "champion": "Orianna",
+          "index": 0,
+          "slot": "Q"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "family-5.3c-ability-orianna-q-damage-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:orianna-r",
+        "locator": {
+          "round": 5,
+          "champion": "Orianna",
+          "index": 4,
+          "slot": "R"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "family-5.3c-ability-orianna-r-damage-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "family-5.3c-ability-orianna-r-damage-ap-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:orianna-w",
+        "locator": {
+          "round": 5,
+          "champion": "Orianna",
+          "index": 1,
+          "slot": "W"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-e",
+        "locator": {
+          "round": 5,
+          "champion": "Pantheon",
+          "index": 3,
+          "slot": "E"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ad",
+            "candidate_fields": [
+              "damage.attack_damage_ratio",
+              "damage.ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-e",
+        "locator": {
+          "round": 5,
+          "champion": "Pantheon",
+          "index": 4,
+          "slot": "E"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ad",
+            "candidate_fields": [
+              "damage.attack_damage_ratio",
+              "damage.ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-q",
+        "locator": {
+          "round": 5,
+          "champion": "Pantheon",
+          "index": 0,
+          "slot": "Q"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ad",
+            "candidate_fields": [
+              "damage.attack_damage_ratio",
+              "damage.ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-q",
+        "locator": {
+          "round": 5,
+          "champion": "Pantheon",
+          "index": 1,
+          "slot": "Q"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ad",
+            "candidate_fields": [
+              "damage.attack_damage_ratio",
+              "damage.ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-r",
+        "locator": {
+          "round": 5,
+          "champion": "Pantheon",
+          "index": 5,
+          "slot": "R"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-w",
+        "locator": {
+          "round": 5,
+          "champion": "Pantheon",
+          "index": 2,
+          "slot": "W"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:senna-q",
+        "locator": {
+          "round": 9,
+          "champion": "Senna",
+          "index": 0,
+          "slot": "Q"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "7.3b-senna-q-base",
+              "core-c4-73-senna-q-damage-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ad",
+            "candidate_fields": [
+              "damage.attack_damage_ratio",
+              "damage.ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:senna-q",
+        "locator": {
+          "round": 9,
+          "champion": "Senna",
+          "index": 1,
+          "slot": "Q"
+        },
+        "kind": "heal",
+        "family": "healing",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [],
+            "candidate_claim_ids": [],
+            "state": "schema_mapping_review"
+          },
+          {
+            "parameter": "ad",
+            "candidate_fields": [
+              "healing.attack_damage_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [],
+            "candidate_claim_ids": [],
+            "state": "schema_mapping_review"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:senna-r",
+        "locator": {
+          "round": 9,
+          "champion": "Senna",
+          "index": 3,
+          "slot": "R"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "core-c4-73-senna-r-damage-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "core-c4-73-senna-r-damage-ap-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "core-c4-73-senna-r-damage-bonus-ad-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:senna-w",
+        "locator": {
+          "round": 9,
+          "champion": "Senna",
+          "index": 2,
+          "slot": "W"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ad",
+            "candidate_fields": [
+              "damage.attack_damage_ratio",
+              "damage.ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:tristana-e",
+        "locator": {
+          "round": 6,
+          "champion": "Tristana",
+          "index": 1,
+          "slot": "E"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "accel-7.3-ability-tristana-e-damage-active-base-by-rank-20261209",
+              "accel-7.3-ability-tristana-e-damage-passive-base-by-rank-20261209",
+              "accel-7.3a-ability-tristana-e-damage-active-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "accel-7.3a-ability-tristana-e-damage-bonus-ad-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:tristana-r",
+        "locator": {
+          "round": 6,
+          "champion": "Tristana",
+          "index": 2,
+          "slot": "R"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "core-c4-73-tristana-r-damage-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "core-c4-73-tristana-r-damage-ap-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "core-c4-73-tristana-r-damage-bonus-ad-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:tristana-w",
+        "locator": {
+          "round": 6,
+          "champion": "Tristana",
+          "index": 0,
+          "slot": "W"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "core-c4-73-tristana-w-damage-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "core-c4-73-tristana-w-damage-ap-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "core-c4-73-tristana-w-damage-bonus-ad-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:twitch-e",
+        "locator": {
+          "round": 7,
+          "champion": "Twitch",
+          "index": 0,
+          "slot": "E"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "targeted-7.3-ability-twitch-e-damage-initial-base-by-rank-20261209",
+              "targeted-7.3-ability-twitch-e-damage-secondary-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:twitch-e",
+        "locator": {
+          "round": 7,
+          "champion": "Twitch",
+          "index": 1,
+          "slot": "E"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "targeted-7.3-ability-twitch-e-damage-initial-base-by-rank-20261209",
+              "targeted-7.3-ability-twitch-e-damage-secondary-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "targeted-7.3-ability-twitch-e-damage-ap-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:twitch-e",
+        "locator": {
+          "round": 7,
+          "champion": "Twitch",
+          "index": 2,
+          "slot": "E"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [
+              "targeted-7.3-ability-twitch-e-damage-initial-base-by-rank-20261209",
+              "targeted-7.3-ability-twitch-e-damage-secondary-base-by-rank-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [
+              "targeted-7.3-ability-twitch-e-damage-bonus-ad-ratio-20261209"
+            ],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:veigar-q",
+        "locator": {
+          "round": 5,
+          "champion": "Veigar",
+          "index": 0,
+          "slot": "Q"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:veigar-r",
+        "locator": {
+          "round": 5,
+          "champion": "Veigar",
+          "index": 2,
+          "slot": "R"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:veigar-w",
+        "locator": {
+          "round": 5,
+          "champion": "Veigar",
+          "index": 1,
+          "slot": "W"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:vi-e",
+        "locator": {
+          "round": 7,
+          "champion": "Vi",
+          "index": 2,
+          "slot": "E"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ad",
+            "candidate_fields": [
+              "damage.attack_damage_ratio",
+              "damage.ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:vi-q",
+        "locator": {
+          "round": 7,
+          "champion": "Vi",
+          "index": 0,
+          "slot": "Q"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:vi-q",
+        "locator": {
+          "round": 7,
+          "champion": "Vi",
+          "index": 1,
+          "slot": "Q"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:zeri-e",
+        "locator": {
+          "round": 9,
+          "champion": "Zeri",
+          "index": 2,
+          "slot": "E"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:zeri-q",
+        "locator": {
+          "round": 9,
+          "champion": "Zeri",
+          "index": 0,
+          "slot": "Q"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:zeri-r",
+        "locator": {
+          "round": 9,
+          "champion": "Zeri",
+          "index": 3,
+          "slot": "R"
+        },
+        "kind": "magic",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "bonusAd",
+            "candidate_fields": [
+              "damage.bonus_ad_ratio",
+              "damage.bonus_ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:zeri-w",
+        "locator": {
+          "round": 9,
+          "champion": "Zeri",
+          "index": 1,
+          "slot": "W"
+        },
+        "kind": "physical",
+        "family": "damage",
+        "parameters": [
+          {
+            "parameter": "base",
+            "candidate_fields": [
+              "damage.base_by_rank",
+              "damage.initial_base_by_rank",
+              "damage.secondary_base_by_rank",
+              "damage.passive_base_by_rank",
+              "damage.active_base_by_rank",
+              "damage.base_range",
+              "damage.formula"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ad",
+            "candidate_fields": [
+              "damage.attack_damage_ratio",
+              "damage.ad_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          },
+          {
+            "parameter": "ap",
+            "candidate_fields": [
+              "damage.ap_ratio",
+              "damage.ap_ratio_by_rank"
+            ],
+            "candidate_claim_ids": [],
+            "state": "unresolved_component_scope"
+          }
+        ],
+        "admitted": false
+      }
+    ],
+    "limitations": [
+      "Component declaration does not prove runtime execution, accuracy or full ability coverage. No model coefficients, third-party descriptions or raw data copied into receipt.",
+      "Candidate field/claim IDs are discovery hints, not component match, numeric match or patch applicability; base ranges and formula shape need review. Multi-hit and variant components not collapsed.",
+      "All components and slots remain unadmitted; exact Ranked scope, rights, model comparison, independent review and client gates unchanged.",
+      "Legacy local-only formula queue retained for historical tests, not used to prioritize research. Shield/healing and gameplay questions are separate dimensions."
+    ]
   }
 }
