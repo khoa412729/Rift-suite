@@ -794,13 +794,13 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "Wide3 publisher mechanism and historical parameter batch",
+    "active_batch": "Wide3 publisher references — native Core acceptance",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "WIDE3_CANDIDATE_QA_PENDING",
+    "status": "WIDE3_CORE_YI_PASS_CONSUMER_PENDING",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Verify all native CI; continue missing component parameters, shared defenses and remaining item passive semantics; no promotion.",
-    "tested_commit": "9122fddd8ed5e467c8f17d77944144a7c3f6e7a3",
-    "core_ci": 48238335867
+    "next": "Target the 56 missing parameter references and 59 Strategist rule gaps; prioritize component and condition identity, six shared defensive/cleanse semantics and exact item passives. No speculative facts.",
+    "tested_commit": "16fab088f3d133033a93669a2221815c6c5b91cb",
+    "core_ci": 48239544976
   }
 }

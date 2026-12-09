@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "WIDE3_CANDIDATE_QA_PENDING",
+  "status": "WIDE3_CORE_YI_PASS_CONSUMER_PENDING",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -13456,7 +13456,18 @@
       "core_result": "success",
       "yi_ci": 48238335991,
       "yi_result": "success",
-      "other_consumer_results": "in progress at start",
+      "other_consumer_results": [
+        {
+          "name": "Suite strategy QA",
+          "run_id": 48238335849,
+          "result": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "run_id": 48238335957,
+          "result": "success"
+        }
+      ],
       "first_failed_run": 48238136169
     }
   },
@@ -13855,6 +13866,55 @@
       "Sheen purchase exclusivity is not passive damage coverage; Recurve Bow/Warden's Mail effect gaps remain.",
       "Verified 7.0 publisher URL uses 70 slug; exact alias only. Prior Orianna W and Kog'Maw Q source attribution open.",
       "Connector-based derived projections; native Python validation required. No canonical, component, scoring, runtime, pin or release change."
-    ]
+    ],
+    "acceptance": {
+      "tested_commit": "16fab088f3d133033a93669a2221815c6c5b91cb",
+      "tree": "c66ad62a33f9e0afc3a86260cdfad6dab4757830",
+      "core_ci": 48239544976,
+      "job_id": 148082928703,
+      "tests_passed": 157,
+      "core_result": "success",
+      "artifact_id": 16253324952,
+      "internal_bundle_sha256": "9a547ad24f84246e26ef3478fb876cf1bf4d3240458eaff4bef022bee52b02db",
+      "uploaded_zip_sha256": "b67fb598dfc218095ef7aa217c2d084304046960333d2460e29ff469dd56d129",
+      "artifact_verification": "CI bundle integrity and upload metadata observed; independent download not performed",
+      "consumer_ci": [
+        {
+          "name": "Suite Yi Lab QA",
+          "run_id": 48239544982,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite core QA",
+          "run_id": 48239544976,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite strategy QA",
+          "run_id": 48239544977,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite laboratory QA",
+          "run_id": 48239544955,
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ],
+      "rollback": {
+        "baseline": "9122fddd8ed5e467c8f17d77944144a7c3f6e7a3",
+        "reconstructed_tree": "4a4a9e280a437af6f6e092d467f40701ddbcbd14",
+        "baseline_tree": "4a4a9e280a437af6f6e092d467f40701ddbcbd14",
+        "exact_match": true,
+        "ref_moved": false
+      },
+      "limitations": [
+        "No native client, independent review, canonical admission or product release. Six shared defense/cleanse semantics unresolved; source page partial rendering prevents correct attribution.",
+        "No protected inputs, scoring, runtime, or release gate changes."
+      ]
+    }
   }
 }
