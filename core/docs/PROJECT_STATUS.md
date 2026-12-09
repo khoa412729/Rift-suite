@@ -139,3 +139,5 @@ Summoner's Rift only equipment scope (owner direction 2026-12-09): prior 4d3e2ff
 
 
 C3 historical scope continuation: 254 additional standard-section claims reviewed across patch 7.2/7.3; 31 exact numeric comparisons and 7 bounded historical formula expressions recorded in consumer_demand. Dispositions {"reviewed_standard_section":454,"excluded_nonpublisher_mirror":2,"pending_historical_section_review":311,"pending_identity_not_in_baseline":2}. No current-patch carry-forward; shop legality, interaction order, and native CI remain unresolved. No R2, scoring, runtime or release changes.
+
+C3 second historical scope batch: 94 further claims matched to publisher standard item sections; eight bounded formula/interaction references, five historical 7.2 standard removals. Dispositions {"reviewed_standard_section":548,"excluded_nonpublisher_mirror":2,"pending_historical_section_review":217,"pending_identity_not_in_baseline":2}. Native CI pending, no exact current shop or runtime admission.

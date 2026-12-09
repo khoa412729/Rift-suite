@@ -98,3 +98,19 @@ class ItemRiftScopeTests(unittest.TestCase):
             self.assertEqual(follow["dispositions"][row["id"]], "reviewed_standard_section")
         self.assertFalse(batch["current_patch_carry_forward"])
         self.assertFalse(batch["runtime_activation_allowed"])
+
+    def test_second_historical_batch_references(self):
+        follow = load("knowledge/consumer_demand.json")["item_rift_scope_followup"]
+        batch = follow["historical_review_batch_2"]
+        by_id = {r["id"]: r for r in load("knowledge/research.json")["records"]}
+        self.assertEqual(len(batch["formula_and_interaction_references"]), 8)
+        self.assertFalse(set(batch["added_claim_ids"]) & set(follow["historical_review_batch"]["added_claim_ids"]))
+        for formula in batch["formula_and_interaction_references"]:
+            self.assertTrue(formula["claim_ids"])
+            for cid in formula["claim_ids"]:
+                self.assertIn(cid, batch["added_claim_ids"])
+                self.assertEqual(follow["dispositions"][cid], "reviewed_standard_section")
+                for key in ("entity_id", "patch", "source_locator"):
+                    self.assertEqual(by_id[cid][key], formula[key])
+        self.assertFalse(batch["current_patch_carry_forward"])
+        self.assertFalse(batch["runtime_activation_allowed"])

@@ -859,7 +859,7 @@
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Resolve 313 remaining claims; current 7.3h shop legality and interactions still unverified. No client prerequisite for internal work.",
+    "next": "Resolve 219 remaining claims; exact 7.3h shop legality and interactions still unverified. No client prerequisite for internal work.",
     "tested_commit": "2271e82eaadd9ebb8dd40025933d4b1c217e5c81",
     "core_ci": 48330673867
   }
