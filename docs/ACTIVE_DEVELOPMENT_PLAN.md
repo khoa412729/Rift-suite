@@ -138,3 +138,7 @@ Temporal refinement: separate Braum W active defense from previous arrival and R
 ### Internal preview — first delivered candidate and next implementation
 
 First preview CI 48207799215 PASS 43/43; 60 offline contexts, rank and picked-decision exact parity, artifact 16239910683. Lab and Yi Lab PASS. [Contextual alternatives](audit/di06/CONTEXTUAL_ALTERNATIVES.md) extends the internal preview to show source-backed Galio/Braum/Kog'Maw alternatives outside the current top five; no score adjustment, no duplicate top-five rows, no risk-only promotion, explicit trade-offs. Native client data deferred for internal development. This replaces the old dependency-blocked interpretation for internal DI work only. Candidate CI pending.
+
+### Roster-wide transfer — end pilot-centric development
+
+[Scope and observed host results](audit/di06/ROSTER_WIDE_TRANSFER.md): the four initial pilots are regression controls, not the development focus. Reuse 587 existing reviewed/compiled pair relations across all 143 legal roster identities; structural graph covers 106 participants, with 72 positive-pair candidate identities across all five roles under conservative direction-aware policy. 37 lack pair relations; prioritize decision-impact gaps rather than assume full knowledge. Fix failed prior CI full-roster fixture pool bonus, test non-pilot alternatives and preserve rank. Internal preview only; canonical CI pending. Continue by decision and capability across roster; no game client required.

@@ -31,23 +31,38 @@ function diPreviewSummary(rows){
  return '<details data-di-preview class="note"><summary>So sánh 2 lựa chọn đầu · thử nghiệm</summary><p>'+H(labels[info.status])+'</p>'+content+'<small>'+H(note)+' Giữ nguyên thứ hạng bên dưới; chưa xác thực client.</small></details>';
 }
 
-/* Context-matched alternatives: existing reviewed rules, legal candidates only.
-   Positive affordance allowlist is NOT a new score or a capability inventory. */
-function diPreviewAlternatives(allRows,allyNames,enemyNames,knownAdc){
- if(!enemyNames.length)return [];
+/* Roster-wide conditional alternatives, from existing reviewed pair index.
+   No new champion-specific activation or ranking weights. */
+function diPreviewContextNotes(n,allyNames,enemyNames,knownAdc){
+ const claims=new Map(RESEARCH1C.claims.map(x=>[x.id,x]));
+ const relations={attack_denial:'B',retaliation:'B',attack_slow:'B',dash_gate:'B',cc_immunity:'B',cleanse_window:'A',magic_shield:'B',projectile_denial:'B',lethal_gate:'B',reset_gate:'B',revive_window:'B',single_spell_block:'B',self_cleanse:'B',peel_displacement:'B',first_immobilization:'B'};
+ const pairs=INTELLIGENCE1C.reviewedPairWindows(n,allyNames,enemyNames);
+ const seen=new Set(),notes=[];
+ for(const row of pairs){
+  const [a,b]=row.claimIds.map(id=>claims.get(id));
+  if(!a||!b||a.level!=='E3'||b.level!=='E3')continue;
+  const own=a.champion===n?'A':b.champion===n?'B':null;if(!own)continue;
+  const key=[row.side,row.relation,...row.claimIds.slice().sort()].join('|');
+  if(seen.has(key))continue;seen.add(key);
+  notes.push({...row,affordance:row.side==='ally'&&row.group==='coordination'||row.side==='enemy'&&relations[row.relation]===own});
+ }
+ // Preserve the already reviewed specialist notes as supplementary scope, not the main engine.
  const positive=new Set(['1c-context-specialist-magic','1c-context-specialist-peel','1c-context-specialist-frontline']);
+ for(const row of specialistWindows1c({n,allyNames,enemyNames}))notes.push({...row,affordance:positive.has(row.id)&&(row.id!=='1c-context-specialist-peel'||knownAdc)});
+ return notes;
+}
+function diPreviewAlternatives(allRows,allyNames,enemyNames,knownAdc){
+ if(!allyNames.length&&!enemyNames.length)return [];
  return allRows.flatMap((x,i)=>{
-  if(i<5)return []; // alternatives hidden by the ordinary five-row limit only
-  const notes=specialistWindows1c({n:x.n,allyNames,enemyNames});
-  const matched=notes.filter(z=>positive.has(z.id)&&(z.id!=='1c-context-specialist-peel'||knownAdc));
-  if(!matched.length)return [];
-  return [{n:x.n,rank:i+1,matched,tradeoffs:notes.filter(z=>!positive.has(z.id))}];
+  if(i<5)return [];
+  const notes=diPreviewContextNotes(x.n,allyNames,enemyNames,knownAdc),matched=notes.filter(z=>z.affordance);
+  return matched.length?[{n:x.n,rank:i+1,matched,tradeoffs:notes.filter(z=>!z.affordance)}]:[];
  });
 }
 function diPreviewAlternativeUI(allRows){
- const a=ns(S.picks,S.side),e=ns(S.picks,opp(S.side));
- const rows=diPreviewAlternatives(allRows,a,e,!!S.picks[S.side+'4']);
+ const a=ns(S.picks,S.side),e=ns(S.picks,opp(S.side)),rows=diPreviewAlternatives(allRows,a,e,!!S.picks[S.side+'4']);
  if(!rows.length)return '';
- const renderNotes=ns=>ns.map(z=>'<p class="caption">'+H(z.text)+' '+z.sourceUrls.map((u,i)=>'<a href="'+H(u)+'" target="_blank" rel="noopener noreferrer">Nguồn '+(i+1)+'</a>').join(' ')+'</p>').join('');
- return '<details class="note" data-di-alternatives><summary>Ngoài top 5 · '+rows.length+' lựa chọn có cơ chế phù hợp</summary><p class="caption">Gợi ý xem xét thêm, không nâng hạng. Chỉ xét tướng hợp lệ và cơ chế có nguồn khớp đội hình; không khẳng định pick tốt hơn.</p>'+rows.map(x=>'<div data-di-alternative="'+H(x.n)+'" class="strat-pick"><span class="caption">'+x.rank+'</span><div><b>'+H(x.n)+'</b>'+renderNotes(x.matched)+renderNotes(x.tradeoffs)+'</div><button data-strat="pick" data-name="'+H(x.n)+'">Chọn</button></div>').join('')+'</details>';
+ const renderNotes=xs=>xs.map(z=>'<p class="caption">'+H(z.text)+' '+z.sourceUrls.map((u,i)=>'<a href="'+H(u)+'" target="_blank" rel="noopener noreferrer">Nguồn '+(i+1)+'</a>').join(' ')+'</p>').join('');
+ const section=(xs,label)=>xs.length?'<details><summary>'+H(label)+' · '+xs.length+'</summary>'+renderNotes(xs)+'</details>':'';
+ return '<details class="note" data-di-alternatives><summary>Ngoài top 5 · '+rows.length+' lựa chọn theo cơ chế</summary><p class="caption">Cân nhắc thêm theo cơ chế đã đối chiếu của cả hai phe, không nâng hạng. Khớp điều kiện không đồng nghĩa pick tốt hơn; thứ tự vẫn theo Strat.</p>'+rows.map(x=>'<div data-di-alternative="'+H(x.n)+'" class="strat-pick"><span class="caption">'+x.rank+'</span><div><b>'+H(x.n)+'</b>'+renderNotes(x.matched.slice(0,1))+section(x.matched.slice(1),'Cơ chế khác')+section(x.tradeoffs,'Điều kiện và rủi ro')+'</div><button data-strat="pick" data-name="'+H(x.n)+'">Chọn</button></div>').join('')+'</details>';
 }
