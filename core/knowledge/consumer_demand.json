@@ -25550,5 +25550,1714 @@
       "https://leagueoflegends.fandom.com/wiki/Rune_%28Wild_Rift%29"
     ],
     "validation": "Append-only scoped claims; existing historical receipts unchanged. Derived reports recomputed with equivalent algorithms; native refresh/QA pending."
+  },
+  "rune_consumer_layout_reconciliation": {
+    "baseline": "ae32f8582e1da104771fb62b2752f3f8fa9e735f",
+    "status": "candidate_native_ci_pending",
+    "source": {
+      "path": "strategy/v1c/src/core_engine.js",
+      "blob": "6ea483014b278bd3f3f883235082e6e1c6d9f3b7",
+      "ref": "ae32f8582e1da104771fb62b2752f3f8fa9e735f",
+      "lines": [
+        23,
+        32
+      ],
+      "symbols": [
+        "RUNE_TREES",
+        "KEYSTONES",
+        "RUNE_INDEX",
+        "validateRunes",
+        "normalizeRunes",
+        "MANALESS"
+      ],
+      "source_class": "existing_internal_consumer_declaration",
+      "declared_patch": "7.3g",
+      "not_independent_game_evidence": true
+    },
+    "pinned_r2": {
+      "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+      "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+      "locator": [
+        "runes"
+      ],
+      "no_raw_copy": true
+    },
+    "publisher_snapshot": "rune_mechanism_layout_batch",
+    "inventory": [
+      {
+        "entity_id": "rune:aery",
+        "declared_path": "keystone",
+        "declared_row": null,
+        "consumer_locator": {
+          "symbol": "KEYSTONES",
+          "name": "Aery"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "keystone",
+            "claim_id": "runes5-7.1-aery-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:arcane-comet",
+        "declared_path": "keystone",
+        "declared_row": null,
+        "consumer_locator": {
+          "symbol": "KEYSTONES",
+          "name": "Arcane Comet"
+        },
+        "publisher_path_comparison": [],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:conqueror",
+        "declared_path": "keystone",
+        "declared_row": null,
+        "consumer_locator": {
+          "symbol": "KEYSTONES",
+          "name": "Conqueror"
+        },
+        "publisher_path_comparison": [],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:dark-harvest",
+        "declared_path": "keystone",
+        "declared_row": null,
+        "consumer_locator": {
+          "symbol": "KEYSTONES",
+          "name": "Dark Harvest"
+        },
+        "publisher_path_comparison": [],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:electrocute",
+        "declared_path": "keystone",
+        "declared_row": null,
+        "consumer_locator": {
+          "symbol": "KEYSTONES",
+          "name": "Electrocute"
+        },
+        "publisher_path_comparison": [],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:empowerment",
+        "declared_path": "keystone",
+        "declared_row": null,
+        "consumer_locator": {
+          "symbol": "KEYSTONES",
+          "name": "Empowerment"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "keystone",
+            "claim_id": "runes5-7.1-empowerment-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:first-strike",
+        "declared_path": "keystone",
+        "declared_row": null,
+        "consumer_locator": {
+          "symbol": "KEYSTONES",
+          "name": "First Strike"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "keystone",
+            "claim_id": "runes5-7.1-first-strike-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:fleet-footwork",
+        "declared_path": "keystone",
+        "declared_row": null,
+        "consumer_locator": {
+          "symbol": "KEYSTONES",
+          "name": "Fleet Footwork"
+        },
+        "publisher_path_comparison": [],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:grasp-of-the-undying",
+        "declared_path": "keystone",
+        "declared_row": null,
+        "consumer_locator": {
+          "symbol": "KEYSTONES",
+          "name": "Grasp of the Undying"
+        },
+        "publisher_path_comparison": [],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:guardian",
+        "declared_path": "keystone",
+        "declared_row": null,
+        "consumer_locator": {
+          "symbol": "KEYSTONES",
+          "name": "Guardian"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "keystone",
+            "claim_id": "runes5-7.1-guardian-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:ice-overlord",
+        "declared_path": "keystone",
+        "declared_row": null,
+        "consumer_locator": {
+          "symbol": "KEYSTONES",
+          "name": "Ice Overlord"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "keystone",
+            "claim_id": "runes5-7.1-ice-overlord-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:lethal-tempo",
+        "declared_path": "keystone",
+        "declared_row": null,
+        "consumer_locator": {
+          "symbol": "KEYSTONES",
+          "name": "Lethal Tempo"
+        },
+        "publisher_path_comparison": [],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:phase-rush",
+        "declared_path": "keystone",
+        "declared_row": null,
+        "consumer_locator": {
+          "symbol": "KEYSTONES",
+          "name": "Phase Rush"
+        },
+        "publisher_path_comparison": [],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:cheap-shot",
+        "declared_path": "domination",
+        "declared_row": 1,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Cheap Shot"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "domination",
+            "claim_id": "runes5-7.1-cheap-shot-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [
+          {
+            "patch": "7.1",
+            "row": 1,
+            "claim_id": "runes5-7.1-cheap-shot-selection-row-20261209",
+            "agrees": true
+          }
+        ],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:empowered-attack",
+        "declared_path": "domination",
+        "declared_row": 1,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Empowered Attack"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "domination",
+            "claim_id": "runes5-7.1-empowered-attack-selection-path-20261209",
+            "agrees": true
+          },
+          {
+            "patch": "7.2",
+            "path": "domination",
+            "claim_id": "runes5-7.2-empowered-attack-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [
+          {
+            "patch": "7.1",
+            "row": 1,
+            "claim_id": "runes5-7.1-empowered-attack-selection-row-20261209",
+            "agrees": true
+          }
+        ],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:sudden-impact",
+        "declared_path": "domination",
+        "declared_row": 1,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Sudden Impact"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.2",
+            "path": "domination",
+            "claim_id": "runes5-7.2-sudden-impact-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:chain-assault",
+        "declared_path": "domination",
+        "declared_row": 2,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Chain Assault"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.2",
+            "path": "domination",
+            "claim_id": "runes5-7.2-chain-assault-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:hubris",
+        "declared_path": "domination",
+        "declared_row": 2,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Hubris"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "domination",
+            "claim_id": "runes5-7.1-hubris-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:tyrant",
+        "declared_path": "domination",
+        "declared_row": 2,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Tyrant"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.2",
+            "path": "domination",
+            "claim_id": "runes5-7.2-tyrant-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:eyeball-collector",
+        "declared_path": "domination",
+        "declared_row": 3,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Eyeball Collector"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "domination",
+            "claim_id": "runes5-7.1-eyeball-collector-selection-path-20261209",
+            "agrees": true
+          },
+          {
+            "patch": "7.2",
+            "path": "domination",
+            "claim_id": "runes5-7.2-eyeball-collector-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:relentless-hunter",
+        "declared_path": "domination",
+        "declared_row": 3,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Relentless Hunter"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "domination",
+            "claim_id": "runes5-7.1-relentless-hunter-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:zombie-ward",
+        "declared_path": "domination",
+        "declared_row": 3,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Zombie Ward"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "domination",
+            "claim_id": "runes5-7.1-zombie-ward-selection-path-20261209",
+            "agrees": true
+          },
+          {
+            "patch": "7.2",
+            "path": "domination",
+            "claim_id": "runes5-7.2-zombie-ward-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:battle-zeal",
+        "declared_path": "precision",
+        "declared_row": 1,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Battle Zeal"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "precision",
+            "claim_id": "runes5-7.1-battle-zeal-selection-path-20261209",
+            "agrees": true
+          },
+          {
+            "patch": "7.2",
+            "path": "precision",
+            "claim_id": "runes5-7.2-battle-zeal-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:brutal",
+        "declared_path": "precision",
+        "declared_row": 1,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Brutal"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "precision",
+            "claim_id": "runes5-7.1-brutal-selection-path-20261209",
+            "agrees": true
+          },
+          {
+            "patch": "7.2",
+            "path": "precision",
+            "claim_id": "runes5-7.2-brutal-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:triumph",
+        "declared_path": "precision",
+        "declared_row": 1,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Triumph"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "precision",
+            "claim_id": "runes5-7.1-triumph-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:coup-de-grace",
+        "declared_path": "precision",
+        "declared_row": 2,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Coup de Grace"
+        },
+        "publisher_path_comparison": [],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:cut-down",
+        "declared_path": "precision",
+        "declared_row": 2,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Cut Down"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "precision",
+            "claim_id": "runes5-7.1-cut-down-selection-path-20261209",
+            "agrees": true
+          },
+          {
+            "patch": "7.2",
+            "path": "precision",
+            "claim_id": "runes5-7.2-cut-down-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:last-stand",
+        "declared_path": "precision",
+        "declared_row": 2,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Last Stand"
+        },
+        "publisher_path_comparison": [],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:legend-alacrity",
+        "declared_path": "precision",
+        "declared_row": 3,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Legend: Alacrity"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.2",
+            "path": "precision",
+            "claim_id": "runes5-7.2-legend-alacrity-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:legend-bloodline",
+        "declared_path": "precision",
+        "declared_row": 3,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Legend: Bloodline"
+        },
+        "publisher_path_comparison": [],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:legend-haste",
+        "declared_path": "precision",
+        "declared_row": 3,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Legend: Haste"
+        },
+        "publisher_path_comparison": [],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:courage-of-the-colossus",
+        "declared_path": "resolve",
+        "declared_row": 1,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Courage of the Colossus"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.2",
+            "path": "resolve",
+            "claim_id": "runes5-7.2-courage-of-the-colossus-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:demolish",
+        "declared_path": "resolve",
+        "declared_row": 1,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Demolish"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "resolve",
+            "claim_id": "runes5-7.1-demolish-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [
+          {
+            "patch": "7.1",
+            "row": 1,
+            "claim_id": "runes5-7.1-demolish-selection-row-20261209",
+            "agrees": true
+          }
+        ],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:font-of-life",
+        "declared_path": "resolve",
+        "declared_row": 1,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Font of Life"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "resolve",
+            "claim_id": "runes5-7.1-font-of-life-selection-path-20261209",
+            "agrees": true
+          },
+          {
+            "patch": "7.2",
+            "path": "resolve",
+            "claim_id": "runes5-7.2-font-of-life-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:unshakeable",
+        "declared_path": "resolve",
+        "declared_row": 1,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Unshakeable"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.2",
+            "path": "resolve",
+            "claim_id": "runes5-7.2-unshakeable-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:bone-plating",
+        "declared_path": "resolve",
+        "declared_row": 2,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Bone Plating"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.2",
+            "path": "resolve",
+            "claim_id": "runes5-7.2-bone-plating-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:nullifying-orb",
+        "declared_path": "resolve",
+        "declared_row": 2,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Nullifying Orb"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "resolve",
+            "claim_id": "runes5-7.1-nullifying-orb-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [
+          {
+            "patch": "7.1",
+            "row": 2,
+            "claim_id": "runes5-7.1-nullifying-orb-selection-row-20261209",
+            "agrees": true
+          }
+        ],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:second-wind",
+        "declared_path": "resolve",
+        "declared_row": 2,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Second Wind"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.2",
+            "path": "resolve",
+            "claim_id": "runes5-7.2-second-wind-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:overgrowth",
+        "declared_path": "resolve",
+        "declared_row": 3,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Overgrowth"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.2",
+            "path": "resolve",
+            "claim_id": "runes5-7.2-overgrowth-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:perseverance",
+        "declared_path": "resolve",
+        "declared_row": 3,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Perseverance"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.2",
+            "path": "resolve",
+            "claim_id": "runes5-7.2-perseverance-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:revitalize",
+        "declared_path": "resolve",
+        "declared_row": 3,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Revitalize"
+        },
+        "publisher_path_comparison": [],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:axiom-arcanist",
+        "declared_path": "sorcery",
+        "declared_row": 1,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Axiom Arcanist"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-axiom-arcanist-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [
+          {
+            "patch": "7.1",
+            "row": 1,
+            "claim_id": "runes5-7.1-axiom-arcanist-selection-row-20261209",
+            "agrees": true
+          }
+        ],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:botanist",
+        "declared_path": "sorcery",
+        "declared_row": 1,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Botanist"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-botanist-selection-path-20261209",
+            "agrees": true
+          },
+          {
+            "patch": "7.2",
+            "path": "sorcery",
+            "claim_id": "runes5-7.2-botanist-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:hextech-flashtraption",
+        "declared_path": "sorcery",
+        "declared_row": 1,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Hextech Flashtraption"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-hextech-flashtraption-selection-path-20261209",
+            "agrees": true
+          },
+          {
+            "patch": "7.2",
+            "path": "sorcery",
+            "claim_id": "runes5-7.2-hextech-flashtraption-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [
+          {
+            "patch": "7.1",
+            "row": 1,
+            "claim_id": "runes5-7.1-hextech-flashtraption-selection-row-20261209",
+            "agrees": true
+          }
+        ],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:manaflow-band",
+        "declared_path": "sorcery",
+        "declared_row": 1,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Manaflow Band"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-manaflow-band-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [
+          {
+            "patch": "7.1",
+            "row": 1,
+            "claim_id": "runes5-7.1-manaflow-band-selection-row-20261209",
+            "agrees": true
+          }
+        ],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:absolute-focus",
+        "declared_path": "sorcery",
+        "declared_row": 2,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Absolute Focus"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-absolute-focus-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:celerity",
+        "declared_path": "sorcery",
+        "declared_row": 2,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Celerity"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-celerity-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [
+          {
+            "patch": "7.1",
+            "row": 2,
+            "claim_id": "runes5-7.1-celerity-selection-row-20261209",
+            "agrees": true
+          }
+        ],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:transcendence",
+        "declared_path": "sorcery",
+        "declared_row": 2,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Transcendence"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-transcendence-selection-path-20261209",
+            "agrees": true
+          },
+          {
+            "patch": "7.2",
+            "path": "sorcery",
+            "claim_id": "runes5-7.2-transcendence-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [
+          {
+            "patch": "7.1",
+            "row": 2,
+            "claim_id": "runes5-7.1-transcendence-selection-row-20261209",
+            "agrees": true
+          }
+        ],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:gathering-storm",
+        "declared_path": "sorcery",
+        "declared_row": 3,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Gathering Storm"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-gathering-storm-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [
+          {
+            "patch": "7.1",
+            "row": 3,
+            "claim_id": "runes5-7.1-gathering-storm-selection-row-20261209",
+            "agrees": true
+          }
+        ],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:ixtali-seedjar",
+        "declared_path": "sorcery",
+        "declared_row": 3,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Ixtali Seedjar"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-ixtali-seedjar-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [
+          {
+            "patch": "7.1",
+            "row": 3,
+            "claim_id": "runes5-7.1-ixtali-seedjar-selection-row-20261209",
+            "agrees": true
+          }
+        ],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:nimbus-cloak",
+        "declared_path": "sorcery",
+        "declared_row": 3,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Nimbus Cloak"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "resolve",
+            "claim_id": "runes5-7.1-nimbus-cloak-selection-path-20261209",
+            "agrees": false
+          }
+        ],
+        "publisher_row_comparison": [
+          {
+            "patch": "7.1",
+            "row": 3,
+            "claim_id": "runes5-7.1-nimbus-cloak-selection-row-20261209",
+            "agrees": true
+          }
+        ],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:scorch",
+        "declared_path": "sorcery",
+        "declared_row": 3,
+        "consumer_locator": {
+          "symbol": "RUNE_TREES",
+          "name": "Scorch"
+        },
+        "publisher_path_comparison": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-scorch-selection-path-20261209",
+            "agrees": true
+          }
+        ],
+        "publisher_row_comparison": [
+          {
+            "patch": "7.1",
+            "row": 3,
+            "claim_id": "runes5-7.1-scorch-selection-row-20261209",
+            "agrees": true
+          }
+        ],
+        "state": "existing_consumer_declaration_not_game_validation",
+        "admitted": false
+      }
+    ],
+    "stats": {
+      "catalog": 52,
+      "consumer_declared": 52,
+      "keystones": 13,
+      "minor_runes": 39,
+      "trees": 4,
+      "publisher_path_identities": 39,
+      "publisher_row_identities": 13,
+      "publisher_path_claim_mismatches": 1,
+      "publisher_row_claim_mismatches": 0,
+      "exact_ranked_admitted": 0
+    },
+    "structural_selection": {
+      "contract": "Existing validator requires one keystone, ordered primary rows 1–3 from one path, one secondary from another path, distinct known minor choices.",
+      "minor_pages": 4008,
+      "pages_with_keystones": 52104,
+      "by_primary_path": {
+        "Domination": {
+          "primary_row_sizes": [
+            3,
+            3,
+            3
+          ],
+          "secondary_choices": 30,
+          "minor_pages": 810,
+          "with_keystones": 10530
+        },
+        "Precision": {
+          "primary_row_sizes": [
+            3,
+            3,
+            3
+          ],
+          "secondary_choices": 30,
+          "minor_pages": 810,
+          "with_keystones": 10530
+        },
+        "Resolve": {
+          "primary_row_sizes": [
+            4,
+            3,
+            3
+          ],
+          "secondary_choices": 29,
+          "minor_pages": 1044,
+          "with_keystones": 13572
+        },
+        "Sorcery": {
+          "primary_row_sizes": [
+            4,
+            3,
+            4
+          ],
+          "secondary_choices": 28,
+          "minor_pages": 1344,
+          "with_keystones": 17472
+        }
+      },
+      "scope": "Structural enumeration of declared code, not actual client legality; no champion-specific resource restriction in validateRunes."
+    },
+    "manaflow_boundary": {
+      "r2_locator": [
+        "runes",
+        "Manaflow Band"
+      ],
+      "strategy_locator": [
+        "FOUNDATION",
+        "runes",
+        "Manaflow Band"
+      ],
+      "source_text_equal": true,
+      "source_has_numeric_token": false,
+      "normalization_policy": "Existing normalizeRunes replaces Manaflow Band with Axiom Arcanist for its curated MANALESS set; validateRunes itself does not test mana availability.",
+      "consumer_policy_not_game_rule": true
+    },
+    "historical_conflicts": {
+      "path": [
+        {
+          "entity_id": "rune:nimbus-cloak",
+          "consumer_path": "sorcery",
+          "publisher_path": "resolve",
+          "patch": "7.1",
+          "claim_id": "runes5-7.1-nimbus-cloak-selection-path-20261209"
+        }
+      ],
+      "row": [],
+      "disposition": "Historical publisher placement differs from existing 7.3g consumer declaration. No exact target contradiction asserted and no automatic carry-forward or correction.",
+      "nimbus_discovery": [
+        {
+          "url": "https://wrstats.app/en/runes/nimbus-cloak",
+          "finding": "Current listing Sorcery row 3 and same page's 7.1 history Resolve row 3; unresolved across scopes."
+        },
+        {
+          "url": "https://wildrifter.com/en/runes",
+          "finding": "Current listing Sorcery row 3; community reference only."
+        },
+        {
+          "url": "https://wrpocket.app/en/runes/nimbus-cloak",
+          "finding": "Current listing and historical move differ; community reference only."
+        }
+      ],
+      "rights": "Discovery-only locators; no third-party raw import or evidence promotion."
+    },
+    "hypothetical_nimbus_relocation": {
+      "scope": "Counterfactual structural sensitivity only: relocate Nimbus Cloak from Sorcery row 3 to Resolve row 3, leave all other declarations unchanged.",
+      "minor_pages": 4008,
+      "pages_with_keystones": 52104,
+      "minor_pages_removed": 372,
+      "minor_pages_added": 372,
+      "pages_removed_with_keystones": 4836,
+      "pages_added_with_keystones": 4836,
+      "example_removed": [
+        "rune:courage-of-the-colossus",
+        "rune:bone-plating",
+        "rune:overgrowth",
+        "rune:nimbus-cloak"
+      ],
+      "example_added": [
+        "rune:courage-of-the-colossus",
+        "rune:bone-plating",
+        "rune:nimbus-cloak",
+        "rune:cheap-shot"
+      ],
+      "not_adopted": true
+    },
+    "inherited_text_audit": {
+      "catalog": 52,
+      "equal_text_count": 52,
+      "r2_with_numeric_token": 4,
+      "strategy_with_numeric_token": 4,
+      "inventory": [
+        {
+          "entity_id": "rune:aery",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:arcane-comet",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:conqueror",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:dark-harvest",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:electrocute",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:empowerment",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:first-strike",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:fleet-footwork",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:grasp-of-the-undying",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:guardian",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:ice-overlord",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:lethal-tempo",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": true,
+          "strategy_has_numeric_token": true
+        },
+        {
+          "entity_id": "rune:phase-rush",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:cheap-shot",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:empowered-attack",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:sudden-impact",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:chain-assault",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:hubris",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:tyrant",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:eyeball-collector",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:relentless-hunter",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:zombie-ward",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:battle-zeal",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": true,
+          "strategy_has_numeric_token": true
+        },
+        {
+          "entity_id": "rune:brutal",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:triumph",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:coup-de-grace",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:cut-down",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:last-stand",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:legend-alacrity",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:legend-bloodline",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:legend-haste",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:courage-of-the-colossus",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:demolish",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": true,
+          "strategy_has_numeric_token": true
+        },
+        {
+          "entity_id": "rune:font-of-life",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:unshakeable",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:bone-plating",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:nullifying-orb",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:second-wind",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:overgrowth",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:perseverance",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:revitalize",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:axiom-arcanist",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:botanist",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:hextech-flashtraption",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:manaflow-band",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:absolute-focus",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": true,
+          "strategy_has_numeric_token": true
+        },
+        {
+          "entity_id": "rune:celerity",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:transcendence",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:gathering-storm",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:ixtali-seedjar",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:nimbus-cloak",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        },
+        {
+          "entity_id": "rune:scorch",
+          "r2_has_text": true,
+          "strategy_has_text": true,
+          "same_text": true,
+          "r2_has_numeric_token": false,
+          "strategy_has_numeric_token": false
+        }
+      ],
+      "limits": "Only presence, equality and digit detection. No original text copied, numeric token is not a typed parameter, equality is not independent corroboration."
+    },
+    "previous_ci": {
+      "tested_commit": "ae32f8582e1da104771fb62b2752f3f8fa9e735f",
+      "core": {
+        "run": 48255022833,
+        "status": "success"
+      },
+      "yi": {
+        "run": 48255022850,
+        "status": "success"
+      },
+      "strategy": {
+        "run": 48255022884,
+        "status": "in_progress"
+      },
+      "lab": {
+        "run": 48255022954,
+        "status": "in_progress"
+      }
+    },
+    "limitations": [
+      "No native game access; all 52 exact Ranked scopes remain open.",
+      "No change to Strategy source, scoring, native runtime, R2 inputs or release gates.",
+      "Phase Rush 3.5 trigger.combat_entry_window claim in preceding batch denotes hit sequence window only; do not use as First Strike-style combat-entry timing. Historical claim retained with explicit field mapping review."
+    ]
   }
 }

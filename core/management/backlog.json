@@ -794,13 +794,13 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "Rune C3 historical mechanism and selection layout",
+    "active_batch": "Rune C3 consumer layout reconciliation and structural sensitivity",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Resolve remaining exact row membership, Manaflow Band effect, proc boundary questions and exact Ranked scope; do not infer legality from catalog.",
-    "tested_commit": "c34ae537e8553b25947bb7ce70e45256495a9ec5",
-    "core_ci": 48254244874
+    "next": "Resolve exact target scope of Nimbus Cloak and Manaflow Band; review 104 effect questions against same-scope evidence, prioritize decision-impact gaps.",
+    "tested_commit": "ae32f8582e1da104771fb62b2752f3f8fa9e735f",
+    "core_ci": 48255022833
   }
 }

@@ -285,3 +285,70 @@ class ConsumerDemandTests(unittest.TestCase):
         self.assertEqual([(x["patch"], x["row"]) for x in mana["row_scopes"]], [("7.1", 1)])
         self.assertFalse(any(r["entity_id"] == "rune:manaflow-band" and r["field"] == "effect.rule" and r["value"] is not None for r in snapshot))
         self.assertEqual(set(batch["noncatalog_references"]), {r["id"] for r in rows if r["domain"] == "rune" and r["entity_id"] not in catalog})
+
+
+    def test_rune_consumer_layout_reconciliation(self):
+        import hashlib
+        import itertools
+        import json
+        import re
+        from tools.consumer_demand import ROOT
+        from tools.r2_local_reader import read_originals
+        from tools.check_research_batch import load
+        rec = self.rec["rune_consumer_layout_reconciliation"]
+        raw = (ROOT.parent / rec["source"]["path"]).read_bytes()
+        self.assertEqual(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\\0" + raw).hexdigest(), rec["source"]["blob"])
+        source = raw.decode("utf-8")
+        literal = re.search(r"^const RUNE_TREES=(.*);$", source, re.M).group(1)
+        trees = json.loads(re.sub(r"([A-Za-z]+):(?=\\[)", r'"\\1":', literal))
+        keys = json.loads(re.search(r"^const KEYSTONES=new Set\\((.*)\\);$", source, re.M).group(1))
+        foundation = json.loads(re.search(r"^const FOUNDATION = (.*);$", source, re.M).group(1))
+        _, pack = read_originals(ROOT.parent / "laboratory", load("baseline/r2_manifest.json"))
+        catalog = {"rune:" + slug(n): n for n in pack["runes"]}
+        slots = {"rune:" + slug(n): ("keystone", None) for n in keys}
+        for tree, rows in trees.items():
+            for i, row in enumerate(rows, 1):
+                for n in row:
+                    eid = "rune:" + slug(n)
+                    self.assertNotIn(eid, slots)
+                    slots[eid] = (tree.lower(), i)
+        self.assertEqual(set(slots), set(catalog))
+        self.assertEqual(len(slots), 52)
+        self.assertEqual(len(keys), 13)
+        inv = rec["inventory"]
+        self.assertEqual({x["entity_id"] for x in inv}, set(slots))
+        self.assertEqual(len(inv), len(slots))
+        for row in inv:
+            self.assertEqual((row["declared_path"], row["declared_row"]), slots[row["entity_id"]])
+            self.assertFalse(row["admitted"])
+            for p in row["publisher_path_comparison"]:
+                self.assertEqual(p["agrees"], p["path"] == row["declared_path"])
+            for p in row["publisher_row_comparison"]:
+                self.assertEqual(p["agrees"], p["row"] == row["declared_row"])
+        mismatch = rec["historical_conflicts"]["path"]
+        self.assertEqual([x["entity_id"] for x in mismatch], ["rune:nimbus-cloak"])
+        self.assertEqual((mismatch[0]["consumer_path"], mismatch[0]["publisher_path"], mismatch[0]["patch"]), ("sorcery", "resolve", "7.1"))
+        def pages(layout):
+            out = set()
+            for tree, rows in layout.items():
+                other = [n for t, rr in layout.items() if t != tree for rr2 in rr for n in rr2]
+                out.update(itertools.product(*rows, other))
+            return out
+        original = pages(trees)
+        self.assertEqual(rec["structural_selection"]["minor_pages"], len(original))
+        self.assertEqual(rec["structural_selection"]["pages_with_keystones"], len(original) * len(keys))
+        self.assertEqual(len(original), 4008)
+        trees["Sorcery"][2].remove("Nimbus Cloak")
+        trees["Resolve"][2].append("Nimbus Cloak")
+        alternative = pages(trees)
+        delta = rec["hypothetical_nimbus_relocation"]
+        self.assertEqual(delta["minor_pages"], len(alternative))
+        self.assertEqual(delta["minor_pages_removed"], len(original - alternative))
+        self.assertEqual(delta["minor_pages_added"], len(alternative - original))
+        self.assertTrue(delta["not_adopted"])
+        for row in rec["inherited_text_audit"]["inventory"]:
+            name = catalog[row["entity_id"]]
+            self.assertEqual(row["same_text"], pack["runes"][name] == foundation["runes"][name])
+            self.assertEqual(row["r2_has_numeric_token"], bool(re.search(r"\\d", pack["runes"][name])))
+            self.assertEqual(row["strategy_has_numeric_token"], bool(re.search(r"\\d", foundation["runes"][name])))
+        self.assertEqual(rec["stats"]["exact_ranked_admitted"], 0)
