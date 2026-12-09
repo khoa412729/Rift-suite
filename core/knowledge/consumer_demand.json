@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "TARGET5_PUBLISHER_FOLLOWUP_QA_PENDING",
+  "status": "TARGET5_CORE_YI_PASS_CONSUMER_PENDING",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -17184,6 +17184,78 @@
         "conclusion": "success"
       },
       "limitations": "Gragas historical coefficient gives discovery candidates for two components, not exact assignment. No inherited evidence promotion, no exact target patch admission."
+    },
+    "acceptance": {
+      "tested_commit": "44e6dd714d72da317a94b1b7dc6b4cbb15cfb8c5",
+      "core_ci": 48245104169,
+      "job_id": 148101513051,
+      "tests_passed": 158,
+      "core_result": "success",
+      "artifact_id": 16255153449,
+      "internal_bundle_sha256": "da00a9d1618a771adace09617b9d5a671ff653876c8e7d11160951fb149f1b66",
+      "uploaded_zip_sha256": "2de0b3c96d9d3cb6d940a9030e667086679a05632730cc878b2ad4472ea20fc9",
+      "artifact_verification": "CI bundle integrity and upload metadata observed; independent download not performed",
+      "consumer_ci": [
+        {
+          "name": "Suite core QA",
+          "run_id": 48245104169,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "run_id": 48245104245,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "run_id": 48245104197,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite strategy QA",
+          "run_id": 48245104180,
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ],
+      "linkage_candidate_ci": [
+        {
+          "name": "Suite strategy QA",
+          "run_id": 48244772212,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "run_id": 48244772390,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite core QA",
+          "run_id": 48244772265,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "run_id": 48244772214,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "rollback": {
+        "baseline": "b9a7553d9de3e8a5dd0470cc62e076a88dade98d",
+        "reconstructed_tree": "f9ef5a8420fc92a89ab1c23a7df00edad52bef83",
+        "baseline_tree": "f9ef5a8420fc92a89ab1c23a7df00edad52bef83",
+        "exact_match": true,
+        "ref_moved": false,
+        "scope": "publisher followup only"
+      },
+      "main": "61f4dca16caa202c73925f9608a6fe8a0a3ca0e1"
     }
   }
 }
