@@ -794,12 +794,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "Component-led publisher reference ingestion",
+    "active_batch": "Accelerated breadth reference ingestion",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "CORE_QA_PASS_CONSUMER_CI_PENDING",
+    "status": "BREADTH_REFERENCE_CANDIDATE_CI_PENDING",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Continue direct source research for 82 parameters without references; resolve component identity and scope for 87 candidate-only needs, six missing-any-rule shared identities (Vladimir W ancillary reference, exact semantics still open), 25 item and 10 rune reference gaps. Do not count magnitude-only rules as complete behavior.",
+    "next": "Verify integrated QA and continue specific parameter and effect trigger gaps; exact 7.3g shared defensive/cleanse semantics open. Review Brand P and Kog'Maw Q/R identity discrepancy.",
     "tested_commit": "36f02779e872b16a2b0569c728b2462888977785",
     "core_ci": 48233942114
   }
