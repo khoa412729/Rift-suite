@@ -224,9 +224,13 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "item_depth_followup 175/175; native CI pending."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "item_rift_scope: 183 section-reviewed claims, 769 pending; native CI pending."
         }
       ],
-      "next_action": "C3: precise passive/active formulas, proc triggers, event order, target/cap, stacking and interaction exceptions; separate exact Ranked scope; no current admission."
+      "next_action": "C3 standard Summoner's Rift only: review remaining main gameplay sections, classify historical/shop availability and variants, close numeric/trigger/interaction gaps; never import AAA/ARAM/Adventure-only items or values; no patch carry-forward."
     },
     {
       "id": "RC-006",
@@ -344,9 +348,13 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "item_depth_followup 175/175; native CI pending."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "item_rift_scope: 183 section-reviewed claims, 769 pending; native CI pending."
         }
       ],
-      "next_action": "C3: precise passive/active formulas, proc triggers, event order, target/cap, stacking and interaction exceptions; separate exact Ranked scope; no current admission."
+      "next_action": "C3 standard Summoner's Rift only: review remaining main gameplay sections, classify historical/shop availability and variants, close numeric/trigger/interaction gaps; never import AAA/ARAM/Adventure-only items or values; no patch carry-forward."
     },
     {
       "id": "RC-008",
@@ -484,9 +492,13 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "item_depth_followup 175/175; native CI pending."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "item_rift_scope: 183 section-reviewed claims, 769 pending; native CI pending."
         }
       ],
-      "next_action": "C3: precise passive/active formulas, proc triggers, event order, target/cap, stacking and interaction exceptions; separate exact Ranked scope; no current admission."
+      "next_action": "C3 standard Summoner's Rift only: review remaining main gameplay sections, classify historical/shop availability and variants, close numeric/trigger/interaction gaps; never import AAA/ARAM/Adventure-only items or values; no patch carry-forward."
     },
     {
       "id": "RC-009",

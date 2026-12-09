@@ -940,6 +940,138 @@
       "effect.structure_damage_amp": [
         "probability",
         "ratio"
+      ],
+      "effect.defy_heal_bonus_ad_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.defy_heal_duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.cauterize_melee_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.cauterize_ranged_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.cauterize_duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.execute_threshold_per_proc": [
+        "probability",
+        "ratio"
+      ],
+      "effect.execute_bonus_gold": [
+        "nonnegative",
+        "gold"
+      ],
+      "effect.attack_range_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.attack_range_cap": [
+        "nonnegative",
+        "distance"
+      ],
+      "effect.grievous_wounds_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.immolate_damage": [
+        "formula",
+        "formula"
+      ],
+      "effect.immolate_minion_multiplier_range": [
+        "range_pair",
+        "ratio"
+      ],
+      "effect.lightshield_heal": [
+        "formula",
+        "formula"
+      ],
+      "effect.spellblade_damage": [
+        "formula",
+        "formula"
+      ],
+      "effect.out_of_combat_delay": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.crit_per_attack_melee": [
+        "probability",
+        "ratio"
+      ],
+      "effect.crit_per_attack_ranged": [
+        "probability",
+        "ratio"
+      ],
+      "effect.crit_stack_cap": [
+        "probability",
+        "ratio"
+      ],
+      "effect.attack_cooldown_reduction": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.crit_cooldown_reduction": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.guaranteed_crit_damage_multiplier": [
+        "probability",
+        "ratio"
+      ],
+      "effect.bonus_true_damage_if_crit_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.harmony_mana_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.diadem_heal_max_mana_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.diadem_combat_window": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.diadem_range": [
+        "nonnegative",
+        "distance"
+      ],
+      "effect.rapids_bonus_ap": [
+        "nonnegative",
+        "ability_power"
+      ],
+      "effect.rapids_bonus_haste": [
+        "nonnegative",
+        "haste"
+      ],
+      "effect.salvation_periodic_heal": [
+        "formula",
+        "formula"
+      ],
+      "effect.salvation_period": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.salvation_range": [
+        "nonnegative",
+        "distance"
+      ],
+      "effect.mana_charge_max_per_window": [
+        "integer",
+        "triggers"
+      ],
+      "effect.energized_magic_damage": [
+        "nonnegative",
+        "damage"
       ]
     },
     "rune": {

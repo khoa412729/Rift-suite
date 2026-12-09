@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "as_of": "2026-12-09",
-  "records": 2862,
+  "records": 2978,
   "by_source": {
-    "riot_global": 2768,
+    "riot_global": 2884,
     "wrstats": 70,
     "wrpocket": 19,
     "wildriftcore_external": 1,
@@ -12,14 +12,14 @@
   },
   "by_mode": {
     "unspecified": 202,
-    "standard_balance": 2625,
+    "standard_balance": 2741,
     "aaa_aram": 25,
     "aram": 1,
     "ranked": 8,
     "legendary_ranked": 1
   },
   "by_region": {
-    "global": 2671,
+    "global": 2787,
     "unspecified": 186,
     "CN": 5
   },

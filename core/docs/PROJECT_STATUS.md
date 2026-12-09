@@ -130,3 +130,6 @@ Equipment breadth C3 candidate (2026-12-09): baseline b62331f66760a5fc3b64ea3920
 
 
 Equipment depth C3 candidate (2026-12-09): 2733→2862 records (+129); publisher coverage 160→175/175; numeric 163, rule 111; remaining 0. Explicit Lord Dominik name alias reconciled against R2 and publisher stats/recipe. Eight historical purchase exclusivity families; scoped formulas and triggers. Prior df25eaa all four CI PASS. Derived reports recomputed, native QA pending; no pins, scoring, runtime or release change.
+
+
+Summoner's Rift only equipment scope (owner direction 2026-12-09): prior 4d3e2ff2bca13b71eabc8e912d08951be81d06b5 all four CI PASS. Added 116 main-gameplay publisher facts (2862→2978); explicit historical Redemption 7.0 periodic versus 7.2 active, Adventure-mode retention excluded; AAA ARAM 7.3g Diadem/Circlet and Warmog changes excluded. Strict read-only section-reviewed projection: 183 claims / 47 pinned identities, 769 prior standard-labeled claims awaiting section review, 33 nonstandard/unspecified excluded. All 175 are inherited historical identities, not a verified shop catalog. Exact patch only; 7.3h announced today, discovery recorded without changing R2 pin. No scoring/runtime/release changes. Native CI pending.

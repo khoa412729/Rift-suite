@@ -1,0 +1,58 @@
+import unittest
+from tools.check_research_batch import load
+from tools.item_rift_scope import select
+from tools.field_types import validate_field
+
+class ItemRiftScopeTests(unittest.TestCase):
+    def setUp(self):
+        self.receipt = load("knowledge/consumer_demand.json")["item_rift_scope"]
+        self.rows = load("knowledge/research.json")["records"][:self.receipt["ledger_after"]]
+
+    def test_review_inventory(self):
+        b = self.receipt
+        self.assertEqual([r["id"] for r in self.rows[b["ledger_before"]:]], b["added_claim_ids"])
+        by_id = {r["id"]: r for r in self.rows}
+        self.assertEqual(len(b["catalog_ids"]), 175)
+        for cid, review in b["reviewed_claims"].items():
+            r = by_id[cid]
+            self.assertEqual((r["domain"], r["mode"], r["source_id"]), ("item", "standard_balance", "riot_global"))
+            self.assertEqual(review["map"], "summoners_rift")
+            for k in ("entity_id", "patch", "field", "source_locator"):
+                self.assertEqual(review[k], r[k])
+            self.assertIn(b["aliases"].get(r["entity_id"], r["entity_id"]), b["catalog_ids"])
+            validate_field(r)
+        self.assertEqual(len(b["reviewed_claims"]), b["stats"]["reviewed_standard_rift_claims"])
+        self.assertEqual(b["stats"]["exact_ranked_admissions"], 0)
+        for r in self.rows[b["ledger_before"]:]:
+            self.assertIn(r["id"], b["reviewed_claims"])
+
+    def test_redemption_patch_and_mode_isolation(self):
+        def get(p, f=None):
+            return select(self.rows, self.receipt, "item:redemption", p, f)
+        old = get("7.0", "effect.salvation_periodic_heal")
+        self.assertEqual(len(old["records"]), 1)
+        self.assertEqual(old["records"][0]["review"]["variant"], "periodic_rift")
+        active = get("7.2", "effect.delay")
+        self.assertEqual(active["records"][0]["record"]["value"], 2.5)
+        self.assertEqual(active["records"][0]["review"]["variant"], "active_rift")
+        self.assertFalse(get("7.2", "effect.salvation_periodic_heal")["records"])
+        self.assertFalse(get("7.3g")["records"])
+        self.assertIsNone(active["canonical_value"])
+        for mode in ("aram", "aaa_aram", "arena", "turbocharged_rift", "ranked", "unspecified"):
+            with self.assertRaises(ValueError):
+                select(self.rows, self.receipt, "item:redemption", "7.2", mode=mode)
+        with self.assertRaises(ValueError):
+            select(self.rows, self.receipt, "item:redemption", "7.2", map_id="howling_abyss")
+
+    def test_same_name_adventure_and_unreviewed_rows_never_leak(self):
+        r = next(r for r in self.rows if r["id"] == "assetdepth-7.2-item-redemption-effect-delay-20261209")
+        for bad in (dict(r, mode="aaa_aram"), dict(r, id="synthetic-unreviewed"), dict(r, patch="7.3g"), dict(r, source_locator="https://example.org")):
+            res = select([bad], self.receipt, "item:redemption", bad["patch"])
+            self.assertFalse(res["records"])
+        for item in ("item:diadem-of-songs", "item:whispering-circlet", "item:warmog-s-armor"):
+            self.assertFalse(select(self.rows, self.receipt, item, "7.3g")["records"])
+
+    def test_identity_alias_without_duplicate_values(self):
+        out = select(self.rows, self.receipt, "item:guinsoo-s-rageblade", "7.3", "effect.on_hit_magic_damage")
+        self.assertEqual([r["record"]["value"] for r in out["records"]], [30])
+        self.assertFalse(out["runtime_activation_allowed"])
