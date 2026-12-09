@@ -31827,6 +31827,288 @@
       "retrieved_at": "2026-12-09",
       "upstream_identity": "riot",
       "limitations": "Cooldown-only rule; grounding and blink exceptions not established. Selected factual reference; no patch carry-forward, exact Ranked scope, complete executable semantics, canonical admission or client verification."
+    },
+    {
+      "id": "target5-1.1-ability-gragas-q-damage-ap-ratio-20261209",
+      "entity_id": "ability:gragas-q",
+      "domain": "ability",
+      "field": "damage.ap_ratio",
+      "value": 0.7,
+      "unit": "ratio",
+      "patch": "1.1",
+      "region": "global",
+      "mode": "standard_balance",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-1-1/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Historical coefficient; charge stage not specified; do not assign to both components as exact semantics. Selected publisher reference; no target Ranked scope, canonical admission or client verification."
+    },
+    {
+      "id": "target5-3.3-ability-ahri-r-effect-rule-20261209",
+      "entity_id": "ability:ahri-r",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "Champion essence consumed during Spirit Rush",
+        "conditions": [
+          "Ultimate active; Essence Theft consumes essence."
+        ],
+        "effect": "Adds a charge and extends recast window; can hold at most three charges."
+      },
+      "unit": "rule",
+      "patch": "3.3",
+      "region": "global",
+      "mode": "standard_balance",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-3/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Historical reset condition; no present duration inferred. Selected publisher reference; no target Ranked scope, canonical admission or client verification."
+    },
+    {
+      "id": "target5-unknown-ability-ashe-r-effect-rule-20261209",
+      "entity_id": "ability:ashe-r",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "Arrow collides with enemy champion",
+        "conditions": [
+          "Steerable missile; travel distance affects stun duration."
+        ],
+        "effect": "Direct hit damages and stuns champion; nearby enemies take damage and slow."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/ashe/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Selected publisher reference; no target Ranked scope, canonical admission or client verification."
+    },
+    {
+      "id": "target5-unknown-ability-aurora-r-effect-rule-20261209",
+      "entity_id": "ability:aurora-r",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "Between Worlds cast",
+        "conditions": [
+          "Enemies hit or inside area."
+        ],
+        "effect": "Shockwave damages and slows; zone slows enemies and permits Aurora to teleport between sides."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/aurora/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Selected publisher reference; no target Ranked scope, canonical admission or client verification."
+    },
+    {
+      "id": "target5-7.1-ability-fiora-p-effect-rule-20261209",
+      "entity_id": "ability:fiora-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "Duelist's Dance true damage",
+        "conditions": [
+          "Target maximum health and caster bonus AD."
+        ],
+        "effect": "True damage equals target maximum health times (0.035 + 0.05 × bonus AD / 100)."
+      },
+      "unit": "rule",
+      "patch": "7.1",
+      "region": "global",
+      "mode": "standard_balance",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-1/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Historical scaling only; no exact current vital trigger or rounding inferred. Selected publisher reference; no target Ranked scope, canonical admission or client verification."
+    },
+    {
+      "id": "target5-unknown-ability-maokai-p-effect-rule-20261209",
+      "entity_id": "ability:maokai-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "Sap Magic attack ready",
+        "conditions": [
+          "Cooldown; casting abilities and being hit by enemy abilities shorten it."
+        ],
+        "effect": "Empowered basic attack deals additional damage and heals Maokai."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/maokai/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Selected publisher reference; no target Ranked scope, canonical admission or client verification."
+    },
+    {
+      "id": "target5-unknown-ability-mordekaiser-r-effect-rule-20261209",
+      "entity_id": "ability:mordekaiser-r",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "Realm of Death target selected",
+        "conditions": [
+          "Kill during isolation retains stolen statistics until target respawns."
+        ],
+        "effect": "Separates caster and victim into another realm and steals part of victim's statistics."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/mordekaiser/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Selected publisher reference; no target Ranked scope, canonical admission or client verification."
+    },
+    {
+      "id": "target5-5.1d-ability-nasus-q-effect-rule-20261209",
+      "entity_id": "ability:nasus-q",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "Siphoning Strike kills a target",
+        "conditions": [
+          "Champion, large minion or large monster grants greater increment."
+        ],
+        "effect": "Historical ordinary kill increases future damage by 5; qualifying larger kill increases by 10."
+      },
+      "unit": "rule",
+      "patch": "5.1d",
+      "region": "global",
+      "mode": "standard_balance",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-5-1d/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Historical increment; no carry-forward. Selected publisher reference; no target Ranked scope, canonical admission or client verification."
+    },
+    {
+      "id": "target5-unknown-ability-sett-w-effect-rule-20261209",
+      "entity_id": "ability:sett-w",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "Haymaker cast",
+        "conditions": [
+          "Consumes accumulated Grit from damage taken."
+        ],
+        "effect": "Creates a shield; center damage is true, side damage physical."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/vi-vn/champions/sett/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Selected publisher reference; no target Ranked scope, canonical admission or client verification."
+    },
+    {
+      "id": "target5-unknown-ability-tristana-w-effect-rule-20261209",
+      "entity_id": "ability:tristana-w",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "Rocket Jump lands or eligible reset occurs",
+        "conditions": [
+          "Takedown or fully stacked Explosive Charge detonation on a champion resets cooldown."
+        ],
+        "effect": "Jump damages and slows enemies around landing; eligible events reset cooldown."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/tristana/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Selected publisher reference; no target Ranked scope, canonical admission or client verification."
+    },
+    {
+      "id": "target5-unknown-ability-varus-w-effect-rule-20261209",
+      "entity_id": "ability:varus-w",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "Basic attack or ability hits a Blighted target",
+        "conditions": [
+          "Attacks apply Blight; other abilities detonate it."
+        ],
+        "effect": "Attacks add magic damage; detonated Blight deals magic damage based on target maximum health; active empowers next Q."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/varus/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Selected publisher reference; no target Ranked scope, canonical admission or client verification."
+    },
+    {
+      "id": "target5-unknown-ability-vayne-w-effect-rule-20261209",
+      "entity_id": "ability:vayne-w",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "Third consecutive eligible hit on same target",
+        "conditions": [
+          "Consecutive attacks or abilities on same target."
+        ],
+        "effect": "Deals target-max-health true damage; active grants attack speed and heals from some Silver Bolts damage."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/vayne/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Selected publisher reference; no target Ranked scope, canonical admission or client verification."
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "as_of": "2026-12-09",
-  "records": 1576,
+  "records": 1588,
   "by_source": {
-    "riot_global": 1482,
+    "riot_global": 1494,
     "wrstats": 70,
     "wrpocket": 19,
     "wildriftcore_external": 1,
@@ -11,21 +11,21 @@
     "wildrifter": 2
   },
   "by_mode": {
-    "unspecified": 182,
-    "standard_balance": 1359,
+    "unspecified": 190,
+    "standard_balance": 1363,
     "aaa_aram": 25,
     "aram": 1,
     "ranked": 8,
     "legendary_ranked": 1
   },
   "by_region": {
-    "global": 1405,
-    "unspecified": 166,
+    "global": 1409,
+    "unspecified": 174,
     "CN": 5
   },
   "unique_entities_by_domain": {
     "champion": 84,
-    "ability": 283,
+    "ability": 291,
     "item": 94,
     "rune": 30,
     "spell": 9,
@@ -43,7 +43,7 @@
     "ranked_global_exact": 0,
     "standard_balance_global": 34
   },
-  "unknown_patch": 104,
+  "unknown_patch": 112,
   "ranked_snapshots_missing_sample": 5,
   "client_verified": 0,
   "canonical_values": 0,
