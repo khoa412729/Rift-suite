@@ -29,13 +29,12 @@
     },
     "ability": {
       "defined": 71,
-      "represented_any_patch": 58,
+      "represented_any_patch": 60,
       "represented_target_patch": 10,
       "missing_any_patch": [
         "cost",
         "crit.chance_per_fury",
         "crit.chance_per_fury_range",
-        "damage.ap_ratio_by_rank",
         "damage.bonus_attack_damage_by_rank",
         "damage.formula",
         "damage.target_current_health_ratio",
@@ -43,8 +42,7 @@
         "healing.ap_ratio",
         "healing.attack_damage_ratio",
         "healing.base_by_rank",
-        "range",
-        "shield.ap_ratio"
+        "range"
       ],
       "missing_target_patch": [
         "buff.ad_per_stack",

@@ -44,6 +44,8 @@ Component refresh CI repair: 48233034498 failed one idempotence assertion; prese
 
 Component-demand technical acceptance: tested 4e92e69, Core 156/156 tests and all 21 steps PASS (48233158185); rollback exact to 33ec1b2. 66 local-only slots, 78 declared model components, 169 parameters (126 no-reference, 43 other-scope), 209 selected mechanism questions, zero unmapped parameter types after six vocabulary additions, zero admitted. Ledger unchanged at 740. First future-ready CI failed metadata idempotence, repaired metadata merge without lowering tests. Reference artifact passed CI integrity, independent download not verified. Consumer statuses at readback: Suite Yi Lab QA success; Suite strategy QA in_progress; Suite laboratory QA in_progress. Historical receipts and model pins preserved, no gameplay verification or release admission.
 
+Component-led publisher research candidate: 740→845 records, +105; parameter no-reference 126→82, other-scope 87, zero admitted. Rule-reference queues shared 7→6, items 25→25, runes 19→10. Selected historical typed facts and bounded rules; no inferred patch carry-forward. Source locator validator accepts only two verified exact patch-specific aliases. Historical prefix unchanged. Native CI pending.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)

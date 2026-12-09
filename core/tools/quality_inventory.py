@@ -15,7 +15,8 @@ def compute(ledger,fields,source_hosts):
         require(u.scheme=="https" and u.hostname in source_hosts.get(r["source_id"],[]) and not u.username and not u.password and u.port is None,"source host mismatch: "+r["id"])
         if r["source_id"]=="riot_global" and "wild-rift-patch-notes-" in u.path:
             expected="wild-rift-patch-notes-"+r["patch"].replace(".","-")
-            require(u.path.rstrip("/").split("/")[-1]==expected,"publisher patch locator mismatch")
+            aliases={"5.2":{"wild-rift-patch-notes-52"},"7.2e":{"wild-rift-patch-notes-72e"}}
+            require(u.path.rstrip("/").split("/")[-1] in ({expected}|aliases.get(r["patch"],set())),"publisher patch locator mismatch")
     latest=[r for r in rows if r["patch"]=="7.3g"]
     return {
         "records":len(rows),

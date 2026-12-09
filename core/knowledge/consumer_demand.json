@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "COMPONENT_DEMAND_CORE_QA_PASS_CONSUMER_CI_PENDING",
+  "status": "PARAMETER_REFERENCE_CANDIDATE_CI_PENDING",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -51,8 +51,8 @@
       "unresolved_ability_ids": []
     },
     "after": {
-      "nominal_slots_with_any_reference": 118,
-      "nominal_slots_with_effect_rule": 34,
+      "nominal_slots_with_any_reference": 144,
+      "nominal_slots_with_effect_rule": 54,
       "nominal_slots_exact_ranked_global": 0,
       "distinct_subability_ids": [
         "ability:hwei-ee",
@@ -385,15 +385,6 @@
       "consumer": "strategist_existing_mechanism_index"
     },
     {
-      "entity_id": "ability:jarvan-iv-r",
-      "roles": [
-        "entry",
-        "terrain"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
       "entity_id": "ability:jhin-p",
       "roles": [
         "attack",
@@ -625,15 +616,6 @@
       "consumer": "strategist_existing_mechanism_index"
     },
     {
-      "entity_id": "ability:orianna-e",
-      "roles": [
-        "attack_protection",
-        "ball"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
       "entity_id": "ability:poppy-w",
       "roles": [
         "blink_exception",
@@ -850,14 +832,6 @@
       "consumer": "strategist_existing_mechanism_index"
     },
     {
-      "entity_id": "ability:vladimir-w",
-      "roles": [
-        "target_gate"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
       "entity_id": "ability:warwick-r",
       "roles": [
         "suppression"
@@ -887,16 +861,6 @@
       "entity_id": "ability:yone-e",
       "roles": [
         "return_point"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
-      "entity_id": "ability:zeri-e",
-      "roles": [
-        "dash",
-        "entry",
-        "terrain_traverse"
       ],
       "scope": "reference_rule_missing",
       "consumer": "strategist_existing_mechanism_index"
@@ -1135,24 +1099,8 @@
           "catalog": 52,
           "existing_partial_model": 23,
           "other": 29,
-          "partial_model_with_rule_reference": 4,
+          "partial_model_with_rule_reference": 13,
           "partial_model_rule_queue": [
-            {
-              "entity_id": "rune:aery",
-              "model_status": "overlay-partial"
-            },
-            {
-              "entity_id": "rune:arcane-comet",
-              "model_status": "overlay-partial"
-            },
-            {
-              "entity_id": "rune:bone-plating",
-              "model_status": "defense-partial"
-            },
-            {
-              "entity_id": "rune:brutal",
-              "model_status": "legacy-partial"
-            },
             {
               "entity_id": "rune:cheap-shot",
               "model_status": "legacy-partial"
@@ -1166,27 +1114,11 @@
               "model_status": "legacy-partial"
             },
             {
-              "entity_id": "rune:dark-harvest",
-              "model_status": "overlay-partial"
-            },
-            {
               "entity_id": "rune:electrocute",
               "model_status": "legacy-partial"
             },
             {
               "entity_id": "rune:empowerment",
-              "model_status": "overlay-partial"
-            },
-            {
-              "entity_id": "rune:first-strike",
-              "model_status": "overlay-partial"
-            },
-            {
-              "entity_id": "rune:fleet-footwork",
-              "model_status": "overlay-partial"
-            },
-            {
-              "entity_id": "rune:grasp-of-the-undying",
               "model_status": "overlay-partial"
             },
             {
@@ -1208,10 +1140,6 @@
             {
               "entity_id": "rune:scorch",
               "model_status": "legacy-partial"
-            },
-            {
-              "entity_id": "rune:second-wind",
-              "model_status": "defense-partial"
             }
           ]
         }
@@ -1230,7 +1158,7 @@
       "name_mismatches": [],
       "research_seeds": 60,
       "source_question_count": 146,
-      "seed_rule_refs": 18,
+      "seed_rule_refs": 20,
       "seeds": [
         {
           "entity_id": "ability:alistar-r",
@@ -1343,7 +1271,8 @@
             "true_damage"
           ],
           "core_rule_refs": [
-            "core-c2c3-unknown-darius-r-rule-20261209"
+            "core-c2c3-unknown-darius-r-rule-20261209",
+            "parameter-4.4d-ability-darius-r-effect-rule-20261209"
           ]
         },
         {
@@ -1626,7 +1555,9 @@
           "families": [
             "directional_defense"
           ],
-          "core_rule_refs": []
+          "core_rule_refs": [
+            "parameter-2.2-ability-pantheon-e-effect-rule-20261209"
+          ]
         },
         {
           "entity_id": "ability:rakan-e",
@@ -1838,7 +1769,9 @@
           "families": [
             "untargetability"
           ],
-          "core_rule_refs": []
+          "core_rule_refs": [
+            "parameter-4.4d-ability-vladimir-w-effect-rule-20261209"
+          ]
         },
         {
           "entity_id": "ability:yasuo-w",
@@ -1879,8 +1812,7 @@
         "ability:milio-r",
         "ability:shen-w",
         "ability:sivir-e",
-        "ability:teemo-q",
-        "ability:vladimir-w"
+        "ability:teemo-q"
       ]
     },
     "limitations": [
@@ -5112,18 +5044,18 @@
         "ability:senna-q"
       ],
       "parameters": 169,
-      "parameters_with_candidate": 43,
+      "parameters_with_candidate": 87,
       "schema_mapping_review": 0,
       "mechanism_questions": 209,
       "admitted_components": 0,
       "admitted_slots": 0,
       "parameter_states": {
-        "other_scope_only": 43,
-        "no_reference": 126
+        "other_scope_only": 87,
+        "no_reference": 82
       },
       "slot_rule_states": {
-        "no_reference": 59,
-        "other_scope_only": 7
+        "no_reference": 40,
+        "other_scope_only": 26
       }
     },
     "slots": [
@@ -5220,10 +5152,23 @@
           "healing",
           "variant"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-5.2-ability-darius-q-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "5.2",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-5.2-ability-darius-q-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:darius-r",
@@ -5237,10 +5182,21 @@
           "stack_scaling"
         ],
         "rule_candidate_ids": [
-          "core-c2c3-unknown-darius-r-rule-20261209"
+          "core-c2c3-unknown-darius-r-rule-20261209",
+          "parameter-4.4d-ability-darius-r-effect-rule-20261209"
         ],
         "admitted": false,
         "rule_reference_scopes": [
+          {
+            "scope": [
+              "4.4d",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-4.4d-ability-darius-r-effect-rule-20261209"
+            ]
+          },
           {
             "scope": [
               "unknown",
@@ -5265,10 +5221,23 @@
           "effect_rule",
           "empowered_attack"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-7.2-ability-darius-w-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "7.2",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-7.2-ability-darius-w-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:diana-e",
@@ -5313,10 +5282,23 @@
           "hit_sequence",
           "shield"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-5.1c-ability-diana-w-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "5.1c",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-5.1c-ability-diana-w-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:gragas-e",
@@ -5390,10 +5372,23 @@
           "effect_rule",
           "empowered_attack"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-5.1c-ability-gragas-w-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "5.1c",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-5.1c-ability-gragas-w-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:graves-q",
@@ -5470,10 +5465,34 @@
           "effect_rule",
           "per_target_cooldown"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-4.3b-ability-jarvan-iv-p-effect-rule-20261209",
+          "parameter-unknown-ability-jarvan-iv-p-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "4.3b",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-4.3b-ability-jarvan-iv-p-effect-rule-20261209"
+            ]
+          },
+          {
+            "scope": [
+              "unknown",
+              "unspecified",
+              "unspecified"
+            ],
+            "claim_ids": [
+              "parameter-unknown-ability-jarvan-iv-p-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:jarvan-iv-q",
@@ -5503,10 +5522,23 @@
           "mobility",
           "terrain"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-4.3b-ability-jarvan-iv-r-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "4.3b",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-4.3b-ability-jarvan-iv-r-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:jarvan-iv-w",
@@ -5519,10 +5551,23 @@
           "effect_rule",
           "shield"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-5.1b-ability-jarvan-iv-w-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "5.1b",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-5.1b-ability-jarvan-iv-w-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:jax-e",
@@ -5636,10 +5681,23 @@
           "bounce",
           "effect_rule"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-3.3-ability-jhin-q-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "3.3",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-3.3-ability-jhin-q-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:jhin-r",
@@ -5669,10 +5727,23 @@
           "effect_rule",
           "mark"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-3.3-ability-jhin-w-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "3.3",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-3.3-ability-jhin-w-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:kog-maw-e",
@@ -5699,10 +5770,23 @@
           "effect_rule",
           "resistance_shred"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-unknown-ability-kog-maw-q-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "unknown",
+              "unspecified",
+              "unspecified"
+            ],
+            "claim_ids": [
+              "parameter-unknown-ability-kog-maw-q-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:kog-maw-r",
@@ -5716,10 +5800,23 @@
           "resource",
           "variant"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-7.2c-ability-kog-maw-r-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "7.2c",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-7.2c-ability-kog-maw-r-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:kog-maw-w",
@@ -5904,10 +6001,23 @@
           "position",
           "shield"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-unknown-ability-orianna-e-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "unknown",
+              "unspecified",
+              "unspecified"
+            ],
+            "claim_ids": [
+              "parameter-unknown-ability-orianna-e-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:orianna-q",
@@ -5969,10 +6079,23 @@
           "effect_rule",
           "hit_sequence"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-2.2-ability-pantheon-e-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "2.2",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-2.2-ability-pantheon-e-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:pantheon-q",
@@ -6015,10 +6138,23 @@
           "mobility",
           "variant"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-2.2-ability-pantheon-r-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "2.2",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-2.2-ability-pantheon-r-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:pantheon-w",
@@ -6049,10 +6185,23 @@
           "healing",
           "on_hit"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-4.0b-ability-senna-q-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "4.0b",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-4.0b-ability-senna-q-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:senna-r",
@@ -6226,10 +6375,23 @@
           "effect_rule",
           "mobility"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-7.2e-ability-vi-q-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "7.2e",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-7.2e-ability-vi-q-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:zeri-e",
@@ -6244,10 +6406,23 @@
           "empowered_attack",
           "mobility"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-6.2-ability-zeri-e-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "6.2",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-6.2-ability-zeri-e-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:zeri-q",
@@ -6260,10 +6435,23 @@
           "effect_rule",
           "variant"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-6.2-ability-zeri-q-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "6.2",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-6.2-ability-zeri-q-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:zeri-r",
@@ -6276,10 +6464,23 @@
           "effect_rule",
           "hit_sequence"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "parameter-7.3-ability-zeri-r-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "7.3",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "parameter-7.3-ability-zeri-r-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:zeri-w",
@@ -6594,9 +6795,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.2-ability-darius-q-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.2",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.2-ability-darius-q-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ad",
@@ -6604,9 +6818,22 @@
               "damage.attack_damage_ratio",
               "damage.ad_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.2-ability-darius-q-damage-ad-ratio-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.2",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.2-ability-darius-q-damage-ad-ratio-by-rank-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -6631,9 +6858,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.2-ability-darius-q-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.2",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.2-ability-darius-q-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ad",
@@ -6641,9 +6881,22 @@
               "damage.attack_damage_ratio",
               "damage.ad_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.2-ability-darius-q-damage-ad-ratio-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.2",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.2-ability-darius-q-damage-ad-ratio-by-rank-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -6668,9 +6921,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.2-ability-darius-r-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.2",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.2-ability-darius-r-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "bonusAd",
@@ -6678,9 +6944,22 @@
               "damage.bonus_ad_ratio",
               "damage.bonus_ad_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.2-ability-darius-r-damage-bonus-ad-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.2",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.2-ability-darius-r-damage-bonus-ad-ratio-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -6816,9 +7095,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.1c-ability-diana-w-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.1c",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.1c-ability-diana-w-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ap",
@@ -6826,9 +7118,22 @@
               "damage.ap_ratio",
               "damage.ap_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.1c-ability-diana-w-damage-ap-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.1c",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.1c-ability-diana-w-damage-ap-ratio-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -6853,9 +7158,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.3a-ability-gragas-e-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.3a",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.3a-ability-gragas-e-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ap",
@@ -6863,9 +7181,22 @@
               "damage.ap_ratio",
               "damage.ap_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.3a-ability-gragas-e-damage-ap-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.3a",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.3a-ability-gragas-e-damage-ap-ratio-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -6964,9 +7295,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.3a-ability-gragas-r-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.3a",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.3a-ability-gragas-r-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ap",
@@ -6974,9 +7318,22 @@
               "damage.ap_ratio",
               "damage.ap_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.3a-ability-gragas-r-damage-ap-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.3a",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.3a-ability-gragas-r-damage-ap-ratio-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -7002,10 +7359,21 @@
               "damage.active_base_by_rank"
             ],
             "candidate_claim_ids": [
-              "family-6.3d-ability-gragas-w-damage-base-by-rank-20261209"
+              "family-6.3d-ability-gragas-w-damage-base-by-rank-20261209",
+              "parameter-5.1c-ability-gragas-w-damage-base-by-rank-20261209"
             ],
             "state": "other_scope_only",
             "reference_scopes": [
+              {
+                "scope": [
+                  "5.1c",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.1c-ability-gragas-w-damage-base-by-rank-20261209"
+                ]
+              },
               {
                 "scope": [
                   "6.3d",
@@ -7024,9 +7392,22 @@
               "damage.ap_ratio",
               "damage.ap_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.1c-ability-gragas-w-damage-ap-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.1c",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.1c-ability-gragas-w-damage-ap-ratio-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "targetMaxHp",
@@ -7062,10 +7443,21 @@
               "damage.active_base_by_rank"
             ],
             "candidate_claim_ids": [
-              "family-5.1d-ability-graves-q-damage-initial-base-by-rank-20261209"
+              "family-5.1d-ability-graves-q-damage-initial-base-by-rank-20261209",
+              "parameter-5.1b-ability-graves-q-damage-initial-base-by-rank-20261209"
             ],
             "state": "other_scope_only",
             "reference_scopes": [
+              {
+                "scope": [
+                  "5.1b",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.1b-ability-graves-q-damage-initial-base-by-rank-20261209"
+                ]
+              },
               {
                 "scope": [
                   "5.1d",
@@ -7085,10 +7477,21 @@
               "damage.bonus_ad_ratio_by_rank"
             ],
             "candidate_claim_ids": [
-              "family-5.1d-ability-graves-q-damage-bonus-ad-ratio-20261209"
+              "family-5.1d-ability-graves-q-damage-bonus-ad-ratio-20261209",
+              "parameter-5.1b-ability-graves-q-damage-bonus-ad-ratio-20261209"
             ],
             "state": "other_scope_only",
             "reference_scopes": [
+              {
+                "scope": [
+                  "5.1b",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.1b-ability-graves-q-damage-bonus-ad-ratio-20261209"
+                ]
+              },
               {
                 "scope": [
                   "5.1d",
@@ -7125,10 +7528,21 @@
               "damage.active_base_by_rank"
             ],
             "candidate_claim_ids": [
-              "family-5.1d-ability-graves-q-damage-initial-base-by-rank-20261209"
+              "family-5.1d-ability-graves-q-damage-initial-base-by-rank-20261209",
+              "parameter-5.1b-ability-graves-q-damage-initial-base-by-rank-20261209"
             ],
             "state": "other_scope_only",
             "reference_scopes": [
+              {
+                "scope": [
+                  "5.1b",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.1b-ability-graves-q-damage-initial-base-by-rank-20261209"
+                ]
+              },
               {
                 "scope": [
                   "5.1d",
@@ -7148,10 +7562,21 @@
               "damage.bonus_ad_ratio_by_rank"
             ],
             "candidate_claim_ids": [
-              "family-5.1d-ability-graves-q-damage-bonus-ad-ratio-20261209"
+              "family-5.1d-ability-graves-q-damage-bonus-ad-ratio-20261209",
+              "parameter-5.1b-ability-graves-q-damage-bonus-ad-ratio-20261209"
             ],
             "state": "other_scope_only",
             "reference_scopes": [
+              {
+                "scope": [
+                  "5.1b",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.1b-ability-graves-q-damage-bonus-ad-ratio-20261209"
+                ]
+              },
               {
                 "scope": [
                   "5.1d",
@@ -7397,9 +7822,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-2.6a-ability-jarvan-iv-q-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "2.6a",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-2.6a-ability-jarvan-iv-q-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "bonusAd",
@@ -7469,18 +7907,66 @@
               "shield.initial_base_by_rank",
               "shield.maximum_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-4.3b-ability-jarvan-iv-w-shield-base-by-rank-20261209",
+              "parameter-5.1b-ability-jarvan-iv-w-shield-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "4.3b",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-4.3b-ability-jarvan-iv-w-shield-base-by-rank-20261209"
+                ]
+              },
+              {
+                "scope": [
+                  "5.1b",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.1b-ability-jarvan-iv-w-shield-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "maxHp",
             "candidate_fields": [
               "shield.max_health_ratio"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-4.3b-ability-jarvan-iv-w-shield-max-health-ratio-20261209",
+              "parameter-5.1b-ability-jarvan-iv-w-shield-max-health-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "4.3b",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-4.3b-ability-jarvan-iv-w-shield-max-health-ratio-20261209"
+                ]
+              },
+              {
+                "scope": [
+                  "5.1b",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.1b-ability-jarvan-iv-w-shield-max-health-ratio-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -7719,9 +8205,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-3.3-ability-jax-w-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "3.3",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-3.3-ability-jax-w-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ap",
@@ -7951,9 +8450,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-7.2c-ability-kog-maw-r-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "7.2c",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-7.2c-ability-kog-maw-r-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ap",
@@ -7998,9 +8510,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-7.2c-ability-kog-maw-r-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "7.2c",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-7.2c-ability-kog-maw-r-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ap",
@@ -8276,9 +8801,22 @@
               "shield.initial_ap_ratio",
               "shield.maximum_ap_ratio"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-4.0b-ability-morgana-e-shield-ap-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "4.0b",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-4.0b-ability-morgana-e-shield-ap-ratio-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -8303,9 +8841,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-3.2-ability-morgana-q-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "3.2",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-3.2-ability-morgana-q-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ap",
@@ -8377,9 +8928,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-3.2-ability-morgana-w-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "3.2",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-3.2-ability-morgana-w-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ap",
@@ -8441,9 +9005,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-2.2-ability-orianna-e-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "2.2",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-2.2-ability-orianna-e-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ap",
@@ -8515,10 +9092,21 @@
               "damage.active_base_by_rank"
             ],
             "candidate_claim_ids": [
-              "family-5.3c-ability-orianna-q-damage-base-by-rank-20261209"
+              "family-5.3c-ability-orianna-q-damage-base-by-rank-20261209",
+              "parameter-2.2-ability-orianna-q-damage-base-by-rank-20261209"
             ],
             "state": "other_scope_only",
             "reference_scopes": [
+              {
+                "scope": [
+                  "2.2",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-2.2-ability-orianna-q-damage-base-by-rank-20261209"
+                ]
+              },
               {
                 "scope": [
                   "5.3c",
@@ -8537,9 +9125,22 @@
               "damage.ap_ratio",
               "damage.ap_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-2.2-ability-orianna-q-damage-ap-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "2.2",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-2.2-ability-orianna-q-damage-ap-ratio-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -8738,9 +9339,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.3a-ability-pantheon-q-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.3a",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.3a-ability-pantheon-q-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ad",
@@ -8775,9 +9389,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.3a-ability-pantheon-q-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.3a",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.3a-ability-pantheon-q-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ad",
@@ -9036,10 +9663,21 @@
               "damage.bonus_ad_ratio_by_rank"
             ],
             "candidate_claim_ids": [
-              "core-c4-73-senna-r-damage-bonus-ad-ratio-20261209"
+              "core-c4-73-senna-r-damage-bonus-ad-ratio-20261209",
+              "parameter-6.1f-ability-senna-r-damage-bonus-ad-ratio-20261209"
             ],
             "state": "other_scope_only",
             "reference_scopes": [
+              {
+                "scope": [
+                  "6.1f",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-6.1f-ability-senna-r-damage-bonus-ad-ratio-20261209"
+                ]
+              },
               {
                 "scope": [
                   "7.3",
@@ -9115,10 +9753,21 @@
             "candidate_claim_ids": [
               "accel-7.3-ability-tristana-e-damage-active-base-by-rank-20261209",
               "accel-7.3-ability-tristana-e-damage-passive-base-by-rank-20261209",
-              "accel-7.3a-ability-tristana-e-damage-active-base-by-rank-20261209"
+              "accel-7.3a-ability-tristana-e-damage-active-base-by-rank-20261209",
+              "parameter-5.3-ability-tristana-e-damage-active-base-by-rank-20261209"
             ],
             "state": "other_scope_only",
             "reference_scopes": [
+              {
+                "scope": [
+                  "5.3",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.3-ability-tristana-e-damage-active-base-by-rank-20261209"
+                ]
+              },
               {
                 "scope": [
                   "7.3",
@@ -9148,9 +9797,22 @@
               "damage.ap_ratio",
               "damage.ap_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.3-ability-tristana-e-damage-ap-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.3",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.3-ability-tristana-e-damage-ap-ratio-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "bonusAd",
@@ -9159,10 +9821,21 @@
               "damage.bonus_ad_ratio_by_rank"
             ],
             "candidate_claim_ids": [
-              "accel-7.3a-ability-tristana-e-damage-bonus-ad-ratio-20261209"
+              "accel-7.3a-ability-tristana-e-damage-bonus-ad-ratio-20261209",
+              "parameter-5.3-ability-tristana-e-damage-bonus-ad-ratio-by-rank-20261209"
             ],
             "state": "other_scope_only",
             "reference_scopes": [
+              {
+                "scope": [
+                  "5.3",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.3-ability-tristana-e-damage-bonus-ad-ratio-by-rank-20261209"
+                ]
+              },
               {
                 "scope": [
                   "7.3a",
@@ -9542,9 +10215,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.3a-ability-veigar-q-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.3a",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.3a-ability-veigar-q-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ap",
@@ -9552,9 +10238,22 @@
               "damage.ap_ratio",
               "damage.ap_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.3a-ability-veigar-q-damage-ap-ratio-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.3a",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.3a-ability-veigar-q-damage-ap-ratio-by-rank-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -9616,9 +10315,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.3a-ability-veigar-w-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.3a",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.3a-ability-veigar-w-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ap",
@@ -9626,9 +10338,22 @@
               "damage.ap_ratio",
               "damage.ap_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-5.3a-ability-veigar-w-damage-ap-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "5.3a",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-5.3a-ability-veigar-w-damage-ap-ratio-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -9710,9 +10435,22 @@
               "damage.bonus_ad_ratio",
               "damage.bonus_ad_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-7.2e-ability-vi-q-damage-bonus-ad-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "7.2e",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-7.2e-ability-vi-q-damage-bonus-ad-ratio-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -9747,9 +10485,22 @@
               "damage.bonus_ad_ratio",
               "damage.bonus_ad_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-7.2e-ability-vi-q-damage-bonus-ad-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "7.2e",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-7.2e-ability-vi-q-damage-bonus-ad-ratio-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -9784,9 +10535,22 @@
               "damage.ap_ratio",
               "damage.ap_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-6.2-ability-zeri-e-damage-ap-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "6.2",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-6.2-ability-zeri-e-damage-ap-ratio-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "bonusAd",
@@ -9794,9 +10558,22 @@
               "damage.bonus_ad_ratio",
               "damage.bonus_ad_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-6.2-ability-zeri-e-damage-bonus-ad-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "6.2",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-6.2-ability-zeri-e-damage-bonus-ad-ratio-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -9821,9 +10598,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-7.3-ability-zeri-q-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "7.3",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-7.3-ability-zeri-q-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ap",
@@ -9831,9 +10621,22 @@
               "damage.ap_ratio",
               "damage.ap_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-7.3-ability-zeri-q-damage-ap-ratio-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "7.3",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-7.3-ability-zeri-q-damage-ap-ratio-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "bonusAd",
@@ -9841,9 +10644,22 @@
               "damage.bonus_ad_ratio",
               "damage.bonus_ad_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-7.3-ability-zeri-q-damage-bonus-ad-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "7.3",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-7.3-ability-zeri-q-damage-bonus-ad-ratio-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -9868,9 +10684,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-7.3-ability-zeri-r-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "7.3",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-7.3-ability-zeri-r-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ap",
@@ -9878,9 +10707,22 @@
               "damage.ap_ratio",
               "damage.ap_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-7.3-ability-zeri-r-damage-ap-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "7.3",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-7.3-ability-zeri-r-damage-ap-ratio-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "bonusAd",
@@ -9888,9 +10730,22 @@
               "damage.bonus_ad_ratio",
               "damage.bonus_ad_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-7.3-ability-zeri-r-damage-bonus-ad-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "7.3",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-7.3-ability-zeri-r-damage-bonus-ad-ratio-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -9915,9 +10770,22 @@
               "damage.passive_base_by_rank",
               "damage.active_base_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-7.3-ability-zeri-w-damage-base-by-rank-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "7.3",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-7.3-ability-zeri-w-damage-base-by-rank-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ad",
@@ -9925,9 +10793,22 @@
               "damage.attack_damage_ratio",
               "damage.ad_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-7.3-ability-zeri-w-damage-attack-damage-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "7.3",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-7.3-ability-zeri-w-damage-attack-damage-ratio-20261209"
+                ]
+              }
+            ]
           },
           {
             "parameter": "ap",
@@ -9935,9 +10816,22 @@
               "damage.ap_ratio",
               "damage.ap_ratio_by_rank"
             ],
-            "candidate_claim_ids": [],
-            "state": "no_reference",
-            "reference_scopes": []
+            "candidate_claim_ids": [
+              "parameter-7.3-ability-zeri-w-damage-ap-ratio-20261209"
+            ],
+            "state": "other_scope_only",
+            "reference_scopes": [
+              {
+                "scope": [
+                  "7.3",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "parameter-7.3-ability-zeri-w-damage-ap-ratio-20261209"
+                ]
+              }
+            ]
           }
         ],
         "admitted": false
@@ -10838,5 +11732,272 @@
       "protected_paths": "12-file diff limited to Core knowledge vocabulary, demand projections, tests, documentation and active plan. Research ledger unchanged at 740 records, no model, runtime, scoring, R2 source or release gate changes.",
       "scope": "Component-demand and typed vocabulary engineering acceptance only; 0 admitted components, 0 exact Ranked parameter candidates; 209 manually selected research questions not exhaustive gameplay coverage."
     }
+  },
+  "parameter_batch": {
+    "baseline": "f9b95b33e8744a878aea1412b536134167d77cab",
+    "new_claim_ids": [
+      "parameter-4.3b-ability-jarvan-iv-p-cooldown-20261209",
+      "parameter-4.3b-ability-jarvan-iv-w-shield-base-by-rank-20261209",
+      "parameter-4.3b-ability-jarvan-iv-w-shield-max-health-ratio-20261209",
+      "parameter-5.1b-ability-jarvan-iv-w-shield-base-by-rank-20261209",
+      "parameter-5.1b-ability-jarvan-iv-w-shield-max-health-ratio-20261209",
+      "parameter-5.1b-ability-jarvan-iv-e-buff-attack-speed-by-rank-20261209",
+      "parameter-2.6a-ability-jarvan-iv-q-damage-base-by-rank-20261209",
+      "parameter-5.2-ability-darius-q-damage-base-by-rank-20261209",
+      "parameter-5.2-ability-darius-q-damage-ad-ratio-by-rank-20261209",
+      "parameter-5.2-ability-darius-r-damage-base-by-rank-20261209",
+      "parameter-5.2-ability-darius-r-damage-bonus-ad-ratio-20261209",
+      "parameter-5.1c-ability-diana-q-cooldown-by-rank-20261209",
+      "parameter-5.1c-ability-diana-q-cost-by-rank-20261209",
+      "parameter-5.1c-ability-diana-w-damage-base-by-rank-20261209",
+      "parameter-5.1c-ability-diana-w-damage-ap-ratio-20261209",
+      "parameter-5.1c-ability-diana-w-shield-initial-base-by-rank-20261209",
+      "parameter-5.1c-ability-diana-w-shield-initial-ap-ratio-20261209",
+      "parameter-5.1c-ability-gragas-w-damage-base-by-rank-20261209",
+      "parameter-5.1c-ability-gragas-w-damage-ap-ratio-20261209",
+      "parameter-5.3a-ability-gragas-e-damage-base-by-rank-20261209",
+      "parameter-5.3a-ability-gragas-e-damage-ap-ratio-20261209",
+      "parameter-5.3a-ability-gragas-r-damage-base-by-rank-20261209",
+      "parameter-5.3a-ability-gragas-r-damage-ap-ratio-20261209",
+      "parameter-5.1b-ability-graves-q-damage-initial-base-by-rank-20261209",
+      "parameter-5.1b-ability-graves-q-damage-bonus-ad-ratio-20261209",
+      "parameter-4.0b-ability-morgana-e-shield-ap-ratio-20261209",
+      "parameter-3.2-ability-morgana-q-damage-base-by-rank-20261209",
+      "parameter-3.2-ability-morgana-w-damage-base-by-rank-20261209",
+      "parameter-3.2-ability-morgana-w-damage-monster-multiplier-20261209",
+      "parameter-3.2-ability-morgana-w-cost-by-rank-20261209",
+      "parameter-2.2-ability-orianna-q-damage-base-by-rank-20261209",
+      "parameter-2.2-ability-orianna-q-damage-ap-ratio-20261209",
+      "parameter-2.2-ability-orianna-q-cooldown-by-rank-20261209",
+      "parameter-2.2-ability-orianna-e-damage-base-by-rank-20261209",
+      "parameter-3.3-ability-jax-w-damage-base-by-rank-20261209",
+      "parameter-3.3-ability-jax-e-cooldown-by-rank-20261209",
+      "parameter-5.3a-ability-veigar-q-damage-base-by-rank-20261209",
+      "parameter-5.3a-ability-veigar-q-damage-ap-ratio-by-rank-20261209",
+      "parameter-5.3a-ability-veigar-w-damage-base-by-rank-20261209",
+      "parameter-5.3a-ability-veigar-w-damage-ap-ratio-20261209",
+      "parameter-5.3a-ability-veigar-w-cost-by-rank-20261209",
+      "parameter-5.3a-ability-pantheon-q-damage-base-by-rank-20261209",
+      "parameter-5.3a-ability-pantheon-q-damage-bonus-ad-ratio-20261209",
+      "parameter-5.3a-ability-pantheon-q-cooldown-by-rank-20261209",
+      "parameter-5.3a-ability-pantheon-q-damage-monster-multiplier-20261209",
+      "parameter-3.4b-ability-senna-q-damage-bonus-ad-ratio-20261209",
+      "parameter-6.1f-ability-senna-q-damage-bonus-ad-ratio-20261209",
+      "parameter-6.1f-ability-senna-r-damage-bonus-ad-ratio-20261209",
+      "parameter-7.3-ability-senna-r-shield-ap-ratio-20261209",
+      "parameter-5.3-ability-tristana-e-damage-active-base-by-rank-20261209",
+      "parameter-5.3-ability-tristana-e-damage-bonus-ad-ratio-by-rank-20261209",
+      "parameter-5.3-ability-tristana-e-damage-ap-ratio-20261209",
+      "parameter-6.2-ability-zeri-e-damage-first-attack-base-by-rank-20261209",
+      "parameter-6.2-ability-zeri-e-damage-bonus-ad-ratio-20261209",
+      "parameter-6.2-ability-zeri-e-damage-ap-ratio-20261209",
+      "parameter-7.3-ability-zeri-w-damage-base-by-rank-20261209",
+      "parameter-7.3-ability-zeri-w-damage-attack-damage-ratio-20261209",
+      "parameter-7.3-ability-zeri-w-damage-ap-ratio-20261209",
+      "parameter-7.3-ability-zeri-r-damage-base-by-rank-20261209",
+      "parameter-7.3-ability-zeri-r-damage-bonus-ad-ratio-20261209",
+      "parameter-7.3-ability-zeri-r-damage-ap-ratio-20261209",
+      "parameter-7.3-ability-zeri-q-damage-base-by-rank-20261209",
+      "parameter-7.3-ability-zeri-q-damage-bonus-ad-ratio-20261209",
+      "parameter-7.3-ability-zeri-q-damage-ap-ratio-by-rank-20261209",
+      "parameter-7.2c-ability-kog-maw-r-damage-base-by-rank-20261209",
+      "parameter-7.2c-ability-kog-maw-r-range-published-20261209",
+      "parameter-2.2a-ability-diana-q-cooldown-by-rank-20261209",
+      "parameter-2.2a-ability-diana-w-cooldown-by-rank-20261209",
+      "parameter-7.2e-ability-vi-q-damage-bonus-ad-ratio-20261209",
+      "parameter-unknown-ability-jarvan-iv-p-effect-rule-20261209",
+      "parameter-4.3b-ability-jarvan-iv-p-effect-rule-20261209",
+      "parameter-5.1b-ability-jarvan-iv-w-effect-rule-20261209",
+      "parameter-4.3b-ability-jarvan-iv-r-effect-rule-20261209",
+      "parameter-5.2-ability-darius-q-effect-rule-20261209",
+      "parameter-7.2-ability-darius-w-effect-rule-20261209",
+      "parameter-4.4d-ability-darius-r-effect-rule-20261209",
+      "parameter-5.1c-ability-diana-w-effect-rule-20261209",
+      "parameter-5.1c-ability-gragas-w-effect-rule-20261209",
+      "parameter-2.2-ability-pantheon-e-effect-rule-20261209",
+      "parameter-2.2-ability-pantheon-r-effect-rule-20261209",
+      "parameter-3.3-ability-jhin-q-effect-rule-20261209",
+      "parameter-3.3-ability-jhin-w-effect-rule-20261209",
+      "parameter-4.0b-ability-senna-q-effect-rule-20261209",
+      "parameter-6.2-ability-zeri-q-effect-rule-20261209",
+      "parameter-6.2-ability-zeri-e-effect-rule-20261209",
+      "parameter-7.3-ability-zeri-r-effect-rule-20261209",
+      "parameter-7.2c-ability-kog-maw-r-effect-rule-20261209",
+      "parameter-7.2e-ability-vi-q-effect-rule-20261209",
+      "parameter-2.3-rune-bone-plating-effect-rule-20261209",
+      "parameter-2.3-rune-second-wind-effect-rule-20261209",
+      "parameter-3.0b-rune-second-wind-effect-rule-20261209",
+      "parameter-7.2-rune-dark-harvest-effect-rule-20261209",
+      "parameter-7.2-rune-arcane-comet-effect-rule-20261209",
+      "parameter-7.2-rune-brutal-effect-rule-20261209",
+      "parameter-7.2-rune-fleet-footwork-effect-rule-20261209",
+      "parameter-7.2-rune-first-strike-effect-rule-20261209",
+      "parameter-7.2-rune-second-wind-effect-rule-20261209",
+      "parameter-7.3b-rune-grasp-of-the-undying-effect-rule-20261209",
+      "parameter-7.3b-rune-aery-effect-rule-20261209",
+      "parameter-7.2-item-chainlaced-crushers-effect-rule-20261209",
+      "parameter-7.2-item-armored-advance-effect-rule-20261209",
+      "parameter-7.2-item-immortal-treads-effect-rule-20261209",
+      "parameter-unknown-ability-orianna-e-effect-rule-20261209",
+      "parameter-unknown-ability-kog-maw-q-effect-rule-20261209",
+      "parameter-4.4d-ability-vladimir-w-effect-rule-20261209"
+    ],
+    "ledger_before": 740,
+    "ledger_after": 845,
+    "component_before": {
+      "local_only_slots": 66,
+      "components": 78,
+      "component_families": {
+        "damage": 74,
+        "shield": 3,
+        "healing": 1
+      },
+      "slots_by_model_family": {
+        "damage": 64,
+        "shield": 3,
+        "healing": 1
+      },
+      "non_damage_only_slots": [
+        "ability:jarvan-iv-w",
+        "ability:morgana-e"
+      ],
+      "mixed_family_slots": [
+        "ability:orianna-e",
+        "ability:senna-q"
+      ],
+      "parameters": 169,
+      "parameters_with_candidate": 43,
+      "schema_mapping_review": 0,
+      "mechanism_questions": 209,
+      "admitted_components": 0,
+      "admitted_slots": 0,
+      "parameter_states": {
+        "other_scope_only": 43,
+        "no_reference": 126
+      },
+      "slot_rule_states": {
+        "no_reference": 59,
+        "other_scope_only": 7
+      }
+    },
+    "component_after": {
+      "local_only_slots": 66,
+      "components": 78,
+      "component_families": {
+        "damage": 74,
+        "shield": 3,
+        "healing": 1
+      },
+      "slots_by_model_family": {
+        "damage": 64,
+        "shield": 3,
+        "healing": 1
+      },
+      "non_damage_only_slots": [
+        "ability:jarvan-iv-w",
+        "ability:morgana-e"
+      ],
+      "mixed_family_slots": [
+        "ability:orianna-e",
+        "ability:senna-q"
+      ],
+      "parameters": 169,
+      "parameters_with_candidate": 87,
+      "schema_mapping_review": 0,
+      "mechanism_questions": 209,
+      "admitted_components": 0,
+      "admitted_slots": 0,
+      "parameter_states": {
+        "other_scope_only": 87,
+        "no_reference": 82
+      },
+      "slot_rule_states": {
+        "no_reference": 40,
+        "other_scope_only": 26
+      }
+    },
+    "coverage_before": {
+      "nominal_slots_with_any_reference": 118,
+      "nominal_slots_with_effect_rule": 34,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    },
+    "coverage_after": {
+      "nominal_slots_with_any_reference": 144,
+      "nominal_slots_with_effect_rule": 54,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    },
+    "shared_before": [
+      "ability:alistar-r",
+      "ability:fizz-e",
+      "ability:milio-r",
+      "ability:shen-w",
+      "ability:sivir-e",
+      "ability:teemo-q",
+      "ability:vladimir-w"
+    ],
+    "shared_after": [
+      "ability:alistar-r",
+      "ability:fizz-e",
+      "ability:milio-r",
+      "ability:shen-w",
+      "ability:sivir-e",
+      "ability:teemo-q"
+    ],
+    "asset_rule_gaps_before": {
+      "items": 25,
+      "runes": 19
+    },
+    "asset_rule_gaps_after": {
+      "items": 25,
+      "runes": 10
+    },
+    "skipped_existing_scope": [],
+    "prior_ci": [
+      {
+        "name": "Suite core QA",
+        "id": 48233329324,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite Yi Lab QA",
+        "id": 48233329299,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite laboratory QA",
+        "id": 48233329431,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite strategy QA",
+        "id": 48233329467,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "limitations": [
+      "Candidate field matches are not proof of same component (e.g. inner/outer, min/max, total vs bonus AD). No admission. Ancillary rule references do not close shared target semantics.",
+      "Publisher 7.2e and 5.2 have explicitly verified nonstandard URL slugs. Exact patch-to-slug exception only.",
+      "No model or runtime change, no protected source modifications. No community content copied."
+    ]
   }
 }
