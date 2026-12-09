@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PARAMETER_REFERENCE_CANDIDATE_CI_PENDING",
+  "status": "CORE_QA_PASS_CONSUMER_CI_PENDING",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -11998,6 +11998,61 @@
       "Candidate field matches are not proof of same component (e.g. inner/outer, min/max, total vs bonus AD). No admission. Ancillary rule references do not close shared target semantics.",
       "Publisher 7.2e and 5.2 have explicitly verified nonstandard URL slugs. Exact patch-to-slug exception only.",
       "No model or runtime change, no protected source modifications. No community content copied."
-    ]
+    ],
+    "acceptance": {
+      "tested_commit": "36f02779e872b16a2b0569c728b2462888977785",
+      "tree": "fd6b6360b80ec6688241c4cda7c3a8ded3226444",
+      "core_ci": {
+        "run": 48233942114,
+        "job": 148064296387,
+        "tests": 156,
+        "conclusion": "success",
+        "log_readback": true
+      },
+      "ci": [
+        {
+          "name": "Suite laboratory QA",
+          "id": 48233942029,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48233942041,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite core QA",
+          "id": 48233942114,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48233942142,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifact": {
+        "id": 16251131751,
+        "outer_sha256_reported": "c2c884bb1b87d849529cde2eaa74250497418b586ee56759d6d0045c51349f48",
+        "inner_sha256_from_ci": "9711695220dea73c912bd6a39189c03eb16df19cff17b63e020d46a04754c242",
+        "records": 845,
+        "files": 23,
+        "ci_integrity": "PASS",
+        "independent_download_verified": false
+      },
+      "rollback": {
+        "baseline": "f9b95b33e8744a878aea1412b536134167d77cab",
+        "reconstructed_tree": "6fbbf1ab765953671dc0361b11e92930441eb0a5",
+        "baseline_tree": "6fbbf1ab765953671dc0361b11e92930441eb0a5",
+        "exact": true,
+        "ref_not_moved": true
+      },
+      "protected_paths": "10-file implementation diff only Core knowledge, projections, source locator validation and docs/active plan; no consumer runtime, R2, scoring, workflows or release gates changed.",
+      "scope": "Reference-only engineering acceptance; 44 parameter needs acquire candidate pointers, not reviewed component matches. Vladimir W ancillary movement-speed rule does not establish untargetability. Rune rule reference counts include partial magnitude statements, not complete triggers. No exact Ranked admission."
+    }
   }
 }

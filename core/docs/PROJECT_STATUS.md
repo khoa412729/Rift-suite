@@ -46,6 +46,8 @@ Component-demand technical acceptance: tested 4e92e69, Core 156/156 tests and al
 
 Component-led publisher research candidate: 740→845 records, +105; parameter no-reference 126→82, other-scope 87, zero admitted. Rule-reference queues shared 7→6, items 25→25, runes 19→10. Selected historical typed facts and bounded rules; no inferred patch carry-forward. Source locator validator accepts only two verified exact patch-specific aliases. Historical prefix unchanged. Native CI pending.
 
+Component-led research technical acceptance: tested 36f0277; Core 156/156 PASS (48233942114), ledger 845 (+105), 144 nominal slots with references and 54 with effect.rule. 82 parameter needs lack candidates, 87 only have other-scope candidates; all 169 remain unadmitted. Missing-any-rule counts shared 6, items 25, runes 10; Vladimir W new rule is ancillary movement speed, not targetability, and rune magnitude-only rules are partial. Rollback exact to f9b95b3. Artifact integrity passed in CI; outer digest from metadata, not independently downloaded. Consumer CI at readback: Suite laboratory QA in_progress; Suite strategy QA in_progress; Suite Yi Lab QA success. No protected data, runtime, scoring or release gate changes.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)

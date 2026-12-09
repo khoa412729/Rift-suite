@@ -797,10 +797,10 @@
     "active_batch": "Component-led publisher reference ingestion",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "PARAMETER_REFERENCE_CANDIDATE_CI_PENDING",
+    "status": "CORE_QA_PASS_CONSUMER_CI_PENDING",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Verify CI, continue component-specific missing references and shared exact-scope semantics; distinguish field discovery from component match.",
-    "tested_commit": "4e92e69cfa52335c691c0f6693a8038995e6fde9",
-    "core_ci": 48233158185
+    "next": "Continue direct source research for 82 parameters without references; resolve component identity and scope for 87 candidate-only needs, six missing-any-rule shared identities (Vladimir W ancillary reference, exact semantics still open), 25 item and 10 rune reference gaps. Do not count magnitude-only rules as complete behavior.",
+    "tested_commit": "36f02779e872b16a2b0569c728b2462888977785",
+    "core_ci": 48233942114
   }
 }
