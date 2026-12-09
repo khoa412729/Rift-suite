@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "REFERENCE_ONLY_C4_CANDIDATE_CI_PENDING",
+  "status": "CORE_QA_PASS_CONSUMER_CI_PENDING",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -2553,6 +2553,60 @@
       "Historical 7.3 standard balance only. Do not combine with later or other-mode records.",
       "Four groups have all terms of the cited announced damage component; Senna Q has base only. No target mitigation, event order, other effects or current-patch assumptions.",
       "Local-only damage.formula queue intentionally unchanged because rank parameters are not full normalized formula records."
-    ]
+    ],
+    "acceptance": {
+      "tested_commit": "a080a7daba26b8652c6fcedb0a64d212a73ad042",
+      "tree": "8bc901326a1e607a9493837445ae722dc716f771",
+      "core_ci": {
+        "run": 48223600779,
+        "job": 148029666096,
+        "tests": 135,
+        "conclusion": "success",
+        "log_readback": true
+      },
+      "ci": [
+        {
+          "name": "Suite strategy QA",
+          "id": 48223600693,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48223600708,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite core QA",
+          "id": 48223600779,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48223600607,
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ],
+      "artifact": {
+        "id": 16246264135,
+        "outer_sha256_reported": "2bf2e9f9c02a3a017fca275902380862b325181d78c0eaa37f9e58382110f3fe",
+        "inner_sha256_from_ci": "694110a6d2e4f8c3c12d51318b6243fd8631bf2169cca2356a04596abf200403",
+        "records": 505,
+        "files": 23,
+        "ci_integrity": "PASS",
+        "independent_download_verified": false
+      },
+      "rollback": {
+        "baseline": "35b03743e623adb76f17540bced9bb16a2de89dc",
+        "reconstructed_tree": "1a531d4174a447df948c5afdc452ea48c68ac51a",
+        "baseline_tree": "1a531d4174a447df948c5afdc452ea48c68ac51a",
+        "exact": true,
+        "ref_not_moved": true
+      },
+      "scope": "Technical reference-only acceptance; no client or independent strategic evidence, no canonical or runtime admission."
+    }
   }
 }

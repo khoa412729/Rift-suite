@@ -18,6 +18,8 @@ C2/C3 continuation candidate: 14 bounded publisher reference rules (4 shared abi
 
 C2/C3 accepted technically at 82ab5e8: Core CI 48223177989, 134 tests, all 21 steps; inner bundle digest logged by CI, outer digest from GitHub artifact metadata (not independently downloaded). First CI had three derived inventory drifts, repaired without weakening checks. Yi Lab passed; Strategy/Laboratory were pending at readback. C4 candidate adds 12 historical 7.3 typed parameters across five Laboratory-demanded slots; ledger 493→505. Four announced damage-component parameter sets and one base-only partial set. The 66 full formula-reference gaps remain; no current patch assumption, no canonical admission. New native CI pending.
 
+C4 first numeric reference batch: tested a080a7d, Core QA 48223600779 PASS (135 tests); 505 records, 86 nominal slots with reference, 24 rule identities. CI-built 23-file bundle passed integrity checks, outer digest observed from GitHub metadata, not independently downloaded. Rollback tree reconstructed exactly to 35b0374 without moving a ref. Consumer CI at readback: Suite strategy QA in_progress; Suite Yi Lab QA success; Suite laboratory QA in_progress. No gameplay or release admission. Remaining work: 12 shared rule gaps, 53 item/20 rune rule gaps, 66 complete formula-reference identities, and unresolved identity/patch scopes. Evidence-only checkpoint.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)
