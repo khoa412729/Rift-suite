@@ -124,3 +124,6 @@ Spell/item depth follow-up (2026-12-09): prior a8d15f6eeebad474a4c333799293b08aa
 
 
 Semantic correction: two new 7.2 Physical Vamp claims (Mercurial Scimitar 10%, Gunmetal Greaves 5%) now use distinct stats.physical_vamp field, not lifesteal. Claim IDs retained; prior historical claims unchanged. Ledger count remains 2573; 55 total newly registered fields. Field presence regenerated; native candidate QA pending.
+
+
+Equipment breadth C3 candidate (2026-12-09): baseline b62331f66760a5fc3b64ea39204b45ddd9d3585e all four CI PASS. Ledger 2573→2733 (+160); catalog 175, any nonnull reference 107→160, publisher reference 107→160, publisher rules 89→101, publisher numeric 95→148. 21 typed fields; full 175-item pinned pointer/question inventory and four explicit interaction questions; two identity variants withheld. Historical patch scope, recipe-only prices labeled, no exact Ranked admission. Derived reports recomputed against baseline, native refresh/QA not executed locally; CI required. No scoring, runtime, protected pins, rights or release changes.

@@ -764,6 +764,90 @@
       "stats.physical_vamp": [
         "probability",
         "ratio"
+      ],
+      "effect.magic_damage_taken_amp": [
+        "probability",
+        "ratio"
+      ],
+      "effect.aura_range_meters": [
+        "nonnegative",
+        "meters"
+      ],
+      "effect.heal_base": [
+        "nonnegative",
+        "health"
+      ],
+      "effect.heal_ap_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.takedown_credit_window": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.attack_range_bonus": [
+        "nonnegative",
+        "distance"
+      ],
+      "effect.damage_amp_max_distance": [
+        "nonnegative",
+        "distance"
+      ],
+      "effect.damage_storage_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.storage_cap_range": [
+        "range_pair",
+        "health"
+      ],
+      "effect.mana_stack_cap": [
+        "nonnegative",
+        "resource"
+      ],
+      "effect.mana_charge_triggers": [
+        "integer",
+        "triggers"
+      ],
+      "effect.mana_charge_window": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.ad_max_mana_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.on_hit_max_mana_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.ability_max_mana_ratio_melee": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.ability_max_mana_ratio_ranged": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.ultimate_haste": [
+        "nonnegative",
+        "haste"
+      ],
+      "effect.damage_base": [
+        "nonnegative",
+        "damage"
+      ],
+      "effect.activation_delay_max": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.attack_speed_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.movement_speed_ranged_flat": [
+        "nonnegative",
+        "movement_speed"
       ]
     },
     "rune": {

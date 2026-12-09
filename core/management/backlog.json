@@ -216,9 +216,13 @@
           "commit": "ecc6be0ffd885d20f9621c38809e66f46e4a4612",
           "run_id": 48218384347,
           "check": "Core 133 tests and reference artifact verified; scoped C0 accepted; C1/C2 partial, no canonical release."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "item_breadth_batch: 107→160 pinned publisher references; candidate CI pending."
         }
       ],
-      "next_action": "C1–C4: reuse contract/fields/typed validation; extend only necessary identity/component/condition semantics."
+      "next_action": "C3: resolve remaining publisher-missing equipment identities in item_breadth_batch, then precise passive formulas, trigger/target/timing and interaction exceptions; no current scope admission."
     },
     {
       "id": "RC-006",
@@ -328,9 +332,13 @@
           "commit": "ecc6be0ffd885d20f9621c38809e66f46e4a4612",
           "run_id": 48218384347,
           "check": "Core 133 tests and reference artifact verified; scoped C0 accepted; C1/C2 partial, no canonical release."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "item_breadth_batch: 107→160 pinned publisher references; candidate CI pending."
         }
       ],
-      "next_action": "C1–C4: scoped factual review and historical changes; distinguish mirrors/conflicts/unknowns."
+      "next_action": "C3: resolve remaining publisher-missing equipment identities in item_breadth_batch, then precise passive formulas, trigger/target/timing and interaction exceptions; no current scope admission."
     },
     {
       "id": "RC-008",
@@ -460,9 +468,13 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "Separated two 7.2 Physical Vamp claims from lifesteal; preserved IDs and historical records. Native CI pending."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "item_breadth_batch: 107→160 pinned publisher references; candidate CI pending."
         }
       ],
-      "next_action": "C3: retain unresolved exact-scope rune mechanisms; continue equipment, summoner spells, combat and quantitative consumer demands."
+      "next_action": "C3: resolve remaining publisher-missing equipment identities in item_breadth_batch, then precise passive formulas, trigger/target/timing and interaction exceptions; no current scope admission."
     },
     {
       "id": "RC-009",
