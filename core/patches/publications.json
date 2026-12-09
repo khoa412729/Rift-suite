@@ -67,6 +67,14 @@
       "claim_id": "publication-7.3g",
       "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
       "deployment_status": "unverified"
+    },
+    {
+      "id": "7.3h",
+      "previous_publication": "7.3g",
+      "publication_date": "2026-12-09",
+      "claim_id": "publication-7.3h",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "deployment_status": "unverified"
     }
   ]
 }

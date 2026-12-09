@@ -33,6 +33,11 @@ def select(records, receipt, entity, patch, field=None, map_id="summoners_rift",
             "records": matched, "canonical_value": None, "current_shop_legal": None,
             "runtime_activation_allowed": False}
 
+def current_receipt(demand):
+    base = demand["item_rift_scope"]
+    follow = demand["item_rift_scope_followup"]
+    return {**base, "reviewed_claims": {**base["reviewed_claims"], **follow["reviewed_claims"]}}
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--entity", required=True)
@@ -41,7 +46,7 @@ def main():
     parser.add_argument("--map", default="summoners_rift")
     parser.add_argument("--mode", default="standard_balance")
     a = parser.parse_args()
-    print(json.dumps(select(load("knowledge/research.json")["records"], load("knowledge/consumer_demand.json")["item_rift_scope"], a.entity, a.patch, a.field, a.map, a.mode), ensure_ascii=False, sort_keys=True))
+    print(json.dumps(select(load("knowledge/research.json")["records"], current_receipt(load("knowledge/consumer_demand.json")), a.entity, a.patch, a.field, a.map, a.mode), ensure_ascii=False, sort_keys=True))
 
 if __name__ == "__main__":
     main()

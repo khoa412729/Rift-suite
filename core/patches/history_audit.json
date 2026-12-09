@@ -2,7 +2,7 @@
   "schema": 1,
   "as_of": "2026-12-09",
   "scope": "comparison of publisher-reported before/after values only; no patch carry-forward",
-  "series_count": 246,
+  "series_count": 250,
   "transition_count": 6,
   "mismatch_count": 0,
   "nonadjacent_count": 3,

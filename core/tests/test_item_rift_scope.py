@@ -56,3 +56,29 @@ class ItemRiftScopeTests(unittest.TestCase):
         out = select(self.rows, self.receipt, "item:guinsoo-s-rageblade", "7.3", "effect.on_hit_magic_damage")
         self.assertEqual([r["record"]["value"] for r in out["records"]], [30])
         self.assertFalse(out["runtime_activation_allowed"])
+
+    def test_followup_partition_and_exact_patch(self):
+        from collections import Counter
+        from tools.item_rift_scope import current_receipt
+        demand = load("knowledge/consumer_demand.json")
+        follow = demand["item_rift_scope_followup"]
+        pending = {r["id"] for r in self.rows if r["domain"] == "item" and r["mode"] == "standard_balance" and r["id"] not in self.receipt["reviewed_claims"]}
+        self.assertEqual(len(pending), 769)
+        self.assertEqual(pending, set(follow["dispositions"]))
+        self.assertEqual(dict(Counter(follow["dispositions"].values())), follow["counts"])
+        self.assertEqual({cid for cid, state in follow["dispositions"].items() if state == "reviewed_standard_section"}, set(follow["reviewed_claims"]) & pending)
+        all_rows = load("knowledge/research.json")["records"]
+        receipt = current_receipt(demand)
+        by_id = {r["id"]: r for r in all_rows}
+        for cid, review in follow["reviewed_claims"].items():
+            row = by_id[cid]
+            self.assertEqual((row["domain"],row["mode"],row["region"],row["source_id"]),("item","standard_balance","global","riot_global"))
+            for k in ("entity_id","patch","field","source_locator"):
+                self.assertEqual(review[k],row[k])
+            validate_field(row)
+        self.assertEqual(len(follow["catalog_candidates"]),177)
+        self.assertTrue(all(c["current_shop_legal"] is None for c in follow["catalog_candidates"]))
+        out = select(all_rows, receipt, "item:blade-of-the-ruined-king", "7.3h", "effect.target_current_health_ratio_melee")
+        self.assertEqual([r["record"]["value"] for r in out["records"]],[0.09])
+        self.assertIsNone(out["canonical_value"])
+        self.assertFalse(out["runtime_activation_allowed"])
