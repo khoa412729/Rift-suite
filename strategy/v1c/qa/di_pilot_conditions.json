@@ -161,24 +161,35 @@
         {
           "id": "w_ally_defense",
           "requires": {
-            "wAvailable": true,
             "validAlly": true,
-            "arrived": true
+            "arrived": true,
+            "wDefenseActive": true
           },
-          "yes": "Xét phần giáp/kháng phép được cấp sau khi đến đồng minh.",
-          "no": "Không tính bảo vệ từ W nếu chưa đáp hoặc không có mục tiêu hợp lệ.",
-          "unknown": "Kiểm tra khả năng tiếp cận và thời điểm đến đồng minh."
+          "yes": "Xét phần giáp/kháng phép thực sự còn hiệu lực trên đồng minh sau khi đáp.",
+          "no": "Không tính buff W nếu chưa đáp, mục tiêu không hợp lệ hoặc buff đã hết.",
+          "unknown": "Kiểm tra đồng minh đã nhận buff W và buff còn hiệu lực hay không."
         },
         {
-          "id": "r_control",
+          "id": "r_interrupt",
           "requires": {
-            "rAvailable": true,
+            "rCastEligible": true,
             "eligibleHit": true,
             "interruptible": true
           },
-          "yes": "Cân nhắc R phản mở nếu hiệu ứng khống chế đủ điều kiện; không bảo đảm cắt mọi kỹ năng.",
-          "no": "Không dựa vào giả định R chắc chắn ngắt lần tiếp cận này.",
-          "unknown": "Kiểm tra điểm trúng, trạng thái khống chế và khả năng ngắt; giữ phương án khác."
+          "yes": "Cân nhắc ngắt lần tiếp cận nếu R trúng đúng cửa sổ có thể ngắt.",
+          "no": "Không dựa vào việc R ngắt lần tiếp cận này; vẫn xét phản mở sau khi địch đáp.",
+          "unknown": "Kiểm tra R trúng đúng cửa sổ và lần tiếp cận có thể bị ngắt."
+        },
+        {
+          "id": "r_post_arrival",
+          "requires": {
+            "rCastEligible": true,
+            "enemyArrived": true,
+            "postArrivalControlEligible": true
+          },
+          "yes": "Xét R để khống chế sau khi đối thủ đáp, nếu mục tiêu đủ điều kiện.",
+          "no": "Không tính phần khống chế sau đáp trong tình huống này.",
+          "unknown": "Kiểm tra đối thủ đã đáp và có thể chịu khống chế; không suy ra từ danh tính."
         }
       ],
       "cases": [
@@ -188,16 +199,19 @@
             "eActive": true,
             "eligibleProjectile": true,
             "intersectsFacingShield": true,
-            "wAvailable": true,
             "validAlly": true,
             "arrived": true,
-            "rAvailable": true,
             "eligibleHit": false,
-            "interruptible": true
+            "interruptible": true,
+            "wDefenseActive": true,
+            "rCastEligible": true,
+            "enemyArrived": false,
+            "postArrivalControlEligible": false
           },
           "expected": [
             "yes",
             "yes",
+            "no",
             "no"
           ]
         },
@@ -207,17 +221,20 @@
             "eActive": true,
             "eligibleProjectile": true,
             "intersectsFacingShield": false,
-            "wAvailable": true,
             "validAlly": true,
             "arrived": false,
-            "rAvailable": true,
             "eligibleHit": true,
-            "interruptible": true
+            "interruptible": true,
+            "wDefenseActive": false,
+            "rCastEligible": true,
+            "enemyArrived": false,
+            "postArrivalControlEligible": false
           },
           "expected": [
             "no",
             "no",
-            "yes"
+            "yes",
+            "no"
           ]
         },
         {
@@ -226,14 +243,17 @@
             "eActive": true,
             "eligibleProjectile": false,
             "intersectsFacingShield": true,
-            "wAvailable": false,
             "validAlly": true,
             "arrived": false,
-            "rAvailable": true,
             "eligibleHit": true,
-            "interruptible": false
+            "interruptible": false,
+            "wDefenseActive": false,
+            "rCastEligible": true,
+            "enemyArrived": false,
+            "postArrivalControlEligible": false
           },
           "expected": [
+            "no",
             "no",
             "no",
             "no"
@@ -245,14 +265,17 @@
             "eActive": false,
             "eligibleProjectile": true,
             "intersectsFacingShield": true,
-            "wAvailable": true,
             "validAlly": true,
             "arrived": true,
-            "rAvailable": false
+            "wDefenseActive": true,
+            "rCastEligible": false,
+            "enemyArrived": false,
+            "postArrivalControlEligible": false
           },
           "expected": [
             "no",
             "yes",
+            "no",
             "no"
           ]
         },
@@ -262,7 +285,48 @@
           "expected": [
             "unknown",
             "unknown",
+            "unknown",
             "unknown"
+          ]
+        },
+        {
+          "id": "after_uninterruptible_arrival",
+          "facts": {
+            "eActive": true,
+            "eligibleProjectile": false,
+            "intersectsFacingShield": false,
+            "validAlly": true,
+            "arrived": true,
+            "wDefenseActive": true,
+            "rCastEligible": true,
+            "eligibleHit": true,
+            "interruptible": false,
+            "enemyArrived": true,
+            "postArrivalControlEligible": true
+          },
+          "expected": [
+            "no",
+            "yes",
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "id": "w_buff_expired",
+          "facts": {
+            "eActive": false,
+            "validAlly": true,
+            "arrived": true,
+            "wDefenseActive": false,
+            "rCastEligible": false,
+            "enemyArrived": true,
+            "postArrivalControlEligible": true
+          },
+          "expected": [
+            "no",
+            "no",
+            "no",
+            "no"
           ]
         }
       ]

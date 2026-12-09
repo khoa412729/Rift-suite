@@ -123,7 +123,7 @@ with sync_playwright() as w:
     print("DI_YI_STRATEGY " + json.dumps({'rows':di_rows,'scope':'actual prematch output; no live readiness or target-selection policy'},ensure_ascii=False,sort_keys=True))
     from qa_di_pilot import run as run_di_pilot
     di_pilot=run_di_pilot(p)
-    ck(di_pilot['matchedCases']==42 and di_pilot['draftContexts']==8,'DI four-pilot conditional shadow')
+    ck(di_pilot['matchedCases']==46 and di_pilot['draftContexts']==8,'DI four-pilot conditional shadow')
     print("DI_SHADOW " + json.dumps(di_pilot,ensure_ascii=False,sort_keys=True))
     ck(not errors and not requests,'offline no page errors')
     browser.close()

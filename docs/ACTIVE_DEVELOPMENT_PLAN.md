@@ -115,3 +115,5 @@ Start DI-01 from the live development branch and module AGENTS.md. Read relevant
 ### Four-pilot conditional shadow preparation
 
 [Research-only comparator and predeclared defense/condition fixtures](audit/di04/FOUR_PILOT_SCOPE.md) exercise actual current advice plus explicitly supplied hypothetical states, not live inference or alternative ranking. Galio/Braum use generic Laboratory shield/reduction/resistance tests; E interception geometry remains unsupported. Prior Yi/Kog models reused. Nimbus correction: Lab applies the existing owner-authorized Sorcery row 3 runtime override; historical pin/source conflict remains, but no current provisional runtime discrepancy. CI pending; DI-02/03 exit and DI-04 rank acceptance remain open.
+
+Temporal refinement: separate Braum W active defense from previous arrival and R approach interruption from post-arrival control; 46 matched shadow rows instead of 42. Preserve first candidate and its execution history.
