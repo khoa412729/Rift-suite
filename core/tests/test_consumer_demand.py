@@ -6,6 +6,10 @@ class ConsumerDemandTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.k,cls.c,cls.m,cls.l,cls.rec=current()
+        # The recorded batches predate component-level research. New claims append;
+        # validate their historical projections against that immutable prefix.
+        cls.history=cls.l[:cls.rec["family_batch"]["ledger_after"]]
+        cls.history_queue=[x["entity_id"] for x in cls.rec["family_batch"]["formula_reference_projection"]["rows"]]
     def test_full_roster_projection(self):
         actual=project(self.k,self.c,self.m,self.l,self.rec["identity_aliases"])
         expected=self.rec["inventory"]
@@ -16,15 +20,15 @@ class ConsumerDemandTests(unittest.TestCase):
         self.assertEqual(actual["ready_mechanism_rule_queue"],self.rec["ready_mechanism_rule_queue"])
     def test_before_after(self):
         new=set(self.rec["new_claim_ids"] + self.rec["continuation"]["new_claim_ids"] + self.rec["numerical_reference_batch"]["new_claim_ids"] + self.rec["accelerated_batch"]["new_claim_ids"] + self.rec["targeted_batch"]["new_claim_ids"] + self.rec["family_batch"]["new_claim_ids"])
-        before=[r for r in self.l if r["id"] not in new]
-        self.assertEqual(len(self.l)-len(before),len(new))
+        before=[r for r in self.history if r["id"] not in new]
+        self.assertEqual(len(self.history)-len(before),len(new))
         self.assertEqual(project(self.k,self.c,self.m,before,self.rec["identity_aliases"])["coverage"],self.rec["inventory"]["before"])
     def test_no_unversioned_promotion(self):
-        rows=[r for r in self.l if r["id"] in self.rec["new_claim_ids"]]
+        rows=[r for r in self.history if r["id"] in self.rec["new_claim_ids"]]
         self.assertEqual(len(rows),21)
         for r in rows:
             self.assertIn((r["patch"],r["region"],r["mode"]),(("unknown","unspecified","unspecified"),("7.3","global","standard_balance")))
-            q=lookup(self.l,r["entity_id"],"effect.rule","7.3g","global","ranked")
+            q=lookup(self.history,r["entity_id"],"effect.rule","7.3g","global","ranked")
             self.assertEqual(q["state"],"no_exact_scope")
             self.assertIsNone(q["canonical_value"])
             self.assertIn(r["id"],q["historical_or_other_scope_ids"])
@@ -52,30 +56,30 @@ class ConsumerDemandTests(unittest.TestCase):
         self.assertEqual(labels[("Hwei","Pool of Reflection")]["candidate_parents"],["ability:hwei-ww"])
         self.assertEqual(len(labels[("Singed","Fling / Mega Adhesive")]["candidate_parents"]),2)
     def test_twitch_historical_scope_isolated(self):
-        q=lookup(self.l,"ability:twitch-p","effect.rule","7.3","global","standard_balance")
+        q=lookup(self.history,"ability:twitch-p","effect.rule","7.3","global","standard_balance")
         self.assertEqual(q["state"],"reference_only")
         self.assertIsNone(q["canonical_value"])
         self.assertIn("publisher-undated-twitch-p-rule-20261209",q["historical_or_other_scope_ids"])
-        self.assertEqual(lookup(self.l,"ability:twitch-p","effect.rule","7.3g","global","ranked")["state"],"no_exact_scope")
+        self.assertEqual(lookup(self.history,"ability:twitch-p","effect.rule","7.3g","global","ranked")["state"],"no_exact_scope")
 
     def test_c2_c3_continuation_scope(self):
         batch=self.rec["continuation"]
-        rows=[r for r in self.l if r["id"] in batch["new_claim_ids"]]
+        rows=[r for r in self.history if r["id"] in batch["new_claim_ids"]]
         self.assertEqual(len(rows),14)
         self.assertEqual(sum(r["domain"]=="ability" for r in rows),4)
         for r in rows:
-            q=lookup(self.l,r["entity_id"],r["field"],"7.3g","global","ranked")
+            q=lookup(self.history,r["entity_id"],r["field"],"7.3g","global","ranked")
             self.assertIsNone(q["canonical_value"])
             self.assertIn(r["id"],q["historical_or_other_scope_ids"])
             self.assertIn(r["patch"],("unknown","7.3","7.3g"))
         self.assertEqual(batch["shared_before"]-batch["shared_after"],4)
         self.assertEqual(batch["after"],self.rec["numerical_reference_batch"]["before"])
-        prior=[r for r in self.l if r["id"] not in batch["new_claim_ids"] + self.rec["numerical_reference_batch"]["new_claim_ids"] + self.rec["accelerated_batch"]["new_claim_ids"] + self.rec["targeted_batch"]["new_claim_ids"] + self.rec["family_batch"]["new_claim_ids"]]
+        prior=[r for r in self.history if r["id"] not in batch["new_claim_ids"] + self.rec["numerical_reference_batch"]["new_claim_ids"] + self.rec["accelerated_batch"]["new_claim_ids"] + self.rec["targeted_batch"]["new_claim_ids"] + self.rec["family_batch"]["new_claim_ids"]]
         self.assertEqual(project(self.k,self.c,self.m,prior,self.rec["identity_aliases"])["coverage"],batch["before"])
 
     def test_c4_rank_parameters(self):
         batch=self.rec["numerical_reference_batch"]
-        rows=[r for r in self.l if r["id"] in batch["new_claim_ids"]]
+        rows=[r for r in self.history if r["id"] in batch["new_claim_ids"]]
         self.assertEqual(len(rows),12)
         by={(r["entity_id"],r["field"]):r["value"] for r in rows}
         self.assertEqual(by[("ability:tristana-w","damage.base_by_rank")],[80,120,160,200])
@@ -85,31 +89,31 @@ class ConsumerDemandTests(unittest.TestCase):
         self.assertEqual({f for e,f in by if e=="ability:senna-q"},{"damage.base_by_rank"})
         for r in rows:
             self.assertEqual((r["patch"],r["region"],r["mode"]),("7.3","global","standard_balance"))
-            self.assertIn(r["entity_id"],self.rec["model_demand"]["lab"]["local_only_formula_queue"])
-            self.assertIsNone(lookup(self.l,r["entity_id"],r["field"],"7.3g","global","ranked")["canonical_value"])
+            self.assertIn(r["entity_id"],self.history_queue)
+            self.assertIsNone(lookup(self.history,r["entity_id"],r["field"],"7.3g","global","ranked")["canonical_value"])
         self.assertEqual(batch["formula_queue_before"],batch["formula_queue_after"])
         self.assertEqual(batch["after"],self.rec["accelerated_batch"]["before"])
-        prior=[r for r in self.l if r["id"] not in batch["new_claim_ids"] + self.rec["accelerated_batch"]["new_claim_ids"] + self.rec["targeted_batch"]["new_claim_ids"] + self.rec["family_batch"]["new_claim_ids"]]
+        prior=[r for r in self.history if r["id"] not in batch["new_claim_ids"] + self.rec["accelerated_batch"]["new_claim_ids"] + self.rec["targeted_batch"]["new_claim_ids"] + self.rec["family_batch"]["new_claim_ids"]]
         self.assertEqual(project(self.k,self.c,self.m,prior,self.rec["identity_aliases"])["coverage"],batch["before"])
 
     def test_accelerated_batch(self):
         batch=self.rec["accelerated_batch"]
-        rows=[r for r in self.l if r["id"] in batch["new_claim_ids"]]
+        rows=[r for r in self.history if r["id"] in batch["new_claim_ids"]]
         self.assertEqual(len(rows),batch["ledger_after"]-batch["ledger_before"])
         self.assertEqual(batch["ledger_after"],self.rec["targeted_batch"]["ledger_before"])
         self.assertTrue(all(r["mode"]=="standard_balance" and r["region"]=="global" for r in rows))
         self.assertEqual(batch["after"],self.rec["targeted_batch"]["before"])
-        prior=[r for r in self.l if r["id"] not in batch["new_claim_ids"] + self.rec["targeted_batch"]["new_claim_ids"] + self.rec["family_batch"]["new_claim_ids"]]
+        prior=[r for r in self.history if r["id"] not in batch["new_claim_ids"] + self.rec["targeted_batch"]["new_claim_ids"] + self.rec["family_batch"]["new_claim_ids"]]
         self.assertEqual(project(self.k,self.c,self.m,prior,self.rec["identity_aliases"])["coverage"],batch["before"])
         self.assertEqual(batch["shared_before"],batch["shared_after"])
-        self.assertEqual(batch["formula_queue_unchanged"],len(self.rec["model_demand"]["lab"]["local_only_formula_queue"]))
+        self.assertEqual(batch["formula_queue_unchanged"],len(self.history_queue))
         for r in rows:
-            self.assertIsNone(lookup(self.l,r["entity_id"],r["field"],"7.3g","global","ranked")["canonical_value"])
+            self.assertIsNone(lookup(self.history,r["entity_id"],r["field"],"7.3g","global","ranked")["canonical_value"])
 
     def test_targeted_batch_scope_and_dependencies(self):
         from tools.consumer_demand import scoped_reference_projection
         batch=self.rec["targeted_batch"]
-        rows=[r for r in self.l if r["id"] in batch["new_claim_ids"]]
+        rows=[r for r in self.history if r["id"] in batch["new_claim_ids"]]
         self.assertEqual(len(rows),batch["ledger_after"]-batch["ledger_before"])
         self.assertEqual(batch["ledger_after"],self.rec["family_batch"]["ledger_before"])
         self.assertEqual(batch["after"],self.rec["family_batch"]["before"])
@@ -118,10 +122,10 @@ class ConsumerDemandTests(unittest.TestCase):
         self.assertEqual({x["entity_id"] for x in batch["shared_review"]},set(batch["shared_before"]))
         for x in batch["shared_review"]:
             self.assertFalse(x["community_content_ingested"])
-        snapshot=[r for r in self.l if r["id"] not in self.rec["family_batch"]["new_claim_ids"]]
+        snapshot=[r for r in self.history if r["id"] not in self.rec["family_batch"]["new_claim_ids"]]
         prior=[r for r in snapshot if r["id"] not in batch["new_claim_ids"]]
         self.assertEqual(project(self.k,self.c,self.m,prior,self.rec["identity_aliases"])["coverage"],batch["before"])
-        queue=self.rec["model_demand"]["lab"]["local_only_formula_queue"]
+        queue=self.history_queue
         self.assertEqual(len(queue),66)
         projection=batch["formula_reference_projection"]
         actual=scoped_reference_projection(queue,snapshot)
@@ -129,20 +133,20 @@ class ConsumerDemandTests(unittest.TestCase):
         self.assertEqual(sum(bool(x["groups"]) for x in actual),projection["after_nonempty"])
         self.assertEqual(sum(bool(x["groups"]) for x in scoped_reference_projection(queue,prior)),projection["before_nonempty"])
         for r in rows:
-            self.assertIsNone(lookup(self.l,r["entity_id"],r["field"],"7.3g","global","ranked")["canonical_value"])
+            self.assertIsNone(lookup(self.history,r["entity_id"],r["field"],"7.3g","global","ranked")["canonical_value"])
 
     def test_family_batch_provenance_and_scope(self):
         from tools.consumer_demand import scoped_reference_projection
         batch=self.rec["family_batch"]
-        rows=[r for r in self.l if r["id"] in batch["new_claim_ids"]]
+        rows=[r for r in self.history if r["id"] in batch["new_claim_ids"]]
         self.assertEqual(len(rows),batch["ledger_after"]-batch["ledger_before"])
-        self.assertEqual(len(self.l),batch["ledger_after"])
-        self.assertEqual(batch["after"],self.rec["inventory"]["after"])
+        self.assertEqual(len(self.history),batch["ledger_after"])
+        self.assertEqual(batch["after"],project(self.k,self.c,self.m,self.history,self.rec["identity_aliases"])["coverage"])
         self.assertEqual(set(batch["shared_before"])-set(batch["shared_after"]),{"ability:jax-e","ability:morgana-e","ability:tryndamere-r"})
-        prior=[r for r in self.l if r["id"] not in batch["new_claim_ids"]]
+        prior=[r for r in self.history if r["id"] not in batch["new_claim_ids"]]
         self.assertEqual(project(self.k,self.c,self.m,prior,self.rec["identity_aliases"])["coverage"],batch["before"])
-        queue=self.rec["model_demand"]["lab"]["local_only_formula_queue"]
-        actual=scoped_reference_projection(queue,self.l)
+        queue=self.history_queue
+        actual=scoped_reference_projection(queue,self.history)
         self.assertEqual(actual,batch["formula_reference_projection"]["rows"])
         self.assertEqual(len(queue),66)
         self.assertTrue(all(not x["source_import"] and x["disposition"]=="exact_7.3g_mechanism_open" for x in batch["shared_trace"]))
@@ -150,5 +154,13 @@ class ConsumerDemandTests(unittest.TestCase):
         self.assertIn(batch["consumer_conflict_candidate"]["core_reference_id"],batch["new_claim_ids"])
         self.assertIn(batch["consumer_conflict_candidate"]["strategy_claim_id"],{c["id"] for c in self.c})
         for r in rows:
-            self.assertIsNone(lookup(self.l,r["entity_id"],r["field"],"7.3g","global","ranked")["canonical_value"])
+            self.assertIsNone(lookup(self.history,r["entity_id"],r["field"],"7.3g","global","ranked")["canonical_value"])
             self.assertEqual((r["region"],r["mode"]),("global","standard_balance"))
+
+    def test_historical_prefix_preserved(self):
+        # Existing receipts require append-only additions; deletion/reordering
+        # inside the historical prefix is an explicit migration, not refresh.
+        history_ids=[r["id"] for r in self.history]
+        self.assertEqual(history_ids,self.rec["component_demand"]["historical_ledger"]["ordered_claim_ids"])
+        self.assertEqual(len(history_ids),len(set(history_ids)))
+        self.assertEqual(len(history_ids),self.rec["family_batch"]["ledger_after"])

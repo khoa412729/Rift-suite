@@ -105,14 +105,14 @@ def model_projection(k,p,lab,metadata,research,tags,ledger,strategy_queue):
                         name_mismatches=mismatch,research_seeds=len(seeds),source_question_count=sum(x["question_count"] for x in seeds),
                         seed_rule_refs=sum(bool(x["core_rule_refs"]) for x in seeds),seeds=seeds,shared_strategy_yi_missing_rule=shared))
 
-def current_models():
+def current_models(strategy_queue=None):
     root=ROOT.parent
     k,p=read_originals(root/"laboratory",load("baseline/r2_manifest.json"))
     def read(relative):return json.loads((root/relative).read_text())
     rec=load("knowledge/consumer_demand.json")
     return model_projection(k,p,read("laboratory/quality/coverage.json"),read("yi-lab/data/champion_metadata.json"),
          read("yi-lab/data/champion_research.json"),read("yi-lab/data/mechanism_map.json"),load("knowledge/research.json")["records"],
-         rec["ready_mechanism_rule_queue"])
+         rec["ready_mechanism_rule_queue"] if strategy_queue is None else strategy_queue)
 
 
 def scoped_reference_projection(entities,ledger):
@@ -125,6 +125,20 @@ def scoped_reference_projection(entities,ledger):
                          fields=sorted({r["field"] for r in rows}))
                          for scope,rows in sorted(by_entity[entity].items())])
             for entity in entities]
+
+def live_demand_updates():
+    """Refresh only derived current coverage and queues; identity review stays explicit."""
+    k,c,m,l,rec=current()
+    actual=project(k,c,m,l,rec["identity_aliases"])
+    for key in ("roster","nominal_slots","role_counts","strategy_capability_rows","exact_name",
+                "explicit_name_alias","unresolved_rows","distinct_resolved_slots"):
+        if actual[key]!=rec["inventory"][key]:
+            raise ValueError("identity/roster review required: "+key)
+    if actual["unresolved_capability_rows"]!=rec["unresolved_capability_rows"]:
+        raise ValueError("capability identity review required")
+    queue=actual["ready_mechanism_rule_queue"]
+    return dict(inventory=dict(rec["inventory"],after=actual["coverage"]),
+                ready_mechanism_rule_queue=queue,model_demand=current_models(queue))
 
 def main():
     k,c,m,l,rec=current()

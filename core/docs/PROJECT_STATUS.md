@@ -38,6 +38,8 @@ Component demand correction (owner approved): legacy 66-slot damage.formula queu
 
 Component demand refinement: six typed ability vocabulary additions (target current/max health ratios, healing base/AP/AD, generic shield AP) resolve all three declared parameter field-mapping holes; no values added to the 740-record research ledger. 169 parameter needs classified by candidate scope: {"other_scope_only":43,"no_reference":126}; 0 unmapped. Removed broad damage.formula/range and shield range as direct base-parameter discovery fields. Component projection is auto-refreshed by existing refresh_research command; original source pin and historical 66 diagnostic preserved. No candidate is a model match or canonical value; all 169 parameter needs and 209 mechanism questions remain open for component/scope review. CI for initial component candidate ac32147 PASS; refinement pending.
 
+Component-demand future-ready refinement: keep the 740-record historical prefix fixed by ordered claim IDs, retain old batch assertions on their historical inputs, and regenerate current model/roster/demand projections with the existing refresh command. Tests now admit new valid reference fields and exact-scope candidates without ever treating them as admitted model facts; synthetic future-reference test verifies healing and damage isolation. No research values added, no validator/gate lowered; CI pending.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)

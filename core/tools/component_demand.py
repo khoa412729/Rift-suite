@@ -118,10 +118,14 @@ def refresh(write=False):
     # Only derived component projection; preserve source provenance and acceptance history.
     path=ROOT/"knowledge/consumer_demand.json"
     record=load("knowledge/consumer_demand.json")
+    from tools.consumer_demand import live_demand_updates
     result=current()
-    changed=any(record["component_demand"][key]!=value for key,value in result.items())
+    live=live_demand_updates()
+    changed=(any(record["component_demand"][key]!=value for key,value in result.items()) or
+             any(record[key]!=value for key,value in live.items()))
     if changed and write:
         record["component_demand"].update(result)
+        record.update(live)
         tmp=path.with_suffix(".json.tmp")
         tmp.write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         tmp.replace(path)
@@ -130,7 +134,7 @@ def refresh(write=False):
 def main():
     import argparse
     parser=argparse.ArgumentParser()
-    parser.add_argument("--write",action="store_true",help="Regenerate only the component demand projection")
+    parser.add_argument("--write",action="store_true",help="Regenerate current demand projections; preserve historical evidence")
     parser.add_argument("--check",action="store_true",help="Check projection without changing it")
     args=parser.parse_args()
     if args.write or args.check:

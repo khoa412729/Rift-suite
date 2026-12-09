@@ -47,7 +47,7 @@ class ComponentDemandTests(unittest.TestCase):
         self.assertGreater(self.result["summary"]["parameters_with_candidate"],0)
         self.assertEqual(self.result["summary"]["schema_mapping_review"],0)
 
-    def test_vocabulary_types_and_no_claim_injection(self):
+    def test_vocabulary_types_and_valid_future_claims(self):
         from tools.field_types import validate_field
         for key,spec in self.rec["vocabulary_extension"]["new_fields"].items():
             self.assertEqual(load("knowledge/fields.json")["domains"]["ability"][key],spec)
@@ -56,7 +56,10 @@ class ComponentDemandTests(unittest.TestCase):
             validate_field(r)
             with self.assertRaises(ValueError):
                 validate_field(dict(r,value=-1))
-            self.assertFalse(any(x["field"]==key and x["domain"]=="ability" for x in load("knowledge/research.json")["records"]))
+            for claim in load("knowledge/research.json")["records"]:
+                if claim["domain"]=="ability" and claim["field"]==key:
+                    validate_field(claim)
+        self.assertEqual(self.rec["vocabulary_extension"]["values_added"],0)
     def test_exact_scope_grouping_and_historical_isolation(self):
         records={r["id"]:r for r in load("knowledge/research.json")["records"]}
         for component in self.result["components"]:
@@ -68,11 +71,32 @@ class ComponentDemandTests(unittest.TestCase):
                         r=records[ident]
                         self.assertEqual([r["patch"],r["region"],r["mode"]],group["scope"])
                 self.assertEqual(sorted(expected),param["candidate_claim_ids"])
-                self.assertNotEqual(param["state"],"exact_ranked_reference_candidate")
+                scopes={tuple(g["scope"]) for g in param["reference_scopes"]}
+                state=("schema_mapping_review" if not param["candidate_fields"] else "no_reference" if not scopes else
+                       "exact_ranked_reference_candidate" if ("7.3g","global","ranked") in scopes else
+                       "target_standard_balance_candidate" if ("7.3g","global","standard_balance") in scopes else "other_scope_only")
+                self.assertEqual(param["state"],state)
                 self.assertFalse(component["admitted"])
-        self.assertGreater(self.result["summary"]["parameter_states"]["no_reference"],0)
+        self.assertEqual(sum(self.result["summary"]["parameter_states"].values()),self.result["summary"]["parameters"])
     def test_refresh_current(self):
         from tools.component_demand import refresh
         result=refresh()
         self.assertFalse(result["changed"])
         self.assertFalse(result["wrote"])
+
+    def test_future_reference_is_discoverable_not_admitted(self):
+        source=(ROOT.parent/self.rec["source"]["path"]).read_text()
+        coverage=json.loads((ROOT.parent/self.rec["source"]["coverage_path"]).read_text())
+        fields=load("knowledge/fields.json")["domains"]["ability"]
+        row=dict(id="synthetic-test-only",entity_id="ability:senna-q",field="healing.ap_ratio",
+                 value=.4,patch="7.3g",region="global",mode="ranked")
+        result=classify(source,coverage,[row],fields)
+        heal=next(x for x in result["components"] if x["entity_id"]=="ability:senna-q" and x["family"]=="healing")
+        damage=next(x for x in result["components"] if x["entity_id"]=="ability:senna-q" and x["family"]=="damage")
+        param=next(x for x in heal["parameters"] if x["parameter"]=="ap")
+        self.assertEqual(param["state"],"exact_ranked_reference_candidate")
+        self.assertEqual(param["candidate_claim_ids"],["synthetic-test-only"])
+        self.assertFalse(heal["admitted"])
+        self.assertFalse(damage["admitted"])
+        self.assertNotIn("synthetic-test-only",[i for p in damage["parameters"] for i in p["candidate_claim_ids"]])
+        self.assertEqual(result["summary"]["admitted_slots"],0)
