@@ -33,7 +33,7 @@ def run(browser,baseline,artifact_dir):
       const picks={},other=opp(x.side);
       for(const [r,n] of Object.entries(x.allies))picks[x.side+(+r+1)]={n,r:+r};
       for(const [r,n] of Object.entries(x.enemies))picks[other+(+r+1)]={n,r:+r};
-      const pool=Object.fromEntries(x.pair.map(n=>[n,2]));
+      const pool=x.onlyPool?x.pool:Object.fromEntries(x.pair.map(n=>[n,2]));
       S=validateState({...cp(DEFAULT),mode:'quick',side:x.side,role:x.role,depth:0,
         weight:x.weight,picks,bans:(x.bans||[]).map(n=>({n,s:other})),onlyPool:true,pool,tab:'draft'});
       reindex();render();
