@@ -794,13 +794,13 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "Rune numeric C3 historical typed parameters",
+    "active_batch": "Rune C3 historical mechanism and selection layout",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Source exact rune selection matrix, Manaflow Band effect, proc exceptions and patch applicability; maintain scope/rights gates.",
-    "tested_commit": "058a5cb8793308aab9f70b72c5bdab2c5468d532",
-    "core_ci": 48252701316
+    "next": "Resolve remaining exact row membership, Manaflow Band effect, proc boundary questions and exact Ranked scope; do not infer legality from catalog.",
+    "tested_commit": "c34ae537e8553b25947bb7ce70e45256495a9ec5",
+    "core_ci": 48254244874
   }
 }

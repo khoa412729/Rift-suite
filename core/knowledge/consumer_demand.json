@@ -24475,5 +24475,1080 @@
         "finding": "Publisher identifies mana support purpose only; no trigger, numeric amount, cap or eligibility. Do not infer effect."
       }
     ]
+  },
+  "rune_mechanism_layout_batch": {
+    "baseline": "c34ae537e8553b25947bb7ce70e45256495a9ec5",
+    "status": "candidate_native_ci_pending",
+    "ledger_before": 2086,
+    "ledger_prefix": 2227,
+    "added_claim_ids": [
+      "runes5-7.1-guardian-trigger-guard-radius-20261209",
+      "runes5-7.1-guardian-effect-guard-window-20261209",
+      "runes5-7.1-guardian-shield-duration-20261209",
+      "runes5-7.1-guardian-shield-bonus-health-ratio-20261209",
+      "runes5-7.1-guardian-cooldown-range-20261209",
+      "runes5-7.2-guardian-shield-bonus-health-ratio-20261209",
+      "runes5-7.2-guardian-cooldown-range-20261209",
+      "runes5-7.1-ice-overlord-effect-ice-zone-duration-20261209",
+      "runes5-7.1-ice-overlord-effect-slow-linger-20261209",
+      "runes5-7.1-ice-overlord-effect-explosion-delay-20261209",
+      "runes5-7.1-ice-overlord-stats-armor-mr-flat-20261209",
+      "runes5-7.1-ice-overlord-stats-bonus-armor-mr-ratio-20261209",
+      "runes5-7.1-ice-overlord-damage-bonus-health-ratio-20261209",
+      "runes5-7.2-ice-overlord-stats-armor-mr-flat-20261209",
+      "runes5-7.2-ice-overlord-stats-bonus-armor-mr-ratio-20261209",
+      "runes5-7.2-ice-overlord-damage-bonus-health-ratio-20261209",
+      "runes5-7.1-empowerment-effect-damage-amp-20261209",
+      "runes5-7.2-empowerment-effect-damage-amp-20261209",
+      "runes5-7.2-fleet-footwork-stats-bonus-attack-speed-ratio-20261209",
+      "runes5-7.2-grasp-of-the-undying-healing-max-health-ratio-20261209",
+      "runes5-7.2-dark-harvest-damage-base-20261209",
+      "runes5-7.2-dark-harvest-damage-per-soul-20261209",
+      "runes5-6.3a-dark-harvest-cooldown-on-takedown-20261209",
+      "runes5-7.2-arcane-comet-damage-per-prior-hit-20261209",
+      "runes5-7.2-phase-rush-stats-ranged-movement-speed-ratio-range-20261209",
+      "runes5-7.2-phase-rush-stats-ability-haste-20261209",
+      "runes5-7.2-phase-rush-stats-slow-resistance-20261209",
+      "runes5-7.2-phase-rush-cooldown-range-20261209",
+      "runes5-3.5-phase-rush-effect-duration-20261209",
+      "runes5-3.5-phase-rush-trigger-combat-entry-window-20261209",
+      "runes5-3.5-phase-rush-effect-trigger-hits-20261209",
+      "runes5-7.1-font-of-life-healing-self-max-health-ratio-20261209",
+      "runes5-7.1-font-of-life-healing-self-ap-ratio-20261209",
+      "runes5-7.1-font-of-life-healing-ally-owner-max-health-ratio-20261209",
+      "runes5-7.1-font-of-life-healing-ally-owner-ap-ratio-20261209",
+      "runes5-7.1-font-of-life-effect-melee-multiplier-20261209",
+      "runes5-7.2-font-of-life-healing-ally-owner-max-health-ratio-20261209",
+      "runes5-7.2-font-of-life-healing-ally-owner-ap-ratio-20261209",
+      "runes5-7.1-cut-down-effect-damage-amp-20261209",
+      "runes5-7.2-cut-down-effect-damage-amp-20261209",
+      "runes5-7.2-brutal-damage-base-20261209",
+      "runes5-7.1-botanist-effect-cryoblossom-slow-duration-20261209",
+      "runes5-7.1-absolute-focus-stats-adaptive-force-range-20261209",
+      "runes5-7.1-ixtali-seedjar-time-first-eligible-20261209",
+      "runes5-7.1-ixtali-seedjar-effect-trinket-replacement-duration-20261209",
+      "runes5-7.1-eyeball-collector-stats-adaptive-force-per-stack-20261209",
+      "runes5-7.2-eyeball-collector-stats-bonus-ad-per-stack-20261209",
+      "runes5-7.2-eyeball-collector-stats-ap-per-stack-20261209",
+      "runes5-7.1-zombie-ward-effect-vision-duration-20261209",
+      "runes5-7.1-zombie-ward-stats-bonus-ad-per-stack-20261209",
+      "runes5-7.1-zombie-ward-stats-ap-per-stack-20261209",
+      "runes5-7.2-zombie-ward-stats-bonus-ad-per-stack-20261209",
+      "runes5-7.2-zombie-ward-stats-ap-per-stack-20261209",
+      "runes5-7.1-relentless-hunter-stats-out-of-combat-movement-speed-base-20261209",
+      "runes5-7.1-relentless-hunter-stats-out-of-combat-movement-speed-per-stack-20261209",
+      "runes5-7.2-sudden-impact-damage-level5-extra-20261209",
+      "runes5-7.2-sudden-impact-damage-level9-extra-20261209",
+      "runes5-6.0-sudden-impact-trigger-damage-window-20261209",
+      "runes5-7.2-transcendence-stats-haste-at-level1-20261209",
+      "runes5-7.2-transcendence-stats-haste-at-level5-20261209",
+      "runes5-7.2-transcendence-effect-on-hit-cooldown-refund-20261209",
+      "runes5-7.2-hextech-flashtraption-cooldown-on-combat-entry-20261209",
+      "runes5-4.3-hextech-flashtraption-effect-channel-duration-20261209",
+      "runes5-7.2-unshakeable-stats-armor-mr-bonus-base-ratio-20261209",
+      "runes5-7.2-unshakeable-stats-armor-mr-bonus-per-enemy-ratio-20261209",
+      "runes5-7.2-overgrowth-trigger-minions-per-growth-20261209",
+      "runes5-7.2-overgrowth-trigger-monsters-per-growth-20261209",
+      "runes5-4.3-courage-of-the-colossus-shield-max-health-ratio-20261209",
+      "runes5-4.3-courage-of-the-colossus-shield-duration-20261209",
+      "runes5-4.2-perseverance-stats-tenacity-ratio-20261209",
+      "runes5-4.2-perseverance-stats-armor-mr-bonus-range-20261209",
+      "runes5-4.2-perseverance-effect-duration-20261209",
+      "runes5-5.1a-first-strike-effect-bonus-true-damage-ratio-20261209",
+      "runes5-5.3d-first-strike-effect-initial-gold-20261209",
+      "runes5-6.3c-first-strike-effect-bonus-true-damage-ratio-20261209",
+      "runes5-7.1-ice-overlord-selection-path-20261209",
+      "runes5-7.1-guardian-selection-path-20261209",
+      "runes5-7.1-empowerment-selection-path-20261209",
+      "runes5-7.1-aery-selection-path-20261209",
+      "runes5-7.1-first-strike-selection-path-20261209",
+      "runes5-7.1-battle-zeal-selection-path-20261209",
+      "runes5-7.1-brutal-selection-path-20261209",
+      "runes5-7.1-triumph-selection-path-20261209",
+      "runes5-7.1-cut-down-selection-path-20261209",
+      "runes5-7.1-botanist-selection-path-20261209",
+      "runes5-7.1-absolute-focus-selection-path-20261209",
+      "runes5-7.1-ixtali-seedjar-selection-path-20261209",
+      "runes5-7.1-gathering-storm-selection-path-20261209",
+      "runes5-7.1-axiom-arcanist-selection-path-20261209",
+      "runes5-7.1-manaflow-band-selection-path-20261209",
+      "runes5-7.1-hextech-flashtraption-selection-path-20261209",
+      "runes5-7.1-transcendence-selection-path-20261209",
+      "runes5-7.1-celerity-selection-path-20261209",
+      "runes5-7.1-scorch-selection-path-20261209",
+      "runes5-7.1-hubris-selection-path-20261209",
+      "runes5-7.1-eyeball-collector-selection-path-20261209",
+      "runes5-7.1-ingenious-hunter-selection-path-20261209",
+      "runes5-7.1-relentless-hunter-selection-path-20261209",
+      "runes5-7.1-zombie-ward-selection-path-20261209",
+      "runes5-7.1-cheap-shot-selection-path-20261209",
+      "runes5-7.1-empowered-attack-selection-path-20261209",
+      "runes5-7.1-font-of-life-selection-path-20261209",
+      "runes5-7.1-demolish-selection-path-20261209",
+      "runes5-7.1-nullifying-orb-selection-path-20261209",
+      "runes5-7.1-nimbus-cloak-selection-path-20261209",
+      "runes5-7.2-sudden-impact-selection-path-20261209",
+      "runes5-7.2-eyeball-collector-selection-path-20261209",
+      "runes5-7.2-zombie-ward-selection-path-20261209",
+      "runes5-7.2-empowered-attack-selection-path-20261209",
+      "runes5-7.2-chain-assault-selection-path-20261209",
+      "runes5-7.2-tyrant-selection-path-20261209",
+      "runes5-7.2-transcendence-selection-path-20261209",
+      "runes5-7.2-hextech-flashtraption-selection-path-20261209",
+      "runes5-7.2-botanist-selection-path-20261209",
+      "runes5-7.2-unshakeable-selection-path-20261209",
+      "runes5-7.2-second-wind-selection-path-20261209",
+      "runes5-7.2-bone-plating-selection-path-20261209",
+      "runes5-7.2-overgrowth-selection-path-20261209",
+      "runes5-7.2-courage-of-the-colossus-selection-path-20261209",
+      "runes5-7.2-font-of-life-selection-path-20261209",
+      "runes5-7.2-perseverance-selection-path-20261209",
+      "runes5-7.2-legend-alacrity-selection-path-20261209",
+      "runes5-7.2-brutal-selection-path-20261209",
+      "runes5-7.2-battle-zeal-selection-path-20261209",
+      "runes5-7.2-cut-down-selection-path-20261209",
+      "runes5-7.1-cheap-shot-selection-row-20261209",
+      "runes5-7.1-empowered-attack-selection-row-20261209",
+      "runes5-7.1-demolish-selection-row-20261209",
+      "runes5-7.1-nullifying-orb-selection-row-20261209",
+      "runes5-7.1-axiom-arcanist-selection-row-20261209",
+      "runes5-7.1-hextech-flashtraption-selection-row-20261209",
+      "runes5-7.1-manaflow-band-selection-row-20261209",
+      "runes5-7.1-celerity-selection-row-20261209",
+      "runes5-7.1-transcendence-selection-row-20261209",
+      "runes5-7.1-gathering-storm-selection-row-20261209",
+      "runes5-7.1-ixtali-seedjar-selection-row-20261209",
+      "runes5-7.1-nimbus-cloak-selection-row-20261209",
+      "runes5-7.1-scorch-selection-row-20261209",
+      "runes5-7.1-rune-path-rework-rule-20261209",
+      "runes5-7.2-first-strike-bounty-exclusion-rule-20261209",
+      "runes5-7.2d-rune-loadout-example-lee-sin-rule-20261209"
+    ],
+    "duplicate_scopes_skipped": [],
+    "stats": {
+      "catalog": 52,
+      "path_referenced": 39,
+      "row_referenced": 13,
+      "exact_ranked_legal": 0,
+      "typed_mechanism_additions": 75,
+      "path_additions": 50,
+      "row_additions": 13,
+      "system_additions": 3
+    },
+    "inventory": [
+      {
+        "entity_id": "rune:aery",
+        "position_claim_ids": [
+          "runes5-7.1-aery-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "keystone",
+            "claim_id": "runes5-7.1-aery-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:arcane-comet",
+        "position_claim_ids": [],
+        "path_scopes": [],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:conqueror",
+        "position_claim_ids": [],
+        "path_scopes": [],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:dark-harvest",
+        "position_claim_ids": [],
+        "path_scopes": [],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:electrocute",
+        "position_claim_ids": [],
+        "path_scopes": [],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:empowerment",
+        "position_claim_ids": [
+          "runes5-7.1-empowerment-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "keystone",
+            "claim_id": "runes5-7.1-empowerment-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:first-strike",
+        "position_claim_ids": [
+          "runes5-7.1-first-strike-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "keystone",
+            "claim_id": "runes5-7.1-first-strike-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:fleet-footwork",
+        "position_claim_ids": [],
+        "path_scopes": [],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:grasp-of-the-undying",
+        "position_claim_ids": [],
+        "path_scopes": [],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:guardian",
+        "position_claim_ids": [
+          "runes5-7.1-guardian-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "keystone",
+            "claim_id": "runes5-7.1-guardian-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:ice-overlord",
+        "position_claim_ids": [
+          "runes5-7.1-ice-overlord-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "keystone",
+            "claim_id": "runes5-7.1-ice-overlord-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:lethal-tempo",
+        "position_claim_ids": [],
+        "path_scopes": [],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:phase-rush",
+        "position_claim_ids": [],
+        "path_scopes": [],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:cheap-shot",
+        "position_claim_ids": [
+          "runes5-7.1-cheap-shot-selection-path-20261209",
+          "runes5-7.1-cheap-shot-selection-row-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "domination",
+            "claim_id": "runes5-7.1-cheap-shot-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [
+          {
+            "patch": "7.1",
+            "row": 1,
+            "claim_id": "runes5-7.1-cheap-shot-selection-row-20261209"
+          }
+        ],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:empowered-attack",
+        "position_claim_ids": [
+          "runes5-7.1-empowered-attack-selection-path-20261209",
+          "runes5-7.1-empowered-attack-selection-row-20261209",
+          "runes5-7.2-empowered-attack-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "domination",
+            "claim_id": "runes5-7.1-empowered-attack-selection-path-20261209"
+          },
+          {
+            "patch": "7.2",
+            "path": "domination",
+            "claim_id": "runes5-7.2-empowered-attack-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [
+          {
+            "patch": "7.1",
+            "row": 1,
+            "claim_id": "runes5-7.1-empowered-attack-selection-row-20261209"
+          }
+        ],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:sudden-impact",
+        "position_claim_ids": [
+          "runes5-7.2-sudden-impact-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.2",
+            "path": "domination",
+            "claim_id": "runes5-7.2-sudden-impact-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:chain-assault",
+        "position_claim_ids": [
+          "runes5-7.2-chain-assault-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.2",
+            "path": "domination",
+            "claim_id": "runes5-7.2-chain-assault-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:hubris",
+        "position_claim_ids": [
+          "runes5-7.1-hubris-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "domination",
+            "claim_id": "runes5-7.1-hubris-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:tyrant",
+        "position_claim_ids": [
+          "runes5-7.2-tyrant-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.2",
+            "path": "domination",
+            "claim_id": "runes5-7.2-tyrant-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:eyeball-collector",
+        "position_claim_ids": [
+          "runes5-7.1-eyeball-collector-selection-path-20261209",
+          "runes5-7.2-eyeball-collector-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "domination",
+            "claim_id": "runes5-7.1-eyeball-collector-selection-path-20261209"
+          },
+          {
+            "patch": "7.2",
+            "path": "domination",
+            "claim_id": "runes5-7.2-eyeball-collector-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:relentless-hunter",
+        "position_claim_ids": [
+          "runes5-7.1-relentless-hunter-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "domination",
+            "claim_id": "runes5-7.1-relentless-hunter-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:zombie-ward",
+        "position_claim_ids": [
+          "runes5-7.1-zombie-ward-selection-path-20261209",
+          "runes5-7.2-zombie-ward-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "domination",
+            "claim_id": "runes5-7.1-zombie-ward-selection-path-20261209"
+          },
+          {
+            "patch": "7.2",
+            "path": "domination",
+            "claim_id": "runes5-7.2-zombie-ward-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:battle-zeal",
+        "position_claim_ids": [
+          "runes5-7.1-battle-zeal-selection-path-20261209",
+          "runes5-7.2-battle-zeal-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "precision",
+            "claim_id": "runes5-7.1-battle-zeal-selection-path-20261209"
+          },
+          {
+            "patch": "7.2",
+            "path": "precision",
+            "claim_id": "runes5-7.2-battle-zeal-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:brutal",
+        "position_claim_ids": [
+          "runes5-7.1-brutal-selection-path-20261209",
+          "runes5-7.2-brutal-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "precision",
+            "claim_id": "runes5-7.1-brutal-selection-path-20261209"
+          },
+          {
+            "patch": "7.2",
+            "path": "precision",
+            "claim_id": "runes5-7.2-brutal-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:triumph",
+        "position_claim_ids": [
+          "runes5-7.1-triumph-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "precision",
+            "claim_id": "runes5-7.1-triumph-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:coup-de-grace",
+        "position_claim_ids": [],
+        "path_scopes": [],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:cut-down",
+        "position_claim_ids": [
+          "runes5-7.1-cut-down-selection-path-20261209",
+          "runes5-7.2-cut-down-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "precision",
+            "claim_id": "runes5-7.1-cut-down-selection-path-20261209"
+          },
+          {
+            "patch": "7.2",
+            "path": "precision",
+            "claim_id": "runes5-7.2-cut-down-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:last-stand",
+        "position_claim_ids": [],
+        "path_scopes": [],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:legend-alacrity",
+        "position_claim_ids": [
+          "runes5-7.2-legend-alacrity-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.2",
+            "path": "precision",
+            "claim_id": "runes5-7.2-legend-alacrity-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:legend-bloodline",
+        "position_claim_ids": [],
+        "path_scopes": [],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:legend-haste",
+        "position_claim_ids": [],
+        "path_scopes": [],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:courage-of-the-colossus",
+        "position_claim_ids": [
+          "runes5-7.2-courage-of-the-colossus-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.2",
+            "path": "resolve",
+            "claim_id": "runes5-7.2-courage-of-the-colossus-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:demolish",
+        "position_claim_ids": [
+          "runes5-7.1-demolish-selection-path-20261209",
+          "runes5-7.1-demolish-selection-row-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "resolve",
+            "claim_id": "runes5-7.1-demolish-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [
+          {
+            "patch": "7.1",
+            "row": 1,
+            "claim_id": "runes5-7.1-demolish-selection-row-20261209"
+          }
+        ],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:font-of-life",
+        "position_claim_ids": [
+          "runes5-7.1-font-of-life-selection-path-20261209",
+          "runes5-7.2-font-of-life-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "resolve",
+            "claim_id": "runes5-7.1-font-of-life-selection-path-20261209"
+          },
+          {
+            "patch": "7.2",
+            "path": "resolve",
+            "claim_id": "runes5-7.2-font-of-life-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:unshakeable",
+        "position_claim_ids": [
+          "runes5-7.2-unshakeable-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.2",
+            "path": "resolve",
+            "claim_id": "runes5-7.2-unshakeable-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:bone-plating",
+        "position_claim_ids": [
+          "runes5-7.2-bone-plating-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.2",
+            "path": "resolve",
+            "claim_id": "runes5-7.2-bone-plating-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:nullifying-orb",
+        "position_claim_ids": [
+          "runes5-7.1-nullifying-orb-selection-path-20261209",
+          "runes5-7.1-nullifying-orb-selection-row-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "resolve",
+            "claim_id": "runes5-7.1-nullifying-orb-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [
+          {
+            "patch": "7.1",
+            "row": 2,
+            "claim_id": "runes5-7.1-nullifying-orb-selection-row-20261209"
+          }
+        ],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:second-wind",
+        "position_claim_ids": [
+          "runes5-7.2-second-wind-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.2",
+            "path": "resolve",
+            "claim_id": "runes5-7.2-second-wind-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:overgrowth",
+        "position_claim_ids": [
+          "runes5-7.2-overgrowth-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.2",
+            "path": "resolve",
+            "claim_id": "runes5-7.2-overgrowth-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:perseverance",
+        "position_claim_ids": [
+          "runes5-7.2-perseverance-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.2",
+            "path": "resolve",
+            "claim_id": "runes5-7.2-perseverance-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:revitalize",
+        "position_claim_ids": [],
+        "path_scopes": [],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:axiom-arcanist",
+        "position_claim_ids": [
+          "runes5-7.1-axiom-arcanist-selection-path-20261209",
+          "runes5-7.1-axiom-arcanist-selection-row-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-axiom-arcanist-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [
+          {
+            "patch": "7.1",
+            "row": 1,
+            "claim_id": "runes5-7.1-axiom-arcanist-selection-row-20261209"
+          }
+        ],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:botanist",
+        "position_claim_ids": [
+          "runes5-7.1-botanist-selection-path-20261209",
+          "runes5-7.2-botanist-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-botanist-selection-path-20261209"
+          },
+          {
+            "patch": "7.2",
+            "path": "sorcery",
+            "claim_id": "runes5-7.2-botanist-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:hextech-flashtraption",
+        "position_claim_ids": [
+          "runes5-7.1-hextech-flashtraption-selection-path-20261209",
+          "runes5-7.1-hextech-flashtraption-selection-row-20261209",
+          "runes5-7.2-hextech-flashtraption-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-hextech-flashtraption-selection-path-20261209"
+          },
+          {
+            "patch": "7.2",
+            "path": "sorcery",
+            "claim_id": "runes5-7.2-hextech-flashtraption-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [
+          {
+            "patch": "7.1",
+            "row": 1,
+            "claim_id": "runes5-7.1-hextech-flashtraption-selection-row-20261209"
+          }
+        ],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:manaflow-band",
+        "position_claim_ids": [
+          "runes5-7.1-manaflow-band-selection-path-20261209",
+          "runes5-7.1-manaflow-band-selection-row-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-manaflow-band-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [
+          {
+            "patch": "7.1",
+            "row": 1,
+            "claim_id": "runes5-7.1-manaflow-band-selection-row-20261209"
+          }
+        ],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:absolute-focus",
+        "position_claim_ids": [
+          "runes5-7.1-absolute-focus-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-absolute-focus-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:celerity",
+        "position_claim_ids": [
+          "runes5-7.1-celerity-selection-path-20261209",
+          "runes5-7.1-celerity-selection-row-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-celerity-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [
+          {
+            "patch": "7.1",
+            "row": 2,
+            "claim_id": "runes5-7.1-celerity-selection-row-20261209"
+          }
+        ],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:transcendence",
+        "position_claim_ids": [
+          "runes5-7.1-transcendence-selection-path-20261209",
+          "runes5-7.1-transcendence-selection-row-20261209",
+          "runes5-7.2-transcendence-selection-path-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-transcendence-selection-path-20261209"
+          },
+          {
+            "patch": "7.2",
+            "path": "sorcery",
+            "claim_id": "runes5-7.2-transcendence-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [
+          {
+            "patch": "7.1",
+            "row": 2,
+            "claim_id": "runes5-7.1-transcendence-selection-row-20261209"
+          }
+        ],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:gathering-storm",
+        "position_claim_ids": [
+          "runes5-7.1-gathering-storm-selection-path-20261209",
+          "runes5-7.1-gathering-storm-selection-row-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-gathering-storm-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [
+          {
+            "patch": "7.1",
+            "row": 3,
+            "claim_id": "runes5-7.1-gathering-storm-selection-row-20261209"
+          }
+        ],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:ixtali-seedjar",
+        "position_claim_ids": [
+          "runes5-7.1-ixtali-seedjar-selection-path-20261209",
+          "runes5-7.1-ixtali-seedjar-selection-row-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-ixtali-seedjar-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [
+          {
+            "patch": "7.1",
+            "row": 3,
+            "claim_id": "runes5-7.1-ixtali-seedjar-selection-row-20261209"
+          }
+        ],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:nimbus-cloak",
+        "position_claim_ids": [
+          "runes5-7.1-nimbus-cloak-selection-path-20261209",
+          "runes5-7.1-nimbus-cloak-selection-row-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "resolve",
+            "claim_id": "runes5-7.1-nimbus-cloak-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [
+          {
+            "patch": "7.1",
+            "row": 3,
+            "claim_id": "runes5-7.1-nimbus-cloak-selection-row-20261209"
+          }
+        ],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "rune:scorch",
+        "position_claim_ids": [
+          "runes5-7.1-scorch-selection-path-20261209",
+          "runes5-7.1-scorch-selection-row-20261209"
+        ],
+        "path_scopes": [
+          {
+            "patch": "7.1",
+            "path": "sorcery",
+            "claim_id": "runes5-7.1-scorch-selection-path-20261209"
+          }
+        ],
+        "row_scopes": [
+          {
+            "patch": "7.1",
+            "row": 3,
+            "claim_id": "runes5-7.1-scorch-selection-row-20261209"
+          }
+        ],
+        "exact_ranked_legality": "unverified",
+        "admitted": false
+      }
+    ],
+    "noncatalog_references": [
+      "runes5-7.1-ingenious-hunter-selection-path-20261209"
+    ],
+    "previous_ci": {
+      "tested_commit": "c34ae537e8553b25947bb7ce70e45256495a9ec5",
+      "core": {
+        "id": 48254244874,
+        "conclusion": "success"
+      },
+      "lab": {
+        "id": 48254244752,
+        "conclusion": "success"
+      },
+      "yi": {
+        "id": 48254244904,
+        "conclusion": "success"
+      },
+      "strategy": {
+        "id": 48254244792,
+        "status": "in_progress"
+      }
+    },
+    "selection_limits": [
+      "No exact Ranked 7.3g full matrix. Path labels are scoped to named patch sections; rows only when explicit.",
+      "7.2d loadout example is not a universal selection contract.",
+      "Official support article describes older four-rune system and is excluded from target legality; community references are discovery-only, no raw ingestion.",
+      "Manaflow Band remains without numeric or non-null effect claim; only documented 7.1 path/row.",
+      "Ingenious Hunter is outside the pinned 52 catalog, historical path evidence only."
+    ],
+    "discovery_sources": [
+      "https://support.riotgames.com/en-us/wild-rift/gameplay/runes/",
+      "https://leagueoflegends.fandom.com/wiki/Rune_%28Wild_Rift%29"
+    ],
+    "validation": "Append-only scoped claims; existing historical receipts unchanged. Derived reports recomputed with equivalent algorithms; native refresh/QA pending."
   }
 }

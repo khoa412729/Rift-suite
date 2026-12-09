@@ -862,6 +862,214 @@
       "stats.bonus_movement_speed_ratio_range": [
         "range_pair",
         "ratio"
+      ],
+      "trigger.guard_radius": [
+        "nonnegative",
+        "distance"
+      ],
+      "effect.guard_window": [
+        "nonnegative",
+        "seconds"
+      ],
+      "shield.duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "shield.bonus_health_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.ice_zone_duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.slow_linger": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.explosion_delay": [
+        "nonnegative",
+        "seconds"
+      ],
+      "stats.armor_mr_flat": [
+        "nonnegative",
+        "resistance"
+      ],
+      "stats.bonus_armor_mr_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "damage.bonus_health_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.damage_amp": [
+        "probability",
+        "ratio"
+      ],
+      "stats.bonus_attack_speed_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "healing.max_health_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "damage.base": [
+        "nonnegative",
+        "damage"
+      ],
+      "damage.per_soul": [
+        "nonnegative",
+        "damage"
+      ],
+      "cooldown.on_takedown": [
+        "nonnegative",
+        "seconds"
+      ],
+      "damage.per_prior_hit": [
+        "nonnegative",
+        "damage"
+      ],
+      "stats.ranged_movement_speed_ratio_range": [
+        "range_pair",
+        "ratio"
+      ],
+      "stats.ability_haste": [
+        "nonnegative",
+        "haste"
+      ],
+      "stats.slow_resistance": [
+        "probability",
+        "ratio"
+      ],
+      "healing.self_max_health_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "healing.self_ap_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "healing.ally_owner_max_health_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "healing.ally_owner_ap_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.melee_multiplier": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.cryoblossom_slow_duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "stats.adaptive_force_range": [
+        "range_pair",
+        "adaptive_force"
+      ],
+      "time.first_eligible": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.trinket_replacement_duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "stats.adaptive_force_per_stack": [
+        "nonnegative",
+        "adaptive_force"
+      ],
+      "stats.bonus_ad_per_stack": [
+        "nonnegative",
+        "damage"
+      ],
+      "stats.ap_per_stack": [
+        "nonnegative",
+        "ability_power"
+      ],
+      "effect.vision_duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "stats.out_of_combat_movement_speed_base": [
+        "nonnegative",
+        "movement_speed"
+      ],
+      "stats.out_of_combat_movement_speed_per_stack": [
+        "nonnegative",
+        "movement_speed"
+      ],
+      "damage.level5_extra": [
+        "nonnegative",
+        "damage"
+      ],
+      "damage.level9_extra": [
+        "nonnegative",
+        "damage"
+      ],
+      "stats.haste_at_level1": [
+        "nonnegative",
+        "haste"
+      ],
+      "stats.haste_at_level5": [
+        "nonnegative",
+        "haste"
+      ],
+      "effect.on_hit_cooldown_refund": [
+        "probability",
+        "ratio"
+      ],
+      "cooldown.on_combat_entry": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.channel_duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "stats.armor_mr_bonus_base_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "stats.armor_mr_bonus_per_enemy_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "trigger.minions_per_growth": [
+        "integer",
+        "units"
+      ],
+      "trigger.monsters_per_growth": [
+        "integer",
+        "units"
+      ],
+      "shield.max_health_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "stats.tenacity_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "selection.path": [
+        "enum",
+        "path",
+        [
+          "keystone",
+          "precision",
+          "domination",
+          "resolve",
+          "sorcery",
+          "inspiration"
+        ]
+      ],
+      "selection.row": [
+        "integer",
+        "row"
       ]
     },
     "spell": {

@@ -126,3 +126,6 @@ Rune resolution C3 candidate (2026-12-09): 26 additional scoped historical claim
 
 
 Rune numeric C3 candidate (2026-12-09): 2041→2086 research records (+45 typed historical parameters across 14 previously numeric-reference-missing runes). Pinned rune numeric presence 37→51/52; Manaflow Band remains unresolved. Parent claim links preserved; same-source extraction, no new independent observation or exact current Ranked admission. Historical receipts unchanged. Derived reports recomputed from existing algorithms; native refresh/QA not executed in local checkout, CI pending. No scoring, runtime, pins or release change.
+
+
+Rune mechanism/layout C3 candidate (2026-12-09): 2086→2227 claims (+141, 0 duplicate scopes skipped); 75 typed mechanics, 50 historical path labels, 13 explicit row placements, 3 system rules. 39/52 pinned identities have sourced path labels and 13/52 have sourced row placement. All 52 exact 7.3g Ranked legality remains unverified; no complete legal matrix or effect admission. Manaflow Band remains effect/numeric open; Ingenious Hunter is historical noncatalog reference. Baseline c34ae53 Core QA 48254244874 PASS, Lab 48254244752 PASS, Yi 48254244904 PASS, Strategy 48254244792 in_progress on readback. Native candidate QA pending; no local native refresh execution. No runtime, scoring, protected pins or release changes.

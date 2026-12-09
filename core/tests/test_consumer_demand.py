@@ -243,3 +243,45 @@ class ConsumerDemandTests(unittest.TestCase):
         self.assertEqual(batch["stats"]["typed_numeric_after"], sum(bool(r["numeric_claim_ids"]) for r in batch["inventory"]))
         self.assertEqual(batch["stats"]["missing_numeric"], ["rune:manaflow-band"])
         self.assertEqual(batch["stats"]["admitted"], 0)
+
+
+    def test_rune_mechanism_layout_batch(self):
+        from tools.field_types import validate_field
+        batch = self.rec["rune_mechanism_layout_batch"]
+        snapshot = self.l[:batch["ledger_prefix"]]
+        claims = {r["id"]: r for r in snapshot}
+        rows = snapshot[batch["ledger_before"]:]
+        self.assertEqual([r["id"] for r in rows], batch["added_claim_ids"])
+        self.assertEqual(len(claims), len(snapshot))
+        previous = {(r["entity_id"], r["field"], r["patch"], r["region"], r["mode"], r["source_id"]) for r in snapshot[:batch["ledger_before"]]}
+        for row in rows:
+            key = tuple(row[k] for k in ("entity_id", "field", "patch", "region", "mode", "source_id"))
+            self.assertNotIn(key, previous)
+            previous.add(key)
+            validate_field(row)
+            self.assertEqual((row["region"], row["mode"], row["source_id"]), ("global", "standard_balance", "riot_global"))
+            self.assertIsNone(lookup(snapshot, row["entity_id"], row["field"], "7.3g", "global", "ranked")["canonical_value"])
+        catalog = {r["entity_id"] for r in self.rec["rune_resolution"]["inventory"]}
+        inventory = batch["inventory"]
+        self.assertEqual(len(inventory), 52)
+        self.assertEqual({r["entity_id"] for r in inventory}, catalog)
+        for row in inventory:
+            expected = sorted(r["id"] for r in snapshot if r["entity_id"] == row["entity_id"] and r["source_id"] == "riot_global" and r["field"] in ("selection.path", "selection.row"))
+            self.assertEqual(row["position_claim_ids"], expected)
+            self.assertEqual(row["exact_ranked_legality"], "unverified")
+            self.assertFalse(row["admitted"])
+            for fact in row["path_scopes"]:
+                claim = claims[fact["claim_id"]]
+                self.assertEqual((claim["entity_id"], claim["field"], claim["patch"], claim["value"]), (row["entity_id"], "selection.path", fact["patch"], fact["path"]))
+            for fact in row["row_scopes"]:
+                claim = claims[fact["claim_id"]]
+                self.assertEqual((claim["entity_id"], claim["field"], claim["patch"], claim["value"]), (row["entity_id"], "selection.row", fact["patch"], fact["row"]))
+                self.assertIn(fact["row"], (1, 2, 3))
+        self.assertEqual(batch["stats"]["path_referenced"], sum(bool(x["path_scopes"]) for x in inventory))
+        self.assertEqual(batch["stats"]["row_referenced"], sum(bool(x["row_scopes"]) for x in inventory))
+        self.assertEqual(batch["stats"]["exact_ranked_legal"], 0)
+        self.assertEqual(batch["stats"]["typed_mechanism_additions"], sum(r["domain"] == "rune" and not r["field"].startswith("selection.") for r in rows))
+        mana = next(x for x in inventory if x["entity_id"] == "rune:manaflow-band")
+        self.assertEqual([(x["patch"], x["row"]) for x in mana["row_scopes"]], [("7.1", 1)])
+        self.assertFalse(any(r["entity_id"] == "rune:manaflow-band" and r["field"] == "effect.rule" and r["value"] is not None for r in snapshot))
+        self.assertEqual(set(batch["noncatalog_references"]), {r["id"] for r in rows if r["domain"] == "rune" and r["entity_id"] not in catalog})
