@@ -28,7 +28,7 @@
       ]
     },
     "ability": {
-      "defined": 65,
+      "defined": 71,
       "represented_any_patch": 58,
       "represented_target_patch": 10,
       "missing_any_patch": [
@@ -38,7 +38,13 @@
         "damage.ap_ratio_by_rank",
         "damage.bonus_attack_damage_by_rank",
         "damage.formula",
-        "range"
+        "damage.target_current_health_ratio",
+        "damage.target_max_health_ratio",
+        "healing.ap_ratio",
+        "healing.attack_damage_ratio",
+        "healing.base_by_rank",
+        "range",
+        "shield.ap_ratio"
       ],
       "missing_target_patch": [
         "buff.ad_per_stack",
@@ -83,12 +89,18 @@
         "damage.secondary_ad_ratio",
         "damage.secondary_ap_ratio",
         "damage.secondary_base_by_rank",
+        "damage.target_current_health_ratio",
         "damage.target_max_health_by_rank",
+        "damage.target_max_health_ratio",
         "duration",
         "effect.target_cap",
+        "healing.ap_ratio",
+        "healing.attack_damage_ratio",
+        "healing.base_by_rank",
         "healing.missing_health_by_rank",
         "range",
         "range.published",
+        "shield.ap_ratio",
         "shield.base_by_rank",
         "shield.base_range",
         "shield.initial_ap_ratio",

@@ -797,9 +797,9 @@
     "active_batch": "C4 component-level demand correction",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "COMPONENT_DEMAND_CANDIDATE_CI_PENDING",
+    "status": "COMPONENT_DEMAND_REFINED_CI_PENDING",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Use component parameter and mechanism question queues in consumer_demand.component_demand. Resolve candidate component/scope matching, schema gaps and actual model omissions; retain legacy 66 diagnostic, no admission or runtime change.",
+    "next": "Prioritize no-reference component parameters and explicit gameplay questions, then historical/target-standard scope resolution; preserve exact-scope, rights and independent review gates.",
     "tested_commit": "89263b5e3a374a02af24f8be352c9c64c7b1f8fc",
     "core_ci": 48230784169
   }

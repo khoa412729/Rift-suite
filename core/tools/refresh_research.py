@@ -35,8 +35,10 @@ def main():
         for p,value in zip(FILES,results):
             if p in changed:
                 (ROOT/p).write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({"changed":changed,"wrote":args.write,"records":results[0]["records"]},sort_keys=True))
-    if changed and not args.write:
+    from tools.component_demand import refresh as refresh_components
+    component=refresh_components(args.write)
+    print(json.dumps({"changed":changed,"wrote":args.write,"records":results[0]["records"],"component_projection":component},sort_keys=True))
+    if (changed or component["changed"]) and not args.write:
         raise SystemExit(1)
 if __name__=="__main__":
     main()

@@ -346,6 +346,30 @@
       "damage.secondary_ad_ratio": [
         "nonnegative",
         "ratio"
+      ],
+      "damage.target_current_health_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "damage.target_max_health_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "healing.base_by_rank": [
+        "rank_series",
+        "health"
+      ],
+      "healing.ap_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "healing.attack_damage_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "shield.ap_ratio": [
+        "nonnegative",
+        "ratio"
       ]
     },
     "item": {

@@ -36,6 +36,8 @@ Mechanism-family technical acceptance: tested 89263b5; Core 146/146 PASS (482307
 
 Component demand correction (owner approved): legacy 66-slot damage.formula queue remains historical diagnostic only, not a completeness denominator. Actual local R4–R9 declarations cover 66 slots / 78 components (74 damage, 3 shield, 1 heal), 169 model parameter needs, 43 with discovery pointers and 3 requiring field-mapping review. 209 separately scoped gameplay research questions; no model parameter, effect or slot admitted. Read-only source locator projection, no copied model values or engine. New QA checks source blob and complete slot coverage; native CI pending. Prior HEAD 33ec1b2 all four CI workflows passed at entry. Prioritize component/condition-specific research, not adding generic damage.formula to shield-only slots.
 
+Component demand refinement: six typed ability vocabulary additions (target current/max health ratios, healing base/AP/AD, generic shield AP) resolve all three declared parameter field-mapping holes; no values added to the 740-record research ledger. 169 parameter needs classified by candidate scope: {"other_scope_only":43,"no_reference":126}; 0 unmapped. Removed broad damage.formula/range and shield range as direct base-parameter discovery fields. Component projection is auto-refreshed by existing refresh_research command; original source pin and historical 66 diagnostic preserved. No candidate is a model match or canonical value; all 169 parameter needs and 209 mechanism questions remain open for component/scope review. CI for initial component candidate ac32147 PASS; refinement pending.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)
