@@ -114,6 +114,18 @@ def current_models():
          read("yi-lab/data/champion_research.json"),read("yi-lab/data/mechanism_map.json"),load("knowledge/research.json")["records"],
          rec["ready_mechanism_rule_queue"])
 
+
+def scoped_reference_projection(entities,ledger):
+    """Use reference IDs by exact scope; do not synthesize a model from mixed patches."""
+    by_entity=defaultdict(lambda:defaultdict(list))
+    for row in ledger:
+        if row["value"] is not None:
+            by_entity[row["entity_id"]][(row["patch"],row["region"],row["mode"])].append(row)
+    return [dict(entity_id=entity,groups=[dict(scope=list(scope),claim_ids=sorted(r["id"] for r in rows),
+                         fields=sorted({r["field"] for r in rows}))
+                         for scope,rows in sorted(by_entity[entity].items())])
+            for entity in entities]
+
 def main():
     k,c,m,l,rec=current()
     print(json.dumps({"strategy":project(k,c,m,l,rec["identity_aliases"]),"models":current_models()},sort_keys=True))

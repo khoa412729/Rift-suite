@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "CORE_QA_PASS_CONSUMER_CI_PENDING",
+  "status": "TARGETED_REFERENCE_CANDIDATE_CI_PENDING",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -51,8 +51,8 @@
       "unresolved_ability_ids": []
     },
     "after": {
-      "nominal_slots_with_any_reference": 88,
-      "nominal_slots_with_effect_rule": 24,
+      "nominal_slots_with_any_reference": 104,
+      "nominal_slots_with_effect_rule": 27,
       "nominal_slots_exact_ranked_global": 0,
       "distinct_subability_ids": [
         "ability:hwei-ee",
@@ -249,14 +249,6 @@
       "roles": [
         "lethal",
         "true_damage_review"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
-      "entity_id": "ability:corki-e",
-      "roles": [
-        "resist_shred"
       ],
       "scope": "reference_rule_missing",
       "consumer": "strategist_existing_mechanism_index"
@@ -554,14 +546,6 @@
       "roles": [
         "airborne",
         "displacement"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
-      "entity_id": "ability:malphite-e",
-      "roles": [
-        "attack_slow"
       ],
       "scope": "reference_rule_missing",
       "consumer": "strategist_existing_mechanism_index"
@@ -1077,7 +1061,7 @@
           "catalog": 175,
           "existing_partial_model": 60,
           "other": 115,
-          "partial_model_with_rule_reference": 19,
+          "partial_model_with_rule_reference": 24,
           "partial_model_rule_queue": [
             {
               "entity_id": "item:amaranth-s-twinguard",
@@ -1097,10 +1081,6 @@
             },
             {
               "entity_id": "item:divine-sunderer",
-              "model_status": "legacy-partial"
-            },
-            {
-              "entity_id": "item:dusk-and-dawn",
               "model_status": "legacy-partial"
             },
             {
@@ -1132,10 +1112,6 @@
               "model_status": "legacy-partial"
             },
             {
-              "entity_id": "item:infinity-orb",
-              "model_status": "overlay-partial"
-            },
-            {
               "entity_id": "item:kircheis-shard",
               "model_status": "overlay-partial"
             },
@@ -1148,10 +1124,6 @@
               "model_status": "legacy-partial"
             },
             {
-              "entity_id": "item:luden-s-echo",
-              "model_status": "overlay-partial"
-            },
-            {
               "entity_id": "item:malignance",
               "model_status": "overlay-partial"
             },
@@ -1161,10 +1133,6 @@
             },
             {
               "entity_id": "item:morellonomicon",
-              "model_status": "legacy-partial"
-            },
-            {
-              "entity_id": "item:nashor-s-tooth",
               "model_status": "legacy-partial"
             },
             {
@@ -1217,10 +1185,6 @@
             },
             {
               "entity_id": "item:sundered-sky",
-              "model_status": "overlay-partial"
-            },
-            {
-              "entity_id": "item:sunfire-aegis",
               "model_status": "overlay-partial"
             },
             {
@@ -1344,7 +1308,7 @@
       "name_mismatches": [],
       "research_seeds": 60,
       "source_question_count": 146,
-      "seed_rule_refs": 13,
+      "seed_rule_refs": 15,
       "seeds": [
         {
           "entity_id": "ability:alistar-r",
@@ -1431,7 +1395,10 @@
           "families": [
             "resistance_reduction"
           ],
-          "core_rule_refs": []
+          "core_rule_refs": [
+            "targeted-6.0c-ability-corki-e-effect-rule-20261209",
+            "targeted-7.3-ability-corki-e-effect-rule-20261209"
+          ]
         },
         {
           "entity_id": "ability:darius-p",
@@ -1630,7 +1597,9 @@
           "families": [
             "slow"
           ],
-          "core_rule_refs": []
+          "core_rule_refs": [
+            "targeted-6.3c-ability-malphite-e-effect-rule-20261209"
+          ]
         },
         {
           "entity_id": "ability:milio-p",
@@ -1976,10 +1945,8 @@
       ],
       "shared_strategy_yi_missing_rule": [
         "ability:alistar-r",
-        "ability:corki-e",
         "ability:fizz-e",
         "ability:jax-e",
-        "ability:malphite-e",
         "ability:milio-r",
         "ability:morgana-e",
         "ability:shen-w",
@@ -2802,5 +2769,968 @@
       "protected_paths": "diff only Core and active plan; no consumer code, R2 sources, workflow or gate changes",
       "scope": "Internal reference-only engineering acceptance, not independent gameplay verification or canonical admission."
     }
+  },
+  "targeted_batch": {
+    "baseline": "051eb9a393d96aa56882b1e11c2efabaf2c6bd0f",
+    "prior_head_ci": [
+      {
+        "name": "Suite Yi Lab QA",
+        "id": 48228439325,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite core QA",
+        "id": 48228439289,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite laboratory QA",
+        "id": 48228439331,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite strategy QA",
+        "id": 48228439383,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "new_claim_ids": [
+      "targeted-6.0c-ability-corki-e-effect-rule-20261209",
+      "targeted-7.3-ability-corki-e-effect-rule-20261209",
+      "targeted-6.3c-ability-malphite-e-effect-rule-20261209",
+      "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+      "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209",
+      "targeted-7.3-item-luden-s-echo-effect-rule-20261209",
+      "targeted-7.3-item-sunfire-aegis-effect-rule-20261209",
+      "targeted-7.3-item-infinity-orb-effect-rule-20261209",
+      "targeted-7.3g-ability-aurora-q-effect-rule-20261209",
+      "targeted-6.0c-ability-corki-e-cost-by-rank-20261209",
+      "targeted-6.0c-ability-corki-e-damage-bonus-ad-ratio-20261209",
+      "targeted-6.0c-ability-corki-r-damage-base-by-rank-20261209",
+      "targeted-6.0c-ability-corki-r-damage-bonus-ad-ratio-20261209",
+      "targeted-7.3-ability-corki-q-damage-base-by-rank-20261209",
+      "targeted-7.3-ability-corki-q-damage-bonus-ad-ratio-20261209",
+      "targeted-7.3-ability-corki-q-damage-ap-ratio-20261209",
+      "targeted-7.3-ability-corki-r-damage-bonus-ad-ratio-20261209",
+      "targeted-5.1c-ability-jax-q-damage-base-by-rank-20261209",
+      "targeted-5.1c-ability-jax-q-damage-bonus-ad-ratio-20261209",
+      "targeted-5.1c-ability-jax-e-damage-base-by-rank-20261209",
+      "targeted-5.1c-ability-jax-e-damage-ap-ratio-20261209",
+      "targeted-5.1c-ability-jax-r-damage-passive-base-by-rank-20261209",
+      "targeted-5.1c-ability-jax-r-damage-active-base-by-rank-20261209",
+      "targeted-7.1b-ability-jax-r-damage-passive-base-by-rank-20261209",
+      "targeted-7.1b-ability-jax-r-damage-active-base-by-rank-20261209",
+      "targeted-6.3c-ability-malphite-e-damage-base-by-rank-20261209",
+      "targeted-3.2b-ability-morgana-e-shield-base-by-rank-20261209",
+      "targeted-5.0c-ability-morgana-e-duration-20261209",
+      "targeted-3.5a-ability-fizz-e-damage-base-by-rank-20261209",
+      "targeted-6.0e-ability-teemo-q-damage-base-by-rank-20261209",
+      "targeted-6.0e-ability-teemo-q-damage-ap-ratio-20261209",
+      "targeted-1.1-ability-tryndamere-r-cooldown-by-rank-20261209",
+      "targeted-3.5a-ability-diana-e-cooldown-by-rank-20261209",
+      "targeted-3.5a-ability-graves-q-cooldown-by-rank-20261209",
+      "targeted-3.5a-ability-graves-r-damage-base-by-rank-20261209",
+      "targeted-7.3-ability-lucian-p-damage-second-hit-ad-ratio-by-tier-20261209",
+      "targeted-7.3-ability-lucian-r-damage-base-by-rank-20261209",
+      "targeted-7.3-ability-lucian-r-damage-attack-damage-ratio-20261209",
+      "targeted-7.3-ability-lucian-r-damage-ap-ratio-20261209",
+      "targeted-7.3-ability-twitch-e-damage-initial-base-by-rank-20261209",
+      "targeted-7.3-ability-twitch-e-damage-secondary-base-by-rank-20261209",
+      "targeted-7.3-ability-twitch-e-damage-bonus-ad-ratio-20261209",
+      "targeted-7.3-ability-twitch-e-damage-ap-ratio-20261209",
+      "targeted-7.3-ability-twitch-e-range-published-20261209",
+      "targeted-7.3-item-nashor-s-tooth-price-20261209",
+      "targeted-7.3-item-nashor-s-tooth-stats-attack-speed-bonus-20261209",
+      "targeted-7.3-item-nashor-s-tooth-stats-ability-power-20261209",
+      "targeted-7.3-item-dusk-and-dawn-stats-ability-power-20261209",
+      "targeted-7.3-item-dusk-and-dawn-stats-health-20261209",
+      "targeted-7.3-item-dusk-and-dawn-stats-attack-speed-bonus-20261209",
+      "targeted-7.3-item-dusk-and-dawn-effect-spellblade-ap-ratio-20261209",
+      "targeted-7.3-item-luden-s-echo-effect-first-projectile-damage-20261209",
+      "targeted-7.3-item-luden-s-echo-effect-cooldown-20261209",
+      "targeted-7.3-item-trinity-force-stats-attack-damage-20261209",
+      "targeted-7.3-item-trinity-force-stats-movement-speed-bonus-20261209",
+      "targeted-7.3-item-sterak-s-gage-stats-tenacity-20261209"
+    ],
+    "ledger_before": 579,
+    "ledger_after": 635,
+    "before": {
+      "nominal_slots_with_any_reference": 88,
+      "nominal_slots_with_effect_rule": 24,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    },
+    "after": {
+      "nominal_slots_with_any_reference": 104,
+      "nominal_slots_with_effect_rule": 27,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    },
+    "skipped_existing_scope": [
+      "ability:smolder-w|cooldown.by_rank|7.3g|global|standard_balance",
+      "ability:smolder-e|cooldown.by_rank|7.3g|global|standard_balance",
+      "ability:sylas-w|healing.bonus_health_ratio|7.3g|global|standard_balance",
+      "ability:irelia-q|cooldown.by_rank|7.3g|global|standard_balance",
+      "ability:vayne-r|buff.bonus_ad_by_rank|7.3g|global|standard_balance",
+      "ability:garen-e|damage.base_by_rank|7.3g|global|standard_balance",
+      "ability:garen-e|damage.ad_ratio_by_rank|7.3g|global|standard_balance",
+      "ability:garen-e|damage.armor_shred_ratio|7.3g|global|standard_balance"
+    ],
+    "asset_rule_gaps_before": {
+      "items": 41,
+      "runes": 19
+    },
+    "asset_rule_gaps_after": {
+      "items": 36,
+      "runes": 19
+    },
+    "shared_before": [
+      "ability:alistar-r",
+      "ability:corki-e",
+      "ability:fizz-e",
+      "ability:jax-e",
+      "ability:malphite-e",
+      "ability:milio-r",
+      "ability:morgana-e",
+      "ability:shen-w",
+      "ability:sivir-e",
+      "ability:teemo-q",
+      "ability:tryndamere-r",
+      "ability:vladimir-w"
+    ],
+    "shared_after": [
+      "ability:alistar-r",
+      "ability:fizz-e",
+      "ability:jax-e",
+      "ability:milio-r",
+      "ability:morgana-e",
+      "ability:shen-w",
+      "ability:sivir-e",
+      "ability:teemo-q",
+      "ability:tryndamere-r",
+      "ability:vladimir-w"
+    ],
+    "shared_review": [
+      {
+        "entity_id": "ability:alistar-r",
+        "source_pointer": "https://liquipedia.net/wildrift/Alistar",
+        "question": "cleanse classes and reduction exclusions",
+        "publisher_rule_refs": [],
+        "disposition": "source_discovery_or_partial_parameter_only",
+        "community_content_ingested": false
+      },
+      {
+        "entity_id": "ability:corki-e",
+        "source_pointer": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "question": "shred application timing and cap",
+        "publisher_rule_refs": [
+          "targeted-6.0c-ability-corki-e-effect-rule-20261209",
+          "targeted-7.3-ability-corki-e-effect-rule-20261209"
+        ],
+        "disposition": "historical_reference_only_semantics_open",
+        "community_content_ingested": false
+      },
+      {
+        "entity_id": "ability:fizz-e",
+        "source_pointer": "https://liquipedia.net/wildrift/Fizz",
+        "question": "untargetability onset, existing targeted effects, recast",
+        "publisher_rule_refs": [],
+        "disposition": "source_discovery_or_partial_parameter_only",
+        "community_content_ingested": false
+      },
+      {
+        "entity_id": "ability:jax-e",
+        "source_pointer": "https://liquipedia.net/wildrift/Jax",
+        "question": "attack dodge eligibility, area damage and exceptions",
+        "publisher_rule_refs": [],
+        "disposition": "source_discovery_or_partial_parameter_only",
+        "community_content_ingested": false
+      },
+      {
+        "entity_id": "ability:malphite-e",
+        "source_pointer": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-6-3c/",
+        "question": "attack-speed slow duration and immunity",
+        "publisher_rule_refs": [
+          "targeted-6.3c-ability-malphite-e-effect-rule-20261209"
+        ],
+        "disposition": "historical_reference_only_semantics_open",
+        "community_content_ingested": false
+      },
+      {
+        "entity_id": "ability:milio-r",
+        "source_pointer": "https://www.wildriftfire.com/guide/milio",
+        "question": "cleanse categories, self-cast restriction, linked ally",
+        "publisher_rule_refs": [],
+        "disposition": "source_discovery_or_partial_parameter_only",
+        "community_content_ingested": false
+      },
+      {
+        "entity_id": "ability:morgana-e",
+        "source_pointer": "https://liquipedia.net/wildrift/Morgana",
+        "question": "magic shield break order and CC protection",
+        "publisher_rule_refs": [],
+        "disposition": "source_discovery_or_partial_parameter_only",
+        "community_content_ingested": false
+      },
+      {
+        "entity_id": "ability:shen-w",
+        "source_pointer": "https://liquipedia.net/wildrift/Shen",
+        "question": "zone activation and blocked attack classes",
+        "publisher_rule_refs": [],
+        "disposition": "source_discovery_or_partial_parameter_only",
+        "community_content_ingested": false
+      },
+      {
+        "entity_id": "ability:sivir-e",
+        "source_pointer": "https://www.wildriftfire.com/guide/sivir",
+        "question": "hostile spell eligibility and consumption",
+        "publisher_rule_refs": [],
+        "disposition": "source_discovery_or_partial_parameter_only",
+        "community_content_ingested": false
+      },
+      {
+        "entity_id": "ability:teemo-q",
+        "source_pointer": "https://liquipedia.net/wildrift/Teemo",
+        "question": "blind attack misses and empowered attack exceptions",
+        "publisher_rule_refs": [],
+        "disposition": "source_discovery_or_partial_parameter_only",
+        "community_content_ingested": false
+      },
+      {
+        "entity_id": "ability:tryndamere-r",
+        "source_pointer": "https://liquipedia.net/wildrift/Tryndamere",
+        "question": "death floor, expiry and execute interaction",
+        "publisher_rule_refs": [],
+        "disposition": "source_discovery_or_partial_parameter_only",
+        "community_content_ingested": false
+      },
+      {
+        "entity_id": "ability:vladimir-w",
+        "source_pointer": "https://wildrift.leagueoflegends.com/en-us/champions/vladimir/",
+        "question": "untargetability onset and existing effects",
+        "publisher_rule_refs": [],
+        "disposition": "source_discovery_or_partial_parameter_only",
+        "community_content_ingested": false
+      }
+    ],
+    "formula_reference_projection": {
+      "grain": "entity × exact patch/region/mode; reference pointers only, no scope mixing",
+      "rows": [
+        {
+          "entity_id": "ability:brand-e",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:brand-q",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:brand-r",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:brand-w",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:corki-r",
+          "groups": [
+            {
+              "scope": [
+                "6.0c",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "targeted-6.0c-ability-corki-r-damage-base-by-rank-20261209",
+                "targeted-6.0c-ability-corki-r-damage-bonus-ad-ratio-20261209"
+              ],
+              "fields": [
+                "damage.base_by_rank",
+                "damage.bonus_ad_ratio"
+              ]
+            },
+            {
+              "scope": [
+                "7.3",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "targeted-7.3-ability-corki-r-damage-bonus-ad-ratio-20261209"
+              ],
+              "fields": [
+                "damage.bonus_ad_ratio"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:darius-q",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:darius-r",
+          "groups": [
+            {
+              "scope": [
+                "unknown",
+                "unspecified",
+                "unspecified"
+              ],
+              "claim_ids": [
+                "core-c2c3-unknown-darius-r-rule-20261209"
+              ],
+              "fields": [
+                "effect.rule"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:darius-w",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:diana-e",
+          "groups": [
+            {
+              "scope": [
+                "3.5a",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "targeted-3.5a-ability-diana-e-cooldown-by-rank-20261209"
+              ],
+              "fields": [
+                "cooldown.by_rank"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:diana-q",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:diana-w",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:gragas-e",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:gragas-q",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:gragas-r",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:gragas-w",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:graves-q",
+          "groups": [
+            {
+              "scope": [
+                "3.5a",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "targeted-3.5a-ability-graves-q-cooldown-by-rank-20261209"
+              ],
+              "fields": [
+                "cooldown.by_rank"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:graves-r",
+          "groups": [
+            {
+              "scope": [
+                "3.5a",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "targeted-3.5a-ability-graves-r-damage-base-by-rank-20261209"
+              ],
+              "fields": [
+                "damage.base_by_rank"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:graves-w",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:jarvan-iv-e",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:jarvan-iv-p",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:jarvan-iv-q",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:jarvan-iv-r",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:jarvan-iv-w",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:jax-e",
+          "groups": [
+            {
+              "scope": [
+                "5.1c",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "targeted-5.1c-ability-jax-e-damage-ap-ratio-20261209",
+                "targeted-5.1c-ability-jax-e-damage-base-by-rank-20261209"
+              ],
+              "fields": [
+                "damage.ap_ratio",
+                "damage.base_by_rank"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:jax-q",
+          "groups": [
+            {
+              "scope": [
+                "5.1c",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "targeted-5.1c-ability-jax-q-damage-base-by-rank-20261209",
+                "targeted-5.1c-ability-jax-q-damage-bonus-ad-ratio-20261209"
+              ],
+              "fields": [
+                "damage.base_by_rank",
+                "damage.bonus_ad_ratio"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:jax-r",
+          "groups": [
+            {
+              "scope": [
+                "5.1c",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "targeted-5.1c-ability-jax-r-damage-active-base-by-rank-20261209",
+                "targeted-5.1c-ability-jax-r-damage-passive-base-by-rank-20261209"
+              ],
+              "fields": [
+                "damage.active_base_by_rank",
+                "damage.passive_base_by_rank"
+              ]
+            },
+            {
+              "scope": [
+                "7.1b",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "targeted-7.1b-ability-jax-r-damage-active-base-by-rank-20261209",
+                "targeted-7.1b-ability-jax-r-damage-passive-base-by-rank-20261209"
+              ],
+              "fields": [
+                "damage.active_base_by_rank",
+                "damage.passive_base_by_rank"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:jax-w",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:jhin-q",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:jhin-r",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:jhin-w",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:kog-maw-e",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:kog-maw-q",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:kog-maw-r",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:kog-maw-w",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:lucian-p",
+          "groups": [
+            {
+              "scope": [
+                "7.3",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "targeted-7.3-ability-lucian-p-damage-second-hit-ad-ratio-by-tier-20261209"
+              ],
+              "fields": [
+                "damage.second_hit_ad_ratio_by_tier"
+              ]
+            },
+            {
+              "scope": [
+                "7.3f",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "7.3f-lucian-p-second"
+              ],
+              "fields": [
+                "damage.second_hit_ad_ratio_by_tier"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:lucian-q",
+          "groups": [
+            {
+              "scope": [
+                "7.3",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "core-c4-73-lucian-q-damage-base-by-rank-20261209",
+                "core-c4-73-lucian-q-damage-bonus-ad-ratio-20261209"
+              ],
+              "fields": [
+                "damage.base_by_rank",
+                "damage.bonus_ad_ratio"
+              ]
+            },
+            {
+              "scope": [
+                "7.3f",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "7.3f-lucian-q-bonus-ad"
+              ],
+              "fields": [
+                "damage.bonus_ad_ratio"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:lucian-w",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:morgana-e",
+          "groups": [
+            {
+              "scope": [
+                "3.2b",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "targeted-3.2b-ability-morgana-e-shield-base-by-rank-20261209"
+              ],
+              "fields": [
+                "shield.base_by_rank"
+              ]
+            },
+            {
+              "scope": [
+                "5.0c",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "targeted-5.0c-ability-morgana-e-duration-20261209"
+              ],
+              "fields": [
+                "duration"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:morgana-q",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:morgana-r",
+          "groups": [
+            {
+              "scope": [
+                "unknown",
+                "unspecified",
+                "unspecified"
+              ],
+              "claim_ids": [
+                "publisher-undated-morgana-r-rule-20261209"
+              ],
+              "fields": [
+                "effect.rule"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:morgana-w",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:nasus-q",
+          "groups": [
+            {
+              "scope": [
+                "7.3g",
+                "global",
+                "aaa_aram"
+              ],
+              "claim_ids": [
+                "7.3g-nasus-aaa-q"
+              ],
+              "fields": [
+                "cooldown.by_rank"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:orianna-e",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:orianna-q",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:orianna-r",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:orianna-w",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:pantheon-e",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:pantheon-q",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:pantheon-r",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:pantheon-w",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:senna-q",
+          "groups": [
+            {
+              "scope": [
+                "7.3",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "core-c4-73-senna-q-damage-base-by-rank-20261209"
+              ],
+              "fields": [
+                "damage.base_by_rank"
+              ]
+            },
+            {
+              "scope": [
+                "7.3b",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "7.3b-senna-q-base"
+              ],
+              "fields": [
+                "damage.base_by_rank"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:senna-r",
+          "groups": [
+            {
+              "scope": [
+                "7.3",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "accel-7.3-ability-senna-r-shield-base-by-rank-20261209",
+                "core-c4-73-senna-r-damage-ap-ratio-20261209",
+                "core-c4-73-senna-r-damage-base-by-rank-20261209",
+                "core-c4-73-senna-r-damage-bonus-ad-ratio-20261209"
+              ],
+              "fields": [
+                "damage.ap_ratio",
+                "damage.base_by_rank",
+                "damage.bonus_ad_ratio",
+                "shield.base_by_rank"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:senna-w",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:tristana-e",
+          "groups": [
+            {
+              "scope": [
+                "7.3",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "accel-7.3-ability-tristana-e-cooldown-by-rank-20261209",
+                "accel-7.3-ability-tristana-e-damage-active-base-by-rank-20261209",
+                "accel-7.3-ability-tristana-e-damage-passive-base-by-rank-20261209"
+              ],
+              "fields": [
+                "cooldown.by_rank",
+                "damage.active_base_by_rank",
+                "damage.passive_base_by_rank"
+              ]
+            },
+            {
+              "scope": [
+                "7.3a",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "accel-7.3a-ability-tristana-e-damage-active-base-by-rank-20261209",
+                "accel-7.3a-ability-tristana-e-damage-bonus-ad-ratio-20261209"
+              ],
+              "fields": [
+                "damage.active_base_by_rank",
+                "damage.bonus_ad_ratio"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:tristana-r",
+          "groups": [
+            {
+              "scope": [
+                "7.3",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "core-c4-73-tristana-r-damage-ap-ratio-20261209",
+                "core-c4-73-tristana-r-damage-base-by-rank-20261209",
+                "core-c4-73-tristana-r-damage-bonus-ad-ratio-20261209"
+              ],
+              "fields": [
+                "damage.ap_ratio",
+                "damage.base_by_rank",
+                "damage.bonus_ad_ratio"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:tristana-w",
+          "groups": [
+            {
+              "scope": [
+                "7.3",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "accel-7.3-ability-tristana-w-cooldown-by-rank-20261209",
+                "core-c4-73-tristana-w-damage-ap-ratio-20261209",
+                "core-c4-73-tristana-w-damage-base-by-rank-20261209",
+                "core-c4-73-tristana-w-damage-bonus-ad-ratio-20261209"
+              ],
+              "fields": [
+                "cooldown.by_rank",
+                "damage.ap_ratio",
+                "damage.base_by_rank",
+                "damage.bonus_ad_ratio"
+              ]
+            },
+            {
+              "scope": [
+                "7.3a",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "7.3a-tristana-w-cd"
+              ],
+              "fields": [
+                "cooldown.by_rank"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:twitch-e",
+          "groups": [
+            {
+              "scope": [
+                "7.3",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "targeted-7.3-ability-twitch-e-damage-ap-ratio-20261209",
+                "targeted-7.3-ability-twitch-e-damage-bonus-ad-ratio-20261209",
+                "targeted-7.3-ability-twitch-e-damage-initial-base-by-rank-20261209",
+                "targeted-7.3-ability-twitch-e-damage-secondary-base-by-rank-20261209",
+                "targeted-7.3-ability-twitch-e-range-published-20261209"
+              ],
+              "fields": [
+                "damage.ap_ratio",
+                "damage.bonus_ad_ratio",
+                "damage.initial_base_by_rank",
+                "damage.secondary_base_by_rank",
+                "range.published"
+              ]
+            }
+          ]
+        },
+        {
+          "entity_id": "ability:veigar-q",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:veigar-r",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:veigar-w",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:vi-e",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:vi-q",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:zeri-e",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:zeri-q",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:zeri-r",
+          "groups": []
+        },
+        {
+          "entity_id": "ability:zeri-w",
+          "groups": []
+        }
+      ],
+      "before_nonempty": 10,
+      "after_nonempty": 19,
+      "new_numeric_slots": [
+        "ability:corki-r",
+        "ability:diana-e",
+        "ability:graves-q",
+        "ability:graves-r",
+        "ability:jax-e",
+        "ability:jax-q",
+        "ability:jax-r",
+        "ability:lucian-p",
+        "ability:morgana-e",
+        "ability:twitch-e"
+      ],
+      "full_formula_queue_unchanged": 66
+    },
+    "limitations": [
+      "All new records are explicit publisher patch announcements; old patch parameters are not silently carried into 7.3g.",
+      "The two shared abilities with historical rule references are still semantically and current-patch unresolved; 10 remain without any effect.rule reference. Community source URLs are discovery only; no text or numeric import.",
+      "66 local-only formula identities remain: numeric terms and reference groups are not complete executable or current formulas. No downstream change."
+    ]
   }
 }

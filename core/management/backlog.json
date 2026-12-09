@@ -794,12 +794,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C1/C2/C3/C4 accelerated",
+    "active_batch": "Accelerated C1–C4 targeted",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "ACCELERATED_CORE_QA_PASS_CONSUMER_CI_PENDING",
+    "status": "TARGETED_REFERENCE_CANDIDATE_CI_PENDING",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Use accelerated read-in-place research and integrated batch; address remaining 12 shared rule gaps with exact mechanism evidence, 41 item/19 rune reference gaps, 66 full formula references; no promotion or runtime change.",
+    "next": "Verify native QA; continue unresolved attack prevention/cleanse/shield conditions and exact-scope model inputs; preserve historical scope and rights boundaries.",
     "tested_commit": "7c1cae34ea19f5e51777587bd7491dce8512c17d",
     "core_ci": 48228292079
   }

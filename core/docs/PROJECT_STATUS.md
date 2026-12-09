@@ -24,6 +24,8 @@ Accelerated development activated by owner. Previous HEAD 64e68a4: four native C
 
 Accelerated technical acceptance: tested 7c1cae3; Core 144/144 tests, all 21 steps PASS (48228292079), exact rollback tree b62ae62c (no ref movement). Final 579 records, +74 nonduplicated claims, 1089 read-in-place identities/sections; 41 item and 19 rune partial-model reference gaps remain. CI bundle integrity PASS; outer digest from metadata, not independently downloaded. Consumer statuses at readback: Suite Yi Lab QA success; Suite laboratory QA in_progress; Suite strategy QA in_progress. No changes to source pins, scoring, runtime or release gates. Continue in larger integrated batches; preserve evidence and external limits.
 
+Accelerated targeted continuation candidate: ledger 579→635, 56 new source-backed records and 8 existing scope keys skipped. All 12 shared gaps reviewed; Corki E and Malphite E gained historical effect.rule references, ten still without any rule reference and all exact current semantics open. Item/rune reference queues 41→36, 19→19. All 66 Lab local-only formula demands receive exact-scope reference-pointer projection; 10→19 have some reference, 10 gain new numeric terms, none claimed as full formula. Community links are discovery only, no raw ingestion. Native CI pending; no runtime, protected data or release change.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)
