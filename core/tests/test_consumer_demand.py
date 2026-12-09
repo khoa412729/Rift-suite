@@ -297,11 +297,11 @@ class ConsumerDemandTests(unittest.TestCase):
         from tools.check_research_batch import load
         rec = self.rec["rune_consumer_layout_reconciliation"]
         raw = (ROOT.parent / rec["source"]["path"]).read_bytes()
-        self.assertEqual(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\\0" + raw).hexdigest(), rec["source"]["blob"])
+        self.assertEqual(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest(), rec["source"]["blob"])
         source = raw.decode("utf-8")
         literal = re.search(r"^const RUNE_TREES=(.*);$", source, re.M).group(1)
-        trees = json.loads(re.sub(r"([A-Za-z]+):(?=\\[)", r'"\\1":', literal))
-        keys = json.loads(re.search(r"^const KEYSTONES=new Set\\((.*)\\);$", source, re.M).group(1))
+        trees = json.loads(re.sub(r"([A-Za-z]+):(?=\[)", r'"\1":', literal))
+        keys = json.loads(re.search(r"^const KEYSTONES=new Set\((.*)\);$", source, re.M).group(1))
         foundation = json.loads(re.search(r"^const FOUNDATION = (.*);$", source, re.M).group(1))
         _, pack = read_originals(ROOT.parent / "laboratory", load("baseline/r2_manifest.json"))
         catalog = {"rune:" + slug(n): n for n in pack["runes"]}
@@ -349,6 +349,6 @@ class ConsumerDemandTests(unittest.TestCase):
         for row in rec["inherited_text_audit"]["inventory"]:
             name = catalog[row["entity_id"]]
             self.assertEqual(row["same_text"], pack["runes"][name] == foundation["runes"][name])
-            self.assertEqual(row["r2_has_numeric_token"], bool(re.search(r"\\d", pack["runes"][name])))
-            self.assertEqual(row["strategy_has_numeric_token"], bool(re.search(r"\\d", foundation["runes"][name])))
+            self.assertEqual(row["r2_has_numeric_token"], bool(re.search(r"\d", pack["runes"][name])))
+            self.assertEqual(row["strategy_has_numeric_token"], bool(re.search(r"\d", foundation["runes"][name])))
         self.assertEqual(rec["stats"]["exact_ranked_admitted"], 0)
