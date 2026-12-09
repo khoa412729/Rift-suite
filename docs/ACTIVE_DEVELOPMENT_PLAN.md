@@ -144,3 +144,7 @@ First preview CI 48207799215 PASS 43/43; 60 offline contexts, rank and picked-de
 ### Roster-wide transfer — end pilot-centric development
 
 [Scope and observed host results](audit/di06/ROSTER_WIDE_TRANSFER.md): the four initial pilots are regression controls, not the development focus. Reuse 587 existing reviewed/compiled pair relations across all 143 legal roster identities; structural graph covers 106 participants, with 72 positive-pair candidate identities across all five roles under conservative direction-aware policy. 37 lack pair relations; prioritize decision-impact gaps rather than assume full knowledge. Fix failed prior CI full-roster fixture pool bonus, test non-pilot alternatives and preserve rank. Internal preview only; canonical CI pending. Continue by decision and capability across roster; no game client required.
+
+### Core-first C0/C1/C2 first implementation
+
+[Core candidate evidence](../core/knowledge/consumer_demand.json). Full nominal roster projection; 199 capability references identity-checked, explicit alias and unresolved boundaries; 13 new unversioned Riot reference-only ability rules. Fundamentals v3.2 protocol adopted as host method, not duplicate runtime. Native CI pending. No production activation.

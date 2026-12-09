@@ -1,0 +1,1056 @@
+{
+  "schema": 1,
+  "status": "REFERENCE_ONLY_CANDIDATE_CI_PENDING",
+  "as_of": "2026-12-09",
+  "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
+  "fundamentals": {
+    "repository": "khoa412729/Fundamentals",
+    "commit": "580a10c6f1b6162387ef985ec81a6ae68c4a2ca5",
+    "protocol": "agent-harness/PROTOCOL.md",
+    "acceptance": "agent-harness/production/acceptance-v3.2.0.json",
+    "applied": [
+      "live immutable inputs and exact preconditions",
+      "dependency-ordered work with observed gates",
+      "separate reference facts from empirical outcomes",
+      "same-assistant semantic review distinguished from native CI",
+      "CAS commit and readback; no duplicate scheduler or engine"
+    ]
+  },
+  "pins": {
+    "r2": "d598bc6e42be09d8cea9180dc71e65e4395b72d9",
+    "strategy_claims": "073c9864ea3b1e2b36cabdf42dd239095210d19e",
+    "strategy_rules": "c592d62498d680c81cac42e50287518ce1b9f793",
+    "prior_core_ledger": "5a3aa0c006a92409b85d105f2fbeabb90dc76c52"
+  },
+  "inventory": {
+    "roster": 143,
+    "nominal_slots": 715,
+    "role_counts": [
+      56,
+      54,
+      50,
+      27,
+      41
+    ],
+    "strategy_capability_rows": 199,
+    "exact_name": 185,
+    "explicit_name_alias": 3,
+    "unresolved_rows": 11,
+    "distinct_resolved_slots": 103,
+    "before": {
+      "nominal_slots_with_any_reference": 61,
+      "nominal_slots_with_effect_rule": 0,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    },
+    "after": {
+      "nominal_slots_with_any_reference": 74,
+      "nominal_slots_with_effect_rule": 13,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    }
+  },
+  "identity_aliases": {
+    "Camille|Hextech Ultimatum": "R",
+    "Rell|Ferromancy: Crash Down": "W",
+    "Heimerdinger|H-28G Evolution Turret": "Q"
+  },
+  "unresolved_capability_rows": [
+    {
+      "champion": "Vex",
+      "ability": "Doom",
+      "claim": "review-73g-vex-field-crowdcontrol",
+      "role": "dash_gate"
+    },
+    {
+      "champion": "Vex",
+      "ability": "Doom / Gloom",
+      "claim": "review-73g-vex-field-crowdcontrol",
+      "role": "blink_exception"
+    },
+    {
+      "champion": "Singed",
+      "ability": "Fling / Mega Adhesive",
+      "claim": "review-73g-singed-field-crowdcontrol",
+      "role": "eligible_cc"
+    },
+    {
+      "champion": "Rengar",
+      "ability": "Battle Roar cường hóa",
+      "claim": "review-73g-rengar-field-resource",
+      "role": "cc_cleanse_self"
+    },
+    {
+      "champion": "Zyra",
+      "ability": "Deadly Spines / Grasping Roots",
+      "claim": "review-73g-zyra-field-macro",
+      "role": "zone_setup"
+    },
+    {
+      "champion": "Singed",
+      "ability": "Fling / Mega Adhesive",
+      "claim": "review-73g-singed-field-crowdcontrol",
+      "role": "spell_cc"
+    },
+    {
+      "champion": "Singed",
+      "ability": "Fling / Mega Adhesive",
+      "claim": "review-73g-singed-field-crowdcontrol",
+      "role": "mundo_control"
+    },
+    {
+      "champion": "Hwei",
+      "ability": "Pool of Reflection",
+      "claim": "review-73g-hwei-field-durability",
+      "role": "shield_review"
+    },
+    {
+      "champion": "Zed",
+      "ability": "Living Shadow / Death Mark",
+      "claim": "review-73g-zed-field-mobility",
+      "role": "return_choice"
+    },
+    {
+      "champion": "Braum",
+      "ability": "Stand Behind Me / Glacial Fissure",
+      "claim": "review-73g-braum-field-crowdcontrol",
+      "role": "attack_protection"
+    },
+    {
+      "champion": "Zyra",
+      "ability": "Deadly Spines / Grasping Roots",
+      "claim": "review-73g-zyra-field-macro",
+      "role": "area_follow_damage"
+    }
+  ],
+  "ready_mechanism_rule_queue": [
+    {
+      "entity_id": "ability:ahri-r",
+      "roles": [
+        "dash",
+        "reset"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:akshan-w",
+      "roles": [
+        "reset"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:alistar-r",
+      "roles": [
+        "cc_cleanse_self"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:ambessa-p",
+      "roles": [
+        "attack",
+        "attack_resource"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:amumu-p",
+      "roles": [
+        "magic_support"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:annie-p",
+      "roles": [
+        "eligible_cc",
+        "mundo_control",
+        "spell_cc"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:ashe-r",
+      "roles": [
+        "eligible_cc",
+        "mundo_control",
+        "projectile",
+        "spell_cc"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:aurora-r",
+      "roles": [
+        "slow"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:bard-e",
+      "roles": [
+        "terrain_traverse"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:blitzcrank-p",
+      "roles": [
+        "shield_review"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:brand-p",
+      "roles": [
+        "area_follow_damage",
+        "magic_source",
+        "target_mark_damage"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:braum-r",
+      "roles": [
+        "airborne",
+        "displacement",
+        "slow"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:caitlyn-w",
+      "roles": [
+        "trap",
+        "zone_setup"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:camille-r",
+      "roles": [
+        "entry"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:cho-gath-r",
+      "roles": [
+        "lethal",
+        "true_damage_review"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:corki-e",
+      "roles": [
+        "resist_shred"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:darius-r",
+      "roles": [
+        "lethal",
+        "reset",
+        "true_damage_review"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:diana-e",
+      "roles": [
+        "dash",
+        "entry"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:draven-p",
+      "roles": [
+        "reset"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:ekko-r",
+      "roles": [
+        "return_choice",
+        "target_gate"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:ezreal-e",
+      "roles": [
+        "blink"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:fiddlesticks-q",
+      "roles": [
+        "eligible_cc",
+        "mundo_control",
+        "spell_cc"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:fiora-p",
+      "roles": [
+        "true_damage_review"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:fizz-e",
+      "roles": [
+        "target_gate"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:galio-r",
+      "roles": [
+        "ally_magic_shield"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:galio-w",
+      "roles": [
+        "magic_shield"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:gragas-e",
+      "roles": [
+        "dash",
+        "entry"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:graves-p",
+      "roles": [
+        "attack",
+        "attack_resource",
+        "ranged_attack"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:gwen-w",
+      "roles": [
+        "target_gate"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:hecarim-r",
+      "roles": [
+        "eligible_cc",
+        "entry",
+        "mundo_control",
+        "spell_cc"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:heimerdinger-q",
+      "roles": [
+        "zone_setup"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:irelia-q",
+      "roles": [
+        "dash",
+        "entry"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:janna-r",
+      "roles": [
+        "displacement",
+        "peel_push"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:jarvan-iv-r",
+      "roles": [
+        "entry",
+        "terrain"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:jax-e",
+      "roles": [
+        "attack_gate"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:jhin-p",
+      "roles": [
+        "attack",
+        "attack_resource",
+        "ranged_attack"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:jinx-p",
+      "roles": [
+        "reset"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:kalista-r",
+      "roles": [
+        "airborne",
+        "displacement"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:kassadin-r",
+      "roles": [
+        "blink",
+        "magic_source",
+        "target_mark_damage"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:katarina-p",
+      "roles": [
+        "reset"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:kayle-p",
+      "roles": [
+        "attack",
+        "ranged_attack"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:kennen-p",
+      "roles": [
+        "eligible_cc",
+        "mundo_control",
+        "spell_cc"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:kindred-r",
+      "roles": [
+        "death_gate"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:kog-maw-w",
+      "roles": [
+        "attack",
+        "magic_source",
+        "ranged_attack",
+        "target_mark_damage"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:lee-sin-p",
+      "roles": [
+        "attack",
+        "attack_resource"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:leona-p",
+      "roles": [
+        "mark_support"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:lillia-p",
+      "roles": [
+        "area_follow_damage",
+        "magic_source",
+        "target_mark_damage"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:lissandra-r",
+      "roles": [
+        "eligible_cc",
+        "mundo_control",
+        "spell_cc",
+        "target_gate"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:lucian-e",
+      "roles": [
+        "dash"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:lucian-p",
+      "roles": [
+        "attack",
+        "attack_resource",
+        "ranged_attack"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:lulu-r",
+      "roles": [
+        "airborne",
+        "displacement"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:lux-r",
+      "roles": [
+        "beam",
+        "magic_source",
+        "target_mark_damage"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:malphite-e",
+      "roles": [
+        "attack_slow"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:maokai-p",
+      "roles": [
+        "attack",
+        "attack_resource"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:master-yi-e",
+      "roles": [
+        "attack"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:mel-w",
+      "roles": [
+        "mel_invulnerability",
+        "projectile_gate"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:milio-r",
+      "roles": [
+        "cleanse"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:miss-fortune-r",
+      "roles": [
+        "channel"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:mordekaiser-r",
+      "roles": [
+        "combat_separation"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:morgana-e",
+      "roles": [
+        "cc_immunity",
+        "magic_shield"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:nasus-q",
+      "roles": [
+        "attack"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:nautilus-p",
+      "roles": [
+        "eligible_cc",
+        "mundo_control"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:nilah-w",
+      "roles": [
+        "attack_gate"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:norra-w",
+      "roles": [
+        "combat_separation"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:olaf-r",
+      "roles": [
+        "cc_immunity"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:orianna-e",
+      "roles": [
+        "attack_protection",
+        "ball"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:poppy-w",
+      "roles": [
+        "blink_exception",
+        "dash_gate"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:pyke-r",
+      "roles": [
+        "lethal",
+        "threshold_execute"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:rakan-w",
+      "roles": [
+        "airborne",
+        "dash",
+        "displacement",
+        "entry"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:rammus-w",
+      "roles": [
+        "retaliate"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:rell-w",
+      "roles": [
+        "entry"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:riven-p",
+      "roles": [
+        "attack",
+        "attack_resource"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:ryze-w",
+      "roles": [
+        "eligible_cc",
+        "mundo_control",
+        "slow",
+        "spell_cc"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:seraphine-e",
+      "roles": [
+        "cc_follow",
+        "eligible_cc",
+        "mundo_control",
+        "spell_cc"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:sett-w",
+      "roles": [
+        "shield_review"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:shen-w",
+      "roles": [
+        "attack_gate"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:singed-w",
+      "roles": [
+        "dash_gate"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:sion-w",
+      "roles": [
+        "shield_review"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:sivir-e",
+      "roles": [
+        "spell_block"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:skarner-r",
+      "roles": [
+        "displacement"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:sona-w",
+      "roles": [
+        "attack_protection"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:soraka-e",
+      "roles": [
+        "eligible_cc",
+        "mundo_control",
+        "spell_cc",
+        "zone_setup"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:taliyah-e",
+      "roles": [
+        "blink_exception",
+        "dash_gate",
+        "zone_setup"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:talon-e",
+      "roles": [
+        "terrain_traverse"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:teemo-q",
+      "roles": [
+        "attack_gate"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:tristana-w",
+      "roles": [
+        "dash",
+        "entry",
+        "reset"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:tryndamere-r",
+      "roles": [
+        "death_gate"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:twitch-p",
+      "roles": [
+        "attack",
+        "ranged_attack"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:urgot-r",
+      "roles": [
+        "lethal",
+        "threshold_execute"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:varus-w",
+      "roles": [
+        "attack",
+        "magic_source",
+        "ranged_attack",
+        "target_mark_damage"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:vayne-w",
+      "roles": [
+        "attack",
+        "ranged_attack"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:vel-koz-p",
+      "roles": [
+        "true_damage_review"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:viego-p",
+      "roles": [
+        "reset"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:vladimir-w",
+      "roles": [
+        "target_gate"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:warwick-r",
+      "roles": [
+        "suppression"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:xayah-e",
+      "roles": [
+        "eligible_cc",
+        "mundo_control",
+        "spell_cc"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:xin-zhao-r",
+      "roles": [
+        "range_gate"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:yone-e",
+      "roles": [
+        "return_point"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:zeri-e",
+      "roles": [
+        "dash",
+        "entry",
+        "terrain_traverse"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:zilean-r",
+      "roles": [
+        "revive"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    },
+    {
+      "entity_id": "ability:zoe-r",
+      "roles": [
+        "return_point"
+      ],
+      "scope": "reference_rule_missing",
+      "consumer": "strategist_existing_mechanism_index"
+    }
+  ],
+  "new_claim_ids": [
+    "publisher-undated-morgana-p-rule-20261209",
+    "publisher-undated-morgana-r-rule-20261209",
+    "publisher-undated-dr-mundo-p-rule-20261209",
+    "publisher-undated-olaf-p-rule-20261209",
+    "publisher-undated-olaf-q-rule-20261209",
+    "publisher-undated-alistar-p-rule-20261209",
+    "publisher-undated-alistar-e-rule-20261209",
+    "publisher-undated-janna-p-rule-20261209",
+    "publisher-undated-janna-w-rule-20261209",
+    "publisher-undated-sivir-p-rule-20261209",
+    "publisher-undated-sivir-r-rule-20261209",
+    "publisher-undated-nami-p-rule-20261209",
+    "publisher-undated-nami-e-rule-20261209"
+  ],
+  "limitations": [
+    "Exact ability-name identity joins only, not semantic equivalence; alias labels match inherited name/slot, no evidence promotion.",
+    "Hwei subabilities remain distinct, no automatic projection to nominal slot.",
+    "Queue covers existing Strategist capability references, not full cross-consumer demand. Lab STATS/PRESETS/RESULTS and Yi B01–B04 need exact per-field dependency mapping next; no client prerequisite for internal work.",
+    "13 original reference summaries from seven publisher pages. All patch/region/mode unspecified, no current-patch claim; no raw text copied. No source or runtime promotion.",
+    "R2 read in place; host source JSON read by connector with exact blob; native tests re-read exact bytes."
+  ]
+}

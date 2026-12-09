@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-09",
   "scope": "reference-only research; not canonical gameplay data",
   "records": [
     {
@@ -8744,6 +8744,318 @@
       "retrieved_at": "2026-11-30",
       "upstream_identity": "riot",
       "limitations": "Historical publisher statement; no live confirmation or carry-forward. Damage basis not restated in patch note."
+    },
+    {
+      "id": "publisher-undated-morgana-p-rule-20261209",
+      "entity_id": "ability:morgana-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "damage dealt",
+        "conditions": [
+          "Target is an enemy champion, large minion, or at least medium jungle monster."
+        ],
+        "effect": "Recover health from qualifying damage."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/morgana/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Soul Siphon on publisher champion page; undated page, no target patch, region, mode, exact eligibility, numeric tuning or client verification inferred. Reference-only; not a production parameter."
+    },
+    {
+      "id": "publisher-undated-morgana-r-rule-20261209",
+      "entity_id": "ability:morgana-r",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "cast on nearby enemy champions",
+        "conditions": [
+          "A linked target remains connected through the delay."
+        ],
+        "effect": "Apply damage and a slow on the initial link; stun targets whose links persist."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/morgana/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Soul Shackles on publisher champion page; undated page, no target patch, region, mode, exact eligibility, numeric tuning or client verification inferred. Reference-only; not a production parameter."
+    },
+    {
+      "id": "publisher-undated-dr-mundo-p-rule-20261209",
+      "entity_id": "ability:dr-mundo-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "first qualifying immobilization",
+        "conditions": [
+          "Passive is available; canister recovery requires walking over it."
+        ],
+        "effect": "Reject the immobilization at a health cost and drop a canister; collecting it restores health and reduces the passive cooldown."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/dr-mundo/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Goes Where He Pleases on publisher champion page; undated page, no target patch, region, mode, exact eligibility, numeric tuning or client verification inferred. Reference-only; not a production parameter."
+    },
+    {
+      "id": "publisher-undated-olaf-p-rule-20261209",
+      "entity_id": "ability:olaf-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "missing health changes",
+        "conditions": [
+          "Passive scaling described; target patch not established."
+        ],
+        "effect": "Attack speed increases with the proportion of missing health."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/olaf/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Berserker Rage on publisher champion page; undated page, no target patch, region, mode, exact eligibility, numeric tuning or client verification inferred. Reference-only; not a production parameter."
+    },
+    {
+      "id": "publisher-undated-olaf-q-rule-20261209",
+      "entity_id": "ability:olaf-q",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "axe travels and is retrieved",
+        "conditions": [
+          "Enemies intersect the axe path; cooldown change requires retrieving the axe."
+        ],
+        "effect": "Damage and slow affected enemies; axe pickup reduces this ability's remaining cooldown."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/olaf/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Undertow on publisher champion page; undated page, no target patch, region, mode, exact eligibility, numeric tuning or client verification inferred. Reference-only; not a production parameter."
+    },
+    {
+      "id": "publisher-undated-alistar-p-rule-20261209",
+      "entity_id": "ability:alistar-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "charge passive",
+        "conditions": [
+          "Stun or displace an enemy champion, or a nearby enemy dies; full charge required for heal."
+        ],
+        "effect": "At full charge, heal Alistar and nearby allied champions."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/champions/alistar/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Triumphant Roar on publisher champion page; undated page, no target patch, region, mode, exact eligibility, numeric tuning or client verification inferred. Reference-only; not a production parameter."
+    },
+    {
+      "id": "publisher-undated-alistar-e-rule-20261209",
+      "entity_id": "ability:alistar-e",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "damage enemy champion during Trample",
+        "conditions": [
+          "Full stacks; next basic attack targets an enemy champion."
+        ],
+        "effect": "Ignore unit collision during Trample; champion damage builds stacks that enable an empowered magic-damage attack with stun."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/champions/alistar/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Trample on publisher champion page; undated page, no target patch, region, mode, exact eligibility, numeric tuning or client verification inferred. Reference-only; not a production parameter."
+    },
+    {
+      "id": "publisher-undated-janna-p-rule-20261209",
+      "entity_id": "ability:janna-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "passive movement effect",
+        "conditions": [
+          "Allied champion is nearby."
+        ],
+        "effect": "Janna and nearby allied champions receive movement-speed benefit."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/champions/janna/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Tailwind on publisher champion page; undated page, no target patch, region, mode, exact eligibility, numeric tuning or client verification inferred. Reference-only; not a production parameter."
+    },
+    {
+      "id": "publisher-undated-janna-w-rule-20261209",
+      "entity_id": "ability:janna-w",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "activate wind spirit",
+        "conditions": [
+          "Eligible champions are among the two closest within range."
+        ],
+        "effect": "Affect the two nearest in-range champions, increasing movement speed for allies and damaging enemies."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/champions/janna/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Zephyr on publisher champion page; undated page, no target patch, region, mode, exact eligibility, numeric tuning or client verification inferred. Reference-only; not a production parameter."
+    },
+    {
+      "id": "publisher-undated-sivir-p-rule-20261209",
+      "entity_id": "ability:sivir-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "attack an enemy champion",
+        "conditions": [
+          "Attack targets an enemy champion."
+        ],
+        "effect": "Grant Sivir a temporary movement-speed increase."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/champions/sivir/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Fleet of Foot on publisher champion page; undated page, no target patch, region, mode, exact eligibility, numeric tuning or client verification inferred. Reference-only; not a production parameter."
+    },
+    {
+      "id": "publisher-undated-sivir-r-rule-20261209",
+      "entity_id": "ability:sivir-r",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "ultimate and morale",
+        "conditions": [
+          "Damaging an enemy contributes morale; full morale is required for ultimate refresh."
+        ],
+        "effect": "Grant allied movement speed and reduce Sivir's ability cooldowns; morale can grant an allied buff and refresh the ultimate at maximum."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/champions/sivir/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of On the Hunt on publisher champion page; undated page, no target patch, region, mode, exact eligibility, numeric tuning or client verification inferred. Reference-only; not a production parameter."
+    },
+    {
+      "id": "publisher-undated-nami-p-rule-20261209",
+      "entity_id": "ability:nami-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "ability hits allied champion",
+        "conditions": [
+          "An allied champion is affected by Nami's ability."
+        ],
+        "effect": "Grant that ally temporary movement speed."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/nami/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Surging Tides on publisher champion page; undated page, no target patch, region, mode, exact eligibility, numeric tuning or client verification inferred. Reference-only; not a production parameter."
+    },
+    {
+      "id": "publisher-undated-nami-e-rule-20261209",
+      "entity_id": "ability:nami-e",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "empower allied champion",
+        "conditions": [
+          "Empowerment active; ally lands a qualifying attack or spell."
+        ],
+        "effect": "The empowered ally's attacks and spells can apply additional magic damage and a slow."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/nami/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Tidecaller's Blessing on publisher champion page; undated page, no target patch, region, mode, exact eligibility, numeric tuning or client verification inferred. Reference-only; not a production parameter."
     }
   ]
 }

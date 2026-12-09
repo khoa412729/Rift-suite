@@ -61,3 +61,7 @@ Các mốc là đề xuất kế hoạch, không phải lịch cam kết. Có th
 
 ## Ranh giới
 Dữ liệu sự thật và quan sát thuộc Core; diễn giải chiến thuật thuộc Strategist; mô phỏng thuộc Laboratory; giả thuyết nghiên cứu Master Yi thuộc Yi Lab. Kết quả thực nghiệm từ các dự án có thể trở về Core sau đánh giá bằng chứng độc lập.
+
+### First execution checkpoint
+
+C0 strategy identity/demand slice + C1 name aliases + C2 first conditional mechanics rules delivered as candidate. [Receipt](../knowledge/consumer_demand.json); native CI pending. C0 full cross-consumer mapping remains partial; next Lab/Yi exact field dependencies and broader mechanism-family reference research. No client dependency for internal work.

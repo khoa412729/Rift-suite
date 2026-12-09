@@ -90,6 +90,10 @@
         {
           "file": "baseline/r2_structural_audit.json",
           "check": "Re-read pinned blobs, counted structure and execution statuses; no raw data duplication."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "Core-first candidate: exact pinned roster/capability identity projection, alias boundary, 13 unversioned official reference rules; native CI pending. No production or client admission."
         }
       ],
       "blocker": "No internal access blocker; comprehensive audit and field provenance mapping still in progress.",
@@ -188,6 +192,10 @@
           "run_id": 46461276671,
           "tests_passed": 107,
           "check": "8 publication dates, 246 series, 6 transitions, 3 nonadjacent, 0 mismatches; bundle PASS."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "Core-first candidate: exact pinned roster/capability identity projection, alias boundary, 13 unversioned official reference rules; native CI pending. No production or client admission."
         }
       ],
       "next_action": "C1–C4: reuse contract/fields/typed validation; extend only necessary identity/component/condition semantics."
@@ -286,6 +294,10 @@
           "run_id": 46448121785,
           "tests_passed": 96,
           "check": "355 records, 149 changes, 346 scope groups; quality inventory and reference bundle PASS."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "Core-first candidate: exact pinned roster/capability identity projection, alias boundary, 13 unversioned official reference rules; native CI pending. No production or client admission."
         }
       ],
       "next_action": "C1–C4: scoped factual review and historical changes; distinguish mirrors/conflicts/unknowns."
@@ -380,6 +392,10 @@
           "run_id": 46461276671,
           "tests_passed": 107,
           "check": "8 publication dates, 246 series, 6 transitions, 3 nonadjacent, 0 mismatches; bundle PASS."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "Core-first candidate: exact pinned roster/capability identity projection, alias boundary, 13 unversioned official reference rules; native CI pending. No production or client admission."
         }
       ],
       "next_action": "C2–C4: breadth-first all roster and asset/rule families by named consumer needs; no pilot-only work."
@@ -738,8 +754,11 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C0",
+    "active_batch": "C0/C1/C2",
     "client_observations": "deferred_for_internal_development_only",
-    "planning_only": true
+    "planning_only": false,
+    "status": "implementation_candidate_ci_pending",
+    "evidence": "knowledge/consumer_demand.json",
+    "next": "verify native Core CI; complete Lab/Yi exact dependency mapping; resolve composite identities; expand mechanism-family reference facts across roster"
   }
 }

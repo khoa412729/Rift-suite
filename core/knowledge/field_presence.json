@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-09",
   "target_patch": "7.3g",
   "scope": "field vocabulary presence, not entity completeness or verified gameplay",
   "domains": {
@@ -29,7 +29,7 @@
     },
     "ability": {
       "defined": 65,
-      "represented_any_patch": 55,
+      "represented_any_patch": 56,
       "represented_target_patch": 9,
       "missing_any_patch": [
         "cost",
@@ -40,7 +40,6 @@
         "damage.formula",
         "damage.target_max_health_by_rank",
         "duration",
-        "effect.rule",
         "range"
       ],
       "missing_target_patch": [
