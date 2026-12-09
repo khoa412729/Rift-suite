@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "MECHANISM_FAMILY_REFERENCE_CANDIDATE_CI_PENDING",
+  "status": "CORE_QA_PASS_CONSUMER_CI_PENDING",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -4054,7 +4054,12 @@
       "source_patch": "7.3",
       "publisher_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
       "core_reference_id": "family-7.3-ability-tryndamere-r-effect-rule-20261209",
-      "issue": "Existing Strategy review claims ultimate rank increases attack-speed benefit; publisher 7.3 removes that effect. Later reinstatement not established; mark candidate contradiction, request scoped consumer review; no scoring or runtime edit."
+      "issue": "Existing Strategy review claims ultimate rank increases attack-speed benefit; publisher 7.3 removes that effect. Later reinstatement not established; mark candidate contradiction, request scoped consumer review; no scoring or runtime edit.",
+      "static_review": {
+        "interaction_rules_direct_claim_references": 0,
+        "scope": "Exact string scan of strategy/v1c/research/interaction_rules.json at tested commit; does not prove absence of indirect use.",
+        "decision": "Review patch-specific statement and downstream consumption before any fix; no scoring change."
+      }
     },
     "formula_reference_projection": {
       "rows": [
@@ -5012,6 +5017,61 @@
       "failure": "scope-group ordering mismatch: delimited JS key order differs from Python tuple ordering",
       "repair": "Sort scope components lexicographically as tuple; no source values, validation, or gate changes",
       "affected_rows": 5
+    },
+    "acceptance": {
+      "tested_commit": "89263b5e3a374a02af24f8be352c9c64c7b1f8fc",
+      "tree": "867353772ca8d821143b0c7bff02d1b277a9c650",
+      "core_ci": {
+        "run": 48230784169,
+        "job": 148053769653,
+        "tests": 146,
+        "conclusion": "success",
+        "log_readback": true
+      },
+      "ci": [
+        {
+          "name": "Suite core QA",
+          "id": 48230784169,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48230783996,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48230783915,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48230783977,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifact": {
+        "id": 16250311098,
+        "outer_sha256_reported": "a0ae70900e337b3bb3799cabffd8adedd8db49f1a6837ea2bf55068534f1e8d2",
+        "inner_sha256_from_ci": "57b7391b98cc2db2234824909bc3c894795125d7cd2371e855fbf484c35adf0a",
+        "records": 740,
+        "files": 23,
+        "ci_integrity": "PASS",
+        "independent_download_verified": false
+      },
+      "rollback": {
+        "baseline": "a1458feb85cec59516e63f9d8c297e24d959c549",
+        "reconstructed_tree": "91579c443fbee17d6e702a229eff5bcd12ed321b",
+        "baseline_tree": "91579c443fbee17d6e702a229eff5bcd12ed321b",
+        "exact": true,
+        "ref_not_moved": true
+      },
+      "protected_paths": "Compare final implementation diff: only Core and active plan; no consumer code, R2, scoring, runtime, CI or release gates changed.",
+      "scope": "Technical acceptance only; all exact 7.3g shared mechanism semantics still open; no complete formula or client evidence."
     }
   }
 }

@@ -32,6 +32,8 @@ Accelerated mechanism-family candidate: 635→740 records, 105 selected official
 
 Mechanism family CI repair: run 48230666861 failed one projection assertion on ordering of patch scope tuples; 5 receipt rows reordered using component-wise lexical order, no facts or validator changes. Re-run pending.
 
+Mechanism-family technical acceptance: tested 89263b5; Core 146/146 PASS (48230784169), ledger 740 (+105), rollback exact to a1458fe; 34 rule identities and 118 nominal slots with research references; 30/66 Lab formula identities have some reference, complete formula gap remains 66. Missing-any-rule queues: shared 7, items 25, runes 19. First CI failed one scope tuple ordering assertion, corrected receipt only. Core bundle integrity passed in CI; artifact digest from metadata, not independently downloaded. Consumer statuses at readback: Suite strategy QA in_progress; Suite laboratory QA in_progress; Suite Yi Lab QA success. Tryndamere AS rank discrepancy identified: no direct matching claim ID in interaction_rules.json, indirect usage not established. No scoring/runtime/pin/release changes.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)

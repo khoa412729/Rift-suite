@@ -797,10 +797,10 @@
     "active_batch": "Accelerated mechanism families C1–C4",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "MECHANISM_FAMILY_REFERENCE_CANDIDATE_CI_PENDING",
+    "status": "MECHANISM_FAMILY_CORE_QA_PASS_CONSUMER_CI_PENDING",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Verify native QA; resolve remaining exact mechanism scope, continue source-backed formula inputs; consumer Tryndamere discrepancy review.",
-    "tested_commit": "e01c8e89a7441c8f3c60dbc21b33525380236612",
-    "core_ci": 48229493964
+    "next": "Resolve seven shared missing-any-rule identities (all exact-scope semantics open), 25 item/19 rune rule references and 66 complete formula demands; verify Tryndamere consumer discrepancy before correction.",
+    "tested_commit": "89263b5e3a374a02af24f8be352c9c64c7b1f8fc",
+    "core_ci": 48230784169
   }
 }
