@@ -35266,5 +35266,1654 @@
         "unknown": "Transfer, mutual exclusivity and exact 7.3g acquisition rules"
       }
     ]
+  },
+  "item_depth_followup": {
+    "baseline": "df25eaa618ad9778901ce79f977fc500ab95753c",
+    "status": "candidate_native_ci_pending",
+    "baseline_ci": {
+      "core": 48316766115,
+      "yi": 48316766173,
+      "laboratory": 48316766114,
+      "strategy": 48316766119
+    },
+    "ledger_before": 2733,
+    "ledger_after": 2862,
+    "added_claim_ids": [
+      "itemdepth2-4.0-item-dawnshroud-price-20261209",
+      "itemdepth2-4.0-item-dawnshroud-stats-health-20261209",
+      "itemdepth2-4.0-item-dawnshroud-stats-armor-20261209",
+      "itemdepth2-4.0-item-dawnshroud-stats-magic-resistance-20261209",
+      "itemdepth2-4.0-item-dawnshroud-effect-dawnbringer-damage-20261209",
+      "itemdepth2-4.0-item-dawnshroud-effect-duration-20261209",
+      "itemdepth2-4.0-item-dawnshroud-effect-cooldown-20261209",
+      "itemdepth2-4.0-item-dawnshroud-effect-rule-20261209",
+      "itemdepth2-6.3-item-dawnshroud-effect-dawnbringer-damage-20261209",
+      "itemdepth2-6.3-item-dawnshroud-effect-dawnbringer-resistance-amp-20261209",
+      "itemdepth2-6.3-item-dawnshroud-effect-rule-20261209",
+      "itemdepth2-4.3d-item-duskblade-of-draktharr-stats-flat-armor-penetration-20261209",
+      "itemdepth2-4.3d-item-duskblade-of-draktharr-effect-nightstalker-damage-range-20261209",
+      "itemdepth2-4.3d-item-duskblade-of-draktharr-effect-nightstalker-slow-duration-20261209",
+      "itemdepth2-7.0-item-hollow-radiance-price-20261209",
+      "itemdepth2-7.0-item-hollow-radiance-stats-health-20261209",
+      "itemdepth2-7.0-item-hollow-radiance-stats-magic-resistance-20261209",
+      "itemdepth2-7.0-item-hollow-radiance-stats-ability-haste-20261209",
+      "itemdepth2-7.0-item-hollow-radiance-effect-immolate-damage-base-range-20261209",
+      "itemdepth2-7.0-item-hollow-radiance-effect-immolate-bonus-health-ratio-20261209",
+      "itemdepth2-7.0-item-hollow-radiance-effect-duration-20261209",
+      "itemdepth2-7.0-item-hollow-radiance-effect-immolate-monster-multiplier-20261209",
+      "itemdepth2-7.0-item-hollow-radiance-effect-immolate-minion-multiplier-20261209",
+      "itemdepth2-7.0-item-hollow-radiance-effect-desolate-damage-20261209",
+      "itemdepth2-7.0-item-hollow-radiance-effect-rule-20261209",
+      "itemdepth2-6.0-item-kaenic-rookern-price-20261209",
+      "itemdepth2-6.0-item-kaenic-rookern-stats-health-20261209",
+      "itemdepth2-6.0-item-kaenic-rookern-stats-magic-resistance-20261209",
+      "itemdepth2-6.0-item-kaenic-rookern-stats-health-regen-ratio-20261209",
+      "itemdepth2-6.0-item-kaenic-rookern-effect-shield-range-20261209",
+      "itemdepth2-6.0-item-kaenic-rookern-effect-shield-max-health-ratio-20261209",
+      "itemdepth2-6.0-item-kaenic-rookern-effect-magic-shield-recharge-20261209",
+      "itemdepth2-6.0-item-kaenic-rookern-effect-rule-20261209",
+      "itemdepth2-7.2c-item-kaenic-rookern-stats-magic-resistance-20261209",
+      "itemdepth2-7.2c-item-kaenic-rookern-effect-shield-range-20261209",
+      "itemdepth2-7.2c-item-kaenic-rookern-effect-shield-max-health-ratio-20261209",
+      "itemdepth2-7.2-item-stridebreaker-price-20261209",
+      "itemdepth2-7.2-item-stridebreaker-stats-attack-damage-20261209",
+      "itemdepth2-7.2-item-stridebreaker-stats-health-20261209",
+      "itemdepth2-7.2-item-stridebreaker-stats-attack-speed-bonus-20261209",
+      "itemdepth2-7.2-item-stridebreaker-effect-active-damage-total-ad-ratio-20261209",
+      "itemdepth2-7.2-item-stridebreaker-effect-slow-20261209",
+      "itemdepth2-7.2-item-stridebreaker-effect-duration-20261209",
+      "itemdepth2-7.2-item-stridebreaker-effect-cooldown-20261209",
+      "itemdepth2-7.2-item-stridebreaker-effect-bonus-movement-speed-flat-20261209",
+      "itemdepth2-7.2-item-stridebreaker-effect-stride-duration-20261209",
+      "itemdepth2-7.2-item-stridebreaker-effect-rule-20261209",
+      "itemdepth2-3.1-item-hullbreaker-price-20261209",
+      "itemdepth2-3.1-item-hullbreaker-stats-attack-damage-20261209",
+      "itemdepth2-3.1-item-hullbreaker-stats-health-20261209",
+      "itemdepth2-3.1-item-hullbreaker-effect-bonus-resistance-range-20261209",
+      "itemdepth2-3.1-item-hullbreaker-effect-structure-damage-amp-20261209",
+      "itemdepth2-3.1-item-hullbreaker-effect-ally-exclusion-range-20261209",
+      "itemdepth2-3.1-item-hullbreaker-effect-rule-20261209",
+      "itemdepth2-3.4-item-relic-shield-price-20261209",
+      "itemdepth2-3.4-item-relic-shield-stats-health-20261209",
+      "itemdepth2-3.4-item-relic-shield-effect-heal-range-20261209",
+      "itemdepth2-3.4-item-relic-shield-effect-rule-20261209",
+      "itemdepth2-4.3-item-relic-shield-price-20261209",
+      "itemdepth2-4.3-item-relic-shield-stats-health-20261209",
+      "itemdepth2-4.3-item-relic-shield-effect-heal-range-20261209",
+      "itemdepth2-4.3-item-relic-shield-effect-execute-health-ratio-20261209",
+      "itemdepth2-4.3-item-relic-shield-effect-gold-per-trigger-20261209",
+      "itemdepth2-4.3-item-relic-shield-effect-quest-gold-20261209",
+      "itemdepth2-4.3-item-relic-shield-effect-max-charges-20261209",
+      "itemdepth2-4.3-item-relic-shield-effect-charge-recharge-20261209",
+      "itemdepth2-4.3-item-relic-shield-effect-rule-20261209",
+      "itemdepth2-3.4-item-spectral-sickle-price-20261209",
+      "itemdepth2-3.4-item-spectral-sickle-effect-gold-per-trigger-20261209",
+      "itemdepth2-3.4-item-spectral-sickle-effect-rule-20261209",
+      "itemdepth2-4.3-item-spectral-sickle-price-20261209",
+      "itemdepth2-4.3-item-spectral-sickle-effect-gold-per-trigger-20261209",
+      "itemdepth2-4.3-item-spectral-sickle-effect-quest-gold-20261209",
+      "itemdepth2-4.3-item-spectral-sickle-effect-max-charges-20261209",
+      "itemdepth2-4.3-item-spectral-sickle-effect-charge-recharge-20261209",
+      "itemdepth2-4.3-item-spectral-sickle-effect-heal-range-20261209",
+      "itemdepth2-4.3-item-spectral-sickle-effect-rule-20261209",
+      "itemdepth2-5.0-item-glacial-shroud-price-20261209",
+      "itemdepth2-2.4-item-bramble-vest-effect-thorns-damage-20261209",
+      "itemdepth2-2.4-item-bramble-vest-effect-duration-20261209",
+      "itemdepth2-2.4-item-bramble-vest-effect-rule-20261209",
+      "itemdepth2-4.1-item-bramble-vest-effect-thorns-damage-20261209",
+      "itemdepth2-6.0-item-spectre-s-cowl-price-20261209",
+      "itemdepth2-4.4-item-hexdrinker-price-20261209",
+      "itemdepth2-4.4-item-hexdrinker-stats-attack-damage-20261209",
+      "itemdepth2-4.4-item-hexdrinker-stats-magic-resistance-20261209",
+      "itemdepth2-4.4-item-hexdrinker-effect-rule-20261209",
+      "itemdepth2-6.1b-item-catalyst-of-aeons-price-20261209",
+      "itemdepth2-7.1b-item-staff-of-flowing-water-stats-mana-regen-ratio-20261209",
+      "itemdepth2-7.1-item-lord-dominik-s-regard-price-20261209",
+      "itemdepth2-7.1-item-lord-dominik-s-regard-stats-attack-damage-20261209",
+      "itemdepth2-7.1-item-lord-dominik-s-regard-stats-armor-penetration-20261209",
+      "itemdepth2-7.1-item-lord-dominik-s-regard-stats-critical-chance-20261209",
+      "itemdepth2-7.1-item-lord-dominik-s-regard-effect-giant-slayer-max-amp-20261209",
+      "itemdepth2-7.1-item-lord-dominik-s-regard-effect-giant-slayer-cap-bonus-health-20261209",
+      "itemdepth2-7.1-item-lord-dominik-s-regard-effect-rule-20261209",
+      "itemdepth2-7.2b-item-lord-dominik-s-regard-stats-attack-damage-20261209",
+      "itemdepth2-7.3-item-lord-dominik-s-regard-stats-attack-damage-20261209",
+      "itemdepth2-7.3-item-lord-dominik-s-regard-stats-armor-penetration-20261209",
+      "itemdepth2-7.3-item-lord-dominik-s-regard-recipe-20261209",
+      "itemdepth2-7.0-item-tear-of-the-goddess-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-manamune-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-muramana-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-archangel-s-staff-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-seraph-s-embrace-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-winter-s-approach-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-sheen-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-trinity-force-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-lich-bane-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-divine-sunderer-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-essence-reaver-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-iceborn-gauntlet-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-sterak-s-gage-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-mantle-of-the-twelfth-hour-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-maw-of-malmortius-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-sunfire-aegis-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-hollow-radiance-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-catalyst-of-aeons-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-rod-of-ages-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-redemption-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-youmuu-s-ghostblade-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-dead-man-s-plate-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-bramble-vest-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-thornmail-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-last-whisper-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-mortal-reminder-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-serylda-s-grudge-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-black-cleaver-effect-purchase-exclusivity-20261209",
+      "itemdepth2-7.0-item-terminus-effect-purchase-exclusivity-20261209"
+    ],
+    "new_fields": [
+      "effect.dawnbringer_damage",
+      "effect.dawnbringer_resistance_amp",
+      "effect.nightstalker_damage_range",
+      "effect.nightstalker_slow_duration",
+      "effect.immolate_damage_base_range",
+      "effect.immolate_bonus_health_ratio",
+      "effect.immolate_monster_multiplier",
+      "effect.immolate_minion_multiplier",
+      "effect.desolate_damage",
+      "effect.magic_shield_recharge",
+      "effect.stride_duration",
+      "effect.bonus_resistance_range",
+      "effect.structure_damage_amp",
+      "effect.ally_exclusion_range",
+      "effect.execute_health_ratio",
+      "effect.gold_per_trigger",
+      "effect.quest_gold",
+      "effect.max_charges",
+      "effect.charge_recharge",
+      "effect.thorns_damage",
+      "effect.giant_slayer_max_amp",
+      "effect.giant_slayer_cap_bonus_health",
+      "recipe",
+      "effect.purchase_exclusivity"
+    ],
+    "stats": {
+      "catalog": 175,
+      "publisher_after": 175,
+      "publisher_numeric": 163,
+      "publisher_rule": 111,
+      "exact_ranked_admissions": 0
+    },
+    "remaining_publisher_missing": [],
+    "inventory_ref": "item_breadth_batch.inventory (immutable pointers and unresolved questions)",
+    "inventory": [
+      {
+        "entity_id": "item:abyssal-mask",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:amaranth-s-twinguard",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:archangel-s-staff",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-archangel-s-staff-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:banshee-s-veil",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:berserker-s-greaves",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:black-cleaver",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-black-cleaver-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:blackfire-torch",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:blade-of-the-ruined-king",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:bloodletter-s-curse",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:bloodthirster",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:boots-of-dynamism",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:boots-of-mana",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:chainlaced-crushers",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:chempunk-chainsword",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:cosmic-drive",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:crimson-lucidity",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:cryptbloom",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:dawnshroud",
+        "new_claim_ids": [
+          "itemdepth2-4.0-item-dawnshroud-price-20261209",
+          "itemdepth2-4.0-item-dawnshroud-stats-health-20261209",
+          "itemdepth2-4.0-item-dawnshroud-stats-armor-20261209",
+          "itemdepth2-4.0-item-dawnshroud-stats-magic-resistance-20261209",
+          "itemdepth2-4.0-item-dawnshroud-effect-dawnbringer-damage-20261209",
+          "itemdepth2-4.0-item-dawnshroud-effect-duration-20261209",
+          "itemdepth2-4.0-item-dawnshroud-effect-cooldown-20261209",
+          "itemdepth2-4.0-item-dawnshroud-effect-rule-20261209",
+          "itemdepth2-6.3-item-dawnshroud-effect-dawnbringer-damage-20261209",
+          "itemdepth2-6.3-item-dawnshroud-effect-dawnbringer-resistance-amp-20261209",
+          "itemdepth2-6.3-item-dawnshroud-effect-rule-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:dead-man-s-plate",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-dead-man-s-plate-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:death-s-dance",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:diadem-of-songs",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:divine-sunderer",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-divine-sunderer-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:dusk-and-dawn",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:duskblade-of-draktharr",
+        "new_claim_ids": [
+          "itemdepth2-4.3d-item-duskblade-of-draktharr-stats-flat-armor-penetration-20261209",
+          "itemdepth2-4.3d-item-duskblade-of-draktharr-effect-nightstalker-damage-range-20261209",
+          "itemdepth2-4.3d-item-duskblade-of-draktharr-effect-nightstalker-slow-duration-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:echoes-of-helia",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:eclipse",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:edge-of-night",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:gargoyle-stoneplate",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:gluttonous-greaves",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:goredrinker",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:guardian-angel",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:guinsoo-s-rageblade",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:gunmetal-greaves",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:harmonic-echo",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:hearthbound-axe",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:heartsteel",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:hexoptics-c44",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:hextech-rocketbelt",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:hollow-radiance",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-hollow-radiance-price-20261209",
+          "itemdepth2-7.0-item-hollow-radiance-stats-health-20261209",
+          "itemdepth2-7.0-item-hollow-radiance-stats-magic-resistance-20261209",
+          "itemdepth2-7.0-item-hollow-radiance-stats-ability-haste-20261209",
+          "itemdepth2-7.0-item-hollow-radiance-effect-immolate-damage-base-range-20261209",
+          "itemdepth2-7.0-item-hollow-radiance-effect-immolate-bonus-health-ratio-20261209",
+          "itemdepth2-7.0-item-hollow-radiance-effect-duration-20261209",
+          "itemdepth2-7.0-item-hollow-radiance-effect-immolate-monster-multiplier-20261209",
+          "itemdepth2-7.0-item-hollow-radiance-effect-immolate-minion-multiplier-20261209",
+          "itemdepth2-7.0-item-hollow-radiance-effect-desolate-damage-20261209",
+          "itemdepth2-7.0-item-hollow-radiance-effect-rule-20261209",
+          "itemdepth2-7.0-item-hollow-radiance-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:horizon-focus",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:locket-of-the-iron-solari",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:lord-dominik-s-regard",
+        "new_claim_ids": [
+          "itemdepth2-7.1-item-lord-dominik-s-regard-price-20261209",
+          "itemdepth2-7.1-item-lord-dominik-s-regard-stats-attack-damage-20261209",
+          "itemdepth2-7.1-item-lord-dominik-s-regard-stats-armor-penetration-20261209",
+          "itemdepth2-7.1-item-lord-dominik-s-regard-stats-critical-chance-20261209",
+          "itemdepth2-7.1-item-lord-dominik-s-regard-effect-giant-slayer-max-amp-20261209",
+          "itemdepth2-7.1-item-lord-dominik-s-regard-effect-giant-slayer-cap-bonus-health-20261209",
+          "itemdepth2-7.1-item-lord-dominik-s-regard-effect-rule-20261209",
+          "itemdepth2-7.2b-item-lord-dominik-s-regard-stats-attack-damage-20261209",
+          "itemdepth2-7.3-item-lord-dominik-s-regard-stats-attack-damage-20261209",
+          "itemdepth2-7.3-item-lord-dominik-s-regard-stats-armor-penetration-20261209",
+          "itemdepth2-7.3-item-lord-dominik-s-regard-recipe-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:luden-s-echo",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:malignance",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:manamune",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-manamune-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:mantle-of-the-twelfth-hour",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-mantle-of-the-twelfth-hour-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:maw-of-malmortius",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-maw-of-malmortius-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:mercurial-scimitar",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:mercury-s-treads",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:mikael-s-blessing",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:morellonomicon",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:mortal-reminder",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-mortal-reminder-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:muramana",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-muramana-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:nashor-s-tooth",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:navori-quickblades",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:noonquiver",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:oceanid-s-trident",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:rabadon-s-deathcap",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:radiant-virtue",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:randuin-s-omen",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:rapid-firecannon",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:redemption",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-redemption-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:riftmaker",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:rod-of-ages",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-rod-of-ages-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:runaan-s-hurricane",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:rylai-s-crystal-scepter",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:seeker-s-armguard",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:seraph-s-embrace",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-seraph-s-embrace-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:serpent-s-fang",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:serylda-s-grudge",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-serylda-s-grudge-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:shurelya-s-battlesong",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:spear-of-shojin",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:spellslinger-s-shoes",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:staff-of-flowing-water",
+        "new_claim_ids": [
+          "itemdepth2-7.1b-item-staff-of-flowing-water-stats-mana-regen-ratio-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:statikk-shiv",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:sterak-s-gage",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-sterak-s-gage-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:stormrazor",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:stormsurge",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:unending-despair",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:verdant-barrier",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:void-amethyst",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:void-staff",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:warmog-s-armor",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:whispering-circlet",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:immortal-shieldbow",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:ardent-censer",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:zhonya-s-hourglass",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:trinity-force",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-trinity-force-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:frozen-heart",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:plated-steelcaps",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:sunfire-aegis",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-sunfire-aegis-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:force-of-nature",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:kaenic-rookern",
+        "new_claim_ids": [
+          "itemdepth2-6.0-item-kaenic-rookern-price-20261209",
+          "itemdepth2-6.0-item-kaenic-rookern-stats-health-20261209",
+          "itemdepth2-6.0-item-kaenic-rookern-stats-magic-resistance-20261209",
+          "itemdepth2-6.0-item-kaenic-rookern-stats-health-regen-ratio-20261209",
+          "itemdepth2-6.0-item-kaenic-rookern-effect-shield-range-20261209",
+          "itemdepth2-6.0-item-kaenic-rookern-effect-shield-max-health-ratio-20261209",
+          "itemdepth2-6.0-item-kaenic-rookern-effect-magic-shield-recharge-20261209",
+          "itemdepth2-6.0-item-kaenic-rookern-effect-rule-20261209",
+          "itemdepth2-7.2c-item-kaenic-rookern-stats-magic-resistance-20261209",
+          "itemdepth2-7.2c-item-kaenic-rookern-effect-shield-range-20261209",
+          "itemdepth2-7.2c-item-kaenic-rookern-effect-shield-max-health-ratio-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:thornmail",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-thornmail-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:kraken-slayer",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:infinity-orb",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:ionian-boots-of-lucidity",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:knight-s-vow",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:liandry-s-torment",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:the-collector",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:essence-reaver",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-essence-reaver-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:phantom-dancer",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:yun-tal-wildarrows",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:wit-s-end",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:yordle-trap",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:youmuu-s-ghostblade",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-youmuu-s-ghostblade-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:winter-s-approach",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-winter-s-approach-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:overlord-s-bloodmail",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:experimental-hexplate",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:fiendhunter-bolts",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:infinity-edge",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:titanic-hydra",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:sundered-sky",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:iceborn-gauntlet",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-iceborn-gauntlet-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:lich-bane",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-lich-bane-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:stridebreaker",
+        "new_claim_ids": [
+          "itemdepth2-7.2-item-stridebreaker-price-20261209",
+          "itemdepth2-7.2-item-stridebreaker-stats-attack-damage-20261209",
+          "itemdepth2-7.2-item-stridebreaker-stats-health-20261209",
+          "itemdepth2-7.2-item-stridebreaker-stats-attack-speed-bonus-20261209",
+          "itemdepth2-7.2-item-stridebreaker-effect-active-damage-total-ad-ratio-20261209",
+          "itemdepth2-7.2-item-stridebreaker-effect-slow-20261209",
+          "itemdepth2-7.2-item-stridebreaker-effect-duration-20261209",
+          "itemdepth2-7.2-item-stridebreaker-effect-cooldown-20261209",
+          "itemdepth2-7.2-item-stridebreaker-effect-bonus-movement-speed-flat-20261209",
+          "itemdepth2-7.2-item-stridebreaker-effect-stride-duration-20261209",
+          "itemdepth2-7.2-item-stridebreaker-effect-rule-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:hullbreaker",
+        "new_claim_ids": [
+          "itemdepth2-3.1-item-hullbreaker-price-20261209",
+          "itemdepth2-3.1-item-hullbreaker-stats-attack-damage-20261209",
+          "itemdepth2-3.1-item-hullbreaker-stats-health-20261209",
+          "itemdepth2-3.1-item-hullbreaker-effect-bonus-resistance-range-20261209",
+          "itemdepth2-3.1-item-hullbreaker-effect-structure-damage-amp-20261209",
+          "itemdepth2-3.1-item-hullbreaker-effect-ally-exclusion-range-20261209",
+          "itemdepth2-3.1-item-hullbreaker-effect-rule-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:terminus",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-terminus-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:imperial-mandate",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:galeforce",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:zeke-s-convergence",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:bulwark-of-the-mountain",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:black-mist-scythe",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:relic-shield",
+        "new_claim_ids": [
+          "itemdepth2-3.4-item-relic-shield-price-20261209",
+          "itemdepth2-3.4-item-relic-shield-stats-health-20261209",
+          "itemdepth2-3.4-item-relic-shield-effect-heal-range-20261209",
+          "itemdepth2-3.4-item-relic-shield-effect-rule-20261209",
+          "itemdepth2-4.3-item-relic-shield-price-20261209",
+          "itemdepth2-4.3-item-relic-shield-stats-health-20261209",
+          "itemdepth2-4.3-item-relic-shield-effect-heal-range-20261209",
+          "itemdepth2-4.3-item-relic-shield-effect-execute-health-ratio-20261209",
+          "itemdepth2-4.3-item-relic-shield-effect-gold-per-trigger-20261209",
+          "itemdepth2-4.3-item-relic-shield-effect-quest-gold-20261209",
+          "itemdepth2-4.3-item-relic-shield-effect-max-charges-20261209",
+          "itemdepth2-4.3-item-relic-shield-effect-charge-recharge-20261209",
+          "itemdepth2-4.3-item-relic-shield-effect-rule-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:spectral-sickle",
+        "new_claim_ids": [
+          "itemdepth2-3.4-item-spectral-sickle-price-20261209",
+          "itemdepth2-3.4-item-spectral-sickle-effect-gold-per-trigger-20261209",
+          "itemdepth2-3.4-item-spectral-sickle-effect-rule-20261209",
+          "itemdepth2-4.3-item-spectral-sickle-price-20261209",
+          "itemdepth2-4.3-item-spectral-sickle-effect-gold-per-trigger-20261209",
+          "itemdepth2-4.3-item-spectral-sickle-effect-quest-gold-20261209",
+          "itemdepth2-4.3-item-spectral-sickle-effect-max-charges-20261209",
+          "itemdepth2-4.3-item-spectral-sickle-effect-charge-recharge-20261209",
+          "itemdepth2-4.3-item-spectral-sickle-effect-heal-range-20261209",
+          "itemdepth2-4.3-item-spectral-sickle-effect-rule-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:long-sword",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:dagger",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:brawler-s-gloves",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:amplifying-tome",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:ruby-crystal",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:cloth-armor",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:ring-of-revelation",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:pickaxe",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:b-f-sword",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:recurve-bow",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:vampiric-scepter",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:zeal",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:kircheis-shard",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:fiendish-codex",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:blasting-wand",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:haunting-guise",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:phage",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:sheen",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-sheen-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:aether-wisp",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:glacial-shroud",
+        "new_claim_ids": [
+          "itemdepth2-5.0-item-glacial-shroud-price-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:warden-s-mail",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:caulfield-s-warhammer",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:giant-s-belt",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:kindlegem",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:bami-s-cinder",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:chain-vest",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:boots-of-speed",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:null-magic-mantle",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:needlessly-large-rod",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:hextech-alternator",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:bramble-vest",
+        "new_claim_ids": [
+          "itemdepth2-2.4-item-bramble-vest-effect-thorns-damage-20261209",
+          "itemdepth2-2.4-item-bramble-vest-effect-duration-20261209",
+          "itemdepth2-2.4-item-bramble-vest-effect-rule-20261209",
+          "itemdepth2-4.1-item-bramble-vest-effect-thorns-damage-20261209",
+          "itemdepth2-7.0-item-bramble-vest-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:negatron-cloak",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:lost-chapter",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:fated-ashes",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:bandleglass-mirror",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:last-whisper",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-last-whisper-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:executioner-s-calling",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:serrated-dirk",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:forbidden-idol",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:tear-of-the-goddess",
+        "new_claim_ids": [
+          "itemdepth2-7.0-item-tear-of-the-goddess-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:winged-moonplate",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:jaurim-s-fist",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:quicksilver-sash",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:spectre-s-cowl",
+        "new_claim_ids": [
+          "itemdepth2-6.0-item-spectre-s-cowl-price-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:hexdrinker",
+        "new_claim_ids": [
+          "itemdepth2-4.4-item-hexdrinker-price-20261209",
+          "itemdepth2-4.4-item-hexdrinker-stats-attack-damage-20261209",
+          "itemdepth2-4.4-item-hexdrinker-stats-magic-resistance-20261209",
+          "itemdepth2-4.4-item-hexdrinker-effect-rule-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:catalyst-of-aeons",
+        "new_claim_ids": [
+          "itemdepth2-6.1b-item-catalyst-of-aeons-price-20261209",
+          "itemdepth2-7.0-item-catalyst-of-aeons-effect-purchase-exclusivity-20261209"
+        ],
+        "has_publisher_reference": true,
+        "has_publisher_rule": false,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:oblivion-orb",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:armored-advance",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:immortal-treads",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      },
+      {
+        "entity_id": "item:armorcrusher-boots",
+        "new_claim_ids": [],
+        "has_publisher_reference": true,
+        "has_publisher_rule": true,
+        "exact_ranked_admission": false
+      }
+    ],
+    "exclusive_groups": [
+      [
+        "item:archangel-s-staff",
+        "item:manamune",
+        "item:muramana",
+        "item:seraph-s-embrace",
+        "item:tear-of-the-goddess",
+        "item:winter-s-approach"
+      ],
+      [
+        "item:divine-sunderer",
+        "item:essence-reaver",
+        "item:iceborn-gauntlet",
+        "item:lich-bane",
+        "item:sheen",
+        "item:trinity-force"
+      ],
+      [
+        "item:mantle-of-the-twelfth-hour",
+        "item:maw-of-malmortius",
+        "item:sterak-s-gage"
+      ],
+      [
+        "item:hollow-radiance",
+        "item:sunfire-aegis"
+      ],
+      [
+        "item:catalyst-of-aeons",
+        "item:redemption",
+        "item:rod-of-ages"
+      ],
+      [
+        "item:dead-man-s-plate",
+        "item:youmuu-s-ghostblade"
+      ],
+      [
+        "item:bramble-vest",
+        "item:thornmail"
+      ],
+      [
+        "item:black-cleaver",
+        "item:last-whisper",
+        "item:mortal-reminder",
+        "item:serylda-s-grudge",
+        "item:terminus"
+      ]
+    ],
+    "formula_ids": [
+      "itemdepth2-4.0-item-dawnshroud-effect-dawnbringer-damage-20261209",
+      "itemdepth2-6.3-item-dawnshroud-effect-dawnbringer-damage-20261209",
+      "itemdepth2-7.0-item-hollow-radiance-effect-desolate-damage-20261209",
+      "itemdepth2-2.4-item-bramble-vest-effect-thorns-damage-20261209",
+      "itemdepth2-4.1-item-bramble-vest-effect-thorns-damage-20261209"
+    ],
+    "identity_alias": {
+      "entity_id": "item:lord-dominik-s-regard",
+      "publisher_name": "Lord Dominik's Regards",
+      "inherited_name": "Lord Dominik's Regard",
+      "pinned_blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+      "matched_fields": [
+        "7.3 AD 35",
+        "7.3 armor penetration 35%",
+        "recipe Last Whisper + Noonquiver",
+        "7.1 crit 25%",
+        "price 3300"
+      ],
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "state": "historical_reference_identity_only"
+    },
+    "limitations": [
+      "Historical 7.0 purchase restrictions only; pinned subset excludes noncatalog Sapphire Crystal and Fimbulwinter. Not proc stacking or current legality.",
+      "Component prices are recipe references only.",
+      "Native refresh unavailable locally; three reports recomputed; CI required."
+    ]
   }
 }

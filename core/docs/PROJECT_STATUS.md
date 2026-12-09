@@ -127,3 +127,6 @@ Semantic correction: two new 7.2 Physical Vamp claims (Mercurial Scimitar 10%, G
 
 
 Equipment breadth C3 candidate (2026-12-09): baseline b62331f66760a5fc3b64ea39204b45ddd9d3585e all four CI PASS. Ledger 2573→2733 (+160); catalog 175, any nonnull reference 107→160, publisher reference 107→160, publisher rules 89→101, publisher numeric 95→148. 21 typed fields; full 175-item pinned pointer/question inventory and four explicit interaction questions; two identity variants withheld. Historical patch scope, recipe-only prices labeled, no exact Ranked admission. Derived reports recomputed against baseline, native refresh/QA not executed locally; CI required. No scoring, runtime, protected pins, rights or release changes.
+
+
+Equipment depth C3 candidate (2026-12-09): 2733→2862 records (+129); publisher coverage 160→175/175; numeric 163, rule 111; remaining 0. Explicit Lord Dominik name alias reconciled against R2 and publisher stats/recipe. Eight historical purchase exclusivity families; scoped formulas and triggers. Prior df25eaa all four CI PASS. Derived reports recomputed, native QA pending; no pins, scoring, runtime or release change.

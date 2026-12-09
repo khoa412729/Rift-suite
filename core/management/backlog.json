@@ -220,9 +220,13 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "item_breadth_batch: 107→160 pinned publisher references; candidate CI pending."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "item_depth_followup 175/175; native CI pending."
         }
       ],
-      "next_action": "C3: resolve remaining publisher-missing equipment identities in item_breadth_batch, then precise passive formulas, trigger/target/timing and interaction exceptions; no current scope admission."
+      "next_action": "C3: precise passive/active formulas, proc triggers, event order, target/cap, stacking and interaction exceptions; separate exact Ranked scope; no current admission."
     },
     {
       "id": "RC-006",
@@ -336,9 +340,13 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "item_breadth_batch: 107→160 pinned publisher references; candidate CI pending."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "item_depth_followup 175/175; native CI pending."
         }
       ],
-      "next_action": "C3: resolve remaining publisher-missing equipment identities in item_breadth_batch, then precise passive formulas, trigger/target/timing and interaction exceptions; no current scope admission."
+      "next_action": "C3: precise passive/active formulas, proc triggers, event order, target/cap, stacking and interaction exceptions; separate exact Ranked scope; no current admission."
     },
     {
       "id": "RC-008",
@@ -472,9 +480,13 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "item_breadth_batch: 107→160 pinned publisher references; candidate CI pending."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "item_depth_followup 175/175; native CI pending."
         }
       ],
-      "next_action": "C3: resolve remaining publisher-missing equipment identities in item_breadth_batch, then precise passive formulas, trigger/target/timing and interaction exceptions; no current scope admission."
+      "next_action": "C3: precise passive/active formulas, proc triggers, event order, target/cap, stacking and interaction exceptions; separate exact Ranked scope; no current admission."
     },
     {
       "id": "RC-009",

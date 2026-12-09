@@ -848,6 +848,98 @@
       "effect.movement_speed_ranged_flat": [
         "nonnegative",
         "movement_speed"
+      ],
+      "effect.purchase_exclusivity": [
+        "ids",
+        "entity_ids"
+      ],
+      "effect.dawnbringer_damage": [
+        "formula",
+        "formula"
+      ],
+      "effect.dawnbringer_resistance_amp": [
+        "probability",
+        "ratio"
+      ],
+      "effect.nightstalker_damage_range": [
+        "range_pair",
+        "damage"
+      ],
+      "effect.nightstalker_slow_duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.immolate_damage_base_range": [
+        "range_pair",
+        "damage"
+      ],
+      "effect.immolate_bonus_health_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.desolate_damage": [
+        "formula",
+        "formula"
+      ],
+      "effect.immolate_monster_multiplier": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.immolate_minion_multiplier": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.magic_shield_recharge": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.thorns_damage": [
+        "formula",
+        "formula"
+      ],
+      "effect.giant_slayer_max_amp": [
+        "probability",
+        "ratio"
+      ],
+      "effect.giant_slayer_cap_bonus_health": [
+        "nonnegative",
+        "health"
+      ],
+      "effect.stride_duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.quest_gold": [
+        "nonnegative",
+        "gold"
+      ],
+      "effect.charge_recharge": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.max_charges": [
+        "integer",
+        "charges"
+      ],
+      "effect.gold_per_trigger": [
+        "nonnegative",
+        "gold"
+      ],
+      "effect.execute_health_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.bonus_resistance_range": [
+        "range_pair",
+        "resistance"
+      ],
+      "effect.ally_exclusion_range": [
+        "nonnegative",
+        "distance"
+      ],
+      "effect.structure_damage_amp": [
+        "probability",
+        "ratio"
       ]
     },
     "rune": {
