@@ -104,7 +104,7 @@
     "item": {
       "defined": 49,
       "represented_any_patch": 48,
-      "represented_target_patch": 23,
+      "represented_target_patch": 24,
       "missing_any_patch": [
         "recipe"
       ],
@@ -124,7 +124,6 @@
         "effect.normal_crit_multiplier",
         "effect.penetration_per_stack",
         "effect.resistance_per_stack_range",
-        "effect.rule",
         "effect.secondary_projectile_damage",
         "effect.spellblade_ap_ratio",
         "effect.trigger_health_threshold",
@@ -139,11 +138,9 @@
     },
     "rune": {
       "defined": 33,
-      "represented_any_patch": 32,
-      "represented_target_patch": 15,
-      "missing_any_patch": [
-        "effect.rule"
-      ],
+      "represented_any_patch": 33,
+      "represented_target_patch": 16,
+      "missing_any_patch": [],
       "missing_target_patch": [
         "availability.status",
         "cooldown",
@@ -155,7 +152,6 @@
         "damage.melee_max_health_ratio",
         "damage.ranged_base",
         "damage.ranged_max_health_ratio",
-        "effect.rule",
         "effect.trigger_hits",
         "shield.ap_ratio",
         "shield.base_range",
