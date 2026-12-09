@@ -83,8 +83,9 @@ def run(browser,baseline,artifact_dir):
 
     # Full legal roster, not a fabricated two-option restriction.
     full=[]
-    for cid in ("H02-test","H04-test","H05-test","K-denial","G-empty","G-ban","B-pool","B-no-carry"):
-        case=next(c for c in fixture["cases"] if c["id"]==cid)
+    for cid in ("H02-test","H04-test","H05-test","K-denial","K-risk-only","G-empty","G-ban","B-pool","B-no-carry"):
+        case=next(c for c in fixture["cases"] if c["id"]==("K-denial" if cid=="K-risk-only" else cid))
+        if cid=="K-risk-only":case={**case,"id":cid,"enemies":{"0":"Jax","4":"Shen"}}
         x={**case,"side":"B","weight":30}
         unrestricted=state_js.replace("onlyPool:true,pool,","onlyPool:!!x.onlyPool,pool,")
         orig=a.evaluate(unrestricted,x);candidate=b.evaluate(unrestricted,x)
@@ -99,10 +100,10 @@ def run(browser,baseline,artifact_dir):
         assert b.locator("[data-di-alternative]").count()==len(alt)
         assert not a.locator("[data-di-alternative]").count()
         if cid=="H02-test":assert "Galio" in names,cid
-        if cid=="H05-test":
+        if cid in ("H05-test","K-denial"):
             kog=next(z for z in alt if z["n"]=="Kog'Maw")
             assert any(z["id"]=="1c-context-specialist-retaliation" for z in kog["tradeoffs"])
-        if cid in ("K-denial","G-empty","G-ban","B-pool","B-no-carry"):assert not names,cid
+        if cid in ("K-risk-only","G-empty","G-ban","B-pool","B-no-carry","H04-test"):assert not names,cid
         full.append({"case":cid,"rankTop5":actual["all"][:5],"alternatives":alt})
     # Test the new actual click path for a candidate not in the visible top five.
     x={**next(c for c in fixture["cases"] if c["id"]=="H02-test"),"side":"B","weight":30}
