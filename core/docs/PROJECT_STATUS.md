@@ -12,6 +12,8 @@ C0 cross-consumer continuation: Lab existing 128 formula-linked nominal slots, 6
 
 C0 scoped acceptance: tested 478afa7cf9a793907b43135a87f49d55c30350d7, Core CI 48217870389, 131/131 tests, all 21 steps, verified artifact 16243389655 (23 files, 471 records) and exact rollback. Stale future-date fixture repaired. C1/C2 next substantive batch adds 8 reference records, including four shared slots (Amumu P, Brand P, Leona P, Twitch P), related Amumu E/Leona E, and separate dated Twitch P/Q rules from 7.3. No current-patch carry-forward. Ledger 471→479; common Strategist/Yi missing qualitative rule references 20→16; total ability-rule identities 20. All 11 unresolved capability rows have explicit candidate parent association for 8 labels; no forced single-slot join, all remain semantically unresolved. New candidate CI pending; historical accepted receipt preserved inside consumer_demand. No protected input or runtime changes.
 
+Final Core evidence: candidate ecc6be0ffd885d20f9621c38809e66f46e4a4612, Core CI 48218384347 success, 133/133 tests, all 21 steps. Verified both outer Actions ZIP and inner deterministic 23-file reference bundle (479 records), per-file manifest/CRC, protected path hashes and exact rollback to planning tree. Current receipt records consumer workflow statuses observed at acceptance. Corrected prior receipt's historical inventory readback to exact 478afa7 (previous in-memory object alias), no ledger changes. C0 scoped demand projection accepted; C1/C2 partial. 21 additional factual records, 20 distinct nominal ability rule identities, 16 shared Strat/Yi gaps remain; no 7.3g Ranked exact admission. Evidence-only commit after tested tree. Release BLOCKED.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)

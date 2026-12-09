@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "REFERENCE_ONLY_CANDIDATE_CI_PENDING",
+  "status": "PASS_INTERNAL_REFERENCE_ONLY",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -2193,8 +2193,8 @@
           "unresolved_ability_ids": []
         },
         "after": {
-          "nominal_slots_with_any_reference": 81,
-          "nominal_slots_with_effect_rule": 20,
+          "nominal_slots_with_any_reference": 74,
+          "nominal_slots_with_effect_rule": 13,
           "nominal_slots_exact_ranked_global": 0,
           "distinct_subability_ids": [
             "ability:hwei-ee",
@@ -2244,7 +2244,8 @@
         "publisher-undated-nami-e-rule-20261209"
       ]
     },
-    "limitations": "CI and artifact integrity verified, not independent semantic review or client truth."
+    "limitations": "CI and artifact integrity verified, not independent semantic review or client truth.",
+    "receipt_correction": "Historical inventory had been mutated in memory during second-batch receipt assembly; restored exact fields from tested 478afa7 commit by readback. No factual ledger or test result changed."
   },
   "identity_review": {
     "status": "ASSOCIATIONS_ONLY_UNRESOLVED_SEMANTICS",
@@ -2319,5 +2320,108 @@
       }
     ],
     "limitations": "Candidate parent pointers from existing names/slot identity, not source-verified atomic semantics; no automatic join, no increase to 188 matched capability rows."
+  },
+  "latest_acceptance": {
+    "tested_commit": "ecc6be0ffd885d20f9621c38809e66f46e4a4612",
+    "tree": "a1367a638a34001272cf5e7241297ae0762f803e",
+    "merge_ref": "f8d72a6aaac5c7b230908ae134927b7875ed292a",
+    "core_ci": {
+      "run": 48218384347,
+      "job": 148011950604,
+      "tests": 133,
+      "steps": 21,
+      "conclusion": "success",
+      "log_readback": true
+    },
+    "ci": [
+      {
+        "name": "Suite Yi Lab QA",
+        "id": 48218384531,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite core QA",
+        "id": 48218384347,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite strategy QA",
+        "id": 48218384495,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Suite laboratory QA",
+        "id": 48218384497,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "artifact": {
+      "id": 16245025373,
+      "outer_sha256": "14c34c84de66b49a7d3931bc6b04d3d5e400328c439d98a6b6032b38830e76d9",
+      "inner_sha256": "28dcb4760fe681c52a4ecfd273f2978c0b55662aa01aeea7ceb167f1885bcdea",
+      "files": 23,
+      "records": 479,
+      "download_and_digest_verified": true
+    },
+    "protected": [
+      {
+        "path": "laboratory",
+        "sha": "f75b2eab943fc5c5540e12b8f3ab330734a72dd2",
+        "unchanged": true
+      },
+      {
+        "path": "yi-lab",
+        "sha": "9bd215ce65f4f91761fc8250ba71fb6625351511",
+        "unchanged": true
+      },
+      {
+        "path": "strategy/v1c/src",
+        "sha": "a1a99b2a9b5fbf71b980a8510eb808a92ffddd88",
+        "unchanged": true
+      },
+      {
+        "path": "strategy/v1c/research",
+        "sha": "254e7bb7287e43fc9653849cc0fe7d9419a45ac7",
+        "unchanged": true
+      },
+      {
+        "path": "strategy/Rift_Strategist_v1c_internal.html",
+        "sha": "734739f7b663f98284ad04d69544b275322ad104",
+        "unchanged": true
+      },
+      {
+        "path": "strategy/v1c/docs/release_gates.json",
+        "sha": "92e7be6eb356b2f4fc37e614fbf4ae5226fb19ce",
+        "unchanged": true
+      },
+      {
+        "path": "core/baseline",
+        "sha": "f48386ba92b04a7d8bbc82d60994054e3996fedd",
+        "unchanged": true
+      },
+      {
+        "path": "core/sources",
+        "sha": "73591349f42a32319ddfd1756e1ee05ef06edfa9",
+        "unchanged": true
+      },
+      {
+        "path": "core/integration",
+        "sha": "1fb66115fd200fc1986b954fc9aa2d330a1a24bb",
+        "unchanged": true
+      },
+      {
+        "path": ".github/workflows",
+        "sha": "57f107ec00241a639f709ae7e2058a1963a9f82d",
+        "unchanged": true
+      }
+    ],
+    "rollback_exact_tree": "fce22328689a83943ee7301af673d256e7f3e97b",
+    "main": "61f4dca16caa202c73925f9608a6fe8a0a3ca0e1",
+    "qualification": "3f72a5bbf94ec1567177036c99556d6d770928d8",
+    "scope": "C0 scoped demand projection accepted; C1/C2 partial reference-only delivery. No independent semantic review, no client evidence, no release or consumer activation."
   }
 }

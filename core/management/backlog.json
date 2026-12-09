@@ -98,6 +98,12 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "C0 scoped projection native CI 48217870389 PASS 131 tests, exact reference artifact verified; C1/C2 continuation candidate pending."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "commit": "ecc6be0ffd885d20f9621c38809e66f46e4a4612",
+          "run_id": 48218384347,
+          "check": "Core 133 tests and reference artifact verified; scoped C0 accepted; C1/C2 partial, no canonical release."
         }
       ],
       "blocker": "No internal access blocker; comprehensive audit and field provenance mapping still in progress.",
@@ -204,6 +210,12 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "C0 scoped projection native CI 48217870389 PASS 131 tests, exact reference artifact verified; C1/C2 continuation candidate pending."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "commit": "ecc6be0ffd885d20f9621c38809e66f46e4a4612",
+          "run_id": 48218384347,
+          "check": "Core 133 tests and reference artifact verified; scoped C0 accepted; C1/C2 partial, no canonical release."
         }
       ],
       "next_action": "C1–C4: reuse contract/fields/typed validation; extend only necessary identity/component/condition semantics."
@@ -310,6 +322,12 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "C0 scoped projection native CI 48217870389 PASS 131 tests, exact reference artifact verified; C1/C2 continuation candidate pending."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "commit": "ecc6be0ffd885d20f9621c38809e66f46e4a4612",
+          "run_id": 48218384347,
+          "check": "Core 133 tests and reference artifact verified; scoped C0 accepted; C1/C2 partial, no canonical release."
         }
       ],
       "next_action": "C1–C4: scoped factual review and historical changes; distinguish mirrors/conflicts/unknowns."
@@ -412,6 +430,12 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "C0 scoped projection native CI 48217870389 PASS 131 tests, exact reference artifact verified; C1/C2 continuation candidate pending."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "commit": "ecc6be0ffd885d20f9621c38809e66f46e4a4612",
+          "run_id": 48218384347,
+          "check": "Core 133 tests and reference artifact verified; scoped C0 accepted; C1/C2 partial, no canonical release."
         }
       ],
       "next_action": "C2–C4: breadth-first all roster and asset/rule families by named consumer needs; no pilot-only work."
@@ -773,8 +797,10 @@
     "active_batch": "C1/C2",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "C0_SCOPED_ACCEPTED_C1_C2_CONTINUATION_CI_PENDING",
+    "status": "C0_SCOPED_ACCEPTED_C1_C2_REFERENCE_BATCH_ACCEPTED",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "verify second C2 candidate, use remaining shared Strategy/Yi queue and Lab formula/asset dependency slices; keep variant ambiguity and exact scope explicit"
+    "next": "C1 scoped composite and patch review; C2 remaining 16 shared rule gaps; C3/C4 60 item/23 rune partial-model rule gaps and 66 local-only formula identities; prioritize actual cross-consumer needs",
+    "tested_commit": "ecc6be0ffd885d20f9621c38809e66f46e4a4612",
+    "core_ci": 48218384347
   }
 }
