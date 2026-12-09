@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "ACCELERATED_REFERENCE_CANDIDATE_CI_PENDING",
+  "status": "CORE_QA_PASS_CONSUMER_CI_PENDING",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -2736,6 +2736,71 @@
         "to": "accel-7.3d-mechanic-baron-minion-buff-effect-rule-20261209"
       },
       "reason": "Reused existing mechanic:baron-minion-buff and mechanic:jungle-monster-scaling identities. Removed duplicate same-scope typed facts and monster scaling rule, retained only a missing conditional rule linked to existing Baron facts."
+    },
+    "acceptance": {
+      "tested_commit": "7c1cae34ea19f5e51777587bd7491dce8512c17d",
+      "tree": "4b9f903f6332a6701f858b4e7551b690a65a59bb",
+      "core_ci": {
+        "run": 48228292079,
+        "job": 148045413004,
+        "tests": 144,
+        "steps": 21,
+        "conclusion": "success",
+        "log_readback": true
+      },
+      "ci": [
+        {
+          "name": "Suite core QA",
+          "id": 48228292079,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48228292203,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48228292154,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48228292179,
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ],
+      "artifact": {
+        "id": 16249580778,
+        "outer_sha256_reported": "28c1df53db01915fe40968bdfa30a1b46d894220893e5a1008ec683ad1530c66",
+        "inner_sha256_from_ci": "6e9d1cafe9f76b1281dd325c634bd0f5380d4579adefe1861284583cf077b689",
+        "records": 579,
+        "files": 23,
+        "ci_integrity": "PASS",
+        "independent_download_verified": false
+      },
+      "rollback": {
+        "baseline": "64e68a4ba2d734089970eaae277b9dc0d2f38012",
+        "reconstructed_tree": "b62ae62c422a3be049668b0b50604e5fc5fa21f0",
+        "baseline_tree": "b62ae62c422a3be049668b0b50604e5fc5fa21f0",
+        "exact": true,
+        "ref_not_moved": true
+      },
+      "inherited_lookup": {
+        "champions": 143,
+        "ability_slots": 715,
+        "items": 175,
+        "runes": 52,
+        "system_sections": 4,
+        "total": 1089,
+        "scope": "read-in-place inherited, numeric single field/component only; no raw copy"
+      },
+      "protected_paths": "diff only Core and active plan; no consumer code, R2 sources, workflow or gate changes",
+      "scope": "Internal reference-only engineering acceptance, not independent gameplay verification or canonical admission."
     }
   }
 }

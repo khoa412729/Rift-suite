@@ -797,10 +797,10 @@
     "active_batch": "C1/C2/C3/C4 accelerated",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "ACCELERATED_INTEGRATED_CANDIDATE_CI_PENDING",
+    "status": "ACCELERATED_CORE_QA_PASS_CONSUMER_CI_PENDING",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Verify integrated QA, then continue five concurrent source-review queues; prioritize unresolved shared mechanism conditions and typed formula/asset dependencies.",
-    "tested_commit": "a080a7daba26b8652c6fcedb0a64d212a73ad042",
-    "core_ci": 48223600779
+    "next": "Use accelerated read-in-place research and integrated batch; address remaining 12 shared rule gaps with exact mechanism evidence, 41 item/19 rune reference gaps, 66 full formula references; no promotion or runtime change.",
+    "tested_commit": "7c1cae34ea19f5e51777587bd7491dce8512c17d",
+    "core_ci": 48228292079
   }
 }

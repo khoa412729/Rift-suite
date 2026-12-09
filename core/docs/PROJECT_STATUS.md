@@ -22,6 +22,8 @@ C4 first numeric reference batch: tested a080a7d, Core QA 48223600779 PASS (135 
 
 Accelerated development activated by owner. Previous HEAD 64e68a4: four native CI workflows success. Integrated batch 505→585 research records (80 new, 24 existing exact-scope rows skipped), item/rune rule gaps 53→41 / 20→19. Added typed historical publisher data and conditional item/system rules; no automatic Ranked/current promotion. R2 in-place lookup spans 143 champions, 715 nominal ability slots, 175 item identities, 52 rune identities, four system sections; numeric single-field lookup with source blob and locator, text/compound values pointer only, no copied dataset. New refresh command reuses existing validators and derived report computations; native QA pending. Shared ability and full formula queues remain open. No protected input, scoring, runtime or release gate changes.
 
+Accelerated technical acceptance: tested 7c1cae3; Core 144/144 tests, all 21 steps PASS (48228292079), exact rollback tree b62ae62c (no ref movement). Final 579 records, +74 nonduplicated claims, 1089 read-in-place identities/sections; 41 item and 19 rune partial-model reference gaps remain. CI bundle integrity PASS; outer digest from metadata, not independently downloaded. Consumer statuses at readback: Suite Yi Lab QA success; Suite laboratory QA in_progress; Suite strategy QA in_progress. No changes to source pins, scoring, runtime or release gates. Continue in larger integrated batches; preserve evidence and external limits.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)
