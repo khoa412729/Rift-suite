@@ -352,3 +352,32 @@ class ConsumerDemandTests(unittest.TestCase):
             self.assertEqual(row["r2_has_numeric_token"], bool(re.search(r"\d", pack["runes"][name])))
             self.assertEqual(row["strategy_has_numeric_token"], bool(re.search(r"\d", foundation["runes"][name])))
         self.assertEqual(rec["stats"]["exact_ranked_admitted"], 0)
+
+
+    def test_nimbus_owner_ui_reference_boundaries(self):
+        from tools.check_research_batch import load
+        import re
+        rec = self.rec["rune_nimbus_owner_ui_receipt"]
+        self.assertEqual(rec["entity_id"], "rune:nimbus-cloak")
+        self.assertEqual(rec["status"], "interface_reference_only_unreviewed")
+        self.assertTrue(re.fullmatch(r"[0-9a-f]{64}", rec["attachment"]["sha256"]))
+        self.assertEqual(rec["attachment"]["bytes"], 55710)
+        self.assertEqual((rec["attachment"]["width"], rec["attachment"]["height"]), (2048, 942))
+        scope = rec["scope"]
+        self.assertTrue(all(scope[k] is None for k in ("capture_date", "patch", "region", "mode")))
+        self.assertFalse(scope["gameplay_test"])
+        self.assertFalse(rec["admitted"])
+        ui = rec["observed_interface"]
+        self.assertEqual((ui["path"], ui["row"]), ("sorcery", 3))
+        self.assertEqual(ui["stats"]["bonus_movement_speed_ratio_range"], [0.1, 0.4])
+        self.assertEqual(ui["stats"]["duration_seconds"], 3)
+        self.assertIsNone(ui["exact_cooldown_mapping"])
+        prior = self.rec["rune_consumer_layout_reconciliation"]
+        nimbus = next(x for x in prior["inventory"] if x["entity_id"] == rec["entity_id"])
+        self.assertEqual((ui["path"], ui["row"]), (nimbus["declared_path"], nimbus["declared_row"]))
+        ledger = {r["id"]: r for r in self.l}
+        old = ledger[rec["comparison"]["historical_7_1_claim_id"]]
+        self.assertEqual((old["patch"], old["value"]), ("7.1", "resolve"))
+        self.assertEqual(ledger[rec["comparison"]["historical_3_2_rule_id"]]["patch"], "3.2")
+        self.assertNotIn(rec["id"], ledger)
+        self.assertFalse(any(x["id"] == rec["id"] for x in load("evidence/submissions.json")["submissions"]))

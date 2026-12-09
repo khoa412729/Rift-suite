@@ -27259,5 +27259,65 @@
       "No change to Strategy source, scoring, native runtime, R2 inputs or release gates.",
       "Phase Rush 3.5 trigger.combat_entry_window claim in preceding batch denotes hit sequence window only; do not use as First Strike-style combat-entry timing. Historical claim retained with explicit field mapping review."
     ]
+  },
+  "rune_nimbus_owner_ui_receipt": {
+    "id": "owner-ui-nimbus-cloak-20261209-01",
+    "entity_id": "rune:nimbus-cloak",
+    "received_on": "2026-12-09",
+    "source_kind": "owner_supplied_screenshot",
+    "status": "interface_reference_only_unreviewed",
+    "attachment": {
+      "filename": "2d4d292c-80d9-4891-af58-71f9c39c6a8e.webp",
+      "sha256": "e4ff5a141687a8c50d193569971f6a05407c22f5431068be750b010a3c0671e6",
+      "bytes": 55710,
+      "width": 2048,
+      "height": 942,
+      "format": "WEBP",
+      "retention": "original in project conversation; no raw media copied to repository"
+    },
+    "scope": {
+      "capture_date": null,
+      "patch": null,
+      "region": null,
+      "mode": null,
+      "language": "vi",
+      "screen": "Kayn / Trang Bị Phổ Biến / Ngọc Bổ Trợ",
+      "gameplay_test": false
+    },
+    "observed_interface": {
+      "name_vi": "Áo Choàng Mây",
+      "path": "sorcery",
+      "row": 3,
+      "trigger": "summoner_spell_cast",
+      "stats": {
+        "bonus_movement_speed_ratio_range": [
+          0.1,
+          0.4
+        ],
+        "duration_seconds": 3
+      },
+      "magnitude_basis": "summoner_spell_cooldown",
+      "exact_cooldown_mapping": null
+    },
+    "comparison": {
+      "consumer_path": "sorcery",
+      "consumer_row": 3,
+      "layout_agrees_with_consumer": true,
+      "historical_7_1_path": "resolve",
+      "historical_7_1_claim_id": "runes5-7.1-nimbus-cloak-selection-path-20261209",
+      "historical_3_2_rule_id": "wide5-3.2-rune-nimbus-cloak-effect-rule-20261209",
+      "historical_3_2_bonus_movement_speed_ratio_range": [
+        0.05,
+        0.25
+      ],
+      "historical_3_2_duration_seconds": 2,
+      "disposition": "Screenshot supports keeping existing consumer placement; historical claims remain valid within their recorded scope. Exact target patch and per-spell magnitude mapping remain unverified."
+    },
+    "admitted": false,
+    "limits": [
+      "Screenshot only; no measured movement-speed trial, exact patch, server or mode identification.",
+      "No independent review or permission for raw media redistribution established; record minimal factual observations and fingerprint only.",
+      "Do not add to validated gameplay submissions or research ledger as exact-scope client evidence; no runtime or release change."
+    ]
   }
 }

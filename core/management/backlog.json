@@ -794,13 +794,13 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "Rune C3 consumer layout reconciliation and structural sensitivity",
+    "active_batch": "Nimbus Cloak owner screenshot intake and rune scope reconciliation",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Resolve exact target scope of Nimbus Cloak and Manaflow Band; review 104 effect questions against same-scope evidence, prioritize decision-impact gaps.",
-    "tested_commit": "ae32f8582e1da104771fb62b2752f3f8fa9e735f",
-    "core_ci": 48255022833
+    "next": "Retain existing Nimbus Cloak placement; confirm screenshot patch/region/mode when available, resolve exact per-spell magnitude, Manaflow Band and other rune proc questions.",
+    "tested_commit": "7da734cff3b41b77f08b2546ed09cd3ac2e77134",
+    "core_ci": 48255707635
   }
 }
