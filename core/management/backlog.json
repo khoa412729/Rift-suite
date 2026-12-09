@@ -94,6 +94,10 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "Core-first candidate: exact pinned roster/capability identity projection, alias boundary, 13 unversioned official reference rules; native CI pending. No production or client admission."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "C0 scoped projection native CI 48217870389 PASS 131 tests, exact reference artifact verified; C1/C2 continuation candidate pending."
         }
       ],
       "blocker": "No internal access blocker; comprehensive audit and field provenance mapping still in progress.",
@@ -196,6 +200,10 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "Core-first candidate: exact pinned roster/capability identity projection, alias boundary, 13 unversioned official reference rules; native CI pending. No production or client admission."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "C0 scoped projection native CI 48217870389 PASS 131 tests, exact reference artifact verified; C1/C2 continuation candidate pending."
         }
       ],
       "next_action": "C1–C4: reuse contract/fields/typed validation; extend only necessary identity/component/condition semantics."
@@ -298,6 +306,10 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "Core-first candidate: exact pinned roster/capability identity projection, alias boundary, 13 unversioned official reference rules; native CI pending. No production or client admission."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "C0 scoped projection native CI 48217870389 PASS 131 tests, exact reference artifact verified; C1/C2 continuation candidate pending."
         }
       ],
       "next_action": "C1–C4: scoped factual review and historical changes; distinguish mirrors/conflicts/unknowns."
@@ -396,6 +408,10 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "Core-first candidate: exact pinned roster/capability identity projection, alias boundary, 13 unversioned official reference rules; native CI pending. No production or client admission."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "C0 scoped projection native CI 48217870389 PASS 131 tests, exact reference artifact verified; C1/C2 continuation candidate pending."
         }
       ],
       "next_action": "C2–C4: breadth-first all roster and asset/rule families by named consumer needs; no pilot-only work."
@@ -754,11 +770,11 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C0/C1/C2",
+    "active_batch": "C1/C2",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "implementation_repair_candidate_ci_pending",
+    "status": "C0_SCOPED_ACCEPTED_C1_C2_CONTINUATION_CI_PENDING",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "verify repaired native Core CI; continue C1 composite/variant identity and C2 prioritized shared mechanism-family rules; review C3/C4 local formulas and asset gaps"
+    "next": "verify second C2 candidate, use remaining shared Strategy/Yi queue and Lab formula/asset dependency slices; keep variant ambiguity and exact scope explicit"
   }
 }

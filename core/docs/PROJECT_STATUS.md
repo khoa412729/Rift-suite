@@ -10,6 +10,8 @@ Candidate: roster 715 nominal slots / 143 champions, 199 existing capability row
 
 C0 cross-consumer continuation: Lab existing 128 formula-linked nominal slots, 66 local-only; 66 without exact Core damage.formula reference. Item/rune catalogs 175/52 joined by exact names; existing partial models 60/23. Yi metadata 720 slots, 715 name/slot matches, 5 outside pinned roster, 0 identity mismatch; 60 source seeds and 146 questions; 20 shared Strategist+Yi mechanism-rule gaps. These are research dependencies, not new simulations or outcomes. First CI failed one stale fixed-date negative fixture (run 48217474023); repaired to relative future date without altering validator. New native CI pending.
 
+C0 scoped acceptance: tested 478afa7cf9a793907b43135a87f49d55c30350d7, Core CI 48217870389, 131/131 tests, all 21 steps, verified artifact 16243389655 (23 files, 471 records) and exact rollback. Stale future-date fixture repaired. C1/C2 next substantive batch adds 8 reference records, including four shared slots (Amumu P, Brand P, Leona P, Twitch P), related Amumu E/Leona E, and separate dated Twitch P/Q rules from 7.3. No current-patch carry-forward. Ledger 471→479; common Strategist/Yi missing qualitative rule references 20→16; total ability-rule identities 20. All 11 unresolved capability rows have explicit candidate parent association for 8 labels; no forced single-slot join, all remain semantically unresolved. New candidate CI pending; historical accepted receipt preserved inside consumer_demand. No protected input or runtime changes.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)

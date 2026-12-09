@@ -148,3 +148,5 @@ First preview CI 48207799215 PASS 43/43; 60 offline contexts, rank and picked-de
 ### Core-first C0/C1/C2 first implementation
 
 [Core candidate evidence](../core/knowledge/consumer_demand.json). Full nominal roster projection; 199 capability references identity-checked, explicit alias and unresolved boundaries; 13 new unversioned Riot reference-only ability rules. Fundamentals v3.2 protocol adopted as host method, not duplicate runtime. Native CI pending. No production activation.
+
+Core C0 scoped demand projection passed native Core CI 48217870389 (131 tests), reference ZIP verified. Continue C1/C2 shared mechanism research rather than repeated audit; 8 additional rules and explicit composite parent associations in new candidate, CI pending. Preserve 7.3g scope, no release.

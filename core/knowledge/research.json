@@ -9056,6 +9056,198 @@
       "retrieved_at": "2026-12-09",
       "upstream_identity": "riot",
       "limitations": "Original factual summary of Tidecaller's Blessing on publisher champion page; undated page, no target patch, region, mode, exact eligibility, numeric tuning or client verification inferred. Reference-only; not a production parameter."
+    },
+    {
+      "id": "publisher-undated-amumu-p-rule-20261209",
+      "entity_id": "ability:amumu-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "basic attack applies curse",
+        "conditions": [
+          "Target remains cursed when incoming magic damage resolves."
+        ],
+        "effect": "Qualifying magic damage against a cursed enemy produces additional true damage."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/amumu/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Cursed Touch on undated publisher page; numeric statements are page-specific, not claimed as current, Ranked or client-confirmed. Reference-only; do not apply as runtime parameter."
+    },
+    {
+      "id": "publisher-undated-amumu-e-rule-20261209",
+      "entity_id": "ability:amumu-e",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "incoming hit / activate Tantrum",
+        "conditions": [
+          "Source describes passive physical protection and a hit-triggered cooldown change; exact eligible hit classes unspecified."
+        ],
+        "effect": "Passively reduce physical damage received; activation damages surrounding enemies. Incoming hits reduce the ability cooldown by 0.5 seconds as described on this page."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/amumu/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Tantrum on undated publisher page; numeric statements are page-specific, not claimed as current, Ranked or client-confirmed. Reference-only; do not apply as runtime parameter."
+    },
+    {
+      "id": "publisher-undated-brand-p-rule-20261209",
+      "entity_id": "ability:brand-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "spell damage applies Blaze",
+        "conditions": [
+          "At maximum stacks on a champion or large monster, the delayed detonation becomes eligible; mana restoration requires Brand killing a burning enemy."
+        ],
+        "effect": "The page describes a one-second burn, up to two stacks, and a three-second delay before an area detonation that applies spell effects. A qualifying kill restores mana."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-gb/champions/brand/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Blaze on undated publisher page; numeric statements are page-specific, not claimed as current, Ranked or client-confirmed. Reference-only; do not apply as runtime parameter."
+    },
+    {
+      "id": "publisher-undated-leona-p-rule-20261209",
+      "entity_id": "ability:leona-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "damaging spell marks target",
+        "conditions": [
+          "An allied champion damages the marked target while the mark is present."
+        ],
+        "effect": "Consume the mark to add magic damage."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/leona/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Sunlight on undated publisher page; numeric statements are page-specific, not claimed as current, Ranked or client-confirmed. Reference-only; do not apply as runtime parameter."
+    },
+    {
+      "id": "publisher-undated-leona-e-rule-20261209",
+      "entity_id": "ability:leona-e",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "linear sword hit",
+        "conditions": [
+          "At least one enemy champion is hit; the last champion hit is selected."
+        ],
+        "effect": "Apply magic damage along the path; root the last champion hit briefly and move Leona to that champion."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/leona/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Zenith Blade on undated publisher page; numeric statements are page-specific, not claimed as current, Ranked or client-confirmed. Reference-only; do not apply as runtime parameter."
+    },
+    {
+      "id": "publisher-undated-twitch-p-rule-20261209",
+      "entity_id": "ability:twitch-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "basic attack infects enemy",
+        "conditions": [
+          "Poison applied to the target; page does not specify current stack rules."
+        ],
+        "effect": "Apply periodic true damage to the infected target."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/twitch/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original factual summary of Deadly Venom on undated publisher page; numeric statements are page-specific, not claimed as current, Ranked or client-confirmed. Reference-only; do not apply as runtime parameter."
+    },
+    {
+      "id": "publisher-7.3-twitch-p-rule-20261209",
+      "entity_id": "ability:twitch-p",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "enemy champion reaches maximum poison stacks",
+        "conditions": [
+          "Historical patch 7.3 change; no inference about every other poison effect."
+        ],
+        "effect": "The previous attack-speed reward at maximum poison stacks was removed."
+      },
+      "unit": "rule",
+      "patch": "7.3",
+      "region": "global",
+      "mode": "standard_balance",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Historical patch 7.3 announcement only; no automatic carry-forward to 7.3g, no exact Ranked Global proof, no client verification; qualitative change record not a numeric before/after row."
+    },
+    {
+      "id": "publisher-7.3-twitch-q-rule-20261209",
+      "entity_id": "ability:twitch-q",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "leave camouflage",
+        "conditions": [
+          "Historical 7.3 announcement; four ability ranks; the former double-stack window was removed."
+        ],
+        "effect": "Grant bonus attack speed of 35/40/45/50% for six seconds. Attacks no longer apply two poison stacks merely because camouflage recently ended."
+      },
+      "unit": "rule",
+      "patch": "7.3",
+      "region": "global",
+      "mode": "standard_balance",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Historical patch 7.3 announcement only; no automatic carry-forward to 7.3g, no exact Ranked Global proof, no client verification; qualitative change record not a numeric before/after row."
     }
   ]
 }

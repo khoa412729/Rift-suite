@@ -65,3 +65,5 @@ Dữ liệu sự thật và quan sát thuộc Core; diễn giải chiến thuậ
 ### First execution checkpoint
 
 C0 strategy identity/demand slice + C1 name aliases + C2 first conditional mechanics rules delivered as candidate. [Receipt](../knowledge/consumer_demand.json); native CI pending. C0 full cross-consumer mapping remains partial; next Lab/Yi exact field dependencies and broader mechanism-family reference research. No client dependency for internal work.
+
+C0 scoped projection accepted at 478afa7cf9a793907b43135a87f49d55c30350d7 (131 tests, verified reference ZIP, exact rollback). C1 unresolved composite/variant candidates recorded without equivalence. C2 shared consumer demand priority now drives source research; four shared missing rule identities received official unversioned references plus related and historical Twitch rules. Next verify candidate and advance remaining shared gaps; expand C3/C4 using Lab formula/asset queue. No native client prerequisite for internal work.

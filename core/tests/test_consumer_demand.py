@@ -1,5 +1,5 @@
 import unittest
-from tools.consumer_demand import current,project,current_models
+from tools.consumer_demand import current,project,current_models,slug
 from tools.research_lookup import lookup
 
 class ConsumerDemandTests(unittest.TestCase):
@@ -21,9 +21,9 @@ class ConsumerDemandTests(unittest.TestCase):
         self.assertEqual(project(self.k,self.c,self.m,before,self.rec["identity_aliases"])["coverage"],self.rec["inventory"]["before"])
     def test_no_unversioned_promotion(self):
         rows=[r for r in self.l if r["id"] in self.rec["new_claim_ids"]]
-        self.assertEqual(len(rows),13)
+        self.assertEqual(len(rows),21)
         for r in rows:
-            self.assertEqual((r["patch"],r["region"],r["mode"]),("unknown","unspecified","unspecified"))
+            self.assertIn((r["patch"],r["region"],r["mode"]),(("unknown","unspecified","unspecified"),("7.3","global","standard_balance")))
             q=lookup(self.l,r["entity_id"],"effect.rule","7.3g","global","ranked")
             self.assertEqual(q["state"],"no_exact_scope")
             self.assertIsNone(q["canonical_value"])
@@ -42,3 +42,18 @@ class ConsumerDemandTests(unittest.TestCase):
         self.assertTrue(all(x.startswith("ability:rek-sai-") for x in result["yi"]["outside_pinned_slots"]))
         self.assertEqual(result["lab"]["assets"]["items"]["catalog"],175)
         self.assertEqual(result["lab"]["assets"]["runes"]["catalog"],52)
+    def test_composite_associations_not_exact_mapping(self):
+        labels={(x["champion"],x["label"]):x for x in self.rec["identity_review"]["labels"]}
+        actual={(x["champion"],x["ability"]) for x in self.rec["unresolved_capability_rows"]}
+        self.assertEqual(set(labels),actual)
+        known={"ability:"+slug(c["name"])+"-"+a["slot"].lower() for c in self.k["champions"] for a in c["abilities"]}
+        for x in labels.values():
+            self.assertTrue(all(i in known or i in self.rec["inventory"]["after"]["distinct_subability_ids"] for i in x["candidate_parents"]))
+        self.assertEqual(labels[("Hwei","Pool of Reflection")]["candidate_parents"],["ability:hwei-ww"])
+        self.assertEqual(len(labels[("Singed","Fling / Mega Adhesive")]["candidate_parents"]),2)
+    def test_twitch_historical_scope_isolated(self):
+        q=lookup(self.l,"ability:twitch-p","effect.rule","7.3","global","standard_balance")
+        self.assertEqual(q["state"],"reference_only")
+        self.assertIsNone(q["canonical_value"])
+        self.assertIn("publisher-undated-twitch-p-rule-20261209",q["historical_or_other_scope_ids"])
+        self.assertEqual(lookup(self.l,"ability:twitch-p","effect.rule","7.3g","global","ranked")["state"],"no_exact_scope")

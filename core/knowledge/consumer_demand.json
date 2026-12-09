@@ -51,8 +51,8 @@
       "unresolved_ability_ids": []
     },
     "after": {
-      "nominal_slots_with_any_reference": 74,
-      "nominal_slots_with_effect_rule": 13,
+      "nominal_slots_with_any_reference": 81,
+      "nominal_slots_with_effect_rule": 20,
       "nominal_slots_exact_ranked_global": 0,
       "distinct_subability_ids": [
         "ability:hwei-ee",
@@ -173,14 +173,6 @@
       "consumer": "strategist_existing_mechanism_index"
     },
     {
-      "entity_id": "ability:amumu-p",
-      "roles": [
-        "magic_support"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
       "entity_id": "ability:annie-p",
       "roles": [
         "eligible_cc",
@@ -221,16 +213,6 @@
       "entity_id": "ability:blitzcrank-p",
       "roles": [
         "shield_review"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
-      "entity_id": "ability:brand-p",
-      "roles": [
-        "area_follow_damage",
-        "magic_source",
-        "target_mark_damage"
       ],
       "scope": "reference_rule_missing",
       "consumer": "strategist_existing_mechanism_index"
@@ -534,14 +516,6 @@
       "roles": [
         "attack",
         "attack_resource"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
-      "entity_id": "ability:leona-p",
-      "roles": [
-        "mark_support"
       ],
       "scope": "reference_rule_missing",
       "consumer": "strategist_existing_mechanism_index"
@@ -909,15 +883,6 @@
       "consumer": "strategist_existing_mechanism_index"
     },
     {
-      "entity_id": "ability:twitch-p",
-      "roles": [
-        "attack",
-        "ranged_attack"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
       "entity_id": "ability:urgot-r",
       "roles": [
         "lethal",
@@ -1044,13 +1009,21 @@
     "publisher-undated-sivir-p-rule-20261209",
     "publisher-undated-sivir-r-rule-20261209",
     "publisher-undated-nami-p-rule-20261209",
-    "publisher-undated-nami-e-rule-20261209"
+    "publisher-undated-nami-e-rule-20261209",
+    "publisher-undated-amumu-p-rule-20261209",
+    "publisher-undated-amumu-e-rule-20261209",
+    "publisher-undated-brand-p-rule-20261209",
+    "publisher-undated-leona-p-rule-20261209",
+    "publisher-undated-leona-e-rule-20261209",
+    "publisher-undated-twitch-p-rule-20261209",
+    "publisher-7.3-twitch-p-rule-20261209",
+    "publisher-7.3-twitch-q-rule-20261209"
   ],
   "limitations": [
     "Exact ability-name identity joins only, not semantic equivalence; alias labels match inherited name/slot, no evidence promotion.",
     "Hwei subabilities remain distinct, no automatic projection to nominal slot.",
     "C0 includes named Strategist ability demands, Lab local formula/asset coverage and Yi curated question/identity projections; not exhaustive semantic field dependency audit. Remaining scope and component questions stay explicit.",
-    "13 original reference summaries from seven publisher pages. All patch/region/mode unspecified, no current-patch claim; no raw text copied. No source or runtime promotion.",
+    "19 original reference summaries from eleven unversioned publisher pages and two explicit historical patch 7.3 rules. No patch-7.3g transfer, no raw text ingestion or runtime promotion.",
     "R2 read in place; host source JSON read by connector with exact blob; native tests re-read exact bytes."
   ],
   "model_demand": {
@@ -1499,7 +1472,7 @@
       "name_mismatches": [],
       "research_seeds": 60,
       "source_question_count": 146,
-      "seed_rule_refs": 2,
+      "seed_rule_refs": 9,
       "seeds": [
         {
           "entity_id": "ability:alistar-r",
@@ -1519,7 +1492,9 @@
             "cooldown_reset",
             "damage_reduction"
           ],
-          "core_rule_refs": []
+          "core_rule_refs": [
+            "publisher-undated-amumu-e-rule-20261209"
+          ]
         },
         {
           "entity_id": "ability:amumu-p",
@@ -1529,7 +1504,9 @@
             "conditional_damage",
             "target_mark"
           ],
-          "core_rule_refs": []
+          "core_rule_refs": [
+            "publisher-undated-amumu-p-rule-20261209"
+          ]
         },
         {
           "entity_id": "ability:brand-p",
@@ -1540,7 +1517,9 @@
             "periodic_damage",
             "stack_proc"
           ],
-          "core_rule_refs": []
+          "core_rule_refs": [
+            "publisher-undated-brand-p-rule-20261209"
+          ]
         },
         {
           "entity_id": "ability:braum-e",
@@ -1712,7 +1691,9 @@
             "control",
             "movement"
           ],
-          "core_rule_refs": []
+          "core_rule_refs": [
+            "publisher-undated-leona-e-rule-20261209"
+          ]
         },
         {
           "entity_id": "ability:leona-p",
@@ -1722,7 +1703,9 @@
             "stack_proc",
             "target_mark"
           ],
-          "core_rule_refs": []
+          "core_rule_refs": [
+            "publisher-undated-leona-p-rule-20261209"
+          ]
         },
         {
           "entity_id": "ability:lulu-e",
@@ -2043,7 +2026,10 @@
             "periodic_damage",
             "true_damage"
           ],
-          "core_rule_refs": []
+          "core_rule_refs": [
+            "publisher-7.3-twitch-p-rule-20261209",
+            "publisher-undated-twitch-p-rule-20261209"
+          ]
         },
         {
           "entity_id": "ability:twitch-q",
@@ -2054,7 +2040,9 @@
             "stat_buff",
             "vision"
           ],
-          "core_rule_refs": []
+          "core_rule_refs": [
+            "publisher-7.3-twitch-q-rule-20261209"
+          ]
         },
         {
           "entity_id": "ability:vi-p",
@@ -2108,6 +2096,118 @@
       ],
       "shared_strategy_yi_missing_rule": [
         "ability:alistar-r",
+        "ability:corki-e",
+        "ability:darius-r",
+        "ability:fizz-e",
+        "ability:jax-e",
+        "ability:lux-r",
+        "ability:malphite-e",
+        "ability:milio-r",
+        "ability:morgana-e",
+        "ability:rammus-w",
+        "ability:shen-w",
+        "ability:sivir-e",
+        "ability:teemo-q",
+        "ability:tryndamere-r",
+        "ability:vladimir-w",
+        "ability:zilean-r"
+      ]
+    },
+    "limitations": [
+      "Model status read from existing Lab coverage and Yi mapping/seed records, not recomputed simulation, not evidence of gameplay.",
+      "Local-only formula queue means no Core damage.formula field for that exact nominal identity; some effects need a typed non-damage formula instead. Do not assert these  slots all require damage.",
+      "Asset match is R2 identity; normalized Core lookup is conservative, possible aliases remain reviewable. Existing model statuses are not current legality.",
+      "Yi extra Rek'Sai slots remain outside 143 pinned roster; do not add roster. Curated source questions are not outcomes. No new cross-runtime dependency."
+    ]
+  },
+  "previous_ci_failure": {
+    "run": 48217474023,
+    "job": 148008920305,
+    "failed_test": "test_knowledge.KnowledgeTests.test_future_retrieval",
+    "reason": "fixed date 2026-12-01 is no longer future after ledger as_of advanced to 2026-12-09",
+    "repair": "derive fixture date from ledger as_of plus one day; same validation rule",
+    "status": "REPAIRED_AND_VERIFIED"
+  },
+  "accepted_checkpoint": {
+    "status": "PASS_INTERNAL_REFERENCE_ONLY",
+    "tested_commit": "478afa7cf9a793907b43135a87f49d55c30350d7",
+    "tree": "314675d23dcba54a7fb9d544d7a9a7bf63eb7163",
+    "merge_ref": "e84270ed6a0d23ec59342685e3dbe2a801051768",
+    "core_ci": {
+      "run": 48217870389,
+      "job": 148010248634,
+      "tests": 131,
+      "steps": 21,
+      "conclusion": "success",
+      "log_readback": true
+    },
+    "artifact": {
+      "id": 16243389655,
+      "outer_sha256": "186facb9c9a770a1411079dd58038de245f7bde4781f0a373efbebda83b87a69",
+      "inner_sha256": "69bd87a98322a55d792f332c80d5f08ec0c5a4efa0f179ea4cff27ffb713e8ba",
+      "files": 23,
+      "records": 471,
+      "download_and_digest_verified": true
+    },
+    "rollback_exact_tree": "fce22328689a83943ee7301af673d256e7f3e97b",
+    "protected_paths_unchanged": [
+      "laboratory",
+      "yi-lab",
+      "strategy/v1c/src",
+      "strategy/v1c/research",
+      "strategy/Rift_Strategist_v1c_internal.html",
+      "strategy/v1c/docs/release_gates.json",
+      "core/baseline",
+      "core/sources",
+      "core/integration",
+      ".github/workflows"
+    ],
+    "main": "61f4dca16caa202c73925f9608a6fe8a0a3ca0e1",
+    "previous_result": {
+      "inventory": {
+        "roster": 143,
+        "nominal_slots": 715,
+        "role_counts": [
+          56,
+          54,
+          50,
+          27,
+          41
+        ],
+        "strategy_capability_rows": 199,
+        "exact_name": 185,
+        "explicit_name_alias": 3,
+        "unresolved_rows": 11,
+        "distinct_resolved_slots": 103,
+        "before": {
+          "nominal_slots_with_any_reference": 61,
+          "nominal_slots_with_effect_rule": 0,
+          "nominal_slots_exact_ranked_global": 0,
+          "distinct_subability_ids": [
+            "ability:hwei-ee",
+            "ability:hwei-qq",
+            "ability:hwei-qw",
+            "ability:hwei-we",
+            "ability:hwei-ww"
+          ],
+          "unresolved_ability_ids": []
+        },
+        "after": {
+          "nominal_slots_with_any_reference": 81,
+          "nominal_slots_with_effect_rule": 20,
+          "nominal_slots_exact_ranked_global": 0,
+          "distinct_subability_ids": [
+            "ability:hwei-ee",
+            "ability:hwei-qq",
+            "ability:hwei-qw",
+            "ability:hwei-we",
+            "ability:hwei-ww"
+          ],
+          "unresolved_ability_ids": []
+        }
+      },
+      "shared_rule_gaps": [
+        "ability:alistar-r",
         "ability:amumu-p",
         "ability:brand-p",
         "ability:corki-e",
@@ -2127,21 +2227,97 @@
         "ability:twitch-p",
         "ability:vladimir-w",
         "ability:zilean-r"
+      ],
+      "new_claim_ids": [
+        "publisher-undated-morgana-p-rule-20261209",
+        "publisher-undated-morgana-r-rule-20261209",
+        "publisher-undated-dr-mundo-p-rule-20261209",
+        "publisher-undated-olaf-p-rule-20261209",
+        "publisher-undated-olaf-q-rule-20261209",
+        "publisher-undated-alistar-p-rule-20261209",
+        "publisher-undated-alistar-e-rule-20261209",
+        "publisher-undated-janna-p-rule-20261209",
+        "publisher-undated-janna-w-rule-20261209",
+        "publisher-undated-sivir-p-rule-20261209",
+        "publisher-undated-sivir-r-rule-20261209",
+        "publisher-undated-nami-p-rule-20261209",
+        "publisher-undated-nami-e-rule-20261209"
       ]
     },
-    "limitations": [
-      "Model status read from existing Lab coverage and Yi mapping/seed records, not recomputed simulation, not evidence of gameplay.",
-      "Local-only formula queue means no Core damage.formula field for that exact nominal identity; some effects need a typed non-damage formula instead. Do not assert these  slots all require damage.",
-      "Asset match is R2 identity; normalized Core lookup is conservative, possible aliases remain reviewable. Existing model statuses are not current legality.",
-      "Yi extra Rek'Sai slots remain outside 143 pinned roster; do not add roster. Curated source questions are not outcomes. No new cross-runtime dependency."
-    ]
+    "limitations": "CI and artifact integrity verified, not independent semantic review or client truth."
   },
-  "previous_ci_failure": {
-    "run": 48217474023,
-    "job": 148008920305,
-    "failed_test": "test_knowledge.KnowledgeTests.test_future_retrieval",
-    "reason": "fixed date 2026-12-01 is no longer future after ledger as_of advanced to 2026-12-09",
-    "repair": "derive fixture date from ledger as_of plus one day; same validation rule",
-    "status": "REPAIR_CANDIDATE"
+  "identity_review": {
+    "status": "ASSOCIATIONS_ONLY_UNRESOLVED_SEMANTICS",
+    "labels": [
+      {
+        "champion": "Vex",
+        "label": "Doom",
+        "candidate_parents": [
+          "ability:vex-p"
+        ],
+        "reason": "Partial label, not exact name or atomic effect."
+      },
+      {
+        "champion": "Vex",
+        "label": "Doom / Gloom",
+        "candidate_parents": [
+          "ability:vex-p"
+        ],
+        "reason": "Two named aspects of passive; retain composite."
+      },
+      {
+        "champion": "Singed",
+        "label": "Fling / Mega Adhesive",
+        "candidate_parents": [
+          "ability:singed-e",
+          "ability:singed-w"
+        ],
+        "reason": "Two distinct slots, do not collapse into single ability."
+      },
+      {
+        "champion": "Rengar",
+        "label": "Battle Roar cường hóa",
+        "candidate_parents": [
+          "ability:rengar-w"
+        ],
+        "reason": "Empowered variant, not identical effect to normal W."
+      },
+      {
+        "champion": "Zyra",
+        "label": "Deadly Spines / Grasping Roots",
+        "candidate_parents": [
+          "ability:zyra-q",
+          "ability:zyra-e"
+        ],
+        "reason": "Two distinct slots; plant conditions unresolved."
+      },
+      {
+        "champion": "Hwei",
+        "label": "Pool of Reflection",
+        "candidate_parents": [
+          "ability:hwei-ww"
+        ],
+        "reason": "Subability ledger identity; retain separate from nominal W."
+      },
+      {
+        "champion": "Zed",
+        "label": "Living Shadow / Death Mark",
+        "candidate_parents": [
+          "ability:zed-w",
+          "ability:zed-r"
+        ],
+        "reason": "Separate return paths."
+      },
+      {
+        "champion": "Braum",
+        "label": "Stand Behind Me / Glacial Fissure",
+        "candidate_parents": [
+          "ability:braum-w",
+          "ability:braum-r"
+        ],
+        "reason": "Separate ability effects."
+      }
+    ],
+    "limitations": "Candidate parent pointers from existing names/slot identity, not source-verified atomic semantics; no automatic join, no increase to 188 matched capability rows."
   }
 }
