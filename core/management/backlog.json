@@ -854,13 +854,13 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3 historical standard item section and parameter verification",
+    "active_batch": "C3 complete historical section disposition; C4 patch-scoped formula catalog and interaction boundaries",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Resolve 219 remaining claims; exact 7.3h shop legality and interactions still unverified. No client prerequisite for internal work.",
-    "tested_commit": "2271e82eaadd9ebb8dd40025933d4b1c217e5c81",
-    "core_ci": 48330673867
+    "next": "Verify current 7.3h shop manifest, complete current formulas and interaction order; no client prerequisite for internal reference work.",
+    "tested_commit": "e1c71143e6083d7a2c4c7e634e4fe5186f832056",
+    "core_ci": 48348269114
   }
 }

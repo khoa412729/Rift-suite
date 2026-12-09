@@ -114,3 +114,45 @@ class ItemRiftScopeTests(unittest.TestCase):
                     self.assertEqual(by_id[cid][key], formula[key])
         self.assertFalse(batch["current_patch_carry_forward"])
         self.assertFalse(batch["runtime_activation_allowed"])
+
+    def test_third_historical_scope_disposition_and_formula_catalog(self):
+        from collections import Counter
+        demand = load('knowledge/consumer_demand.json')
+        f = demand['item_rift_scope_followup']
+        batch = f['historical_review_batch_3']
+        self.assertEqual(batch['input_pending'], 219)
+        self.assertEqual(len(batch['added_claim_ids']), 211)
+        self.assertEqual(len(batch['exclusions']), 8)
+        self.assertEqual(batch['remaining_pending'], 0)
+        self.assertFalse(any(s.startswith('pending') for s in f['dispositions'].values()))
+        self.assertEqual(Counter(f['dispositions'].values()), f['counts'])
+        reviews = {**demand['item_rift_scope']['reviewed_claims'], **f['reviewed_claims']}
+        rows = {r['id']: r for r in load('knowledge/research.json')['records']}
+        for cid in batch['added_claim_ids']:
+            self.assertIn(cid, reviews)
+        for cid in batch['exclusions']:
+            self.assertNotIn(cid, reviews)
+        cat = f['formula_catalog_7_3h']
+        self.assertEqual(len(cat['rows']), 177)
+        self.assertEqual(len({r['entity_id'] for r in cat['rows']}), 177)
+        self.assertEqual(Counter(r['formula_status'] for r in cat['rows']), cat['counts'])
+        self.assertEqual(sum(len(r['exact_patch_claim_ids']) for r in cat['rows']), 3)
+        for r in cat['rows']:
+            self.assertIsNone(r['current_shop_legal'])
+            self.assertIsNone(r['current_complete_formula'])
+            for cid in r['exact_patch_claim_ids']:
+                self.assertEqual(rows[cid]['patch'], '7.3h')
+            for cid in r['historical_claim_ids']:
+                self.assertNotEqual(rows[cid]['patch'], '7.3h')
+        for formula in cat['normalized_formula_references']:
+            self.assertFalse(formula['complete'])
+            for cid in formula['claim_ids']:
+                self.assertIn(cid, reviews)
+                self.assertEqual(rows[cid]['patch'], formula['patch'])
+                self.assertEqual(rows[cid]['entity_id'], formula['entity_id'])
+        interaction = f['interaction_resolution_7_3h']
+        self.assertEqual(len(interaction['historical_purchase_family_reference']), 8)
+        self.assertTrue(all(not r['current_confirmed'] for r in interaction['historical_purchase_family_reference']))
+        self.assertEqual(interaction['current_interaction_rules_admitted'], 0)
+        self.assertFalse(cat['runtime_activation_allowed'])
+        self.assertFalse(interaction['runtime_activation_allowed'])
