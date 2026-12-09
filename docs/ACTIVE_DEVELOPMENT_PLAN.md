@@ -63,7 +63,7 @@ The next objective is practical product qualification, not another broad audit, 
 
 ## Active development — Decision Intelligence (DI-01–06, 2026-12-09)
 
-**Status: DI-01 partial readiness evidence recorded; DI-02 reference cross-check partial; DI-03 scoped Yi Lab model test PASS, analytical exit open; DI-04–06 dependency-blocked.** This section supersedes previous sequencing instructions, not historical evidence or release gates. PM-QUAL-01 Q0–Q5 technical scope is complete ([acceptance](audit/product-qualification/Q5_ACCEPTANCE.md)); external owner/device, independent strategy/client evidence and rights/authorization remain open. No claim of release, semantic acceptance or empirical efficacy.
+**Status: internal development continues without native client evidence by owner direction (2026-12-09); DI-01–05 bounded research and technical comparisons available, internal DI preview in development; production DI-06 admission remains gated.** This section supersedes previous sequencing instructions, not historical evidence or release gates. PM-QUAL-01 Q0–Q5 technical scope is complete ([acceptance](audit/product-qualification/Q5_ACCEPTANCE.md)); external owner/device, independent strategy/client evidence and rights/authorization remain open. No claim of release, semantic acceptance or empirical efficacy.
 
 ### Objective and scope
 
@@ -130,3 +130,7 @@ Temporal refinement: separate Braum W active defense from previous arrival and R
 ### DI prematch review slice — execution receipt
 
 [Prematch review evidence](audit/di05/PREMATCH_REVIEW_EXECUTION.json): 20 contexts, 120 observations, 90 stable under tested component masks, 6 review-both, 12 unknown-context, 12 only-eligible. Three distinct review-both cases (mirrored) concern Kog'Maw vs Miss Fortune. All existing CI workflows PASS on tested tree; downloaded artifact verified. No changes to scoring, runtime, release gates or original 24/18/8 benchmark results. The research-only shortlist is not an independent efficacy result or a rank correction. Do not continue accumulating synthetic tests in lieu of authorized client/independent evidence. Remaining DI-05/06 admission is blocked by those external inputs and explicit approval.
+
+### Owner direction — client evidence deferred for internal development (2026-12-09)
+
+[Scope and acceptance](audit/di06/INTERNAL_PREVIEW_SCOPE.md). No client available: do not block internal research, implementation or technical QA on native game observations. Preserve all existing release gates and evidence labels, no empirical/independent claim. First separate offline DI preview reuses existing Quick Draft rank and specialist advice with a top-two review. No scoring, protected input, qualified artifact or production runtime change. CI pending. Prior historical blocker statements remain correct for production admission, not for internal work.

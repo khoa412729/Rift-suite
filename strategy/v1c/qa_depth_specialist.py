@@ -129,6 +129,10 @@ with sync_playwright() as w:
     prematch_review=run_prematch(p)
     ck(prematch_review['observations']==120,'DI prematch-only review policy')
     print("DI_PREMATCH " + json.dumps({k:v for k,v in prematch_review.items() if k!='rows'},sort_keys=True))
+    from qa_di_preview import run as run_di_preview
+    di_preview=run_di_preview(browser,new,Path('qa/completion'))
+    ck(di_preview['cases']==60 and di_preview['rankParity'],'DI separate offline preview')
+    print("DI_PREVIEW " + json.dumps(di_preview,ensure_ascii=False,sort_keys=True))
     ck(not errors and not requests,'offline no page errors')
     browser.close()
 report={'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'checks':len(checks),'newScopedClaims':len(newclaims),'batchFClaims':39,'batchGClaims':len(newclaims)-65,'remainingNoBaselineOrReview':new_missing,'specialistTemplates':len(post['contextRules']['specialists']),'scope':'Scoped source review and qualitative decision support; no numeric calibration or live combat certification.','pageErrors':errors,'httpRequests':requests,'prematchReview':prematch_review}
