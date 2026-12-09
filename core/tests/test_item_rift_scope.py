@@ -82,3 +82,19 @@ class ItemRiftScopeTests(unittest.TestCase):
         self.assertEqual([r["record"]["value"] for r in out["records"]],[0.09])
         self.assertIsNone(out["canonical_value"])
         self.assertFalse(out["runtime_activation_allowed"])
+
+    def test_historical_numeric_receipt(self):
+        demand = load("knowledge/consumer_demand.json")
+        follow = demand["item_rift_scope_followup"]
+        batch = follow["historical_review_batch"]
+        by_id = {r["id"]: r for r in load("knowledge/research.json")["records"]}
+        self.assertEqual(len(batch["numeric_checks"]), 31)
+        self.assertEqual(len(set(batch["added_claim_ids"])), len(batch["added_claim_ids"]))
+        for check in batch["numeric_checks"]:
+            row = by_id[check["claim_id"]]
+            for key in ("patch", "entity_id", "field", "value", "source_locator"):
+                self.assertEqual(row[key], check[key])
+            self.assertIn(row["id"], batch["added_claim_ids"])
+            self.assertEqual(follow["dispositions"][row["id"]], "reviewed_standard_section")
+        self.assertFalse(batch["current_patch_carry_forward"])
+        self.assertFalse(batch["runtime_activation_allowed"])

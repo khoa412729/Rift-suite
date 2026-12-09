@@ -854,12 +854,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3 7.3h equipment scope followup",
+    "active_batch": "C3 historical standard item section and parameter verification",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Resolve 565 historical sections and 2 out-of-baseline identities; verify exact 7.3h direct purchase/upgrade catalog before formula and interaction closure; complete remaining patch domains. Preserve mode boundaries.",
+    "next": "Resolve 313 remaining claims; current 7.3h shop legality and interactions still unverified. No client prerequisite for internal work.",
     "tested_commit": "2271e82eaadd9ebb8dd40025933d4b1c217e5c81",
     "core_ci": 48330673867
   }
