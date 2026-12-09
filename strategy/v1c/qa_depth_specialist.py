@@ -89,6 +89,38 @@ with sync_playwright() as w:
             for tab in ('draft','build','play'):
                 p.evaluate("t=>{S.tab=t;render()}",tab);el=p.locator('[data-context-windows1c]')
                 ck(el.count()==1 and all(z['text'] in el.text_content() for z in result['rows']),side+' '+n+' '+tab+' all scoped trade-offs')
+    # DI pilot: observe actual existing prematch outputs, not an invented
+    # target-selection baseline. Ability readiness is not supplied by draft.
+    di_rows=[]
+    for side in ('B','R'):
+        other='R' if side=='B' else 'B'
+        for name,role in [('Jax',0),('Rammus',1),('Nasus',0),('Malphite',0),(None,None)]:
+            picks={side+'2':{'n':'Master Yi','r':1}}
+            if name is not None:
+                picks[other+str(role+1)]={'n':name,'r':role}
+            state={'mode':'quick','side':side,'role':1,'depth':0,'picks':picks}
+            row=p.evaluate("""x=>{S=validateState({...cp(DEFAULT),...x});reindex();
+                if(JSON.stringify(S.picks)!==JSON.stringify(x.picks))throw Error('fixture not retained');
+                const d=stratDecision108(), foes=d.c.enemyNames||d.c.e;
+                return {enemies:foes.filter(Boolean),specialist:specialistWindows1c(d.c),
+                    threats:d.q.threats,mission:d.q.mission,fight:d.q.late,
+                    legacy:foes.filter(Boolean).flatMap(n=>interaction(n,d.c.n)),
+                    counters:foes.filter(Boolean).map(n=>[n,counter(n,d.c.n)]),
+                    brief:stratBrief()};}""",state)
+            ck(row['enemies']==([name] if name else []),'DI actual enemy scope '+side+' '+str(name))
+            for z in row['specialist']:
+                ck(z['rankEffect']=='none' and z['progress']=='unknown' and z['text'] in row['brief'],
+                   'DI existing uncertainty and brief '+side+' '+str(name))
+            if name in ('Jax','Rammus'):
+                ck(any(z['id']=='1c-context-specialist-yi-hit-cycle' for z in row['specialist']),
+                   'DI existing hit-cycle disclosure '+side+' '+name)
+            if name=='Nasus':
+                ck(any(z['id']=='1c-context-specialist-yi-wither' for z in row['specialist']),
+                   'DI existing wither uncertainty '+side)
+            if name is None:
+                ck(not row['specialist'] and not row['threats'],'DI unknown enemy abstention '+side)
+            di_rows.append({'side':side,'enemy':name,**{k:v for k,v in row.items() if k!='brief'}})
+    print("DI_YI_STRATEGY " + json.dumps({'rows':di_rows,'scope':'actual prematch output; no live readiness or target-selection policy'},ensure_ascii=False,sort_keys=True))
     ck(not errors and not requests,'offline no page errors')
     browser.close()
 report={'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'checks':len(checks),'newScopedClaims':len(newclaims),'batchFClaims':39,'batchGClaims':len(newclaims)-65,'remainingNoBaselineOrReview':new_missing,'specialistTemplates':len(post['contextRules']['specialists']),'scope':'Scoped source review and qualitative decision support; no numeric calibration or live combat certification.','pageErrors':errors,'httpRequests':requests}

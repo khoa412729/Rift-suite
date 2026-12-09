@@ -103,3 +103,7 @@ Start DI-01 from the live development branch and module AGENTS.md. Read relevant
 ### DI-01–03 execution receipt
 
 [Execution evidence](audit/di03/EXECUTION_EVIDENCE.json) records the tested SHA/tree, actual CI and sensitivity rows including input/result hashes, unchanged Strategist benchmark outcomes, and exact off-ref rollback rehearsal. The published roster differs from the pinned roster by Rek'Sai; the 39 minor rune names exist in R2, but Nimbus Cloak is in Sorcery row 3 in Strategist versus Resolve row 3 in Laboratory's provisional reference. Preserve the conflict and request native confirmation rather than silently modifying either module. Yi Lab's 339 tests passed, but release remains blocked. No independent strategic superiority or client validation. The next admissible work is targeted pilot condition validation and permitted evidence acquisition; do not admit shadow rank alternatives without supported DI-02/03 evidence. This receipt commit is documentation only, not the tested SHA.
+
+### DI pilot 01 — Master Yi, conditional attack delivery
+
+[Predeclared paired action experiment and current-output trace scope](audit/di03/YI_TARGET_CHOICE.md). Reuse existing Yi Lab and Strategist QA; no second decision engine. Distinguish a target that denies attacks from one that merely retaliates, and retain expiry, no-guard, inaccessible and unknown controls. Existing live advice is not an automatic target-selection policy. CI pending; DI-04 rank admission remains dependency-blocked.
