@@ -8931,22 +8931,22 @@
             "reference_scopes": [
               {
                 "scope": [
-                  "7.3f",
-                  "global",
-                  "standard_balance"
-                ],
-                "claim_ids": [
-                  "7.3f-lucian-q-bonus-ad"
-                ]
-              },
-              {
-                "scope": [
                   "7.3",
                   "global",
                   "standard_balance"
                 ],
                 "claim_ids": [
                   "core-c4-73-lucian-q-damage-bonus-ad-ratio-20261209"
+                ]
+              },
+              {
+                "scope": [
+                  "7.3f",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "7.3f-lucian-q-bonus-ad"
                 ]
               }
             ]
@@ -9871,22 +9871,22 @@
               },
               {
                 "scope": [
-                  "7.3b",
-                  "global",
-                  "standard_balance"
-                ],
-                "claim_ids": [
-                  "7.3b-senna-q-base"
-                ]
-              },
-              {
-                "scope": [
                   "7.3",
                   "global",
                   "standard_balance"
                 ],
                 "claim_ids": [
                   "core-c4-73-senna-q-damage-base-by-rank-20261209"
+                ]
+              },
+              {
+                "scope": [
+                  "7.3b",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "7.3b-senna-q-base"
                 ]
               }
             ]
@@ -10133,16 +10133,6 @@
               },
               {
                 "scope": [
-                  "7.3a",
-                  "global",
-                  "standard_balance"
-                ],
-                "claim_ids": [
-                  "accel-7.3a-ability-tristana-e-damage-active-base-by-rank-20261209"
-                ]
-              },
-              {
-                "scope": [
                   "7.3",
                   "global",
                   "standard_balance"
@@ -10150,6 +10140,16 @@
                 "claim_ids": [
                   "accel-7.3-ability-tristana-e-damage-active-base-by-rank-20261209",
                   "accel-7.3-ability-tristana-e-damage-passive-base-by-rank-20261209"
+                ]
+              },
+              {
+                "scope": [
+                  "7.3a",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "accel-7.3a-ability-tristana-e-damage-active-base-by-rank-20261209"
                 ]
               }
             ]
@@ -13467,6 +13467,15 @@
       "Six shared defense/cleanse rules still lack exact source evidence. Three item effect rules remain open; price references are not passive coverage.",
       "Historical partial references do not establish exact component or total/bonus AD equivalence. No canonical admission, protected inputs, runtime, scoring or release changes.",
       "Reports recomputed from existing projection records through connector; native refresh and full QA pending. No local Python execution claimed."
-    ]
+    ],
+    "ci_repair": {
+      "failed_run": 48238136169,
+      "failed_tests": [
+        "test_refresh_current",
+        "test_reproducible_full_inventory"
+      ],
+      "cause": "Scope arrays sorted using joined string instead of tuple ordering; corrected to native lexicographic tuple order.",
+      "gate_changed": false
+    }
   }
 }
