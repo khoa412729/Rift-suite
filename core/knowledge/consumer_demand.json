@@ -17988,5 +17988,922 @@
       "Partial mechanism and component references are not complete executable formulas.",
       "No native precommit Python execution available in connector; equivalent projections require native CI verification."
     ]
+  },
+  "rune_first_batch": {
+    "baseline": "f10bb65a00690ac2619976e86ac1a0d0abb7d503",
+    "status": "candidate_native_ci_pending",
+    "priority": "Complete pinned rune reference coverage and explicit unknowns before other new domain expansion",
+    "catalog_count": 52,
+    "before": {
+      "rune_records": 152,
+      "pinned_with_any": 29,
+      "pinned_with_rule": 29
+    },
+    "after": {
+      "rune_records": 225,
+      "pinned_with_any": 51,
+      "pinned_with_rule": 51
+    },
+    "added_claim_ids": [
+      "runes1-7.1-guardian-effect-rule-20261209",
+      "runes1-7.1-ice-overlord-effect-rule-20261209",
+      "runes1-7.1-battle-zeal-effect-rule-20261209",
+      "runes1-7.1-triumph-effect-rule-20261209",
+      "runes1-7.1-botanist-effect-rule-20261209",
+      "runes1-7.1-ixtali-seedjar-effect-rule-20261209",
+      "runes1-7.1-ixtali-seedjar-cooldown-20261209",
+      "runes1-7.1-gathering-storm-effect-rule-20261209",
+      "runes1-7.1-hubris-effect-rule-20261209",
+      "runes1-7.1-eyeball-collector-effect-rule-20261209",
+      "runes1-7.1-eyeball-collector-effect-max_stacks-20261209",
+      "runes1-7.1-relentless-hunter-effect-rule-20261209",
+      "runes1-7.1-relentless-hunter-effect-max_stacks-20261209",
+      "runes1-7.1-zombie-ward-effect-rule-20261209",
+      "runes1-7.1-zombie-ward-effect-max_stacks-20261209",
+      "runes1-6.3a-dark-harvest-effect-rule-20261209",
+      "runes1-6.3a-dark-harvest-cooldown-20261209",
+      "runes1-6.3a-dark-harvest-trigger-health_threshold-20261209",
+      "runes1-6.3a-chain-assault-effect-rule-20261209",
+      "runes1-6.3a-chain-assault-cooldown-20261209",
+      "runes1-6.3a-chain-assault-damage-base_range-20261209",
+      "runes1-6.3a-chain-assault-damage-bonus_ad_ratio-20261209",
+      "runes1-6.3a-chain-assault-damage-ap_ratio-20261209",
+      "runes1-6.3a-tyrant-effect-rule-20261209",
+      "runes1-6.3a-tyrant-cooldown-20261209",
+      "runes1-6.3a-tyrant-trigger-health_threshold-20261209",
+      "runes1-6.3a-tyrant-damage-base_range-20261209",
+      "runes1-6.3a-tyrant-damage-bonus_ad_ratio-20261209",
+      "runes1-6.3a-tyrant-damage-ap_ratio-20261209",
+      "runes1-6.3a-unshakeable-effect-rule-20261209",
+      "runes1-6.3a-unshakeable-effect-max_stacks-20261209",
+      "runes1-6.3a-celerity-effect-rule-20261209",
+      "runes1-6.3a-axiom-arcanist-effect-rule-20261209",
+      "runes1-7.2-guardian-effect-rule-20261209",
+      "runes1-7.2-guardian-shield-base_range-20261209",
+      "runes1-7.2-guardian-shield-ap_ratio-20261209",
+      "runes1-7.2-ice-overlord-effect-rule-20261209",
+      "runes1-7.2-ice-overlord-damage-base_range-20261209",
+      "runes1-7.2-phase-rush-effect-rule-20261209",
+      "runes1-7.2-sudden-impact-effect-rule-20261209",
+      "runes1-7.2-sudden-impact-damage-base_range-20261209",
+      "runes1-7.2-eyeball-collector-effect-rule-20261209",
+      "runes1-7.2-zombie-ward-effect-rule-20261209",
+      "runes1-7.2-chain-assault-effect-rule-20261209",
+      "runes1-7.2-chain-assault-damage-base_range-20261209",
+      "runes1-7.2-chain-assault-damage-bonus_ad_ratio-20261209",
+      "runes1-7.2-chain-assault-damage-ap_ratio-20261209",
+      "runes1-7.2-tyrant-effect-rule-20261209",
+      "runes1-7.2-tyrant-damage-base_range-20261209",
+      "runes1-7.2-tyrant-damage-bonus_ad_ratio-20261209",
+      "runes1-7.2-tyrant-damage-ap_ratio-20261209",
+      "runes1-7.2-transcendence-effect-rule-20261209",
+      "runes1-7.2-hextech-flashtraption-effect-rule-20261209",
+      "runes1-7.2-hextech-flashtraption-cooldown-20261209",
+      "runes1-7.2-botanist-effect-rule-20261209",
+      "runes1-7.2-unshakeable-effect-rule-20261209",
+      "runes1-7.2-overgrowth-effect-rule-20261209",
+      "runes1-7.2-battle-zeal-effect-rule-20261209",
+      "runes1-7.2-courage-of-the-colossus-cooldown-20261209",
+      "runes1-7.2-font-of-life-cooldown-20261209",
+      "runes1-4.3-last-stand-effect-rule-20261209",
+      "runes1-4.3-last-stand-trigger-health_threshold-20261209",
+      "runes1-4.3-overgrowth-effect-rule-20261209",
+      "runes1-4.3-overgrowth-stack-health_gain-20261209",
+      "runes1-4.3-hextech-flashtraption-effect-rule-20261209",
+      "runes1-4.3-hextech-flashtraption-cooldown-20261209",
+      "runes1-4.3-courage-of-the-colossus-effect-rule-20261209",
+      "runes1-4.3-courage-of-the-colossus-shield-base_range-20261209",
+      "runes1-4.3-courage-of-the-colossus-cooldown-20261209",
+      "runes1-3.5-phase-rush-effect-rule-20261209",
+      "runes1-3.5-phase-rush-cooldown-20261209",
+      "runes1-6.0-sudden-impact-effect-rule-20261209",
+      "runes1-6.0-sudden-impact-cooldown-20261209"
+    ],
+    "duplicate_scopes_skipped": [
+      "rune:bone-plating|rune|cooldown|seconds|7.2|global|standard_balance"
+    ],
+    "inventory": [
+      {
+        "entity_id": "rune:aery",
+        "lab_status": "overlay-partial",
+        "reference_ids": [
+          "7.3b-aery-ap",
+          "7.3b-aery-bad",
+          "7.3b-aery-shield",
+          "family-7.2-rune-aery-damage-ap-ratio-20261209",
+          "family-7.2-rune-aery-damage-bonus-ad-ratio-20261209",
+          "family-7.2-rune-aery-shield-ap-ratio-20261209",
+          "family-7.2-rune-aery-shield-base-range-20261209",
+          "family-7.2-rune-aery-shield-bonus-ad-ratio-20261209",
+          "parameter-7.3b-rune-aery-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "parameter-7.3b-rune-aery-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:arcane-comet",
+        "lab_status": "overlay-partial",
+        "reference_ids": [
+          "family-7.2-rune-arcane-comet-damage-ap-ratio-20261209",
+          "family-7.2-rune-arcane-comet-damage-base-range-20261209",
+          "family-7.2-rune-arcane-comet-damage-bonus-ad-ratio-20261209",
+          "parameter-7.2-rune-arcane-comet-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "parameter-7.2-rune-arcane-comet-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:conqueror",
+        "lab_status": "legacy-partial",
+        "reference_ids": [
+          "7.3-conqueror-ad",
+          "7.3-conqueror-ap",
+          "card-g-conqueror-ad",
+          "card-g-conqueror-ap",
+          "card-g-conqueror-duration",
+          "card-g-conqueror-max",
+          "card-g-conqueror-melee-vamp",
+          "card-g-conqueror-ranged-vamp",
+          "core-c2c3-7.3-conqueror-rule-20261209",
+          "wide5-3.3-rune-conqueror-effect-max_stacks-20261209",
+          "wide5-3.3-rune-conqueror-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "core-c2c3-7.3-conqueror-rule-20261209",
+          "wide5-3.3-rune-conqueror-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:dark-harvest",
+        "lab_status": "overlay-partial",
+        "reference_ids": [
+          "family-7.2-rune-dark-harvest-damage-ap-ratio-20261209",
+          "family-7.2-rune-dark-harvest-damage-bonus-ad-ratio-20261209",
+          "parameter-7.2-rune-dark-harvest-effect-rule-20261209",
+          "runes1-6.3a-dark-harvest-cooldown-20261209",
+          "runes1-6.3a-dark-harvest-effect-rule-20261209",
+          "runes1-6.3a-dark-harvest-trigger-health_threshold-20261209"
+        ],
+        "rule_ids": [
+          "parameter-7.2-rune-dark-harvest-effect-rule-20261209",
+          "runes1-6.3a-dark-harvest-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:electrocute",
+        "lab_status": "legacy-partial",
+        "reference_ids": [
+          "7.3b-electrocute-ap",
+          "7.3b-electrocute-bad",
+          "7.3b-electrocute-base",
+          "breadth2-6.3d-rune-electrocute-damage-ap-ratio-20261209",
+          "breadth2-6.3d-rune-electrocute-damage-base-range-20261209",
+          "breadth2-6.3d-rune-electrocute-damage-bonus-ad-ratio-20261209",
+          "breadth2-7.2-rune-electrocute-effect-rule-20261209",
+          "family-7.2-rune-electrocute-damage-ap-ratio-20261209",
+          "family-7.2-rune-electrocute-damage-base-range-20261209",
+          "family-7.2-rune-electrocute-damage-bonus-ad-ratio-20261209"
+        ],
+        "rule_ids": [
+          "breadth2-7.2-rune-electrocute-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:empowerment",
+        "lab_status": "overlay-partial",
+        "reference_ids": [
+          "breadth2-5.1-rune-empowerment-damage-base-range-20261209",
+          "breadth2-5.1-rune-empowerment-effect-rule-20261209",
+          "breadth2-5.1-rune-empowerment-effect-stack-duration-20261209",
+          "breadth2-5.1-rune-empowerment-effect-trigger-hits-20261209",
+          "breadth2-7.1-rune-empowerment-damage-base-range-20261209",
+          "breadth2-7.1-rune-empowerment-effect-rule-20261209",
+          "breadth2-7.1-rune-empowerment-effect-trigger-hits-20261209",
+          "breadth2-7.2-rune-empowerment-effect-rule-20261209",
+          "family-7.2-rune-empowerment-damage-base-range-20261209"
+        ],
+        "rule_ids": [
+          "breadth2-5.1-rune-empowerment-effect-rule-20261209",
+          "breadth2-7.1-rune-empowerment-effect-rule-20261209",
+          "breadth2-7.2-rune-empowerment-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:first-strike",
+        "lab_status": "overlay-partial",
+        "reference_ids": [
+          "parameter-7.2-rune-first-strike-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "parameter-7.2-rune-first-strike-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:fleet-footwork",
+        "lab_status": "overlay-partial",
+        "reference_ids": [
+          "parameter-7.2-rune-fleet-footwork-effect-rule-20261209",
+          "wide5-3.2-rune-fleet-footwork-effect-rule-20261209",
+          "wide5-3.3-rune-fleet-footwork-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "parameter-7.2-rune-fleet-footwork-effect-rule-20261209",
+          "wide5-3.2-rune-fleet-footwork-effect-rule-20261209",
+          "wide5-3.3-rune-fleet-footwork-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:grasp-of-the-undying",
+        "lab_status": "overlay-partial",
+        "reference_ids": [
+          "7.3b-grasp-dmg",
+          "7.3b-grasp-health",
+          "family-7.2-rune-grasp-of-the-undying-damage-max-health-ratio-20261209",
+          "parameter-7.3b-rune-grasp-of-the-undying-effect-rule-20261209",
+          "wide5-3.3-rune-grasp-of-the-undying-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "parameter-7.3b-rune-grasp-of-the-undying-effect-rule-20261209",
+          "wide5-3.3-rune-grasp-of-the-undying-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:guardian",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-7.1-guardian-effect-rule-20261209",
+          "runes1-7.2-guardian-effect-rule-20261209",
+          "runes1-7.2-guardian-shield-ap_ratio-20261209",
+          "runes1-7.2-guardian-shield-base_range-20261209"
+        ],
+        "rule_ids": [
+          "runes1-7.1-guardian-effect-rule-20261209",
+          "runes1-7.2-guardian-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:ice-overlord",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-7.1-ice-overlord-effect-rule-20261209",
+          "runes1-7.2-ice-overlord-damage-base_range-20261209",
+          "runes1-7.2-ice-overlord-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-7.1-ice-overlord-effect-rule-20261209",
+          "runes1-7.2-ice-overlord-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:lethal-tempo",
+        "lab_status": "legacy-partial",
+        "reference_ids": [
+          "7.3-lethal-duration",
+          "7.3-lethal-melee-as",
+          "7.3-lethal-melee-dmg",
+          "7.3-lethal-melee-scaling",
+          "7.3-lethal-ranged-as",
+          "7.3-lethal-ranged-dmg",
+          "7.3-lethal-ranged-scaling",
+          "7.3-lethal-stacks",
+          "card-g-lethal-duration",
+          "card-g-lethal-melee-as",
+          "card-g-lethal-melee-dmg",
+          "card-g-lethal-melee-scaling",
+          "card-g-lethal-ranged-as",
+          "card-g-lethal-ranged-as-summary",
+          "card-g-lethal-ranged-dmg",
+          "card-g-lethal-ranged-scaling",
+          "card-g-lethal-stacks",
+          "core-c2c3-7.3-lethal-tempo-rule-20261209",
+          "pocket-unknown-lethal-melee-as",
+          "pocket-unknown-lethal-ranged-as",
+          "wide5-3.2-rune-lethal-tempo-effect-max_stacks-20261209",
+          "wide5-3.2-rune-lethal-tempo-effect-rule-20261209",
+          "wide5-3.2-rune-lethal-tempo-effect-stack_duration-20261209"
+        ],
+        "rule_ids": [
+          "core-c2c3-7.3-lethal-tempo-rule-20261209",
+          "wide5-3.2-rune-lethal-tempo-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:phase-rush",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-3.5-phase-rush-cooldown-20261209",
+          "runes1-3.5-phase-rush-effect-rule-20261209",
+          "runes1-7.2-phase-rush-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-3.5-phase-rush-effect-rule-20261209",
+          "runes1-7.2-phase-rush-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:cheap-shot",
+        "lab_status": "legacy-partial",
+        "reference_ids": [
+          "7.3b-cheap-shot-cd",
+          "breadth-4.3-rune-cheap-shot-cooldown-20261209",
+          "breadth-4.3-rune-cheap-shot-damage-base-range-20261209",
+          "breadth-4.3-rune-cheap-shot-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "breadth-4.3-rune-cheap-shot-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:empowered-attack",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "breadth-4.3-rune-empowered-attack-effect-rule-20261209",
+          "breadth-7.2-rune-empowered-attack-damage-base-range-20261209"
+        ],
+        "rule_ids": [
+          "breadth-4.3-rune-empowered-attack-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:sudden-impact",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-6.0-sudden-impact-cooldown-20261209",
+          "runes1-6.0-sudden-impact-effect-rule-20261209",
+          "runes1-7.2-sudden-impact-damage-base_range-20261209",
+          "runes1-7.2-sudden-impact-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-6.0-sudden-impact-effect-rule-20261209",
+          "runes1-7.2-sudden-impact-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:chain-assault",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-6.3a-chain-assault-cooldown-20261209",
+          "runes1-6.3a-chain-assault-damage-ap_ratio-20261209",
+          "runes1-6.3a-chain-assault-damage-base_range-20261209",
+          "runes1-6.3a-chain-assault-damage-bonus_ad_ratio-20261209",
+          "runes1-6.3a-chain-assault-effect-rule-20261209",
+          "runes1-7.2-chain-assault-damage-ap_ratio-20261209",
+          "runes1-7.2-chain-assault-damage-base_range-20261209",
+          "runes1-7.2-chain-assault-damage-bonus_ad_ratio-20261209",
+          "runes1-7.2-chain-assault-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-6.3a-chain-assault-effect-rule-20261209",
+          "runes1-7.2-chain-assault-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:hubris",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-7.1-hubris-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-7.1-hubris-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:tyrant",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-6.3a-tyrant-cooldown-20261209",
+          "runes1-6.3a-tyrant-damage-ap_ratio-20261209",
+          "runes1-6.3a-tyrant-damage-base_range-20261209",
+          "runes1-6.3a-tyrant-damage-bonus_ad_ratio-20261209",
+          "runes1-6.3a-tyrant-effect-rule-20261209",
+          "runes1-6.3a-tyrant-trigger-health_threshold-20261209",
+          "runes1-7.2-tyrant-damage-ap_ratio-20261209",
+          "runes1-7.2-tyrant-damage-base_range-20261209",
+          "runes1-7.2-tyrant-damage-bonus_ad_ratio-20261209",
+          "runes1-7.2-tyrant-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-6.3a-tyrant-effect-rule-20261209",
+          "runes1-7.2-tyrant-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:eyeball-collector",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-7.1-eyeball-collector-effect-max_stacks-20261209",
+          "runes1-7.1-eyeball-collector-effect-rule-20261209",
+          "runes1-7.2-eyeball-collector-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-7.1-eyeball-collector-effect-rule-20261209",
+          "runes1-7.2-eyeball-collector-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:relentless-hunter",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-7.1-relentless-hunter-effect-max_stacks-20261209",
+          "runes1-7.1-relentless-hunter-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-7.1-relentless-hunter-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:zombie-ward",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-7.1-zombie-ward-effect-max_stacks-20261209",
+          "runes1-7.1-zombie-ward-effect-rule-20261209",
+          "runes1-7.2-zombie-ward-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-7.1-zombie-ward-effect-rule-20261209",
+          "runes1-7.2-zombie-ward-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:battle-zeal",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-7.1-battle-zeal-effect-rule-20261209",
+          "runes1-7.2-battle-zeal-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-7.1-battle-zeal-effect-rule-20261209",
+          "runes1-7.2-battle-zeal-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:brutal",
+        "lab_status": "legacy-partial",
+        "reference_ids": [
+          "family-7.2-rune-brutal-damage-ap-ratio-20261209",
+          "family-7.2-rune-brutal-damage-bonus-ad-ratio-20261209",
+          "parameter-7.2-rune-brutal-effect-rule-20261209",
+          "wide5-3.3-rune-brutal-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "parameter-7.2-rune-brutal-effect-rule-20261209",
+          "wide5-3.3-rune-brutal-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:triumph",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-7.1-triumph-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-7.1-triumph-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:coup-de-grace",
+        "lab_status": "legacy-partial",
+        "reference_ids": [
+          "breadth-4.3-rune-coup-de-grace-effect-rule-20261209",
+          "breadth-4.3-rune-coup-de-grace-trigger-health-threshold-20261209",
+          "breadth-5.2a-rune-coup-de-grace-effect-rule-20261209",
+          "breadth-5.2a-rune-coup-de-grace-trigger-health-threshold-20261209"
+        ],
+        "rule_ids": [
+          "breadth-4.3-rune-coup-de-grace-effect-rule-20261209",
+          "breadth-5.2a-rune-coup-de-grace-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:cut-down",
+        "lab_status": "legacy-partial",
+        "reference_ids": [
+          "breadth-7.2-rune-cut-down-effect-rule-20261209",
+          "breadth2-7.1-rune-cut-down-effect-rule-20261209",
+          "breadth2-7.1-rune-cut-down-trigger-health-threshold-20261209"
+        ],
+        "rule_ids": [
+          "breadth-7.2-rune-cut-down-effect-rule-20261209",
+          "breadth2-7.1-rune-cut-down-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:last-stand",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-4.3-last-stand-effect-rule-20261209",
+          "runes1-4.3-last-stand-trigger-health_threshold-20261209"
+        ],
+        "rule_ids": [
+          "runes1-4.3-last-stand-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:legend-alacrity",
+        "lab_status": "legacy-partial",
+        "reference_ids": [
+          "accel-7.3-rune-legend-alacrity-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "accel-7.3-rune-legend-alacrity-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:legend-bloodline",
+        "lab_status": "defense-partial",
+        "reference_ids": [
+          "breadth-4.3-rune-legend-bloodline-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "breadth-4.3-rune-legend-bloodline-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:legend-haste",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "7.3-legend-haste-cap",
+          "7.3-legend-haste-per",
+          "accel-7.3-rune-legend-haste-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "accel-7.3-rune-legend-haste-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:courage-of-the-colossus",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "breadth-7.2-rune-courage-of-the-colossus-effect-rule-20261209",
+          "runes1-4.3-courage-of-the-colossus-cooldown-20261209",
+          "runes1-4.3-courage-of-the-colossus-effect-rule-20261209",
+          "runes1-4.3-courage-of-the-colossus-shield-base_range-20261209",
+          "runes1-7.2-courage-of-the-colossus-cooldown-20261209"
+        ],
+        "rule_ids": [
+          "breadth-7.2-rune-courage-of-the-colossus-effect-rule-20261209",
+          "runes1-4.3-courage-of-the-colossus-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:demolish",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "7.3-demolish-hits",
+          "7.3-demolish-melee-base",
+          "7.3-demolish-melee-ratio",
+          "7.3-demolish-ranged-base",
+          "7.3-demolish-ranged-ratio",
+          "accel-7.3-rune-demolish-effect-rule-20261209",
+          "breadth-7.1g-rune-demolish-effect-rule-20261209",
+          "wide5-3.2-rune-demolish-cooldown-20261209",
+          "wide5-3.2-rune-demolish-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "accel-7.3-rune-demolish-effect-rule-20261209",
+          "breadth-7.1g-rune-demolish-effect-rule-20261209",
+          "wide5-3.2-rune-demolish-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:font-of-life",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "breadth-7.2-rune-font-of-life-effect-rule-20261209",
+          "breadth2-7.1-rune-font-of-life-cooldown-20261209",
+          "breadth2-7.1-rune-font-of-life-effect-rule-20261209",
+          "runes1-7.2-font-of-life-cooldown-20261209"
+        ],
+        "rule_ids": [
+          "breadth-7.2-rune-font-of-life-effect-rule-20261209",
+          "breadth2-7.1-rune-font-of-life-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:unshakeable",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-6.3a-unshakeable-effect-max_stacks-20261209",
+          "runes1-6.3a-unshakeable-effect-rule-20261209",
+          "runes1-7.2-unshakeable-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-6.3a-unshakeable-effect-rule-20261209",
+          "runes1-7.2-unshakeable-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:bone-plating",
+        "lab_status": "defense-partial",
+        "reference_ids": [
+          "family-7.2-rune-bone-plating-cooldown-20261209",
+          "parameter-2.3-rune-bone-plating-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "parameter-2.3-rune-bone-plating-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:nullifying-orb",
+        "lab_status": "defense-partial",
+        "reference_ids": [
+          "breadth-3.2-rune-nullifying-orb-cooldown-20261209",
+          "breadth-3.2-rune-nullifying-orb-effect-rule-20261209",
+          "breadth-3.2-rune-nullifying-orb-shield-ap-ratio-20261209",
+          "breadth-3.2-rune-nullifying-orb-shield-bonus-ad-ratio-20261209",
+          "breadth-3.2-rune-nullifying-orb-trigger-health-threshold-20261209",
+          "breadth-4.3-rune-nullifying-orb-effect-rule-20261209",
+          "breadth-4.3-rune-nullifying-orb-shield-base-range-20261209"
+        ],
+        "rule_ids": [
+          "breadth-3.2-rune-nullifying-orb-effect-rule-20261209",
+          "breadth-4.3-rune-nullifying-orb-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:second-wind",
+        "lab_status": "defense-partial",
+        "reference_ids": [
+          "parameter-2.3-rune-second-wind-effect-rule-20261209",
+          "parameter-3.0b-rune-second-wind-effect-rule-20261209",
+          "parameter-7.2-rune-second-wind-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "parameter-2.3-rune-second-wind-effect-rule-20261209",
+          "parameter-3.0b-rune-second-wind-effect-rule-20261209",
+          "parameter-7.2-rune-second-wind-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:overgrowth",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-4.3-overgrowth-effect-rule-20261209",
+          "runes1-4.3-overgrowth-stack-health_gain-20261209",
+          "runes1-7.2-overgrowth-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-4.3-overgrowth-effect-rule-20261209",
+          "runes1-7.2-overgrowth-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:perseverance",
+        "lab_status": "defense-partial",
+        "reference_ids": [
+          "breadth-7.2-rune-perseverance-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "breadth-7.2-rune-perseverance-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:revitalize",
+        "lab_status": "defense-partial",
+        "reference_ids": [
+          "breadth-4.3-rune-revitalize-effect-rule-20261209",
+          "breadth-4.3-rune-revitalize-trigger-health-threshold-20261209"
+        ],
+        "rule_ids": [
+          "breadth-4.3-rune-revitalize-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:axiom-arcanist",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-6.3a-axiom-arcanist-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-6.3a-axiom-arcanist-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:botanist",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-7.1-botanist-effect-rule-20261209",
+          "runes1-7.2-botanist-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-7.1-botanist-effect-rule-20261209",
+          "runes1-7.2-botanist-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:hextech-flashtraption",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-4.3-hextech-flashtraption-cooldown-20261209",
+          "runes1-4.3-hextech-flashtraption-effect-rule-20261209",
+          "runes1-7.2-hextech-flashtraption-cooldown-20261209",
+          "runes1-7.2-hextech-flashtraption-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-4.3-hextech-flashtraption-effect-rule-20261209",
+          "runes1-7.2-hextech-flashtraption-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:manaflow-band",
+        "lab_status": "not-executed",
+        "reference_ids": [],
+        "rule_ids": [],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "source_gap",
+        "discovery": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-1/",
+        "note": "Publisher confirms Sorcery row 1 only; no proc/formula asserted."
+      },
+      {
+        "entity_id": "rune:absolute-focus",
+        "lab_status": "legacy-partial",
+        "reference_ids": [
+          "7.3g-absolute-focus-ad",
+          "7.3g-absolute-focus-ap",
+          "7.3g-absolute-focus-hp",
+          "core-c2c3-7.3g-absolute-focus-rule-20261209"
+        ],
+        "rule_ids": [
+          "core-c2c3-7.3g-absolute-focus-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:celerity",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-6.3a-celerity-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-6.3a-celerity-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:transcendence",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-7.2-transcendence-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-7.2-transcendence-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:gathering-storm",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-7.1-gathering-storm-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-7.1-gathering-storm-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:ixtali-seedjar",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "runes1-7.1-ixtali-seedjar-cooldown-20261209",
+          "runes1-7.1-ixtali-seedjar-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "runes1-7.1-ixtali-seedjar-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:nimbus-cloak",
+        "lab_status": "not-executed",
+        "reference_ids": [
+          "wide5-3.2-rune-nimbus-cloak-effect-rule-20261209"
+        ],
+        "rule_ids": [
+          "wide5-3.2-rune-nimbus-cloak-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      },
+      {
+        "entity_id": "rune:scorch",
+        "lab_status": "legacy-partial",
+        "reference_ids": [
+          "breadth2-3.2-rune-scorch-cooldown-20261209",
+          "breadth2-3.2-rune-scorch-damage-base-range-20261209",
+          "breadth2-3.2-rune-scorch-effect-rule-20261209",
+          "breadth2-3.5-rune-scorch-cooldown-20261209",
+          "breadth2-3.5-rune-scorch-damage-base-range-20261209",
+          "breadth2-6.3d-rune-scorch-damage-base-range-20261209"
+        ],
+        "rule_ids": [
+          "breadth2-3.2-rune-scorch-effect-rule-20261209"
+        ],
+        "exact_ranked_global_7_3g": [],
+        "disposition": "scoped_reference_not_admitted"
+      }
+    ],
+    "limitations": [
+      "Pinned R2 roster is not proof of current Ranked legality.",
+      "Historical source-scoped facts only; no automatic patch carry-forward.",
+      "All 52 identities dispositioned; Manaflow Band position-only source, effect missing.",
+      "No complete rune formulas, current client validation, scoring or runtime changes.",
+      "Native precommit refresh unavailable in connector; equivalent summary and audit updated; native CI required."
+    ]
   }
 }
