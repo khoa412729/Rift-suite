@@ -9248,6 +9248,342 @@
       "retrieved_at": "2026-12-09",
       "upstream_identity": "riot",
       "limitations": "Historical patch 7.3 announcement only; no automatic carry-forward to 7.3g, no exact Ranked Global proof, no client verification; qualitative change record not a numeric before/after row."
+    },
+    {
+      "id": "core-c2c3-unknown-darius-r-rule-20261209",
+      "entity_id": "ability:darius-r",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "ultimate hits champion",
+        "conditions": [
+          "Bleed stacks affect damage; killing hit required for reset."
+        ],
+        "effect": "True damage scales with bleed stacks; killing hit resets cooldown and grants Noxian Might."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/darius/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original bounded factual reference; not exact Ranked Global, not client-confirmed or canonical. Unstated conditions, exceptions and later changes remain unresolved."
+    },
+    {
+      "id": "core-c2c3-unknown-lux-r-rule-20261209",
+      "entity_id": "ability:lux-r",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "ultimate beam hits",
+        "conditions": [
+          "Target inside beam; Illumination interaction."
+        ],
+        "effect": "Area damage triggers and renews Illumination."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/lux/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original bounded factual reference; not exact Ranked Global, not client-confirmed or canonical. Unstated conditions, exceptions and later changes remain unresolved."
+    },
+    {
+      "id": "core-c2c3-unknown-rammus-w-rule-20261209",
+      "entity_id": "ability:rammus-w",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "basic attack hits Rammus",
+        "conditions": [
+          "Defensive Ball Curl active; spell-hit behavior unspecified."
+        ],
+        "effect": "Returns damage to attacker; stance increases resistances and slows Rammus."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/rammus/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original bounded factual reference; not exact Ranked Global, not client-confirmed or canonical. Unstated conditions, exceptions and later changes remain unresolved."
+    },
+    {
+      "id": "core-c2c3-unknown-zilean-r-rule-20261209",
+      "entity_id": "ability:zilean-r",
+      "domain": "ability",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "protected champion takes lethal damage",
+        "conditions": [
+          "Chronoshift protection active."
+        ],
+        "effect": "Temporary untargetability followed by revival and healing; partial cooldown refund if revival unused."
+      },
+      "unit": "rule",
+      "patch": "unknown",
+      "region": "unspecified",
+      "mode": "unspecified",
+      "evidence_kind": "published_reference",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/zilean/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original bounded factual reference; not exact Ranked Global, not client-confirmed or canonical. Unstated conditions, exceptions and later changes remain unresolved."
+    },
+    {
+      "id": "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209",
+      "entity_id": "item:blade-of-the-ruined-king",
+      "domain": "item",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "basic attack hits",
+        "conditions": [
+          "Ruined Strike; minimum 15; monster cap 100."
+        ],
+        "effect": "Bonus physical on-hit damage: 8.5% of target current HP melee, 7% ranged."
+      },
+      "unit": "rule",
+      "patch": "7.3",
+      "region": "global",
+      "mode": "standard_balance",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original bounded factual reference; not exact Ranked Global, not client-confirmed or canonical. Unstated conditions, exceptions and later changes remain unresolved."
+    },
+    {
+      "id": "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+      "entity_id": "item:guinsoo-s-rageblade",
+      "domain": "item",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "basic attacks build stacks",
+        "conditions": [
+          "Seething Strike; four stacks maximum."
+        ],
+        "effect": "8% attack speed per stack; extra on-hit every third basic attack at maximum."
+      },
+      "unit": "rule",
+      "patch": "7.3",
+      "region": "global",
+      "mode": "standard_balance",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original bounded factual reference; not exact Ranked Global, not client-confirmed or canonical. Unstated conditions, exceptions and later changes remain unresolved."
+    },
+    {
+      "id": "core-c2c3-7.3-frozen-heart-rule-20261209",
+      "entity_id": "item:frozen-heart",
+      "domain": "item",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "enemy champion enters aura",
+        "conditions": [
+          "Within 650 units."
+        ],
+        "effect": "Enemy champion attack speed reduced by 25%."
+      },
+      "unit": "rule",
+      "patch": "7.3",
+      "region": "global",
+      "mode": "standard_balance",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original bounded factual reference; not exact Ranked Global, not client-confirmed or canonical. Unstated conditions, exceptions and later changes remain unresolved."
+    },
+    {
+      "id": "core-c2c3-7.3-death-s-dance-rule-20261209",
+      "entity_id": "item:death-s-dance",
+      "domain": "item",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "physical or magic damage taken",
+        "conditions": [
+          "Cauterize; melee stores 30%, ranged 12%."
+        ],
+        "effect": "Stored damage becomes true damage delivered over three seconds."
+      },
+      "unit": "rule",
+      "patch": "7.3",
+      "region": "global",
+      "mode": "standard_balance",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original bounded factual reference; not exact Ranked Global, not client-confirmed or canonical. Unstated conditions, exceptions and later changes remain unresolved."
+    },
+    {
+      "id": "core-c2c3-7.3-lethal-tempo-rule-20261209",
+      "entity_id": "rune:lethal-tempo",
+      "domain": "rune",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "basic attack hits enemy champion",
+        "conditions": [
+          "Maximum six stacks; six-second duration."
+        ],
+        "effect": "Stack attack speed; full stacks add adaptive damage scaling with bonus attack speed."
+      },
+      "unit": "rule",
+      "patch": "7.3",
+      "region": "global",
+      "mode": "standard_balance",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original bounded factual reference; not exact Ranked Global, not client-confirmed or canonical. Unstated conditions, exceptions and later changes remain unresolved."
+    },
+    {
+      "id": "core-c2c3-7.3-conqueror-rule-20261209",
+      "entity_id": "rune:conqueror",
+      "domain": "rune",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "Conqueror stack granted",
+        "conditions": [
+          "Announcement specifies scaling, not full acquisition rules."
+        ],
+        "effect": "Per stack 3–5 bonus AD or 5–8.33 AP."
+      },
+      "unit": "rule",
+      "patch": "7.3",
+      "region": "global",
+      "mode": "standard_balance",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original bounded factual reference; not exact Ranked Global, not client-confirmed or canonical. Unstated conditions, exceptions and later changes remain unresolved."
+    },
+    {
+      "id": "core-c2c3-7.3g-immortal-shieldbow-rule-20261209",
+      "entity_id": "item:immortal-shieldbow",
+      "domain": "item",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "Lifeline shield triggers",
+        "conditions": [
+          "Threshold and cooldown not specified here."
+        ],
+        "effect": "Shield range 380–700 melee, 320–550 ranged."
+      },
+      "unit": "rule",
+      "patch": "7.3g",
+      "region": "global",
+      "mode": "standard_balance",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original bounded factual reference; not exact Ranked Global, not client-confirmed or canonical. Unstated conditions, exceptions and later changes remain unresolved."
+    },
+    {
+      "id": "core-c2c3-7.3g-berserker-s-greaves-rule-20261209",
+      "entity_id": "item:berserker-s-greaves",
+      "domain": "item",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "Blessed Blade on-hit heal triggers",
+        "conditions": [
+          "Eligible targets not fully specified."
+        ],
+        "effect": "Heal amount becomes 5."
+      },
+      "unit": "rule",
+      "patch": "7.3g",
+      "region": "global",
+      "mode": "standard_balance",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original bounded factual reference; not exact Ranked Global, not client-confirmed or canonical. Unstated conditions, exceptions and later changes remain unresolved."
+    },
+    {
+      "id": "core-c2c3-7.3g-gunmetal-greaves-rule-20261209",
+      "entity_id": "item:gunmetal-greaves",
+      "domain": "item",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "Blessed Blade on-hit heal triggers",
+        "conditions": [
+          "Eligible targets not fully specified."
+        ],
+        "effect": "Heal amount becomes 5."
+      },
+      "unit": "rule",
+      "patch": "7.3g",
+      "region": "global",
+      "mode": "standard_balance",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original bounded factual reference; not exact Ranked Global, not client-confirmed or canonical. Unstated conditions, exceptions and later changes remain unresolved."
+    },
+    {
+      "id": "core-c2c3-7.3g-absolute-focus-rule-20261209",
+      "entity_id": "rune:absolute-focus",
+      "domain": "rune",
+      "field": "effect.rule",
+      "value": {
+        "trigger": "health threshold met",
+        "conditions": [
+          "70% health; exact boundary comparison unspecified."
+        ],
+        "effect": "Level-scaled bonus 2–18 AD or 3.3–30 AP."
+      },
+      "unit": "rule",
+      "patch": "7.3g",
+      "region": "global",
+      "mode": "standard_balance",
+      "evidence_kind": "publisher_announcement",
+      "verification_status": "documented",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+      "retrieved_at": "2026-12-09",
+      "upstream_identity": "riot",
+      "limitations": "Original bounded factual reference; not exact Ranked Global, not client-confirmed or canonical. Unstated conditions, exceptions and later changes remain unresolved."
     }
   ]
 }

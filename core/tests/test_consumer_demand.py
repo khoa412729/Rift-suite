@@ -15,7 +15,7 @@ class ConsumerDemandTests(unittest.TestCase):
         self.assertEqual(actual["unresolved_capability_rows"],self.rec["unresolved_capability_rows"])
         self.assertEqual(actual["ready_mechanism_rule_queue"],self.rec["ready_mechanism_rule_queue"])
     def test_before_after(self):
-        new=set(self.rec["new_claim_ids"])
+        new=set(self.rec["new_claim_ids"] + self.rec["continuation"]["new_claim_ids"])
         before=[r for r in self.l if r["id"] not in new]
         self.assertEqual(len(self.l)-len(before),len(new))
         self.assertEqual(project(self.k,self.c,self.m,before,self.rec["identity_aliases"])["coverage"],self.rec["inventory"]["before"])
@@ -57,3 +57,18 @@ class ConsumerDemandTests(unittest.TestCase):
         self.assertIsNone(q["canonical_value"])
         self.assertIn("publisher-undated-twitch-p-rule-20261209",q["historical_or_other_scope_ids"])
         self.assertEqual(lookup(self.l,"ability:twitch-p","effect.rule","7.3g","global","ranked")["state"],"no_exact_scope")
+
+    def test_c2_c3_continuation_scope(self):
+        batch=self.rec["continuation"]
+        rows=[r for r in self.l if r["id"] in batch["new_claim_ids"]]
+        self.assertEqual(len(rows),14)
+        self.assertEqual(sum(r["domain"]=="ability" for r in rows),4)
+        for r in rows:
+            q=lookup(self.l,r["entity_id"],r["field"],"7.3g","global","ranked")
+            self.assertIsNone(q["canonical_value"])
+            self.assertIn(r["id"],q["historical_or_other_scope_ids"])
+            self.assertIn(r["patch"],("unknown","7.3","7.3g"))
+        self.assertEqual(batch["shared_before"]-batch["shared_after"],4)
+        self.assertEqual(batch["after"],self.rec["inventory"]["after"])
+        prior=[r for r in self.l if r["id"] not in batch["new_claim_ids"]]
+        self.assertEqual(project(self.k,self.c,self.m,prior,self.rec["identity_aliases"])["coverage"],batch["before"])

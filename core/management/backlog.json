@@ -794,12 +794,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C1/C2",
+    "active_batch": "C1/C2/C3",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "C0_SCOPED_ACCEPTED_C1_C2_REFERENCE_BATCH_ACCEPTED",
+    "status": "C2_C3_REFERENCE_CANDIDATE_CI_PENDING",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "C1 scoped composite and patch review; C2 remaining 16 shared rule gaps; C3/C4 60 item/23 rune partial-model rule gaps and 66 local-only formula identities; prioritize actual cross-consumer needs",
+    "next": "Verify candidate CI; continue twelve shared mechanism gaps, C3 asset rules and C4 typed formula references; no promotion from reference-only data.",
     "tested_commit": "ecc6be0ffd885d20f9621c38809e66f46e4a4612",
     "core_ci": 48218384347
   }

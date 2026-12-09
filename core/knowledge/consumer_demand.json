@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PASS_INTERNAL_REFERENCE_ONLY",
+  "status": "REFERENCE_ONLY_CANDIDATE_CI_PENDING",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -51,8 +51,8 @@
       "unresolved_ability_ids": []
     },
     "after": {
-      "nominal_slots_with_any_reference": 81,
-      "nominal_slots_with_effect_rule": 20,
+      "nominal_slots_with_any_reference": 84,
+      "nominal_slots_with_effect_rule": 24,
       "nominal_slots_exact_ranked_global": 0,
       "distinct_subability_ids": [
         "ability:hwei-ee",
@@ -257,16 +257,6 @@
       "entity_id": "ability:corki-e",
       "roles": [
         "resist_shred"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
-      "entity_id": "ability:darius-r",
-      "roles": [
-        "lethal",
-        "reset",
-        "true_damage_review"
       ],
       "scope": "reference_rule_missing",
       "consumer": "strategist_existing_mechanism_index"
@@ -569,16 +559,6 @@
       "consumer": "strategist_existing_mechanism_index"
     },
     {
-      "entity_id": "ability:lux-r",
-      "roles": [
-        "beam",
-        "magic_source",
-        "target_mark_damage"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
       "entity_id": "ability:malphite-e",
       "roles": [
         "attack_slow"
@@ -720,14 +700,6 @@
         "dash",
         "displacement",
         "entry"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
-      "entity_id": "ability:rammus-w",
-      "roles": [
-        "retaliate"
       ],
       "scope": "reference_rule_missing",
       "consumer": "strategist_existing_mechanism_index"
@@ -980,14 +952,6 @@
       "consumer": "strategist_existing_mechanism_index"
     },
     {
-      "entity_id": "ability:zilean-r",
-      "roles": [
-        "revive"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
       "entity_id": "ability:zoe-r",
       "roles": [
         "return_point"
@@ -1113,15 +1077,11 @@
           "catalog": 175,
           "existing_partial_model": 60,
           "other": 115,
-          "partial_model_with_rule_reference": 0,
+          "partial_model_with_rule_reference": 7,
           "partial_model_rule_queue": [
             {
               "entity_id": "item:amaranth-s-twinguard",
               "model_status": "defense-partial"
-            },
-            {
-              "entity_id": "item:berserker-s-greaves",
-              "model_status": "legacy-partial"
             },
             {
               "entity_id": "item:black-cleaver",
@@ -1132,19 +1092,11 @@
               "model_status": "overlay-partial"
             },
             {
-              "entity_id": "item:blade-of-the-ruined-king",
-              "model_status": "legacy-partial"
-            },
-            {
               "entity_id": "item:bloodletter-s-curse",
               "model_status": "overlay-partial"
             },
             {
               "entity_id": "item:bloodthirster",
-              "model_status": "defense-partial"
-            },
-            {
-              "entity_id": "item:death-s-dance",
               "model_status": "defense-partial"
             },
             {
@@ -1172,18 +1124,6 @@
               "model_status": "defense-partial"
             },
             {
-              "entity_id": "item:frozen-heart",
-              "model_status": "defense-partial"
-            },
-            {
-              "entity_id": "item:guinsoo-s-rageblade",
-              "model_status": "legacy-partial"
-            },
-            {
-              "entity_id": "item:gunmetal-greaves",
-              "model_status": "legacy-partial"
-            },
-            {
               "entity_id": "item:haunting-guise",
               "model_status": "legacy-partial"
             },
@@ -1198,10 +1138,6 @@
             {
               "entity_id": "item:iceborn-gauntlet",
               "model_status": "legacy-partial"
-            },
-            {
-              "entity_id": "item:immortal-shieldbow",
-              "model_status": "defense-partial"
             },
             {
               "entity_id": "item:infinity-edge",
@@ -1361,12 +1297,8 @@
           "catalog": 52,
           "existing_partial_model": 23,
           "other": 29,
-          "partial_model_with_rule_reference": 0,
+          "partial_model_with_rule_reference": 3,
           "partial_model_rule_queue": [
-            {
-              "entity_id": "rune:absolute-focus",
-              "model_status": "legacy-partial"
-            },
             {
               "entity_id": "rune:aery",
               "model_status": "overlay-partial"
@@ -1385,10 +1317,6 @@
             },
             {
               "entity_id": "rune:cheap-shot",
-              "model_status": "legacy-partial"
-            },
-            {
-              "entity_id": "rune:conqueror",
               "model_status": "legacy-partial"
             },
             {
@@ -1432,10 +1360,6 @@
               "model_status": "defense-partial"
             },
             {
-              "entity_id": "rune:lethal-tempo",
-              "model_status": "legacy-partial"
-            },
-            {
               "entity_id": "rune:nullifying-orb",
               "model_status": "defense-partial"
             },
@@ -1472,7 +1396,7 @@
       "name_mismatches": [],
       "research_seeds": 60,
       "source_question_count": 146,
-      "seed_rule_refs": 9,
+      "seed_rule_refs": 13,
       "seeds": [
         {
           "entity_id": "ability:alistar-r",
@@ -1581,7 +1505,9 @@
             "cooldown_reset",
             "true_damage"
           ],
-          "core_rule_refs": []
+          "core_rule_refs": [
+            "core-c2c3-unknown-darius-r-rule-20261209"
+          ]
         },
         {
           "entity_id": "ability:fiora-w",
@@ -1745,7 +1671,9 @@
             "area_damage",
             "target_mark"
           ],
-          "core_rule_refs": []
+          "core_rule_refs": [
+            "core-c2c3-unknown-lux-r-rule-20261209"
+          ]
         },
         {
           "entity_id": "ability:malphite-e",
@@ -1883,7 +1811,9 @@
             "retaliation",
             "slow"
           ],
-          "core_rule_refs": []
+          "core_rule_refs": [
+            "core-c2c3-unknown-rammus-w-rule-20261209"
+          ]
         },
         {
           "entity_id": "ability:rek-sai-e",
@@ -2091,26 +2021,24 @@
             "revive",
             "untargetability"
           ],
-          "core_rule_refs": []
+          "core_rule_refs": [
+            "core-c2c3-unknown-zilean-r-rule-20261209"
+          ]
         }
       ],
       "shared_strategy_yi_missing_rule": [
         "ability:alistar-r",
         "ability:corki-e",
-        "ability:darius-r",
         "ability:fizz-e",
         "ability:jax-e",
-        "ability:lux-r",
         "ability:malphite-e",
         "ability:milio-r",
         "ability:morgana-e",
-        "ability:rammus-w",
         "ability:shen-w",
         "ability:sivir-e",
         "ability:teemo-q",
         "ability:tryndamere-r",
-        "ability:vladimir-w",
-        "ability:zilean-r"
+        "ability:vladimir-w"
       ]
     },
     "limitations": [
@@ -2423,5 +2351,58 @@
     "main": "61f4dca16caa202c73925f9608a6fe8a0a3ca0e1",
     "qualification": "3f72a5bbf94ec1567177036c99556d6d770928d8",
     "scope": "C0 scoped demand projection accepted; C1/C2 partial reference-only delivery. No independent semantic review, no client evidence, no release or consumer activation."
+  },
+  "continuation": {
+    "baseline": "35b03743e623adb76f17540bced9bb16a2de89dc",
+    "scope": "C2/C3 bounded reference rules; C4 queue remains open; no canonical use",
+    "new_claim_ids": [
+      "core-c2c3-unknown-darius-r-rule-20261209",
+      "core-c2c3-unknown-lux-r-rule-20261209",
+      "core-c2c3-unknown-rammus-w-rule-20261209",
+      "core-c2c3-unknown-zilean-r-rule-20261209",
+      "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209",
+      "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+      "core-c2c3-7.3-frozen-heart-rule-20261209",
+      "core-c2c3-7.3-death-s-dance-rule-20261209",
+      "core-c2c3-7.3-lethal-tempo-rule-20261209",
+      "core-c2c3-7.3-conqueror-rule-20261209",
+      "core-c2c3-7.3g-immortal-shieldbow-rule-20261209",
+      "core-c2c3-7.3g-berserker-s-greaves-rule-20261209",
+      "core-c2c3-7.3g-gunmetal-greaves-rule-20261209",
+      "core-c2c3-7.3g-absolute-focus-rule-20261209"
+    ],
+    "before": {
+      "nominal_slots_with_any_reference": 81,
+      "nominal_slots_with_effect_rule": 20,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    },
+    "after": {
+      "nominal_slots_with_any_reference": 84,
+      "nominal_slots_with_effect_rule": 24,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    },
+    "shared_before": 16,
+    "shared_after": 12,
+    "limitations": [
+      "Four shared qualitative references, not complete mechanism semantics; twelve shared identities remain.",
+      "Asset reference presence is not full mechanics coverage; 7.3 and 7.3g standard balance are distinct; no silent carry-forward.",
+      "Owner grants broad internal development authority 2026-12-09; third-party rights and native release gates remain binding."
+    ]
   }
 }

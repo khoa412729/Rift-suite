@@ -14,6 +14,8 @@ C0 scoped acceptance: tested 478afa7cf9a793907b43135a87f49d55c30350d7, Core CI 4
 
 Final Core evidence: candidate ecc6be0ffd885d20f9621c38809e66f46e4a4612, Core CI 48218384347 success, 133/133 tests, all 21 steps. Verified both outer Actions ZIP and inner deterministic 23-file reference bundle (479 records), per-file manifest/CRC, protected path hashes and exact rollback to planning tree. Current receipt records consumer workflow statuses observed at acceptance. Corrected prior receipt's historical inventory readback to exact 478afa7 (previous in-memory object alias), no ledger changes. C0 scoped demand projection accepted; C1/C2 partial. 21 additional factual records, 20 distinct nominal ability rule identities, 16 shared Strat/Yi gaps remain; no 7.3g Ranked exact admission. Evidence-only commit after tested tree. Release BLOCKED.
 
+C2/C3 continuation candidate: 14 bounded publisher reference rules (4 shared ability identities, 7 items, 3 runes); ledger 479→493; shared rule gaps 16→12; item/rune partial-model reference queues 60→53 and 23→20. Patch 7.3/7.3g and undated claims stay distinct. C4 formula queue remains 66; C1 unresolved labels remain 11. Native CI pending; no production admission. Owner grants broad internal development authority; third-party rights, empirical evidence and release gates unchanged.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)
