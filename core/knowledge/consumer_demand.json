@@ -29176,5 +29176,92 @@
       "Question-level links are partial evidence, not claim that full question is resolved. Historical observations and current exact Ranked mechanics separate.",
       "No scoring, runtime, protected pin, rights or release change."
     ]
+  },
+  "rune_manaflow_owner_ui_receipt": {
+    "id": "owner-ui-manaflow-band-20261209-01",
+    "entity_id": "rune:manaflow-band",
+    "received_on": "2026-12-09",
+    "source_kind": "owner_supplied_screenshot",
+    "status": "interface_reference_only_unreviewed",
+    "attachment": {
+      "filename": "16205.jpg",
+      "sha256": "34e3e46fa6440637f391f52371cc81ccbfcb35c95c1030e02f3d54a56578e138",
+      "bytes": 50626,
+      "width": 1536,
+      "height": 707,
+      "format": "WEBP",
+      "retention": "original in project conversation; no raw media copied to repository"
+    },
+    "scope": {
+      "capture_date": null,
+      "patch": null,
+      "region": null,
+      "mode": null,
+      "language": "vi",
+      "screen": "Kayn / Trang Bị Phổ Biến / Ngọc Bổ Trợ",
+      "gameplay_test": false
+    },
+    "observed_interface": {
+      "name_vi": "Dải Băng Năng Lượng",
+      "selected_path": "sorcery",
+      "row": null,
+      "trigger": "ability or empowered attack hits an enemy champion",
+      "effect": "permanently increases maximum mana",
+      "stats": {
+        "max_mana_gain_per_eligible_activation": 30,
+        "max_mana_gain_cap": 300
+      },
+      "internal_cooldown_seconds": null,
+      "resource_less_champion_eligibility": null
+    },
+    "derived": {
+      "eligible_full_value_activations_to_cap": 10,
+      "condition": "Arithmetic 300/30, assuming initial zero rune bonus and each eligible activation grants 30; not measured."
+    },
+    "comparison": {
+      "consumer_path": "sorcery",
+      "consumer_row": 1,
+      "publisher_layout_claim": "runes5-7.1-manaflow-band-selection-row-20261209",
+      "discovery_receipt": "rune_question_reference_followup.manaflow_band.discovery",
+      "discovery_values_agree": true,
+      "disposition": "Owner UI directly supports trigger and permanent max mana growth/cap, but tooltip obscures rune row and does not determine exact patch or gameplay behavior. Retain historical publisher and existing consumer row 1 separately. No runtime change."
+    },
+    "question_dispositions": [
+      {
+        "question": "publisher effect trigger and mana growth/cap",
+        "state": "owner_interface_reference_resolves_tooltip_content_not_publisher_or_exact_scope",
+        "remaining": "Direct publisher announcement and exact patch/server/mode still absent."
+      },
+      {
+        "question": "resource-less champion eligibility and stacking cooldown",
+        "state": "unresolved",
+        "remaining": "No tooltip evidence for resource-less eligibility, cooldown, per-cast deduplication, multi-target handling or change to current mana."
+      }
+    ],
+    "coverage": {
+      "catalog": 52,
+      "publisher_effect_reference": 51,
+      "publisher_numeric_reference": 51,
+      "publisher_or_owner_ui_effect_reference": 52,
+      "publisher_or_owner_ui_numeric_reference": 52,
+      "exact_ranked_admissions": 0,
+      "ledger_records_unchanged": 2227
+    },
+    "previous_ci": {
+      "tested_commit": "64a88110fe51c9e9bfb07860beb970ba20aa0b8b",
+      "core": 48258497810,
+      "strategist": 48258498229,
+      "laboratory": 48258498253,
+      "yi_lab": 48258499085,
+      "conclusion": "success_all_four"
+    },
+    "admitted": false,
+    "limits": [
+      "No direct Riot announcement of growth/cap located; owner screenshot is an interface observation, not independent publisher publication.",
+      "Patch/server/mode and capture date unknown; no gameplay or independent review.",
+      "Tooltip obscures actual row; existing row placement not newly confirmed by this image.",
+      "Do not infer current mana restoration, cooldown, actual number of hits, resource eligibility or exact Ranked mechanics.",
+      "Minimal facts and fingerprint only; no raw media redistribution, no ledger promotion or scoring/runtime/release change."
+    ]
   }
 }
