@@ -42,6 +42,8 @@ Component-demand future-ready refinement: keep the 740-record historical prefix 
 
 Component refresh CI repair: 48233034498 failed one idempotence assertion; preserving existing model-demand metadata while replacing derived lab/yi keys. No research, source pins or test changes. Re-run pending.
 
+Component-demand technical acceptance: tested 4e92e69, Core 156/156 tests and all 21 steps PASS (48233158185); rollback exact to 33ec1b2. 66 local-only slots, 78 declared model components, 169 parameters (126 no-reference, 43 other-scope), 209 selected mechanism questions, zero unmapped parameter types after six vocabulary additions, zero admitted. Ledger unchanged at 740. First future-ready CI failed metadata idempotence, repaired metadata merge without lowering tests. Reference artifact passed CI integrity, independent download not verified. Consumer statuses at readback: Suite Yi Lab QA success; Suite strategy QA in_progress; Suite laboratory QA in_progress. Historical receipts and model pins preserved, no gameplay verification or release admission.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)

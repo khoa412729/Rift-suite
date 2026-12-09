@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "COMPONENT_DEMAND_FUTURE_READY_CI_PENDING",
+  "status": "COMPONENT_DEMAND_CORE_QA_PASS_CONSUMER_CI_PENDING",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -10782,6 +10782,61 @@
       "job": 148061310466,
       "failure": "test_refresh_current detected metadata drift: live projection dropped model_demand status/pins/limitations",
       "repair": "Merge only regenerated lab/yi projections into existing model_demand metadata; retain exact pins, limitations and status. No test relaxation."
+    },
+    "acceptance": {
+      "tested_commit": "4e92e69cfa52335c691c0f6693a8038995e6fde9",
+      "tree": "b3480d83b2993ee6a4cfd14f8c1d06b70983eb17",
+      "core_ci": {
+        "run": 48233158185,
+        "job": 148061717203,
+        "tests": 156,
+        "steps": 21,
+        "conclusion": "success",
+        "log_readback": true
+      },
+      "ci": [
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48233158195,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48233158333,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite core QA",
+          "id": 48233158185,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48233158336,
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ],
+      "artifact": {
+        "id": 16251585235,
+        "outer_sha256_reported": "294804d43fc0315e4be246da0e8c4232f917da3a23fdf2d80b9076b45937b8ae",
+        "inner_sha256_from_ci": "8142806307fd94b4d145c80205ab1f654f0ec491d98d1a27979cd49d0c9fbb29",
+        "files": 23,
+        "ci_integrity": "PASS",
+        "independent_download_verified": false
+      },
+      "rollback": {
+        "baseline": "33ec1b2215edb0cf079229857da7feeb31059672",
+        "reconstructed_tree": "76045fa1ae038b8c09e07344c2dfab204ebc8752",
+        "baseline_tree": "76045fa1ae038b8c09e07344c2dfab204ebc8752",
+        "exact": true,
+        "ref_not_moved": true
+      },
+      "protected_paths": "12-file diff limited to Core knowledge vocabulary, demand projections, tests, documentation and active plan. Research ledger unchanged at 740 records, no model, runtime, scoring, R2 source or release gate changes.",
+      "scope": "Component-demand and typed vocabulary engineering acceptance only; 0 admitted components, 0 exact Ranked parameter candidates; 209 manually selected research questions not exhaustive gameplay coverage."
     }
   }
 }

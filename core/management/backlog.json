@@ -797,10 +797,10 @@
     "active_batch": "C4 component-level demand correction",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "COMPONENT_DEMAND_FUTURE_READY_CI_PENDING",
+    "status": "COMPONENT_DEMAND_CORE_QA_PASS_CONSUMER_CI_PENDING",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Research 126 no-reference parameters and 209 explicit mechanism questions, prioritizing shared model dependencies; re-run the combined refresh, check historical prefix and current projections. Resolve 43 other-scope candidates; no automatic admission.",
-    "tested_commit": "89263b5e3a374a02af24f8be352c9c64c7b1f8fc",
-    "core_ci": 48230784169
+    "next": "Use the refreshed component demand queue: 126 no-reference parameters and 43 other-scope candidates; prioritize mechanism questions and cross-consumer dependencies, retain exact scope and admission gates.",
+    "tested_commit": "4e92e69cfa52335c691c0f6693a8038995e6fde9",
+    "core_ci": 48233158185
   }
 }
