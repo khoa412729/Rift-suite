@@ -794,13 +794,13 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "Wide4 scoped combat systems and durability references",
+    "active_batch": "Wide4 scoped combat systems and durability — native Core acceptance",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "WIDE4_CANDIDATE_QA_PENDING",
+    "status": "WIDE4_CORE_YI_PASS_OTHER_CONSUMER_QA_PENDING",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Native QA; continue actual 56 parameter gaps and exact shared defenses; use source attribution, do not mistake rule presence for semantics.",
-    "tested_commit": "16fab088f3d133033a93669a2221815c6c5b91cb",
-    "core_ci": 48239544976
+    "next": "Target 56 numerical gaps with exact parameter identities and source discovery, six shared defensive/cleanse cases and 50 missing Strategist rules. Review source reuse rights before broader ingestion; no production admission.",
+    "tested_commit": "788c68e56bd95eeeddf2f3f7efaefd752b7ae300",
+    "core_ci": 48241915281
   }
 }

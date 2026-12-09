@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "WIDE4_CANDIDATE_QA_PENDING",
+  "status": "WIDE4_CORE_YI_PASS_OTHER_CONSUMER_QA_PENDING",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -14335,6 +14335,55 @@
       "Shared six defensive semantics remain unresolved: champion pages often render different abilities; do not derive rules from headings. 7.2c Orianna E changes in AAA ARAM excluded from standard balance.",
       "Cooldown-only Singed W reference does not establish grounding or blink exceptions. No model admission; all 169 parameters still unadmitted.",
       "Connector-generated derived reports; native QA pending. Prior Laboratory cancelled, not a pass. No scoring, runtime, protected inputs or release changes."
-    ]
+    ],
+    "acceptance": {
+      "tested_commit": "788c68e56bd95eeeddf2f3f7efaefd752b7ae300",
+      "tree": "ea9d279534ec2a1f777c015aac0694ac847907a1",
+      "core_ci": 48241915281,
+      "job_id": 148090788462,
+      "tests_passed": 157,
+      "core_result": "success",
+      "artifact_id": 16254114413,
+      "internal_bundle_sha256": "5ac5269b8540a2d958574ad7dd7aafbf6446d5abe56d469b35fc28c99a3f23e4",
+      "uploaded_zip_sha256": "d8809d82c340c5b080c5f37d30fab1b7853bb773184a67cc715cbd62537aee38",
+      "artifact_verification": "CI bundle integrity and upload metadata observed; independent download not performed",
+      "consumer_ci": [
+        {
+          "name": "Suite strategy QA",
+          "run_id": 48241915587,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite laboratory QA",
+          "run_id": 48241915181,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite core QA",
+          "run_id": 48241915281,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "run_id": 48241915096,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "rollback": {
+        "baseline": "81d404a68a4e95e01fe39785325417ba7d4b260b",
+        "reconstructed_tree": "84088fd16c3e8ae544b6305b81a7d31213582008",
+        "baseline_tree": "84088fd16c3e8ae544b6305b81a7d31213582008",
+        "exact_match": true,
+        "ref_moved": false
+      },
+      "limitations": [
+        "No new missing parameter gap closed; 56 remain. 50 Strategist rule references missing; partial rules are not semantic completion. Six shared defense/cleanse cases unresolved.",
+        "Laboratory prior candidate run cancelled, no claim of success. No protected inputs, canonical admission, runtime, scoring or release changes."
+      ]
+    }
   }
 }
