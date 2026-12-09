@@ -133,7 +133,7 @@ def run_prematch(page):
         for(const [r,n] of Object.entries(x.allies))picks[x.side+(+r+1)]={n,r:+r};
         for(const [r,n] of Object.entries(x.enemies))picks[other+(+r+1)]={n,r:+r};
         S=validateState({...cp(DEFAULT),mode:'quick',side:x.side,role:x.role,
-          depth:0,weight:x.weight,picks,bans:x.bans,pool:x.pool,onlyPool:x.onlyPool,plans:{}});
+          depth:0,weight:x.weight,picks,bans:x.bans.map(n=>({n,s:other})),pool:x.pool,onlyPool:x.onlyPool,plans:{}});
         reindex();if(JSON.stringify(S.picks)!==JSON.stringify(picks))throw Error('fixture changed');
         const rs=draftCandidates106(S.picks,x.side+(x.role+1));
         const a=Object.values(x.allies),e=Object.values(x.enemies),rows={};

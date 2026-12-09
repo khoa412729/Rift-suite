@@ -1,6 +1,6 @@
 # DI prematch-only review policy — predeclared scope
 
-Baseline f9c0576962d68359a13422088e493f6403239448, exact prior Strategist HTML SHA-256 9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b4b3a0 (see actual receipt for full identity). Preserve all historical fixtures and current runtime.
+Baseline f9c0576962d68359a13422088e493f6403239448, exact prior Strategist HTML SHA-256 9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0. Preserve all historical fixtures and current runtime.
 
 The previous shadow cases supplied actual combat state, unavailable in Draft. The alternative here uses only validated Quick picks, roles, bans, pool, and the existing user meta-weight control. Both candidates have their actual rank, score groups, role/profile, reviewed claims and per-enemy legacy counter trace captured. A missing claim is not proof that a candidate lacks a capability. Actual items, skill readiness, hit eligibility, positions, future damage composition, player execution and outcome remain unknown. No new data or weights.
 
