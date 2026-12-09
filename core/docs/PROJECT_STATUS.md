@@ -28,6 +28,8 @@ Accelerated targeted continuation candidate: ledger 579→635, 56 new source-bac
 
 Targeted continuation technical acceptance: tested e01c8e8; Core QA 145/145 PASS (48229493964); ledger 635 (+56), rollback exact to 051eb9a. Artifact integrity passed in CI (23 files); outer digest observed from GitHub metadata, not independently downloaded. Consumer statuses at readback: Suite laboratory QA in_progress; Suite strategy QA in_progress; Suite Yi Lab QA success. All 12 shared semantics remain open for exact scope; ten lack any rule reference; 36 item and 19 rune rule-reference gaps; 19/66 local-only formula identities have some scope-grouped reference, full formula queue remains 66. No client, runtime, source-pin or release admission.
 
+Accelerated mechanism-family candidate: 635→740 records, 105 selected official patch facts, 0 exact scopes skipped. Historical rules for Jax E, Morgana E and Tryndamere R reduce missing-any-rule queue 10→7, not exact target semantics. Item/rune gaps 36→25 / 19→19; formula identities with some scoped reference 19→30/66; complete formula queue unchanged. Read-in-place Strategy source pointers and a specific Tryndamere rank attack-speed discrepancy candidate retained; no consumer edits. Native QA pending.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)

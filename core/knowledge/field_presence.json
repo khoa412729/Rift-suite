@@ -29,7 +29,7 @@
     },
     "ability": {
       "defined": 65,
-      "represented_any_patch": 57,
+      "represented_any_patch": 58,
       "represented_target_patch": 10,
       "missing_any_patch": [
         "cost",
@@ -38,7 +38,6 @@
         "damage.ap_ratio_by_rank",
         "damage.bonus_attack_damage_by_rank",
         "damage.formula",
-        "damage.target_max_health_by_rank",
         "range"
       ],
       "missing_target_patch": [
