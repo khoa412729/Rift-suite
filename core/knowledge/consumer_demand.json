@@ -42848,7 +42848,11 @@
       "magnetic-blaster",
       "soul-transfer",
       "cloak-of-agility",
-      "nashors-talon"
+      "nashors-talon",
+      "searing-crown",
+      "surging-scales",
+      "stinger",
+      "shimmering-spark"
     ],
     "discovery_sources": [
       "https://wrmeta.net/en/items",
@@ -42861,6 +42865,16 @@
       "No complete 7.3h shop manifest or client observation. No runtime admission.",
       "BORK melee current-HP coefficient .09 only; exact ranged, minimum, cap and interaction semantics unresolved for 7.3h.",
       "Fated Ashes price and AP only; current burn and monster multiplier unresolved."
-    ]
+    ],
+    "removal_evidence": {
+      "patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "sections": [
+        "Marksman item adjustments",
+        "Other Item Adjustments / Bami's Cinder",
+        "Other Item Adjustments / Items Removed"
+      ],
+      "scope": "historical removal; not proof against later reintroduction"
+    }
   }
 }
