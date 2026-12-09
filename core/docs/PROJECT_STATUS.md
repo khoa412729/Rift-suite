@@ -115,3 +115,6 @@ Manaflow Band owner UI receipt (2026-12-09): Vietnamese tooltip confirms ability
 
 
 Rune-depth ledger integration (2026-12-09): 2227→2274 records (+47), 8/8 staged historical receipts inserted; 13 duplicate scopes skipped, 4 same-scope alternatives withheld. 20 typed fields registered. All three derived reports recomputed against baseline; consumer live projections unaffected (rune-only existing identities). Native refresh/QA unavailable locally (Git DNS failure), candidate CI required. Manaflow owner evidence remains reference-only, no new exact Ranked admissions. No scoring, pins, runtime, rights or release change.
+
+
+Spell first integrated batch (2026-12-09): baseline 9a9af24d8b40dfeceecee22dacb16ac40b37fcf1 all four CI PASS. 2274→2340 records (+66), 31 new typed fields, 0 duplicate scopes and 0 same-scope alternatives withheld. Nine existing spell identities have publisher rules 9/9, numeric publisher references 8/9, any numeric 9/9. Eighteen explicit question groups remain, no exact Ranked admissions. Smite upgrade/reward/burn scope, Teleport eligibility, historical Flash/Ghost/Heal/Ignite/Exhaust/Barrier/Cleanse rules recorded. Three reports recomputed against baseline, local native refresh unavailable; candidate CI pending. No protected pins, scoring, rights, runtime or release change.

@@ -1236,6 +1236,130 @@
       "charges": [
         "integer",
         "charges"
+      ],
+      "effect.burst_duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.takedown_extension": [
+        "nonnegative",
+        "seconds"
+      ],
+      "damage.base_intercept": [
+        "nonnegative",
+        "damage"
+      ],
+      "damage.per_level": [
+        "nonnegative",
+        "damage"
+      ],
+      "effect.cast_range": [
+        "nonnegative",
+        "distance"
+      ],
+      "heal.ally_amount_range": [
+        "range_pair",
+        "health"
+      ],
+      "effect.movement_speed_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.ally_movement_speed_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "burn.bonus_ad_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "burn.ap_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "burn.bonus_health_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "burn.additional_ticks": [
+        "integer",
+        "ticks"
+      ],
+      "heal.per_second_range": [
+        "range_pair",
+        "health"
+      ],
+      "heal.large_monster_kill_range": [
+        "range_pair",
+        "health"
+      ],
+      "heal.large_monster_cap_level": [
+        "integer",
+        "level"
+      ],
+      "effect.non_epic_monster_damage_multiplier": [
+        "probability",
+        "ratio"
+      ],
+      "conservation.stack_interval": [
+        "nonnegative",
+        "seconds"
+      ],
+      "conservation.max_stacks": [
+        "integer",
+        "stacks"
+      ],
+      "conservation.gold_per_stack": [
+        "nonnegative",
+        "gold"
+      ],
+      "conservation.catchup_gold_per_stack": [
+        "nonnegative",
+        "gold"
+      ],
+      "conservation.catchup_team_gold_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "conservation.catchup_self_gold_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "conservation.post_upgrade_interval": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.jungle_river_movement_speed_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.jungle_river_ooc_movement_speed_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "conservation.post_upgrade_camp_gold": [
+        "nonnegative",
+        "gold"
+      ],
+      "effect.lane_xp_multiplier_range": [
+        "range_pair",
+        "ratio"
+      ],
+      "effect.lane_xp_full_time": [
+        "nonnegative",
+        "seconds"
+      ],
+      "effect.lane_gold_threshold_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.lane_penalty_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.lane_penalty_end_time": [
+        "nonnegative",
+        "seconds"
       ]
     },
     "mechanic": {

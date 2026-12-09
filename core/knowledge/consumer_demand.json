@@ -29568,5 +29568,393 @@
       "reason": "Container Git cannot resolve github.com; connector-only. Recomputed same three derived reports from existing algorithms; native CI still required."
     },
     "no_admission": true
+  },
+  "spell_first_batch": {
+    "baseline": "9a9af24d8b40dfeceecee22dacb16ac40b37fcf1",
+    "status": "candidate_native_ci_pending",
+    "ledger_before": 2274,
+    "ledger_after": 2340,
+    "added_claim_ids": [
+      "spells1-2.5-flash-effect-rule-20261209",
+      "spells1-2.2-ghost-effect-rule-20261209",
+      "spells1-2.2-ghost-effect-duration-20261209",
+      "spells1-2.2-ghost-effect-burst-duration-20261209",
+      "spells1-2.2-ghost-effect-takedown-extension-20261209",
+      "spells1-3.1-ignite-effect-rule-20261209",
+      "spells1-3.1-ignite-damage-true-range-20261209",
+      "spells1-3.1-ignite-damage-base-intercept-20261209",
+      "spells1-3.1-ignite-damage-per-level-20261209",
+      "spells1-3.1-ignite-cooldown-20261209",
+      "spells1-2.4-ignite-effect-healing-reduction-20261209",
+      "spells1-2.4-ignite-effect-rule-20261209",
+      "spells1-3.1-exhaust-effect-rule-20261209",
+      "spells1-3.1-exhaust-effect-slow-20261209",
+      "spells1-3.1-exhaust-cooldown-20261209",
+      "spells1-6.0-exhaust-effect-cast-range-20261209",
+      "spells1-6.0-exhaust-effect-rule-20261209",
+      "spells1-3.1-heal-effect-rule-20261209",
+      "spells1-3.1-heal-heal-amount-range-20261209",
+      "spells1-3.1-heal-heal-ally-amount-range-20261209",
+      "spells1-3.1-heal-effect-movement-speed-ratio-20261209",
+      "spells1-3.1-heal-effect-ally-movement-speed-ratio-20261209",
+      "spells1-3.1-heal-cooldown-20261209",
+      "spells1-5.1d-heal-cooldown-20261209",
+      "spells1-5.1d-heal-heal-amount-range-20261209",
+      "spells1-5.1d-barrier-cooldown-20261209",
+      "spells1-5.1d-barrier-shield-amount-range-20261209",
+      "spells1-6.0-heal-effect-rule-20261209",
+      "spells1-6.0-barrier-effect-rule-20261209",
+      "spells1-6.2-teleport-effect-rule-20261209",
+      "spells1-6.2-teleport-effect-channel-time-20261209",
+      "spells1-6.2-teleport-effect-initial-structure-only-time-20261209",
+      "spells1-6.2-teleport-cooldown-20261209",
+      "spells1-6.2b-teleport-cooldown-20261209",
+      "spells1-7.3-smite-effect-rule-20261209",
+      "spells1-7.3-smite-burn-base-damage-range-20261209",
+      "spells1-7.3-smite-burn-bonus-ad-ratio-20261209",
+      "spells1-7.3-smite-burn-ap-ratio-20261209",
+      "spells1-7.3-smite-burn-bonus-armor-ratio-20261209",
+      "spells1-7.3-smite-burn-bonus-magic-resistance-ratio-20261209",
+      "spells1-7.3-smite-burn-bonus-health-ratio-20261209",
+      "spells1-7.3-smite-burn-additional-ticks-20261209",
+      "spells1-7.3-smite-heal-per-second-range-20261209",
+      "spells1-7.3-smite-heal-large-monster-kill-range-20261209",
+      "spells1-7.3-smite-heal-large-monster-cap-level-20261209",
+      "spells1-7.3-smite-effect-non-epic-monster-damage-multiplier-20261209",
+      "spells1-7.3-smite-conservation-stack-interval-20261209",
+      "spells1-7.3-smite-conservation-max-stacks-20261209",
+      "spells1-7.3-smite-conservation-gold-per-stack-20261209",
+      "spells1-7.3-smite-conservation-catchup-gold-per-stack-20261209",
+      "spells1-7.3-smite-conservation-catchup-team-gold-ratio-20261209",
+      "spells1-7.3-smite-conservation-catchup-self-gold-ratio-20261209",
+      "spells1-7.3-smite-conservation-post-upgrade-interval-20261209",
+      "spells1-7.3-smite-effect-jungle-river-movement-speed-ratio-20261209",
+      "spells1-7.3-smite-effect-jungle-river-ooc-movement-speed-ratio-20261209",
+      "spells1-7.3-smite-conservation-post-upgrade-camp-gold-20261209",
+      "spells1-7.3-smite-effect-lane-xp-multiplier-range-20261209",
+      "spells1-7.3-smite-effect-lane-xp-full-time-20261209",
+      "spells1-7.3-smite-effect-lane-gold-threshold-ratio-20261209",
+      "spells1-7.3-smite-effect-lane-penalty-ratio-20261209",
+      "spells1-7.3-smite-effect-lane-penalty-end-time-20261209",
+      "spells1-7.3a-smite-effect-rule-20261209",
+      "spells1-7.3f-smite-conservation-gold-per-stack-20261209",
+      "spells1-7.3f-smite-conservation-catchup-gold-per-stack-20261209",
+      "spells1-7.3f-smite-effect-rule-20261209",
+      "spells1-6.0d-cleanse-effect-rule-20261209"
+    ],
+    "registered_fields": [
+      "effect.burst_duration",
+      "effect.takedown_extension",
+      "damage.base_intercept",
+      "damage.per_level",
+      "effect.cast_range",
+      "heal.ally_amount_range",
+      "effect.movement_speed_ratio",
+      "effect.ally_movement_speed_ratio",
+      "burn.bonus_ad_ratio",
+      "burn.ap_ratio",
+      "burn.bonus_health_ratio",
+      "burn.additional_ticks",
+      "heal.per_second_range",
+      "heal.large_monster_kill_range",
+      "heal.large_monster_cap_level",
+      "effect.non_epic_monster_damage_multiplier",
+      "conservation.stack_interval",
+      "conservation.max_stacks",
+      "conservation.gold_per_stack",
+      "conservation.catchup_gold_per_stack",
+      "conservation.catchup_team_gold_ratio",
+      "conservation.catchup_self_gold_ratio",
+      "conservation.post_upgrade_interval",
+      "effect.jungle_river_movement_speed_ratio",
+      "effect.jungle_river_ooc_movement_speed_ratio",
+      "conservation.post_upgrade_camp_gold",
+      "effect.lane_xp_multiplier_range",
+      "effect.lane_xp_full_time",
+      "effect.lane_gold_threshold_ratio",
+      "effect.lane_penalty_ratio",
+      "effect.lane_penalty_end_time"
+    ],
+    "duplicate_scopes_skipped": [],
+    "withheld_same_scope": [],
+    "inventory": [
+      {
+        "entity_id": "spell:barrier",
+        "publisher_rule_ids": [
+          "spells1-6.0-barrier-effect-rule-20261209"
+        ],
+        "publisher_numeric_ids": [
+          "breadth-6.0-spell-barrier-shield-amount-range-20261209",
+          "breadth-6.0-spell-barrier-effect-duration-20261209",
+          "spells1-5.1d-barrier-cooldown-20261209",
+          "spells1-5.1d-barrier-shield-amount-range-20261209"
+        ],
+        "other_reference_ids": [
+          "wrstats-7.3g-barrier-cooldown",
+          "wrstats-7.3g-barrier-shield-amount_range",
+          "wrstats-7.3g-barrier-effect-duration"
+        ],
+        "open_questions": [
+          "Exact level curve and rounding",
+          "Shield order, expiry, damage absorption exceptions"
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "spell:cleanse",
+        "publisher_rule_ids": [
+          "breadth-6.0-spell-cleanse-effect-rule-20261209",
+          "spells1-6.0d-cleanse-effect-rule-20261209"
+        ],
+        "publisher_numeric_ids": [
+          "breadth-6.0-spell-cleanse-cooldown-20261209",
+          "breadth-6.0-spell-cleanse-effect-cc-immunity-duration-20261209",
+          "breadth2-6.0d-spell-cleanse-cooldown-20261209",
+          "breadth2-6.0d-spell-cleanse-effect-cc-immunity-duration-20261209"
+        ],
+        "other_reference_ids": [
+          "wrstats-7.3g-cleanse-cooldown",
+          "wrstats-7.3g-cleanse-effect-cc_immunity_duration",
+          "pocket-unknown-cleanse-effect-cc_immunity_duration"
+        ],
+        "open_questions": [
+          "Per-control category removal, suppression and airborne exceptions",
+          "Immunity ordering, recast or spell debuffs"
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "spell:exhaust",
+        "publisher_rule_ids": [
+          "spells1-3.1-exhaust-effect-rule-20261209",
+          "spells1-6.0-exhaust-effect-rule-20261209"
+        ],
+        "publisher_numeric_ids": [
+          "breadth-6.0-spell-exhaust-effect-slow-20261209",
+          "spells1-3.1-exhaust-effect-slow-20261209",
+          "spells1-3.1-exhaust-cooldown-20261209",
+          "spells1-6.0-exhaust-effect-cast-range-20261209"
+        ],
+        "other_reference_ids": [
+          "wrstats-7.3g-exhaust-cooldown",
+          "wrstats-7.3g-exhaust-effect-damage_reduction",
+          "wrstats-7.3g-exhaust-effect-slow"
+        ],
+        "open_questions": [
+          "Damage category reduction including true damage",
+          "Duration, decay and repeat cast overlap"
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "spell:flash",
+        "publisher_rule_ids": [
+          "spells1-2.5-flash-effect-rule-20261209"
+        ],
+        "publisher_numeric_ids": [],
+        "other_reference_ids": [
+          "wrstats-7.3g-flash-cooldown"
+        ],
+        "open_questions": [
+          "Maximum displacement and wall endpoint resolution",
+          "Grounding, control and dash-specific cast eligibility"
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "spell:ghost",
+        "publisher_rule_ids": [
+          "spells1-2.2-ghost-effect-rule-20261209"
+        ],
+        "publisher_numeric_ids": [
+          "spells1-2.2-ghost-effect-duration-20261209",
+          "spells1-2.2-ghost-effect-burst-duration-20261209",
+          "spells1-2.2-ghost-effect-takedown-extension-20261209"
+        ],
+        "other_reference_ids": [
+          "wrstats-7.3g-ghost-cooldown"
+        ],
+        "open_questions": [
+          "Speed curve, collision and caps",
+          "Current takedown refresh behavior, cooldown and duration"
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "spell:heal",
+        "publisher_rule_ids": [
+          "spells1-3.1-heal-effect-rule-20261209",
+          "spells1-6.0-heal-effect-rule-20261209"
+        ],
+        "publisher_numeric_ids": [
+          "breadth-6.0-spell-heal-cooldown-20261209",
+          "breadth-6.0-spell-heal-heal-amount-range-20261209",
+          "breadth-6.0-spell-heal-effect-duration-20261209",
+          "spells1-3.1-heal-heal-amount-range-20261209",
+          "spells1-3.1-heal-heal-ally-amount-range-20261209",
+          "spells1-3.1-heal-effect-movement-speed-ratio-20261209",
+          "spells1-3.1-heal-effect-ally-movement-speed-ratio-20261209",
+          "spells1-3.1-heal-cooldown-20261209",
+          "spells1-5.1d-heal-cooldown-20261209",
+          "spells1-5.1d-heal-heal-amount-range-20261209"
+        ],
+        "other_reference_ids": [
+          "wrstats-7.3g-heal-cooldown",
+          "wrstats-7.3g-heal-heal-amount_range"
+        ],
+        "open_questions": [
+          "Exact level curve and ally selection/range",
+          "Repeat heal penalty, speed duration and heal modifiers"
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "spell:ignite",
+        "publisher_rule_ids": [
+          "spells1-3.1-ignite-effect-rule-20261209",
+          "spells1-2.4-ignite-effect-rule-20261209"
+        ],
+        "publisher_numeric_ids": [
+          "spells1-3.1-ignite-damage-true-range-20261209",
+          "spells1-3.1-ignite-damage-base-intercept-20261209",
+          "spells1-3.1-ignite-damage-per-level-20261209",
+          "spells1-3.1-ignite-cooldown-20261209",
+          "spells1-2.4-ignite-effect-healing-reduction-20261209"
+        ],
+        "other_reference_ids": [
+          "wrstats-7.3g-ignite-cooldown",
+          "wrstats-7.3g-ignite-damage-true_range",
+          "wrstats-7.3g-ignite-effect-healing_reduction"
+        ],
+        "open_questions": [
+          "Tick schedule and debuff duration",
+          "Vision, stealth, cleanse and healing reduction stacking"
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "spell:smite",
+        "publisher_rule_ids": [
+          "wide5-3.2-spell-smite-effect-rule-20261209",
+          "spells1-7.3-smite-effect-rule-20261209",
+          "spells1-7.3a-smite-effect-rule-20261209",
+          "spells1-7.3f-smite-effect-rule-20261209"
+        ],
+        "publisher_numeric_ids": [
+          "7.3f-smite-armor",
+          "7.3f-smite-mr",
+          "7.3-smite-initial",
+          "7.3-smite-upgrade1",
+          "7.3-smite-upgrade2",
+          "7.3-smite-stacks1",
+          "7.3-smite-stacks2",
+          "7.3a-smite-burn",
+          "7.3f-smite-burn",
+          "spells1-7.3-smite-burn-base-damage-range-20261209",
+          "spells1-7.3-smite-burn-bonus-ad-ratio-20261209",
+          "spells1-7.3-smite-burn-ap-ratio-20261209",
+          "spells1-7.3-smite-burn-bonus-armor-ratio-20261209",
+          "spells1-7.3-smite-burn-bonus-magic-resistance-ratio-20261209",
+          "spells1-7.3-smite-burn-bonus-health-ratio-20261209",
+          "spells1-7.3-smite-burn-additional-ticks-20261209",
+          "spells1-7.3-smite-heal-per-second-range-20261209",
+          "spells1-7.3-smite-heal-large-monster-kill-range-20261209",
+          "spells1-7.3-smite-heal-large-monster-cap-level-20261209",
+          "spells1-7.3-smite-effect-non-epic-monster-damage-multiplier-20261209",
+          "spells1-7.3-smite-conservation-stack-interval-20261209",
+          "spells1-7.3-smite-conservation-max-stacks-20261209",
+          "spells1-7.3-smite-conservation-gold-per-stack-20261209",
+          "spells1-7.3-smite-conservation-catchup-gold-per-stack-20261209",
+          "spells1-7.3-smite-conservation-catchup-team-gold-ratio-20261209",
+          "spells1-7.3-smite-conservation-catchup-self-gold-ratio-20261209",
+          "spells1-7.3-smite-conservation-post-upgrade-interval-20261209",
+          "spells1-7.3-smite-effect-jungle-river-movement-speed-ratio-20261209",
+          "spells1-7.3-smite-effect-jungle-river-ooc-movement-speed-ratio-20261209",
+          "spells1-7.3-smite-conservation-post-upgrade-camp-gold-20261209",
+          "spells1-7.3-smite-effect-lane-xp-multiplier-range-20261209",
+          "spells1-7.3-smite-effect-lane-xp-full-time-20261209",
+          "spells1-7.3-smite-effect-lane-gold-threshold-ratio-20261209",
+          "spells1-7.3-smite-effect-lane-penalty-ratio-20261209",
+          "spells1-7.3-smite-effect-lane-penalty-end-time-20261209",
+          "spells1-7.3f-smite-conservation-gold-per-stack-20261209",
+          "spells1-7.3f-smite-conservation-catchup-gold-per-stack-20261209"
+        ],
+        "other_reference_ids": [
+          "wrstats-7.3g-smite-cooldown",
+          "wrstats-7.3g-smite-charges"
+        ],
+        "open_questions": [
+          "Cast eligibility, champion damage and charge recharge",
+          "Burn trigger, tick order and conservation vs charge accounting"
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      },
+      {
+        "entity_id": "spell:teleport",
+        "publisher_rule_ids": [
+          "spells1-6.2-teleport-effect-rule-20261209"
+        ],
+        "publisher_numeric_ids": [
+          "spells1-6.2-teleport-effect-channel-time-20261209",
+          "spells1-6.2-teleport-effect-initial-structure-only-time-20261209",
+          "spells1-6.2-teleport-cooldown-20261209",
+          "spells1-6.2b-teleport-cooldown-20261209"
+        ],
+        "other_reference_ids": [
+          "wrstats-7.3g-teleport-cooldown",
+          "wrstats-7.3g-teleport-effect-channel_time",
+          "wrstats-7.3g-teleport-effect-initial_structure_only_time",
+          "pocket-unknown-teleport-effect-channel_time",
+          "pocket-unknown-teleport-effect-initial_structure_only_time"
+        ],
+        "open_questions": [
+          "Channel interruption, target death and cancellation",
+          "Cooldown refund, exact first-six-minute boundary and target types"
+        ],
+        "exact_ranked_scope": "unverified",
+        "admitted": false
+      }
+    ],
+    "stats": {
+      "identities": 9,
+      "with_publisher_rule": 9,
+      "with_publisher_numeric": 8,
+      "with_any_numeric": 9,
+      "open_question_groups": 18,
+      "exact_ranked_admissions": 0
+    },
+    "source_conflicts": [
+      {
+        "entity_id": "spell:smite",
+        "patches": [
+          "7.3",
+          "7.3a"
+        ],
+        "finding": "7.3 announces base burn 30–225 but 7.3a prior-value text 30–198. No inferred interpolation or silent correction."
+      },
+      {
+        "entity_id": "spell:smite",
+        "finding": "Conservation stacks and cast charges are different; no equation equating them."
+      }
+    ],
+    "validation": {
+      "baseline_derived_reports_reproduced": true,
+      "types_units_unique_ids_checked": true,
+      "local_native_refresh_run": false,
+      "reason": "Connector-only repository access; three reports regenerated with existing algorithm, native CI required."
+    },
+    "limitations": [
+      "R2 has no independent top-level spell catalog; nine identities are existing spell reference ledger identities, not an independently verified exhaustive Ranked catalog.",
+      "Flash numeric official reference remains missing; historical Flash dash interaction is partial rule.",
+      "No source or consumer runtime promotion. Exact current scope unverified."
+    ]
   }
 }

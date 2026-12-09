@@ -448,6 +448,10 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "Rune depth ledger candidate 2227→2274; 47 original scoped facts, 8 staged receipts integrated; native CI pending."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "Spell batch 2274→2340, 66 scoped records; 9/9 publisher rule references, 8/9 publisher numeric references. Native CI pending."
         }
       ],
       "next_action": "C3: retain unresolved exact-scope rune mechanisms; continue equipment, summoner spells, combat and quantitative consumer demands."
@@ -806,13 +810,13 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3 rune depth ledger integration",
+    "active_batch": "C3 spell first integrated research batch",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Continue equipment/spell/combat gaps and precise rune exceptions; no client dependency for internal research.",
-    "tested_commit": "7da734cff3b41b77f08b2546ed09cd3ac2e77134",
-    "core_ci": 48255707635
+    "next": "Resolve Flash numerical primary reference and 18 exact-scope question groups; continue equipment and combat demands without waiting for client.",
+    "tested_commit": "9a9af24d8b40dfeceecee22dacb16ac40b37fcf1",
+    "core_ci": 48260395421
   }
 }
