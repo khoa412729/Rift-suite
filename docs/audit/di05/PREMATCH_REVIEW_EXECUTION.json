@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "status": "PREMATCH_REVIEW_POLICY_TECHNICAL_PASS_NOT_INDEPENDENT_VALIDATION",
+  "base": "f9c0576962d68359a13422088e493f6403239448",
+  "testedCommit": "122145b65e467499acd2f0b20f0784a14ec0174c",
+  "testedTree": "7d7c74fc5ecbd01f8d4abd3eca9d194963bb28cd",
+  "mergeCommit": "5cd4947154d6a62088001f7a0b5d03c848960309",
+  "mergeTreeEqual": true,
+  "runs": [
+    {
+      "id": 48205004491,
+      "name": "Suite Yi Lab QA",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48205004366,
+      "name": "Suite laboratory QA",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48205004396,
+      "name": "Suite strategy QA",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifact": {
+    "id": 16238215918,
+    "sha256": "2d3dadc768939684fad8d9f3fd8b64f684a60f4fa3cdb4073b927ef64ea1d6c2",
+    "downloadedAndVerified": true,
+    "reportSha256": "46b50f8b08d05a6dbf8f653f1a99ca145bcd4d8484add0c1bcb0f346fdf173f2"
+  },
+  "runtimeSha256": "9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0",
+  "strategy": {
+    "steps": 43,
+    "depthChecks": 2776,
+    "observations": 120,
+    "contexts": 20,
+    "dispositions": {
+      "stable": 90,
+      "reviewBoth": 6,
+      "unknownContext": 12,
+      "onlyEligible": 12
+    },
+    "pageErrors": [],
+    "httpRequests": [],
+    "benchmarks": {
+      "original": "24/24",
+      "holdout": "15/18",
+      "diagnostic": "0/8"
+    }
+  },
+  "reviewBothDistinct": [
+    {
+      "id": "H05-test",
+      "weight": 0,
+      "pair": [
+        "Kog'Maw",
+        "Miss Fortune"
+      ],
+      "baselinePairWinner": "Kog'Maw",
+      "margin": 1.08,
+      "lower": -1.64,
+      "upper": 8.08
+    },
+    {
+      "id": "K-denial",
+      "weight": 0,
+      "pair": [
+        "Kog'Maw",
+        "Miss Fortune"
+      ],
+      "baselinePairWinner": "Miss Fortune",
+      "margin": -4.06,
+      "lower": -10.9,
+      "upper": 8.94
+    },
+    {
+      "id": "K-denial",
+      "weight": 30,
+      "pair": [
+        "Kog'Maw",
+        "Miss Fortune"
+      ],
+      "baselinePairWinner": "Miss Fortune",
+      "margin": -1.4094,
+      "lower": -6.1974,
+      "upper": 7.6906
+    }
+  ],
+  "reviewBothMirrored": true,
+  "rollback": {
+    "exactTree": "46800184d850bd3436541dfb6c92b0067f8960b1",
+    "rehearsal": true
+  },
+  "main": "61f4dca16caa202c73925f9608a6fe8a0a3ca0e1",
+  "qualification": "3f72a5bbf94ec1567177036c99556d6d770928d8",
+  "protectedRuntimeDataAndGatesUnchanged": true,
+  "decision": "No new rank weights or production admission. Require external client evidence and independent review of usefulness; the component mask is not causal or calibrated. Historical relative-gain failures remain."
+}

@@ -125,3 +125,8 @@ Temporal refinement: separate Braum W active defense from previous arrival and R
 ### Prematch-only decision review slice (DI-04/05 preparation)
 
 [Predeclared policy and observability scope](audit/di05/PREMATCH_REVIEW_SCOPE.md): compare actual legal candidate pairs, record both candidates' reviewed evidence, and flag unstable pair preference via arithmetic sensitivity of existing score groups. 20 contexts, 120 observations. No post-draft facts, new weights, causal inference or rank admission. The previous holdout's relative-gain criterion is not a winner-accuracy metric. Technical CI pending; independent efficacy and client/owner gates remain open.
+
+
+### DI prematch review slice — execution receipt
+
+[Prematch review evidence](audit/di05/PREMATCH_REVIEW_EXECUTION.json): 20 contexts, 120 observations, 90 stable under tested component masks, 6 review-both, 12 unknown-context, 12 only-eligible. Three distinct review-both cases (mirrored) concern Kog'Maw vs Miss Fortune. All existing CI workflows PASS on tested tree; downloaded artifact verified. No changes to scoring, runtime, release gates or original 24/18/8 benchmark results. The research-only shortlist is not an independent efficacy result or a rank correction. Do not continue accumulating synthetic tests in lieu of authorized client/independent evidence. Remaining DI-05/06 admission is blocked by those external inputs and explicit approval.
