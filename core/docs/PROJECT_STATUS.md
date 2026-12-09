@@ -71,3 +71,6 @@ Accelerated candidate reconciliation: 6 duplicate same-source entries removed (e
 
 
 Accelerated breadth + follow-up: 845→1183 reference records (338 additions), first breadth CI PASS 48235337513 at 74c99c3d8130b2db39e95161dc7145626462cae4; follow-up candidate adds 129 across 19 publisher pages. Missing parameter references 82→64; item effect-rule gaps 25→3; rune gaps 10→0 (partial/magnitude-only references included). Historical scope retained, zero canonical admissions. No pin, runtime, scoring or release changes. Follow-up QA pending.
+
+
+Breadth follow-up acceptance: Core 156/156 PASS at f44bc63eb9d0afe6f481d6388b76df36806fb74a, run 48236044470; CI artifact 16252334011, internal bundle and upload digests recorded. Rollback reconstruction exactly matches initial tree fd145d3d9a41398344e3891073d55a59673158b0. CI snapshot: Suite strategy QA in_progress; Suite laboratory QA in_progress; Suite Yi Lab QA success; Suite core QA success. Independent artifact download not performed. No source admission, protected pins, runtime or release changes. Remaining scope and source identity gaps explicitly open.

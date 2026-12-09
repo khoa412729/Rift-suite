@@ -13051,6 +13051,49 @@
       "Historical references only. Rune effect-rule coverage includes magnitude-only Electrocute reference; no claim of complete trigger behavior.",
       "Recurve Bow numeric fields do not close its effect-rule gap. Trinity Force removal-only reference is not a full effect model.",
       "Brand P and Kog'Maw Q/R unresolved; six shared exact defensive/cleanse semantics remain open. No canonical admission, runtime or protected pin changes."
-    ]
+    ],
+    "acceptance": {
+      "tested_commit": "f44bc63eb9d0afe6f481d6388b76df36806fb74a",
+      "core_ci": 48236044470,
+      "job_id": 148071271813,
+      "tests_passed": 156,
+      "core_result": "success",
+      "artifact_id": 16252334011,
+      "internal_bundle_sha256": "30f706fef646b3e8ad8eb5b3465d1fe6bc1eb871a7747dd80fd65d48abbb78f8",
+      "uploaded_zip_sha256": "755305958b28a04d513f963150b0bef6c2486c2ca915cf57b74508967f7adbb4",
+      "artifact_verification": "CI integrity and upload metadata; independent download not performed",
+      "consumer_ci": [
+        {
+          "name": "Suite strategy QA",
+          "id": 48236044441,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48236044437,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48236044452,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite core QA",
+          "id": 48236044470,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "rollback": {
+        "baseline": "27c9ebaeeda56d0b296b339a826359bf0e07e723",
+        "reconstructed_tree": "fd145d3d9a41398344e3891073d55a59673158b0",
+        "baseline_tree": "fd145d3d9a41398344e3891073d55a59673158b0",
+        "exact_match": true
+      }
+    }
   }
 }
