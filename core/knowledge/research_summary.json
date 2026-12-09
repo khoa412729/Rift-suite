@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-09",
-  "records": 585,
+  "records": 579,
   "reported_changes": 252,
   "domains": {
     "champion": 114,
@@ -10,7 +10,7 @@
     "rune": 54,
     "spell": 32,
     "economy": 4,
-    "mechanic": 30,
+    "mechanic": 24,
     "objective": 10,
     "map": 14,
     "game_rule": 4,
@@ -20,8 +20,8 @@
   "patches": {
     "7.3g": 123,
     "7.3f": 53,
-    "7.3": 211,
-    "7.3d": 54,
+    "7.3": 210,
+    "7.3d": 49,
     "7.3a": 43,
     "7.3b": 52,
     "unknown": 37,

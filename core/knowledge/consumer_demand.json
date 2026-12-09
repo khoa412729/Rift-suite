@@ -2585,9 +2585,8 @@
       "accel-7.3-rune-legend-alacrity-effect-rule-20261209",
       "accel-7.3-rune-legend-haste-effect-rule-20261209",
       "accel-7.3-rune-demolish-effect-rule-20261209",
-      "accel-7.3d-mechanic-baron-minion-protection-effect-rule-20261209",
+      "accel-7.3d-mechanic-baron-minion-buff-effect-rule-20261209",
       "accel-7.3-mechanic-crystalline-overgrowth-effect-rule-20261209",
-      "accel-7.3-mechanic-jungle-monster-level-effect-rule-20261209",
       "accel-7.3-ability-tristana-w-cooldown-by-rank-20261209",
       "accel-7.3-ability-tristana-e-cooldown-by-rank-20261209",
       "accel-7.3-ability-tristana-e-damage-passive-base-by-rank-20261209",
@@ -2599,11 +2598,6 @@
       "accel-7.3b-item-warmog-s-armor-effect-trigger-health-threshold-20261209",
       "accel-7.3f-item-luden-s-echo-effect-first-projectile-damage-20261209",
       "accel-7.3f-item-luden-s-echo-effect-secondary-projectile-damage-20261209",
-      "accel-7.3d-mechanic-baron-minion-protection-baron-melee-caster-reduction-vs-champions-20261209",
-      "accel-7.3d-mechanic-baron-minion-protection-baron-cannon-siege-reduction-vs-champions-20261209",
-      "accel-7.3d-mechanic-baron-minion-protection-baron-melee-reduction-vs-minions-20261209",
-      "accel-7.3d-mechanic-baron-minion-protection-baron-other-reduction-vs-minions-excluding-super-20261209",
-      "accel-7.3d-mechanic-baron-minion-protection-baron-reduction-vs-turrets-excluding-super-20261209",
       "accel-7.3-champion-garen-stats-base-attack-speed-20261209",
       "accel-7.3-champion-garen-stats-attack-speed-ratio-20261209",
       "accel-7.3-champion-garen-stats-base-bonus-attack-speed-20261209",
@@ -2702,7 +2696,7 @@
       "unresolved_ability_ids": []
     },
     "ledger_before": 505,
-    "ledger_after": 585,
+    "ledger_after": 579,
     "asset_rule_gaps_before": {
       "items": 53,
       "runes": 20
@@ -2725,7 +2719,23 @@
       "Selected original factual summaries and numeric data; no bulk source copy. Existing exact-scope claims skipped, not overridden.",
       "Presence of historical rules is not full current mechanism coverage. No closure of shared mechanism or full formula gaps without matching evidence.",
       "Inherited lookup is on demand against immutable pins, no copied R2 dataset, no automatic fallback or consumer activation.",
-      "All new publisher records standard_balance, not exact Ranked; prior release gates retained."
-    ]
+      "All new publisher records standard_balance, not exact Ranked; prior release gates retained.",
+      "Duplicate alias review completed before acceptance; no published baseline claims removed."
+    ],
+    "duplicate_reconciliation": {
+      "removed_claim_ids": [
+        "accel-7.3-mechanic-jungle-monster-level-effect-rule-20261209",
+        "accel-7.3d-mechanic-baron-minion-protection-baron-melee-caster-reduction-vs-champions-20261209",
+        "accel-7.3d-mechanic-baron-minion-protection-baron-cannon-siege-reduction-vs-champions-20261209",
+        "accel-7.3d-mechanic-baron-minion-protection-baron-melee-reduction-vs-minions-20261209",
+        "accel-7.3d-mechanic-baron-minion-protection-baron-other-reduction-vs-minions-excluding-super-20261209",
+        "accel-7.3d-mechanic-baron-minion-protection-baron-reduction-vs-turrets-excluding-super-20261209"
+      ],
+      "renamed_rule": {
+        "from": "accel-7.3d-mechanic-baron-minion-protection-effect-rule-20261209",
+        "to": "accel-7.3d-mechanic-baron-minion-buff-effect-rule-20261209"
+      },
+      "reason": "Reused existing mechanic:baron-minion-buff and mechanic:jungle-monster-scaling identities. Removed duplicate same-scope typed facts and monster scaling rule, retained only a missing conditional rule linked to existing Baron facts."
+    }
   }
 }

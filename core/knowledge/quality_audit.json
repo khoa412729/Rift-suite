@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "as_of": "2026-12-09",
-  "records": 585,
+  "records": 579,
   "by_source": {
-    "riot_global": 491,
+    "riot_global": 485,
     "wrstats": 70,
     "wrpocket": 19,
     "wildriftcore_external": 1,
@@ -12,14 +12,14 @@
   },
   "by_mode": {
     "unspecified": 115,
-    "standard_balance": 435,
+    "standard_balance": 429,
     "aaa_aram": 25,
     "aram": 1,
     "ranked": 8,
     "legendary_ranked": 1
   },
   "by_region": {
-    "global": 481,
+    "global": 475,
     "unspecified": 99,
     "CN": 5
   },
@@ -29,7 +29,7 @@
     "item": 48,
     "rune": 12,
     "spell": 9,
-    "mechanic": 13,
+    "mechanic": 11,
     "objective": 4,
     "map": 5,
     "economy": 1,

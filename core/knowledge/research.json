@@ -10233,16 +10233,16 @@
       "limitations": "Selected original factual summary or typed parameter of published patch announcement; not a full rule specification, no automatic patch carry-forward, no client verification or canonical admission. Rank arrays and decimal ratios retain original component scope."
     },
     {
-      "id": "accel-7.3d-mechanic-baron-minion-protection-effect-rule-20261209",
-      "entity_id": "mechanic:baron-minion-protection",
+      "id": "accel-7.3d-mechanic-baron-minion-buff-effect-rule-20261209",
+      "entity_id": "mechanic:baron-minion-buff",
       "domain": "mechanic",
       "field": "effect.rule",
       "value": {
-        "trigger": "Hand of Baron empowers minion",
+        "trigger": "Hand of Baron empowers a minion",
         "conditions": [
-          "Super minions excluded where specified."
+          "Protection varies by minion class and incoming damage source; super minion exclusions are explicit in the existing typed records."
         ],
-        "effect": "Damage reduction: vs champions melee/caster 55–75%, cannon/siege 35%; vs minions melee 90%, others except super 25%; vs turrets except super 30%."
+        "effect": "Apply the damage reduction applicable to the minion and damage source."
       },
       "unit": "rule",
       "patch": "7.3d",
@@ -10267,30 +10267,6 @@
           "Requires eligible turret and no active no-minion damage reduction."
         ],
         "effect": "Detonate accumulated crystals as true damage; initial 50s cooldown, 30s minimum stage, then 160s growth."
-      },
-      "unit": "rule",
-      "patch": "7.3",
-      "region": "global",
-      "mode": "standard_balance",
-      "evidence_kind": "publisher_announcement",
-      "verification_status": "documented",
-      "source_id": "riot_global",
-      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
-      "retrieved_at": "2026-12-09",
-      "upstream_identity": "riot",
-      "limitations": "Selected original factual summary or typed parameter of published patch announcement; not a full rule specification, no automatic patch carry-forward, no client verification or canonical admission. Rank arrays and decimal ratios retain original component scope."
-    },
-    {
-      "id": "accel-7.3-mechanic-jungle-monster-level-effect-rule-20261209",
-      "entity_id": "mechanic:jungle-monster-level",
-      "domain": "mechanic",
-      "field": "effect.rule",
-      "value": {
-        "trigger": "Jungle monster level determined",
-        "conditions": [
-          "Publisher system description; rounding unspecified."
-        ],
-        "effect": "Uses average level of both teams instead of elapsed time."
       },
       "unit": "rule",
       "patch": "7.3",
@@ -10548,99 +10524,6 @@
       "verification_status": "documented",
       "source_id": "riot_global",
       "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
-      "retrieved_at": "2026-12-09",
-      "upstream_identity": "riot",
-      "limitations": "Selected original factual summary or typed parameter of published patch announcement; not a full rule specification, no automatic patch carry-forward, no client verification or canonical admission. Rank arrays and decimal ratios retain original component scope."
-    },
-    {
-      "id": "accel-7.3d-mechanic-baron-minion-protection-baron-melee-caster-reduction-vs-champions-20261209",
-      "entity_id": "mechanic:baron-minion-protection",
-      "domain": "mechanic",
-      "field": "baron.melee_caster_reduction_vs_champions",
-      "value": [
-        0.55,
-        0.75
-      ],
-      "unit": "ratio",
-      "patch": "7.3d",
-      "region": "global",
-      "mode": "standard_balance",
-      "evidence_kind": "publisher_announcement",
-      "verification_status": "documented",
-      "source_id": "riot_global",
-      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
-      "retrieved_at": "2026-12-09",
-      "upstream_identity": "riot",
-      "limitations": "Selected original factual summary or typed parameter of published patch announcement; not a full rule specification, no automatic patch carry-forward, no client verification or canonical admission. Rank arrays and decimal ratios retain original component scope."
-    },
-    {
-      "id": "accel-7.3d-mechanic-baron-minion-protection-baron-cannon-siege-reduction-vs-champions-20261209",
-      "entity_id": "mechanic:baron-minion-protection",
-      "domain": "mechanic",
-      "field": "baron.cannon_siege_reduction_vs_champions",
-      "value": 0.35,
-      "unit": "ratio",
-      "patch": "7.3d",
-      "region": "global",
-      "mode": "standard_balance",
-      "evidence_kind": "publisher_announcement",
-      "verification_status": "documented",
-      "source_id": "riot_global",
-      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
-      "retrieved_at": "2026-12-09",
-      "upstream_identity": "riot",
-      "limitations": "Selected original factual summary or typed parameter of published patch announcement; not a full rule specification, no automatic patch carry-forward, no client verification or canonical admission. Rank arrays and decimal ratios retain original component scope."
-    },
-    {
-      "id": "accel-7.3d-mechanic-baron-minion-protection-baron-melee-reduction-vs-minions-20261209",
-      "entity_id": "mechanic:baron-minion-protection",
-      "domain": "mechanic",
-      "field": "baron.melee_reduction_vs_minions",
-      "value": 0.9,
-      "unit": "ratio",
-      "patch": "7.3d",
-      "region": "global",
-      "mode": "standard_balance",
-      "evidence_kind": "publisher_announcement",
-      "verification_status": "documented",
-      "source_id": "riot_global",
-      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
-      "retrieved_at": "2026-12-09",
-      "upstream_identity": "riot",
-      "limitations": "Selected original factual summary or typed parameter of published patch announcement; not a full rule specification, no automatic patch carry-forward, no client verification or canonical admission. Rank arrays and decimal ratios retain original component scope."
-    },
-    {
-      "id": "accel-7.3d-mechanic-baron-minion-protection-baron-other-reduction-vs-minions-excluding-super-20261209",
-      "entity_id": "mechanic:baron-minion-protection",
-      "domain": "mechanic",
-      "field": "baron.other_reduction_vs_minions_excluding_super",
-      "value": 0.25,
-      "unit": "ratio",
-      "patch": "7.3d",
-      "region": "global",
-      "mode": "standard_balance",
-      "evidence_kind": "publisher_announcement",
-      "verification_status": "documented",
-      "source_id": "riot_global",
-      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
-      "retrieved_at": "2026-12-09",
-      "upstream_identity": "riot",
-      "limitations": "Selected original factual summary or typed parameter of published patch announcement; not a full rule specification, no automatic patch carry-forward, no client verification or canonical admission. Rank arrays and decimal ratios retain original component scope."
-    },
-    {
-      "id": "accel-7.3d-mechanic-baron-minion-protection-baron-reduction-vs-turrets-excluding-super-20261209",
-      "entity_id": "mechanic:baron-minion-protection",
-      "domain": "mechanic",
-      "field": "baron.reduction_vs_turrets_excluding_super",
-      "value": 0.3,
-      "unit": "ratio",
-      "patch": "7.3d",
-      "region": "global",
-      "mode": "standard_balance",
-      "evidence_kind": "publisher_announcement",
-      "verification_status": "documented",
-      "source_id": "riot_global",
-      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
       "retrieved_at": "2026-12-09",
       "upstream_identity": "riot",
       "limitations": "Selected original factual summary or typed parameter of published patch announcement; not a full rule specification, no automatic patch carry-forward, no client verification or canonical admission. Rank arrays and decimal ratios retain original component scope."

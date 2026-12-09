@@ -43,3 +43,16 @@ class InheritedLookupTests(unittest.TestCase):
     def test_collision_rejected(self):
         with self.assertRaises(ValueError):
             inherited_index({"champions":[]},{"items":{"A B":{},"A-B":{}},"runes":{}})
+
+    def test_component_values_do_not_collapse(self):
+        normal=self.query("ability:aatrox-q","scaling.components.0.base")
+        sweetspot=self.query("ability:aatrox-q","scaling.components.1.base")
+        self.assertEqual(normal["numeric_value"],[15,45,75,105])
+        self.assertEqual(sweetspot["numeric_value"],[24,72,120,168])
+        self.assertEqual(normal["component_patch"],"legacy")
+        self.assertIsNone(normal["canonical_value"])
+        self.assertEqual(self.query("ability:aatrox-q","scaling.components.0.terms.ad")["numeric_value"],[.75,.8,.85,.9])
+        self.assertEqual(self.query("ability:aatrox-q","scaling.components.1.condition")["numeric_value"],None)
+        self.assertEqual(self.query("ability:aatrox-q","scaling.components.99.base")["state"],"unknown_field")
+        self.assertEqual(self.query("item:amaranth-s-twinguard","stats.hp")["numeric_value"],300)
+        self.assertEqual(self.query("item:amaranth-s-twinguard","stats.hp")["locator"][-2:],["stats","hp"])

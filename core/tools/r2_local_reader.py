@@ -108,10 +108,35 @@ def inherited_query(k,p,manifest,entity,field):
         i,path,obj=1,["stats",name],p["stats"][name]
         field=field.split(".",1)[1]
     elif entity.startswith("ability:"):
-        if field not in ("cooldown","cost","range","cc","duration","scaling","execution","status"):
+        if field.startswith("scaling.components."):
+            parts=field.split(".")
+            if len(parts) not in (4,5) or not parts[2].isdigit():
+                return dict(result,state="unknown_field")
+            components=obj.get("scaling",{}).get("components",[])
+            n=int(parts[2])
+            if n>=len(components):
+                return dict(result,state="unknown_field")
+            component=components[n]
+            result.update(component_patch=component.get("patch"),component_status=component.get("status"),
+                          component_kind=component.get("kind"))
+            path=path+["scaling","components",n]
+            obj=component
+            if len(parts)==4 and parts[3] in ("base","condition","status","kind","patch"):
+                field=parts[3]
+            elif len(parts)==5 and parts[3]=="terms":
+                path=path+["terms"]
+                obj=component.get("terms",{})
+                field=parts[4]
+            else:
+                return dict(result,state="unknown_field")
+        elif field not in ("cooldown","cost","range","cc","duration","scaling","execution","status"):
             return dict(result,state="unknown_field")
     elif entity.startswith("item:"):
-        if field not in ("gold","stats","effect","recipe","category","status"):
+        if field.startswith("stats.") and field.count(".")==1:
+            path=path+["stats"]
+            obj=obj.get("stats",{})
+            field=field.split(".",1)[1]
+        elif field not in ("gold","stats","effect","recipe","category","status"):
             return dict(result,state="unknown_field")
     elif entity.startswith("rune:"):
         if field!="reference":
