@@ -4501,12 +4501,12 @@
           "groups": [
             {
               "scope": [
-                "7.3f",
+                "7.3",
                 "global",
                 "standard_balance"
               ],
               "claim_ids": [
-                "7.3f-lucian-p-second"
+                "targeted-7.3-ability-lucian-p-damage-second-hit-ad-ratio-by-tier-20261209"
               ],
               "fields": [
                 "damage.second_hit_ad_ratio_by_tier"
@@ -4514,12 +4514,12 @@
             },
             {
               "scope": [
-                "7.3",
+                "7.3f",
                 "global",
                 "standard_balance"
               ],
               "claim_ids": [
-                "targeted-7.3-ability-lucian-p-damage-second-hit-ad-ratio-by-tier-20261209"
+                "7.3f-lucian-p-second"
               ],
               "fields": [
                 "damage.second_hit_ad_ratio_by_tier"
@@ -4532,19 +4532,6 @@
           "groups": [
             {
               "scope": [
-                "7.3f",
-                "global",
-                "standard_balance"
-              ],
-              "claim_ids": [
-                "7.3f-lucian-q-bonus-ad"
-              ],
-              "fields": [
-                "damage.bonus_ad_ratio"
-              ]
-            },
-            {
-              "scope": [
                 "7.3",
                 "global",
                 "standard_balance"
@@ -4555,6 +4542,19 @@
               ],
               "fields": [
                 "damage.base_by_rank",
+                "damage.bonus_ad_ratio"
+              ]
+            },
+            {
+              "scope": [
+                "7.3f",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "7.3f-lucian-q-bonus-ad"
+              ],
+              "fields": [
                 "damage.bonus_ad_ratio"
               ]
             }
@@ -4741,12 +4741,12 @@
           "groups": [
             {
               "scope": [
-                "7.3b",
+                "7.3",
                 "global",
                 "standard_balance"
               ],
               "claim_ids": [
-                "7.3b-senna-q-base"
+                "core-c4-73-senna-q-damage-base-by-rank-20261209"
               ],
               "fields": [
                 "damage.base_by_rank"
@@ -4754,12 +4754,12 @@
             },
             {
               "scope": [
-                "7.3",
+                "7.3b",
                 "global",
                 "standard_balance"
               ],
               "claim_ids": [
-                "core-c4-73-senna-q-damage-base-by-rank-20261209"
+                "7.3b-senna-q-base"
               ],
               "fields": [
                 "damage.base_by_rank"
@@ -4800,21 +4800,6 @@
           "groups": [
             {
               "scope": [
-                "7.3a",
-                "global",
-                "standard_balance"
-              ],
-              "claim_ids": [
-                "accel-7.3a-ability-tristana-e-damage-active-base-by-rank-20261209",
-                "accel-7.3a-ability-tristana-e-damage-bonus-ad-ratio-20261209"
-              ],
-              "fields": [
-                "damage.active_base_by_rank",
-                "damage.bonus_ad_ratio"
-              ]
-            },
-            {
-              "scope": [
                 "7.3",
                 "global",
                 "standard_balance"
@@ -4828,6 +4813,21 @@
                 "cooldown.by_rank",
                 "damage.active_base_by_rank",
                 "damage.passive_base_by_rank"
+              ]
+            },
+            {
+              "scope": [
+                "7.3a",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "accel-7.3a-ability-tristana-e-damage-active-base-by-rank-20261209",
+                "accel-7.3a-ability-tristana-e-damage-bonus-ad-ratio-20261209"
+              ],
+              "fields": [
+                "damage.active_base_by_rank",
+                "damage.bonus_ad_ratio"
               ]
             }
           ]
@@ -4859,19 +4859,6 @@
           "groups": [
             {
               "scope": [
-                "7.3a",
-                "global",
-                "standard_balance"
-              ],
-              "claim_ids": [
-                "7.3a-tristana-w-cd"
-              ],
-              "fields": [
-                "cooldown.by_rank"
-              ]
-            },
-            {
-              "scope": [
                 "7.3",
                 "global",
                 "standard_balance"
@@ -4887,6 +4874,19 @@
                 "damage.ap_ratio",
                 "damage.base_by_rank",
                 "damage.bonus_ad_ratio"
+              ]
+            },
+            {
+              "scope": [
+                "7.3a",
+                "global",
+                "standard_balance"
+              ],
+              "claim_ids": [
+                "7.3a-tristana-w-cd"
+              ],
+              "fields": [
+                "cooldown.by_rank"
               ]
             }
           ]
@@ -5004,6 +5004,14 @@
       "Community/Strategist claim pointers are in-place discovery only; no source text or evidence status copied.",
       "Do not use mixed-scope parameters as complete formulas; no consumer scoring, runtime, pins or release changes.",
       "Tryndamere contradiction candidate requires consumer review; no claim later patches could not restore effect."
-    ]
+    ],
+    "ci_repair": {
+      "failed_commit": "9d7e551c7bacb59e987364d98cd37d2973fa0e99",
+      "run": 48230666861,
+      "job": 148053374547,
+      "failure": "scope-group ordering mismatch: delimited JS key order differs from Python tuple ordering",
+      "repair": "Sort scope components lexicographically as tuple; no source values, validation, or gate changes",
+      "affected_rows": 5
+    }
   }
 }

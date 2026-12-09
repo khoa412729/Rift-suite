@@ -30,6 +30,8 @@ Targeted continuation technical acceptance: tested e01c8e8; Core QA 145/145 PASS
 
 Accelerated mechanism-family candidate: 635→740 records, 105 selected official patch facts, 0 exact scopes skipped. Historical rules for Jax E, Morgana E and Tryndamere R reduce missing-any-rule queue 10→7, not exact target semantics. Item/rune gaps 36→25 / 19→19; formula identities with some scoped reference 19→30/66; complete formula queue unchanged. Read-in-place Strategy source pointers and a specific Tryndamere rank attack-speed discrepancy candidate retained; no consumer edits. Native QA pending.
 
+Mechanism family CI repair: run 48230666861 failed one projection assertion on ordering of patch scope tuples; 5 receipt rows reordered using component-wise lexical order, no facts or validator changes. Re-run pending.
+
 ---
 
 ## Lịch sử trạng thái (giữ nguyên)
