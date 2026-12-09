@@ -1070,6 +1070,86 @@
       "selection.row": [
         "integer",
         "row"
+      ],
+      "shield.base": [
+        "nonnegative",
+        "health"
+      ],
+      "effect.stack_decay_interval": [
+        "nonnegative",
+        "seconds"
+      ],
+      "damage.vulnerable_target_true_damage_range": [
+        "range_pair",
+        "damage"
+      ],
+      "cooldown.after_vulnerability_ends": [
+        "nonnegative",
+        "seconds"
+      ],
+      "stats.melee_movement_speed_ratio_range": [
+        "range_pair",
+        "ratio"
+      ],
+      "effect.basic_cooldown_remaining_refund": [
+        "probability",
+        "ratio"
+      ],
+      "stats.attack_range_melee": [
+        "nonnegative",
+        "distance"
+      ],
+      "stats.attack_range_ranged": [
+        "nonnegative",
+        "distance"
+      ],
+      "effect.attack_speed_per_stack_melee_range": [
+        "range_pair",
+        "ratio"
+      ],
+      "effect.attack_speed_per_stack_ranged_range": [
+        "range_pair",
+        "ratio"
+      ],
+      "effect.slow_base_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.heal_shield_amp": [
+        "probability",
+        "ratio"
+      ],
+      "effect.low_health_heal_shield_extra_amp": [
+        "probability",
+        "ratio"
+      ],
+      "effect.max_health_bonus_threshold_stacks": [
+        "integer",
+        "stacks"
+      ],
+      "effect.max_health_bonus_ratio": [
+        "probability",
+        "ratio"
+      ],
+      "effect.mark_followup_hits": [
+        "integer",
+        "hits"
+      ],
+      "effect.low_health_max_amp_threshold": [
+        "probability",
+        "ratio"
+      ],
+      "effect.damage_amp_range": [
+        "range_pair",
+        "ratio"
+      ],
+      "effect.armor_penetration_flat": [
+        "nonnegative",
+        "penetration"
+      ],
+      "effect.magic_penetration_flat": [
+        "nonnegative",
+        "penetration"
       ]
     },
     "spell": {

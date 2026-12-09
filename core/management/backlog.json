@@ -444,9 +444,13 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "rune_manaflow_owner_ui_receipt: owner tooltip confirms trigger, permanent +30 max mana, +300 cap. Combined publisher/owner UI effect and numeric reference 52/52; publisher-only 51/52, exact scope unverified. Baseline all four CI PASS; candidate CI pending."
+        },
+        {
+          "file": "knowledge/consumer_demand.json",
+          "check": "Rune depth ledger candidate 2227→2274; 47 original scoped facts, 8 staged receipts integrated; native CI pending."
         }
       ],
-      "next_action": "C3: validate and insert staged historical rune facts with native refresh/QA; retain unresolved exact-scope mechanics; then expand equipment, spells, combat and quantitative demands."
+      "next_action": "C3: retain unresolved exact-scope rune mechanisms; continue equipment, summoner spells, combat and quantitative consumer demands."
     },
     {
       "id": "RC-009",
@@ -802,12 +806,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "Nimbus Cloak owner screenshot intake and rune scope reconciliation",
+    "active_batch": "C3 rune depth ledger integration",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Retain existing Nimbus Cloak placement; confirm screenshot patch/region/mode when available, resolve exact per-spell magnitude, Manaflow Band and other rune proc questions.",
+    "next": "Continue equipment/spell/combat gaps and precise rune exceptions; no client dependency for internal research.",
     "tested_commit": "7da734cff3b41b77f08b2546ed09cd3ac2e77134",
     "core_ci": 48255707635
   }

@@ -112,3 +112,6 @@ Rune question reference follow-up (2026-12-09): baseline eb7cea8 all four CI PAS
 
 
 Manaflow Band owner UI receipt (2026-12-09): Vietnamese tooltip confirms ability or empowered attack hitting an enemy champion permanently adds 30 maximum mana, cap 300. Combined publisher-or-owner-UI effect/numeric reference coverage 52/52 (publisher alone unchanged 51/52). Ten eligible full-value activations is arithmetic, not gameplay. Sorcery selected, actual row obscured; existing consumer row 1 retained. Scope patch/region/mode, cooldown and resource-less eligibility remain unknown; zero exact Ranked admissions; 2227 ledger records unchanged. Baseline 64a8811 all four CI PASS; new receipt candidate native CI pending. No raw image copied, pins/scoring/runtime/gates unchanged.
+
+
+Rune-depth ledger integration (2026-12-09): 2227→2274 records (+47), 8/8 staged historical receipts inserted; 13 duplicate scopes skipped, 4 same-scope alternatives withheld. 20 typed fields registered. All three derived reports recomputed against baseline; consumer live projections unaffected (rune-only existing identities). Native refresh/QA unavailable locally (Git DNS failure), candidate CI required. Manaflow owner evidence remains reference-only, no new exact Ranked admissions. No scoring, pins, runtime, rights or release change.

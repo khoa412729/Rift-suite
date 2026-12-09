@@ -29263,5 +29263,310 @@
       "Do not infer current mana restoration, cooldown, actual number of hits, resource eligibility or exact Ranked mechanics.",
       "Minimal facts and fingerprint only; no raw media redistribution, no ledger promotion or scoring/runtime/release change."
     ]
+  },
+  "rune_depth_ledger_integration": {
+    "baseline": "fc18d8c597f135a8d0039611a21c85faa80120ef",
+    "status": "candidate_native_ci_pending",
+    "ledger_before": 2227,
+    "ledger_after": 2274,
+    "added_claim_ids": [
+      "rune-depth-receipt-nimbus-duration",
+      "rune-depth-receipt-nimbus-speed",
+      "rune-depth-receipt-demolish-health",
+      "rune-depth-receipt-orb-base",
+      "rune-depth-receipt-conqueror-decay",
+      "rune-depth-receipt-lethal-decay",
+      "rune-depth-receipt-empowerment-vulnerable-damage",
+      "rune-depth-receipt-empowerment-vulnerable-cooldown",
+      "runes6-3.3b-demolish-damage-base-20261209",
+      "runes6-3.3b-nullifying-orb-shield-bonus-ad-ratio-20261209",
+      "runes6-3.3b-nullifying-orb-shield-ap-ratio-20261209",
+      "runes6-6.3a-dark-harvest-damage-base-20261209",
+      "runes6-6.3a-dark-harvest-damage-per-soul-20261209",
+      "runes6-7.2-lethal-tempo-effect-attack-speed-per-stack-melee-range-20261209",
+      "runes6-7.2-lethal-tempo-effect-attack-speed-per-stack-ranged-range-20261209",
+      "runes6-7.2-lethal-tempo-stats-attack-range-melee-20261209",
+      "runes6-7.2-lethal-tempo-stats-attack-range-ranged-20261209",
+      "runes6-7.1-ice-overlord-effect-slow-base-ratio-20261209",
+      "runes6-7.2-ice-overlord-effect-slow-base-ratio-20261209",
+      "runes6-6.3a-chain-assault-effect-mark-followup-hits-20261209",
+      "runes6-6.3a-unshakeable-stats-armor-mr-bonus-base-ratio-20261209",
+      "runes6-6.3a-unshakeable-stats-armor-mr-bonus-per-enemy-ratio-20261209",
+      "runes6-6.3a-unshakeable-stats-slow-resistance-20261209",
+      "runes6-3.5-phase-rush-stats-melee-movement-speed-ratio-range-20261209",
+      "runes6-3.5-phase-rush-stats-ranged-movement-speed-ratio-range-20261209",
+      "runes6-3.5-phase-rush-stats-ability-haste-20261209",
+      "runes6-3.5-phase-rush-effect-basic-cooldown-remaining-refund-20261209",
+      "runes6-3.5-electrocute-cooldown-range-20261209",
+      "runes6-3.5-sudden-impact-effect-duration-20261209",
+      "runes6-3.5-sudden-impact-effect-armor-penetration-flat-20261209",
+      "runes6-3.5-sudden-impact-effect-magic-penetration-flat-20261209",
+      "runes6-4.3-revitalize-effect-heal-shield-amp-20261209",
+      "runes6-4.3-revitalize-effect-low-health-heal-shield-extra-amp-20261209",
+      "runes6-4.3-overgrowth-trigger-minions-per-growth-20261209",
+      "runes6-4.3-overgrowth-trigger-monsters-per-growth-20261209",
+      "runes6-4.3-overgrowth-effect-max-health-bonus-threshold-stacks-20261209",
+      "runes6-4.3-overgrowth-effect-max-health-bonus-ratio-20261209",
+      "runes6-4.3-last-stand-effect-low-health-max-amp-threshold-20261209",
+      "runes6-4.3-last-stand-effect-damage-amp-range-20261209",
+      "runes6-4.3-coup-de-grace-effect-damage-amp-20261209",
+      "runes6-4.3-empowered-attack-cooldown-20261209",
+      "runes6-4.3-empowered-attack-damage-base-range-20261209",
+      "runes6-7.1-brutal-damage-base-20261209",
+      "runes6-7.1-brutal-damage-bonus-ad-ratio-20261209",
+      "runes6-5.0-conqueror-effect-rule-20261209",
+      "runes6-5.0-lethal-tempo-effect-rule-20261209",
+      "runes6-5.1a-empowerment-effect-rule-20261209"
+    ],
+    "added_entities": [
+      "rune:brutal",
+      "rune:chain-assault",
+      "rune:conqueror",
+      "rune:coup-de-grace",
+      "rune:dark-harvest",
+      "rune:demolish",
+      "rune:electrocute",
+      "rune:empowered-attack",
+      "rune:empowerment",
+      "rune:ice-overlord",
+      "rune:last-stand",
+      "rune:lethal-tempo",
+      "rune:nimbus-cloak",
+      "rune:nullifying-orb",
+      "rune:overgrowth",
+      "rune:phase-rush",
+      "rune:revitalize",
+      "rune:sudden-impact",
+      "rune:unshakeable"
+    ],
+    "registered_fields": [
+      "shield.base",
+      "effect.stack_decay_interval",
+      "damage.vulnerable_target_true_damage_range",
+      "cooldown.after_vulnerability_ends",
+      "stats.melee_movement_speed_ratio_range",
+      "effect.basic_cooldown_remaining_refund",
+      "stats.attack_range_melee",
+      "stats.attack_range_ranged",
+      "effect.attack_speed_per_stack_melee_range",
+      "effect.attack_speed_per_stack_ranged_range",
+      "effect.slow_base_ratio",
+      "effect.heal_shield_amp",
+      "effect.low_health_heal_shield_extra_amp",
+      "effect.max_health_bonus_threshold_stacks",
+      "effect.max_health_bonus_ratio",
+      "effect.mark_followup_hits",
+      "effect.low_health_max_amp_threshold",
+      "effect.damage_amp_range",
+      "effect.armor_penetration_flat",
+      "effect.magic_penetration_flat"
+    ],
+    "duplicate_scopes_skipped": [
+      {
+        "candidate": "runes6-7.2-arcane-comet-damage-base-range-20261209",
+        "existing": [
+          "family-7.2-rune-arcane-comet-damage-base-range-20261209"
+        ],
+        "value": [
+          15,
+          100
+        ],
+        "reason": "same scope and value"
+      },
+      {
+        "candidate": "runes6-7.2-arcane-comet-damage-bonus-ad-ratio-20261209",
+        "existing": [
+          "family-7.2-rune-arcane-comet-damage-bonus-ad-ratio-20261209"
+        ],
+        "value": 0.1,
+        "reason": "same scope and value"
+      },
+      {
+        "candidate": "runes6-7.2-arcane-comet-damage-ap-ratio-20261209",
+        "existing": [
+          "family-7.2-rune-arcane-comet-damage-ap-ratio-20261209"
+        ],
+        "value": 0.05,
+        "reason": "same scope and value"
+      },
+      {
+        "candidate": "runes6-7.2-dark-harvest-damage-bonus-ad-ratio-20261209",
+        "existing": [
+          "family-7.2-rune-dark-harvest-damage-bonus-ad-ratio-20261209"
+        ],
+        "value": 0.1,
+        "reason": "same scope and value"
+      },
+      {
+        "candidate": "runes6-7.2-dark-harvest-damage-ap-ratio-20261209",
+        "existing": [
+          "family-7.2-rune-dark-harvest-damage-ap-ratio-20261209"
+        ],
+        "value": 0.05,
+        "reason": "same scope and value"
+      },
+      {
+        "candidate": "runes6-7.2-grasp-of-the-undying-damage-max-health-ratio-20261209",
+        "existing": [
+          "family-7.2-rune-grasp-of-the-undying-damage-max-health-ratio-20261209"
+        ],
+        "value": 0.033,
+        "reason": "same scope and value"
+      },
+      {
+        "candidate": "runes6-7.2-hextech-flashtraption-cooldown-20261209",
+        "existing": [
+          "runes1-7.2-hextech-flashtraption-cooldown-20261209"
+        ],
+        "value": 18,
+        "reason": "same scope and value"
+      },
+      {
+        "candidate": "runes6-7.2-bone-plating-cooldown-20261209",
+        "existing": [
+          "family-7.2-rune-bone-plating-cooldown-20261209"
+        ],
+        "value": 40,
+        "reason": "same scope and value"
+      },
+      {
+        "candidate": "runes6-7.2-courage-of-the-colossus-cooldown-20261209",
+        "existing": [
+          "runes1-7.2-courage-of-the-colossus-cooldown-20261209"
+        ],
+        "value": 18,
+        "reason": "same scope and value"
+      },
+      {
+        "candidate": "runes6-7.2-perseverance-stats-armor-mr-bonus-range-20261209",
+        "existing": [
+          "runes4-7.2-perseverance-stats-armor-mr-bonus-range-20261209"
+        ],
+        "value": [
+          10,
+          15
+        ],
+        "reason": "same scope and value"
+      },
+      {
+        "candidate": "runes6-3.5-phase-rush-cooldown-20261209",
+        "existing": [
+          "runes1-3.5-phase-rush-cooldown-20261209"
+        ],
+        "value": 12,
+        "reason": "same scope and value"
+      },
+      {
+        "candidate": "runes6-3.5-brutal-damage-base-range-20261209",
+        "existing": [
+          "runes2-3.5-rune-brutal-damage-base_range-20261209"
+        ],
+        "value": [
+          12,
+          19
+        ],
+        "reason": "same scope and value"
+      },
+      {
+        "candidate": "runes6-4.3-coup-de-grace-trigger-health-threshold-20261209",
+        "existing": [
+          "breadth-4.3-rune-coup-de-grace-trigger-health-threshold-20261209"
+        ],
+        "value": 0.4,
+        "reason": "same scope and value"
+      }
+    ],
+    "withheld_same_scope": [
+      {
+        "candidate": "runes6-4.3-overgrowth-effect-rule-20261209",
+        "existing": [
+          "runes1-4.3-overgrowth-effect-rule-20261209"
+        ],
+        "value": {
+          "trigger": "Nearby qualifying unit deaths",
+          "conditions": [
+            "Two minions or one monster per growth"
+          ],
+          "effect": "Gain 2 maximum health permanently without stated maximum; gain 3.5% maximum health at 30 stacks."
+        },
+        "reason": "same scope already has different or partial rule; withheld pending review"
+      },
+      {
+        "candidate": "runes6-6.3a-chain-assault-effect-rule-20261209",
+        "existing": [
+          "runes1-6.3a-chain-assault-effect-rule-20261209"
+        ],
+        "value": {
+          "trigger": "Active ability hits enemy champion",
+          "conditions": [
+            "Mark is applied to that target"
+          ],
+          "effect": "Next two attacks or active abilities against marked target deal bonus adaptive damage; 15s cooldown."
+        },
+        "reason": "same scope already has different or partial rule; withheld pending review"
+      },
+      {
+        "candidate": "runes6-7.2-ice-overlord-effect-rule-20261209",
+        "existing": [
+          "runes1-7.2-ice-overlord-effect-rule-20261209"
+        ],
+        "value": {
+          "trigger": "Ice-zone movement speed adjustment",
+          "conditions": [
+            "Publisher writes 1% bonus Health + 15%; exact scaling normalization and cap unspecified"
+          ],
+          "effect": "Retain the published slow expression as ambiguous; do not execute as a normalized formula."
+        },
+        "reason": "same scope already has different or partial rule; withheld pending review"
+      },
+      {
+        "candidate": "runes6-7.1-first-strike-effect-rule-20261209",
+        "existing": [
+          "runes2-7.1-rune-first-strike-effect-rule-20261209"
+        ],
+        "value": {
+          "trigger": "Bullet visual effect",
+          "conditions": [
+            "Patch describes VFX logic, not complete damage ordering"
+          ],
+          "effect": "Visual trigger is moved after bullet impact."
+        },
+        "reason": "same scope already has different or partial rule; withheld pending review"
+      }
+    ],
+    "staged_receipt_ids_integrated": [
+      "rune-depth-receipt-nimbus-duration",
+      "rune-depth-receipt-nimbus-speed",
+      "rune-depth-receipt-demolish-health",
+      "rune-depth-receipt-orb-base",
+      "rune-depth-receipt-conqueror-decay",
+      "rune-depth-receipt-lethal-decay",
+      "rune-depth-receipt-empowerment-vulnerable-damage",
+      "rune-depth-receipt-empowerment-vulnerable-cooldown"
+    ],
+    "source_pages": [
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-3b/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1a/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3a/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-5/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-3/"
+    ],
+    "source_scope_notes": [
+      "No carry-forward of 5.0 decay to Ranked 7.3g. 5.1a Empowerment heading versus paragraph wording conflict retained.",
+      "Ice Overlord bonus-health slow coefficient source typography is ambiguous; no normalized numeric coefficient inserted.",
+      "Owner Manaflow tooltip remains interface reference; no promotion to client gameplay ledger."
+    ],
+    "validation": {
+      "baseline_summary_quality_and_field_presence_reproduced": true,
+      "added_field_types_and_units_checked": true,
+      "unique_ids": true,
+      "source_hosts_checked": true,
+      "local_native_refresh_run": false,
+      "reason": "Container Git cannot resolve github.com; connector-only. Recomputed same three derived reports from existing algorithms; native CI still required."
+    },
+    "no_admission": true
   }
 }
