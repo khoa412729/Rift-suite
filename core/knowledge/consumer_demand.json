@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "WIDE4_CORE_YI_PASS_OTHER_CONSUMER_QA_PENDING",
+  "status": "TARGET5_REFERENCE_LINKAGE_QA_PENDING",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -14383,7 +14383,2580 @@
       "limitations": [
         "No new missing parameter gap closed; 56 remain. 50 Strategist rule references missing; partial rules are not semantic completion. Six shared defense/cleanse cases unresolved.",
         "Laboratory prior candidate run cancelled, no claim of success. No protected inputs, canonical admission, runtime, scoring or release changes."
+      ],
+      "final_consumer_ci": [
+        {
+          "name": "Suite core QA",
+          "run_id": 48241915281,
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite strategy QA",
+          "run_id": 48241915587,
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "run_id": 48241915096,
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "run_id": 48241915181,
+          "conclusion": "cancelled"
+        }
       ]
     }
+  },
+  "targeted_gap_resolution": {
+    "baseline": "695002e20ae691cdb182e421517a922740180380",
+    "source_pins": {
+      "strategy_claims": {
+        "path": "strategy/v1c/research/claims.json",
+        "blob": "073c9864ea3b1e2b36cabdf42dd239095210d19e"
+      },
+      "mechanism_index": {
+        "path": "strategy/v1c/research/interaction_rules.json",
+        "blob": "c592d62498d680c81cac42e50287518ce1b9f793"
+      },
+      "r2_roster": {
+        "path": "laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json",
+        "blob": "d598bc6e42be09d8cea9180dc71e65e4395b72d9"
+      },
+      "lab_declarations": {
+        "path": "laboratory/dev/engine_part3.js",
+        "blob": "717adbf9a5a6ac23567457e3d8cf860e60445c17",
+        "coverage_path": "laboratory/quality/coverage.json",
+        "coverage_blob": "11880373b6d4b16910618aaac5ea969d84c3f7bf",
+        "read_in_place": true
+      }
+    },
+    "mechanism_links": [
+      {
+        "entity_id": "ability:ahri-r",
+        "roles": [
+          "dash",
+          "reset"
+        ],
+        "links": [
+          {
+            "role": "dash",
+            "claim_id": "review-73g-ahri-field-mobility",
+            "ability_name": "Spirit Rush",
+            "identity": "exact_name"
+          },
+          {
+            "role": "reset",
+            "claim_id": "review-73g-ahri-field-mobility",
+            "ability_name": "Spirit Rush",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:alistar-r",
+        "roles": [
+          "cc_cleanse_self"
+        ],
+        "links": [
+          {
+            "role": "cc_cleanse_self",
+            "claim_id": "review-73g-alistar-survival",
+            "ability_name": "Unbreakable Will",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:ashe-r",
+        "roles": [
+          "eligible_cc",
+          "mundo_control",
+          "projectile",
+          "spell_cc"
+        ],
+        "links": [
+          {
+            "role": "eligible_cc",
+            "claim_id": "review-73g-ashe-delivery",
+            "ability_name": "Enchanted Crystal Arrow",
+            "identity": "exact_name"
+          },
+          {
+            "role": "mundo_control",
+            "claim_id": "review-73g-ashe-delivery",
+            "ability_name": "Enchanted Crystal Arrow",
+            "identity": "exact_name"
+          },
+          {
+            "role": "projectile",
+            "claim_id": "review-73g-ashe-delivery",
+            "ability_name": "Enchanted Crystal Arrow",
+            "identity": "exact_name"
+          },
+          {
+            "role": "spell_cc",
+            "claim_id": "review-73g-ashe-delivery",
+            "ability_name": "Enchanted Crystal Arrow",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:aurora-r",
+        "roles": [
+          "slow"
+        ],
+        "links": [
+          {
+            "role": "slow",
+            "claim_id": "review-73g-aurora-field-mobility",
+            "ability_name": "Between Worlds",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:bard-e",
+        "roles": [
+          "terrain_traverse"
+        ],
+        "links": [
+          {
+            "role": "terrain_traverse",
+            "claim_id": "review-73g-bard-field-mobility",
+            "ability_name": "Magical Journey",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:braum-r",
+        "roles": [
+          "airborne",
+          "displacement",
+          "slow"
+        ],
+        "links": [
+          {
+            "role": "airborne",
+            "claim_id": "review-73g-braum-field-crowdcontrol",
+            "ability_name": "Glacial Fissure",
+            "identity": "exact_name"
+          },
+          {
+            "role": "displacement",
+            "claim_id": "review-73g-braum-field-crowdcontrol",
+            "ability_name": "Glacial Fissure",
+            "identity": "exact_name"
+          },
+          {
+            "role": "slow",
+            "claim_id": "review-73g-braum-field-crowdcontrol",
+            "ability_name": "Glacial Fissure",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:caitlyn-w",
+        "roles": [
+          "trap",
+          "zone_setup"
+        ],
+        "links": [
+          {
+            "role": "trap",
+            "claim_id": "review-73g-caitlyn-field-macro",
+            "ability_name": "Yordle Snap Trap",
+            "identity": "exact_name"
+          },
+          {
+            "role": "zone_setup",
+            "claim_id": "review-73g-caitlyn-field-macro",
+            "ability_name": "Yordle Snap Trap",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:camille-r",
+        "roles": [
+          "entry"
+        ],
+        "links": [
+          {
+            "role": "entry",
+            "claim_id": "review-73g-camille-field-crowdcontrol",
+            "ability_name": "Hextech Ultimatum",
+            "identity": "explicit_name_alias"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:ekko-r",
+        "roles": [
+          "return_choice",
+          "target_gate"
+        ],
+        "links": [
+          {
+            "role": "return_choice",
+            "claim_id": "review-73g-ekko-field-durability",
+            "ability_name": "Chronobreak",
+            "identity": "exact_name"
+          },
+          {
+            "role": "target_gate",
+            "claim_id": "review-73g-ekko-field-durability",
+            "ability_name": "Chronobreak",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:ezreal-e",
+        "roles": [
+          "blink"
+        ],
+        "links": [
+          {
+            "role": "blink",
+            "claim_id": "review-73g-ezreal-access",
+            "ability_name": "Arcane Shift",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:fiora-p",
+        "roles": [
+          "true_damage_review"
+        ],
+        "links": [
+          {
+            "role": "true_damage_review",
+            "claim_id": "review-73g-fiora-field-damage",
+            "ability_name": "Duelist's Dance",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:fizz-e",
+        "roles": [
+          "target_gate"
+        ],
+        "links": [
+          {
+            "role": "target_gate",
+            "claim_id": "review-73g-fizz-survival",
+            "ability_name": "Playful / Trickster",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:galio-r",
+        "roles": [
+          "ally_magic_shield"
+        ],
+        "links": [
+          {
+            "role": "ally_magic_shield",
+            "claim_id": "review-73g-galio-field-durability",
+            "ability_name": "Hero's Entrance",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:gwen-w",
+        "roles": [
+          "target_gate"
+        ],
+        "links": [
+          {
+            "role": "target_gate",
+            "claim_id": "review-73g-gwen-survival",
+            "ability_name": "Hallowed Mist",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:hecarim-r",
+        "roles": [
+          "eligible_cc",
+          "entry",
+          "mundo_control",
+          "spell_cc"
+        ],
+        "links": [
+          {
+            "role": "eligible_cc",
+            "claim_id": "review-73g-hecarim-field-crowdcontrol",
+            "ability_name": "Onslaught of Shadows",
+            "identity": "exact_name"
+          },
+          {
+            "role": "entry",
+            "claim_id": "review-73g-hecarim-field-crowdcontrol",
+            "ability_name": "Onslaught of Shadows",
+            "identity": "exact_name"
+          },
+          {
+            "role": "mundo_control",
+            "claim_id": "review-73g-hecarim-field-crowdcontrol",
+            "ability_name": "Onslaught of Shadows",
+            "identity": "exact_name"
+          },
+          {
+            "role": "spell_cc",
+            "claim_id": "review-73g-hecarim-field-crowdcontrol",
+            "ability_name": "Onslaught of Shadows",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:janna-r",
+        "roles": [
+          "displacement",
+          "peel_push"
+        ],
+        "links": [
+          {
+            "role": "displacement",
+            "claim_id": "review-73g-janna-access",
+            "ability_name": "Monsoon",
+            "identity": "exact_name"
+          },
+          {
+            "role": "peel_push",
+            "claim_id": "review-73g-janna-access",
+            "ability_name": "Monsoon",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kalista-r",
+        "roles": [
+          "airborne",
+          "displacement"
+        ],
+        "links": [
+          {
+            "role": "airborne",
+            "claim_id": "review-73g-kalista-field-synergy",
+            "ability_name": "Fate's Call",
+            "identity": "exact_name"
+          },
+          {
+            "role": "displacement",
+            "claim_id": "review-73g-kalista-field-synergy",
+            "ability_name": "Fate's Call",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kindred-r",
+        "roles": [
+          "death_gate"
+        ],
+        "links": [
+          {
+            "role": "death_gate",
+            "claim_id": "review-73g-kindred-survival",
+            "ability_name": "Lamb's Respite",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-w",
+        "roles": [
+          "attack",
+          "magic_source",
+          "ranged_attack",
+          "target_mark_damage"
+        ],
+        "links": [
+          {
+            "role": "attack",
+            "claim_id": "review-73g-kogmaw-field-damage",
+            "ability_name": "Bio-Arcane Barrage",
+            "identity": "exact_name"
+          },
+          {
+            "role": "magic_source",
+            "claim_id": "review-73g-kogmaw-field-damage",
+            "ability_name": "Bio-Arcane Barrage",
+            "identity": "exact_name"
+          },
+          {
+            "role": "ranged_attack",
+            "claim_id": "review-73g-kogmaw-field-damage",
+            "ability_name": "Bio-Arcane Barrage",
+            "identity": "exact_name"
+          },
+          {
+            "role": "target_mark_damage",
+            "claim_id": "review-73g-kogmaw-field-damage",
+            "ability_name": "Bio-Arcane Barrage",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:lucian-e",
+        "roles": [
+          "dash"
+        ],
+        "links": [
+          {
+            "role": "dash",
+            "claim_id": "review-73g-lucian-field-mobility",
+            "ability_name": "Relentless Pursuit",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:lulu-r",
+        "roles": [
+          "airborne",
+          "displacement"
+        ],
+        "links": [
+          {
+            "role": "airborne",
+            "claim_id": "review-73g-lulu-field-crowdcontrol",
+            "ability_name": "Wild Growth",
+            "identity": "exact_name"
+          },
+          {
+            "role": "displacement",
+            "claim_id": "review-73g-lulu-field-crowdcontrol",
+            "ability_name": "Wild Growth",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:maokai-p",
+        "roles": [
+          "attack",
+          "attack_resource"
+        ],
+        "links": [
+          {
+            "role": "attack",
+            "claim_id": "review-73g-maokai-field-durability",
+            "ability_name": "Sap Magic",
+            "identity": "exact_name"
+          },
+          {
+            "role": "attack_resource",
+            "claim_id": "review-73g-maokai-field-durability",
+            "ability_name": "Sap Magic",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:mel-w",
+        "roles": [
+          "mel_invulnerability",
+          "projectile_gate"
+        ],
+        "links": [
+          {
+            "role": "mel_invulnerability",
+            "claim_id": "review-73g-mel-field-durability",
+            "ability_name": "Rebuttal",
+            "identity": "exact_name"
+          },
+          {
+            "role": "projectile_gate",
+            "claim_id": "review-73g-mel-field-durability",
+            "ability_name": "Rebuttal",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:milio-r",
+        "roles": [
+          "cleanse"
+        ],
+        "links": [
+          {
+            "role": "cleanse",
+            "claim_id": "review-73g-milio-field-crowdcontrol",
+            "ability_name": "Breath of Life",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:miss-fortune-r",
+        "roles": [
+          "channel"
+        ],
+        "links": [
+          {
+            "role": "channel",
+            "claim_id": "review-73g-miss-fortune-field-teamfight",
+            "ability_name": "Bullet Time",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:mordekaiser-r",
+        "roles": [
+          "combat_separation"
+        ],
+        "links": [
+          {
+            "role": "combat_separation",
+            "claim_id": "review-73g-mordekaiser-field-teamfight",
+            "ability_name": "Realm of Death",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:nasus-q",
+        "roles": [
+          "attack"
+        ],
+        "links": [
+          {
+            "role": "attack",
+            "claim_id": "review-73g-nasus-power",
+            "ability_name": "Siphoning Strike",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:norra-w",
+        "roles": [
+          "combat_separation"
+        ],
+        "links": [
+          {
+            "role": "combat_separation",
+            "claim_id": "review-73g-norra-field-crowdcontrol",
+            "ability_name": "Journey to Nowhere",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:olaf-r",
+        "roles": [
+          "cc_immunity"
+        ],
+        "links": [
+          {
+            "role": "cc_immunity",
+            "claim_id": "review-73g-olaf-ragnarok",
+            "ability_name": "Ragnarok",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:rakan-w",
+        "roles": [
+          "airborne",
+          "dash",
+          "displacement",
+          "entry"
+        ],
+        "links": [
+          {
+            "role": "airborne",
+            "claim_id": "review-73g-rakan-access",
+            "ability_name": "Grand Entrance",
+            "identity": "exact_name"
+          },
+          {
+            "role": "dash",
+            "claim_id": "review-73g-rakan-access",
+            "ability_name": "Grand Entrance",
+            "identity": "exact_name"
+          },
+          {
+            "role": "displacement",
+            "claim_id": "review-73g-rakan-access",
+            "ability_name": "Grand Entrance",
+            "identity": "exact_name"
+          },
+          {
+            "role": "entry",
+            "claim_id": "review-73g-rakan-access",
+            "ability_name": "Grand Entrance",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:rell-w",
+        "roles": [
+          "entry"
+        ],
+        "links": [
+          {
+            "role": "entry",
+            "claim_id": "review-73g-rell-field-durability",
+            "ability_name": "Ferromancy: Crash Down",
+            "identity": "explicit_name_alias"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:ryze-w",
+        "roles": [
+          "eligible_cc",
+          "mundo_control",
+          "slow",
+          "spell_cc"
+        ],
+        "links": [
+          {
+            "role": "eligible_cc",
+            "claim_id": "review-73g-ryze-field-crowdcontrol",
+            "ability_name": "Rune Prison",
+            "identity": "exact_name"
+          },
+          {
+            "role": "mundo_control",
+            "claim_id": "review-73g-ryze-field-crowdcontrol",
+            "ability_name": "Rune Prison",
+            "identity": "exact_name"
+          },
+          {
+            "role": "slow",
+            "claim_id": "review-73g-ryze-field-crowdcontrol",
+            "ability_name": "Rune Prison",
+            "identity": "exact_name"
+          },
+          {
+            "role": "spell_cc",
+            "claim_id": "review-73g-ryze-field-crowdcontrol",
+            "ability_name": "Rune Prison",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:seraphine-e",
+        "roles": [
+          "cc_follow",
+          "eligible_cc",
+          "mundo_control",
+          "spell_cc"
+        ],
+        "links": [
+          {
+            "role": "cc_follow",
+            "claim_id": "review-73g-seraphine-field-crowdcontrol",
+            "ability_name": "Beat Drop",
+            "identity": "exact_name"
+          },
+          {
+            "role": "eligible_cc",
+            "claim_id": "review-73g-seraphine-field-crowdcontrol",
+            "ability_name": "Beat Drop",
+            "identity": "exact_name"
+          },
+          {
+            "role": "mundo_control",
+            "claim_id": "review-73g-seraphine-field-crowdcontrol",
+            "ability_name": "Beat Drop",
+            "identity": "exact_name"
+          },
+          {
+            "role": "spell_cc",
+            "claim_id": "review-73g-seraphine-field-crowdcontrol",
+            "ability_name": "Beat Drop",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:sett-w",
+        "roles": [
+          "shield_review"
+        ],
+        "links": [
+          {
+            "role": "shield_review",
+            "claim_id": "review-73g-sett-survival",
+            "ability_name": "Haymaker",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:shen-w",
+        "roles": [
+          "attack_gate"
+        ],
+        "links": [
+          {
+            "role": "attack_gate",
+            "claim_id": "review-73g-shen-delivery",
+            "ability_name": "Spirit's Refuge",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:sivir-e",
+        "roles": [
+          "spell_block"
+        ],
+        "links": [
+          {
+            "role": "spell_block",
+            "claim_id": "review-73g-sivir-spell-shield",
+            "ability_name": "Spell Shield",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:skarner-r",
+        "roles": [
+          "displacement"
+        ],
+        "links": [
+          {
+            "role": "displacement",
+            "claim_id": "review-73g-skarner-field-crowdcontrol",
+            "ability_name": "Impale",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:sona-w",
+        "roles": [
+          "attack_protection"
+        ],
+        "links": [
+          {
+            "role": "attack_protection",
+            "claim_id": "review-73g-sona-field-synergy",
+            "ability_name": "Aria of Perseverance",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:soraka-e",
+        "roles": [
+          "eligible_cc",
+          "mundo_control",
+          "spell_cc",
+          "zone_setup"
+        ],
+        "links": [
+          {
+            "role": "eligible_cc",
+            "claim_id": "review-73g-soraka-field-crowdcontrol",
+            "ability_name": "Equinox",
+            "identity": "exact_name"
+          },
+          {
+            "role": "mundo_control",
+            "claim_id": "review-73g-soraka-field-crowdcontrol",
+            "ability_name": "Equinox",
+            "identity": "exact_name"
+          },
+          {
+            "role": "spell_cc",
+            "claim_id": "review-73g-soraka-field-crowdcontrol",
+            "ability_name": "Equinox",
+            "identity": "exact_name"
+          },
+          {
+            "role": "zone_setup",
+            "claim_id": "review-73g-soraka-field-crowdcontrol",
+            "ability_name": "Equinox",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:taliyah-e",
+        "roles": [
+          "blink_exception",
+          "dash_gate",
+          "zone_setup"
+        ],
+        "links": [
+          {
+            "role": "blink_exception",
+            "claim_id": "review-73g-taliyah-field-crowdcontrol",
+            "ability_name": "Unraveled Earth",
+            "identity": "exact_name"
+          },
+          {
+            "role": "dash_gate",
+            "claim_id": "review-73g-taliyah-field-crowdcontrol",
+            "ability_name": "Unraveled Earth",
+            "identity": "exact_name"
+          },
+          {
+            "role": "zone_setup",
+            "claim_id": "review-73g-taliyah-field-crowdcontrol",
+            "ability_name": "Unraveled Earth",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:talon-e",
+        "roles": [
+          "terrain_traverse"
+        ],
+        "links": [
+          {
+            "role": "terrain_traverse",
+            "claim_id": "review-73g-talon-field-macro",
+            "ability_name": "Assassin's Path",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:teemo-q",
+        "roles": [
+          "attack_gate"
+        ],
+        "links": [
+          {
+            "role": "attack_gate",
+            "claim_id": "review-73g-teemo-field-damage",
+            "ability_name": "Blinding Dart",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:tristana-w",
+        "roles": [
+          "dash",
+          "entry",
+          "reset"
+        ],
+        "links": [
+          {
+            "role": "dash",
+            "claim_id": "review-73g-tristana-field-mobility",
+            "ability_name": "Rocket Jump",
+            "identity": "exact_name"
+          },
+          {
+            "role": "entry",
+            "claim_id": "review-73g-tristana-field-mobility",
+            "ability_name": "Rocket Jump",
+            "identity": "exact_name"
+          },
+          {
+            "role": "reset",
+            "claim_id": "review-73g-tristana-field-mobility",
+            "ability_name": "Rocket Jump",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:urgot-r",
+        "roles": [
+          "lethal",
+          "threshold_execute"
+        ],
+        "links": [
+          {
+            "role": "lethal",
+            "claim_id": "review-73g-urgot-field-teamfight",
+            "ability_name": "Fear Beyond Death",
+            "identity": "exact_name"
+          },
+          {
+            "role": "threshold_execute",
+            "claim_id": "review-73g-urgot-field-teamfight",
+            "ability_name": "Fear Beyond Death",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:varus-w",
+        "roles": [
+          "attack",
+          "magic_source",
+          "ranged_attack",
+          "target_mark_damage"
+        ],
+        "links": [
+          {
+            "role": "attack",
+            "claim_id": "review-73g-varus-field-damage",
+            "ability_name": "Blighted Quiver",
+            "identity": "exact_name"
+          },
+          {
+            "role": "magic_source",
+            "claim_id": "review-73g-varus-field-damage",
+            "ability_name": "Blighted Quiver",
+            "identity": "exact_name"
+          },
+          {
+            "role": "ranged_attack",
+            "claim_id": "review-73g-varus-field-damage",
+            "ability_name": "Blighted Quiver",
+            "identity": "exact_name"
+          },
+          {
+            "role": "target_mark_damage",
+            "claim_id": "review-73g-varus-field-damage",
+            "ability_name": "Blighted Quiver",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:vayne-w",
+        "roles": [
+          "attack",
+          "ranged_attack"
+        ],
+        "links": [
+          {
+            "role": "attack",
+            "claim_id": "review-73g-vayne-field-damage",
+            "ability_name": "Silver Bolts",
+            "identity": "exact_name"
+          },
+          {
+            "role": "ranged_attack",
+            "claim_id": "review-73g-vayne-field-damage",
+            "ability_name": "Silver Bolts",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:vel-koz-p",
+        "roles": [
+          "true_damage_review"
+        ],
+        "links": [
+          {
+            "role": "true_damage_review",
+            "claim_id": "review-73g-velkoz-field-damage",
+            "ability_name": "Organic Deconstruction",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:xayah-e",
+        "roles": [
+          "eligible_cc",
+          "mundo_control",
+          "spell_cc"
+        ],
+        "links": [
+          {
+            "role": "eligible_cc",
+            "claim_id": "review-73g-xayah-field-crowdcontrol",
+            "ability_name": "Bladecaller",
+            "identity": "exact_name"
+          },
+          {
+            "role": "mundo_control",
+            "claim_id": "review-73g-xayah-field-crowdcontrol",
+            "ability_name": "Bladecaller",
+            "identity": "exact_name"
+          },
+          {
+            "role": "spell_cc",
+            "claim_id": "review-73g-xayah-field-crowdcontrol",
+            "ability_name": "Bladecaller",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:yone-e",
+        "roles": [
+          "return_point"
+        ],
+        "links": [
+          {
+            "role": "return_point",
+            "claim_id": "review-73g-yone-field-mobility",
+            "ability_name": "Soul Unbound",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:zoe-r",
+        "roles": [
+          "return_point"
+        ],
+        "links": [
+          {
+            "role": "return_point",
+            "claim_id": "review-73g-zoe-field-mobility",
+            "ability_name": "Portal Jump",
+            "identity": "exact_name"
+          }
+        ],
+        "uncovered_roles": [],
+        "admitted": false
+      }
+    ],
+    "shared_review": [
+      {
+        "entity_id": "ability:alistar-r",
+        "existing_claim_ids": [
+          "review-73g-alistar-survival"
+        ],
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/alistar",
+        "boundary": "Activation cleanse versus later crowd control immunity; damage reduction is separate.",
+        "validation_cases": [
+          {
+            "case": "Preexisting stun",
+            "status": "not_run"
+          },
+          {
+            "case": "New stun after activation",
+            "status": "not_run"
+          },
+          {
+            "case": "Airborne versus ordinary disables",
+            "status": "not_run"
+          },
+          {
+            "case": "Physical, magic, true damage separately",
+            "status": "not_run"
+          }
+        ],
+        "exact_ranked_verified": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:fizz-e",
+        "existing_claim_ids": [
+          "review-73g-fizz-survival"
+        ],
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/fizz",
+        "boundary": "Untargetability is not blanket damage immunity; timing of recast matters.",
+        "validation_cases": [
+          {
+            "case": "Targeted cast during balance",
+            "status": "not_run"
+          },
+          {
+            "case": "Existing damage-over-time",
+            "status": "not_run"
+          },
+          {
+            "case": "Already launched projectile",
+            "status": "not_run"
+          },
+          {
+            "case": "Early recast versus automatic landing",
+            "status": "not_run"
+          }
+        ],
+        "exact_ranked_verified": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:milio-r",
+        "existing_claim_ids": [
+          "review-73g-milio-field-crowdcontrol"
+        ],
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/milio",
+        "boundary": "Ally cleanse eligibility differs from airborne removal and self-cast permission.",
+        "validation_cases": [
+          {
+            "case": "Ally rooted or stunned",
+            "status": "not_run"
+          },
+          {
+            "case": "Airborne ally",
+            "status": "not_run"
+          },
+          {
+            "case": "Milio silenced or stunned",
+            "status": "not_run"
+          },
+          {
+            "case": "Ally outside area",
+            "status": "not_run"
+          }
+        ],
+        "exact_ranked_verified": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:shen-w",
+        "existing_claim_ids": [
+          "review-73g-shen-delivery"
+        ],
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/shen",
+        "boundary": "Zone protection depends on attack classification and position.",
+        "validation_cases": [
+          {
+            "case": "Basic attack into zone",
+            "status": "not_run"
+          },
+          {
+            "case": "Empowered attack and on-hit",
+            "status": "not_run"
+          },
+          {
+            "case": "Projectile launched before zone entry",
+            "status": "not_run"
+          },
+          {
+            "case": "Turret hit versus spell",
+            "status": "not_run"
+          }
+        ],
+        "exact_ranked_verified": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:sivir-e",
+        "existing_claim_ids": [
+          "review-73g-sivir-spell-shield"
+        ],
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/sivir",
+        "boundary": "Qualifying spell block is not whole-combo immunity.",
+        "validation_cases": [
+          {
+            "case": "One hostile spell",
+            "status": "not_run"
+          },
+          {
+            "case": "Two sequential spells",
+            "status": "not_run"
+          },
+          {
+            "case": "Shield expires without hit",
+            "status": "not_run"
+          },
+          {
+            "case": "Multistage or persistent damage",
+            "status": "not_run"
+          }
+        ],
+        "exact_ranked_verified": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:teemo-q",
+        "existing_claim_ids": [
+          "review-73g-teemo-field-damage"
+        ],
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/teemo",
+        "boundary": "Blind is distinct from invulnerability or spell suppression.",
+        "validation_cases": [
+          {
+            "case": "Ordinary attack",
+            "status": "not_run"
+          },
+          {
+            "case": "Empowered attack and on-hit",
+            "status": "not_run"
+          },
+          {
+            "case": "Attack already launched before blind",
+            "status": "not_run"
+          },
+          {
+            "case": "Unrelated damage spell",
+            "status": "not_run"
+          }
+        ],
+        "exact_ranked_verified": false,
+        "admitted": false
+      }
+    ],
+    "param_review": [
+      {
+        "entity_id": "ability:brand-q",
+        "locator": {
+          "round": 5,
+          "champion": "Brand",
+          "index": 0,
+          "slot": "Q"
+        },
+        "family": "damage",
+        "parameter": "base",
+        "candidate_fields": [
+          "damage.base_by_rank",
+          "damage.initial_base_by_rank",
+          "damage.secondary_base_by_rank",
+          "damage.passive_base_by_rank",
+          "damage.active_base_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/brand",
+        "review_note": "Sear base and AP terms.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:brand-q",
+        "locator": {
+          "round": 5,
+          "champion": "Brand",
+          "index": 0,
+          "slot": "Q"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/brand",
+        "review_note": "Sear base and AP terms.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:darius-w",
+        "locator": {
+          "round": 6,
+          "champion": "Darius",
+          "index": 2,
+          "slot": "W"
+        },
+        "family": "damage",
+        "parameter": "base",
+        "candidate_fields": [
+          "damage.base_by_rank",
+          "damage.initial_base_by_rank",
+          "damage.secondary_base_by_rank",
+          "damage.passive_base_by_rank",
+          "damage.active_base_by_rank"
+        ],
+        "disposition": "zero_local_placeholder_not_verified",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": true,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:darius-w",
+        "locator": {
+          "round": 6,
+          "champion": "Darius",
+          "index": 2,
+          "slot": "W"
+        },
+        "family": "damage",
+        "parameter": "ad",
+        "candidate_fields": [
+          "damage.attack_damage_ratio",
+          "damage.ad_ratio_by_rank"
+        ],
+        "disposition": "no_usable_reference_yet",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:diana-q",
+        "locator": {
+          "round": 6,
+          "champion": "Diana",
+          "index": 0,
+          "slot": "Q"
+        },
+        "family": "damage",
+        "parameter": "base",
+        "candidate_fields": [
+          "damage.base_by_rank",
+          "damage.initial_base_by_rank",
+          "damage.secondary_base_by_rank",
+          "damage.passive_base_by_rank",
+          "damage.active_base_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/diana",
+        "review_note": "Crescent Strike base and AP terms.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:diana-q",
+        "locator": {
+          "round": 6,
+          "champion": "Diana",
+          "index": 0,
+          "slot": "Q"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/diana",
+        "review_note": "Crescent Strike base and AP terms.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:gragas-q",
+        "locator": {
+          "round": 5,
+          "champion": "Gragas",
+          "index": 0,
+          "slot": "Q"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "publisher_candidate_pending_import",
+        "discovery_locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-1-1/",
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:gragas-q",
+        "locator": {
+          "round": 5,
+          "champion": "Gragas",
+          "index": 1,
+          "slot": "Q"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "publisher_candidate_pending_import",
+        "discovery_locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-1-1/",
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:graves-r",
+        "locator": {
+          "round": 9,
+          "champion": "Graves",
+          "index": 3,
+          "slot": "R"
+        },
+        "family": "damage",
+        "parameter": "bonusAd",
+        "candidate_fields": [
+          "damage.bonus_ad_ratio",
+          "damage.bonus_ad_ratio_by_rank"
+        ],
+        "disposition": "no_usable_reference_yet",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:graves-r",
+        "locator": {
+          "round": 9,
+          "champion": "Graves",
+          "index": 4,
+          "slot": "R"
+        },
+        "family": "damage",
+        "parameter": "bonusAd",
+        "candidate_fields": [
+          "damage.bonus_ad_ratio",
+          "damage.bonus_ad_ratio_by_rank"
+        ],
+        "disposition": "no_usable_reference_yet",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:graves-w",
+        "locator": {
+          "round": 9,
+          "champion": "Graves",
+          "index": 2,
+          "slot": "W"
+        },
+        "family": "damage",
+        "parameter": "base",
+        "candidate_fields": [
+          "damage.base_by_rank",
+          "damage.initial_base_by_rank",
+          "damage.secondary_base_by_rank",
+          "damage.passive_base_by_rank",
+          "damage.active_base_by_rank"
+        ],
+        "disposition": "no_usable_reference_yet",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:graves-w",
+        "locator": {
+          "round": 9,
+          "champion": "Graves",
+          "index": 2,
+          "slot": "W"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "no_usable_reference_yet",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jarvan-iv-e",
+        "locator": {
+          "round": 5,
+          "champion": "Jarvan IV",
+          "index": 3,
+          "slot": "E"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/jarvan-iv",
+        "review_note": "Demacian Standard AP coefficient.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jarvan-iv-p",
+        "locator": {
+          "round": 5,
+          "champion": "Jarvan IV",
+          "index": 0,
+          "slot": "P"
+        },
+        "family": "damage",
+        "parameter": "base",
+        "candidate_fields": [
+          "damage.base_by_rank",
+          "damage.initial_base_by_rank",
+          "damage.secondary_base_by_rank",
+          "damage.passive_base_by_rank",
+          "damage.active_base_by_rank"
+        ],
+        "disposition": "zero_local_placeholder_not_verified",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/jarvan-iv",
+        "review_note": "Current-health term; minimum clamp is not additive base.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": true,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jarvan-iv-p",
+        "locator": {
+          "round": 5,
+          "champion": "Jarvan IV",
+          "index": 0,
+          "slot": "P"
+        },
+        "family": "damage",
+        "parameter": "targetCurrentHp",
+        "candidate_fields": [
+          "damage.target_current_health_ratio"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/jarvan-iv",
+        "review_note": "Current-health term; minimum clamp is not additive base.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jarvan-iv-q",
+        "locator": {
+          "round": 5,
+          "champion": "Jarvan IV",
+          "index": 1,
+          "slot": "Q"
+        },
+        "family": "damage",
+        "parameter": "bonusAd",
+        "candidate_fields": [
+          "damage.bonus_ad_ratio",
+          "damage.bonus_ad_ratio_by_rank"
+        ],
+        "disposition": "no_usable_reference_yet",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jarvan-iv-r",
+        "locator": {
+          "round": 5,
+          "champion": "Jarvan IV",
+          "index": 4,
+          "slot": "R"
+        },
+        "family": "damage",
+        "parameter": "base",
+        "candidate_fields": [
+          "damage.base_by_rank",
+          "damage.initial_base_by_rank",
+          "damage.secondary_base_by_rank",
+          "damage.passive_base_by_rank",
+          "damage.active_base_by_rank"
+        ],
+        "disposition": "no_usable_reference_yet",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jarvan-iv-r",
+        "locator": {
+          "round": 5,
+          "champion": "Jarvan IV",
+          "index": 4,
+          "slot": "R"
+        },
+        "family": "damage",
+        "parameter": "bonusAd",
+        "candidate_fields": [
+          "damage.bonus_ad_ratio",
+          "damage.bonus_ad_ratio_by_rank"
+        ],
+        "disposition": "no_usable_reference_yet",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jax-w",
+        "locator": {
+          "round": 5,
+          "champion": "Jax",
+          "index": 1,
+          "slot": "W"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "no_usable_reference_yet",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jhin-q",
+        "locator": {
+          "round": 9,
+          "champion": "Jhin",
+          "index": 0,
+          "slot": "Q"
+        },
+        "family": "damage",
+        "parameter": "base",
+        "candidate_fields": [
+          "damage.base_by_rank",
+          "damage.initial_base_by_rank",
+          "damage.secondary_base_by_rank",
+          "damage.passive_base_by_rank",
+          "damage.active_base_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/jhin",
+        "review_note": "Bounce display does not establish base or AP coefficient.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jhin-q",
+        "locator": {
+          "round": 9,
+          "champion": "Jhin",
+          "index": 0,
+          "slot": "Q"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/jhin",
+        "review_note": "Bounce display does not establish base or AP coefficient.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jhin-r",
+        "locator": {
+          "round": 9,
+          "champion": "Jhin",
+          "index": 2,
+          "slot": "R"
+        },
+        "family": "damage",
+        "parameter": "base",
+        "candidate_fields": [
+          "damage.base_by_rank",
+          "damage.initial_base_by_rank",
+          "damage.secondary_base_by_rank",
+          "damage.passive_base_by_rank",
+          "damage.active_base_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/jhin",
+        "review_note": "Min/max and fourth shot not ordinary shot formula.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:jhin-r",
+        "locator": {
+          "round": 9,
+          "champion": "Jhin",
+          "index": 2,
+          "slot": "R"
+        },
+        "family": "damage",
+        "parameter": "ad",
+        "candidate_fields": [
+          "damage.attack_damage_ratio",
+          "damage.ad_ratio_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/jhin",
+        "review_note": "Min/max and fourth shot not ordinary shot formula.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-e",
+        "locator": {
+          "round": 8,
+          "champion": "Kog'Maw",
+          "index": 2,
+          "slot": "E"
+        },
+        "family": "damage",
+        "parameter": "base",
+        "candidate_fields": [
+          "damage.base_by_rank",
+          "damage.initial_base_by_rank",
+          "damage.secondary_base_by_rank",
+          "damage.passive_base_by_rank",
+          "damage.active_base_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/kogmaw",
+        "review_note": "Void Ooze damage terms.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-e",
+        "locator": {
+          "round": 8,
+          "champion": "Kog'Maw",
+          "index": 2,
+          "slot": "E"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/kogmaw",
+        "review_note": "Void Ooze damage terms.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-q",
+        "locator": {
+          "round": 8,
+          "champion": "Kog'Maw",
+          "index": 0,
+          "slot": "Q"
+        },
+        "family": "damage",
+        "parameter": "base",
+        "candidate_fields": [
+          "damage.base_by_rank",
+          "damage.initial_base_by_rank",
+          "damage.secondary_base_by_rank",
+          "damage.passive_base_by_rank",
+          "damage.active_base_by_rank"
+        ],
+        "disposition": "no_usable_reference_yet",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-q",
+        "locator": {
+          "round": 8,
+          "champion": "Kog'Maw",
+          "index": 0,
+          "slot": "Q"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "no_usable_reference_yet",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-r",
+        "locator": {
+          "round": 8,
+          "champion": "Kog'Maw",
+          "index": 3,
+          "slot": "R"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/kogmaw",
+        "review_note": "Living Artillery variant-specific AP and bonus AD.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-r",
+        "locator": {
+          "round": 8,
+          "champion": "Kog'Maw",
+          "index": 3,
+          "slot": "R"
+        },
+        "family": "damage",
+        "parameter": "bonusAd",
+        "candidate_fields": [
+          "damage.bonus_ad_ratio",
+          "damage.bonus_ad_ratio_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/kogmaw",
+        "review_note": "Living Artillery variant-specific AP and bonus AD.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-r",
+        "locator": {
+          "round": 8,
+          "champion": "Kog'Maw",
+          "index": 4,
+          "slot": "R"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/kogmaw",
+        "review_note": "Living Artillery variant-specific AP and bonus AD.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-r",
+        "locator": {
+          "round": 8,
+          "champion": "Kog'Maw",
+          "index": 4,
+          "slot": "R"
+        },
+        "family": "damage",
+        "parameter": "bonusAd",
+        "candidate_fields": [
+          "damage.bonus_ad_ratio",
+          "damage.bonus_ad_ratio_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/kogmaw",
+        "review_note": "Living Artillery variant-specific AP and bonus AD.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:kog-maw-w",
+        "locator": {
+          "round": 8,
+          "champion": "Kog'Maw",
+          "index": 1,
+          "slot": "W"
+        },
+        "family": "damage",
+        "parameter": "base",
+        "candidate_fields": [
+          "damage.base_by_rank",
+          "damage.initial_base_by_rank",
+          "damage.secondary_base_by_rank",
+          "damage.passive_base_by_rank",
+          "damage.active_base_by_rank"
+        ],
+        "disposition": "zero_local_placeholder_not_verified",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": true,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:lucian-p",
+        "locator": {
+          "round": 8,
+          "champion": "Lucian",
+          "index": 2,
+          "slot": "P"
+        },
+        "family": "damage",
+        "parameter": "base",
+        "candidate_fields": [
+          "damage.base_by_rank",
+          "damage.initial_base_by_rank",
+          "damage.secondary_base_by_rank",
+          "damage.passive_base_by_rank",
+          "damage.active_base_by_rank"
+        ],
+        "disposition": "zero_local_placeholder_not_verified",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": true,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:morgana-q",
+        "locator": {
+          "round": 5,
+          "champion": "Morgana",
+          "index": 0,
+          "slot": "Q"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "no_usable_reference_yet",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:morgana-w",
+        "locator": {
+          "round": 5,
+          "champion": "Morgana",
+          "index": 1,
+          "slot": "W"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "no_usable_reference_yet",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:orianna-e",
+        "locator": {
+          "round": 5,
+          "champion": "Orianna",
+          "index": 2,
+          "slot": "E"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/orianna",
+        "review_note": "Separate path damage from ally shield.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:orianna-e",
+        "locator": {
+          "round": 5,
+          "champion": "Orianna",
+          "index": 3,
+          "slot": "E"
+        },
+        "family": "shield",
+        "parameter": "base",
+        "candidate_fields": [
+          "shield.base_by_rank",
+          "shield.initial_base_by_rank",
+          "shield.maximum_base_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/orianna",
+        "review_note": "Separate path damage from ally shield.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:orianna-e",
+        "locator": {
+          "round": 5,
+          "champion": "Orianna",
+          "index": 3,
+          "slot": "E"
+        },
+        "family": "shield",
+        "parameter": "ap",
+        "candidate_fields": [
+          "shield.ap_ratio",
+          "shield.initial_ap_ratio",
+          "shield.maximum_ap_ratio"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/orianna",
+        "review_note": "Separate path damage from ally shield.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:orianna-w",
+        "locator": {
+          "round": 5,
+          "champion": "Orianna",
+          "index": 1,
+          "slot": "W"
+        },
+        "family": "damage",
+        "parameter": "base",
+        "candidate_fields": [
+          "damage.base_by_rank",
+          "damage.initial_base_by_rank",
+          "damage.secondary_base_by_rank",
+          "damage.passive_base_by_rank",
+          "damage.active_base_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/orianna",
+        "review_note": "Dissonance base and AP; historical publisher ambiguity.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:orianna-w",
+        "locator": {
+          "round": 5,
+          "champion": "Orianna",
+          "index": 1,
+          "slot": "W"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/orianna",
+        "review_note": "Dissonance base and AP; historical publisher ambiguity.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-e",
+        "locator": {
+          "round": 5,
+          "champion": "Pantheon",
+          "index": 3,
+          "slot": "E"
+        },
+        "family": "damage",
+        "parameter": "base",
+        "candidate_fields": [
+          "damage.base_by_rank",
+          "damage.initial_base_by_rank",
+          "damage.secondary_base_by_rank",
+          "damage.passive_base_by_rank",
+          "damage.active_base_by_rank"
+        ],
+        "disposition": "zero_local_placeholder_not_verified",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/pantheon",
+        "review_note": "Channel versus slam; separate coefficient identity.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": true,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-e",
+        "locator": {
+          "round": 5,
+          "champion": "Pantheon",
+          "index": 3,
+          "slot": "E"
+        },
+        "family": "damage",
+        "parameter": "ad",
+        "candidate_fields": [
+          "damage.attack_damage_ratio",
+          "damage.ad_ratio_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/pantheon",
+        "review_note": "Channel versus slam; separate coefficient identity.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-e",
+        "locator": {
+          "round": 5,
+          "champion": "Pantheon",
+          "index": 4,
+          "slot": "E"
+        },
+        "family": "damage",
+        "parameter": "base",
+        "candidate_fields": [
+          "damage.base_by_rank",
+          "damage.initial_base_by_rank",
+          "damage.secondary_base_by_rank",
+          "damage.passive_base_by_rank",
+          "damage.active_base_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/pantheon",
+        "review_note": "Channel versus slam; separate coefficient identity.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-e",
+        "locator": {
+          "round": 5,
+          "champion": "Pantheon",
+          "index": 4,
+          "slot": "E"
+        },
+        "family": "damage",
+        "parameter": "ad",
+        "candidate_fields": [
+          "damage.attack_damage_ratio",
+          "damage.ad_ratio_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/pantheon",
+        "review_note": "Channel versus slam; separate coefficient identity.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-q",
+        "locator": {
+          "round": 5,
+          "champion": "Pantheon",
+          "index": 0,
+          "slot": "Q"
+        },
+        "family": "damage",
+        "parameter": "ad",
+        "candidate_fields": [
+          "damage.attack_damage_ratio",
+          "damage.ad_ratio_by_rank"
+        ],
+        "disposition": "coefficient_identity_review",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/pantheon",
+        "review_note": "Normal and empowered spear variants; bonus AD.",
+        "non_equivalent_claim_ids": [
+          "parameter-5.3a-ability-pantheon-q-damage-bonus-ad-ratio-20261209",
+          "focus3-4.2a-ability-pantheon-q-damage-bonus-ad-ratio-20261209"
+        ],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-q",
+        "locator": {
+          "round": 5,
+          "champion": "Pantheon",
+          "index": 1,
+          "slot": "Q"
+        },
+        "family": "damage",
+        "parameter": "ad",
+        "candidate_fields": [
+          "damage.attack_damage_ratio",
+          "damage.ad_ratio_by_rank"
+        ],
+        "disposition": "coefficient_identity_review",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/pantheon",
+        "review_note": "Normal and empowered spear variants; bonus AD.",
+        "non_equivalent_claim_ids": [
+          "parameter-5.3a-ability-pantheon-q-damage-bonus-ad-ratio-20261209",
+          "focus3-4.2a-ability-pantheon-q-damage-bonus-ad-ratio-20261209"
+        ],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-r",
+        "locator": {
+          "round": 5,
+          "champion": "Pantheon",
+          "index": 5,
+          "slot": "R"
+        },
+        "family": "damage",
+        "parameter": "base",
+        "candidate_fields": [
+          "damage.base_by_rank",
+          "damage.initial_base_by_rank",
+          "damage.secondary_base_by_rank",
+          "damage.passive_base_by_rank",
+          "damage.active_base_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/pantheon",
+        "review_note": "Landing damage versus spear impact.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-r",
+        "locator": {
+          "round": 5,
+          "champion": "Pantheon",
+          "index": 5,
+          "slot": "R"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/pantheon",
+        "review_note": "Landing damage versus spear impact.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:pantheon-w",
+        "locator": {
+          "round": 5,
+          "champion": "Pantheon",
+          "index": 2,
+          "slot": "W"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "no_usable_reference_yet",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:senna-q",
+        "locator": {
+          "round": 9,
+          "champion": "Senna",
+          "index": 0,
+          "slot": "Q"
+        },
+        "family": "damage",
+        "parameter": "ad",
+        "candidate_fields": [
+          "damage.attack_damage_ratio",
+          "damage.ad_ratio_by_rank"
+        ],
+        "disposition": "coefficient_identity_review",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/senna",
+        "review_note": "Heal and damage terms; bonus AD not total AD.",
+        "non_equivalent_claim_ids": [
+          "parameter-3.4b-ability-senna-q-damage-bonus-ad-ratio-20261209",
+          "parameter-6.1f-ability-senna-q-damage-bonus-ad-ratio-20261209"
+        ],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:senna-q",
+        "locator": {
+          "round": 9,
+          "champion": "Senna",
+          "index": 1,
+          "slot": "Q"
+        },
+        "family": "healing",
+        "parameter": "base",
+        "candidate_fields": [
+          "healing.base_by_rank"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/senna",
+        "review_note": "Heal and damage terms; bonus AD not total AD.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:senna-q",
+        "locator": {
+          "round": 9,
+          "champion": "Senna",
+          "index": 1,
+          "slot": "Q"
+        },
+        "family": "healing",
+        "parameter": "ad",
+        "candidate_fields": [
+          "healing.attack_damage_ratio",
+          "healing.attack_damage_by_rank"
+        ],
+        "disposition": "coefficient_identity_review",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/senna",
+        "review_note": "Heal and damage terms; bonus AD not total AD.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:senna-q",
+        "locator": {
+          "round": 9,
+          "champion": "Senna",
+          "index": 1,
+          "slot": "Q"
+        },
+        "family": "healing",
+        "parameter": "ap",
+        "candidate_fields": [
+          "healing.ap_ratio"
+        ],
+        "disposition": "community_discovery_only",
+        "discovery_locator": "https://www.riftpatchnotes.com/champion/senna",
+        "review_note": "Heal and damage terms; bonus AD not total AD.",
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:senna-w",
+        "locator": {
+          "round": 9,
+          "champion": "Senna",
+          "index": 2,
+          "slot": "W"
+        },
+        "family": "damage",
+        "parameter": "ad",
+        "candidate_fields": [
+          "damage.attack_damage_ratio",
+          "damage.ad_ratio_by_rank"
+        ],
+        "disposition": "no_usable_reference_yet",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:veigar-r",
+        "locator": {
+          "round": 5,
+          "champion": "Veigar",
+          "index": 2,
+          "slot": "R"
+        },
+        "family": "damage",
+        "parameter": "ap",
+        "candidate_fields": [
+          "damage.ap_ratio",
+          "damage.ap_ratio_by_rank"
+        ],
+        "disposition": "no_usable_reference_yet",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      },
+      {
+        "entity_id": "ability:zeri-e",
+        "locator": {
+          "round": 9,
+          "champion": "Zeri",
+          "index": 2,
+          "slot": "E"
+        },
+        "family": "damage",
+        "parameter": "base",
+        "candidate_fields": [
+          "damage.base_by_rank",
+          "damage.initial_base_by_rank",
+          "damage.secondary_base_by_rank",
+          "damage.passive_base_by_rank",
+          "damage.active_base_by_rank"
+        ],
+        "disposition": "no_usable_reference_yet",
+        "discovery_locator": null,
+        "review_note": null,
+        "non_equivalent_claim_ids": [],
+        "local_zero_base": false,
+        "admitted": false
+      }
+    ],
+    "summary": {
+      "baseline_parameters": 56,
+      "baseline_strategy_slots": 50,
+      "baseline_shared_slots": 6,
+      "linked_strategy_slots": 50,
+      "unlinked_strategy_slots": 0,
+      "linked_roles": 92,
+      "shared_linked": 6,
+      "shared_exact_ranked_verified": 0,
+      "parameter_dispositions": {
+        "community_discovery_only": 28,
+        "zero_local_placeholder_not_verified": 5,
+        "no_usable_reference_yet": 17,
+        "publisher_candidate_pending_import": 2,
+        "coefficient_identity_review": 4
+      },
+      "parameter_exact_ranked_admitted": 0
+    },
+    "limitations": [
+      "Reference pointers only: no claim content copied, source independence or canonical admission inferred.",
+      "Core-native ledger queues unchanged by E3 links; no reference-only source is client evidence.",
+      "Five zero base placeholders are not factual zeros. Total AD and bonus AD are distinct. Community discovery links are not numerical evidence.",
+      "All six defense boundary cases are unexecuted; no runtime or release changes."
+    ]
   }
 }

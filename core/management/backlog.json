@@ -794,12 +794,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "Wide4 scoped combat systems and durability — native Core acceptance",
+    "active_batch": "Target5: exact existing E3 mechanism linkage and component gap disposition",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "WIDE4_CORE_YI_PASS_OTHER_CONSUMER_QA_PENDING",
+    "status": "TARGET5_REFERENCE_LINKAGE_QA_PENDING",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Target 56 numerical gaps with exact parameter identities and source discovery, six shared defensive/cleanse cases and 50 missing Strategist rules. Review source reuse rights before broader ingestion; no production admission.",
+    "next": "Complete publisher parameter candidates and role-specific review; retain source policy and native queues.",
     "tested_commit": "788c68e56bd95eeeddf2f3f7efaefd752b7ae300",
     "core_ci": 48241915281
   }
