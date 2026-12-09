@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "WIDE3_CORE_YI_PASS_CONSUMER_PENDING",
+  "status": "WIDE4_CANDIDATE_QA_PENDING",
   "as_of": "2026-12-09",
   "baseline": "81f095cb10ef67a68a8fd82b32cfacc3628a7d7e",
   "fundamentals": {
@@ -51,8 +51,8 @@
       "unresolved_ability_ids": []
     },
     "after": {
-      "nominal_slots_with_any_reference": 251,
-      "nominal_slots_with_effect_rule": 133,
+      "nominal_slots_with_any_reference": 278,
+      "nominal_slots_with_effect_rule": 159,
       "nominal_slots_exact_ranked_global": 0,
       "distinct_subability_ids": [
         "ability:hwei-ee",
@@ -210,15 +210,6 @@
       "consumer": "strategist_existing_mechanism_index"
     },
     {
-      "entity_id": "ability:diana-e",
-      "roles": [
-        "dash",
-        "entry"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
       "entity_id": "ability:ekko-r",
       "roles": [
         "return_choice",
@@ -260,14 +251,6 @@
       "consumer": "strategist_existing_mechanism_index"
     },
     {
-      "entity_id": "ability:galio-w",
-      "roles": [
-        "magic_shield"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
       "entity_id": "ability:gwen-w",
       "roles": [
         "target_gate"
@@ -282,15 +265,6 @@
         "entry",
         "mundo_control",
         "spell_cc"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
-      "entity_id": "ability:irelia-q",
-      "roles": [
-        "dash",
-        "entry"
       ],
       "scope": "reference_rule_missing",
       "consumer": "strategist_existing_mechanism_index"
@@ -328,17 +302,6 @@
         "magic_source",
         "ranged_attack",
         "target_mark_damage"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
-      "entity_id": "ability:lissandra-r",
-      "roles": [
-        "eligible_cc",
-        "mundo_control",
-        "spell_cc",
-        "target_gate"
       ],
       "scope": "reference_rule_missing",
       "consumer": "strategist_existing_mechanism_index"
@@ -411,14 +374,6 @@
       "consumer": "strategist_existing_mechanism_index"
     },
     {
-      "entity_id": "ability:nilah-w",
-      "roles": [
-        "attack_gate"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
       "entity_id": "ability:norra-w",
       "roles": [
         "combat_separation"
@@ -430,15 +385,6 @@
       "entity_id": "ability:olaf-r",
       "roles": [
         "cc_immunity"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
-      "entity_id": "ability:poppy-w",
-      "roles": [
-        "blink_exception",
-        "dash_gate"
       ],
       "scope": "reference_rule_missing",
       "consumer": "strategist_existing_mechanism_index"
@@ -496,14 +442,6 @@
       "entity_id": "ability:shen-w",
       "roles": [
         "attack_gate"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
-      "entity_id": "ability:singed-w",
-      "roles": [
-        "dash_gate"
       ],
       "scope": "reference_rule_missing",
       "consumer": "strategist_existing_mechanism_index"
@@ -617,27 +555,11 @@
       "consumer": "strategist_existing_mechanism_index"
     },
     {
-      "entity_id": "ability:warwick-r",
-      "roles": [
-        "suppression"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
       "entity_id": "ability:xayah-e",
       "roles": [
         "eligible_cc",
         "mundo_control",
         "spell_cc"
-      ],
-      "scope": "reference_rule_missing",
-      "consumer": "strategist_existing_mechanism_index"
-    },
-    {
-      "entity_id": "ability:xin-zhao-r",
-      "roles": [
-        "range_gate"
       ],
       "scope": "reference_rule_missing",
       "consumer": "strategist_existing_mechanism_index"
@@ -1212,7 +1134,8 @@
             "directional_defense"
           ],
           "core_rule_refs": [
-            "parameter-2.2-ability-pantheon-e-effect-rule-20261209"
+            "parameter-2.2-ability-pantheon-e-effect-rule-20261209",
+            "wide4-6.2e-ability-pantheon-e-effect-rule-20261209"
           ]
         },
         {
@@ -4710,8 +4633,8 @@
         "no_reference": 56
       },
       "slot_rule_states": {
-        "no_reference": 30,
-        "other_scope_only": 36
+        "no_reference": 29,
+        "other_scope_only": 37
       }
     },
     "slots": [
@@ -4931,10 +4854,23 @@
           "mobility",
           "reset"
         ],
-        "rule_candidate_ids": [],
+        "rule_candidate_ids": [
+          "wide4-2.2a-ability-diana-e-effect-rule-20261209"
+        ],
         "admitted": false,
-        "rule_reference_scopes": [],
-        "rule_state": "no_reference"
+        "rule_reference_scopes": [
+          {
+            "scope": [
+              "2.2a",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "wide4-2.2a-ability-diana-e-effect-rule-20261209"
+            ]
+          }
+        ],
+        "rule_state": "other_scope_only"
       },
       {
         "entity_id": "ability:diana-q",
@@ -5668,7 +5604,8 @@
         ],
         "rule_candidate_ids": [
           "focus3-6.3d-ability-lucian-p-effect-rule-20261209",
-          "wide3-unknown-ability-lucian-p-effect-rule-20261209"
+          "wide3-unknown-ability-lucian-p-effect-rule-20261209",
+          "wide4-7.3f-ability-lucian-p-effect-rule-20261209"
         ],
         "admitted": false,
         "rule_reference_scopes": [
@@ -5680,6 +5617,16 @@
             ],
             "claim_ids": [
               "focus3-6.3d-ability-lucian-p-effect-rule-20261209"
+            ]
+          },
+          {
+            "scope": [
+              "7.3f",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "wide4-7.3f-ability-lucian-p-effect-rule-20261209"
             ]
           },
           {
@@ -5961,7 +5908,8 @@
           "hit_sequence"
         ],
         "rule_candidate_ids": [
-          "parameter-2.2-ability-pantheon-e-effect-rule-20261209"
+          "parameter-2.2-ability-pantheon-e-effect-rule-20261209",
+          "wide4-6.2e-ability-pantheon-e-effect-rule-20261209"
         ],
         "admitted": false,
         "rule_reference_scopes": [
@@ -5973,6 +5921,16 @@
             ],
             "claim_ids": [
               "parameter-2.2-ability-pantheon-e-effect-rule-20261209"
+            ]
+          },
+          {
+            "scope": [
+              "6.2e",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "wide4-6.2e-ability-pantheon-e-effect-rule-20261209"
             ]
           }
         ],
@@ -5991,10 +5949,21 @@
           "variant"
         ],
         "rule_candidate_ids": [
-          "family-7.2d-ability-pantheon-q-effect-rule-20261209"
+          "family-7.2d-ability-pantheon-q-effect-rule-20261209",
+          "wide4-2.2-ability-pantheon-q-effect-rule-20261209"
         ],
         "admitted": false,
         "rule_reference_scopes": [
+          {
+            "scope": [
+              "2.2",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "wide4-2.2-ability-pantheon-q-effect-rule-20261209"
+            ]
+          },
           {
             "scope": [
               "7.2d",
@@ -6091,7 +6060,8 @@
           "on_hit"
         ],
         "rule_candidate_ids": [
-          "parameter-4.0b-ability-senna-q-effect-rule-20261209"
+          "parameter-4.0b-ability-senna-q-effect-rule-20261209",
+          "wide4-6.3-ability-senna-q-effect-rule-20261209"
         ],
         "admitted": false,
         "rule_reference_scopes": [
@@ -6103,6 +6073,16 @@
             ],
             "claim_ids": [
               "parameter-4.0b-ability-senna-q-effect-rule-20261209"
+            ]
+          },
+          {
+            "scope": [
+              "6.3",
+              "global",
+              "standard_balance"
+            ],
+            "claim_ids": [
+              "wide4-6.3-ability-senna-q-effect-rule-20261209"
             ]
           }
         ],
@@ -8158,7 +8138,8 @@
             ],
             "candidate_claim_ids": [
               "targeted-5.1c-ability-jax-q-damage-base-by-rank-20261209",
-              "wide3-2.1-ability-jax-q-damage-base-by-rank-20261209"
+              "wide3-2.1-ability-jax-q-damage-base-by-rank-20261209",
+              "wide4-3.3-ability-jax-q-damage-base-by-rank-20261209"
             ],
             "state": "other_scope_only",
             "reference_scopes": [
@@ -8170,6 +8151,16 @@
                 ],
                 "claim_ids": [
                   "wide3-2.1-ability-jax-q-damage-base-by-rank-20261209"
+                ]
+              },
+              {
+                "scope": [
+                  "3.3",
+                  "global",
+                  "standard_balance"
+                ],
+                "claim_ids": [
+                  "wide4-3.3-ability-jax-q-damage-base-by-rank-20261209"
                 ]
               },
               {
@@ -13914,7 +13905,436 @@
       "limitations": [
         "No native client, independent review, canonical admission or product release. Six shared defense/cleanse semantics unresolved; source page partial rendering prevents correct attribution.",
         "No protected inputs, scoring, runtime, or release gate changes."
+      ],
+      "final_consumer_ci": [
+        {
+          "name": "Suite strategy QA",
+          "run_id": 48239544977,
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "run_id": 48239544955,
+          "conclusion": "cancelled"
+        },
+        {
+          "name": "Suite core QA",
+          "run_id": 48239544976,
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "run_id": 48239544982,
+          "conclusion": "success"
+        }
       ]
     }
+  },
+  "wide4_batch": {
+    "baseline": "81d404a68a4e95e01fe39785325417ba7d4b260b",
+    "ledger_before": 1371,
+    "ledger_after": 1576,
+    "new_claim_ids": [
+      "wide4-7.2-mechanic-knockdown-effect-rule-20261209",
+      "wide4-7.2-ability-ahri-e-effect-rule-20261209",
+      "wide4-7.2-ability-amumu-r-effect-rule-20261209",
+      "wide4-7.2-ability-jinx-e-effect-rule-20261209",
+      "wide4-7.2-ability-lissandra-r-effect-rule-20261209",
+      "wide4-7.2-ability-vex-p-effect-rule-20261209",
+      "wide4-7.2-ability-viktor-w-effect-rule-20261209",
+      "wide4-7.2-ability-warwick-r-effect-rule-20261209",
+      "wide4-7.2-ability-yone-r-effect-rule-20261209",
+      "wide4-7.2-ability-poppy-w-effect-rule-20261209",
+      "wide4-7.2-mechanic-true-damage-amplification-effect-rule-20261209",
+      "wide4-7.2-map-vision-score-rule-20261209",
+      "wide4-unknown-ability-poppy-w-effect-rule-20261209",
+      "wide4-unknown-ability-nilah-w-effect-rule-20261209",
+      "wide4-unknown-ability-xin-zhao-r-effect-rule-20261209",
+      "wide4-unknown-ability-kindred-e-effect-rule-20261209",
+      "wide4-unknown-ability-shen-p-effect-rule-20261209",
+      "wide4-unknown-ability-teemo-w-effect-rule-20261209",
+      "wide4-unknown-ability-yone-q-effect-rule-20261209",
+      "wide4-unknown-ability-zoe-w-effect-rule-20261209",
+      "wide4-6.0-champion-rammus-stats-base-health-20261209",
+      "wide4-6.0-champion-rammus-stats-health-growth-20261209",
+      "wide4-6.0-champion-rammus-stats-base-armor-20261209",
+      "wide4-6.0-champion-rammus-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-dr-mundo-stats-base-health-20261209",
+      "wide4-6.0-champion-dr-mundo-stats-health-growth-20261209",
+      "wide4-6.0-champion-dr-mundo-stats-base-armor-20261209",
+      "wide4-6.0-champion-dr-mundo-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-malphite-stats-base-health-20261209",
+      "wide4-6.0-champion-malphite-stats-health-growth-20261209",
+      "wide4-6.0-champion-malphite-stats-base-armor-20261209",
+      "wide4-6.0-champion-malphite-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-nunu-willump-stats-base-health-20261209",
+      "wide4-6.0-champion-nunu-willump-stats-health-growth-20261209",
+      "wide4-6.0-champion-nunu-willump-stats-base-armor-20261209",
+      "wide4-6.0-champion-nunu-willump-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-irelia-stats-base-health-20261209",
+      "wide4-6.0-champion-irelia-stats-health-growth-20261209",
+      "wide4-6.0-champion-irelia-stats-base-armor-20261209",
+      "wide4-6.0-champion-irelia-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-olaf-stats-base-health-20261209",
+      "wide4-6.0-champion-olaf-stats-health-growth-20261209",
+      "wide4-6.0-champion-olaf-stats-base-armor-20261209",
+      "wide4-6.0-champion-olaf-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-darius-stats-base-health-20261209",
+      "wide4-6.0-champion-darius-stats-health-growth-20261209",
+      "wide4-6.0-champion-darius-stats-base-armor-20261209",
+      "wide4-6.0-champion-darius-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-fiora-stats-base-health-20261209",
+      "wide4-6.0-champion-fiora-stats-health-growth-20261209",
+      "wide4-6.0-champion-fiora-stats-base-armor-20261209",
+      "wide4-6.0-champion-fiora-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-garen-stats-base-health-20261209",
+      "wide4-6.0-champion-garen-stats-health-growth-20261209",
+      "wide4-6.0-champion-garen-stats-base-armor-20261209",
+      "wide4-6.0-champion-gwen-stats-base-health-20261209",
+      "wide4-6.0-champion-gwen-stats-health-growth-20261209",
+      "wide4-6.0-champion-gwen-stats-base-armor-20261209",
+      "wide4-6.0-champion-gwen-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-jarvan-iv-stats-base-health-20261209",
+      "wide4-6.0-champion-jarvan-iv-stats-health-growth-20261209",
+      "wide4-6.0-champion-jarvan-iv-stats-base-armor-20261209",
+      "wide4-6.0-champion-jarvan-iv-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-jax-stats-base-health-20261209",
+      "wide4-6.0-champion-jax-stats-health-growth-20261209",
+      "wide4-6.0-champion-jax-stats-base-armor-20261209",
+      "wide4-6.0-champion-jax-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-jayce-stats-base-health-20261209",
+      "wide4-6.0-champion-jayce-stats-health-growth-20261209",
+      "wide4-6.0-champion-jayce-stats-base-armor-20261209",
+      "wide4-6.0-champion-jayce-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-camille-stats-base-health-20261209",
+      "wide4-6.0-champion-camille-stats-health-growth-20261209",
+      "wide4-6.0-champion-camille-stats-base-armor-20261209",
+      "wide4-6.0-champion-camille-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-renekton-stats-base-health-20261209",
+      "wide4-6.0-champion-renekton-stats-health-growth-20261209",
+      "wide4-6.0-champion-renekton-stats-base-armor-20261209",
+      "wide4-6.0-champion-renekton-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-lee-sin-stats-base-health-20261209",
+      "wide4-6.0-champion-lee-sin-stats-health-growth-20261209",
+      "wide4-6.0-champion-lee-sin-stats-base-armor-20261209",
+      "wide4-6.0-champion-lee-sin-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-lillia-stats-base-health-20261209",
+      "wide4-6.0-champion-lillia-stats-health-growth-20261209",
+      "wide4-6.0-champion-lillia-stats-base-armor-20261209",
+      "wide4-6.0-champion-lillia-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-nasus-stats-base-health-20261209",
+      "wide4-6.0-champion-nasus-stats-health-growth-20261209",
+      "wide4-6.0-champion-nasus-stats-base-armor-20261209",
+      "wide4-6.0-champion-nasus-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-pantheon-stats-base-health-20261209",
+      "wide4-6.0-champion-pantheon-stats-health-growth-20261209",
+      "wide4-6.0-champion-pantheon-stats-base-armor-20261209",
+      "wide4-6.0-champion-pantheon-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-riven-stats-base-health-20261209",
+      "wide4-6.0-champion-riven-stats-health-growth-20261209",
+      "wide4-6.0-champion-riven-stats-base-armor-20261209",
+      "wide4-6.0-champion-riven-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-sett-stats-base-health-20261209",
+      "wide4-6.0-champion-sett-stats-health-growth-20261209",
+      "wide4-6.0-champion-sett-stats-base-armor-20261209",
+      "wide4-6.0-champion-sett-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-swain-stats-base-health-20261209",
+      "wide4-6.0-champion-swain-stats-health-growth-20261209",
+      "wide4-6.0-champion-swain-stats-base-armor-20261209",
+      "wide4-6.0-champion-wukong-stats-base-health-20261209",
+      "wide4-6.0-champion-wukong-stats-health-growth-20261209",
+      "wide4-6.0-champion-wukong-stats-base-armor-20261209",
+      "wide4-6.0-champion-wukong-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-tryndamere-stats-base-health-20261209",
+      "wide4-6.0-champion-tryndamere-stats-health-growth-20261209",
+      "wide4-6.0-champion-tryndamere-stats-base-armor-20261209",
+      "wide4-6.0-champion-tryndamere-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-vi-stats-base-health-20261209",
+      "wide4-6.0-champion-vi-stats-health-growth-20261209",
+      "wide4-6.0-champion-vi-stats-base-armor-20261209",
+      "wide4-6.0-champion-vi-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-warwick-stats-base-health-20261209",
+      "wide4-6.0-champion-warwick-stats-health-growth-20261209",
+      "wide4-6.0-champion-warwick-stats-base-armor-20261209",
+      "wide4-6.0-champion-warwick-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-shyvana-stats-base-health-20261209",
+      "wide4-6.0-champion-shyvana-stats-health-growth-20261209",
+      "wide4-6.0-champion-shyvana-stats-base-armor-20261209",
+      "wide4-6.0-champion-shyvana-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-yasuo-stats-base-health-20261209",
+      "wide4-6.0-champion-yasuo-stats-health-growth-20261209",
+      "wide4-6.0-champion-yasuo-stats-base-armor-20261209",
+      "wide4-6.0-champion-yasuo-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-yone-stats-base-health-20261209",
+      "wide4-6.0-champion-yone-stats-health-growth-20261209",
+      "wide4-6.0-champion-yone-stats-base-armor-20261209",
+      "wide4-6.0-champion-yone-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-mordekaiser-stats-base-health-20261209",
+      "wide4-6.0-champion-mordekaiser-stats-health-growth-20261209",
+      "wide4-6.0-champion-mordekaiser-stats-base-armor-20261209",
+      "wide4-6.0-champion-mordekaiser-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-hecarim-stats-base-health-20261209",
+      "wide4-6.0-champion-hecarim-stats-health-growth-20261209",
+      "wide4-6.0-champion-hecarim-stats-base-armor-20261209",
+      "wide4-6.0-champion-hecarim-stats-magic-resistance-growth-20261209",
+      "wide4-6.0-champion-viego-stats-base-health-20261209",
+      "wide4-6.0-champion-viego-stats-health-growth-20261209",
+      "wide4-6.0-champion-viego-stats-base-armor-20261209",
+      "wide4-6.0-champion-ambessa-stats-base-health-20261209",
+      "wide4-6.0-champion-ambessa-stats-health-growth-20261209",
+      "wide4-6.0-champion-ambessa-stats-base-armor-20261209",
+      "wide4-6.0-champion-ambessa-stats-magic-resistance-growth-20261209",
+      "wide4-7.0-mechanic-turret-damage-turret-consecutive-hit-multiplier-20261209",
+      "wide4-7.0-mechanic-multi-champion-turret-dive-effect-rule-20261209",
+      "wide4-7.0-mechanic-baron-gaze-effect-rule-20261209",
+      "wide4-7.0-game_rule-solo-lane-experience-rule-20261209",
+      "wide4-7.0-game_rule-equipment-exclusivity-rule-20261209",
+      "wide4-7.0-map-jungle-respawn-indicators-rule-20261209",
+      "wide4-7.0-mechanic-champion-takedown-bounty-effect-rule-20261209",
+      "wide4-7.0-item-harmonic-echo-effect-rule-20261209",
+      "wide4-7.0-item-liandry-s-torment-effect-rule-20261209",
+      "wide4-7.0-item-phantom-dancer-effect-rule-20261209",
+      "wide4-6.2e-ability-pantheon-e-effect-rule-20261209",
+      "wide4-2.2-ability-pantheon-q-effect-rule-20261209",
+      "wide4-6.3-ability-senna-q-effect-rule-20261209",
+      "wide4-4.3b-ability-fiora-q-effect-rule-20261209",
+      "wide4-4.3b-ability-irelia-w-damage-base-by-rank-20261209",
+      "wide4-4.3b-ability-irelia-w-effect-rule-20261209",
+      "wide4-4.3b-champion-jayce-stats-base-attack-damage-20261209",
+      "wide4-3.3-champion-jax-stats-base-attack-damage-20261209",
+      "wide4-3.3-ability-jax-p-effect-rule-20261209",
+      "wide4-3.3-ability-jax-q-damage-base-by-rank-20261209",
+      "wide4-3.3-ability-karma-q-cost-20261209",
+      "wide4-3.3-ability-karma-e-shield-base-by-rank-20261209",
+      "wide4-3.3-ability-karma-e-shield-maximum-base-by-rank-20261209",
+      "wide4-3.3-ability-leona-e-range-published-20261209",
+      "wide4-3.3-ability-leona-r-range-published-20261209",
+      "wide4-3.3-ability-lux-w-shield-maximum-base-by-rank-20261209",
+      "wide4-3.3-ability-lux-w-shield-maximum-ap-ratio-20261209",
+      "wide4-3.2-ability-seraphine-q-damage-base-by-rank-20261209",
+      "wide4-3.2-ability-seraphine-q-damage-ap-ratio-20261209",
+      "wide4-3.2-ability-seraphine-e-damage-base-by-rank-20261209",
+      "wide4-3.2-ability-seraphine-e-damage-ap-ratio-20261209",
+      "wide4-3.2-ability-karma-q-damage-base-by-rank-20261209",
+      "wide4-3.2-ability-galio-w-damage-base-by-rank-20261209",
+      "wide4-3.2-ability-galio-w-damage-ap-ratio-20261209",
+      "wide4-3.2-ability-galio-w-effect-rule-20261209",
+      "wide4-2.2a-ability-diana-e-effect-rule-20261209",
+      "wide4-2.2a-champion-diana-stats-base-health-20261209",
+      "wide4-2.2a-ability-galio-p-effect-rule-20261209",
+      "wide4-2.2a-ability-galio-p-damage-base-range-20261209",
+      "wide4-2.2a-ability-galio-w-cooldown-by-rank-20261209",
+      "wide4-2.2a-ability-galio-w-damage-ap-ratio-20261209",
+      "wide4-2.2a-ability-galio-e-range-published-20261209",
+      "wide4-2.2a-champion-galio-stats-base-health-20261209",
+      "wide4-2.2a-ability-blitzcrank-q-damage-base-by-rank-20261209",
+      "wide4-2.2a-ability-blitzcrank-w-effect-rule-20261209",
+      "wide4-2.2a-champion-dr-mundo-stats-base-attack-damage-20261209",
+      "wide4-2.2a-champion-dr-mundo-stats-base-health-20261209",
+      "wide4-2.2a-champion-dr-mundo-stats-base-armor-20261209",
+      "wide4-2.2-champion-orianna-stats-base-health-20261209",
+      "wide4-2.2-ability-jhin-e-effect-rule-20261209",
+      "wide4-7.3f-ability-irelia-q-effect-rule-20261209",
+      "wide4-7.3f-ability-lucian-p-effect-rule-20261209",
+      "wide4-7.3f-ability-shen-r-effect-rule-20261209",
+      "wide4-7.3f-mechanic-conservation-effect-rule-20261209",
+      "wide4-7.3d-mechanic-minion-push-advantage-effect-rule-20261209",
+      "wide4-7.3d-ability-singed-w-effect-rule-20261209"
+    ],
+    "by_domain": {
+      "mechanic": 8,
+      "ability": 53,
+      "map": 2,
+      "champion": 137,
+      "game_rule": 2,
+      "item": 3
+    },
+    "source_pages": [
+      "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-2-2/",
+      "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-6-0/",
+      "https://wildrift.leagueoflegends.com/en-sg/champions/nilah/",
+      "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-3-2/",
+      "https://wildrift.leagueoflegends.com/en-us/champions/kindred/",
+      "https://wildrift.leagueoflegends.com/en-us/champions/poppy/",
+      "https://wildrift.leagueoflegends.com/en-us/champions/shen/",
+      "https://wildrift.leagueoflegends.com/en-us/champions/teemo/",
+      "https://wildrift.leagueoflegends.com/en-us/champions/xin-zhao/",
+      "https://wildrift.leagueoflegends.com/en-us/champions/yone/",
+      "https://wildrift.leagueoflegends.com/en-us/champions/zoe/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-2a/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-3/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-3b/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2e/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+      "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/"
+    ],
+    "skipped_existing_scope": [
+      "ability:veigar-e|effect.rule|7.2|global|standard_balance",
+      "ability:olaf-q|effect.rule|unknown|unspecified|unspecified",
+      "ability:jarvan-iv-w|shield.max_health_ratio|4.3b|global|standard_balance",
+      "ability:jax-e|cooldown.by_rank|3.3|global|standard_balance",
+      "ability:jhin-w|effect.rule|3.3|global|standard_balance",
+      "ability:orianna-q|damage.ap_ratio|2.2|global|standard_balance",
+      "ability:orianna-q|cooldown.by_rank|2.2|global|standard_balance",
+      "ability:pantheon-e|effect.rule|2.2|global|standard_balance",
+      "ability:irelia-q|healing.attack_damage_by_rank|7.3f|global|standard_balance",
+      "ability:irelia-q|damage.attack_damage_ratio|7.3f|global|standard_balance",
+      "ability:irelia-p|buff.attack_speed_range|7.3f|global|standard_balance",
+      "ability:irelia-p|damage.base_range|7.3f|global|standard_balance",
+      "ability:irelia-p|damage.bonus_ad_ratio|7.3f|global|standard_balance",
+      "ability:lucian-p|damage.second_hit_ad_ratio_by_tier|7.3f|global|standard_balance"
+    ],
+    "withheld": [
+      [
+        "7.0",
+        "item:redemption",
+        "effect.rule",
+        "catalog identity not confirmed"
+      ],
+      [
+        "4.3b",
+        "ability:irelia-q",
+        "effect.rule",
+        "identity or field meaning mismatch"
+      ],
+      [
+        "2.2",
+        "ability:jhin-e",
+        "damage.minion_multiplier",
+        "identity or field meaning mismatch"
+      ],
+      [
+        "2.2",
+        "ability:teemo-e",
+        "duration",
+        "identity or field meaning mismatch"
+      ]
+    ],
+    "conflict_review": [],
+    "component_before": {
+      "local_only_slots": 66,
+      "components": 78,
+      "component_families": {
+        "damage": 74,
+        "shield": 3,
+        "healing": 1
+      },
+      "slots_by_model_family": {
+        "damage": 64,
+        "shield": 3,
+        "healing": 1
+      },
+      "non_damage_only_slots": [
+        "ability:jarvan-iv-w",
+        "ability:morgana-e"
+      ],
+      "mixed_family_slots": [
+        "ability:orianna-e",
+        "ability:senna-q"
+      ],
+      "parameters": 169,
+      "parameters_with_candidate": 113,
+      "schema_mapping_review": 0,
+      "mechanism_questions": 209,
+      "admitted_components": 0,
+      "admitted_slots": 0,
+      "parameter_states": {
+        "other_scope_only": 113,
+        "no_reference": 56
+      },
+      "slot_rule_states": {
+        "no_reference": 30,
+        "other_scope_only": 36
+      }
+    },
+    "component_after": {
+      "local_only_slots": 66,
+      "components": 78,
+      "component_families": {
+        "damage": 74,
+        "shield": 3,
+        "healing": 1
+      },
+      "slots_by_model_family": {
+        "damage": 64,
+        "shield": 3,
+        "healing": 1
+      },
+      "non_damage_only_slots": [
+        "ability:jarvan-iv-w",
+        "ability:morgana-e"
+      ],
+      "mixed_family_slots": [
+        "ability:orianna-e",
+        "ability:senna-q"
+      ],
+      "parameters": 169,
+      "parameters_with_candidate": 113,
+      "schema_mapping_review": 0,
+      "mechanism_questions": 209,
+      "admitted_components": 0,
+      "admitted_slots": 0,
+      "parameter_states": {
+        "other_scope_only": 113,
+        "no_reference": 56
+      },
+      "slot_rule_states": {
+        "no_reference": 29,
+        "other_scope_only": 37
+      }
+    },
+    "coverage_before": {
+      "nominal_slots_with_any_reference": 251,
+      "nominal_slots_with_effect_rule": 133,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    },
+    "coverage_after": {
+      "nominal_slots_with_any_reference": 278,
+      "nominal_slots_with_effect_rule": 159,
+      "nominal_slots_exact_ranked_global": 0,
+      "distinct_subability_ids": [
+        "ability:hwei-ee",
+        "ability:hwei-qq",
+        "ability:hwei-qw",
+        "ability:hwei-we",
+        "ability:hwei-ww"
+      ],
+      "unresolved_ability_ids": []
+    },
+    "strategy_rule_queue_before": 59,
+    "strategy_rule_queue_after": 50,
+    "shared_before": [
+      "ability:alistar-r",
+      "ability:fizz-e",
+      "ability:milio-r",
+      "ability:shen-w",
+      "ability:sivir-e",
+      "ability:teemo-q"
+    ],
+    "shared_after": [
+      "ability:alistar-r",
+      "ability:fizz-e",
+      "ability:milio-r",
+      "ability:shen-w",
+      "ability:sivir-e",
+      "ability:teemo-q"
+    ],
+    "limitations": [
+      "6.0 cohort covers explicitly changed durability terms only, historical values, no carry-forward. 7.0 and 7.2 mechanics are scope-specific publisher announcements; no inferred exception order.",
+      "Shared six defensive semantics remain unresolved: champion pages often render different abilities; do not derive rules from headings. 7.2c Orianna E changes in AAA ARAM excluded from standard balance.",
+      "Cooldown-only Singed W reference does not establish grounding or blink exceptions. No model admission; all 169 parameters still unadmitted.",
+      "Connector-generated derived reports; native QA pending. Prior Laboratory cancelled, not a pass. No scoring, runtime, protected inputs or release changes."
+    ]
   }
 }

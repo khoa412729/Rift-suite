@@ -794,12 +794,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "Wide3 publisher references — native Core acceptance",
+    "active_batch": "Wide4 scoped combat systems and durability references",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
-    "status": "WIDE3_CORE_YI_PASS_CONSUMER_PENDING",
+    "status": "WIDE4_CANDIDATE_QA_PENDING",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Target the 56 missing parameter references and 59 Strategist rule gaps; prioritize component and condition identity, six shared defensive/cleanse semantics and exact item passives. No speculative facts.",
+    "next": "Native QA; continue actual 56 parameter gaps and exact shared defenses; use source attribution, do not mistake rule presence for semantics.",
     "tested_commit": "16fab088f3d133033a93669a2221815c6c5b91cb",
     "core_ci": 48239544976
   }
