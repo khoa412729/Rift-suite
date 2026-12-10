@@ -13,8 +13,8 @@
   "policy": "Internal documentary review only. File inventory is not claim coverage. Sample facts are literal visible UI observations, not independent gameplay observations, canonical admission, exact patch or legal-mode proof. Preserve conflicts. Map-specific records require explicit scope; do not import ARAM variants. Existing rights and release gates remain. No raw images in repository. Owner confirms supplied batch is the current patch as of 2026-12-10; prioritize owner evidence for visible compatible fields. Numeric patch label and independent gameplay verification remain separate.",
   "counts": {
     "files": 165,
-    "visually_reviewed": 73,
-    "pending": 92,
+    "visually_reviewed": 93,
+    "pending": 72,
     "gameplay_tests": 0,
     "canonical_admissions": 0,
     "direct_owner_attachments": 1
@@ -2339,140 +2339,441 @@
           "name": "Screenshot_2026-12-10-21-57-19-844_com.riotgames.league.wildriftvn.jpg",
           "bytes": 934215,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "459c12c69f77cf63bbfa29a699bde41d03f679cc6b7c877c1b4cf06e88f43ffc",
+            "entity_candidate": "Trụ Trong / Inner turret",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "plate_reward_health_thresholds": [
+                0.9,
+                0.75,
+                0.55,
+                0.3,
+                0
+              ],
+              "plate_reward_gold": 120,
+              "plate_reward_recipients": "nearby allied champions",
+              "destroy_reward_gold": 25,
+              "destroy_reward_recipients": "allied champions",
+              "plate_defense_displayed_stacks": 20,
+              "plate_defense_duration_s": 30,
+              "additional_armor_mr_per_nearby_enemy_champion": 5
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1l3X9oia2bQZJs_0upwHgpEiWboHO0337",
           "name": "Screenshot_2026-12-10-21-57-22-761_com.riotgames.league.wildriftvn.jpg",
           "bytes": 947940,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "e0b1b98167cfddd59903aed643a8ec244103d833bec33a2ad2ce0cc923a9903d",
+            "entity_candidate": "Trụ Trong / Inner turret",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "initial_target": "first enemy entering range",
+              "champion_aggro_trigger": "attack enemy champion within enemy turret range",
+              "champion_aggro_priority": "highest",
+              "champion_damage_buff_duration_s": 2,
+              "damage_increase_per_stack_displayed": 0.5,
+              "max_stacks": 4
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1Q-bOpE4CnPTI_UJIIR35Huh8xU9dALwh",
           "name": "Screenshot_2026-12-10-21-57-25-259_com.riotgames.league.wildriftvn.jpg",
           "bytes": 942024,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "0d6847f35afffb282c8d754ba1491266e115488ffb61d12d71b3bf0b27213993",
+            "entity_candidate": "Trụ Trong / Inner turret",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "reveals_enemies_nearby": true,
+              "no_enemy_minions_in_range_damage_taken_reduction": 0.75,
+              "no_enemy_minions_in_range_outgoing_damage_increase": 0.1,
+              "crystal_detonation_disabled_under_backdoor_protection": true,
+              "extra_damage_removed_at_minute": 18
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1H_LAcUV5o8Y7pIPbRB3_OOAFTrhs9M42",
           "name": "Screenshot_2026-12-10-21-57-27-515_com.riotgames.league.wildriftvn.jpg",
           "bytes": 965503,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "f06862294e99ac15c08a08b04432c71f0bbc44137e0727271f4f7a2e67da9720",
+            "entity_candidate": "Trụ Trong / Inner turret",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "crystals_only_on_attackable_turrets": true,
+              "inner_and_inhibitor_crystals_blocked_while_outer_turrets_remain": true,
+              "first_champion_attack_on_crystal_detonates": true,
+              "detonation_damage_type": "true",
+              "growth_restarts_after_detonation": true,
+              "first_growth_start_s": 50,
+              "enemy_champion_proximity_threshold": 850
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1LD-rPfkFUb1w8QTtOE6xH4Oiwvc07nHl",
           "name": "Screenshot_2026-12-10-21-57-31-034_com.riotgames.league.wildriftvn.jpg",
           "bytes": 956320,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "61360155c0a3c5c354c6be136597315e2f1fb65e2711489ddcfcf61e9e3fa213",
+            "entity_candidate": "Trụ Trong / Inner turret",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "nearby_enemy_at_growth_start_prevents_detonatable_crystal_formation": true,
+              "growth_progress_continues_during_proximity": true,
+              "accumulated_crystals_form_when_no_enemy_nearby": true,
+              "low_growth_duration_s": 30,
+              "low_growth_reduced_detonation_damage": true,
+              "advanced_growth_duration_s": 160
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1Vu5BpI4f4Fnl3f6h8e7-taOeelmgN_Aa",
           "name": "Screenshot_2026-12-10-21-57-34-103_com.riotgames.league.wildriftvn.jpg",
           "bytes": 918043,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "2e0a5b6ade1a995c3a5c64171c59d03002a7e3ef8994923d265df1bc3d8b681a",
+            "entity_candidate": "Trụ Trong / Inner turret",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "low_growth_duration_s": 30,
+              "low_growth_reduced_detonation_damage": true,
+              "advanced_growth_duration_s": 160,
+              "advanced_growth_detonation_damage_increases_with_time": true,
+              "high_growth_max_true_damage": true
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1n62FM6vnyCGfncRIChFSajY6p4QdYJdr",
           "name": "Screenshot_2026-12-10-21-57-39-628_com.riotgames.league.wildriftvn.jpg",
           "bytes": 915094,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "31ed0d5189ac0cb80ca3099a219273d4c70fcb7582bfff3f0810c119a0ef6c34",
+            "entity_candidate": "Trụ Ngoài / Outer turret",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "strong_early_defense": true,
+              "attack_speed_increases_against_champions": true,
+              "damage_stacks_faster_against_champions": true,
+              "while_outer_plate_shield_active_damage_increase_by_nearby_enemy_champions": [
+                {
+                  "count": 4,
+                  "ratio": 0.25
+                },
+                {
+                  "count": 5,
+                  "ratio": 0.5
+                }
+              ]
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1rx9ftmgQGNUIwuctLjrIdBdbKMmacOKC",
           "name": "Screenshot_2026-12-10-21-57-42-576_com.riotgames.league.wildriftvn.jpg",
           "bytes": 901184,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "637e43f480066142479f00524124c9c1561f7209fbeff454d60827e22ba8c193",
+            "entity_candidate": "Trụ Ngoài / Outer turret",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "first_champion_attack_on_crystal_detonates": true,
+              "detonation_damage_type": "true",
+              "plate_rewards_gold_to_nearby_allied_champions": true,
+              "all_turrets_extra_damage_from_melee_champions": 0.2
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1wISMgbPFEcAbB0kB8hHByWDfOTBat64A",
           "name": "Screenshot_2026-12-10-21-57-47-569_com.riotgames.league.wildriftvn.jpg",
           "bytes": 939616,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "432e4e813a77d8822b5d5d07810f280409a4e745bbd204a6dda4bc1c3ac789a3",
+            "entity_candidate": "Trụ Ngoài / Outer turret",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "plate_reward_health_thresholds": [
+                0.9,
+                0.75,
+                0.55,
+                0.3,
+                0
+              ],
+              "plate_reward_gold": 140,
+              "plate_reward_recipients": "nearby allied champions",
+              "destroy_reward_gold": 50,
+              "destroy_reward_recipients": "allied champions",
+              "first_turret_extra_gold": 150,
+              "first_turret_extra_gold_recipients": "nearby allied champions",
+              "plate_defense_displayed_stacks": 30,
+              "plate_defense_duration_s": 20
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1cQvdxVAH6LV8vDUs3NGKw5y1JP2SjPr0",
           "name": "Screenshot_2026-12-10-21-57-50-982_com.riotgames.league.wildriftvn.jpg",
           "bytes": 903315,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "f7b75d31cc7c30ca1fe2cba83e1525c24bb6415e13324b623a14219751569dcf",
+            "entity_candidate": "Trụ Ngoài / Outer turret",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "plate_defense_duration_s": 20,
+              "additional_armor_mr_per_nearby_enemy_champion": 5,
+              "initial_target": "first enemy entering range",
+              "champion_aggro_trigger": "attack enemy champion within enemy turret range",
+              "champion_aggro_priority": "highest"
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1FqJukLLhQ-gbQRPM9fV8VdMFFq0-p_d1",
           "name": "Screenshot_2026-12-10-21-57-53-963_com.riotgames.league.wildriftvn.jpg",
           "bytes": 929283,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "bcb340edc2d3009a4b23e5f1f823ff210fcb688d742a9af4782d85b996796337",
+            "entity_candidate": "Trụ Ngoài / Outer turret",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "armor_penetration": 0.5,
+              "champion_damage_buff_duration_s": 2,
+              "next_attack_damage_increase": 0.5,
+              "max_bonus_damage_ratio": 3,
+              "reveals_hidden_nearby": true
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1p1FrYo6A-g2HvBPb-r3LVFmCTi16kODS",
           "name": "Screenshot_2026-12-10-21-57-58-197_com.riotgames.league.wildriftvn.jpg",
           "bytes": 930501,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "c8513615ad82089169ee25be8837abd51ff97cb93a5220b46d69b0f5f6ac46db",
+            "entity_candidate": "Trụ Ngoài / Outer turret",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "no_enemy_minions_in_range_damage_taken_reduction": 0.75,
+              "no_enemy_minions_in_range_outgoing_damage_increase": 0.1,
+              "crystal_detonation_disabled_under_backdoor_protection": true,
+              "extra_damage_removed_at_minute": 18,
+              "crystals_only_on_attackable_turrets": true
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1kM-Wz4rrVJCOMS4uMyxKeun3vN6UPwPB",
           "name": "Screenshot_2026-12-10-21-58-02-900_com.riotgames.league.wildriftvn.jpg",
           "bytes": 947142,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "b6fffb2ee034d51c9f5f71a166a50a7490ef8bac499d352d336575c4b9fd12df",
+            "entity_candidate": "Trụ Ngoài / Outer turret",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "crystals_only_on_attackable_turrets": true,
+              "inner_and_inhibitor_crystals_blocked_while_outer_turrets_remain": true,
+              "first_champion_attack_on_crystal_detonates": true,
+              "detonation_damage_type": "true",
+              "growth_restarts_after_detonation": true,
+              "first_growth_start_s": 50,
+              "enemy_champion_proximity_threshold": 850
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1HjSrefZxeWoYBDSM_ixcaLrmtopTziYA",
           "name": "Screenshot_2026-12-10-21-58-06-021_com.riotgames.league.wildriftvn.jpg",
           "bytes": 934662,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "ba925cd88e60d8715fbb941f54ed6a586ce9b21349cb50a1a7b3a1f799f8a795",
+            "entity_candidate": "Trụ Ngoài / Outer turret",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "nearby_enemy_at_growth_start_prevents_detonatable_crystal_formation": true,
+              "growth_progress_continues_during_proximity": true,
+              "accumulated_crystals_form_when_no_enemy_nearby": true,
+              "low_growth_duration_s": 30,
+              "low_growth_reduced_detonation_damage": true,
+              "advanced_growth_duration_s": 160,
+              "advanced_growth_detonation_damage_increases_with_time": true
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1StnNOvgjVrFEdPUBEZEQRsFyHlINxgqm",
           "name": "Screenshot_2026-12-10-21-58-09-525_com.riotgames.league.wildriftvn.jpg",
           "bytes": 932969,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "b1ef23e628e61e523eaea5d993cbc988932e589b6a654ea830d8dd7b3506c3a9",
+            "entity_candidate": "Trụ Ngoài / Outer turret",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "advanced_growth_duration_s": 160,
+              "high_growth_max_true_damage": true,
+              "weakening_start_minute": 5,
+              "weakening_end_minute": 7,
+              "weakening_interval_s": 30,
+              "armor_mr_loss_per_interval": 15,
+              "max_armor_mr_loss": 60
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1C5rkbTjy4oKhlHwmuB_XLol94MD9uuLv",
           "name": "Screenshot_2026-12-10-21-58-11-740_com.riotgames.league.wildriftvn.jpg",
           "bytes": 899321,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "a2e879420d07c0b3cb33fb6bce5b72c8ae2ad66194908177fcf99ea10bb5f20f",
+            "entity_candidate": "Trụ Ngoài / Outer turret",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "weakening_start_minute": 5,
+              "weakening_end_minute": 7,
+              "weakening_interval_s": 30,
+              "armor_mr_loss_per_interval": 15,
+              "max_armor_mr_loss": 60,
+              "plate_reward_gold_loss_per_interval": 10,
+              "max_plate_reward_gold_loss": 40
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1cL6A5XMmTrvw4dicsUmJUrs4B7nHObCo",
           "name": "Screenshot_2026-12-10-21-58-16-359_com.riotgames.league.wildriftvn.jpg",
           "bytes": 912668,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "00817e908796d8149f5e5e98a6c4ef2380d74d36e0bae95ad2f55c4c69e7b251",
+            "entity_candidate": "Quả Hồi Phục / Honeyfruit",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "sprout_respawn_after_destroyed_s": 45,
+              "growth_duration_displayed_s": 75,
+              "first_growth_near_turret_s": 45,
+              "fruit_count": 3,
+              "destroy_trigger": "attack",
+              "fruit_restores_health_and_mana": true
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1KKrPj7v_9STl7FrB2BYvjD3lkxHDl9V4",
           "name": "Screenshot_2026-12-10-21-58-23-334_com.riotgames.league.wildriftvn.jpg",
           "bytes": 928831,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "a550b68b29b27a80cfb09f343b4899bca34464a33f3aeadf3ddabc93311a5acc",
+            "entity_candidate": "Quả Hồi Phục / Honeyfruit",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "mature_plant_fruit_count": 3,
+              "destroy_trigger": "basic attack",
+              "fruit_collectible_by_champions": true,
+              "fruit_restores_health_and_mana": true,
+              "fruit_applies_short_slow": true,
+              "sprout_respawn_after_destroyed_s": 45,
+              "sprout_untargetable_by_attacks": true
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1mCGP8nboJJobcJ9jw8taNN2vepOSrW31",
           "name": "Screenshot_2026-12-10-21-58-25-419_com.riotgames.league.wildriftvn.jpg",
           "bytes": 921933,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "eb4efd1f68b73837d74a0fb30a42bf3caf4d4f49e5534c2d04039af899439fad",
+            "entity_candidate": "Quả Hồi Phục / Honeyfruit",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "sprout_respawn_after_destroyed_s": 45,
+              "sprout_untargetable_by_attacks": true,
+              "river_and_turret_plant_regrowth_displayed_s": 75,
+              "first_regrowth_near_turret_s": 45
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1RdlCeBlcoymDc-JQDFG58ijSWFtFGl2L",
           "name": "Screenshot_2026-12-10-21-58-31-609_com.riotgames.league.wildriftvn.jpg",
           "bytes": 836244,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "386c6eaae6e384a41a7a4beed87f08a02eb7df0576aae85e2d0deb60beb2264d",
+            "entity_candidate": "Cóc Thành Tinh / Gromp",
+            "locator": "Wild Rift map guide, left scrollable text",
+            "facts": {
+              "first_spawn_s": 20,
+              "respawn_s": 110,
+              "rewards": [
+                "experience",
+                "gold"
+              ]
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Only visible clauses; preserve tower-specific differences, no inferred gold splitting, crystal damage curve, regen arithmetic, hidden timings or growth timer composition."
+          }
         },
         {
           "id": "1VsBbkqBpYTjtM8EyJsKWawkllg3ps3Uk",
@@ -2998,7 +3299,7 @@
   "validation": {
     "unique_file_ids": true,
     "all_jpeg": true,
-    "raw_sha256_for_sample_count": 73,
+    "raw_sha256_for_sample_count": 93,
     "independent_review": false,
     "ci": "pending",
     "direct_attachment_hash_count": 1
@@ -3178,10 +3479,10 @@
   },
   "map_folder_review": {
     "state": "partial_visual_extract",
-    "reviewed": 16,
+    "reviewed": 36,
     "total": 108,
     "scope": "Wild Rift map tab, explicit other modes kept separate. Scroll continuations joined by title and overlapping text.",
-    "last_capture": "21-56-20-982",
-    "next": "Continue from 21-57-19-844."
+    "last_capture": "21-58-31-609",
+    "next": "Continue from 21-58-37-633."
   }
 }

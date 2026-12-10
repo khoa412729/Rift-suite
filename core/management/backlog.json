@@ -1853,13 +1853,13 @@
       "baseline": "966f6f1fcfb49b6749b5b30f819bbc08a6a58bc7",
       "counts": {
         "files": 165,
-        "visually_reviewed": 73,
-        "pending": 92,
+        "visually_reviewed": 93,
+        "pending": 72,
         "gameplay_tests": 0,
         "canonical_admissions": 0,
         "direct_owner_attachments": 1
       },
-      "next": "Continue remaining 92 Map Elements images from 21-57-19-844 in capture order; preserve independent scope.",
+      "next": "Continue remaining 72 Map Elements images from 21-58-37-633 in capture order.",
       "prior_ci": [
         {
           "id": 48579296369,
@@ -1884,7 +1884,7 @@
       "item_folder_review": "22/22 selected tooltip images reviewed; not complete item catalog",
       "spell_folder_review": "13/13 screenshots; 8 standard spell candidates and Arena Teleport exclusion",
       "rune_folder_review": "22/22 images; 52 distinct visible rune labels",
-      "map_folder_review": "16/108 images; Fountain, Nexus, inhibitor and inner turret introduction"
+      "map_folder_review": "36/108 images; all three turret types, Nexus, Fountain, Honeyfruit, Gromp"
     }
   }
 }
