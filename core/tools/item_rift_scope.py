@@ -176,6 +176,242 @@ def historical_purchase_conflicts(demand, entities, patch):
     return {"conflicts":conflicts,"current_shop_legal":None}
 
 
+
+# Exact-scope arithmetic expansion. Reuse the strict reviewed ledger; no new
+# coefficient database, no implicit patch carry-forward or runtime integration.
+def quantitative_catalog(records, demand):
+    receipt = current_receipt(demand)
+    follow = demand["item_rift_scope_followup"]
+    groups = {}
+    for r in records:
+        entity = receipt["aliases"].get(r["entity_id"], r["entity_id"])
+        review = receipt["reviewed_claims"].get(r["id"])
+        if (not review or entity not in receipt["catalog_ids"] or r["domain"] != "item"
+            or r["mode"] != "standard_balance" or r["region"] != "global"
+            or r["source_id"] != "riot_global" or r["value"] is None
+            or not r["field"].startswith("effect.") or r["field"] in ("effect.rule", "effect.purchase_exclusivity")
+            or review["map"] != "summoners_rift"
+            or any(review[k] != r[k] for k in ("entity_id", "patch", "field", "source_locator"))):
+            continue
+        key = (entity, r["patch"], review["variant"], r["field"])
+        groups.setdefault(key, []).append(r)
+    fields = {}
+    for key, rs in groups.items():
+        values = {json.dumps([_comparison_value(r["value"]), r["unit"]], sort_keys=True) for r in rs}
+        value = _comparison_value(rs[0]["value"])
+        unit = rs[0]["unit"]
+        if len(values) != 1:
+            kind, value = "conflict", None
+        elif unit == "formula":
+            kind = ("ambiguous_formula" if any(t["variable"] == "publisher_attack_damage_unspecified"
+                    for t in value["terms"]) else "linear_formula")
+        elif isinstance(value, list):
+            kind = "bounds_only"
+        else:
+            kind = "scalar_parameter"
+        fields[key] = {"kind": kind, "value": value, "unit": unit,
+                       "claim_ids": sorted(r["id"] for r in rs),
+                       "source_locators": sorted({r["source_locator"] for r in rs})}
+    completion = follow["completion_7_3h"]
+    items = []
+    for row in follow["catalog_candidates"]:
+        entity = row["entity_id"]
+        keys = sorted((k for k in fields if k[0] == entity), key=repr)
+        legacy = [r["key"] for r in completion["formula_references"] if r["entity_id"] == entity]
+        staged = [r for r in completion["additional_publisher_references"]
+                  if r["entity_id"] == entity and r["condition"] != "base-stat change only"]
+        composites = [k for k, spec in COMBAT_REFERENCES.items() if spec[0] == entity]
+        items.append({"entity_id": entity, "field_keys": keys, "legacy_keys": legacy,
+                      "composite_keys": composites, "staged_references": staged,
+                      "disposition": ("reviewed_quantitative_reference" if keys else
+                                      "staged_or_legacy_reference" if staged or legacy else
+                                      "no_reviewed_quantitative_effect"),
+                      "current_shop_legal": None, "current_complete_formula": None})
+    return {"fields": fields, "items": items, "runtime_activation_allowed": False}
+
+
+def _number(value):
+    if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+        raise ValueError("finite nonnegative number required")
+    return value
+
+
+def bounded(value, bounds):
+    _number(value)
+    if not bounds[0] <= value <= bounds[1]:
+        raise ValueError("outside published bounds")
+    return value
+
+
+def linear(formula, inputs):
+    terms = formula["terms"]
+    variables = {t["variable"] for t in terms}
+    if "publisher_attack_damage_unspecified" in variables or set(inputs) != variables:
+        raise ValueError("ambiguous or incorrect formula inputs")
+    result = formula["base"] + sum(t["coefficient"] * _number(inputs[t["variable"]]) for t in terms)
+    if not math.isfinite(result):
+        raise ValueError("nonfinite arithmetic result")
+    return result
+
+
+def _lookup(catalog, entity, patch, variant, field):
+    key = (entity, patch, variant, field)
+    if key not in catalog["fields"]:
+        raise ValueError("no exact reviewed field; no historical fallback")
+    row = catalog["fields"][key]
+    if row["kind"] == "conflict":
+        raise ValueError("conflicting exact-scope values")
+    return row
+
+
+def evaluate_effect_reference(catalog, entity, patch, variant, field, **inputs):
+    """Evaluate an exact typed formula or return its scalar/bounds evidence."""
+    row = _lookup(catalog, entity, patch, variant, field)
+    if row["kind"] == "ambiguous_formula":
+        raise ValueError("source variable semantics unresolved")
+    if row["kind"] == "linear_formula":
+        result = linear(row["value"], inputs)
+    else:
+        if inputs:
+            raise ValueError("scalar/bounds is evidence, not an executable scaling rule")
+        result = row["value"]
+    return {**row, "entity_id": entity, "patch": patch, "variant": variant,
+            "field": field, "result": result, "current_gameplay_verified": False,
+            "runtime_activation_allowed": False}
+
+
+# Each composite is bound to exact reviewed fields at a single patch and variant.
+# Lambdas compute isolated values, not event ordering or full combat simulation.
+COMBAT_REFERENCES = {
+    "bork_7_3_melee": ("item:blade-of-the-ruined-king", "7.3", None, ["effect.target_current_health_ratio_melee","effect.on_hit_minimum","effect.on_hit_monster_cap"], {"target_current_health":"number","monster":"bool"}, lambda c, x: min(max(c[1], c[0]*x['target_current_health']), c[2]) if x['monster'] else max(c[1], c[0]*x['target_current_health']), "raw_physical", "Historical per eligible on-hit, not attack count."),
+    "bork_7_3_ranged": ("item:blade-of-the-ruined-king", "7.3", None, ["effect.target_current_health_ratio_ranged","effect.on_hit_minimum","effect.on_hit_monster_cap"], {"target_current_health":"number","monster":"bool"}, lambda c, x: min(max(c[1], c[0]*x['target_current_health']), c[2]) if x['monster'] else max(c[1], c[0]*x['target_current_health']), "raw_physical", "Historical ranged only; no 7.3h inference."),
+    "bork_7_3h_coefficient": ("item:blade-of-the-ruined-king", "7.3h", None, ["effect.target_current_health_ratio_melee"], {"target_current_health":"number"}, lambda c, x: c[0]*x['target_current_health'], "raw_scaling_term", "Direct patch delta only; floor/cap not restated."),
+    "guinsoo_stack_bonus": ("item:guinsoo-s-rageblade", "7.3", None, ["effect.attack_speed_per_stack","effect.max_stacks"], {"stacks":"count"}, lambda c, x: c[0]*min(c[1],x['stacks']), "attack_speed_ratio", "Bonus only; not total attack speed."),
+    "terminus_dark_pen": ("item:terminus", "7.3", None, ["effect.penetration_per_stack","effect.max_stacks"], {"stacks":"count"}, lambda c, x: c[0]*min(c[1],x['stacks']), "personal_penetration_ratio", "Separate from target reduction; dark stacks only."),
+    "phantom_dancer_stack_as": ("item:phantom-dancer", "7.3", None, ["effect.attack_speed_per_stack","effect.max_stacks"], {"stacks":"count"}, lambda c, x: c[0]*min(c[1],x['stacks']), "attack_speed_ratio", "Eligible champion attacks only; not proc scheduling."),
+    "runaan_bolt": ("item:runaan-s-hurricane", "7.3", None, ["effect.bolt_damage_ratio","effect.bolt_targets"], {"attack_damage_basis":"number","eligible_secondary_targets":"count"}, lambda c, x: c[0]*x['attack_damage_basis']*min(c[1],x['eligible_secondary_targets']), "aggregate_raw_bolt_damage", "Caller supplies published damage basis; no on-hit propagation inferred."),
+    "yun_tal_crit": ("item:yun-tal-wildarrows", "7.3", None, ["effect.crit_per_attack_melee","effect.crit_per_attack_ranged","effect.crit_stack_cap"], {"eligible_attacks":"count","ranged":"bool"}, lambda c, x: min(c[2],c[1 if x['ranged'] else 0]*x['eligible_attacks']), "permanent_crit_ratio", "Only qualifying attacks; not extra on-hit."),
+    "rod_health_stack": ("item:rod-of-ages", "7.3f", None, ["effect.health_per_stack"], {"stacks":"count"}, lambda c, x: c[0]*x['stacks'], "health_scaling_term", "Caller supplies legal stack count; cap not restated."),
+    "rod_mana_stack": ("item:rod-of-ages", "7.3f", None, ["effect.mana_per_stack"], {"stacks":"count"}, lambda c, x: c[0]*x['stacks'], "mana_scaling_term", "Caller supplies legal stack count; cap not restated."),
+    "rod_mana_refund": ("item:rod-of-ages", "7.3f", None, ["effect.mana_refund_ratio"], {"eligible_mana_spent":"number"}, lambda c, x: c[0]*x['eligible_mana_spent'], "mana_refund", "Eligible expenditure supplied."),
+    "lich_bane_ap_term": ("item:lich-bane", "7.3f", None, ["effect.spellblade_ap_ratio"], {"ability_power":"number"}, lambda c, x: c[0]*x['ability_power'], "raw_ap_scaling_term", "Not full Spellblade damage."),
+    "whispering_mana": ("item:whispering-circlet", "7.3", None, ["effect.mana_per_stack","effect.mana_stack_cap"], {"eligible_triggers":"count"}, lambda c, x: min(c[1],c[0]*x['eligible_triggers']), "bonus_mana", "Window and upgrade handled separately."),
+    "diadem_heal": ("item:diadem-of-songs", "7.3", None, ["effect.diadem_heal_max_mana_ratio"], {"max_mana":"number"}, lambda c, x: c[0]*x['max_mana'], "raw_heal_per_tick", "Already eligible recipient and combat window."),
+    "warmog_health_threshold": ("item:warmog-s-armor", "7.3b", None, ["effect.trigger_health_threshold"], {"threshold_health_basis":"number"}, lambda c, x: x['threshold_health_basis'] >= c[0], "meets_numeric_threshold", "Caller supplies correct health basis; regeneration eligibility not established."),
+    "gargoyle_shield": ("item:gargoyle-stoneplate", "7.2", None, ["effect.shield_base","effect.shield_bonus_health_ratio"], {"bonus_health":"number"}, lambda c, x: c[0]+c[1]*x['bonus_health'], "raw_shield", "Before shield modifiers."),
+    "redemption_enemy_damage": ("item:redemption", "7.2", "active_rift", ["effect.target_max_health_true_damage_ratio"], {"target_max_health":"number"}, lambda c, x: c[0]*x['target_max_health'], "raw_true_damage", "Active form only; periodic 7.0 is separate."),
+    "locket_repeat_shield": ("item:locket-of-the-iron-solari", "7.2", None, ["effect.shield_range","effect.repeat_shield_multiplier"], {"level_shield":"number","repeat_within_window":"bool"}, lambda c, x: bounded(x['level_shield'],c[0])*(c[1] if x['repeat_within_window'] else 1), "raw_shield", "Per recipient; level base supplied, no interpolation."),
+    "goredrinker_damage": ("item:goredrinker", "7.2", None, ["effect.active_damage_total_ad_ratio"], {"total_ad":"number"}, lambda c, x: c[0]*x['total_ad'], "raw_physical_per_target", "One eligible target."),
+    "goredrinker_heal": ("item:goredrinker", "7.2", None, ["effect.heal_total_ad_ratio","effect.heal_missing_health_ratio"], {"total_ad":"number","missing_health":"number","eligible_targets":"count"}, lambda c, x: (c[0]*x['total_ad']+c[1]*x['missing_health'])*x['eligible_targets'], "raw_heal_snapshot_candidate", "Caller supplies one shared missing-health snapshot; sequential heal order not established."),
+    "galeforce_total_damage": ("item:galeforce", "7.2", None, ["effect.active_damage_base_range","effect.active_damage_bonus_ad_ratio"], {"level_damage":"number","bonus_ad":"number"}, lambda c, x: bounded(x['level_damage'],c[0])+c[1]*x['bonus_ad'], "aggregate_raw_physical", "Total across missiles; no extra x3."),
+    "steelcaps_attack_reduction": ("item:plated-steelcaps", "7.2", None, ["effect.champion_attack_damage_reduction"], {"eligible_attack_damage":"number"}, lambda c, x: x['eligible_attack_damage']*(1-c[0]), "damage_after_isolated_modifier", "Not damage mitigation pipeline."),
+    "armored_attack_reduction": ("item:armored-advance", "7.2", None, ["effect.champion_attack_damage_reduction"], {"eligible_attack_damage":"number"}, lambda c, x: x['eligible_attack_damage']*(1-c[0]), "damage_after_isolated_modifier", "Only eligible champion attack damage."),
+    "chainlaced_shield": ("item:chainlaced-crushers", "7.2", None, ["effect.shield_range","effect.shield_max_health_ratio"], {"level_shield":"number","max_health":"number"}, lambda c, x: bounded(x['level_shield'],c[0])+c[1]*x['max_health'], "raw_magic_shield", "Caller supplies level shield within source bounds."),
+    "armored_shield": ("item:armored-advance", "7.2", None, ["effect.shield_range","effect.shield_max_health_ratio"], {"level_shield":"number","max_health":"number"}, lambda c, x: bounded(x['level_shield'],c[0])+c[1]*x['max_health'], "raw_shield", "No shield stacking assumed."),
+    "gluttonous_omnivamp": ("item:gluttonous-greaves", "7.2", None, ["effect.takedown_omnivamp_per_stack","effect.omnivamp_cap"], {"eligible_takedowns":"count","base_omnivamp":"ratio"}, lambda c, x: min(c[1],x['base_omnivamp']+c[0]*x['eligible_takedowns']), "item_omnivamp_ratio", "Base supplied; no total vamp or AoE multiplier."),
+    "immortal_treads_damage": ("item:immortal-treads", "7.2", None, ["effect.health_threshold_ratio","effect.damage_amp"], {"health_ratio":"ratio","eligible_damage":"number"}, lambda c, x: x['eligible_damage']*(1+c[1]) if x['health_ratio']>c[0] else (x['eligible_damage'] if x['health_ratio']<c[0] else None), "isolated_damage_at_threshold", "Equality unspecified; null at boundary."),
+    "immortal_treads_heal_shield": ("item:immortal-treads", "7.2", None, ["effect.health_threshold_ratio","effect.heal_shield_amp"], {"health_ratio":"ratio","raw_heal_or_shield":"number"}, lambda c, x: x['raw_heal_or_shield']*(1+c[1]) if x['health_ratio']<c[0] else (x['raw_heal_or_shield'] if x['health_ratio']>c[0] else None), "isolated_heal_or_shield_at_threshold", "Equality unspecified; null at boundary."),
+    "seraph_awe": ("item:seraph-s-embrace", "7.2", None, ["effect.ap_max_mana_ratio"], {"max_mana":"number"}, lambda c, x: c[0]*x['max_mana'], "bonus_ap", "Separate from Deathcap amplification."),
+    "seraph_lifeline": ("item:seraph-s-embrace", "7.2", None, ["effect.shield_max_mana_ratio"], {"max_mana":"number"}, lambda c, x: c[0]*x['max_mana'], "raw_shield_scaling_term", "Trigger and other shield terms not inferred."),
+    "deathcap_ap": ("item:rabadon-s-deathcap", "7.2", None, ["effect.ap_amp_ratio"], {"eligible_ap_before_modifier":"number"}, lambda c, x: x['eligible_ap_before_modifier']*(1+c[0]), "ap_after_isolated_modifier", "No AP dependency ordering inferred."),
+    "mandate_amp": ("item:imperial-mandate", "7.3", None, ["effect.damage_amp"], {"eligible_damage":"number"}, lambda c, x: x['eligible_damage']*(1+c[0]), "damage_after_isolated_modifier", "Mark active; stacking/order unknown."),
+    "harmonic_chain_heal": ("item:harmonic-echo", "7.3", None, ["effect.chain_heal_ratio"], {"original_heal":"number"}, lambda c, x: c[0]*x['original_heal'], "chain_heal", "Source-stage original heal supplied; recipient eligibility separate."),
+    "harmonic_chain_shield": ("item:harmonic-echo", "7.3", None, ["effect.chain_shield_ratio"], {"original_shield":"number"}, lambda c, x: c[0]*x['original_shield'], "chain_shield", "Not an assumed second shield stacking policy."),
+    "abyssal_magic_amp": ("item:abyssal-mask", "7.3", None, ["effect.magic_damage_taken_amp"], {"eligible_magic_damage":"number"}, lambda c, x: x['eligible_magic_damage']*(1+c[0]), "damage_after_isolated_modifier", "Aura eligibility supplied; no resistance-order assumption."),
+    "manamune_mana_ad": ("item:manamune", "7.3", None, ["effect.ad_max_mana_ratio"], {"max_mana":"number"}, lambda c, x: c[0]*x['max_mana'], "bonus_ad", "Raw stat contribution."),
+    "manamune_charge": ("item:manamune", "7.3", None, ["effect.mana_per_stack","effect.mana_stack_cap"], {"eligible_triggers":"count"}, lambda c, x: min(c[1],c[0]*x['eligible_triggers']), "bonus_mana", "No trigger scheduling or upgrade inferred."),
+    "muramana_attack": ("item:muramana", "7.3", None, ["effect.on_hit_max_mana_ratio"], {"max_mana":"number"}, lambda c, x: c[0]*x['max_mana'], "raw_physical_on_hit", "Separate from damaging ability and attack event."),
+    "muramana_ability": ("item:muramana", "7.3", None, ["effect.ability_max_mana_ratio_melee","effect.ability_max_mana_ratio_ranged"], {"max_mana":"number","ranged":"bool"}, lambda c, x: c[1 if x['ranged'] else 0]*x['max_mana'], "raw_physical_ability", "Repeat/empowered attack eligibility unresolved."),
+    "helia_storage": ("item:echoes-of-helia", "7.3", None, ["effect.damage_storage_ratio","effect.storage_cap_range"], {"existing_storage":"number","eligible_pre_mitigation_damage":"number","level_cap":"number"}, lambda c, x: min(bounded(x['level_cap'],c[1]),x['existing_storage']+c[0]*x['eligible_pre_mitigation_damage']), "stored_heal", "Not post-mitigation damage; consumption separate."),
+    "cryptbloom_heal": ("item:cryptbloom", "7.2", None, ["effect.heal_base","effect.heal_ap_ratio"], {"ability_power":"number"}, lambda c, x: c[0]+c[1]*x['ability_power'], "raw_heal", "Qualifying takedown and target selection separate."),
+    "horizon_amp": ("item:horizon-focus", "7.2", None, ["effect.damage_amp"], {"eligible_damage":"number"}, lambda c, x: x['eligible_damage']*(1+c[0]), "damage_after_isolated_modifier", "No stacking with other damage amplifiers assumed."),
+    "hollow_immolate": ("item:hollow-radiance", "7.0", None, ["effect.immolate_damage_base_range","effect.immolate_bonus_health_ratio","effect.immolate_monster_multiplier","effect.immolate_minion_multiplier"], {"level_damage":"number","bonus_health":"number","target":"target"}, lambda c, x: (bounded(x['level_damage'],c[0])+c[1]*x['bonus_health'])*({'champion':1,'monster':c[2],'minion':c[3]}[x['target']]), "raw_magic_per_tick", "Separate from Desolate kill effect."),
+    "kaenic_shield_6_0": ("item:kaenic-rookern", "6.0", None, ["effect.shield_range","effect.shield_max_health_ratio"], {"level_shield":"number","max_health":"number"}, lambda c, x: bounded(x['level_shield'],c[0])+c[1]*x['max_health'], "raw_magic_shield", "Historical recharge not combined with later patch."),
+    "kaenic_shield_7_2c": ("item:kaenic-rookern", "7.2c", None, ["effect.shield_range","effect.shield_max_health_ratio"], {"level_shield":"number","max_health":"number"}, lambda c, x: bounded(x['level_shield'],c[0])+c[1]*x['max_health'], "raw_magic_shield", "No interpolation or current recharge inferred."),
+    "stridebreaker_damage": ("item:stridebreaker", "7.2", None, ["effect.active_damage_total_ad_ratio"], {"total_ad":"number"}, lambda c, x: c[0]*x['total_ad'], "raw_damage", "Eligible active hit only."),
+    "mortal_reminder_heal": ("item:mortal-reminder", "7.3", None, ["effect.grievous_wounds_ratio"], {"eligible_heal":"number"}, lambda c, x: x['eligible_heal']*(1-c[0]), "heal_after_isolated_reduction", "Debuff already active; no stacking with other wounds inferred; not shield reduction."),
+    "death_dance_deferred": ("item:death-s-dance", "7.3", None, ["effect.cauterize_melee_ratio","effect.cauterize_ranged_ratio"], {"eligible_damage_taken":"number","ranged":"bool"}, lambda c, x: x['eligible_damage_taken']*c[1 if x['ranged'] else 0], "deferred_damage", "Caller supplies eligible incoming damage stage; not a reduction."),
+    "death_dance_defy": ("item:death-s-dance", "7.3", None, ["effect.defy_heal_bonus_ad_ratio"], {"bonus_ad":"number"}, lambda c, x: c[0]*x['bonus_ad'], "raw_heal", "Takedown eligibility and timing supplied separately."),
+    "rapid_firecannon_range": ("item:rapid-firecannon", "7.3", None, ["effect.attack_range_ratio","effect.attack_range_cap"], {"eligible_attack_range":"number"}, lambda c, x: min(c[1],c[0]*x['eligible_attack_range']), "bonus_attack_range", "Not permanent range or targeting."),
+    "sunfire_monster": ("item:sunfire-aegis", "7.3", None, ["effect.immolate_damage","effect.immolate_monster_multiplier"], {"bonus_health":"number"}, lambda c, x: linear(c[0], {'bonus_health':x['bonus_health']})*c[1], "raw_magic_per_tick", "Source formula and monster multiplier same patch."),
+    "rocketbelt_multi": ("item:hextech-rocketbelt", "7.2", None, ["effect.active_damage","effect.additional_missile_multiplier","effect.missile_count"], {"ability_power":"number","same_target_hits":"count"}, lambda c, x: 0 if x['same_target_hits']==0 else linear(c[0], {'ability_power':x['ability_power']})*(1+c[1]*(bounded(x['same_target_hits'],[1,c[2]])-1)), "raw_magic_same_target", "Champion/monster only; not 7.3f carry-forward."),
+    "seraph_deathcap_isolated": ("item:rabadon-s-deathcap", "7.2", None, ["effect.ap_amp_ratio"], {"eligible_ap_before_modifier":"number"}, lambda c, x: x['eligible_ap_before_modifier']*c[0], "bonus_ap_scaling_term", "Isolated gain, not a cross-item order rule."),
+}
+
+
+def evaluate_combat_reference(catalog, key, **inputs):
+    if key not in COMBAT_REFERENCES:
+        raise ValueError("unknown combat reference")
+    entity, patch, variant, fields, types, operation, output, limitation = COMBAT_REFERENCES[key]
+    if set(inputs) != set(types):
+        raise ValueError("incorrect input set")
+    for k, kind in types.items():
+        v = inputs[k]
+        if kind == "bool":
+            if type(v) is not bool:
+                raise ValueError("boolean required")
+        elif kind == "target":
+            if v not in ("champion", "minion", "monster"):
+                raise ValueError("unsupported target")
+        else:
+            _number(v)
+            if kind == "count" and type(v) is not int:
+                raise ValueError("integer count required")
+            if kind == "ratio":
+                bounded(v, [0, 1])
+    refs = [_lookup(catalog, entity, patch, variant, field) for field in fields]
+    result = operation([r["value"] for r in refs], inputs)
+    if result is not None and type(result) is not bool and not math.isfinite(result):
+        raise ValueError("nonfinite arithmetic result")
+    return {"reference_key": key, "entity_id": entity, "patch": patch, "variant": variant,
+            "output": output, "result": result, "limitation": limitation,
+            "claim_ids": sorted({cid for r in refs for cid in r["claim_ids"]}),
+            "source_locators": sorted({url for r in refs for url in r["source_locators"]}),
+            "current_gameplay_verified": False, "runtime_activation_allowed": False}
+
+
+def combat_interaction_reference(catalog, key, **inputs):
+    """Explicit conditional examples. Never assume a trigger or global order."""
+    if key == "death_dance_heal_under_mortal_reminder":
+        if set(inputs) != {"bonus_ad", "wounds_active"} or type(inputs["wounds_active"]) is not bool:
+            raise ValueError("bonus AD and explicit wounds state required")
+        raw = evaluate_combat_reference(catalog, "death_dance_defy", bonus_ad=inputs["bonus_ad"])
+        reduced = evaluate_combat_reference(catalog, "mortal_reminder_heal", eligible_heal=raw["result"])
+        result = {"raw_heal": raw["result"], "conditional_heal": reduced["result"] if inputs["wounds_active"] else raw["result"]}
+        components = [raw, reduced]
+        limitation = "Conditional arithmetic only: same-patch source ratios; wound timing, tick order and other modifiers not inferred."
+    elif key == "death_dance_damage_partition":
+        if set(inputs) != {"eligible_damage_taken", "ranged"}:
+            raise ValueError("explicit damage stage and ranged flag required")
+        deferred = evaluate_combat_reference(catalog, "death_dance_deferred", **inputs)
+        result = {"immediate_component": inputs["eligible_damage_taken"]-deferred["result"],
+                  "deferred_component": deferred["result"]}
+        components = [deferred]
+        limitation = "Conservation before subsequent effects; no shield, death, cleanse or tick timing assumption."
+    elif key == "muramana_attack_vs_ability":
+        if set(inputs) != {"max_mana", "ranged"}:
+            raise ValueError("max mana and ranged flag required")
+        attack = evaluate_combat_reference(catalog, "muramana_attack", max_mana=inputs["max_mana"])
+        ability = evaluate_combat_reference(catalog, "muramana_ability", **inputs)
+        result = {"attack_only": attack["result"], "ability_only": ability["result"],
+                  "empowered_attack_combined": None, "additional_on_hit_eligibility": None}
+        components = [attack, ability]
+        limitation = "Do not sum event classes without explicit evidence of co-proc eligibility."
+    elif key == "terminus_and_target_shred":
+        if set(inputs) != {"stacks"}:
+            raise ValueError("explicit dark stack count required")
+        personal = evaluate_combat_reference(catalog, "terminus_dark_pen", **inputs)
+        result = {"owner_penetration_ratio": personal["result"], "target_shred_ratio": None,
+                  "effective_resistance": None}
+        components = [personal]
+        limitation = "Personal penetration is not target shred; no cross-item order or current purchase legality."
+    else:
+        raise ValueError("unreviewed interaction")
+    return {"interaction": key, "result": result, "components": components,
+            "limitation": limitation, "current_interaction_admitted": False,
+            "runtime_activation_allowed": False}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--entity", required=True)

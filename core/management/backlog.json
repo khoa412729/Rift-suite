@@ -854,13 +854,13 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C4 source delta chain, semantic normalization and bounded arithmetic",
+    "active_batch": "C4 exact-scope quantitative equipment arithmetic expansion",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Current shop manifest and in-game interactions unverified; integrate staged references after source/schema review; no runtime or release activation.",
-    "tested_commit": "5da5f2349a12a89ccc1028ca2a8a55709da00a99",
-    "core_ci": 48447640937
+    "next": "Extend missing quantitative effects by publisher source review; resolve trigger eligibility, current patch/variants, and cross-item ordering without current legality or runtime admission.",
+    "tested_commit": "f75a001971c0997fbe1d4b1cab2974c94fd59f3a",
+    "core_ci": 48447955878
   }
 }

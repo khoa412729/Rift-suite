@@ -52178,6 +52178,37 @@
       "current_interaction_rules_admitted": 0,
       "runtime_activation_allowed": false
     },
+    "quantitative_expansion": {
+      "baseline": "f75a001971c0997fbe1d4b1cab2974c94fd59f3a",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "target_patch": "7.3h",
+      "catalog_candidates": 177,
+      "reviewed_numeric_claims": 314,
+      "exact_scope_field_groups": 309,
+      "field_group_kinds": {
+        "scalar_parameter": 276,
+        "bounds_only": 19,
+        "linear_formula": 13,
+        "ambiguous_formula": 1
+      },
+      "items_with_reviewed_quantitative_effect": 104,
+      "items_with_reviewed_or_staged_or_legacy_quantitative_reference": 109,
+      "legacy_formula_keys": 12,
+      "new_composite_keys": 53,
+      "new_composite_items": 39,
+      "complete_current_formulas_admitted": 0,
+      "interaction_examples": [
+        "death_dance_heal_under_mortal_reminder",
+        "death_dance_damage_partition",
+        "muramana_attack_vs_ability",
+        "terminus_and_target_shred"
+      ],
+      "policy": "Exact historical fields and variants only. Scalar parameters and bounds are not complete formulas. Source formula arithmetic and isolated composite terms do not infer current legality, proc ordering, damage pipeline, or gameplay.",
+      "unresolved": "No reviewed current shop manifest, missing or partial publisher effect fields, historical carry-forward, cross-item event timing and current interaction admission. Staged references remain reference-only.",
+      "native_qa": "pending",
+      "runtime_activation_allowed": false
+    },
     "completion_7_3h": {
       "baseline": "e725e360ed2c0619fcca73c1e57ceb68664dd0c9",
       "target_patch": "7.3h",
