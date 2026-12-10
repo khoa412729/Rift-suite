@@ -52184,12 +52184,12 @@
       "prior_core_tests": 181,
       "rule_composite_keys": 50,
       "rule_composite_items": 37,
-      "staged_source_receipts": 13,
-      "staged_composite_keys": 17,
-      "staged_composite_items": 10,
-      "total_named_arithmetic_keys": 132,
-      "items_with_any_quantitative_reference": 134,
-      "additional_identities": 25,
+      "staged_source_receipts": 19,
+      "staged_composite_keys": 26,
+      "staged_composite_items": 16,
+      "total_named_arithmetic_keys": 141,
+      "items_with_any_quantitative_reference": 136,
+      "additional_identities": 27,
       "unresolved_catalog_candidates": [
         "item:aether-wisp",
         "item:amplifying-tome",
@@ -52204,7 +52204,6 @@
         "item:chain-vest",
         "item:cloth-armor",
         "item:dagger",
-        "item:edge-of-night",
         "item:fiendish-codex",
         "item:forbidden-idol",
         "item:giant-s-belt",
@@ -52216,7 +52215,6 @@
         "item:kindlegem",
         "item:last-whisper",
         "item:long-sword",
-        "item:lost-chapter",
         "item:needlessly-large-rod",
         "item:negatron-cloak",
         "item:noonquiver",
@@ -52502,6 +52500,140 @@
           "status": "reference_only",
           "retrieved_at": "2026-12-10",
           "current_admission": false
+        },
+        {
+          "key": "lost_chapter_7_2",
+          "entity_id": "item:lost-chapter",
+          "patch": "7.2",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "section": "Mage item updates / Lost Chapter / Enlighten",
+          "facts": {
+            "mana_restore_ratio": 0.2,
+            "duration_seconds": 3
+          },
+          "condition": "On level-up; total before mana cap; no tick schedule.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global",
+          "source_id": "riot_global",
+          "status": "reference_only",
+          "retrieved_at": "2026-12-10",
+          "current_admission": false
+        },
+        {
+          "key": "edge_night_2_6",
+          "entity_id": "item:edge-of-night",
+          "patch": "2.6",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/dev-new-items-in-patch-2-6/",
+          "section": "Shield Yourself / Edge of Night",
+          "facts": {
+            "eligible_abilities_blocked": 1
+          },
+          "condition": "Annul ready; next eligible enemy ability; no damage absorption pool.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global",
+          "source_id": "riot_global",
+          "status": "reference_only",
+          "retrieved_at": "2026-12-10",
+          "current_admission": false
+        },
+        {
+          "key": "divine_3_1",
+          "entity_id": "item:divine-sunderer",
+          "patch": "3.1",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-3-1/",
+          "section": "Gameplay / Items / Divine Sunderer",
+          "facts": {
+            "melee_damage_ratio": 0.1,
+            "ranged_damage_ratio": 0.07,
+            "minimum_base_ad_ratio": 1.25,
+            "monster_cap_base_ad_ratio": 2.25,
+            "melee_heal_ratio": 0.07,
+            "ranged_heal_ratio": 0.03,
+            "melee_min_heal_base_ad_ratio": 0.9,
+            "ranged_min_heal_base_ad_ratio": 0.5,
+            "cast_window_seconds": 10,
+            "cooldown_seconds": 1.5
+          },
+          "condition": "Historical introduction only; target HP basis, champion heal, monster cap.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global",
+          "source_id": "riot_global",
+          "status": "reference_only",
+          "retrieved_at": "2026-12-10",
+          "current_admission": false
+        },
+        {
+          "key": "stormsurge_7_2",
+          "entity_id": "item:stormsurge",
+          "patch": "7.2",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "section": "Mage item updates / Stormsurge",
+          "facts": {
+            "trigger_max_hp_ratio": 0.25,
+            "trigger_window_seconds": 2.5,
+            "movement_speed_ratio": 0.25,
+            "delay_seconds": 2,
+            "damage_base": 125,
+            "ap_ratio": 0.1,
+            "cooldown_seconds": 25
+          },
+          "condition": "Enemy champion threshold; target death selects area branch, no damage sampling order.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global",
+          "source_id": "riot_global",
+          "status": "reference_only",
+          "retrieved_at": "2026-12-10",
+          "current_admission": false
+        },
+        {
+          "key": "winter_approach_7_3",
+          "entity_id": "item:winter-s-approach",
+          "patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "section": "Items / Winter's Approach / Awe and Mana Charge",
+          "facts": {
+            "max_mana_health_ratio": 0.15,
+            "mana_per_trigger": 14,
+            "mana_cap": 700,
+            "window_max_triggers": 3,
+            "window_seconds": 10
+          },
+          "condition": "Caller supplies eligible count; no scheduler.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global",
+          "source_id": "riot_global",
+          "status": "reference_only",
+          "retrieved_at": "2026-12-10",
+          "current_admission": false
+        },
+        {
+          "key": "shieldbow_7_3",
+          "entity_id": "item:immortal-shieldbow",
+          "patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "section": "Marksman items / Immortal Shieldbow / Lifeline",
+          "facts": {
+            "health_threshold": 0.35,
+            "shield_melee_low": 350,
+            "shield_melee_high": 650,
+            "shield_ranged_low": 300,
+            "shield_ranged_high": 550,
+            "duration": 3,
+            "cooldown": 70
+          },
+          "condition": "Original 7.3 shield; 7.3g changes ranges only.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global",
+          "source_id": "riot_global",
+          "status": "reference_only",
+          "retrieved_at": "2026-12-10",
+          "current_admission": false
         }
       ],
       "policy": "Rule-derived arithmetic is tied to a reviewed rule ID and exact scope, with explicit numeric anchor. Staged publisher receipts remain outside ledger; no cross-patch mixing, interpolation or event ordering.",
@@ -52585,12 +52717,6 @@
           "current_passive_absent_confirmed": false
         },
         {
-          "entity_id": "item:edge-of-night",
-          "disposition": "unresolved_effect_source",
-          "current_shop_legal": null,
-          "current_passive_absent_confirmed": false
-        },
-        {
           "entity_id": "item:fiendish-codex",
           "disposition": "r2_stat_only_candidate",
           "current_shop_legal": null,
@@ -52622,7 +52748,7 @@
         },
         {
           "entity_id": "item:hexdrinker",
-          "disposition": "unresolved_effect_source",
+          "disposition": "stat_only_candidate_source_followup",
           "current_shop_legal": null,
           "current_passive_absent_confirmed": false
         },
@@ -52634,7 +52760,7 @@
         },
         {
           "entity_id": "item:jaurim-s-fist",
-          "disposition": "unresolved_effect_source",
+          "disposition": "stat_only_candidate_source_followup",
           "current_shop_legal": null,
           "current_passive_absent_confirmed": false
         },
@@ -52653,12 +52779,6 @@
         {
           "entity_id": "item:long-sword",
           "disposition": "r2_stat_only_candidate",
-          "current_shop_legal": null,
-          "current_passive_absent_confirmed": false
-        },
-        {
-          "entity_id": "item:lost-chapter",
-          "disposition": "unresolved_effect_source",
           "current_shop_legal": null,
           "current_passive_absent_confirmed": false
         },
@@ -52778,8 +52898,286 @@
       "remaining_candidate_triage_counts": {
         "r2_stat_only_candidate": 24,
         "r2_upgrade_candidate": 2,
-        "unresolved_effect_source": 9,
-        "r2_static_modifier_candidate": 8
+        "unresolved_effect_source": 5,
+        "r2_static_modifier_candidate": 8,
+        "stat_only_candidate_source_followup": 2
+      },
+      "gap_resolution": {
+        "baseline": "7d78f19c5c6d10abea8b98f76cea9e9a4d586881",
+        "target_patch": "7.3h",
+        "published_at": "2026-12-09",
+        "target_source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+        "nine_identity_review": [
+          {
+            "entity_id": "item:catalyst-of-aeons",
+            "disposition": "partial_publisher_rule_community_pointer",
+            "source_locators": [
+              "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+              "https://wrpocket.app/en/items/catalyst-of-aeons"
+            ],
+            "note": "Eternity family at 7.0; damage-to-mana and cast-to-heal source lead.",
+            "current_shop_legal": null,
+            "current_passive_absent_confirmed": false,
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:edge-of-night",
+            "disposition": "publisher_historical_effect",
+            "source_locators": [
+              "https://wildrift.leagueoflegends.com/en-us/news/game-updates/dev-new-items-in-patch-2-6/",
+              "https://wrpocket.app/en/items/edge-of-night"
+            ],
+            "note": "Annul blocks one enemy ability at introduction; current cooldown not publisher verified.",
+            "current_shop_legal": null,
+            "current_passive_absent_confirmed": false,
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:hexdrinker",
+            "disposition": "publisher_removed_passive_stat_only_candidate",
+            "source_locators": [
+              "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+              "https://wrpocket.app/en/items/hexdrinker"
+            ],
+            "note": "Lifeline removed in 4.4; community lists only stats.",
+            "current_shop_legal": null,
+            "current_passive_absent_confirmed": false,
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:jaurim-s-fist",
+            "disposition": "community_stat_only_candidate",
+            "source_locators": [
+              "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+              "https://wrpocket.app/en/items/jaurims-fist"
+            ],
+            "note": "Publisher stats change, community lists only stats; current passive absence not proven.",
+            "current_shop_legal": null,
+            "current_passive_absent_confirmed": false,
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:lost-chapter",
+            "disposition": "publisher_historical_quantitative_effect",
+            "source_locators": [
+              "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+            ],
+            "note": "Enlighten level-up mana restoration and duration.",
+            "current_shop_legal": null,
+            "current_passive_absent_confirmed": false,
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:sheen",
+            "disposition": "partial_publisher_rule_community_pointer",
+            "source_locators": [
+              "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+              "https://wrpocket.app/en/items/sheen",
+              "https://wiki.leagueoflegends.com/en-us/WR%3ASheen"
+            ],
+            "note": "Historical Spellblade family; community scaling, window and cooldown lead.",
+            "current_shop_legal": null,
+            "current_passive_absent_confirmed": false,
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:spectre-s-cowl",
+            "disposition": "community_effect_pointer",
+            "source_locators": [
+              "https://wrpocket.app/en/items/spectres-cowl"
+            ],
+            "note": "Spectral Visit regeneration after champion damage.",
+            "current_shop_legal": null,
+            "current_passive_absent_confirmed": false,
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:trinity-force",
+            "disposition": "partial_publisher_rule_community_pointer",
+            "source_locators": [
+              "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+              "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+              "https://wrstats.app/en/items/trinity-force"
+            ],
+            "note": "Publisher family and stats; inherited and community scaling lead.",
+            "current_shop_legal": null,
+            "current_passive_absent_confirmed": false,
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:warden-s-mail",
+            "disposition": "community_effect_pointer",
+            "source_locators": [
+              "https://wrpocket.app/en/items/wardens-mail"
+            ],
+            "note": "Cold Steel attack speed debuff; stacking with Frozen Heart unresolved.",
+            "current_shop_legal": null,
+            "current_passive_absent_confirmed": false,
+            "current_admission": false
+          }
+        ],
+        "community_policy": "Locator-only discovery; no community coefficient ingestion or rights changes; no current legality inference.",
+        "delta_fields": {
+          "records": 52,
+          "groups": 52,
+          "direct_target_groups": 3,
+          "canonical_admissions": 0
+        },
+        "event_contract": [
+          {
+            "entity_id": "item:guinsoo-s-rageblade",
+            "event": "max_stack_third_basic_attack",
+            "relation": "emits_additional_on_hit",
+            "condition": "Four stacks; third basic attack; extra event counter eligibility unknown.",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Main gameplay item adjustments",
+            "map": "summoners_rift",
+            "mode": "standard_balance",
+            "region": "global",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:dusk-and-dawn",
+            "event": "spellblade_attack",
+            "relation": "emits_delayed_additional_on_hit",
+            "condition": "After ability, next attack; delayed additional on-hit, recursion unknown.",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Main gameplay item adjustments",
+            "map": "summoners_rift",
+            "mode": "standard_balance",
+            "region": "global",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:runaan-s-hurricane",
+            "event": "secondary_target",
+            "relation": "applies_on_hit",
+            "condition": "Two nearby targets; bolts can crit and apply on-hit.",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Main gameplay item adjustments",
+            "map": "summoners_rift",
+            "mode": "standard_balance",
+            "region": "global",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:statikk-shiv",
+            "event": "secondary_target",
+            "relation": "applies_on_hit",
+            "condition": "Energized secondary bounces apply on-hit; no recursive or unique-target count.",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Main gameplay item adjustments",
+            "map": "summoners_rift",
+            "mode": "standard_balance",
+            "region": "global",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:kraken-slayer",
+            "event": "yunara_first_ability_spread",
+            "relation": "can_trigger_bring_it_down",
+            "condition": "Explicit champion exception only.",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Main gameplay item adjustments",
+            "map": "summoners_rift",
+            "mode": "standard_balance",
+            "region": "global",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:kraken-slayer",
+            "event": "third_basic_attack",
+            "relation": "documented_trigger",
+            "condition": "Every third attack; extra on-hit counter eligibility unknown.",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Main gameplay item adjustments",
+            "map": "summoners_rift",
+            "mode": "standard_balance",
+            "region": "global",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:death-s-dance",
+            "event": "qualified_champion_death",
+            "relation": "clears_remaining_deferred_damage",
+            "condition": "Champion damaged in prior three seconds dies; clear remainder and heal over two seconds.",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Main gameplay item adjustments",
+            "map": "summoners_rift",
+            "mode": "standard_balance",
+            "region": "global",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:essence-reaver",
+            "event": "next_basic_attack_after_cast",
+            "relation": "documented_trigger",
+            "condition": "Next basic attack within ten seconds, 1.5s cooldown; endpoint and cooldown start not stated.",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Main gameplay item adjustments",
+            "map": "summoners_rift",
+            "mode": "standard_balance",
+            "region": "global",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:echoes-of-helia",
+            "event": "heal_or_shield_other_ally",
+            "relation": "consumes_all_storage",
+            "condition": "Consume stored pre-mitigation damage fraction when healing/shielding another ally champion.",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Main gameplay item adjustments",
+            "map": "summoners_rift",
+            "mode": "standard_balance",
+            "region": "global",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:phage",
+            "event": "repeated_basic_attack",
+            "relation": "movement_speed_bonus_does_not_stack",
+            "condition": "Hit unit; flat bonus for two seconds, half ranged.",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Main gameplay item adjustments",
+            "map": "summoners_rift",
+            "mode": "standard_balance",
+            "region": "global",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:ardent-censer",
+            "event": "heal_or_shield_other_ally",
+            "relation": "buffs_owner_and_recipient",
+            "condition": "Six-second attack speed and basic-attack magic damage buff.",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Main gameplay item adjustments",
+            "map": "summoners_rift",
+            "mode": "standard_balance",
+            "region": "global",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:staff-of-flowing-water",
+            "event": "heal_or_shield_other_ally",
+            "relation": "buffs_owner_and_recipient",
+            "condition": "Six-second AP and ability haste buff.",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Main gameplay item adjustments",
+            "map": "summoners_rift",
+            "mode": "standard_balance",
+            "region": "global",
+            "current_admission": false
+          }
+        ],
+        "conditional_interactions": [
+          "defy_remaining_damage_7_3",
+          "secondary_on_hit_7_3",
+          "essence_spellblade_window_7_3",
+          "helia_consumption_7_3"
+        ],
+        "current_formula_admissions": 0,
+        "current_interaction_admissions": 0,
+        "runtime_activation_allowed": false
       }
     },
     "quantitative_expansion": {

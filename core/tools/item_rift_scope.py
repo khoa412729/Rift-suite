@@ -517,6 +517,15 @@ RULE_COMBAT_REFERENCES = {
 }
 
 STAGED_COMBAT_REFERENCES = {
+    "lost_chapter_enlighten": ("lost_chapter_7_2", {"max_mana":"number"}, lambda c, x: c['mana_restore_ratio']*x['max_mana'], "raw_mana_restored_total", "Level-up only; no tick/cap assumption."),
+    "edge_night_annul": ("edge_night_2_6", {"shield_ready":"bool","eligible_enemy_ability":"bool"}, lambda c, x: c['eligible_abilities_blocked'] if x['shield_ready'] and x['eligible_enemy_ability'] else 0, "eligible_ability_block_count", "No multi-hit or shield priority."),
+    "divine_3_1_damage": ("divine_3_1", {"base_ad":"number","target_max_health":"number","ranged":"bool","monster":"bool"}, lambda c, x: min(max(c['minimum_base_ad_ratio']*x['base_ad'],c['ranged_damage_ratio' if x['ranged'] else 'melee_damage_ratio']*x['target_max_health']),c['monster_cap_base_ad_ratio']*x['base_ad']) if x['monster'] else max(c['minimum_base_ad_ratio']*x['base_ad'],c['ranged_damage_ratio' if x['ranged'] else 'melee_damage_ratio']*x['target_max_health']), "raw_physical_non_structure", "Eligible Spellblade hit, historical."),
+    "divine_3_1_heal": ("divine_3_1", {"base_ad":"number","target_max_health":"number","ranged":"bool"}, lambda c, x: max(c['ranged_heal_ratio' if x['ranged'] else 'melee_heal_ratio']*x['target_max_health'],c['ranged_min_heal_base_ad_ratio' if x['ranged'] else 'melee_min_heal_base_ad_ratio']*x['base_ad']), "raw_champion_hit_heal", "Target must be champion; no healing modifiers."),
+    "stormsurge_7_2_damage": ("stormsurge_7_2", {"ability_power":"number"}, lambda c, x: c['damage_base']+c['ap_ratio']*x['ability_power'], "raw_magic_squall", "Eligible delayed single or area branch, not both."),
+    "stormsurge_7_2_threshold_term": ("stormsurge_7_2", {"target_max_health":"number"}, lambda c, x: c['trigger_max_hp_ratio']*x['target_max_health'], "damage_threshold_term", "Damage basis and event order not inferred."),
+    "winter_approach_awe": ("winter_approach_7_3", {"max_mana":"number"}, lambda c, x: c['max_mana_health_ratio']*x['max_mana'], "bonus_health", "No snapshot order."),
+    "winter_approach_charge": ("winter_approach_7_3", {"eligible_triggers":"count"}, lambda c, x: min(c['mana_cap'],c['mana_per_trigger']*x['eligible_triggers']), "bonus_mana", "Count supplied after window eligibility."),
+    "shieldbow_7_3_lifeline": ("shieldbow_7_3", {"post_damage_health_ratio":"ratio","level_shield":"number","ranged":"bool","lifeline_ready":"bool"}, lambda c, x: bounded(x['level_shield'],[c['shield_ranged_low'],c['shield_ranged_high']] if x['ranged'] else [c['shield_melee_low'],c['shield_melee_high']]) if x['lifeline_ready'] and x['post_damage_health_ratio']<c['health_threshold'] else 0, "raw_shield_candidate", "Historical 7.3; no damage/shield priority."),
     "radiant_max_health_gain": ("radiant_6_3", {"max_health_before":"number"}, lambda c, x: c['health_ratio']*x['max_health_before'], "raw_health_gain", "Historical ultimate-triggered effect."),
     "radiant_heal_tick": ("radiant_6_3", {"owner_max_health_basis":"number","ranged":"bool"}, lambda c, x: c['heal_ratio']*x['owner_max_health_basis']*(c['ranged_heal_multiplier'] if x['ranged'] else 1), "raw_heal_per_second", "Caller supplies health snapshot and eligible target."),
     "radiant_7_0a_heal_term": ("radiant_7_0a", {"owner_max_health_basis":"number"}, lambda c, x: c['heal_ratio']*x['owner_max_health_basis'], "raw_heal_coefficient_term", "No previous ranged multiplier carried forward."),
@@ -655,6 +664,150 @@ def rule_interaction_reference(catalog, key, **inputs):
     else:
         raise ValueError("unreviewed rule interaction")
     return {"interaction":key,"result":result,"references":refs,"limitation":limitation,
+            "current_interaction_admitted":False,"runtime_activation_allowed":False}
+
+
+
+# Reference-only normalized publisher deltas. Distinct stat/passive fields stay distinct.
+DELTA_FIELDS = {
+  "attack_speed_ratio": "stats.attack_speed_bonus",
+  "flurry_as_ratio": "effect.attack_speed_granted",
+  "flurry_cooldown": "effect.cooldown",
+  "harmony_ratio": "effect.harmony_mana_ratio",
+  "price": "price",
+  "health": "stats.health",
+  "trigger_threshold": "effect.trigger_health_threshold",
+  "extra_energized_stacks": "effect.energized_stacks_per_attack",
+  "opening_barrage_crit_damage_ratio": "effect.guaranteed_crit_damage_multiplier",
+  "opening_barrage_true_damage_ratio": "effect.bonus_true_damage_if_crit_ratio",
+  "attack_damage": "stats.attack_damage",
+  "heal_shield_power": "stats.heal_shield_power",
+  "bolt_damage": "effect.bolt_damage",
+  "bolt_ms_ratio": "effect.bolt_movement_speed",
+  "first_projectile": "effect.first_projectile_damage",
+  "subsequent_projectile": "effect.secondary_projectile_damage",
+  "mana_refund_ratio": "effect.mana_refund_ratio",
+  "health_per_stack": "effect.health_per_stack",
+  "mana_per_stack": "effect.mana_per_stack",
+  "movement_speed_ratio": "stats.movement_speed_bonus",
+  "spellblade_ap_ratio": "effect.spellblade_ap_ratio",
+  "active_damage": "effect.active_damage",
+  "ability_power": "stats.ability_power",
+  "gold_per_minute": "effect.gold_per_minute",
+  "melee_shield_range": "effect.shield_melee_range",
+  "ranged_shield_range": "effect.shield_ranged_range",
+  "on_hit_heal": "effect.on_hit_healing",
+  "granted_attack_speed_ratio": "effect.attack_speed_granted",
+  "melee_current_health_ratio": "effect.target_current_health_ratio_melee"
+}
+
+def _delta_value(value):
+    if isinstance(value, dict) and "base" in value and "terms" in value:
+        terms = _comparison_value(value)["terms"]
+        if len(terms)==1 and terms[0]["variable"]=="ability_power":
+            return [value["base"],terms[0]["coefficient"]]
+    return value
+
+def patch_delta_candidates(records, demand, target="7.3h"):
+    """Navigate the reviewed delta chain; never promote values to current facts."""
+    if not patch_order("7.3") <= patch_order(target) <= patch_order("7.3h"):
+        raise ValueError("reviewed delta chain limited to 7.3–7.3h")
+    receipt=current_receipt(demand)
+    data=demand["item_rift_scope_followup"]["completion_7_3h"]["patch_delta_receipt"]
+    groups={}
+    for r in data["records"]:
+        if (r["map"]!="summoners_rift" or r["scope"]!="publisher standard item section"
+            or r["current_admission"] is not False or r["entity_id"] not in receipt["catalog_ids"]
+            or not r["source_locator"].startswith("https://wildrift.leagueoflegends.com/")
+            or r["patch"] in data["no_standard_item_changes"]):
+            continue
+        if patch_order(r["patch"])<=patch_order(target):
+            groups.setdefault((r["entity_id"],DELTA_FIELDS[r["parameter"]]),[]).append(r)
+    known={(r["entity_id"],DELTA_FIELDS[r["parameter"]]):r for r in data["known_discontinuities"]}
+    batch=catalog_batch(records,receipt,"7.3")
+    ids={cid for row in batch["rows"] for cid in row["claim_ids"]}
+    base={}
+    for r in records:
+        if r["id"] in ids and receipt["reviewed_claims"][r["id"]]["variant"] is None:
+            base.setdefault((receipt["aliases"].get(r["entity_id"],r["entity_id"]),r["field"]),[]).append(r)
+    out=[]
+    for key, changes in sorted(groups.items()):
+        changes=sorted(changes,key=lambda r:patch_order(r["patch"]))
+        newest=changes[-1]
+        top=[r for r in changes if r["patch"]==newest["patch"]]
+        collision=len({json.dumps(r["after"],sort_keys=True) for r in top})>1
+        refs=base.get(key,[])
+        values={json.dumps(_delta_value(r["value"]),sort_keys=True) for r in refs}
+        link=("conflict" if len(values)>1 else "not_linked" if not values else
+              "matches_before" if json.loads(next(iter(values)))==changes[0]["before"] else "discontinuity")
+        if key in known:
+            link="discontinuity"
+        out.append({"entity_id":key[0],"field":key[1],"variant":None,"source_patch":newest["patch"],
+                    "announced_value":None if collision else newest["after"],
+                    "status":"conflict" if collision else "direct_target_patch_delta" if newest["patch"]==target else "older_publisher_delta_candidate",
+                    "baseline_link":link,"baseline_claim_ids":sorted(r["id"] for r in refs),
+                    "chain_breaks":[b["patch"] for a,b in zip(changes,changes[1:]) if a["after"]!=b["before"]],
+                    "delta_history":changes,"canonical_value":None,"current_shop_legal":None})
+    return {"target_patch":target,"map":"summoners_rift","mode":"standard_balance","rows":out,
+            "current_complete_formula":None,"runtime_activation_allowed":False}
+
+def equipment_effect_gap_review(demand):
+    receipt=demand["item_rift_scope_followup"]["quantitative_rule_expansion"]["gap_resolution"]
+    return {"rows":receipt["nine_identity_review"],"current_admissions":0,"runtime_activation_allowed":False}
+
+def documented_event_contract(demand,patch,entity,event):
+    if patch!="7.3":
+        raise ValueError("event contract reviewed only at 7.3")
+    entries=demand["item_rift_scope_followup"]["quantitative_rule_expansion"]["gap_resolution"]["event_contract"]
+    row=next((r for r in entries if (r["entity_id"],r["event"])==(entity,event) and r["map"]=="summoners_rift"
+              and r["mode"]=="standard_balance" and r["region"]=="global" and r["current_admission"] is False),None)
+    return {**(row or {"entity_id":entity,"event":event,"relation":None}),"patch":patch,
+            "actual_proc_count":None,"current_interaction_admitted":False,"runtime_activation_allowed":False}
+
+def conditional_combat_order_reference(catalog,demand,key,**inputs):
+    """Documented partial order with caller-supplied eligibility, not simulation."""
+    if key=="defy_remaining_damage_7_3":
+        _check_reference_inputs({"bonus_ad":"number","remaining_deferred_damage":"number","qualified_death":"bool"},inputs)
+        heal=evaluate_combat_reference(catalog["typed"],"death_dance_defy",bonus_ad=inputs["bonus_ad"])
+        active=inputs["qualified_death"]
+        result={"deferred_damage_cleared":inputs["remaining_deferred_damage"] if active else 0,
+                "remaining_deferred_damage":0 if active else inputs["remaining_deferred_damage"],
+                "raw_heal_over_two_seconds":heal["result"] if active else 0}
+        refs=[heal,documented_event_contract(demand,"7.3","item:death-s-dance","qualified_champion_death")]
+    elif key=="secondary_on_hit_7_3":
+        if set(inputs)!={"secondary_targets","per_eligible_on_hit","item"}:
+            raise ValueError("incorrect input set")
+        _check_reference_inputs({"secondary_targets":"count","per_eligible_on_hit":"number"},
+                                {k:v for k,v in inputs.items() if k!="item"})
+        entity=inputs["item"]
+        row=documented_event_contract(demand,"7.3",entity,"secondary_target")
+        if row["relation"]!="applies_on_hit":
+            raise ValueError("secondary on-hit not established")
+        n=bounded(inputs["secondary_targets"],[0,2] if entity=="item:runaan-s-hurricane" else [0,6])
+        result={"conditional_secondary_raw_on_hit":n*inputs["per_eligible_on_hit"],
+                "additional_basic_attack_count":None,"recursive_proc_count":None,"actual_secondary_count":None}
+        refs=[row]
+    elif key=="essence_spellblade_window_7_3":
+        _check_reference_inputs({"seconds_since_cast":"number","cooldown_ready":"bool","next_basic_attack":"bool",
+                                 "base_ad":"number","crit_scaled_damage":"number"},inputs)
+        raw=evaluate_rule_combat_reference(catalog,"essence_spellblade",base_ad=inputs["base_ad"],crit_scaled_damage=inputs["crit_scaled_damage"])
+        active=inputs["cooldown_ready"] and inputs["next_basic_attack"]
+        eligible=None if active and inputs["seconds_since_cast"]==10 else active and inputs["seconds_since_cast"]<10
+        result={"eligible_candidate":eligible,"raw_spellblade":None if eligible is None else raw["result"] if eligible else 0,
+                "actual_mana_refund":None,"cooldown_start_event":None}
+        refs=[raw,documented_event_contract(demand,"7.3","item:essence-reaver","next_basic_attack_after_cast")]
+    elif key=="helia_consumption_7_3":
+        _check_reference_inputs({"existing_storage":"number","eligible_pre_mitigation_damage":"number","level_cap":"number",
+                                 "heal_or_shield_other_ally":"bool"},inputs)
+        storage=evaluate_combat_reference(catalog["typed"],"helia_storage",**{k:inputs[k] for k in ("existing_storage","eligible_pre_mitigation_damage","level_cap")})
+        amount=storage["result"]
+        active=inputs["heal_or_shield_other_ally"]
+        result={"raw_heal":amount if active else 0,"stored_after_event":0 if active else amount,
+                "harmonic_chain_recursion":None,"ardent_buff_order":None}
+        refs=[storage,documented_event_contract(demand,"7.3","item:echoes-of-helia","heal_or_shield_other_ally")]
+    else:
+        raise ValueError("unreviewed interaction")
+    return {"interaction":key,"patch":"7.3","result":result,"references":refs,
             "current_interaction_admitted":False,"runtime_activation_allowed":False}
 
 

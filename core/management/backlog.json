@@ -854,13 +854,13 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C4 quantitative expansion, boundary QA repair and remaining identity triage",
+    "active_batch": "C4 source gap dispositions, normalized patch delta navigation, event contract",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Resolve active effect source gaps and exact-patch current coefficients, eligibility and ordering; verify shop catalog without client claims.",
-    "tested_commit": "4738279d66620219624c50852174b04e73425bed",
-    "core_ci": 48454760045
+    "next": "Resolve five locator-only effects through publisher or owner UI, verify current shop and coefficients; qualify stacking and damage order with evidence.",
+    "tested_commit": "7d78f19c5c6d10abea8b98f76cea9e9a4d586881",
+    "core_ci": 48456723221
   }
 }

@@ -136,7 +136,7 @@ class QuantitativeItemExpansion(unittest.TestCase):
                 self.assertEqual(out["source"]["claim_id"],spec[3])
         for key, spec in STAGED_COMBAT_REFERENCES.items():
             args = {k:False if t=="bool" else .05 if t=="ratio" else 1 if t=="count" else 100 for k,t in spec[1].items()}
-            args.update({"bami_4_1_burn":{"level_damage":15},"maw_7_0_shield":{"level_shield":300,"magic_damage":True},"mantle_7_3_health_gain":{"level_health_gain":250},"mantle_7_3_total_heal":{"level_heal":300}}.get(key,{}))
+            args.update({"bami_4_1_burn":{"level_damage":15},"maw_7_0_shield":{"level_shield":300,"magic_damage":True},"mantle_7_3_health_gain":{"level_health_gain":250},"mantle_7_3_total_heal":{"level_heal":300},"shieldbow_7_3_lifeline":{"level_shield":400,"lifeline_ready":True}}.get(key,{}))
             with self.subTest(key=key):
                 self.assertFalse(ev(c,key,**args)["runtime_activation_allowed"])
 
@@ -175,4 +175,68 @@ class QuantitativeItemExpansion(unittest.TestCase):
         self.assertEqual(out["result"]["redirected_component"],120)
         self.assertEqual(out["result"]["remaining_component"],880)
         self.assertIsNone(out["result"]["owner_post_mitigation_damage"])
+        self.assertFalse(out["current_interaction_admitted"])
+
+    def test_nine_gaps_and_delta_projection(self):
+        from tools.item_rift_scope import equipment_effect_gap_review, patch_delta_candidates
+        gap=equipment_effect_gap_review(self.demand)
+        self.assertEqual(len(gap["rows"]),9)
+        self.assertEqual(len({r["entity_id"] for r in gap["rows"]}),9)
+        self.assertTrue(all(r["source_locators"] and r["current_shop_legal"] is None and not r["current_admission"] for r in gap["rows"]))
+        p=patch_delta_candidates(self.rows,self.demand)
+        r=self.demand["item_rift_scope_followup"]["quantitative_rule_expansion"]["gap_resolution"]["delta_fields"]
+        self.assertEqual(len(p["rows"]),r["groups"])
+        self.assertEqual(sum(len(x["delta_history"]) for x in p["rows"]),r["records"])
+        self.assertEqual(sum(x["status"]=="direct_target_patch_delta" for x in p["rows"]),3)
+        by={(x["entity_id"],x["field"]):x for x in p["rows"]}
+        b=by[("item:blade-of-the-ruined-king","effect.target_current_health_ratio_melee")]
+        self.assertEqual(b["announced_value"],.09)
+        self.assertEqual(b["baseline_link"],"discontinuity")
+        self.assertEqual(by[("item:yun-tal-wildarrows","effect.attack_speed_granted")]["announced_value"],.35)
+        self.assertEqual(by[("item:yun-tal-wildarrows","stats.attack_speed_bonus")]["announced_value"],.35)
+        self.assertEqual(by[("item:diadem-of-songs","effect.harmony_mana_ratio")]["announced_value"],.0025)
+        self.assertTrue(all(x["canonical_value"] is None and x["current_shop_legal"] is None for x in p["rows"]))
+        self.assertFalse(p["runtime_activation_allowed"])
+        with self.assertRaises(ValueError):
+            patch_delta_candidates(self.rows,self.demand,"7.4")
+        self.assertTrue(all(x["source_patch"]=="7.3a" for x in patch_delta_candidates(self.rows,self.demand,"7.3a")["rows"]))
+
+    def test_new_source_arithmetic(self):
+        from tools.item_rift_scope import rule_quantitative_catalog, evaluate_rule_combat_reference as ev
+        c=rule_quantitative_catalog(self.rows,self.demand,self.catalog)
+        def val(k,**x): return ev(c,k,**x)["result"]
+        self.assertEqual(val("lost_chapter_enlighten",max_mana=1500),300)
+        self.assertEqual(val("edge_night_annul",shield_ready=True,eligible_enemy_ability=True),1)
+        self.assertEqual(val("edge_night_annul",shield_ready=False,eligible_enemy_ability=True),0)
+        self.assertEqual(val("divine_3_1_damage",base_ad=100,target_max_health=3000,ranged=False,monster=True),225)
+        self.assertEqual(val("divine_3_1_damage",base_ad=100,target_max_health=1000,ranged=True,monster=False),125)
+        self.assertAlmostEqual(val("divine_3_1_heal",base_ad=100,target_max_health=3000,ranged=True),90)
+        self.assertEqual(val("stormsurge_7_2_damage",ability_power=300),155)
+        self.assertEqual(val("winter_approach_awe",max_mana=2000),300)
+        self.assertEqual(val("winter_approach_charge",eligible_triggers=60),700)
+        self.assertEqual(val("shieldbow_7_3_lifeline",post_damage_health_ratio=.34,level_shield=400,ranged=False,lifeline_ready=True),400)
+        with self.assertRaises(ValueError):
+            val("shieldbow_7_3_lifeline",post_damage_health_ratio=.34,level_shield=700,ranged=False,lifeline_ready=True)
+
+    def test_event_contract_and_conditional_order(self):
+        from tools.item_rift_scope import rule_quantitative_catalog, documented_event_contract as event, conditional_combat_order_reference as it
+        c=rule_quantitative_catalog(self.rows,self.demand,self.catalog)
+        d=self.demand
+        self.assertEqual(event(d,"7.3","item:runaan-s-hurricane","secondary_target")["relation"],"applies_on_hit")
+        self.assertIsNone(event(d,"7.3","item:kraken-slayer","additional_on_hit")["relation"])
+        with self.assertRaises(ValueError):
+            event(d,"7.3h","item:runaan-s-hurricane","secondary_target")
+        out=it(c,d,"secondary_on_hit_7_3",secondary_targets=2,per_eligible_on_hit=40,item="item:runaan-s-hurricane")
+        self.assertEqual(out["result"]["conditional_secondary_raw_on_hit"],80)
+        self.assertIsNone(out["result"]["additional_basic_attack_count"])
+        with self.assertRaises(ValueError):
+            it(c,d,"secondary_on_hit_7_3",secondary_targets=3,per_eligible_on_hit=40,item="item:runaan-s-hurricane")
+        out=it(c,d,"defy_remaining_damage_7_3",bonus_ad=100,remaining_deferred_damage=120,qualified_death=True)
+        self.assertEqual(out["result"],{"deferred_damage_cleared":120,"remaining_deferred_damage":0,"raw_heal_over_two_seconds":90})
+        out=it(c,d,"essence_spellblade_window_7_3",seconds_since_cast=10,cooldown_ready=True,next_basic_attack=True,base_ad=100,crit_scaled_damage=40)
+        self.assertIsNone(out["result"]["eligible_candidate"])
+        out=it(c,d,"helia_consumption_7_3",existing_storage=50,eligible_pre_mitigation_damage=300,level_cap=200,heal_or_shield_other_ally=True)
+        self.assertEqual(out["result"]["raw_heal"],140)
+        self.assertEqual(out["result"]["stored_after_event"],0)
+        self.assertIsNone(out["result"]["harmonic_chain_recursion"])
         self.assertFalse(out["current_interaction_admitted"])
