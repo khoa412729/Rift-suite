@@ -13,8 +13,8 @@
   "policy": "Internal documentary review only. File inventory is not claim coverage. Sample facts are literal visible UI observations, not independent gameplay observations, canonical admission, exact patch or legal-mode proof. Preserve conflicts. Map-specific records require explicit scope; do not import ARAM variants. Existing rights and release gates remain. No raw images in repository. Owner confirms supplied batch is the current patch as of 2026-12-10; prioritize owner evidence for visible compatible fields. Numeric patch label and independent gameplay verification remain separate.",
   "counts": {
     "files": 165,
-    "visually_reviewed": 8,
-    "pending": 157,
+    "visually_reviewed": 25,
+    "pending": 140,
     "gameplay_tests": 0,
     "canonical_admissions": 0,
     "direct_owner_attachments": 1
@@ -30,7 +30,17 @@
           "name": "Screenshot_2026-12-10-21-47-56-861_com.riotgames.league.wildriftvn.jpg",
           "bytes": 943187,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "912f0657787d83014631adb6cb0e35af2339c9e162b3bc084e1acae7425cb118",
+            "entity_candidate": "Găng Tay Gai / Brawler's Gloves",
+            "locator": "Selected item icon/price and right tooltip; adjacent scroll where indicated",
+            "facts": {
+              "price_gold": 500,
+              "critical_strike_chance": 0.1
+            },
+            "scope_limit": "Owner-confirmed latest patch build editor; No passive displayed."
+          }
         },
         {
           "id": "1pzGjQaqSn8mLx33Hj-0FyThkJLaaPt5q",
@@ -54,63 +64,180 @@
           "name": "Screenshot_2026-12-10-21-48-02-472_com.riotgames.league.wildriftvn.jpg",
           "bytes": 940107,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "9bb845459abdcfca7b42064370adb6f2bcd6641fc846c73c718dd8f4010f77e1",
+            "entity_candidate": "Dao Găm / Dagger",
+            "locator": "Selected item icon/price and right tooltip; adjacent scroll where indicated",
+            "facts": {
+              "price_gold": 400,
+              "attack_speed_bonus": 0.12
+            },
+            "scope_limit": "Owner-confirmed latest patch build editor; No passive displayed."
+          }
         },
         {
           "id": "1_s6DDkECTG2HT8WvkrVL8wAm28c-zr6y",
           "name": "Screenshot_2026-12-10-21-48-04-836_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1031428,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "4d53f88e7ca2ec5ce69766e6ebcd3ee3226cdff32d97b7e4f9ed8c1536eed59c",
+            "entity_candidate": "Nước Mắt Nữ Thần / Tear of the Goddess",
+            "locator": "Selected item icon/price and right tooltip; adjacent scroll where indicated",
+            "facts": {
+              "price_gold": 400,
+              "max_mana": 200,
+              "mana_spent_refund_fraction": 0.1,
+              "mana_charge_gain": 5,
+              "mana_charge_cap": 700,
+              "activation_limit": 3,
+              "activation_window_seconds": 10,
+              "tear_family_limit": 1
+            },
+            "scope_limit": "Owner-confirmed latest patch build editor; Mana charge triggers on mana use; cap wording is increase of up to 700; no event-order inference."
+          }
         },
         {
           "id": "1E_nt2RNG1fIpK_5OpbIDIGhMbExKLnje",
           "name": "Screenshot_2026-12-10-21-48-13-079_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1037877,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "4cb165041b319e9eac453ef12213ae8396e255700ba9a8ca471d7565dc62b621",
+            "entity_candidate": "Sách Cũ / Amplifying Tome",
+            "locator": "Selected item icon/price and right tooltip; adjacent scroll where indicated",
+            "facts": {
+              "price_gold": 500,
+              "ability_power": 20
+            },
+            "scope_limit": "Owner-confirmed latest patch build editor; No passive displayed."
+          }
         },
         {
           "id": "1rN0B4AyfqsVOyVBamSiCudi5LWsObA1A",
           "name": "Screenshot_2026-12-10-21-48-15-941_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1034919,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "130a0556c656986d47da50e0b581f0a2bfbb976e6846ac19f7dbd40c654ea9ec",
+            "entity_candidate": "Hồng Ngọc / Ruby Crystal",
+            "locator": "Selected item icon/price and right tooltip; adjacent scroll where indicated",
+            "facts": {
+              "price_gold": 500,
+              "max_health": 150
+            },
+            "scope_limit": "Owner-confirmed latest patch build editor; No passive displayed."
+          }
         },
         {
           "id": "1-_j2IcWRFOio8w5n0qXgyN9vSAsMyp-J",
           "name": "Screenshot_2026-12-10-21-48-17-836_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1039913,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "06d117b48de676452dfce349cbd9dbc50dfd6ac276ddce53101a9baf5008ac9c",
+            "entity_candidate": "Nhẫn Thiên Khải",
+            "locator": "Selected item icon/price and right tooltip; adjacent scroll where indicated",
+            "facts": {
+              "price_gold": 300,
+              "ability_haste": 5
+            },
+            "scope_limit": "Owner-confirmed latest patch build editor; English identity to match against existing catalog; no passive displayed."
+          }
         },
         {
           "id": "1Gy4jy8e23z5sUueXl3MMbMoIdrnvFySW",
           "name": "Screenshot_2026-12-10-21-48-21-433_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1021519,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "2bd605ac60216a9926f49af69d93a508570da977106f174ea914aa0f252c0b71",
+            "entity_candidate": "Áo Vải / Null-Magic Mantle",
+            "locator": "Selected item icon/price and right tooltip; adjacent scroll where indicated",
+            "facts": {
+              "price_gold": 500,
+              "magic_resistance": 20
+            },
+            "scope_limit": "Owner-confirmed latest patch build editor; No passive displayed."
+          }
         },
         {
           "id": "1pkaphSI3Plj0p8iPf5x9WcvYISC0NLNO",
           "name": "Screenshot_2026-12-10-21-48-23-370_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1017996,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "1c4d098b05e9827ac9bcef208ded99f4e6e32042661229d53a4f47a1a5a89c21",
+            "entity_candidate": "Giáp Lụa / Cloth Armor",
+            "locator": "Selected item icon/price and right tooltip; adjacent scroll where indicated",
+            "facts": {
+              "price_gold": 500,
+              "armor": 20
+            },
+            "scope_limit": "Owner-confirmed latest patch build editor; No passive displayed."
+          }
         },
         {
           "id": "1Vaf48VAmkmrRR5gT9Z4yGyvP-J-A6fwr",
           "name": "Screenshot_2026-12-10-21-48-27-982_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1098660,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "74478e06c5f4482414f167d6631621bc35c825a38b3b690285914991843a1990",
+            "entity_candidate": "Khiên Cổ Vật / Relic Shield",
+            "locator": "Selected item icon/price and right tooltip; adjacent scroll where indicated",
+            "facts": {
+              "price_gold": 500,
+              "max_health": 125,
+              "team_duplicate_active_limit": 1,
+              "reduced_minion_and_monster_kill_gold": true,
+              "tribute_charge_interval_seconds": 30,
+              "tribute_charge_cap": 3
+            },
+            "scope_limit": "Owner-confirmed latest patch build editor; Title and selected icon establish identity; lower tooltip continues in next captures."
+          }
         },
         {
           "id": "1DGjH87DnTKdJ0iskjx85JRKWwvV-G4qn",
           "name": "Screenshot_2026-12-10-21-48-37-950_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1125720,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "a7c0b102ffd52ff817bd19963cb87fdc8a776a4b10f1166e9949b2fdc91f6d54",
+            "entity_candidate": "Khiên Cổ Vật / Relic Shield",
+            "locator": "Selected item icon/price and right tooltip; adjacent scroll where indicated",
+            "facts": {
+              "tribute_requires_nearby_ally": true,
+              "tribute_charge_interval_seconds": 30,
+              "tribute_charge_cap": 3,
+              "charges_consumed": 1,
+              "tribute_gold": 65,
+              "heal_health_endpoints": [
+                20,
+                80
+              ],
+              "minion_execute_health_below_ratio": 0.65,
+              "trigger_damage_targets": [
+                "enemy structure",
+                "enemy champion"
+              ],
+              "trigger_damage_methods": [
+                "basic attack",
+                "ability"
+              ],
+              "minion_kill_gold_recipient": "nearest ally"
+            },
+            "scope_limit": "Owner-confirmed latest patch build editor; Third trigger partially cut; linked by selected icon and overlapping text."
+          }
         },
         {
           "id": "1DN4aAbz1L-OGTHXGsRBsl7BEF5QYrDSN",
@@ -120,7 +247,7 @@
           "status": "tooltip_sample_read",
           "sample": {
             "sha256": "54dd6c6a5c5904bfcb5746fbdcdf22d3f8e0c17ec875702f8e3f33a689e9007b",
-            "entity_candidate": "support starter, shield icon; exact identity not established",
+            "entity_candidate": "Khiên Cổ Vật / Relic Shield",
             "locator": "selected basic item and scrolled right tooltip",
             "facts": {
               "displayed_price_gold": 500,
@@ -129,7 +256,7 @@
               "minion_gold_received_fraction": 0.5,
               "monster_gold_reduction_fraction": 0.5
             },
-            "scope_limit": "Tooltip starts mid-sentence; selected item name absent. Do not attach to canonical identity or treat as complete."
+            "scope_limit": "Identified by highlighted shield icon and adjacent titled capture 1Vaf48VAmkmrRR5gT9Z4yGyvP-J-A6fwr; preserve partial-scroll limitations."
           }
         },
         {
@@ -137,7 +264,26 @@
           "name": "Screenshot_2026-12-10-21-48-45-895_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1126326,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "39377db4fd96041b64d2cadcfbc9d8e01de539516061d2d6fc3fd79cdffe396a",
+            "entity_candidate": "Khiên Cổ Vật / Relic Shield",
+            "locator": "Selected item icon/price and right tooltip; adjacent scroll where indicated",
+            "facts": {
+              "ward_reveal_sources": [
+                "sweeper",
+                "control ward",
+                "scryer bloom"
+              ],
+              "minion_gold_received_fraction": 0.5,
+              "minion_kill_gold_recipient": "nearest ally",
+              "monster_gold_reduction_fraction": 0.5,
+              "quest_gold": 750,
+              "upgrade_name_vi": "Pháo Đài Sơn Thạch",
+              "partner_selection": "ally with most Tribute stacks"
+            },
+            "scope_limit": "Owner-confirmed latest patch build editor; Selected shield icon and adjacent scroll establish association."
+          }
         },
         {
           "id": "1nWzDcUwsVxryqNr7LZPnhE9GqinjBvpN",
@@ -219,42 +365,154 @@
           "name": "Screenshot_2026-12-10-21-49-13-857_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1121529,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "4213f991efa41ef9a05dc182a3977a9186fcc8f5c258e66a82f0eb91ab46d549",
+            "entity_candidate": "Liềm Ma / Spectral Sickle",
+            "locator": "Selected item icon/price and right tooltip; adjacent scroll where indicated",
+            "facts": {
+              "tribute_requires_nearby_ally": true,
+              "tribute_charge_interval_seconds": 30,
+              "tribute_charge_cap": 3,
+              "charges_consumed": 1,
+              "tribute_gold": 65,
+              "heal_health_endpoints": [
+                20,
+                80
+              ],
+              "minion_execute_health_below_ratio": 0.65,
+              "trigger_damage_targets": [
+                "enemy structure",
+                "enemy champion"
+              ],
+              "trigger_damage_methods": [
+                "basic attack",
+                "ability"
+              ],
+              "minion_kill_gold_recipient": "nearest ally"
+            },
+            "scope_limit": "Owner-confirmed latest patch build editor; Third trigger continues in next screenshot; same selected icon."
+          }
         },
         {
           "id": "1K4_v_7UBuu9BerWZIhkESIuoLh2_vA0J",
           "name": "Screenshot_2026-12-10-21-49-17-495_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1126834,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "88a584c20a1bc007e927c937743d97443702c330495e3009c074ac3f9c7406be",
+            "entity_candidate": "Liềm Ma / Spectral Sickle",
+            "locator": "Selected item icon/price and right tooltip; adjacent scroll where indicated",
+            "facts": {
+              "nearby_minion_death_trigger_when_charges": 3,
+              "tribute_stack_recipient": "nearest ally",
+              "revealed_ward_bonus_damage": 1,
+              "ward_reveal_sources": [
+                "sweeper",
+                "control ward",
+                "scryer bloom"
+              ],
+              "minion_gold_received_fraction": 0.5,
+              "minion_kill_gold_recipient": "nearest ally"
+            },
+            "scope_limit": "Owner-confirmed latest patch build editor; Monster gold reduction text continues in next image."
+          }
         },
         {
           "id": "1zdhhetsZY711kJgexFp5e1t6ILNPO0H2",
           "name": "Screenshot_2026-12-10-21-49-20-601_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1123050,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "799f661d85e09d9737c57369e9aded3824f4b60aa532f6e3b4b1dcb37c203c25",
+            "entity_candidate": "Liềm Ma / Spectral Sickle",
+            "locator": "Selected item icon/price and right tooltip; adjacent scroll where indicated",
+            "facts": {
+              "minion_gold_received_fraction": 0.5,
+              "minion_kill_gold_recipient": "nearest ally",
+              "monster_gold_reduction_fraction": 0.5,
+              "quest_gold": 750,
+              "upgrade_name_vi": "Lưỡi Hái Sương Đen",
+              "partner_selection": "ally with most Tribute stacks"
+            },
+            "scope_limit": "Owner-confirmed latest patch build editor; Upgrade name shown."
+          }
         },
         {
           "id": "1dvJNTpucJd7jYmH6gbcxpxRP3tkBRK6-",
           "name": "Screenshot_2026-12-10-21-49-25-791_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1107377,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "9dde755ee04d9335ae8b2d8f4fd8e22e97aefd4ebae1825906f1cb3e56999dbf",
+            "entity_candidate": "Lưỡi Hái Sương Đen",
+            "locator": "Selected item icon/price and right tooltip; adjacent scroll where indicated",
+            "facts": {
+              "ability_haste": 10,
+              "adaptive_ad": 14,
+              "adaptive_ap": 28,
+              "interval_seconds": 60,
+              "gold_per_interval": 60,
+              "health_per_interval": 25,
+              "adaptive_ad_per_interval": 2,
+              "adaptive_ap_per_interval": 4,
+              "health_stack_cap": 250,
+              "upgrade_only": true,
+              "build_editor_addable": false
+            },
+            "scope_limit": "Owner-confirmed latest patch build editor; Adaptive cap continues in next image. No direct purchase price shown."
+          }
         },
         {
           "id": "1pL6-z6rJX_ouEC4pE_ZKqgZmTqP4UVXO",
           "name": "Screenshot_2026-12-10-21-49-30-788_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1134650,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "63ed7bf9ccc55b9a17589a0c9d366257f418237d77f5cdcfa464fed60343dd1b",
+            "entity_candidate": "Lưỡi Hái Sương Đen",
+            "locator": "Selected item icon/price and right tooltip; adjacent scroll where indicated",
+            "facts": {
+              "adaptive_ad_per_interval": 2,
+              "adaptive_ap_per_interval": 4,
+              "health_stack_cap": 250,
+              "adaptive_ad_cap": 20,
+              "adaptive_ap_cap": 40,
+              "revealed_ward_bonus_damage": 2,
+              "ward_reveal_sources": [
+                "sweeper",
+                "control ward",
+                "scryer bloom"
+              ],
+              "out_of_combat_move_speed_toward_perfect_partner": 0.1,
+              "distance_threshold": 2500,
+              "move_speed_beyond_threshold": 0.3,
+              "upgrade_only": true,
+              "build_editor_addable": false
+            },
+            "scope_limit": "Owner-confirmed latest patch build editor; Continued tooltip with overlapping values; speed requires out of combat and moving toward partner."
+          }
         },
         {
           "id": "1xh5RSQQOUUX3Kad5cwRo7ijAbDX2EWiU",
           "name": "Screenshot_2026-12-10-21-49-40-709_com.riotgames.league.wildriftvn.jpg",
           "bytes": 978350,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "3b9646488191ff63c44a3a9e3727b434d78579e930b2df1adabbfba6120cf4dc",
+            "entity_candidate": "Giày Thường / Boots of Speed",
+            "locator": "Selected item icon/price and right tooltip; adjacent scroll where indicated",
+            "facts": {
+              "price_gold": 400,
+              "movement_speed": 25
+            },
+            "scope_limit": "Owner-confirmed latest patch build editor; No passive displayed."
+          }
         }
       ]
     },
@@ -1370,7 +1628,7 @@
   "validation": {
     "unique_file_ids": true,
     "all_jpeg": true,
-    "raw_sha256_for_sample_count": 8,
+    "raw_sha256_for_sample_count": 25,
     "independent_review": false,
     "ci": "pending",
     "direct_attachment_hash_count": 1
@@ -1470,5 +1728,51 @@
       "canonical_admission": false,
       "gameplay_verified": false
     }
-  ]
+  ],
+  "item_folder_review": {
+    "state": "all_22_images_visual_extract_complete",
+    "images": 22,
+    "new_this_batch": 17,
+    "scope": "All selected tooltip text and readable selected-item prices extracted; other grid icons/prices are not assigned to unconfirmed entities. 22 images are not 22 unique items or complete catalog.",
+    "merged_scrolls": [
+      {
+        "entity": "Khiên Cổ Vật",
+        "ids": [
+          "1Vaf48VAmkmrRR5gT9Z4yGyvP-J-A6fwr",
+          "1DGjH87DnTKdJ0iskjx85JRKWwvV-G4qn",
+          "1DN4aAbz1L-OGTHXGsRBsl7BEF5QYrDSN",
+          "1cnXuU39AmtKuh48ycOh-MbvnuQEUbxxB"
+        ]
+      },
+      {
+        "entity": "Liềm Ma",
+        "ids": [
+          "1WSnC20pnhSMlGQYNVe9S8VfEsB6YCPUN",
+          "15DES2GsBtRPkiPfdLTE63kPiEeDSxfqf",
+          "1K4_v_7UBuu9BerWZIhkESIuoLh2_vA0J",
+          "1zdhhetsZY711kJgexFp5e1t6ILNPO0H2"
+        ]
+      },
+      {
+        "entity": "Pháo Đài Sơn Thạch",
+        "ids": [
+          "1nWzDcUwsVxryqNr7LZPnhE9GqinjBvpN",
+          "1orBnqquw668oqcfjYziamSDahgkOkTmf"
+        ]
+      },
+      {
+        "entity": "Lưỡi Hái Sương Đen",
+        "ids": [
+          "1dvJNTpucJd7jYmH6gbcxpxRP3tkBRK6-",
+          "1pL6-z6rJX_ouEC4pE_ZKqgZmTqP4UVXO"
+        ]
+      }
+    ],
+    "not_claimed": [
+      "complete current catalog",
+      "recipes not shown",
+      "gameplay verification",
+      "canonical admission"
+    ]
+  }
 }

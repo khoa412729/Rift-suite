@@ -1818,22 +1818,35 @@
       "baseline": "966f6f1fcfb49b6749b5b30f819bbc08a6a58bc7",
       "counts": {
         "files": 165,
-        "visually_reviewed": 8,
-        "pending": 157,
+        "visually_reviewed": 25,
+        "pending": 140,
         "gameplay_tests": 0,
         "canonical_admissions": 0,
         "direct_owner_attachments": 1
       },
-      "next": "Read remaining 17 item Drive screenshots; reconcile visible fields and source conflicts, then rune/spell and map; preserve exact unknowns and gates.",
+      "next": "Extract remaining spell and rune images, then Map Elements; reconcile existing source fields. Preserve active single-item depth.",
       "prior_ci": [
-        48565158740,
-        48565159194,
-        48565158872,
-        48565158969
+        {
+          "id": 48579296369,
+          "conclusion": "success"
+        },
+        {
+          "id": 48579296319,
+          "conclusion": "success"
+        },
+        {
+          "id": 48579296305,
+          "status": "in_progress"
+        },
+        {
+          "id": 48579296287,
+          "status": "in_progress"
+        }
       ],
       "ci": "pending",
       "owner_source_priority": "highest for visible compatible fields; latest patch confirmed by owner 2026-12-10",
-      "reconciled_item": "item:blade-of-the-ruined-king"
+      "reconciled_item": "item:blade-of-the-ruined-king",
+      "item_folder_review": "22/22 selected tooltip images reviewed; not complete item catalog"
     }
   }
 }
