@@ -568,5 +568,175 @@
       "status": "inherited_reference_only",
       "current_admission": false
     }
+  },
+  "community_reference_review": {
+    "schema": 1,
+    "baseline": "e766ba5b094111eb972e1de2e5d3fd17d56d0fcb",
+    "owner_authorized_at": "2026-12-10",
+    "use": "internal_minimal_factual_reference_only",
+    "target_patch": "7.3h",
+    "published_patch_check": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+    "publisher_check": "Only BORK and Fated Ashes in the standard item section; absence is not continuity proof.",
+    "rights": "WR Pocket privacy/guide checked, no bulk reuse grant; WRstats existing restricted terms permit reading and limited quotation, no bulk collection. Only isolated factual numerical parameters and original conditional formulas retained; no copied text or datasets. No redistribution clearance.",
+    "rights_locators": [
+      "https://wrpocket.app/en/privacy",
+      "https://wrstats.app/en/legal/terms"
+    ],
+    "rows": [
+      {
+        "entity_id": "item:catalyst-of-aeons",
+        "parameters": {
+          "champion_damage_mana_ratio": 0.15,
+          "mana_spent_heal_ratio": 0.2,
+          "heal_cap_per_cast": 15
+        },
+        "source_patch": "7.3g",
+        "patch_basis": "WRstats site label, not verified client version",
+        "retrieved_at": "2026-12-10",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/catalyst-of-aeons",
+        "crosscheck": {
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items/catalyst-of-aeons",
+          "patch": "unknown"
+        },
+        "upstream_independence": "unresolved",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "evidence_kind": "community_reference",
+        "current_admission": false,
+        "limitation": "Enemy champion damage and eligible ordinary mana spend; damage sampling and toggle cadence unresolved."
+      },
+      {
+        "entity_id": "item:sheen",
+        "parameters": {
+          "base_ad_ratio": 1,
+          "window_seconds": 10,
+          "cooldown_seconds": 1.5
+        },
+        "source_patch": "7.3g",
+        "patch_basis": "WRstats site label, not verified client version",
+        "retrieved_at": "2026-12-10",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/sheen",
+        "crosscheck": {
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items/sheen",
+          "patch": "unknown"
+        },
+        "upstream_independence": "unresolved",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "evidence_kind": "community_reference",
+        "current_admission": false,
+        "limitation": "Next eligible basic attack after ability; reduced structure damage but coefficient unknown; endpoint and cooldown start not established."
+      },
+      {
+        "entity_id": "item:trinity-force",
+        "parameters": {
+          "base_ad_ratio": 2,
+          "window_seconds": 10,
+          "cooldown_seconds": 1.5,
+          "flat_movement_speed": 20,
+          "ranged_multiplier": 0.5,
+          "movement_duration_seconds": 2,
+          "movement_stacks": false
+        },
+        "source_patch": "7.3g",
+        "patch_basis": "WRstats site label, not verified client version",
+        "retrieved_at": "2026-12-10",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/trinity-force",
+        "crosscheck": {
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items/trinity-force",
+          "patch": "unknown"
+        },
+        "upstream_independence": "unresolved",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "evidence_kind": "community_reference",
+        "current_admission": false,
+        "limitation": "Eligible basic hit; structure multiplier unknown; temporary movement bonus separate from removed takedown bonus."
+      },
+      {
+        "entity_id": "item:spectre-s-cowl",
+        "parameters": {
+          "bonus_regen_ratio": 1.5,
+          "duration_seconds": 10
+        },
+        "source_patch": "7.3g",
+        "patch_basis": "WRstats site label, not verified client version",
+        "retrieved_at": "2026-12-10",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/spectres-cowl",
+        "crosscheck": {
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items/spectres-cowl",
+          "patch": "unknown"
+        },
+        "upstream_independence": "unresolved",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "evidence_kind": "community_reference",
+        "current_admission": false,
+        "limitation": "Enemy champion damage; WR Pocket explicitly calls bonus regeneration; caller supplies eligible regeneration basis; no tick or refresh model."
+      },
+      {
+        "entity_id": "item:warden-s-mail",
+        "parameters": {
+          "attack_speed_reduction_ratio": 0.15,
+          "duration_seconds": 1.5
+        },
+        "source_patch": "7.3g",
+        "patch_basis": "WRstats site label, not verified client version",
+        "retrieved_at": "2026-12-10",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/wardens-mail",
+        "crosscheck": {
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items/wardens-mail",
+          "patch": "unknown"
+        },
+        "upstream_independence": "unresolved",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "evidence_kind": "community_reference",
+        "current_admission": false,
+        "limitation": "Basic-attack receipt, attacker debuff; sources differ on broader hit wording; no final attack speed order, stacking or damage reduction assumed."
+      }
+    ],
+    "additional_conflicts": [
+      {
+        "entity_id": "item:warden-s-mail",
+        "field": "trigger",
+        "note": "WRstats broader attack wording, WR Pocket explicitly basic attack. Use the narrower conditional case only."
+      },
+      {
+        "entity_id": "item:spectre-s-cowl",
+        "field": "regen_basis",
+        "note": "WR Pocket specifies bonus; WRstats does not specify base; keep basis caller-supplied."
+      },
+      {
+        "entity_id": "item:trinity-force",
+        "field": "ranged_movement",
+        "note": "WRstats and WR Pocket specify half for ranged, some other community renderings omit it; use scoped sources, no current admission."
+      }
+    ],
+    "formula_keys": [
+      "catalyst_mana",
+      "catalyst_heal",
+      "sheen_spellblade",
+      "trinity_spellblade",
+      "trinity_movement",
+      "spectre_regen_bonus",
+      "warden_slow_term"
+    ],
+    "release_admitted": false
   }
 }

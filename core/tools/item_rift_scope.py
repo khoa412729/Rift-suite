@@ -1271,6 +1271,73 @@ def combat_resolution_scenario(key, **inputs):
 
 
 
+
+COMMUNITY_SINGLE_ITEM_REFERENCES = {
+    "catalyst_mana": ("item:catalyst-of-aeons", {"eligible_champion_damage":"number"}, lambda p,x: p["champion_damage_mana_ratio"]*x["eligible_champion_damage"], "raw_mana"),
+    "catalyst_heal": ("item:catalyst-of-aeons", {"eligible_mana_spent":"number"}, lambda p,x: min(p["heal_cap_per_cast"],p["mana_spent_heal_ratio"]*x["eligible_mana_spent"]), "raw_heal_per_cast"),
+    "sheen_spellblade": ("item:sheen", {"base_ad":"number","eligible_non_structure_hit":"bool"}, lambda p,x: p["base_ad_ratio"]*x["base_ad"] if x["eligible_non_structure_hit"] else 0, "raw_bonus_physical"),
+    "trinity_spellblade": ("item:trinity-force", {"base_ad":"number","eligible_non_structure_hit":"bool"}, lambda p,x: p["base_ad_ratio"]*x["base_ad"] if x["eligible_non_structure_hit"] else 0, "raw_bonus_physical"),
+    "trinity_movement": ("item:trinity-force", {"eligible_hit":"bool","ranged":"bool"}, lambda p,x: p["flat_movement_speed"]*(p["ranged_multiplier"] if x["ranged"] else 1) if x["eligible_hit"] else 0, "raw_flat_movement_bonus"),
+    "spectre_regen_bonus": ("item:spectre-s-cowl", {"eligible_regen_basis":"number","active":"bool"}, lambda p,x: p["bonus_regen_ratio"]*x["eligible_regen_basis"] if x["active"] else 0, "bonus_regen_in_caller_units"),
+    "warden_slow_term": ("item:warden-s-mail", {"eligible_attack_speed_basis":"number","active":"bool"}, lambda p,x: p["attack_speed_reduction_ratio"]*x["eligible_attack_speed_basis"] if x["active"] else 0, "isolated_attack_speed_reduction_term"),
+}
+
+
+def community_single_item_catalog(review):
+    """Validate a narrow reference-only receipt; no publisher/current admission."""
+    data = review.get("community_reference_review")
+    if data is None:
+        return {}
+    if (data["use"] != "internal_minimal_factual_reference_only"
+            or data["target_patch"] != "7.3h" or data["release_admitted"] is not False
+            or set(data["formula_keys"]) != set(COMMUNITY_SINGLE_ITEM_REFERENCES)):
+        raise ValueError("invalid community reference boundary")
+    expected = {spec[0] for spec in COMMUNITY_SINGLE_ITEM_REFERENCES.values()}
+    rows = {}
+    for row in data["rows"]:
+        entity = row["entity_id"]
+        if (entity not in expected or entity in rows
+                or row["source_id"] != "wrstats" or row["source_patch"] != "7.3g"
+                or not row["source_locator"].startswith("https://wrstats.app/en/items/")
+                or row["crosscheck"]["source_id"] != "wrpocket"
+                or not row["crosscheck"]["source_locator"].startswith("https://wrpocket.app/en/items/")
+                or row["crosscheck"]["patch"] != "unknown"
+                or row["upstream_independence"] != "unresolved"
+                or row["map"] != "summoners_rift" or row["mode"] != "standard_balance"
+                or row["region"] != "global_reference_not_verified"
+                or row["evidence_kind"] != "community_reference"
+                or row["current_admission"] is not False):
+            raise ValueError("invalid scoped community row")
+        for field, value in row["parameters"].items():
+            if field == "movement_stacks":
+                if value is not False:
+                    raise ValueError("movement stacking unsupported")
+            else:
+                _number(value)
+        rows[entity] = row
+    if set(rows) != expected:
+        raise ValueError("incomplete scoped community coverage")
+    return rows
+
+
+def evaluate_community_single_item_reference(review, key, **inputs):
+    if key not in COMMUNITY_SINGLE_ITEM_REFERENCES:
+        raise ValueError("unknown community arithmetic reference")
+    entity, types, op, output = COMMUNITY_SINGLE_ITEM_REFERENCES[key]
+    row = community_single_item_catalog(review).get(entity)
+    if row is None:
+        raise ValueError("missing scoped community receipt")
+    _check_reference_inputs(types, inputs)
+    result = op(row["parameters"], inputs)
+    if not math.isfinite(result):
+        raise ValueError("nonfinite result")
+    return {"reference_key":key,"entity_id":entity,"source_patch":row["source_patch"],
+            "source_locator":row["source_locator"],"crosscheck":row["crosscheck"],
+            "evidence_kind":"community_reference","result":result,"output":output,
+            "limitation":row["limitation"],"current_gameplay_verified":False,
+            "current_complete_formula":None,"runtime_activation_allowed":False}
+
+
 def single_item_profiles(records, demand, review):
     """Join existing evidence pointers for each single-item candidate, without admission."""
     if (review["target_patch"], review["map"], review["mode"], review["region"]) != (
@@ -1319,6 +1386,7 @@ def single_item_profiles(records, demand, review):
             r["coefficient_admitted"] is not False or r["current_admission"] is not False
             for r in residual.values()):
         raise ValueError("residual effect scope mismatch")
+    community = community_single_item_catalog(review)
     rows = []
     for item in catalog["items"]:
         entity = item["entity_id"]
@@ -1340,6 +1408,10 @@ def single_item_profiles(records, demand, review):
             "historical_recipe": recipes.get(entity),
             "historical_static_modifiers": modifiers.get(entity, []),
             "unresolved_effect": residual.get(entity),
+            "community_reference": community.get(entity),
+            "community_arithmetic_keys": sorted(key for key, spec in COMMUNITY_SINGLE_ITEM_REFERENCES.items()
+                                                if spec[0] == entity and entity in community),
+            "has_any_quantitative_reference": item["has_quantitative_reference"] or entity in community,
             "current_shop_legal": None,
             "current_complete_formula": None,
             "current_passive_absent_confirmed": False,

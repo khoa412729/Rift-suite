@@ -82,3 +82,44 @@ class SingleItemReview(unittest.TestCase):
             inherited_trinity_spellblade_reference(root,base_ad=-1,eligible_hit=True)
         with self.assertRaises(ValueError):
             inherited_trinity_spellblade_reference(root,base_ad=100,eligible_hit=1)
+
+    def test_community_reference_coverage_and_arithmetic(self):
+        from tools.item_rift_scope import evaluate_community_single_item_reference as ev
+        self.assertEqual(sum(r["community_reference"] is not None for r in self.by.values()),5)
+        self.assertEqual(sum(r["has_any_quantitative_reference"] for r in self.by.values()),141)
+        self.assertEqual(sum(len(r["community_arithmetic_keys"]) for r in self.by.values()),7)
+        cases = [
+            ("catalyst_mana",dict(eligible_champion_damage=200),30),
+            ("catalyst_heal",dict(eligible_mana_spent=20),4),
+            ("catalyst_heal",dict(eligible_mana_spent=100),15),
+            ("sheen_spellblade",dict(base_ad=100,eligible_non_structure_hit=True),100),
+            ("sheen_spellblade",dict(base_ad=100,eligible_non_structure_hit=False),0),
+            ("trinity_spellblade",dict(base_ad=100,eligible_non_structure_hit=True),200),
+            ("trinity_movement",dict(eligible_hit=True,ranged=False),20),
+            ("trinity_movement",dict(eligible_hit=True,ranged=True),10),
+            ("spectre_regen_bonus",dict(eligible_regen_basis=10,active=True),15),
+            ("warden_slow_term",dict(eligible_attack_speed_basis=2,active=True),.3),
+        ]
+        for key, inputs, expected in cases:
+            with self.subTest(key=key,inputs=inputs):
+                out = ev(self.review,key,**inputs)
+                self.assertAlmostEqual(out["result"],expected)
+                self.assertEqual(out["source_patch"],"7.3g")
+                self.assertEqual(out["evidence_kind"],"community_reference")
+                self.assertIsNone(out["current_complete_formula"])
+                self.assertFalse(out["runtime_activation_allowed"])
+
+    def test_community_reference_rejection(self):
+        from tools.item_rift_scope import evaluate_community_single_item_reference as ev
+        for field,value in (("map","howling_abyss"),("source_patch","7.3h"),("current_admission",True),
+                            ("source_id","riot_global"),("upstream_independence","independent")):
+            bad = deepcopy(self.review)
+            bad["community_reference_review"]["rows"][0][field] = value
+            with self.assertRaises(ValueError):
+                single_item_profiles(self.records,self.demand,bad)
+        with self.assertRaises(ValueError):
+            ev(self.review,"catalyst_mana",eligible_champion_damage=-1)
+        with self.assertRaises(ValueError):
+            ev(self.review,"sheen_spellblade",base_ad=100,eligible_non_structure_hit=1)
+        with self.assertRaises(ValueError):
+            ev(self.review,"sheen_spellblade",base_ad=100,eligible_non_structure_hit=True,structure=True)

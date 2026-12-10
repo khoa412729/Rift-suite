@@ -867,7 +867,7 @@
     "planning_only": false,
     "status": "final_static_review_closed_candidate_native_ci_pending_empirical_deferred",
     "evidence": "knowledge/rune_spell_resolution.json",
-    "next": "Verify exact-SHA native QA for single-item profile and inherited component, then advance only new source-backed residual work or authorized cross-domain slice; no external empirical queue.",
+    "next": "Verify single-item community candidate exact-SHA native CI; keep remaining source-specific uncertainty and external gates. Continue item × rune only after static milestone verification.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1457,7 +1457,7 @@
     "item_single_review": {
       "baseline": "85a4c6065c4bc3bae2708a345ed6e1538d828cd7",
       "receipt": "knowledge/item_single_review.json",
-      "status": "static_profiles_with_pinned_r2_pointers_native_ci_pending",
+      "status": "community_reference_arithmetic_candidate_native_ci_pending",
       "catalog_candidates": 177,
       "strict_identities": 175,
       "quantitative_reference_identities": 136,
@@ -1468,16 +1468,26 @@
       "current_complete_formulas_admitted": 0,
       "empirical_deferred": true,
       "rollback": "Revert candidate only.",
-      "previous_candidate": "642968ba6298ce1b800273951d8aec05077ee4fb",
+      "previous_candidate": "e766ba5b094111eb972e1de2e5d3fd17d56d0fcb",
       "previous_ci": [
         {
-          "name": "Suite core QA",
-          "id": 48485641400,
+          "name": "Suite Yi Lab QA",
+          "id": 48486065764,
           "conclusion": "success"
         },
         {
-          "name": "Suite Yi Lab QA",
-          "id": 48485641382,
+          "name": "Suite core QA",
+          "id": 48486065808,
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48486065822,
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48486065759,
           "conclusion": "success"
         }
       ],
@@ -1489,7 +1499,13 @@
         "category": 175
       },
       "inherited_component_arithmetic": 1,
-      "unresolved_effect_coefficients_without_inherited_reference": 4
+      "unresolved_effect_coefficients_without_inherited_reference": 4,
+      "community_reference_identities": 5,
+      "community_formula_keys": 7,
+      "combined_quantitative_reference_identities": 141,
+      "unresolved_effect_coefficients_without_reference": 0,
+      "source_scope": "7.3g community reference; exact 7.3h not admitted",
+      "owner_community_research_authorized": "2026-12-10"
     }
   }
 }
