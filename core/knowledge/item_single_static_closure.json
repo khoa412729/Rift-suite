@@ -1612,6 +1612,840 @@
         "target_health_order_and_dash_range"
       ],
       "current_admission": false
+    },
+    {
+      "entity_id": "item:rod-of-ages",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/rod-of-ages",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 350,
+        "mana": 400,
+        "ap": 50
+      },
+      "price": 2600,
+      "components": [
+        {
+          "entity_id": "item:blasting-wand",
+          "gold": 800
+        },
+        {
+          "entity_id": "item:catalyst-of-aeons",
+          "gold": 1100
+        }
+      ],
+      "combine_gold": 700,
+      "effect": {
+        "mana_from_champion_damage_ratio": 0.2,
+        "heal_mana_spent_ratio": 0.2,
+        "heal_cap_per_cast": 25,
+        "health_per_stack": 20,
+        "mana_per_stack": 40,
+        "ap_per_stack": 4,
+        "stack_interval_seconds": 35,
+        "stack_cap": 10
+      },
+      "limitation": "Standard item card; site patch label only. rod_mana_sampling_and_toggle; rod_stack_timer_start_and_sale. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "rod_mana_sampling_and_toggle",
+        "rod_stack_timer_start_and_sale"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:eclipse",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/eclipse",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ad": 60,
+        "ability_haste": 20
+      },
+      "price": 2900,
+      "components": [
+        {
+          "entity_id": "item:caulfield-s-warhammer",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:caulfield-s-warhammer",
+          "gold": 1200
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {
+        "hit_count": 2,
+        "window_seconds": 1.8,
+        "damage_target_max_health_melee_ratio": 0.07,
+        "damage_target_max_health_ranged_ratio": 0.035,
+        "shield_melee_base": 150,
+        "shield_melee_bonus_ad_ratio": 0.4,
+        "shield_ranged_base": 70,
+        "shield_ranged_bonus_ad_ratio": 0.18,
+        "shield_duration_seconds": 2,
+        "cooldown_seconds": 6,
+        "enemy_champion_distinct_attack_ability_trigger": true
+      },
+      "limitation": "Standard item card; site patch label only. eclipse_event_identity_and_target_switch. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "eclipse_event_identity_and_target_switch"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:lich-bane",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/lich-bane",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ap": 100,
+        "ability_haste": 10,
+        "movement_speed_ratio": 0.06
+      },
+      "price": 2800,
+      "components": [
+        {
+          "entity_id": "item:aether-wisp",
+          "gold": 950
+        },
+        {
+          "entity_id": "item:amplifying-tome",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:sheen",
+          "gold": 800
+        }
+      ],
+      "combine_gold": 550,
+      "effect": {
+        "spellblade_base_ad_ratio": 0.75,
+        "spellblade_ap_ratio": 0.5,
+        "window_seconds": 10,
+        "cooldown_seconds": 1.5,
+        "ability_then_next_attack_trigger": true,
+        "structure_damage_reduced": true
+      },
+      "limitation": "Standard item card; site patch label only. lich_bane_structure_multiplier_and_cooldown_start. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "lich_bane_structure_multiplier_and_cooldown_start"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:rylai-s-crystal-scepter",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/rylais-crystal-scepter",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 350,
+        "ap": 65
+      },
+      "price": 2700,
+      "components": [
+        {
+          "entity_id": "item:giant-s-belt",
+          "gold": 1000
+        },
+        {
+          "entity_id": "item:blasting-wand",
+          "gold": 800
+        },
+        {
+          "entity_id": "item:amplifying-tome",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 400,
+      "effect": {
+        "slow_ratio": 0.3,
+        "duration_seconds": 0.75,
+        "damaging_ability_trigger": true,
+        "empowered_attack_trigger": true
+      },
+      "limitation": "Standard item card; site patch label only. rylai_repeat_hit_refresh_and_damage_classes. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "rylai_repeat_hit_refresh_and_damage_classes"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:maw-of-malmortius",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/maw-of-malmortius",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ad": 55,
+        "mr": 45,
+        "ability_haste": 10
+      },
+      "price": 3000,
+      "components": [
+        {
+          "entity_id": "item:hexdrinker",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:hexdrinker",
+          "gold": 1200
+        }
+      ],
+      "combine_gold": 600,
+      "effect": {
+        "health_threshold_ratio": 0.35,
+        "omnivamp_ratio": 0.1,
+        "magic_shield_min": 220,
+        "magic_shield_max": 530,
+        "shield_duration_seconds": 3,
+        "cooldown_seconds": 70,
+        "magic_damage_trigger": true,
+        "omnivamp_until_combat_ends": true
+      },
+      "limitation": "Standard item card; site patch label only. maw_cooldown_70_vs_publisher_75_lineage; maw_level_curve_and_damage_order. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "maw_cooldown_70_vs_publisher_75_lineage",
+        "maw_level_curve_and_damage_order"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:randuin-s-omen",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/randuins-omen",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 400,
+        "armor": 75
+      },
+      "price": 2800,
+      "components": [
+        {
+          "entity_id": "item:warden-s-mail",
+          "gold": 1050
+        },
+        {
+          "entity_id": "item:giant-s-belt",
+          "gold": 1000
+        }
+      ],
+      "combine_gold": 750,
+      "effect": {
+        "movement_per_stack_ratio": 0.05,
+        "slow_resist_per_stack_ratio": 0.05,
+        "stack_cap": 4,
+        "critical_physical_damage_reduction_ratio": 0.3,
+        "physical_critical_hit_trigger": true
+      },
+      "limitation": "Standard item card; site patch label only. randuin_stack_expiry_and_crit_payload. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "randuin_stack_expiry_and_crit_payload"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:iceborn-gauntlet",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/iceborn-gauntlet",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 300,
+        "armor": 50,
+        "mana": 250,
+        "ability_haste": 30
+      },
+      "price": 3000,
+      "components": [
+        {
+          "entity_id": "item:glacial-shroud",
+          "gold": 1000
+        },
+        {
+          "entity_id": "item:kindlegem",
+          "gold": 1000
+        },
+        {
+          "entity_id": "item:sheen",
+          "gold": 800
+        }
+      ],
+      "combine_gold": 200,
+      "effect": {
+        "spellblade_base_ad_ratio": 1,
+        "spellblade_bonus_armor_ratio": 0.25,
+        "window_seconds": 10,
+        "cooldown_seconds": 1.5,
+        "field_duration_seconds": 2,
+        "slow_ratio": 0.3,
+        "ability_then_next_attack_trigger": true,
+        "armor_increases_field_size": true,
+        "structure_damage_reduced": true
+      },
+      "limitation": "Standard item card; site patch label only. iceborn_field_radius_curve_and_structure_multiplier. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "iceborn_field_radius_curve_and_structure_multiplier"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:thornmail",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/thornmail",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 200,
+        "armor": 75
+      },
+      "price": 2850,
+      "components": [
+        {
+          "entity_id": "item:bramble-vest",
+          "gold": 1000
+        },
+        {
+          "entity_id": "item:chain-vest",
+          "gold": 900
+        }
+      ],
+      "combine_gold": 950,
+      "effect": {
+        "thorns_base": 20,
+        "thorns_bonus_armor_ratio": 0.06,
+        "thorns_bonus_health_ratio": 0.01,
+        "wounds_ratio": 0.5,
+        "wounds_duration_seconds": 3,
+        "struck_by_attack_trigger": true,
+        "champion_attack_received_wounds_trigger": true,
+        "damage_enemy_champion_wounds_trigger": true
+      },
+      "limitation": "Standard item card; site patch label only. thornmail_qualifying_attack_payload_and_damage_order. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "thornmail_qualifying_attack_payload_and_damage_order"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:bami-s-cinder",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/bamis-cinder",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 250,
+        "ability_haste": 5
+      },
+      "price": 1200,
+      "components": [
+        {
+          "entity_id": "item:ring-of-revelation",
+          "gold": 300
+        },
+        {
+          "entity_id": "item:ruby-crystal",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 400,
+      "effect": {
+        "damage_min": 10,
+        "damage_max": 20,
+        "period_seconds": 1,
+        "minion_monster_multiplier": 1.15,
+        "nearby_enemy_target": true
+      },
+      "limitation": "Standard item card; site patch label only. bami_radius_combat_predicate_and_level_curve. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "bami_radius_combat_predicate_and_level_curve"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:bramble-vest",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/bramble-vest",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "armor": 30
+      },
+      "price": 1000,
+      "components": [
+        {
+          "entity_id": "item:cloth-armor",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {
+        "thorns_base": 4,
+        "thorns_bonus_armor_ratio": 0.06,
+        "wounds_ratio": 0.4,
+        "wounds_duration_seconds": 3,
+        "struck_by_attack_trigger": true,
+        "champion_attack_received_wounds_trigger": true,
+        "damage_enemy_champion_wounds_trigger": true
+      },
+      "limitation": "Standard item card; site patch label only. bramble_qualifying_attack_payload_and_refresh. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "bramble_qualifying_attack_payload_and_refresh"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:horizon-focus",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/horizon-focus",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ap": 80,
+        "ability_haste": 25
+      },
+      "price": 2700,
+      "components": [
+        {
+          "entity_id": "item:fiendish-codex",
+          "gold": 900
+        },
+        {
+          "entity_id": "item:fiendish-codex",
+          "gold": 900
+        },
+        {
+          "entity_id": "item:amplifying-tome",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 400,
+      "effect": {
+        "hypershot_range_units": 600,
+        "hypershot_reveal_seconds": 8,
+        "hypershot_damage_amp_ratio": 0.1,
+        "focus_range_units": 1200,
+        "focus_reveal_seconds": 3,
+        "focus_cooldown_seconds": 12,
+        "ability_damage_enemy_champion_trigger": true
+      },
+      "limitation": "Standard item card; site patch label only. horizon_distance_origin_and_first_hit_amp. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "horizon_distance_origin_and_first_hit_amp"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:archangel-s-staff",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/archangels-staff",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "mana": 500,
+        "ap": 60,
+        "ability_haste": 25
+      },
+      "price": 3000,
+      "components": [
+        {
+          "entity_id": "item:tear-of-the-goddess",
+          "gold": 400
+        },
+        {
+          "entity_id": "item:lost-chapter",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:fiendish-codex",
+          "gold": 900
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {
+        "ap_max_mana_ratio": 0.01,
+        "mana_refund_ratio": 0.25,
+        "mana_per_trigger": 14,
+        "mana_cap": 700,
+        "window_seconds": 10,
+        "window_max_triggers": 3,
+        "mana_spend_trigger": true,
+        "tear_family_limit": 1,
+        "automatic_upgrade_at_cap": true
+      },
+      "limitation": "Standard item card; site patch label only. archangel_refund_and_charge_order. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "archangel_refund_and_charge_order"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:seraph-s-embrace",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/seraphs-embrace",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "mana": 1200,
+        "ap": 60,
+        "ability_haste": 25
+      },
+      "price": 3000,
+      "components": [
+        {
+          "entity_id": "item:archangel-s-staff",
+          "gold": 3000
+        }
+      ],
+      "combine_gold": 0,
+      "effect": {
+        "ap_max_mana_ratio": 0.02,
+        "mana_refund_ratio": 0.25,
+        "health_threshold_ratio": 0.35,
+        "shield_max_mana_ratio": 0.16,
+        "shield_duration_seconds": 2,
+        "cooldown_seconds": 70,
+        "damage_below_threshold_trigger": true,
+        "tear_family_limit": 1
+      },
+      "limitation": "Standard item card; site patch label only. seraph_shield_order_and_threshold_equality. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "seraph_shield_order_and_threshold_equality"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:infinity-orb",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/infinity-orb",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ap": 110,
+        "flat_magic_penetration": 15
+      },
+      "price": 3100,
+      "components": [
+        {
+          "entity_id": "item:hextech-alternator",
+          "gold": 1100
+        },
+        {
+          "entity_id": "item:needlessly-large-rod",
+          "gold": 1400
+        }
+      ],
+      "combine_gold": 600,
+      "effect": {
+        "health_threshold_ratio": 0.4,
+        "bonus_damage_ratio": 0.2,
+        "ability_trigger": true,
+        "empowered_attack_trigger": true
+      },
+      "limitation": "Standard item card; site patch label only. infinity_orb_health_sampling_and_crit_payload. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "infinity_orb_health_sampling_and_crit_payload"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:knight-s-vow",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/knights-vow",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 200,
+        "armor": 40,
+        "ability_haste": 10,
+        "health_regen_ratio": 1
+      },
+      "price": 2450,
+      "components": [
+        {
+          "entity_id": "item:kindlegem",
+          "gold": 1000
+        },
+        {
+          "entity_id": "item:chain-vest",
+          "gold": 900
+        }
+      ],
+      "combine_gold": 550,
+      "effect": {
+        "redirect_damage_ratio": 0.12,
+        "heal_ally_champion_damage_dealt_ratio": 0.1,
+        "nearby_pledged_ally_trigger": true,
+        "pledge_on_purchase_or_repurchase": true
+      },
+      "limitation": "Standard item card; site patch label only. knights_vow_radius_redirect_order_and_health_floor. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "knights_vow_radius_redirect_order_and_health_floor"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:radiant-virtue",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/radiant-virtue",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 300,
+        "armor": 30,
+        "mr": 30,
+        "ability_haste": 10
+      },
+      "price": 2650,
+      "components": [
+        {
+          "entity_id": "item:giant-s-belt",
+          "gold": 1000
+        },
+        {
+          "entity_id": "item:cloth-armor",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:null-magic-mantle",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 650,
+      "effect": {
+        "max_health_amp_ratio": 0.1,
+        "duration_seconds": 6,
+        "heal_owner_max_health_per_second_ratio": 0.025,
+        "heal_range_units": 1200,
+        "cooldown_seconds": 60,
+        "ranged_heal_multiplier": 0.5,
+        "ultimate_cast_trigger": true,
+        "owner_and_allied_champions_target": true
+      },
+      "limitation": "Standard item card; site patch label only. radiant_health_snapshot_tick_and_expiry. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "radiant_health_snapshot_tick_and_expiry"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:divine-sunderer",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/divine-sunderer",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 425,
+        "ad": 25,
+        "ability_haste": 25
+      },
+      "price": 3300,
+      "components": [
+        {
+          "entity_id": "item:sheen",
+          "gold": 800
+        },
+        {
+          "entity_id": "item:jaurim-s-fist",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:kindlegem",
+          "gold": 1000
+        }
+      ],
+      "combine_gold": 300,
+      "effect": {
+        "damage_target_max_health_melee_ratio": 0.1,
+        "damage_target_max_health_ranged_ratio": 0.07,
+        "heal_target_max_health_melee_ratio": 0.06,
+        "heal_target_max_health_ranged_ratio": 0.025,
+        "window_seconds": 10,
+        "cooldown_seconds": 1.5,
+        "ability_then_next_attack_trigger": true,
+        "champion_target_heal": true,
+        "structure_damage_reduced": true
+      },
+      "limitation": "Standard item card; site patch label only. divine_sunderer_heal_basis_vs_historical_wording; divine_sunderer_structure_multiplier. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "divine_sunderer_heal_basis_vs_historical_wording",
+        "divine_sunderer_structure_multiplier"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:chempunk-chainsword",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/chempunk-chainsword",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 400,
+        "ad": 45,
+        "ability_haste": 15
+      },
+      "price": 2800,
+      "components": [
+        {
+          "entity_id": "item:caulfield-s-warhammer",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:executioner-s-calling",
+          "gold": 800
+        }
+      ],
+      "combine_gold": 800,
+      "effect": {
+        "wounds_ratio": 0.5,
+        "duration_seconds": 3,
+        "physical_damage_enemy_champion_trigger": true
+      },
+      "limitation": "Standard item card; site patch label only. chempunk_refresh_and_damage_payload. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "chempunk_refresh_and_damage_payload"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:experimental-hexplate",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/experimental-hexplate",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 400,
+        "ad": 35,
+        "attack_speed_ratio": 0.2
+      },
+      "price": 3000,
+      "components": [
+        {
+          "entity_id": "item:dagger",
+          "gold": 400
+        },
+        {
+          "entity_id": "item:jaurim-s-fist",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:phage",
+          "gold": 1000
+        }
+      ],
+      "combine_gold": 400,
+      "effect": {
+        "ultimate_ability_haste": 20,
+        "attack_speed_ratio": 0.4,
+        "movement_speed_ratio": 0.2,
+        "duration_seconds": 8,
+        "cooldown_seconds": 30,
+        "ultimate_cast_trigger": true
+      },
+      "limitation": "Standard item card; site patch label only. hexplate_ranged_branch_card_omission_vs_7_0d. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "hexplate_ranged_branch_card_omission_vs_7_0d"
+      ],
+      "current_admission": false
     }
   ],
   "conflict_dispositions": [
@@ -7064,6 +7898,1033 @@
         ],
         "reviewed_at": "2026-12-10",
         "reviewed_rule_claim": "breadth2-7.3-item-winter-s-approach-effect-rule-20261209"
+      },
+      {
+        "id": "item:rod-of-ages|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Eternity and Veteran growth. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/rod-of-ages"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "mana_from_champion_damage_ratio",
+          "heal_mana_spent_ratio",
+          "heal_cap_per_cast",
+          "health_per_stack",
+          "mana_per_stack",
+          "ap_per_stack",
+          "stack_interval_seconds",
+          "stack_cap"
+        ]
+      },
+      {
+        "id": "item:rod-of-ages|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Champion damage taken returns mana; mana spent heals. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/rod-of-ages"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "mana_from_champion_damage_ratio",
+          "heal_mana_spent_ratio",
+          "heal_cap_per_cast",
+          "health_per_stack",
+          "mana_per_stack",
+          "ap_per_stack",
+          "stack_interval_seconds",
+          "stack_cap"
+        ]
+      },
+      {
+        "id": "item:rod-of-ages|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "35s interval, ten stacks, 25 heal per cast. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/rod-of-ages"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "mana_from_champion_damage_ratio",
+          "heal_mana_spent_ratio",
+          "heal_cap_per_cast",
+          "health_per_stack",
+          "mana_per_stack",
+          "ap_per_stack",
+          "stack_interval_seconds",
+          "stack_cap"
+        ]
+      },
+      {
+        "id": "item:rod-of-ages|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Separate damage and expenditure bases. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/rod-of-ages"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "mana_from_champion_damage_ratio",
+          "heal_mana_spent_ratio",
+          "heal_cap_per_cast",
+          "health_per_stack",
+          "mana_per_stack",
+          "ap_per_stack",
+          "stack_interval_seconds",
+          "stack_cap"
+        ]
+      },
+      {
+        "id": "item:eclipse|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Two distinct attacks/abilities against champion. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/eclipse"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "hit_count",
+          "window_seconds",
+          "damage_target_max_health_melee_ratio",
+          "damage_target_max_health_ranged_ratio",
+          "shield_melee_base",
+          "shield_melee_bonus_ad_ratio",
+          "shield_ranged_base",
+          "shield_ranged_bonus_ad_ratio",
+          "shield_duration_seconds",
+          "cooldown_seconds",
+          "enemy_champion_distinct_attack_ability_trigger"
+        ]
+      },
+      {
+        "id": "item:eclipse|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "1.8s window, 2s shield, 6s cooldown. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/eclipse"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "hit_count",
+          "window_seconds",
+          "damage_target_max_health_melee_ratio",
+          "damage_target_max_health_ranged_ratio",
+          "shield_melee_base",
+          "shield_melee_bonus_ad_ratio",
+          "shield_ranged_base",
+          "shield_ranged_bonus_ad_ratio",
+          "shield_duration_seconds",
+          "cooldown_seconds",
+          "enemy_champion_distinct_attack_ability_trigger"
+        ]
+      },
+      {
+        "id": "item:lich-bane|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Magic Spellblade base AD and AP terms. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/lich-bane"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "spellblade_base_ad_ratio",
+          "spellblade_ap_ratio",
+          "window_seconds",
+          "cooldown_seconds",
+          "ability_then_next_attack_trigger",
+          "structure_damage_reduced"
+        ]
+      },
+      {
+        "id": "item:lich-bane|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Ability followed by next attack. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/lich-bane"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "spellblade_base_ad_ratio",
+          "spellblade_ap_ratio",
+          "window_seconds",
+          "cooldown_seconds",
+          "ability_then_next_attack_trigger",
+          "structure_damage_reduced"
+        ]
+      },
+      {
+        "id": "item:lich-bane|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "10s window; 1.5s cooldown. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/lich-bane"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "spellblade_base_ad_ratio",
+          "spellblade_ap_ratio",
+          "window_seconds",
+          "cooldown_seconds",
+          "ability_then_next_attack_trigger",
+          "structure_damage_reduced"
+        ]
+      },
+      {
+        "id": "item:lich-bane|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Structure damage reduced. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/lich-bane"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "spellblade_base_ad_ratio",
+          "spellblade_ap_ratio",
+          "window_seconds",
+          "cooldown_seconds",
+          "ability_then_next_attack_trigger",
+          "structure_damage_reduced"
+        ]
+      },
+      {
+        "id": "item:rylai-s-crystal-scepter|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Slow effect. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/rylais-crystal-scepter"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "slow_ratio",
+          "duration_seconds",
+          "damaging_ability_trigger",
+          "empowered_attack_trigger"
+        ]
+      },
+      {
+        "id": "item:rylai-s-crystal-scepter|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Damaging ability or empowered attack. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/rylais-crystal-scepter"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "slow_ratio",
+          "duration_seconds",
+          "damaging_ability_trigger",
+          "empowered_attack_trigger"
+        ]
+      },
+      {
+        "id": "item:rylai-s-crystal-scepter|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "0.75s duration. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/rylais-crystal-scepter"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "slow_ratio",
+          "duration_seconds",
+          "damaging_ability_trigger",
+          "empowered_attack_trigger"
+        ]
+      },
+      {
+        "id": "item:rylai-s-crystal-scepter|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Empowered attacks eligible; ordinary attacks not asserted. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/rylais-crystal-scepter"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "slow_ratio",
+          "duration_seconds",
+          "damaging_ability_trigger",
+          "empowered_attack_trigger"
+        ]
+      },
+      {
+        "id": "item:maw-of-malmortius|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Magic shield and combat-duration omnivamp. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/maw-of-malmortius"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "health_threshold_ratio",
+          "omnivamp_ratio",
+          "magic_shield_min",
+          "magic_shield_max",
+          "shield_duration_seconds",
+          "cooldown_seconds",
+          "magic_damage_trigger",
+          "omnivamp_until_combat_ends"
+        ]
+      },
+      {
+        "id": "item:maw-of-malmortius|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Magic damage crossing 35% health. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/maw-of-malmortius"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "health_threshold_ratio",
+          "omnivamp_ratio",
+          "magic_shield_min",
+          "magic_shield_max",
+          "shield_duration_seconds",
+          "cooldown_seconds",
+          "magic_damage_trigger",
+          "omnivamp_until_combat_ends"
+        ]
+      },
+      {
+        "id": "item:maw-of-malmortius|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Magic-only trigger/shield; omnivamp lasts until combat ends. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/maw-of-malmortius"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "health_threshold_ratio",
+          "omnivamp_ratio",
+          "magic_shield_min",
+          "magic_shield_max",
+          "shield_duration_seconds",
+          "cooldown_seconds",
+          "magic_damage_trigger",
+          "omnivamp_until_combat_ends"
+        ]
+      },
+      {
+        "id": "item:randuin-s-omen|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Receiving physical critical strike. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/randuins-omen"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "movement_per_stack_ratio",
+          "slow_resist_per_stack_ratio",
+          "stack_cap",
+          "critical_physical_damage_reduction_ratio",
+          "physical_critical_hit_trigger"
+        ]
+      },
+      {
+        "id": "item:randuin-s-omen|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Four stack cap; duration unstated. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/randuins-omen"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "movement_per_stack_ratio",
+          "slow_resist_per_stack_ratio",
+          "stack_cap",
+          "critical_physical_damage_reduction_ratio",
+          "physical_critical_hit_trigger"
+        ]
+      },
+      {
+        "id": "item:iceborn-gauntlet|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "10s window, 1.5s cooldown, 2s field. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/iceborn-gauntlet"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "spellblade_base_ad_ratio",
+          "spellblade_bonus_armor_ratio",
+          "window_seconds",
+          "cooldown_seconds",
+          "field_duration_seconds",
+          "slow_ratio",
+          "ability_then_next_attack_trigger",
+          "armor_increases_field_size",
+          "structure_damage_reduced"
+        ]
+      },
+      {
+        "id": "item:iceborn-gauntlet|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Armor modifies field size; structure damage reduced. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/iceborn-gauntlet"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "spellblade_base_ad_ratio",
+          "spellblade_bonus_armor_ratio",
+          "window_seconds",
+          "cooldown_seconds",
+          "field_duration_seconds",
+          "slow_ratio",
+          "ability_then_next_attack_trigger",
+          "armor_increases_field_size",
+          "structure_damage_reduced"
+        ]
+      },
+      {
+        "id": "item:thornmail|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Thorns and Entwine. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/thornmail"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "thorns_base",
+          "thorns_bonus_armor_ratio",
+          "thorns_bonus_health_ratio",
+          "wounds_ratio",
+          "wounds_duration_seconds",
+          "struck_by_attack_trigger",
+          "champion_attack_received_wounds_trigger",
+          "damage_enemy_champion_wounds_trigger"
+        ]
+      },
+      {
+        "id": "item:thornmail|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Attack received retaliates; champion attack received or damage dealt applies Wounds. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/thornmail"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "thorns_base",
+          "thorns_bonus_armor_ratio",
+          "thorns_bonus_health_ratio",
+          "wounds_ratio",
+          "wounds_duration_seconds",
+          "struck_by_attack_trigger",
+          "champion_attack_received_wounds_trigger",
+          "damage_enemy_champion_wounds_trigger"
+        ]
+      },
+      {
+        "id": "item:thornmail|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s Wounds. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/thornmail"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "thorns_base",
+          "thorns_bonus_armor_ratio",
+          "thorns_bonus_health_ratio",
+          "wounds_ratio",
+          "wounds_duration_seconds",
+          "struck_by_attack_trigger",
+          "champion_attack_received_wounds_trigger",
+          "damage_enemy_champion_wounds_trigger"
+        ]
+      },
+      {
+        "id": "item:thornmail|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Retaliation attacker vs champion-only Wounds. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/thornmail"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "thorns_base",
+          "thorns_bonus_armor_ratio",
+          "thorns_bonus_health_ratio",
+          "wounds_ratio",
+          "wounds_duration_seconds",
+          "struck_by_attack_trigger",
+          "champion_attack_received_wounds_trigger",
+          "damage_enemy_champion_wounds_trigger"
+        ]
+      },
+      {
+        "id": "item:bami-s-cinder|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Periodic magic damage. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/bamis-cinder"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "damage_min",
+          "damage_max",
+          "period_seconds",
+          "minion_monster_multiplier",
+          "nearby_enemy_target"
+        ]
+      },
+      {
+        "id": "item:bami-s-cinder|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Nearby enemies; combat predicate not stated. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/bamis-cinder"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "damage_min",
+          "damage_max",
+          "period_seconds",
+          "minion_monster_multiplier",
+          "nearby_enemy_target"
+        ]
+      },
+      {
+        "id": "item:bami-s-cinder|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "One second period. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/bamis-cinder"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "damage_min",
+          "damage_max",
+          "period_seconds",
+          "minion_monster_multiplier",
+          "nearby_enemy_target"
+        ]
+      },
+      {
+        "id": "item:bami-s-cinder|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Minion/monster multiplier 1.15. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/bamis-cinder"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "damage_min",
+          "damage_max",
+          "period_seconds",
+          "minion_monster_multiplier",
+          "nearby_enemy_target"
+        ]
+      },
+      {
+        "id": "item:bramble-vest|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Thorns and Entwine. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/bramble-vest"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "thorns_base",
+          "thorns_bonus_armor_ratio",
+          "wounds_ratio",
+          "wounds_duration_seconds",
+          "struck_by_attack_trigger",
+          "champion_attack_received_wounds_trigger",
+          "damage_enemy_champion_wounds_trigger"
+        ]
+      },
+      {
+        "id": "item:bramble-vest|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Attack received retaliates; champion attack received or damage dealt applies Wounds. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/bramble-vest"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "thorns_base",
+          "thorns_bonus_armor_ratio",
+          "wounds_ratio",
+          "wounds_duration_seconds",
+          "struck_by_attack_trigger",
+          "champion_attack_received_wounds_trigger",
+          "damage_enemy_champion_wounds_trigger"
+        ]
+      },
+      {
+        "id": "item:bramble-vest|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s Wounds. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/bramble-vest"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "thorns_base",
+          "thorns_bonus_armor_ratio",
+          "wounds_ratio",
+          "wounds_duration_seconds",
+          "struck_by_attack_trigger",
+          "champion_attack_received_wounds_trigger",
+          "damage_enemy_champion_wounds_trigger"
+        ]
+      },
+      {
+        "id": "item:bramble-vest|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Retaliation attacker vs champion-only Wounds. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/bramble-vest"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "thorns_base",
+          "thorns_bonus_armor_ratio",
+          "wounds_ratio",
+          "wounds_duration_seconds",
+          "struck_by_attack_trigger",
+          "champion_attack_received_wounds_trigger",
+          "damage_enemy_champion_wounds_trigger"
+        ]
+      },
+      {
+        "id": "item:horizon-focus|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Hypershot reveal/amp and Focus reveal. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/horizon-focus"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "hypershot_range_units",
+          "hypershot_reveal_seconds",
+          "hypershot_damage_amp_ratio",
+          "focus_range_units",
+          "focus_reveal_seconds",
+          "focus_cooldown_seconds",
+          "ability_damage_enemy_champion_trigger"
+        ]
+      },
+      {
+        "id": "item:horizon-focus|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Ability damages champion from stated distance. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/horizon-focus"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "hypershot_range_units",
+          "hypershot_reveal_seconds",
+          "hypershot_damage_amp_ratio",
+          "focus_range_units",
+          "focus_reveal_seconds",
+          "focus_cooldown_seconds",
+          "ability_damage_enemy_champion_trigger"
+        ]
+      },
+      {
+        "id": "item:horizon-focus|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "8s target reveal, 3s nearby reveal, 12s Focus cooldown. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/horizon-focus"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "hypershot_range_units",
+          "hypershot_reveal_seconds",
+          "hypershot_damage_amp_ratio",
+          "focus_range_units",
+          "focus_reveal_seconds",
+          "focus_cooldown_seconds",
+          "ability_damage_enemy_champion_trigger"
+        ]
+      },
+      {
+        "id": "item:horizon-focus|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Focus centered on target; nearby enemy champions. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/horizon-focus"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "hypershot_range_units",
+          "hypershot_reveal_seconds",
+          "hypershot_damage_amp_ratio",
+          "focus_range_units",
+          "focus_reveal_seconds",
+          "focus_cooldown_seconds",
+          "ability_damage_enemy_champion_trigger"
+        ]
+      },
+      {
+        "id": "item:archangel-s-staff|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Mana expenditure grants charge. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/archangels-staff"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "ap_max_mana_ratio",
+          "mana_refund_ratio",
+          "mana_per_trigger",
+          "mana_cap",
+          "window_seconds",
+          "window_max_triggers",
+          "mana_spend_trigger",
+          "tear_family_limit",
+          "automatic_upgrade_at_cap"
+        ]
+      },
+      {
+        "id": "item:archangel-s-staff|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Three per 10s; 700 cap. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/archangels-staff"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "ap_max_mana_ratio",
+          "mana_refund_ratio",
+          "mana_per_trigger",
+          "mana_cap",
+          "window_seconds",
+          "window_max_triggers",
+          "mana_spend_trigger",
+          "tear_family_limit",
+          "automatic_upgrade_at_cap"
+        ]
+      },
+      {
+        "id": "item:archangel-s-staff|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "One Tear item; automatic upgrade at cap. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/archangels-staff"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "ap_max_mana_ratio",
+          "mana_refund_ratio",
+          "mana_per_trigger",
+          "mana_cap",
+          "window_seconds",
+          "window_max_triggers",
+          "mana_spend_trigger",
+          "tear_family_limit",
+          "automatic_upgrade_at_cap"
+        ]
+      },
+      {
+        "id": "item:seraph-s-embrace|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Damage dropping health below 35%. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/seraphs-embrace"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "ap_max_mana_ratio",
+          "mana_refund_ratio",
+          "health_threshold_ratio",
+          "shield_max_mana_ratio",
+          "shield_duration_seconds",
+          "cooldown_seconds",
+          "damage_below_threshold_trigger",
+          "tear_family_limit"
+        ]
+      },
+      {
+        "id": "item:seraph-s-embrace|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "One Tear item; max mana shield basis. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/seraphs-embrace"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "ap_max_mana_ratio",
+          "mana_refund_ratio",
+          "health_threshold_ratio",
+          "shield_max_mana_ratio",
+          "shield_duration_seconds",
+          "cooldown_seconds",
+          "damage_below_threshold_trigger",
+          "tear_family_limit"
+        ]
+      },
+      {
+        "id": "item:infinity-orb|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Ability or empowered attack below 40% target health. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/infinity-orb"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "health_threshold_ratio",
+          "bonus_damage_ratio",
+          "ability_trigger",
+          "empowered_attack_trigger"
+        ]
+      },
+      {
+        "id": "item:infinity-orb|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "40% threshold; no cooldown stated. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/infinity-orb"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "health_threshold_ratio",
+          "bonus_damage_ratio",
+          "ability_trigger",
+          "empowered_attack_trigger"
+        ]
+      },
+      {
+        "id": "item:infinity-orb|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Ability/empowered attack scope. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/infinity-orb"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "health_threshold_ratio",
+          "bonus_damage_ratio",
+          "ability_trigger",
+          "empowered_attack_trigger"
+        ]
+      },
+      {
+        "id": "item:knight-s-vow|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Sacrifice redirect/heal and Pledge. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/knights-vow"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "redirect_damage_ratio",
+          "heal_ally_champion_damage_dealt_ratio",
+          "nearby_pledged_ally_trigger",
+          "pledge_on_purchase_or_repurchase"
+        ]
+      },
+      {
+        "id": "item:knight-s-vow|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Nearby pledged ally; purchase or repurchase selects. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/knights-vow"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "redirect_damage_ratio",
+          "heal_ally_champion_damage_dealt_ratio",
+          "nearby_pledged_ally_trigger",
+          "pledge_on_purchase_or_repurchase"
+        ]
+      },
+      {
+        "id": "item:knight-s-vow|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Heal from pledged ally damage against champions. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/knights-vow"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "redirect_damage_ratio",
+          "heal_ally_champion_damage_dealt_ratio",
+          "nearby_pledged_ally_trigger",
+          "pledge_on_purchase_or_repurchase"
+        ]
+      },
+      {
+        "id": "item:radiant-virtue|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Temporary max health and periodic team heal. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/radiant-virtue"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "max_health_amp_ratio",
+          "duration_seconds",
+          "heal_owner_max_health_per_second_ratio",
+          "heal_range_units",
+          "cooldown_seconds",
+          "ranged_heal_multiplier",
+          "ultimate_cast_trigger",
+          "owner_and_allied_champions_target"
+        ]
+      },
+      {
+        "id": "item:radiant-virtue|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Ultimate cast; self/nearby allied champions. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/radiant-virtue"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "max_health_amp_ratio",
+          "duration_seconds",
+          "heal_owner_max_health_per_second_ratio",
+          "heal_range_units",
+          "cooldown_seconds",
+          "ranged_heal_multiplier",
+          "ultimate_cast_trigger",
+          "owner_and_allied_champions_target"
+        ]
+      },
+      {
+        "id": "item:radiant-virtue|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "6s duration, per-second heal, 60s cooldown. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/radiant-virtue"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "max_health_amp_ratio",
+          "duration_seconds",
+          "heal_owner_max_health_per_second_ratio",
+          "heal_range_units",
+          "cooldown_seconds",
+          "ranged_heal_multiplier",
+          "ultimate_cast_trigger",
+          "owner_and_allied_champions_target"
+        ]
+      },
+      {
+        "id": "item:radiant-virtue|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Ranged wearer healing half; 1200 range. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/radiant-virtue"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "max_health_amp_ratio",
+          "duration_seconds",
+          "heal_owner_max_health_per_second_ratio",
+          "heal_range_units",
+          "cooldown_seconds",
+          "ranged_heal_multiplier",
+          "ultimate_cast_trigger",
+          "owner_and_allied_champions_target"
+        ]
+      },
+      {
+        "id": "item:divine-sunderer|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "10s window; 1.5s cooldown. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/divine-sunderer"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "damage_target_max_health_melee_ratio",
+          "damage_target_max_health_ranged_ratio",
+          "heal_target_max_health_melee_ratio",
+          "heal_target_max_health_ranged_ratio",
+          "window_seconds",
+          "cooldown_seconds",
+          "ability_then_next_attack_trigger",
+          "champion_target_heal",
+          "structure_damage_reduced"
+        ]
+      },
+      {
+        "id": "item:chempunk-chainsword|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s Wounds. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/chempunk-chainsword"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "wounds_ratio",
+          "duration_seconds",
+          "physical_damage_enemy_champion_trigger"
+        ]
+      },
+      {
+        "id": "item:experimental-hexplate|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Ultimate haste plus temporary attack/movement buff. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/experimental-hexplate"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "ultimate_ability_haste",
+          "attack_speed_ratio",
+          "movement_speed_ratio",
+          "duration_seconds",
+          "cooldown_seconds",
+          "ultimate_cast_trigger"
+        ]
+      },
+      {
+        "id": "item:experimental-hexplate|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Ultimate cast. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/experimental-hexplate"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "ultimate_ability_haste",
+          "attack_speed_ratio",
+          "movement_speed_ratio",
+          "duration_seconds",
+          "cooldown_seconds",
+          "ultimate_cast_trigger"
+        ]
+      },
+      {
+        "id": "item:experimental-hexplate|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "8s duration; 30s cooldown. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/experimental-hexplate"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "ultimate_ability_haste",
+          "attack_speed_ratio",
+          "movement_speed_ratio",
+          "duration_seconds",
+          "cooldown_seconds",
+          "ultimate_cast_trigger"
+        ]
+      },
+      {
+        "id": "item:experimental-hexplate|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Ultimate-only haste; historical 7.0d ranged split not restated. Scoped community card; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/experimental-hexplate"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "ultimate_ability_haste",
+          "attack_speed_ratio",
+          "movement_speed_ratio",
+          "duration_seconds",
+          "cooldown_seconds",
+          "ultimate_cast_trigger"
+        ]
       }
     ],
     "issue_decisions": [

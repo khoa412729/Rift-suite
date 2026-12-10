@@ -141,3 +141,12 @@ class ItemGapCounter(unittest.TestCase):
             d[field] = bad_value
             with self.assertRaises(ValueError):
                 single_item_gap_counter(self.projection, cl, self.intake)
+
+    def test_wave6_card_details(self):
+        by = {r["entity_id"]: r for r in self.projection["rows"]}
+        cells = {c["id"]: c for c in self.result["cells"]}
+        self.assertEqual(by["item:thornmail"]["final_community_reference"]["effect"]["thorns_bonus_health_ratio"], .01)
+        self.assertEqual(by["item:rod-of-ages"]["final_community_reference"]["effect"]["stack_interval_seconds"], 35)
+        self.assertEqual(by["item:archangel-s-staff"]["final_community_reference"]["source_patch"], "7.3h")
+        self.assertEqual(cells["item:lich-bane|timing_and_limits"]["status"], "reference_addressed")
+        self.assertTrue(any(i["field"] == "maw_cooldown_70_vs_publisher_75_lineage" and i["status"] == "document_review_required" for i in self.result["named_issues"]))
