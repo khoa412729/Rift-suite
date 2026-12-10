@@ -562,3 +562,45 @@ def single_item_gap_counter(projection, closure, intake):
                             "Addressed = scoped documentary reference, not complete current mechanics.",
                             "Partial and absent evidence require review; deferred routes can reopen on new documents.",
                             "Owner visible fields do not establish complete shop, mode legality or passive absence."]}
+
+
+def compare_review_snapshots(before, after):
+    """Compare stable documentary identities without claiming knowledge closure.
+
+    Cells and named issues are separate populations. Additions/removals are
+    inventory changes, not resolution; reference routing is not admission.
+    """
+    def indexed(snapshot, key):
+        rows = snapshot[key]
+        result = {row["id"]: row for row in rows}
+        if len(result) != len(rows):
+            raise ValueError("duplicate review identity: " + key)
+        return result
+
+    output = {}
+    for key in ("cells", "named_issues"):
+        left, right = indexed(before, key), indexed(after, key)
+        common = left.keys() & right.keys()
+        transitions = Counter((left[i]["status"], right[i]["status"])
+                              for i in common)
+        output[key] = {
+            "before": len(left), "after": len(right),
+            "matched": len(common),
+            "added": len(right.keys() - left.keys()),
+            "removed": len(left.keys() - right.keys()),
+            "unchanged": sum(n for (a, b), n in transitions.items() if a == b),
+            "reference_addressed_from_active": transitions[(ACTIVE, ADDRESSED)],
+            "source_limited_from_active": transitions[(ACTIVE, "source_limited")],
+            "other_departures_from_active": sum(
+                n for (a, b), n in transitions.items()
+                if a == ACTIVE and b not in {ACTIVE, ADDRESSED, "source_limited"}),
+            "reopened_to_active": sum(n for (a, b), n in transitions.items()
+                                      if a != ACTIVE and b == ACTIVE),
+            "transitions": [{"from": a, "to": b, "count": n}
+                            for (a, b), n in sorted(transitions.items())],
+        }
+    return {"populations": output, "knowledge_gain": None,
+            "exact_current_admission_gain": None,
+            "limitations": ["Compare only like-scope snapshots with stable IDs.",
+                            "Reference-addressed does not establish complete or current knowledge.",
+                            "Populations overlap; never sum them."]}

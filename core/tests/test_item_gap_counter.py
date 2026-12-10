@@ -289,3 +289,43 @@ class ItemGapCounter(unittest.TestCase):
             else: review["remaining"] = ""
             with self.assertRaises(ValueError):
                 single_item_gap_counter(self.projection, bad, self.intake)
+
+
+    def test_operational_matched_wave11_routing_not_knowledge_gain(self):
+        from tools.item_gap_counter import compare_review_snapshots
+        cl = deepcopy(self.closure)
+        cl["gap_counter_policy"]["issue_decisions"] = [
+            d for d in cl["gap_counter_policy"]["issue_decisions"]
+            if "named_existing_review" not in d]
+        before = single_item_gap_counter(self.projection, cl, self.intake)
+        report = compare_review_snapshots(before, self.result)
+        issues = report["populations"]["named_issues"]
+        self.assertEqual(issues["source_limited_from_active"], 121)
+        self.assertEqual(issues["reference_addressed_from_active"], 0)
+        self.assertEqual(issues["added"], 0)
+        self.assertEqual(issues["removed"], 0)
+        self.assertEqual(issues["reopened_to_active"], 0)
+        self.assertEqual(report["populations"]["cells"]["unchanged"],
+                         self.result["summary"]["dimension_cells"])
+        self.assertIsNone(report["knowledge_gain"])
+        self.assertIsNone(report["exact_current_admission_gain"])
+        print("MATCHED_REVIEW_TRANSITIONS " + json.dumps(report, sort_keys=True), flush=True)
+
+    def test_operational_transition_identity_and_conservation(self):
+        from tools.item_gap_counter import compare_review_snapshots
+        def row(i, status):
+            return {"id": i, "status": status}
+        a = {"cells": [row("a", "document_review_required"),
+                       row("b", "source_limited"), row("gone", "source_limited")],
+             "named_issues": []}
+        b = {"cells": [row("a", "reference_addressed"),
+                       row("b", "document_review_required"), row("new", "reference_addressed")],
+             "named_issues": []}
+        r = compare_review_snapshots(a, b)["populations"]["cells"]
+        self.assertEqual((r["matched"], r["added"], r["removed"]), (2, 1, 1))
+        self.assertEqual(r["reference_addressed_from_active"], 1)
+        self.assertEqual(r["reopened_to_active"], 1)
+        self.assertEqual(sum(x["count"] for x in r["transitions"]), r["matched"])
+        b["cells"].append(b["cells"][0])
+        with self.assertRaises(ValueError):
+            compare_review_snapshots(a, b)

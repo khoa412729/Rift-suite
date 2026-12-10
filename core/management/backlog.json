@@ -978,7 +978,48 @@
           "No autonomous research, dispatch, or background Chat activation"
         ]
       },
-      "rollback": "Revert candidate commit only; preserve later knowledge changes and all evidence. Do not reset branch."
+      "rollback": "Revert candidate commit only; preserve later knowledge changes and all evidence. Do not reset branch.",
+      "operational_optimization": {
+        "version": "1.0",
+        "state": "candidate_native_ci_pending",
+        "baseline": "3f61a18e224bb3ef9e5f31a3e5acffa946d4175e",
+        "baseline_ci": [
+          {
+            "name": "Suite core QA",
+            "id": 48608979958,
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48608980211,
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48608979905,
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48608980167,
+            "conclusion": "success"
+          }
+        ],
+        "scope": "RC-004/006/007/008 existing knowledge and acceleration queue; no new engine",
+        "protocol": "core/AGENTS.md#operational-optimization-v10-owner-direction-2026-12-11",
+        "measurement": "tools.item_gap_counter.compare_review_snapshots; native tests compare Wave 11 with reconstructed pre-routing snapshot using same identities and current projection",
+        "acceptance": "Native QA and all consumer workflows pass; 121 active named issues routed to source_limited, zero routed to reference_addressed in matched replay; no knowledge/admission gain inferred; all cells unchanged. Inventory changes and reopenings separately counted.",
+        "observed_before_candidate": {
+          "basis": "Wave 11 regression expectations, baseline CI success; candidate matched test pending",
+          "source_limited_routing": 121,
+          "source_read_attempts": null,
+          "provider_tokens": null,
+          "latency": null,
+          "net_new_verified_fields": null
+        },
+        "next": "Verify exact candidate CI; then use source-cluster protocol and matched evidence receipts in item x rune research once existing bounded item closure verified. Measure actual source attempts and useful scoped field gains; retain source limitations and empirical deferral.",
+        "rollback": "Revert optimization candidate only; preserve all knowledge and Wave 11 evidence."
+      }
     },
     "combat_resolution": {
       "baseline": "84fead7557c5e59f4b4264335c15d4e26510836e",
