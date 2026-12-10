@@ -3,6 +3,7 @@ Read existing strict item projection, closure and owner extracts; no new data ca
 """
 from collections import Counter, defaultdict
 import re
+import math
 
 DIMENSIONS = ("identity_and_availability", "price", "complete_stat_set",
               "recipe_or_upgrade", "all_effect_components", "activation_and_targets",
@@ -365,6 +366,59 @@ def single_item_gap_counter(projection, closure, intake):
     if used_followups != {(e, dim) for e, review in followups.items()
                           for dim in review["dimensions"]}:
         raise ValueError("unrouted targeted mechanism review")
+    # Exact item-card stat-list receipts are documentary only. Validate the
+    # complete displayed field list separately from effect-derived bonuses.
+    stat_reviews = {}
+    from tools.item_rift_scope import ITEM_INHERITED_STAT_FIELDS
+    allowed_stat_fields = {v[0] for v in ITEM_INHERITED_STAT_FIELDS.values()}
+    allowed_stat_fields.add("stats.health_regen_ratio")
+    for ref in policy.get("stat_card_reviews", []):
+        e = ref["entity_id"]
+        row = row_index.get(e)
+        slug = e.removeprefix("item:").replace("-s-", "s-")
+        stats = ref["stats"]
+        if (not row or e in stat_reviews or ref["source_id"] != "wrstats"
+                or ref["source_locator"] != "https://wrstats.app/en/items/" + slug
+                or ref["source_patch"] not in {"7.3g", "7.3h", "unknown"}
+                or not ref["patch_basis"].strip() or not ref["retrieved_at"]
+                or (ref["map"], ref["mode"]) != ("summoners_rift", "standard_balance")
+                or ref["current_admission"] is not False or ref["gameplay_verified"] is not False
+                or ref["current_shop_legal"] is not None or not stats
+                or not set(stats) <= allowed_stat_fields
+                or any(type(v) not in (int, float) or not math.isfinite(v) or v < 0 for v in stats.values())
+                or type(ref["displayed_total_gold"]) is not int or ref["displayed_total_gold"] <= 0):
+            raise ValueError("invalid scoped stat card")
+        cmp = ref["inherited_field_comparison"]
+        inherited = {x["field"] for x in row["normalized_inherited_stat_pointers"]}
+        shared = set(cmp["matching_fields"]) | set(cmp["different_fields"])
+        if (set(cmp) != {"matching_fields", "different_fields", "card_only_fields", "inherited_only_fields"}
+                or set(cmp["matching_fields"]) & set(cmp["different_fields"])
+                or shared != set(stats) & inherited
+                or set(cmp["card_only_fields"]) != set(stats) - inherited
+                or set(cmp["inherited_only_fields"]) != inherited - set(stats)):
+            raise ValueError("invalid stat card key comparison")
+        parent = ref["upgraded_from"]
+        upgrades = {"item:fimbulwinter": "item:winter-s-approach", "item:muramana": "item:manamune",
+                    "item:diadem-of-songs": "item:whispering-circlet", "item:seraph-s-embrace": "item:archangel-s-staff"}
+        if parent != upgrades.get(e) or (parent and parent not in row_index):
+            raise ValueError("invalid stat card upgrade identity")
+        stat_reviews[e] = ref
+    for d in policy["dimension_decisions"]:
+        if "stat_card_review" not in d:
+            continue
+        cell = cells.get(d["id"])
+        ref = stat_reviews.get((cell or {}).get("entity_id"))
+        dim = (cell or {}).get("dimension")
+        if (not ref or d["stat_card_review"] is not True
+                or dim not in {"complete_stat_set", "price", "identity_and_availability"}
+                or d["status"] != ("source_limited" if dim == "identity_and_availability" else ADDRESSED)
+                or (dim == "identity_and_availability" and row_index[cell["entity_id"]]["strict_identity"])
+                or d["evidence"] != [ref["source_locator"]]
+                or any(k in d for k in ("publisher_patch", "reviewed_rule_claim", "community_fields",
+                                        "community_omission", "targeted_mechanism_review"))):
+            raise ValueError("invalid stat card decision")
+        cell_evidence[d["id"]].add(ref["source_locator"])
+        cell["reviewed_stat_card"] = ref
     _decisions(policy["dimension_decisions"], cells, cell_evidence)
     counts = Counter(c["status"] for c in cells.values())
     ic = Counter(i["status"] for i in issues.values())

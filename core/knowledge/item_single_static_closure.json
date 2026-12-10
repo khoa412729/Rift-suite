@@ -11598,6 +11598,686 @@
         ],
         "reviewed_at": "2026-12-10",
         "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:abyssal-mask|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/abyssal-mask"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:amaranth-s-twinguard|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/amaranths-twinguard"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:ardent-censer|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/ardent-censer"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:armored-advance|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/armored-advance"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:berserker-s-greaves|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/berserkers-greaves"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:black-cleaver|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/black-cleaver"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:bloodthirster|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/bloodthirster"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:chainlaced-crushers|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/chainlaced-crushers"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:cosmic-drive|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/cosmic-drive"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:crimson-lucidity|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/crimson-lucidity"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:cryptbloom|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/cryptbloom"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:dead-man-s-plate|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/dead-mans-plate"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:essence-reaver|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/essence-reaver"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:executioner-s-calling|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/executioners-calling"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:fimbulwinter|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/fimbulwinter"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:fimbulwinter|price",
+        "status": "reference_addressed",
+        "reason": "Displayed total inherited through named upgrade; no extra purchase fee inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/fimbulwinter"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:fimbulwinter|identity_and_availability",
+        "status": "source_limited",
+        "reason": "Publisher and card document named transformation; R2 identity absent, current shop availability not established.",
+        "evidence": [
+          "https://wrstats.app/en/items/fimbulwinter"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:force-of-nature|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/force-of-nature"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:gluttonous-greaves|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/gluttonous-greaves"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:guinsoo-s-rageblade|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/guinsoos-rageblade"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:gunmetal-greaves|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/gunmetal-greaves"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:harmonic-echo|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/harmonic-echo"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:haunting-guise|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/haunting-guise"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:hextech-alternator|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/hextech-alternator"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:hullbreaker|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/hullbreaker"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:immortal-treads|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/immortal-treads"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:imperial-mandate|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/imperial-mandate"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:infinity-edge|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/infinity-edge"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:kaenic-rookern|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/kaenic-rookern"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:kircheis-shard|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/kircheis-shard"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:kraken-slayer|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/kraken-slayer"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:liandry-s-torment|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/liandrys-torment"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:luden-s-echo|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/ludens-echo"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:malignance|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/malignance"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:manamune|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/manamune"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:mejai-s-soulstealer|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/mejais-soulstealer"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:mejai-s-soulstealer|price",
+        "status": "reference_addressed",
+        "reason": "Displayed historical/community purchase candidate price; not current shop legality.",
+        "evidence": [
+          "https://wrstats.app/en/items/mejais-soulstealer"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:mejai-s-soulstealer|identity_and_availability",
+        "status": "source_limited",
+        "reason": "Historical publisher and community listing establish identity; current Ranked availability and direct purchase not established.",
+        "evidence": [
+          "https://wrstats.app/en/items/mejais-soulstealer"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:morellonomicon|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/morellonomicon"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:mortal-reminder|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/mortal-reminder"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:muramana|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/muramana"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:muramana|price",
+        "status": "reference_addressed",
+        "reason": "Displayed total inherited through named upgrade; no extra purchase fee inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/muramana"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:nashor-s-tooth|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/nashors-tooth"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:navori-quickblades|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/navori-quickblades"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:oceanid-s-trident|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/oceanids-trident"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:overlord-s-bloodmail|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/overlords-bloodmail"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:phage|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/phage"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:phantom-dancer|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/phantom-dancer"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:plated-steelcaps|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/plated-steelcaps"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:rabadon-s-deathcap|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/rabadons-deathcap"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:riftmaker|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/riftmaker"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:runaan-s-hurricane|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/runaans-hurricane"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:serpent-s-fang|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/serpents-fang"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:serylda-s-grudge|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/seryldas-grudge"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:spellslinger-s-shoes|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/spellslingers-shoes"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:staff-of-flowing-water|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/staff-of-flowing-water"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:sunfire-aegis|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/sunfire-aegis"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:terminus|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/terminus"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:the-collector|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/the-collector"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:titanic-hydra|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/titanic-hydra"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:unending-despair|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/unending-despair"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:winter-s-approach|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/winters-approach"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:wit-s-end|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/wits-end"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:yordle-trap|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/yordle-trap"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:youmuu-s-ghostblade|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/youmuus-ghostblade"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:zeke-s-convergence|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Full displayed base-stat list reviewed for this exact card; normalize flat/ratio values, keep effect-derived stats separate; comparison retains differences, not current completeness.",
+        "evidence": [
+          "https://wrstats.app/en/items/zekes-convergence"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:diadem-of-songs|price",
+        "status": "reference_addressed",
+        "reason": "Displayed total inherited through named upgrade; no extra purchase fee inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/diadem-of-songs"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
+      },
+      {
+        "id": "item:seraph-s-embrace|price",
+        "status": "reference_addressed",
+        "reason": "Displayed total inherited through named upgrade; no extra purchase fee inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/seraphs-embrace"
+        ],
+        "reviewed_at": "2026-12-10",
+        "stat_card_review": true
       }
     ],
     "issue_decisions": [
@@ -11625,6 +12305,132 @@
         "reason": "Riot 7.3 explicitly says bonus health; community omission is not affirmative max-health contradiction.",
         "evidence": [
           "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:fated-ashes|conflict|effect.damage",
+        "status": "source_limited",
+        "reason": "Riot 7.2 total 15/45 over 3s versus card 5/15 over 3s; 7.3h changes only AP and price. No tick conversion.",
+        "evidence": [
+          "https://wrstats.app/en/items/fated-ashes"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:verdant-barrier|conflict|annul_cooldown",
+        "status": "reference_addressed",
+        "reason": "7.2e explicitly changed 50 to 65; later card agrees. Earlier 30-to-50 transition remains unknown; no exact-current claim.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-72e/"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:rod-of-ages|conflict|effect.veteran_stack_cap",
+        "status": "reference_addressed",
+        "reason": "Scoped card explicitly gives ten stacks at 35s, 20 HP/40 mana/4 AP per stack. Historical inconsistent totals retained; not a derived correction.",
+        "evidence": [
+          "https://wrstats.app/en/items/rod-of-ages"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:hollow-radiance|conflict|effect.immolate_target_multipliers",
+        "status": "reference_addressed",
+        "reason": "Riot 7.0 and scoped card both assign 1.25 to monsters and 2 to minions; opposite undated wording kept as disputed alternative.",
+        "evidence": [
+          "https://wrstats.app/en/items/hollow-radiance"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:radiant-virtue|conflict|effect.heal_basis",
+        "status": "reference_addressed",
+        "reason": "Publisher basis owner max HP, later ratio 2.5%, scoped card explicitly agrees. Other wording remains disputed; no tick/snapshot result.",
+        "evidence": [
+          "https://wrstats.app/en/items/radiant-virtue"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:maw-of-malmortius|conflict|effect.cooldown",
+        "status": "source_limited",
+        "reason": "Riot 7.2 states 75s, card 70s; targeted publisher lookup found no dated transition. Do not select a current cooldown.",
+        "evidence": [
+          "https://wrstats.app/en/items/maw-of-malmortius"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:sterak-s-gage|conflict|effect.cooldown",
+        "status": "source_limited",
+        "reason": "Riot 7.2 states 75s, card 70s; targeted publisher lookup found no dated transition. Separate from Fury changes.",
+        "evidence": [
+          "https://wrstats.app/en/items/steraks-gage"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:mantle-of-the-twelfth-hour|conflict|effect.cooldown",
+        "status": "source_limited",
+        "reason": "Riot 7.2 states 75s, card 70s; targeted publisher lookup found no dated transition. Separate from health basis.",
+        "evidence": [
+          "https://wrstats.app/en/items/mantle-of-the-twelfth-hour"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:goredrinker|conflict|effect.active_damage_ad_basis",
+        "status": "reference_addressed",
+        "reason": "Card explicitly specifies base AD at 175%; publisher wording does not specify AD basis, not an affirmative total-AD contradiction. Scoped card only.",
+        "evidence": [
+          "https://wrstats.app/en/items/goredrinker"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:goredrinker|conflict|effect.heal_eligible_target",
+        "status": "source_limited",
+        "reason": "Card requires champion hit to heal while earlier Riot says enemy hit; no nonchampion heal assumption.",
+        "evidence": [
+          "https://wrstats.app/en/items/goredrinker"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:redemption|conflict|effect.heal_eligible_target",
+        "status": "source_limited",
+        "reason": "Standard card says allied units, publisher says allied champions; do not assume minion/monster healing or import ARAM.",
+        "evidence": [
+          "https://wrstats.app/en/items/redemption"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:shurelya-s-battlesong|conflict|recipe.combine_gold",
+        "status": "source_limited",
+        "reason": "Publisher and card history list 600; card totals 900+950+650=2500. The 50 gold conflict cannot be resolved by arithmetic alone.",
+        "evidence": [
+          "https://wrstats.app/en/items/shurelyas-battlesong"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:zhonya-s-hourglass|conflict|effect.cooldown",
+        "status": "source_limited",
+        "reason": "Riot 7.2 and card history specify 120s while card headline 90s; targeted publisher lookup no dated transition.",
+        "evidence": [
+          "https://wrstats.app/en/items/zhonyas-hourglass"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:mikael-s-blessing|conflict|effect.cc_exception_scope",
+        "status": "source_limited",
+        "reason": "Community exceptions qualify cleanse; publisher exceptions qualify immunity. Do not conflate distinct phases; 7.2c cooldown change independent.",
+        "evidence": [
+          "https://wrstats.app/en/items/mikaels-blessing"
         ],
         "reviewed_at": "2026-12-10"
       }
@@ -13254,6 +14060,2131 @@
         },
         "current_admission": false,
         "gameplay_verified": false
+      }
+    ],
+    "stat_card_reviews": [
+      {
+        "entity_id": "item:abyssal-mask",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/abyssal-mask",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 350,
+          "stats.magic_resistance": 45,
+          "stats.ability_haste": 10
+        },
+        "displayed_total_gold": 2400,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.health",
+            "stats.magic_resistance"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:amaranth-s-twinguard",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/amaranths-twinguard",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 300,
+          "stats.armor": 50,
+          "stats.magic_resistance": 50
+        },
+        "displayed_total_gold": 3200,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.armor",
+            "stats.health",
+            "stats.magic_resistance"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:ardent-censer",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/ardent-censer",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.ability_power": 50,
+          "stats.movement_speed_bonus": 0.04,
+          "stats.mana_regen_ratio": 0.5,
+          "stats.heal_shield_power": 0.08
+        },
+        "displayed_total_gold": 2400,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_power",
+            "stats.heal_shield_power",
+            "stats.mana_regen_ratio",
+            "stats.movement_speed_bonus"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:armored-advance",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/armored-advance",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 150,
+          "stats.armor": 30,
+          "stats.movement_speed_flat": 45
+        },
+        "displayed_total_gold": 2200,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.armor",
+            "stats.health",
+            "stats.movement_speed_flat"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:berserker-s-greaves",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/berserkers-greaves",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_speed_bonus": 0.3,
+          "stats.movement_speed_flat": 45
+        },
+        "displayed_total_gold": 1200,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.attack_speed_bonus",
+            "stats.movement_speed_flat"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:black-cleaver",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/black-cleaver",
+        "source_patch": "7.3h",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 400,
+          "stats.attack_damage": 40,
+          "stats.ability_haste": 20
+        },
+        "displayed_total_gold": 3000,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.attack_damage",
+            "stats.health"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:bloodthirster",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/bloodthirster",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_damage": 75,
+          "stats.lifesteal": 0.15
+        },
+        "displayed_total_gold": 3200,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.attack_damage",
+            "stats.lifesteal"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:chainlaced-crushers",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/chainlaced-crushers",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 150,
+          "stats.magic_resistance": 30,
+          "stats.tenacity": 0.3,
+          "stats.movement_speed_flat": 45
+        },
+        "displayed_total_gold": 2200,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.health",
+            "stats.magic_resistance",
+            "stats.movement_speed_flat",
+            "stats.tenacity"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:cosmic-drive",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/cosmic-drive",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 300,
+          "stats.ability_power": 70,
+          "stats.ability_haste": 25,
+          "stats.movement_speed_bonus": 0.04
+        },
+        "displayed_total_gold": 3000,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.health",
+            "stats.movement_speed_bonus"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:crimson-lucidity",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/crimson-lucidity",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.ability_haste": 25,
+          "stats.mana_regen_ratio": 0.75,
+          "stats.movement_speed_flat": 45
+        },
+        "displayed_total_gold": 2000,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.mana_regen_ratio",
+            "stats.movement_speed_flat"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:cryptbloom",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/cryptbloom",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.ability_power": 75,
+          "stats.ability_haste": 20,
+          "stats.magic_penetration_ratio": 0.3
+        },
+        "displayed_total_gold": 3000,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.magic_penetration_ratio"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:dead-man-s-plate",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/dead-mans-plate",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 350,
+          "stats.armor": 70,
+          "stats.movement_speed_bonus": 0.04
+        },
+        "displayed_total_gold": 2800,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.armor",
+            "stats.health",
+            "stats.movement_speed_bonus"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:essence-reaver",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/essence-reaver",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_damage": 55,
+          "stats.critical_chance": 0.25,
+          "stats.ability_haste": 20
+        },
+        "displayed_total_gold": 3000,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.attack_damage",
+            "stats.critical_chance"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:executioner-s-calling",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/executioners-calling",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_damage": 15
+        },
+        "displayed_total_gold": 800,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.attack_damage"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:fimbulwinter",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/fimbulwinter",
+        "source_patch": "7.3h",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 500,
+          "stats.mana": 1200,
+          "stats.ability_haste": 15
+        },
+        "displayed_total_gold": 2600,
+        "upgraded_from": "item:winter-s-approach",
+        "acquisition_kind": "transformed_upgrade_reference",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [],
+          "different_fields": [],
+          "card_only_fields": [
+            "stats.ability_haste",
+            "stats.health",
+            "stats.mana"
+          ],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:force-of-nature",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/force-of-nature",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 400,
+          "stats.magic_resistance": 60,
+          "stats.movement_speed_bonus": 0.04
+        },
+        "displayed_total_gold": 2800,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.health",
+            "stats.magic_resistance",
+            "stats.movement_speed_bonus"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:gluttonous-greaves",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/gluttonous-greaves",
+        "source_patch": "7.3h",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.movement_speed_flat": 45
+        },
+        "displayed_total_gold": 1000,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.movement_speed_flat"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:guinsoo-s-rageblade",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/guinsoos-rageblade",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_damage": 35,
+          "stats.attack_speed_bonus": 0.25,
+          "stats.ability_power": 30
+        },
+        "displayed_total_gold": 3000,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_power",
+            "stats.attack_damage",
+            "stats.attack_speed_bonus"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:gunmetal-greaves",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/gunmetal-greaves",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_speed_bonus": 0.45,
+          "stats.lifesteal": 0.05,
+          "stats.movement_speed_flat": 45
+        },
+        "displayed_total_gold": 2200,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.attack_speed_bonus",
+            "stats.lifesteal",
+            "stats.movement_speed_flat"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:harmonic-echo",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/harmonic-echo",
+        "source_patch": "7.3h",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 200,
+          "stats.ability_power": 25,
+          "stats.ability_haste": 20,
+          "stats.mana_regen_ratio": 0.5
+        },
+        "displayed_total_gold": 2500,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.health",
+            "stats.mana_regen_ratio"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:haunting-guise",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/haunting-guise",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 200,
+          "stats.ability_power": 30
+        },
+        "displayed_total_gold": 1300,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_power",
+            "stats.health"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:hextech-alternator",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/hextech-alternator",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.ability_power": 45
+        },
+        "displayed_total_gold": 1100,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_power"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:hullbreaker",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/hullbreaker",
+        "source_patch": "7.3h",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 400,
+          "stats.attack_damage": 50,
+          "stats.movement_speed_bonus": 0.05
+        },
+        "displayed_total_gold": 3100,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.attack_damage",
+            "stats.health",
+            "stats.movement_speed_bonus"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:immortal-treads",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/immortal-treads",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.movement_speed_flat": 45
+        },
+        "displayed_total_gold": 2000,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.movement_speed_flat"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:imperial-mandate",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/imperial-mandate",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.ability_power": 60,
+          "stats.ability_haste": 20,
+          "stats.mana_regen_ratio": 0.5
+        },
+        "displayed_total_gold": 2600,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.mana_regen_ratio"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:infinity-edge",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/infinity-edge",
+        "source_patch": "7.3h",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_damage": 75,
+          "stats.critical_chance": 0.25
+        },
+        "displayed_total_gold": 3400,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.attack_damage",
+            "stats.critical_chance"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:kaenic-rookern",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/kaenic-rookern",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 350,
+          "stats.magic_resistance": 80,
+          "stats.health_regen_ratio": 1
+        },
+        "displayed_total_gold": 2800,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.health",
+            "stats.magic_resistance"
+          ],
+          "different_fields": [],
+          "card_only_fields": [
+            "stats.health_regen_ratio"
+          ],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:kircheis-shard",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/kircheis-shard",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_speed_bonus": 0.2
+        },
+        "displayed_total_gold": 800,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.attack_speed_bonus"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:kraken-slayer",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/kraken-slayer",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_damage": 45,
+          "stats.attack_speed_bonus": 0.35,
+          "stats.movement_speed_bonus": 0.04
+        },
+        "displayed_total_gold": 2900,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.attack_damage",
+            "stats.attack_speed_bonus",
+            "stats.movement_speed_bonus"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:liandry-s-torment",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/liandrys-torment",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 300,
+          "stats.ability_power": 60
+        },
+        "displayed_total_gold": 3000,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_power",
+            "stats.health"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:luden-s-echo",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/ludens-echo",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.mana": 500,
+          "stats.ability_power": 100,
+          "stats.ability_haste": 10
+        },
+        "displayed_total_gold": 2800,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.mana"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:malignance",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/malignance",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.ability_power": 90,
+          "stats.mana": 500,
+          "stats.ability_haste": 15
+        },
+        "displayed_total_gold": 2700,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.mana"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:manamune",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/manamune",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_damage": 40,
+          "stats.mana": 500,
+          "stats.ability_haste": 15
+        },
+        "displayed_total_gold": 2900,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.attack_damage",
+            "stats.mana"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:mejai-s-soulstealer",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/mejais-soulstealer",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 70,
+          "stats.ability_power": 25
+        },
+        "displayed_total_gold": 1800,
+        "upgraded_from": null,
+        "acquisition_kind": "historical_purchase_candidate",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [],
+          "different_fields": [],
+          "card_only_fields": [
+            "stats.ability_power",
+            "stats.health"
+          ],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:morellonomicon",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/morellonomicon",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 300,
+          "stats.ability_power": 75,
+          "stats.ability_haste": 15
+        },
+        "displayed_total_gold": 2550,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.health"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:mortal-reminder",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/mortal-reminder",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_damage": 35,
+          "stats.critical_chance": 0.25,
+          "stats.armor_penetration": 0.3
+        },
+        "displayed_total_gold": 3000,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.armor_penetration",
+            "stats.attack_damage",
+            "stats.critical_chance"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:muramana",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/muramana",
+        "source_patch": "7.3h",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_damage": 40,
+          "stats.mana": 1200,
+          "stats.ability_haste": 15
+        },
+        "displayed_total_gold": 2900,
+        "upgraded_from": "item:manamune",
+        "acquisition_kind": "transformed_upgrade_reference",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.attack_damage",
+            "stats.mana"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:nashor-s-tooth",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/nashors-tooth",
+        "source_patch": "7.3h",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_speed_bonus": 0.5,
+          "stats.ability_power": 80,
+          "stats.ability_haste": 15
+        },
+        "displayed_total_gold": 2900,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.attack_speed_bonus"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:navori-quickblades",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/navori-quickblades",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_speed_bonus": 0.4,
+          "stats.critical_chance": 0.25,
+          "stats.movement_speed_bonus": 0.04
+        },
+        "displayed_total_gold": 2650,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.attack_speed_bonus",
+            "stats.critical_chance",
+            "stats.movement_speed_bonus"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:oceanid-s-trident",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/oceanids-trident",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 200,
+          "stats.ability_power": 80,
+          "stats.ability_haste": 10
+        },
+        "displayed_total_gold": 2600,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.health"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:overlord-s-bloodmail",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/overlords-bloodmail",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 450,
+          "stats.attack_damage": 30
+        },
+        "displayed_total_gold": 3200,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.attack_damage",
+            "stats.health"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:phage",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/phage",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 150,
+          "stats.attack_damage": 15
+        },
+        "displayed_total_gold": 1000,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.attack_damage",
+            "stats.health"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:phantom-dancer",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/phantom-dancer",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_speed_bonus": 0.4,
+          "stats.critical_chance": 0.25,
+          "stats.movement_speed_bonus": 0.07
+        },
+        "displayed_total_gold": 2650,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.attack_speed_bonus",
+            "stats.critical_chance",
+            "stats.movement_speed_bonus"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:plated-steelcaps",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/plated-steelcaps",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 150,
+          "stats.armor": 25,
+          "stats.movement_speed_flat": 45
+        },
+        "displayed_total_gold": 1200,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.armor",
+            "stats.health",
+            "stats.movement_speed_flat"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:rabadon-s-deathcap",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/rabadons-deathcap",
+        "source_patch": "7.3h",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.ability_power": 130
+        },
+        "displayed_total_gold": 3400,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_power"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:riftmaker",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/riftmaker",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 350,
+          "stats.ability_power": 70,
+          "stats.ability_haste": 15
+        },
+        "displayed_total_gold": 3100,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.health"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:runaan-s-hurricane",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/runaans-hurricane",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_speed_bonus": 0.4,
+          "stats.critical_chance": 0.25,
+          "stats.movement_speed_bonus": 0.04
+        },
+        "displayed_total_gold": 2650,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.attack_speed_bonus",
+            "stats.critical_chance",
+            "stats.movement_speed_bonus"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:serpent-s-fang",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/serpents-fang",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_damage": 50,
+          "stats.ability_haste": 10,
+          "stats.flat_armor_penetration": 15
+        },
+        "displayed_total_gold": 2800,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.attack_damage",
+            "stats.flat_armor_penetration"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:serylda-s-grudge",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/seryldas-grudge",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_damage": 50,
+          "stats.ability_haste": 15,
+          "stats.armor_penetration": 0.35
+        },
+        "displayed_total_gold": 3100,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.armor_penetration",
+            "stats.attack_damage"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:spellslinger-s-shoes",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/spellslingers-shoes",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.ability_power": 35,
+          "stats.flat_magic_penetration": 18,
+          "stats.magic_penetration_ratio": 0.08,
+          "stats.mana_regen_ratio": 1,
+          "stats.movement_speed_flat": 45
+        },
+        "displayed_total_gold": 2200,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_power",
+            "stats.flat_magic_penetration",
+            "stats.magic_penetration_ratio",
+            "stats.mana_regen_ratio",
+            "stats.movement_speed_flat"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:staff-of-flowing-water",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/staff-of-flowing-water",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.ability_power": 50,
+          "stats.ability_haste": 10,
+          "stats.mana_regen_ratio": 0.5,
+          "stats.heal_shield_power": 0.08
+        },
+        "displayed_total_gold": 2400,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.heal_shield_power",
+            "stats.mana_regen_ratio"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:sunfire-aegis",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/sunfire-aegis",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 350,
+          "stats.armor": 40,
+          "stats.ability_haste": 15
+        },
+        "displayed_total_gold": 2900,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.armor",
+            "stats.health"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:terminus",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/terminus",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_damage": 35,
+          "stats.attack_speed_bonus": 0.35
+        },
+        "displayed_total_gold": 3000,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.attack_damage",
+            "stats.attack_speed_bonus"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:the-collector",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/the-collector",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_damage": 50,
+          "stats.critical_chance": 0.25,
+          "stats.flat_armor_penetration": 10
+        },
+        "displayed_total_gold": 3000,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.attack_damage",
+            "stats.critical_chance",
+            "stats.flat_armor_penetration"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:titanic-hydra",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/titanic-hydra",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 450,
+          "stats.attack_damage": 40
+        },
+        "displayed_total_gold": 3000,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.attack_damage",
+            "stats.health"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:unending-despair",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/unending-despair",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 300,
+          "stats.armor": 40,
+          "stats.magic_resistance": 40,
+          "stats.ability_haste": 10
+        },
+        "displayed_total_gold": 3000,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.armor",
+            "stats.health",
+            "stats.magic_resistance"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:winter-s-approach",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/winters-approach",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 500,
+          "stats.mana": 500,
+          "stats.ability_haste": 15
+        },
+        "displayed_total_gold": 2600,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.health",
+            "stats.mana"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:wit-s-end",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/wits-end",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_speed_bonus": 0.5,
+          "stats.magic_resistance": 45,
+          "stats.tenacity": 0.2
+        },
+        "displayed_total_gold": 2800,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.attack_speed_bonus",
+            "stats.magic_resistance",
+            "stats.tenacity"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:yordle-trap",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/yordle-trap",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 200,
+          "stats.armor": 20,
+          "stats.magic_resistance": 20,
+          "stats.ability_haste": 15
+        },
+        "displayed_total_gold": 2400,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.armor",
+            "stats.health",
+            "stats.magic_resistance"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:youmuu-s-ghostblade",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/youmuus-ghostblade",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.attack_damage": 55,
+          "stats.ability_haste": 15,
+          "stats.movement_speed_bonus": 0.04,
+          "stats.flat_armor_penetration": 15
+        },
+        "displayed_total_gold": 2900,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.attack_damage",
+            "stats.flat_armor_penetration",
+            "stats.movement_speed_bonus"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:zeke-s-convergence",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/zekes-convergence",
+        "source_patch": "unknown",
+        "patch_basis": "Site header not visible in retrieved excerpt; no patch inference.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 300,
+          "stats.armor": 25,
+          "stats.magic_resistance": 25,
+          "stats.ability_haste": 10
+        },
+        "displayed_total_gold": 2400,
+        "upgraded_from": null,
+        "acquisition_kind": "displayed_item_price",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.armor",
+            "stats.health",
+            "stats.magic_resistance"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:diadem-of-songs",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/diadem-of-songs",
+        "source_patch": "7.3g",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.health": 200,
+          "stats.mana": 1200,
+          "stats.heal_shield_power": 0.06,
+          "stats.mana_regen_ratio": 0.5
+        },
+        "displayed_total_gold": 2400,
+        "upgraded_from": "item:whispering-circlet",
+        "acquisition_kind": "transformed_upgrade_reference",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.heal_shield_power",
+            "stats.health",
+            "stats.mana",
+            "stats.mana_regen_ratio"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
+      },
+      {
+        "entity_id": "item:seraph-s-embrace",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/seraphs-embrace",
+        "source_patch": "7.3h",
+        "patch_basis": "Displayed site header on retrieved item page, not client verification.",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "stats": {
+          "stats.mana": 1200,
+          "stats.ability_power": 60,
+          "stats.ability_haste": 25
+        },
+        "displayed_total_gold": 3000,
+        "upgraded_from": "item:archangel-s-staff",
+        "acquisition_kind": "transformed_upgrade_reference",
+        "current_shop_legal": null,
+        "current_admission": false,
+        "gameplay_verified": false,
+        "inherited_field_comparison": {
+          "matching_fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.mana"
+          ],
+          "different_fields": [],
+          "card_only_fields": [],
+          "inherited_only_fields": []
+        },
+        "comparison_basis": "Host independently compared displayed numeric stat fields to pinned R2 normalized keys and values; no inherited numeric values persisted; source differences are not current corrections.",
+        "limitation": "Complete displayed base-stat list for this scoped community card only; temporary/adaptive effect stats excluded, unknown omissions and exact-current continuity not inferred."
       }
     ]
   }

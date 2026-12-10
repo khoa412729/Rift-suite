@@ -101,7 +101,7 @@ class ItemGapCounter(unittest.TestCase):
         self.assertEqual(by["item:shurelya-s-battlesong"]["final_community_reference"]["combine_gold"], 650)
         self.assertTrue(all(r["current_complete_formula"] is None for r in by.values()))
         self.assertTrue(any(i["id"] == "item:zhonya-s-hourglass|conflict|effect.cooldown"
-                            and i["status"] == "document_review_required" for i in self.result["named_issues"]))
+                            and i["status"] == "source_limited" for i in self.result["named_issues"]))
 
     def test_publisher_component_questions_remain_open(self):
         cells = {c["id"]: c for c in self.result["cells"]}
@@ -184,5 +184,26 @@ class ItemGapCounter(unittest.TestCase):
             if mutation == "scope": review["map"] = "howling_abyss"
             elif mutation == "source": review["sources"][0]["source_locator"] = "https://wrstats.app/en/items/manamune"
             else: review["dimensions"]["timing_and_limits"]["status"] = "source_limited"
+            with self.assertRaises(ValueError):
+                single_item_gap_counter(self.projection, bad, self.intake)
+
+    def test_wave9_stat_card_fields_and_candidate_scope(self):
+        cells = {c["id"]: c for c in self.result["cells"]}
+        ref = cells["item:kaenic-rookern|complete_stat_set"]["reviewed_stat_card"]
+        self.assertEqual(ref["stats"]["stats.health_regen_ratio"], 1)
+        self.assertIn("stats.health_regen_ratio", ref["inherited_field_comparison"]["card_only_fields"])
+        for entity in ("item:fimbulwinter", "item:mejai-s-soulstealer"):
+            cell = cells[entity + "|identity_and_availability"]
+            self.assertEqual(cell["status"], "source_limited")
+            self.assertIsNone(cell["reviewed_stat_card"]["current_shop_legal"])
+        self.assertEqual(cells["item:muramana|price"]["reviewed_stat_card"]["displayed_total_gold"], 2900)
+        self.assertEqual(cells["item:gluttonous-greaves|complete_stat_set"]["reviewed_stat_card"]["stats"], {"stats.movement_speed_flat": 45})
+        self.assertEqual(self.result["summary"]["by_dimension"]["complete_stat_set"].get("document_review_required", 0), 0)
+        for mutation in ("wrong_identity", "current", "bad_fields"):
+            bad = deepcopy(self.closure)
+            r = next(x for x in bad["gap_counter_policy"]["stat_card_reviews"] if x["entity_id"] == "item:kaenic-rookern")
+            if mutation == "wrong_identity": r["source_locator"] = "https://wrstats.app/en/items/force-of-nature"
+            elif mutation == "current": r["current_admission"] = True
+            else: r["stats"]["stats.unknown"] = 1
             with self.assertRaises(ValueError):
                 single_item_gap_counter(self.projection, bad, self.intake)
