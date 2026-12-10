@@ -107,7 +107,7 @@ class ItemGapCounter(unittest.TestCase):
         cells = {c["id"]: c for c in self.result["cells"]}
         self.assertEqual(cells["item:fiendhunter-bolts|activation_and_targets"]["status"], "reference_addressed")
         self.assertEqual(cells["item:manamune|timing_and_limits"]["status"], "reference_addressed")
-        self.assertEqual(cells["item:muramana|timing_and_limits"]["status"], "document_review_required")
+        self.assertEqual(cells["item:muramana|timing_and_limits"]["status"], "reference_addressed")
         q = next(x for x in self.result["named_issues"] if x["id"] == "item:dusk-and-dawn|question|publisher_detail_dusk_and_dawn")
         self.assertEqual(q["status"], "document_review_required")
         self.assertEqual(q["source_patch"], "7.3")
@@ -167,3 +167,22 @@ class ItemGapCounter(unittest.TestCase):
         d["status"] = "reference_addressed"
         with self.assertRaises(ValueError):
             single_item_gap_counter(self.projection, cl, self.intake)
+
+    def test_wave8_targeted_mechanism_facts_and_limits(self):
+        cells = {c["id"]: c for c in self.result["cells"]}
+        mur = cells["item:muramana|timing_and_limits"]["reviewed_targeted_mechanism"]
+        self.assertEqual(mur["facts"]["shock_max_triggers_per_attack_or_cast_per_same_champion"], 1)
+        self.assertFalse(mur["current_admission"])
+        self.assertEqual(cells["item:hullbreaker|timing_and_limits"]["reviewed_targeted_mechanism"]["facts"]["skipper_attack_count"], 4)
+        self.assertEqual(cells["item:banshee-s-veil|exceptions_and_variants"]["status"], "source_limited")
+        self.assertEqual(cells["item:plated-steelcaps|timing_and_limits"]["reviewed_targeted_mechanism"]["facts"]["champion_basic_attack_damage_reduction_ratio"], .10)
+        self.assertEqual(sum(self.result["summary"]["by_dimension"][d].get("document_review_required", 0)
+                             for d in ("all_effect_components", "activation_and_targets", "timing_and_limits", "exceptions_and_variants")), 0)
+        for mutation in ("scope", "source", "status"):
+            bad = deepcopy(self.closure)
+            review = next(r for r in bad["gap_counter_policy"]["targeted_mechanism_reviews"] if r["entity_id"] == "item:muramana")
+            if mutation == "scope": review["map"] = "howling_abyss"
+            elif mutation == "source": review["sources"][0]["source_locator"] = "https://wrstats.app/en/items/manamune"
+            else: review["dimensions"]["timing_and_limits"]["status"] = "source_limited"
+            with self.assertRaises(ValueError):
+                single_item_gap_counter(self.projection, bad, self.intake)

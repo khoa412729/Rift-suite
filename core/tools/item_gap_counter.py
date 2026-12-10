@@ -311,6 +311,60 @@ def single_item_gap_counter(projection, closure, intake):
         cells[key]["reviewed_card_omission"] = {
             "source_locator": ref["source_locator"], "source_patch": ref["source_patch"],
             "passive_absence_confirmed": False, "current_admission": False}
+    # Bounded follow-up for remaining named item dimensions: store actual
+    # scoped facts and limitations, not a new catalog or current admission.
+    followups = {}
+    for review in policy.get("targeted_mechanism_reviews", []):
+        e = review["entity_id"]
+        slug = e.removeprefix("item:").replace("-s-", "s-")
+        expected = "https://wrstats.app/en/items/" + slug
+        sources = review["sources"]
+        if (e not in row_index or e in followups
+                or review["map"] != "summoners_rift" or review["mode"] != "standard_balance"
+                or review["current_admission"] is not False
+                or review["gameplay_verified"] is not False
+                or not review["retrieved_at"] or not review["facts"]
+                or not review["dimensions"] or not sources
+                or sources[0]["source_id"] != "wrstats"
+                or sources[0]["source_locator"] != expected
+                or sources[0]["source_patch"] not in {"7.3g", "7.3h"}):
+            raise ValueError("invalid targeted item review")
+        for source in sources[1:]:
+            sid, patch, locator = (source["source_id"], source["source_patch"], source["source_locator"])
+            if not ((sid == "riot_global" and re.fullmatch(r"[0-9]+\.[0-9]+[a-z]?", patch)
+                     and locator == "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-" + patch.replace(".", "-") + "/")
+                    or (sid == "wrpocket" and patch == "unknown"
+                        and locator == "https://wrpocket.app/en/items/" + slug)):
+                raise ValueError("invalid follow-up source")
+        for dim, disposition in review["dimensions"].items():
+            if (dim not in DIMENSIONS[4:8] or disposition["status"] not in {ADDRESSED, "source_limited"}
+                    or not disposition["reason"].strip()):
+                raise ValueError("invalid targeted dimension")
+        followups[e] = review
+    used_followups = set()
+    for d in policy["dimension_decisions"]:
+        if "targeted_mechanism_review" not in d:
+            continue
+        key = d["id"]
+        cell = cells.get(key)
+        if (not cell or d["targeted_mechanism_review"] is not True
+                or any(k in d for k in ("publisher_patch", "reviewed_rule_claim",
+                                        "community_fields", "community_omission"))):
+            raise ValueError("invalid targeted mechanism decision")
+        review = followups.get(cell["entity_id"])
+        disposition = (review or {}).get("dimensions", {}).get(cell["dimension"])
+        if (not disposition or d["status"] != disposition["status"]
+                or d["evidence"] != [s["source_locator"] for s in review["sources"]]
+                or not d["reason"].startswith(disposition["reason"])):
+            raise ValueError("targeted mechanism evidence mismatch")
+        used_followups.add((cell["entity_id"], cell["dimension"]))
+        cell_evidence[key].update(d["evidence"])
+        cell["reviewed_targeted_mechanism"] = {
+            "sources": review["sources"], "facts": review["facts"],
+            "current_admission": False, "gameplay_verified": False}
+    if used_followups != {(e, dim) for e, review in followups.items()
+                          for dim in review["dimensions"]}:
+        raise ValueError("unrouted targeted mechanism review")
     _decisions(policy["dimension_decisions"], cells, cell_evidence)
     counts = Counter(c["status"] for c in cells.values())
     ic = Counter(i["status"] for i in issues.values())

@@ -11240,6 +11240,364 @@
         ],
         "reviewed_at": "2026-12-10",
         "community_omission": true
+      },
+      {
+        "id": "item:armorcrusher-boots|timing_and_limits",
+        "status": "source_limited",
+        "reason": "The card documents a movement bonus outside combat, but gives no exit delay, refresh, or combat-state boundary. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/armorcrusher-boots"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:banshee-s-veil|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Neither the card nor reviewed publisher rule specifies blocked damage/CC payload or hostile-ability exceptions. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/banshees-veil"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:berserker-s-greaves|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Healing is stated per on-hit event; no independent cooldown, cap or multi-hit accounting is stated. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/berserkers-greaves"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:berserker-s-greaves|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Target classes, secondary on-hit dispatch and blocked hits not specified. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/berserkers-greaves"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:black-cleaver|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Chase values are halved for ranged owners; enhanced movement requires moving toward a fully stacked enemy champion. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/black-cleaver"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:boots-of-dynamism|all_effect_components",
+        "status": "source_limited",
+        "reason": "Standard card lists only three stats; historical inherited effect pointer is preserved, not established as a current independent effect. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/boots-of-dynamism"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:boots-of-mana|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Minion attack/ability damage is documented; no multi-hit cadence, per-cast cap, or regeneration tick rule is specified. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/boots-of-mana"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:edge-of-night|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Next hostile ability is documented; shield payload exceptions and cooldown reset conditions remain unspecified. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/edge-of-night"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:gluttonous-greaves|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "The adaptive alternatives are not simultaneous; five percentage points is additional omnivamp, ten percentage points total. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/gluttonous-greaves",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:harmonic-echo|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "The community card supplies an 800-unit recipient range; publisher 7.3 supplies self exclusion and fallback. No selection tie or temporal cooldown inferred. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/harmonic-echo",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:haunting-guise|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Champion-combat predicate and cap are known; refresh, loss of stacks and damage-category exceptions not stated. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/haunting-guise"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:hullbreaker|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Current card describes every fourth eligible attack; owner death no longer leaves minion buff per 7.1g history. Do not carry the old isolation passive forward; counter reset, HP basis, and interval are unspecified. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/hullbreaker"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:infinity-edge|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Critical damage multiplier is a persistent modifier in the card, not a described timed proc. No extra cooldown/cap or champion-specific timing is established. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/infinity-edge"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:ionian-boots-of-lucidity|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "WR Pocket explicitly identifies summoner spells; WRstats labels the effect as spell cooldown reduction. No new ability trigger is inferred. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/ionian-boots-of-lucidity",
+          "https://wrpocket.app/en/items/ionian-boots-of-lucidity"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:ionian-boots-of-lucidity|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Summoner spell reduction is distinct from basic/ultimate ability haste. WR Pocket patch unspecified; stacking with other effects deferred. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/ionian-boots-of-lucidity",
+          "https://wrpocket.app/en/items/ionian-boots-of-lucidity"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:kircheis-shard|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "The damage proc requires enemy champion damage, whereas cooldown shortening is described for attacks; do not transfer the champion predicate to both or infer floor/order. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/kircheis-shard"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:knight-s-vow|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Card supplies neither nearby range nor redirect/heal cadence, cooldown, or health floor. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/knights-vow"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:liandry-s-torment|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Burn triggers on damaging abilities or empowered attacks, while Madness requires champion combat. Three seconds of burn is separate from three seconds to amp cap. Refresh and tick order unspecified. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/liandrys-torment"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:mercury-s-treads|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Riot 7.1 explicitly removed Dissolve; 7.2c increased base tenacity to 30%, and card shows that stat. Historical removal is established, not proof no other passive exists in current client. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/mercurys-treads",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2c/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:muramana|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Shock can trigger once for each attack or ability cast against the same champion. This establishes the same-target restriction, not global multi-target event ordering. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/muramana"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:nashor-s-tooth|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Basic-attack on-hit rule supplies no separate cooldown, cap, or repeated-event dispatch semantics. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/nashors-tooth"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:phantom-dancer|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Champion attack scope is explicit; stack refresh/decay, target transfer, and blocked hits are not. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/phantom-dancer"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:plated-steelcaps|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Riot 7.2c raised Block from 6% to 10%; the source supplies no timer or cooldown, nor exact damage payload order. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/plated-steelcaps",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2c/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:rabadon-s-deathcap|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Fixed AP modifier documented; exact AP sampling/recalculation trigger is not specified. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/rabadons-deathcap"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:rabadon-s-deathcap|timing_and_limits",
+        "status": "source_limited",
+        "reason": "No independent timer, cap, cooldown or level-dependent ramp in reviewed current card; old level scaling replaced. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/rabadons-deathcap"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:recurve-bow|timing_and_limits",
+        "status": "source_limited",
+        "reason": "The on-hit clause does not state a separate cooldown/cap or secondary event accounting. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/recurve-bow"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:recurve-bow|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Targets are not enumerated; structure, dodge and secondary on-hit exceptions remain unspecified. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/recurve-bow"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:spectre-s-cowl|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Enemy champion damage gate is explicit; base versus total regen basis and repeated-hit refresh remain unstated. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/spectres-cowl"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:spellslinger-s-shoes|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Riot 7.2c changed bonus to 18; neither card nor patch specifies per-cast cap or multi-hit cadence. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/spellslingers-shoes",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2c/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:stormrazor|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Charge threshold, unit-class exceptions, and shared Energized interactions are not specified; cross-item dispatch remains deferred. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/stormrazor"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:the-collector|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "The execution threshold increases permanently after an execute; no cap, sale persistence or simultaneous-event order is inferred. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/the-collector"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:verdant-barrier|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Card confirms 65s cooldown but not blocked payload classes or exceptions; earlier 30/50/65 lineage remains separate. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/verdant-barrier"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:warden-s-mail|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "The qualifying attack class and refresh behavior are still unclear; preserve narrower basic-attack crosscheck rather than generalizing. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/wardens-mail"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:wit-s-end|timing_and_limits",
+        "status": "source_limited",
+        "reason": "No separate timer, cap or secondary event dispatch rule is stated. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/wits-end"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
+      },
+      {
+        "id": "item:wit-s-end|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "No enumerated target classes or blocked-hit/secondary-on-hit exceptions in this card. Scoped reference review, not exact-current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/wits-end"
+        ],
+        "reviewed_at": "2026-12-10",
+        "targeted_mechanism_review": true
       }
     ],
     "issue_decisions": [
@@ -11972,6 +12330,930 @@
         "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
         "status": "document_review_required",
         "current_admission": false
+      }
+    ],
+    "targeted_mechanism_reviews": [
+      {
+        "entity_id": "item:armorcrusher-boots",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/armorcrusher-boots",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "out_of_combat_movement_flat": 20
+        },
+        "dimensions": {
+          "timing_and_limits": {
+            "status": "source_limited",
+            "reason": "The card documents a movement bonus outside combat, but gives no exit delay, refresh, or combat-state boundary."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:banshee-s-veil",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/banshees-veil",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "hostile_ability_shield": true,
+          "cooldown_seconds": 30
+        },
+        "dimensions": {
+          "exceptions_and_variants": {
+            "status": "source_limited",
+            "reason": "Neither the card nor reviewed publisher rule specifies blocked damage/CC payload or hostile-ability exceptions."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:berserker-s-greaves",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/berserkers-greaves",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "on_hit_heal": 5,
+          "attack_speed_ratio": 0.3
+        },
+        "dimensions": {
+          "timing_and_limits": {
+            "status": "source_limited",
+            "reason": "Healing is stated per on-hit event; no independent cooldown, cap or multi-hit accounting is stated."
+          },
+          "exceptions_and_variants": {
+            "status": "source_limited",
+            "reason": "Target classes, secondary on-hit dispatch and blocked hits not specified."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:black-cleaver",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/black-cleaver",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "armor_shred_per_stack_ratio": 0.06,
+          "shred_duration_seconds": 6,
+          "stack_cap": 5,
+          "shred_cap_ratio": 0.3,
+          "chase_flat_movement": 20,
+          "chase_toward_full_stack_champion_flat_movement": 40,
+          "ranged_chase_multiplier": 0.5,
+          "physical_damage_champion_shred": true
+        },
+        "dimensions": {
+          "exceptions_and_variants": {
+            "status": "reference_addressed",
+            "reason": "Chase values are halved for ranged owners; enhanced movement requires moving toward a fully stacked enemy champion."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:boots-of-dynamism",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/boots-of-dynamism",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "ad": 15,
+          "flat_armor_penetration": 10,
+          "movement_speed": 45,
+          "independent_effect_not_listed": true
+        },
+        "dimensions": {
+          "all_effect_components": {
+            "status": "source_limited",
+            "reason": "Standard card lists only three stats; historical inherited effect pointer is preserved, not established as a current independent effect."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:boots-of-mana",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/boots-of-mana",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "manaless_base_health_regen_ratio": 0.5,
+          "minion_bonus_true_damage": 18,
+          "minion_attack_or_active_ability_trigger": true
+        },
+        "dimensions": {
+          "timing_and_limits": {
+            "status": "source_limited",
+            "reason": "Minion attack/ability damage is documented; no multi-hit cadence, per-cast cap, or regeneration tick rule is specified."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:edge-of-night",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/edge-of-night",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "hostile_ability_shield": true,
+          "cooldown_seconds": 35
+        },
+        "dimensions": {
+          "exceptions_and_variants": {
+            "status": "source_limited",
+            "reason": "Next hostile ability is documented; shield payload exceptions and cooldown reset conditions remain unspecified."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:gluttonous-greaves",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/gluttonous-greaves",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.2",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+            "patch_basis": "Publisher patch section"
+          }
+        ],
+        "facts": {
+          "adaptive_ad": 12,
+          "adaptive_ap": 20,
+          "base_omnivamp_ratio": 0.05,
+          "takedown_additional_ratio": 0.005,
+          "additional_omnivamp_cap_ratio": 0.05,
+          "total_omnivamp_cap_ratio": 0.1
+        },
+        "dimensions": {
+          "exceptions_and_variants": {
+            "status": "reference_addressed",
+            "reason": "The adaptive alternatives are not simultaneous; five percentage points is additional omnivamp, ten percentage points total."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:harmonic-echo",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/harmonic-echo",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "patch_basis": "Publisher patch section"
+          }
+        ],
+        "facts": {
+          "chain_range_units": 800,
+          "chain_heal_ratio": 0.3,
+          "chain_shield_ratio": 0.35,
+          "fallback_original_target": true,
+          "lowest_health_percentage": true
+        },
+        "dimensions": {
+          "timing_and_limits": {
+            "status": "reference_addressed",
+            "reason": "The community card supplies an 800-unit recipient range; publisher 7.3 supplies self exclusion and fallback. No selection tie or temporal cooldown inferred."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:haunting-guise",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/haunting-guise",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "champion_combat_required": true,
+          "amp_per_second": 0.02,
+          "amp_cap_ratio": 0.06
+        },
+        "dimensions": {
+          "exceptions_and_variants": {
+            "status": "source_limited",
+            "reason": "Champion-combat predicate and cap are known; refresh, loss of stacks and damage-category exceptions not stated."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:hullbreaker",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/hullbreaker",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "skipper_attack_count": 4,
+          "champion_epic_monster_base_ad_ratio": 1.6,
+          "champion_epic_monster_hp_ratio": 0.05,
+          "structure_base_ad_ratio": 2.4,
+          "structure_hp_ratio": 0.09,
+          "ranged_damage_multiplier": 0.4,
+          "allied_siege_super_minion_armor_min": 20,
+          "allied_siege_super_minion_armor_max": 130,
+          "allied_siege_super_minion_mr_min": 10,
+          "allied_siege_super_minion_mr_max": 120,
+          "ranged_minion_resistance_bonus_ratio": 0.25,
+          "minion_buff_after_owner_death_bug_fixed": true
+        },
+        "dimensions": {
+          "timing_and_limits": {
+            "status": "reference_addressed",
+            "reason": "Current card describes every fourth eligible attack; owner death no longer leaves minion buff per 7.1g history. Do not carry the old isolation passive forward; counter reset, HP basis, and interval are unspecified."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:infinity-edge",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/infinity-edge",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "crit_multiplier": 2.3,
+          "former_limit_break_removed": true
+        },
+        "dimensions": {
+          "timing_and_limits": {
+            "status": "source_limited",
+            "reason": "Critical damage multiplier is a persistent modifier in the card, not a described timed proc. No extra cooldown/cap or champion-specific timing is established."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:ionian-boots-of-lucidity",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/ionian-boots-of-lucidity",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          },
+          {
+            "source_id": "wrpocket",
+            "source_patch": "unknown",
+            "source_locator": "https://wrpocket.app/en/items/ionian-boots-of-lucidity",
+            "patch_basis": "Undated community reference; upstream independence unresolved"
+          }
+        ],
+        "facts": {
+          "spell_cooldown_reduction_ratio": 0.15,
+          "summoner_spell_scope_crosscheck": true
+        },
+        "dimensions": {
+          "activation_and_targets": {
+            "status": "reference_addressed",
+            "reason": "WR Pocket explicitly identifies summoner spells; WRstats labels the effect as spell cooldown reduction. No new ability trigger is inferred."
+          },
+          "exceptions_and_variants": {
+            "status": "reference_addressed",
+            "reason": "Summoner spell reduction is distinct from basic/ultimate ability haste. WR Pocket patch unspecified; stacking with other effects deferred."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:kircheis-shard",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/kircheis-shard",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "champion_damage_proc_magic": 40,
+          "cooldown_seconds": 25,
+          "attack_cooldown_reduction_seconds": 1
+        },
+        "dimensions": {
+          "exceptions_and_variants": {
+            "status": "reference_addressed",
+            "reason": "The damage proc requires enemy champion damage, whereas cooldown shortening is described for attacks; do not transfer the champion predicate to both or infer floor/order."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:knight-s-vow",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/knights-vow",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "redirect_ratio": 0.12,
+          "heal_pledged_ally_champion_damage_ratio": 0.1,
+          "nearby_pledged_ally_required": true,
+          "purchase_or_repurchase_designation": true
+        },
+        "dimensions": {
+          "timing_and_limits": {
+            "status": "source_limited",
+            "reason": "Card supplies neither nearby range nor redirect/heal cadence, cooldown, or health floor."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:liandry-s-torment",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/liandrys-torment",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "torment_target_max_health_per_second_ratio": 0.02,
+          "torment_duration_seconds": 3,
+          "ability_or_empowered_attack_trigger": true,
+          "madness_champion_combat_amp_per_second": 0.02,
+          "madness_cap_ratio": 0.06,
+          "madness_time_to_cap_seconds": 3
+        },
+        "dimensions": {
+          "exceptions_and_variants": {
+            "status": "reference_addressed",
+            "reason": "Burn triggers on damaging abilities or empowered attacks, while Madness requires champion combat. Three seconds of burn is separate from three seconds to amp cap. Refresh and tick order unspecified."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:mercury-s-treads",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/mercurys-treads",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.1",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1/",
+            "patch_basis": "Publisher patch section"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.2c",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2c/",
+            "patch_basis": "Publisher patch section"
+          }
+        ],
+        "facts": {
+          "health": 150,
+          "magic_resistance": 25,
+          "tenacity_ratio": 0.3,
+          "movement_speed": 45,
+          "independent_effect_not_listed": true,
+          "former_dissolve_removed_7_1": true
+        },
+        "dimensions": {
+          "all_effect_components": {
+            "status": "reference_addressed",
+            "reason": "Riot 7.1 explicitly removed Dissolve; 7.2c increased base tenacity to 30%, and card shows that stat. Historical removal is established, not proof no other passive exists in current client."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:muramana",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/muramana",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "max_mana_ad_ratio": 0.02,
+          "mana_refund_ratio": 0.15,
+          "champion_attack_max_mana_damage_ratio": 0.015,
+          "champion_ability_melee_max_mana_damage_ratio": 0.035,
+          "champion_ability_ranged_max_mana_damage_ratio": 0.03,
+          "shock_max_triggers_per_attack_or_cast_per_same_champion": 1
+        },
+        "dimensions": {
+          "timing_and_limits": {
+            "status": "reference_addressed",
+            "reason": "Shock can trigger once for each attack or ability cast against the same champion. This establishes the same-target restriction, not global multi-target event ordering."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:nashor-s-tooth",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/nashors-tooth",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "on_hit_magic_base": 15,
+          "on_hit_bonus_ap_ratio": 0.2
+        },
+        "dimensions": {
+          "timing_and_limits": {
+            "status": "source_limited",
+            "reason": "Basic-attack on-hit rule supplies no separate cooldown, cap, or repeated-event dispatch semantics."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:phantom-dancer",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/phantom-dancer",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "champion_on_hit_trigger": true,
+          "attack_speed_per_stack": 0.06,
+          "movement_per_stack": 0.01,
+          "duration_seconds": 6,
+          "stack_cap": 5
+        },
+        "dimensions": {
+          "exceptions_and_variants": {
+            "status": "source_limited",
+            "reason": "Champion attack scope is explicit; stack refresh/decay, target transfer, and blocked hits are not."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:plated-steelcaps",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/plated-steelcaps",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.2c",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2c/",
+            "patch_basis": "Publisher patch section"
+          }
+        ],
+        "facts": {
+          "champion_basic_attack_damage_reduction_ratio": 0.1,
+          "previous_7_2_reduction_ratio": 0.06
+        },
+        "dimensions": {
+          "timing_and_limits": {
+            "status": "source_limited",
+            "reason": "Riot 7.2c raised Block from 6% to 10%; the source supplies no timer or cooldown, nor exact damage payload order."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:rabadon-s-deathcap",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/rabadons-deathcap",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "ap_amplification_ratio": 0.3,
+          "former_level_scaled_modifier_replaced": true
+        },
+        "dimensions": {
+          "activation_and_targets": {
+            "status": "source_limited",
+            "reason": "Fixed AP modifier documented; exact AP sampling/recalculation trigger is not specified."
+          },
+          "timing_and_limits": {
+            "status": "source_limited",
+            "reason": "No independent timer, cap, cooldown or level-dependent ramp in reviewed current card; old level scaling replaced."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:recurve-bow",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/recurve-bow",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "attack_on_hit_physical_damage": 15
+        },
+        "dimensions": {
+          "timing_and_limits": {
+            "status": "source_limited",
+            "reason": "The on-hit clause does not state a separate cooldown/cap or secondary event accounting."
+          },
+          "exceptions_and_variants": {
+            "status": "source_limited",
+            "reason": "Targets are not enumerated; structure, dodge and secondary on-hit exceptions remain unspecified."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:spectre-s-cowl",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/spectres-cowl",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "enemy_champion_damage_trigger": true,
+          "health_regen_ratio": 1.5,
+          "duration_seconds": 10
+        },
+        "dimensions": {
+          "exceptions_and_variants": {
+            "status": "source_limited",
+            "reason": "Enemy champion damage gate is explicit; base versus total regen basis and repeated-hit refresh remain unstated."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:spellslinger-s-shoes",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/spellslingers-shoes",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.2c",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2c/",
+            "patch_basis": "Publisher patch section"
+          }
+        ],
+        "facts": {
+          "manaless_base_health_regen_ratio": 0.5,
+          "minion_true_damage": 18,
+          "previous_7_2_minion_true_damage": 22,
+          "minion_attack_or_active_ability_trigger": true
+        },
+        "dimensions": {
+          "timing_and_limits": {
+            "status": "source_limited",
+            "reason": "Riot 7.2c changed bonus to 18; neither card nor patch specifies per-cast cap or multi-hit cadence."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:stormrazor",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/stormrazor",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "energized_magic_damage": 100,
+          "energized_movement_ratio": 0.35,
+          "movement_seconds": 1.5,
+          "movement_and_attack_charge": true
+        },
+        "dimensions": {
+          "exceptions_and_variants": {
+            "status": "source_limited",
+            "reason": "Charge threshold, unit-class exceptions, and shared Energized interactions are not specified; cross-item dispatch remains deferred."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:the-collector",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/the-collector",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "initial_execute_health_ratio": 0.05,
+          "execute_increment_ratio": 0.001,
+          "execute_increment_permanent": true,
+          "execute_gold": 25
+        },
+        "dimensions": {
+          "timing_and_limits": {
+            "status": "reference_addressed",
+            "reason": "The execution threshold increases permanently after an execute; no cap, sale persistence or simultaneous-event order is inferred."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:verdant-barrier",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/verdant-barrier",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "hostile_ability_shield": true,
+          "cooldown_seconds": 65
+        },
+        "dimensions": {
+          "exceptions_and_variants": {
+            "status": "source_limited",
+            "reason": "Card confirms 65s cooldown but not blocked payload classes or exceptions; earlier 30/50/65 lineage remains separate."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:warden-s-mail",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/wardens-mail",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "struck_by_attack_trigger": true,
+          "attacker_attack_speed_reduction_ratio": 0.15,
+          "duration_seconds": 1.5
+        },
+        "dimensions": {
+          "exceptions_and_variants": {
+            "status": "source_limited",
+            "reason": "The qualifying attack class and refresh behavior are still unclear; preserve narrower basic-attack crosscheck rather than generalizing."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
+      },
+      {
+        "entity_id": "item:wit-s-end",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "retrieved_at": "2026-12-10",
+        "sources": [
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/wits-end",
+            "patch_basis": "Displayed site header reviewed 2026-12-10; not client verification"
+          }
+        ],
+        "facts": {
+          "attack_on_hit_magic_damage": 40
+        },
+        "dimensions": {
+          "timing_and_limits": {
+            "status": "source_limited",
+            "reason": "No separate timer, cap or secondary event dispatch rule is stated."
+          },
+          "exceptions_and_variants": {
+            "status": "source_limited",
+            "reason": "No enumerated target classes or blocked-hit/secondary-on-hit exceptions in this card."
+          }
+        },
+        "current_admission": false,
+        "gameplay_verified": false
       }
     ]
   }
