@@ -1860,18 +1860,18 @@
       }
     },
     "client_tooltip_intake": {
-      "state": "owner_priority_current_documentary_review_in_progress",
+      "state": "all_supplied_drive_images_extracted_pending_field_reconciliation",
       "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
       "baseline": "966f6f1fcfb49b6749b5b30f819bbc08a6a58bc7",
       "counts": {
         "files": 165,
-        "visually_reviewed": 125,
-        "pending": 40,
+        "visually_reviewed": 165,
+        "pending": 0,
         "gameplay_tests": 0,
         "canonical_admissions": 0,
         "direct_owner_attachments": 1
       },
-      "next": "Continue remaining 40 Map Elements images from 22-01-11-328 in capture order.",
+      "next": "Reconcile preferred current documentary fields with existing strict item/rune/spell/system knowledge and conflict dispositions using field-level identity and compatible scope; no automatic runtime.",
       "prior_ci": [
         {
           "id": 48583515617,
@@ -1896,7 +1896,7 @@
       "item_folder_review": "22/22 selected tooltip images reviewed; not complete item catalog",
       "spell_folder_review": "13/13 screenshots; 8 standard spell candidates and Arena Teleport exclusion",
       "rune_folder_review": "22/22 images; 52 distinct visible rune labels",
-      "map_folder_review": "68/108: jungle camps, buff evolutions, Herald, Baron, vision, portals, plants, Infernal Dragon first scrolls"
+      "map_folder_review": "108/108 images; all supplied folders extracted"
     }
   }
 }
