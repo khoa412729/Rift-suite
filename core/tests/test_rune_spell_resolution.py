@@ -70,3 +70,41 @@ class RuneSpellResolutionTests(unittest.TestCase):
         self.assertNotIn("relocation_damage", self.pairs["rune:sudden-impact","spell:ghost"]["rules"])
         self.assertNotIn("wounds", self.pairs["rune:guardian","spell:ignite"]["rules"])
         self.assertNotIn("smite_health_burn", self.pairs["rune:overgrowth","spell:ignite"]["rules"])
+
+    def test_depth_and_residual_dispositions(self):
+        r = self.r
+        self.assertEqual(r["depth_review"]["initial_residual_pairs_reviewed"], 209)
+        self.assertEqual(r["stats"]["static_dispositions"], len(self.pairs))
+        z = r["depth_review"]
+        self.assertEqual(r["stats"]["candidate_pairs"], z["initial_stats"]["candidate_pairs"] + z["new_candidate_pairs"] - z["removed_candidate_pairs"])
+        for (a,b),p in self.pairs.items():
+            self.assertTrue(p["static_disposition"])
+            self.assertEqual(set(p["rules"]), {x["id"] for x in p.get("rule_dispositions",[])})
+            for x in p.get("rule_dispositions",[]):
+                self.assertEqual(x["rune_reference_ids"], r["component_reference_index"][a]["publisher_claim_ids"])
+                self.assertEqual(x["spell_reference_ids"], r["component_reference_index"][b]["publisher_claim_ids"])
+                self.assertIsNone(x["actual_result"])
+        self.assertNotIn("damage_modifier", self.pairs["rune:axiom-arcanist","spell:ignite"]["rules"])
+        self.assertIn("axiom_spell_scope", self.pairs["rune:axiom-arcanist","spell:ignite"]["rules"])
+        self.assertEqual(set(r["nimbus_review"]["per_spell"]), set(r["catalog"]["spells"]))
+        self.assertTrue(all(x["per_spell_ratio"] is None and x["current_result"] is None for x in r["nimbus_review"]["per_spell"].values()))
+
+    def test_conditional_formula_provenance(self):
+        refs = {x["id"]: x for x in load("knowledge/research.json")["records"]}
+        params = {x["id"]: x for x in self.d["spell_pair_resolution"]["parameter_references"]}
+        fs = {x["id"]: x for x in self.r["conditional_formulas"]}
+        self.assertEqual(len(fs), self.r["stats"]["conditional_formulas"])
+        for f in fs.values():
+            self.assertFalse(f["current_admission"])
+            self.assertTrue(set(f["rule_ids"]) <= set(self.rules))
+            for x in f["claims"]:
+                c = refs[x["id"]]
+                self.assertEqual((x["value"],x["patch"],x["field"]),(c["value"],c["patch"],c["field"]))
+            for x in f["spell_parameters"]:
+                p = params[x["id"]]
+                self.assertEqual((x["value"],x["patch"]),(p["value"],p["source_patch"]))
+        for id_ in ("smite_bonus_ad","smite_ap","smite_armor","smite_mr","smite_hp"):
+            f = fs[id_]
+            self.assertAlmostEqual(f["illustrative_inputs"]["delta"] * f["claims"][0]["value"], f["illustrative_result"])
+        self.assertAlmostEqual(fs["revitalize_low_add"]["illustrative_result"],200*(1+.05+.1))
+        self.assertAlmostEqual(fs["revitalize_low_mult"]["illustrative_result"],200*1.05*1.1)

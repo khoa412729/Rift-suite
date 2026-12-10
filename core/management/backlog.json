@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3 rune × spell static matrix",
+    "active_batch": "C3 rune × spell depth and residual review",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "initial_static_matrix_candidate_native_ci_pending",
+    "status": "depth_and_residual_review_candidate_native_ci_pending",
     "evidence": "knowledge/rune_spell_resolution.json",
-    "next": "Targeted source/parameter and context review, including Nimbus per-spell boundaries, proc eligibility, quantitative conditional scenarios and residuals; no new empirical protocols.",
+    "next": "Final targeted scope/context and parameter consistency review, then close static rune × spell; empirical deferred.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1339,14 +1339,16 @@
         "runes": 52,
         "spells": 9,
         "pairs": 468,
-        "candidate_pairs": 259,
-        "no_dependency_identified": 209,
-        "rule_families": 41,
-        "rule_pair_links": 416,
+        "candidate_pairs": 292,
+        "no_dependency_identified": 176,
+        "rule_families": 54,
+        "rule_pair_links": 465,
         "publisher_general_trigger_pairs": 12,
-        "current_admitted": 0
+        "current_admitted": 0,
+        "conditional_formulas": 15,
+        "static_dispositions": 468
       },
-      "status": "initial_static_matrix_candidate_native_ci_pending",
+      "status": "depth_and_residual_review_candidate_native_ci_pending",
       "prior_ci": [
         {
           "name": "Suite strategy QA",
@@ -1373,8 +1375,41 @@
           "conclusion": "success"
         }
       ],
-      "rollback": "revert candidate only",
-      "current_admission": false
+      "rollback": "revert depth candidate only",
+      "current_admission": false,
+      "depth_review": {
+        "baseline": "131fd235d6e08febde149a2db710c189dde69e73",
+        "prior_ci": [
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48479873995,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite core QA",
+            "id": 48479873986,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48479874004,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48479874168,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "initial_residual_pairs_reviewed": 209,
+        "new_candidate_pairs": 33,
+        "removed_candidate_pairs": 0,
+        "conditional_formulas": 15
+      }
     }
   }
 }
