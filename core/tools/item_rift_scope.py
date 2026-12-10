@@ -1351,7 +1351,7 @@ def single_item_depth_catalog(review, candidate_ids):
     for row in data.get("publisher_fields", []):
         entity, patch = row["entity_id"], row["source_patch"]
         if (entity not in candidate_ids or (entity, patch) in fields
-                or patch not in ("4.4","4.4a","5.2","6.3","7.0","7.0d","7.1e","7.1g","7.2","7.2a","7.2c","7.2e","7.3","7.3a","7.3b","7.3d","7.3f","7.3g","7.3h")
+                or patch not in ("2.4","3.1","4.4","4.4a","5.0","5.0a","5.2","6.0","6.3","7.0","7.0d","7.1e","7.1g","7.2","7.2a","7.2c","7.2e","7.3","7.3a","7.3b","7.3d","7.3f","7.3g","7.3h")
                 or row["source_locator"] != _single_item_publisher_url(patch)
                 or row["source_id"] != "riot_global"
                 or row["map"] != "summoners_rift" or row["mode"] != "standard_balance"
@@ -1450,19 +1450,27 @@ def single_item_field_review(projection):
             return inherited.get(field,{}).get("state")=="inherited_reference"
         acquisition=row.get("residual_recipe_reference") or {}
         price=bool("price" in acquisition or row["price_claims"] or has("gold") or any("price" in v["parameters"] for v in row["publisher_depth"]))
-        stat_keys={"ad","ap","hp","health","armor","mr","ability_haste","attack_speed_ratio","crit_ratio","mana","movement_speed","adaptive_ad","adaptive_ap","omnivamp_ratio"}
+        stat_keys={"ad","ap","hp","health","armor","mr","ability_haste","attack_speed_ratio","crit_ratio","mana","movement_speed","movement_speed_ratio","adaptive_ad","adaptive_ap","omnivamp_ratio","lifesteal_ratio","physical_vamp_ratio","flat_armor_penetration","flat_magic_pen","armor_penetration_ratio","magic_pen_ratio","heal_shield_ratio","tenacity_ratio","mana_regen_ratio","base_mana_regen_ratio","health_regen_ratio"}
         stats=bool(acquisition.get("stats") or row["stat_claims"] or has("stats") or row["historical_static_modifiers"] or any(stat_keys.intersection(v["parameters"]) for v in row["publisher_depth"]))
         recipe=bool(acquisition or row["historical_recipe"] or row.get("community_recipe") or has("recipe") or any(v["parameters"].get("no_recipe") is True for v in row["publisher_depth"]))
-        effect=bool(row["effect_claims"] or row["rule_claim_ids"] or row["community_reference"] or has("effect") or any(set(v["parameters"])-stat_keys-{"price","no_recipe"}-{k for k in v["parameters"] if k.endswith("_removed")} for v in row["publisher_depth"]))
+        effect=bool(row["effect_claims"] or row["rule_claim_ids"] or row["community_reference"] or row.get("residual_community_reference") or has("effect") or any(set(v["parameters"])-stat_keys-{"price","no_recipe"}-{k for k in v["parameters"] if k.endswith("_removed")} for v in row["publisher_depth"]))
         conflict=bool(row["depth_conflicts"] or any(v["status"]=="conflict" for v in row["effect_claims"]+row["price_claims"]+row["stat_claims"]))
+        residual=row.get("residual_depth_review") or {}
+        parameters={k for v in row["publisher_depth"] for k in v["parameters"]}
+        parameters.update((row.get("community_reference") or {}).get("parameters", {}))
+        parameters.update((row.get("residual_community_reference") or {}).get("parameters", {}))
+        effect_fields={v["field"] for v in row["effect_claims"]}
+        timing=any(any(t in k for t in ("cooldown","duration","window","interval","period","stack","threshold","cap","delay","charge")) for k in parameters|effect_fields)
+        exceptions=any(any(t in k for t in ("melee","ranged","monster","minion","structure","excluded","immunity","exclusivity")) for k in parameters|effect_fields)
+        rule=bool(row["rule_claim_ids"] or (residual.get("field_claim_ids") or {}).get("effect.rule"))
         fields={"identity_and_availability":"candidate_not_current_shop_verified",
                 "price":"reference_only" if price else "missing_reference",
                 "complete_stat_set":"partial_or_inherited_reference" if stats else "missing_reference",
                 "recipe_or_upgrade":acquisition.get("kind","reference_only") if recipe else "missing_or_not_applicable_unresolved",
                 "all_effect_components":"partial_or_inherited_reference" if effect else "missing_or_not_applicable_unresolved",
-                "activation_and_targets":"review_required",
-                "timing_and_limits":"review_required",
-                "exceptions_and_variants":"review_required",
+                "activation_and_targets":"partial_rule_reference" if rule else "review_required",
+                "timing_and_limits":"partial_parameter_reference" if timing else "review_required",
+                "exceptions_and_variants":"partial_parameter_reference" if exceptions else "review_required",
                 "patch_continuity":"conflict_or_discontinuity" if conflict else "not_established"}
         rows.append({"entity_id":row["entity_id"],"fields":fields,"complete":False,
                      "source_conflict":conflict})

@@ -285,3 +285,24 @@ class SingleItemReview(unittest.TestCase):
                 residual["rows"][0]["current_admission"]=True
             with self.assertRaises(ValueError):
                 single_item_profiles(self.records,self.demand,bad)
+
+    def test_source_lineage_resolutions_and_field_depth(self):
+        from tools.item_rift_scope import single_item_field_review
+        def values(entity, patch):
+            return next(x["parameters"] for x in self.by["item:"+entity]["publisher_depth"] if x["source_patch"]==patch)
+        for entity in ("relic-shield","spectral-sickle"):
+            self.assertEqual(values(entity,"5.0")["quest_gold"],750)
+            self.assertTrue(values(entity,"7.0")["full_orbs_minion_death_trigger"])
+            conflict=next(x for x in self.by["item:"+entity]["depth_conflicts"] if x["field"]=="quest_gold")
+            self.assertEqual(conflict["resolution"]["source_patch"],"5.0")
+            self.assertFalse(conflict["resolution"]["current_admission"])
+        self.assertEqual(values("heartsteel","5.0a")["charge_seconds"],2.5)
+        self.assertEqual(values("serpent-s-fang","4.4")["shield_reduction_bonus_ad_coefficient"],.001)
+        self.assertEqual(values("blackfire-torch","7.2")["mana"],500)
+        self.assertTrue(values("death-s-dance","6.3")["typed_ad_ap_shield_absorption_bug_fixed"])
+        self.assertTrue(values("redemption","7.0")["requires_ally_in_range"])
+        self.assertTrue(values("redemption","7.2")["usable_while_dead"])
+        by={r["entity_id"]:r["fields"] for r in single_item_field_review(self.result)["rows"]}
+        self.assertEqual(by["item:heartsteel"]["timing_and_limits"],"partial_parameter_reference")
+        self.assertEqual(by["item:divine-sunderer"]["exceptions_and_variants"],"partial_parameter_reference")
+        self.assertEqual(by["item:blade-of-the-ruined-king"]["patch_continuity"],"conflict_or_discontinuity")

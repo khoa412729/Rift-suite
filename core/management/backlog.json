@@ -867,7 +867,7 @@
     "planning_only": false,
     "status": "final_static_review_closed_candidate_native_ci_pending_empirical_deferred",
     "evidence": "knowledge/rune_spell_resolution.json",
-    "next": "Continue unresolved individual-item effect components, complete stat sets and precise exceptions across all 177 candidates. Use existing scoped ledger links rather than duplicate data; 45 residual reviews recorded, not closure.",
+    "next": "Continue genuinely missing single-item reference fields, especially complete patch-scoped stat sets, trigger/target details and unresolved source conflicts; no client prerequisite. Use field-depth distinctions and source lineage rather than count targets.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1457,7 +1457,7 @@
     "item_single_review": {
       "baseline": "85a4c6065c4bc3bae2708a345ed6e1538d828cd7",
       "receipt": "knowledge/item_single_review.json",
-      "status": "single_item_residual_depth_partial_ci_pending",
+      "status": "single_item_source_lineage_partial_ci_pending",
       "catalog_candidates": 177,
       "strict_identities": 175,
       "quantitative_reference_identities": 136,
@@ -1552,7 +1552,7 @@
       ],
       "recipe_dispositions": 177,
       "residual_recipe_dispositions": 20,
-      "publisher_depth_rows": 178,
+      "publisher_depth_rows": 193,
       "empirical_confirmation_required_for_static_work": false,
       "parameter_followup_rows": 50,
       "parameter_followup_identities": 36,
@@ -1585,6 +1585,37 @@
           48505773564,
           48505773723
         ]
+      },
+      "source_lineage_pass": {
+        "baseline": "d353a4ec1840d9ab419a62659fbeb4fa670bee0b",
+        "new_publisher_rows": 15,
+        "enriched_publisher_rows": 6,
+        "resolved_historical_conflicts": 2,
+        "new_publisher_conflicts": 1,
+        "all_source_fields_closed": false,
+        "prior_ci_at_entry": [
+          {
+            "name": "core",
+            "id": 48510207296,
+            "conclusion": "success"
+          },
+          {
+            "name": "laboratory",
+            "id": 48510207290,
+            "conclusion": "success"
+          },
+          {
+            "name": "yi-lab",
+            "id": 48510207143,
+            "conclusion": "success"
+          },
+          {
+            "name": "strategy",
+            "id": 48510207156,
+            "conclusion": null
+          }
+        ],
+        "ci": "pending"
       }
     }
   }

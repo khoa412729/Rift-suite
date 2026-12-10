@@ -2441,9 +2441,12 @@
           "amp_cap": 0.08,
           "omnivamp_melee": 0.1,
           "omnivamp_ranged": 0.06,
-          "ap_bonus_health_ratio": 0.02
+          "ap_bonus_health_ratio": 0.02,
+          "price": 3100,
+          "ap": 70,
+          "health": 350
         },
-        "limitation": "Eligible combat duration supplied, no snapshot or ramp reset assumption.",
+        "limitation": "Enemy champion combat; omnivamp only at maximum ramp, melee/ranged separate; elapsed eligible time caller supplied. AP from bonus HP. Base-stat changes only, not a complete stat set.",
         "current_admission": false
       },
       {
@@ -2459,9 +2462,13 @@
           "monster_damage_per_second": 40,
           "ap_ratio": 0.02,
           "duration_seconds": 3,
-          "ap_per_eligible_target_ratio": 0.04
+          "ap_per_eligible_target_ratio": 0.04,
+          "price": 2800,
+          "ap": 80,
+          "mana": 500,
+          "ability_haste": 20
         },
-        "limitation": "Champion, epic and large monster for AP bonus. No tick/refresh scheduler.",
+        "limitation": "Full published base-stat list at introduction. Damaging abilities apply per-second magic burn for 3s; separate monster damage branch; AP bonus from enemy champions, epic monsters and large monsters only. No tick/refresh scheduling inferred.",
         "current_admission": false
       },
       {
@@ -2933,9 +2940,13 @@
           "gold_per_orb": 65,
           "heal_low": 20,
           "heal_high": 80,
-          "minion_execute_threshold": 0.65
+          "minion_execute_threshold": 0.65,
+          "ally_proximity_required": true,
+          "full_orbs_minion_death_trigger": true,
+          "nearest_ally_receives_minion_gold": true,
+          "nearest_ally_gains_tribute_stacks": true
         },
-        "limitation": "Nearby ally required; champion/structure damage, low-health minion attack, or nearby minion death at full charges are separate trigger branches.",
+        "limitation": "While near ally: damage champion/structure by ability or attack, attack a minion under 65% HP, or nearby minion death at full orbs. Consumes one orb. Nearest ally gets execute gold and Tribute stacks; no exact simultaneous-event order assumed.",
         "current_admission": false
       },
       {
@@ -2952,9 +2963,13 @@
           "gold_per_orb": 65,
           "heal_low": 20,
           "heal_high": 80,
-          "minion_execute_threshold": 0.65
+          "minion_execute_threshold": 0.65,
+          "ally_proximity_required": true,
+          "full_orbs_minion_death_trigger": true,
+          "nearest_ally_receives_minion_gold": true,
+          "nearest_ally_gains_tribute_stacks": true
         },
-        "limitation": "Nearby ally required; champion/structure damage, low-health minion attack, or nearby minion death at full charges are separate trigger branches.",
+        "limitation": "While near ally: damage champion/structure by ability or attack, attack a minion under 65% HP, or nearby minion death at full orbs. Consumes one orb. Nearest ally gets execute gold and Tribute stacks; no exact simultaneous-event order assumed.",
         "current_admission": false
       },
       {
@@ -3881,7 +3896,7 @@
           "annul_count": 1,
           "cooldown_seconds": 30
         },
-        "limitation": "Next enemy ability blocked; not every damage instance.",
+        "limitation": "Spell shield blocks next hostile ability, 30s cooldown; no inference of damage payload, cooldown restart or stacking.",
         "current_admission": false
       },
       {
@@ -3899,7 +3914,7 @@
           "annul_count": 1,
           "cooldown_seconds": 30
         },
-        "limitation": "Historical publisher cooldown; compare later community data.",
+        "limitation": "Spell shield blocks next hostile ability, 30s as originally announced; 7.2e later explicitly changes 50 to 65.",
         "current_admission": false
       },
       {
@@ -5328,6 +5343,268 @@
         },
         "limitation": "Threshold adjustment. Publisher does not explicitly state bonus vs max health here; community effect text separately supplies bonus-health interpretation.",
         "current_admission": false
+      },
+      {
+        "entity_id": "item:relic-shield",
+        "source_patch": "5.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0/",
+        "section": "Standard item section / relic-shield",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "quest_gold": 750,
+          "previous_quest_gold": 500
+        },
+        "limitation": "Historical transformation to Bulwark; threshold not a purchase cost.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:spectral-sickle",
+        "source_patch": "5.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0/",
+        "section": "Standard item section / spectral-sickle",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "quest_gold": 750,
+          "previous_quest_gold": 500
+        },
+        "limitation": "Historical transformation to Black Mist Scythe; threshold not a purchase cost.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:heartsteel",
+        "source_patch": "5.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0/",
+        "section": "Standard item section / heartsteel",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "health_regen_ratio": 1.5,
+          "ability_haste": 20,
+          "charge_range_units": 700,
+          "charge_seconds": 3,
+          "damage_base": 120,
+          "own_max_health_damage_ratio": 0.05,
+          "health_gain_damage_dealt_ratio": 0.15,
+          "cooldown_per_target_seconds": 20
+        },
+        "limitation": "Historical hotfix; distance and charge per enemy champion; actual damage dealt for permanent HP. Price and health already in ledger.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:heartsteel",
+        "source_patch": "5.0a",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0a/",
+        "section": "Standard item section / heartsteel",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "charge_seconds": 2.5
+        },
+        "limitation": "Charge time changed from 3s; separate from per-target cooldown.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:divine-sunderer",
+        "source_patch": "3.1",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/",
+        "section": "Standard item section / divine-sunderer",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3300,
+          "ad": 20,
+          "health": 400,
+          "ability_haste": 20,
+          "window_seconds": 10,
+          "damage_melee_target_max_health_ratio": 0.1,
+          "damage_ranged_target_max_health_ratio": 0.07,
+          "damage_min_base_ad_ratio": 1.25,
+          "monster_cap_base_ad_ratio": 2.25,
+          "heal_melee_target_max_health_ratio": 0.07,
+          "heal_ranged_target_max_health_ratio": 0.03,
+          "heal_melee_min_base_ad_ratio": 0.9,
+          "heal_ranged_min_base_ad_ratio": 0.5,
+          "cooldown_seconds": 1.5
+        },
+        "limitation": "Historical Spellblade after ability; next basic attack, heal only against champion, cooldown starts when empowered attack is used. Do not combine with later heal revision.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:bramble-vest",
+        "source_patch": "2.4",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4/",
+        "section": "Standard item section / bramble-vest",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "wounds_ratio": 0.4,
+          "wounds_seconds": 3
+        },
+        "limitation": "Historical basic-attack receipt, retaliation against attacker; reflected magic damage separate in existing ledger.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:serpent-s-fang",
+        "source_patch": "4.4",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+        "section": "Standard item section / serpent-s-fang",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "shield_reduction_melee_base": 0.4,
+          "shield_reduction_ranged_base": 0.25,
+          "shield_reduction_bonus_ad_coefficient": 0.001,
+          "shield_reduction_melee_cap": 0.6,
+          "shield_reduction_ranged_cap": 0.45,
+          "duration_seconds": 3
+        },
+        "limitation": "Damage enemy champion. First application also reduces existing shields; subsequent applies to new shields. Percent-points coefficient converted to fractional ratio per point of bonus AD.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:eclipse",
+        "source_patch": "6.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+        "section": "Standard item section / eclipse",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "shield_melee_base": 140,
+          "shield_melee_bonus_ad_ratio": 0.35,
+          "shield_ranged_base": 70,
+          "shield_ranged_bonus_ad_ratio": 0.18
+        },
+        "limitation": "Historical shield delta. 7.2e changes only melee term; preserve ranged history separately.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:sundered-sky",
+        "source_patch": "6.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+        "section": "Standard item section / sundered-sky",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "heal_base_ad_ratio": 1.25,
+          "heal_missing_health_ratio": 0.05
+        },
+        "limitation": "Historical healing delta; later 7.1e changes missing-health term only.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:duskblade-of-draktharr",
+        "source_patch": "7.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "section": "Standard item section / duskblade-of-draktharr",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "ad": 55,
+          "nightfall_removed": true
+        },
+        "limitation": "Kill invisibility removed when standard item returns; do not conflate with Yordle variant.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:redemption",
+        "source_patch": "7.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "section": "Standard item section / redemption",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "ability_haste": 20,
+          "period_seconds": 8,
+          "heal_base": 40,
+          "heal_bonus_health_ratio": 0.07,
+          "range_units": 350,
+          "requires_ally_in_range": true
+        },
+        "limitation": "Historical periodic Salvation only; standard 7.2 reworks to active, alternate modes retain old form.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:harmonic-echo",
+        "source_patch": "7.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "section": "Standard item section / harmonic-echo",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "ap": 50,
+          "heal_min": 120,
+          "heal_max": 180,
+          "heal_ap_ratio": 0.15,
+          "dancing_notes_removed": true
+        },
+        "limitation": "Historical ally heal or shield trigger; removed bounce, later 7.3 redesign separate.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:titanic-hydra",
+        "source_patch": "5.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0/",
+        "section": "Standard item section / titanic-hydra",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3000,
+          "health": 550,
+          "colossus_ad_base": 15,
+          "colossus_bonus_health_ad_ratio": 0.025,
+          "cooldown_seconds": 1.75,
+          "primary_damage_base": 25,
+          "primary_damage_bonus_health_ratio": 0.03,
+          "shockwave_damage_base": 80,
+          "shockwave_damage_bonus_health_ratio": 0.1,
+          "ranged_damage_multiplier": 0.75,
+          "primary_applies_to_turrets": true
+        },
+        "limitation": "Historical hotfix, primary attack and secondary shockwave behind target. Colossus later removed; no current assertion.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:titanic-hydra",
+        "source_patch": "5.0a",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0a/",
+        "section": "Standard item section / titanic-hydra",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "shockwave_range_units": 550
+        },
+        "limitation": "Historical shockwave range increased from 500.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:death-s-dance",
+        "source_patch": "6.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3/",
+        "section": "Bug Fixes / death-s-dance",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "typed_ad_ap_shield_absorption_bug_fixed": true
+        },
+        "limitation": "Publisher bug fix for delayed bleed absorption by AD/AP shields; not proof of all shield interactions or current behavior.",
+        "current_admission": false
       }
     ],
     "source_conflicts": [
@@ -5349,7 +5626,7 @@
             "https://wrpocket.app/en/items/fated-ashes"
           ]
         },
-        "disposition": "unresolved_literal_total_vs_tick_or_later_change; no conversion by assumption",
+        "disposition": "7.2 publisher states total 15 over 3s, extra 45 against monsters. A 5/15 community number could be a per-tick convention, but tick interval and exact source interpretation remain unresolved. No automatic conversion.",
         "target_patch_note": "7.3h changes only price and AP."
       },
       {
@@ -5382,7 +5659,14 @@
           "value": 750,
           "source_locator": "https://wrpocket.app/en/items/spectral-sickle"
         },
-        "disposition": "historical vs undated source; retain both; no assumption about change date"
+        "disposition": "Resolved historical change: 5.0 explicitly raises threshold from 500 to 750; undated community value matches 5.0, no target patch continuity claim.",
+        "resolution": {
+          "source_patch": "5.0",
+          "previous": 500,
+          "value": 750,
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0/",
+          "current_admission": false
+        }
       },
       {
         "entity_id": "item:relic-shield",
@@ -5397,7 +5681,14 @@
           "value": 750,
           "source_locator": "https://wrpocket.app/en/items/relic-shield"
         },
-        "disposition": "historical vs undated source; retain both"
+        "disposition": "Resolved historical change: 5.0 explicitly raises threshold from 500 to 750; undated community value matches 5.0, no target patch continuity claim.",
+        "resolution": {
+          "source_patch": "5.0",
+          "previous": 500,
+          "value": 750,
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0/",
+          "current_admission": false
+        }
       },
       {
         "entity_id": "item:diadem-of-songs",
@@ -5423,7 +5714,9 @@
           "source_patch": "7.2e",
           "value": 65,
           "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-72e/",
-          "disposition": "documented_7_2e_matches_undated_community; missing_intermediate_30_to_50_delta; no_current_admission"
+          "disposition": "documented_7_2e_matches_undated_community; missing_intermediate_30_to_50_delta; no_current_admission",
+          "pre_change_value": 50,
+          "pre_change_patch": null
         }
       },
       {
@@ -5447,6 +5740,22 @@
           "period_seconds": 35
         },
         "disposition": "Do not derive cap from inconsistent publisher totals; use community scoped cadence and cap only. Preserve disagreement and avoid current admission."
+      },
+      {
+        "entity_id": "item:blade-of-the-ruined-king",
+        "field": "effect.target_current_health_ratio_melee",
+        "publisher": {
+          "patch": "7.3",
+          "value": 0.085,
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        },
+        "later_publisher": {
+          "patch": "7.3h",
+          "previous": 0.08,
+          "value": 0.09,
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+        },
+        "disposition": "7.3h exact announced new melee ratio is 9%; prior value in 7.3h differs from 7.3 introduction. Intermediate change or editorial inconsistency not inferred. Retain both, current admission false."
       }
     ],
     "catalog_boundary": {
@@ -12876,6 +13185,111 @@
       ],
       "current_admission": false,
       "policy": "Scoped publisher references are exact ledger pointers; no duplicate ledger values. Community effect headings are isolated and never runtime admitted. Static candidate status is not proof of absence. Do not claim current or internal closure."
+    },
+    "source_lineage_pass": {
+      "baseline": "d353a4ec1840d9ab419a62659fbeb4fa670bee0b",
+      "reviewed_at": "2026-12-10",
+      "added_rows": [
+        {
+          "entity_id": "item:relic-shield",
+          "source_patch": "5.0"
+        },
+        {
+          "entity_id": "item:spectral-sickle",
+          "source_patch": "5.0"
+        },
+        {
+          "entity_id": "item:heartsteel",
+          "source_patch": "5.0"
+        },
+        {
+          "entity_id": "item:heartsteel",
+          "source_patch": "5.0a"
+        },
+        {
+          "entity_id": "item:divine-sunderer",
+          "source_patch": "3.1"
+        },
+        {
+          "entity_id": "item:bramble-vest",
+          "source_patch": "2.4"
+        },
+        {
+          "entity_id": "item:serpent-s-fang",
+          "source_patch": "4.4"
+        },
+        {
+          "entity_id": "item:eclipse",
+          "source_patch": "6.0"
+        },
+        {
+          "entity_id": "item:sundered-sky",
+          "source_patch": "6.0"
+        },
+        {
+          "entity_id": "item:duskblade-of-draktharr",
+          "source_patch": "7.0"
+        },
+        {
+          "entity_id": "item:redemption",
+          "source_patch": "7.0"
+        },
+        {
+          "entity_id": "item:harmonic-echo",
+          "source_patch": "7.0"
+        },
+        {
+          "entity_id": "item:titanic-hydra",
+          "source_patch": "5.0"
+        },
+        {
+          "entity_id": "item:titanic-hydra",
+          "source_patch": "5.0a"
+        },
+        {
+          "entity_id": "item:death-s-dance",
+          "source_patch": "6.3"
+        }
+      ],
+      "enriched_rows": [
+        {
+          "entity_id": "item:blackfire-torch",
+          "source_patch": "7.2"
+        },
+        {
+          "entity_id": "item:riftmaker",
+          "source_patch": "7.2"
+        },
+        {
+          "entity_id": "item:relic-shield",
+          "source_patch": "7.0"
+        },
+        {
+          "entity_id": "item:spectral-sickle",
+          "source_patch": "7.0"
+        },
+        {
+          "entity_id": "item:banshee-s-veil",
+          "source_patch": "7.2"
+        },
+        {
+          "entity_id": "item:verdant-barrier",
+          "source_patch": "7.2"
+        }
+      ],
+      "resolved_historical_conflicts": [
+        "item:relic-shield",
+        "item:spectral-sickle"
+      ],
+      "new_conflict": "item:blade-of-the-ruined-king",
+      "complete_base_stat_list_candidates_7_2": [
+        "item:blackfire-torch",
+        "item:bloodletter-s-curse",
+        "item:banshee-s-veil",
+        "item:verdant-barrier"
+      ],
+      "notes": "Historical source list completeness only when full list is explicitly published; no current profile continuity, or passive absence inference. Source-specific historical semantics not merged into later revisions.",
+      "current_admission": false
     }
   }
 }
