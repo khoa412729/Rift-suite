@@ -12433,6 +12433,374 @@
           "https://wrstats.app/en/items/mikaels-blessing"
         ],
         "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:fimbulwinter|question|publisher_detail_fimbulwinter",
+        "status": "source_limited",
+        "reason": "Movement impairment of an enemy champion grants a shield for 3 seconds; 8-second cooldown, 80% increase if more than one enemy champion is nearby, ranged shield effectiveness halved. Exact proximity radius and repeated impairment consumption not stated.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "https://wrstats.app/en/items/fimbulwinter"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_card_review": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/fimbulwinter",
+          "source_patch": "unknown",
+          "patch_basis": "Item excerpt reviewed 2026-12-11; displayed site version not captured for this exact response.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "facts": "Movement impairment of an enemy champion grants a shield for 3 seconds; 8-second cooldown, 80% increase if more than one enemy champion is nearby, ranged shield effectiveness halved.",
+          "remaining": "Exact proximity radius and repeated impairment consumption not stated.",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:muramana|question|publisher_detail_muramana",
+        "status": "source_limited",
+        "reason": "Shock has a separate damage coefficient for basic attacks and ability damage against champions; each attack or cast is limited to one Shock per same champion. Per-champion restriction is explicit; distinct-target dispatch and hybrid attack/cast sharing are not stated.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "https://wrstats.app/en/items/muramana"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_card_review": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/muramana",
+          "source_patch": "unknown",
+          "patch_basis": "Item excerpt reviewed 2026-12-11; displayed site version not captured for this exact response.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "facts": "Shock has a separate damage coefficient for basic attacks and ability damage against champions; each attack or cast is limited to one Shock per same champion.",
+          "remaining": "Per-champion restriction is explicit; distinct-target dispatch and hybrid attack/cast sharing are not stated.",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:diadem-of-songs|question|publisher_detail_diadem_of_songs",
+        "status": "source_limited",
+        "reason": "Combat with champions by owner or ally healed/shielded within previous 3 seconds enables a once-per-second heal to the lowest-health ally within 800 units, equal to 0.8% maximum mana. Absolute versus percentage health metric, ties, and window renewal order remain unspecified.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "https://wrstats.app/en/items/diadem-of-songs"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_card_review": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/diadem-of-songs",
+          "source_patch": "unknown",
+          "patch_basis": "Item excerpt reviewed 2026-12-11; displayed site version not captured for this exact response.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "facts": "Combat with champions by owner or ally healed/shielded within previous 3 seconds enables a once-per-second heal to the lowest-health ally within 800 units, equal to 0.8% maximum mana.",
+          "remaining": "Absolute versus percentage health metric, ties, and window renewal order remain unspecified.",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:harmonic-echo|question|publisher_detail_harmonic_echo",
+        "status": "source_limited",
+        "reason": "Secondary heal or shield targets a nearby ally within 800 units using the card's nearest/lowest-health-percentage wording; 30% heal or 35% shield; if no allied champion is in range, the original target receives the extra effect. No tie-break, priority between distance and health percentage, or simultaneous recipient ordering.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "https://wrstats.app/en/items/harmonic-echo"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_card_review": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/harmonic-echo",
+          "source_patch": "unknown",
+          "patch_basis": "Item excerpt reviewed 2026-12-11; displayed site version not captured for this exact response.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "facts": "Secondary heal or shield targets a nearby ally within 800 units using the card's nearest/lowest-health-percentage wording; 30% heal or 35% shield; if no allied champion is in range, the original target receives the extra effect.",
+          "remaining": "No tie-break, priority between distance and health percentage, or simultaneous recipient ordering.",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:seraph-s-embrace|question|publisher_detail_seraph_s_embrace",
+        "status": "source_limited",
+        "reason": "Damage taking owner below 35% HP triggers a shield equal to 16% maximum mana, lasting 2 seconds; listed cooldown 70 seconds. Snapshot and damage application ordering are unstated; below-threshold wording is not proof of engine equality behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "https://wrstats.app/en/items/seraphs-embrace"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_card_review": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/seraphs-embrace",
+          "source_patch": "7.3g",
+          "patch_basis": "Observed site header on retrieved page or excerpt, not client verification.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "facts": "Damage taking owner below 35% HP triggers a shield equal to 16% maximum mana, lasting 2 seconds; listed cooldown 70 seconds.",
+          "remaining": "Snapshot and damage application ordering are unstated; below-threshold wording is not proof of engine equality behavior.",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:archangel-s-staff|question|publisher_detail_archangel_s_staff",
+        "status": "reference_addressed",
+        "reason": "Mana expenditure grants 14 maximum mana, limited to three triggers per 10 seconds, up to 700 bonus mana, then automatic Seraph upgrade. Card lists a 25% mana refund. Scoped documentary answer only; no event-order or exact-current admission.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "https://wrstats.app/en/items/archangels-staff"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_card_review": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/archangels-staff",
+          "source_patch": "7.3g",
+          "patch_basis": "Observed site header on retrieved page or excerpt, not client verification.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "facts": "Mana expenditure grants 14 maximum mana, limited to three triggers per 10 seconds, up to 700 bonus mana, then automatic Seraph upgrade. Card lists a 25% mana refund.",
+          "remaining": "",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:terminus|question|publisher_detail_terminus",
+        "status": "source_limited",
+        "reason": "Light/Dark on-hits alternate; each effect lasts 5 seconds and stacks up to three times. Light grants resistances; Dark grants penetration. Initial alternation phase, refresh/expiry behavior, and reset rules not stated.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "https://wrstats.app/en/items/terminus"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_card_review": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/terminus",
+          "source_patch": "unknown",
+          "patch_basis": "Item excerpt reviewed 2026-12-11; displayed site version not captured for this exact response.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "facts": "Light/Dark on-hits alternate; each effect lasts 5 seconds and stacks up to three times. Light grants resistances; Dark grants penetration.",
+          "remaining": "Initial alternation phase, refresh/expiry behavior, and reset rules not stated.",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:lost-chapter|question|publisher_detail_lost_chapter",
+        "status": "source_limited",
+        "reason": "A level increase restores 20% maximum mana in total over three seconds. Individual tick size, tick count, and first tick timing are not specified.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "https://wrstats.app/en/items/lost-chapter"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_card_review": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/lost-chapter",
+          "source_patch": "unknown",
+          "patch_basis": "Item excerpt reviewed 2026-12-11; displayed site version not captured for this exact response.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "facts": "A level increase restores 20% maximum mana in total over three seconds.",
+          "remaining": "Individual tick size, tick count, and first tick timing are not specified.",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:hexoptics-c44|question|publisher_detail_hexoptics_c44",
+        "status": "source_limited",
+        "reason": "Attack bonus damage spans 0–10%, reaching the maximum at 550 units. Death of a champion damaged by owner during preceding 3 seconds grants 100 range for 8 seconds. Distance interpolation, repeated takedown refresh or stacking and range overrides are unstated.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "https://wrstats.app/en/items/hexoptics-c44"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_card_review": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/hexoptics-c44",
+          "source_patch": "unknown",
+          "patch_basis": "Item excerpt reviewed 2026-12-11; displayed site version not captured for this exact response.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "facts": "Attack bonus damage spans 0–10%, reaching the maximum at 550 units. Death of a champion damaged by owner during preceding 3 seconds grants 100 range for 8 seconds.",
+          "remaining": "Distance interpolation, repeated takedown refresh or stacking and range overrides are unstated.",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:kraken-slayer|question|publisher_detail_kraken_slayer",
+        "status": "source_limited",
+        "reason": "Every third attack deals additional physical damage (150–210 melee, 120–168 ranged); missing-health scaling is 0.75% per missing-health percentage point, capped at 75% increase. Counter reset, target change policy and level interpolation are not documented.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "https://wrstats.app/en/items/kraken-slayer"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_card_review": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/kraken-slayer",
+          "source_patch": "unknown",
+          "patch_basis": "Item excerpt reviewed 2026-12-11; displayed site version not captured for this exact response.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "facts": "Every third attack deals additional physical damage (150–210 melee, 120–168 ranged); missing-health scaling is 0.75% per missing-health percentage point, capped at 75% increase.",
+          "remaining": "Counter reset, target change policy and level interpolation are not documented.",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:guinsoo-s-rageblade|question|publisher_detail_guinsoo_s_rageblade",
+        "status": "source_limited",
+        "reason": "Attacks add 8% attack speed per stack, four-stack cap; fully stacked, every third attack repeats eligible on-hit effects once. Expiry, whether cap-reaching attack counts, and excluded on-hit dispatch are not specified.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "https://wrstats.app/en/items/guinsoos-rageblade"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_card_review": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/guinsoos-rageblade",
+          "source_patch": "unknown",
+          "patch_basis": "Item excerpt reviewed 2026-12-11; displayed site version not captured for this exact response.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "facts": "Attacks add 8% attack speed per stack, four-stack cap; fully stacked, every third attack repeats eligible on-hit effects once.",
+          "remaining": "Expiry, whether cap-reaching attack counts, and excluded on-hit dispatch are not specified.",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:chainlaced-crushers|question|publisher_detail_chainlaced_crushers",
+        "status": "source_limited",
+        "reason": "Champion magic damage triggers a magic-only shield for 5 seconds, 20–140 plus 5% maximum HP; 12-second cooldown. Level interpolation and whether cooldown begins on activation or expiry remain unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "https://wrstats.app/en/items/chainlaced-crushers"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_card_review": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/chainlaced-crushers",
+          "source_patch": "7.3g",
+          "patch_basis": "Observed site header on retrieved page or excerpt, not client verification.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "facts": "Champion magic damage triggers a magic-only shield for 5 seconds, 20–140 plus 5% maximum HP; 12-second cooldown.",
+          "remaining": "Level interpolation and whether cooldown begins on activation or expiry remain unknown.",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:whispering-circlet|question|publisher_detail_whispering_circlet",
+        "status": "source_limited",
+        "reason": "Ability casting refunds 25% mana cost; expenditure adds 14 maximum mana, three triggers per 10 seconds, cap 700 and automatic Diadem upgrade. Refund/charge event order and reset of the charge window are not stated.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "https://wrstats.app/en/items/whispering-circlet"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_card_review": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/whispering-circlet",
+          "source_patch": "unknown",
+          "patch_basis": "Item excerpt reviewed 2026-12-11; displayed site version not captured for this exact response.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "facts": "Ability casting refunds 25% mana cost; expenditure adds 14 maximum mana, three triggers per 10 seconds, cap 700 and automatic Diadem upgrade.",
+          "remaining": "Refund/charge event order and reset of the charge window are not stated.",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:manamune|question|publisher_detail_manamune",
+        "status": "source_limited",
+        "reason": "Basic attacks or mana expenditure add 14 maximum mana, maximum three triggers per 10 seconds and cap 700 before Muramana transformation. Simultaneous event coalescing and charge-window reset not stated.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "https://wrstats.app/en/items/manamune"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_card_review": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/manamune",
+          "source_patch": "unknown",
+          "patch_basis": "Item excerpt reviewed 2026-12-11; displayed site version not captured for this exact response.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "facts": "Basic attacks or mana expenditure add 14 maximum mana, maximum three triggers per 10 seconds and cap 700 before Muramana transformation.",
+          "remaining": "Simultaneous event coalescing and charge-window reset not stated.",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:force-of-nature|question|publisher_detail_force_of_nature",
+        "status": "source_limited",
+        "reason": "Card grants up to four stacks for 7 seconds and refreshes duration when owner damages an enemy champion. Card trigger is ability damage, whereas its 7.3 history says magic damage. At-cap refresh and mixed-event eligibility unresolved; do not equate ability and magic damage predicates.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "https://wrstats.app/en/items/force-of-nature"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_card_review": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/force-of-nature",
+          "source_patch": "7.3h",
+          "patch_basis": "Observed site header on retrieved page or excerpt, not client verification.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "facts": "Card grants up to four stacks for 7 seconds and refreshes duration when owner damages an enemy champion. Card trigger is ability damage, whereas its 7.3 history says magic damage.",
+          "remaining": "At-cap refresh and mixed-event eligibility unresolved; do not equate ability and magic damage predicates.",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:blackfire-torch|question|publisher_detail_blackfire_torch",
+        "status": "source_limited",
+        "reason": "Ability damage produces a three-second burn with per-second damage basis; champion or monster affected grants 4% AP per target, with separate monster damage basis. Burn refresh, exact tick schedule and AP target-count persistence remain unspecified.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "https://wrstats.app/en/items/blackfire-torch"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_card_review": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/blackfire-torch",
+          "source_patch": "7.3g",
+          "patch_basis": "Observed site header on retrieved page or excerpt, not client verification.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "facts": "Ability damage produces a three-second burn with per-second damage basis; champion or monster affected grants 4% AP per target, with separate monster damage basis.",
+          "remaining": "Burn refresh, exact tick schedule and AP target-count persistence remain unspecified.",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
       }
     ],
     "question_routes": {
