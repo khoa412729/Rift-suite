@@ -865,9 +865,9 @@
     "active_batch": "C3/C4 single-item source depth",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "single_item_documentary_depth_reopened_candidate_ci_pending",
+    "status": "source_depth_wave1_candidate_native_ci_pending",
     "evidence": "knowledge/item_single_review.json + knowledge/item_single_static_closure.json",
-    "next": "Continue individual source-backed gaps, especially complete stat lists, omitted trigger/timing/recipient/exception fields and source contradictions; classify exact source limitations before closing. No cross-item work yet.",
+    "next": "Continue single-item documentary source depth against measured active cells; do not close by pointer count. No cross-item work yet.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1552,7 +1552,7 @@
       ],
       "recipe_dispositions": 177,
       "residual_recipe_dispositions": 20,
-      "publisher_depth_rows": 226,
+      "publisher_depth_rows": 227,
       "empirical_confirmation_required_for_static_work": false,
       "parameter_followup_rows": 50,
       "parameter_followup_identities": 36,
@@ -1813,7 +1813,7 @@
       },
       "gap_counter": {
         "baseline": "0936f410c1213422fdf327dd3d8833a486b57ba4",
-        "status": "candidate_native_ci_pending",
+        "status": "source_depth_wave1_candidate_native_ci_pending",
         "command": "python -m tools.item_rift_scope --item-gap-counter --patch 7.3h --summary-only",
         "details": "omit --summary-only",
         "policy": "knowledge/item_single_static_closure.json#gap_counter_policy",
@@ -1844,7 +1844,19 @@
           ]
         ],
         "acceptance": "Conservation, deduplication, owner scope, evidence-backed dispositions; native test emits measured ITEM_GAP_COUNTER summary.",
-        "ci": "pending"
+        "ci": "pending",
+        "wave1": {
+          "baseline": "e3e125d3ea31a41ba9e359b1d49bccf67d8d88a7",
+          "baseline_active_cells": 828,
+          "baseline_active_named_issues": 25,
+          "verified_inherited_acquisition_gaps": 45,
+          "community_cards": 6,
+          "added_card_identities": 3,
+          "owner_capture_aliases": 5,
+          "explicit_dimension_decisions": 79,
+          "explicit_issue_decisions": 3,
+          "ci": "pending"
+        }
       }
     },
     "client_tooltip_intake": {

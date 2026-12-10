@@ -1972,6 +1972,29 @@ def single_item_source_index(row, records_by_id):
             for (s, loc, patch), claims in sorted(groups.items())]
 
 
+def inherited_item_recipe_arithmetic(pack, pointer):
+    """Validate verified pinned recipe arithmetic, returning pointers/status only."""
+    if pointer["state"] != "inherited_reference":
+        return None
+    loc = pointer["locator"]
+    if len(loc) != 3 or loc[0] != "items" or loc[2] != "recipe":
+        return None
+    name = loc[1]
+    recipe = pack.get("combat", {}).get("recipes", {}).get(name)
+    if not recipe:
+        return None
+    item = pack["items"][name]
+    parts, combine, total = recipe.get("parts"), recipe.get("combine"), recipe.get("gold")
+    costs = [pack["items"].get(part, {}).get("gold") for part in parts] if isinstance(parts, list) else []
+    valid = (bool(costs) and parts == item.get("recipe") and type(combine) is int and combine >= 0
+             and type(total) is int and total > 0 and item.get("gold") == total
+             and all(type(c) is int and c > 0 for c in costs) and sum(costs) + combine == total)
+    return {"source_blob": pointer["source_blob"], "source_path": pointer["source_path"],
+            "locator": ["combat", "recipes", name], "source_patch": recipe.get("patch"),
+            "arithmetic_valid": bool(valid), "current_admission": False,
+            "scope": "verified_pinned_inherited_arithmetic_not_current_shop_price"}
+
+
 def single_item_inherited_profiles(projection, source_root):
     """Attach exact original R2 pointers, not raw values or a persisted copy."""
     from tools.r2_local_reader import (read_originals, check_audit, inherited_index,
@@ -1994,7 +2017,12 @@ def single_item_inherited_profiles(projection, source_root):
                 evidence[dimension]["references"].append({"reference":"inherited_r2","pointer":pointers[field]})
                 if evidence[dimension]["state"]=="no_explicit_reference_in_reviewed_corpus":
                     evidence[dimension]["state"]="inherited_reference_only"
+        recipe_arithmetic = inherited_item_recipe_arithmetic(p, pointers["recipe"])
+        if recipe_arithmetic:
+            evidence["recipe_or_upgrade"]["references"].append({"reference": "inherited_recipe_arithmetic",
+                                                                "pointer": recipe_arithmetic})
         rows.append({**row, "inherited_r2_pointers":pointers, "source_field_evidence":evidence,
+                     "inherited_recipe_arithmetic": recipe_arithmetic,
                      "normalized_inherited_stat_pointers": normalized_inherited_item_stat_pointers(k, p, manifest, entity, index)})
     result = {**projection, "rows":rows, "inherited_baseline":"7.3g", "inherited_values_exported":False}
     result["field_review"] = single_item_field_review(result)

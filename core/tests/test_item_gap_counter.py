@@ -36,7 +36,9 @@ class ItemGapCounter(unittest.TestCase):
         r = self.result
         self.assertIn("effect.target_current_health_ratio_melee", r["owner_visible_field_index"]["item:blade-of-the-ruined-king"])
         self.assertEqual(len(r["owner_visible_field_index"]["item:relic-shield"]["effect.tribute_charge_cap"]), 2)
-        self.assertTrue(any(x["entity_candidate"] == "Nhẫn Thiên Khải" for x in r["owner_unmapped"]))
+        self.assertEqual(r["summary"]["owner_unmapped_item_images"], 0)
+        self.assertIn("item:ring-of-revelation", r["owner_visible_field_index"])
+        self.assertIn("item:bulwark-of-the-mountain", r["owner_visible_field_index"])
         i = next(x for x in r["named_issues"] if x["id"] == "item:blade-of-the-ruined-king|conflict|effect.target_current_health_ratio_melee")
         self.assertEqual(i["status"], "owner_visible_field_preferred")
         self.assertFalse(any(x["id"] == "item:sterak-s-gage|question|lifeline_cooldown_lineage" for x in r["named_issues"]))
@@ -60,3 +62,23 @@ class ItemGapCounter(unittest.TestCase):
         self.assertEqual(by["item:warmog-s-armor|patch_continuity"]["status"], "exact_current_deferred")
         self.assertTrue(all(not c["current_admission"] for c in self.result["cells"]))
         self.assertTrue(any(i["status"] == "empirical_detail_deferred" for i in self.result["named_issues"]))
+
+    def test_inherited_acquisition_and_reviewed_owner_cells(self):
+        r = self.result
+        self.assertEqual(r["summary"]["by_dimension"]["recipe_or_upgrade"], {"reference_addressed": 177})
+        self.assertEqual(r["summary"]["owner_mapped_item_images"], 22)
+        self.assertEqual(r["summary"]["owner_mapped_items"], 15)
+        by = {c["id"]: c for c in r["cells"]}
+        self.assertEqual(by["item:ring-of-revelation|complete_stat_set"]["status"], "reference_addressed")
+        self.assertEqual(by["item:ring-of-revelation|all_effect_components"]["status"], "source_limited")
+        row = next(x for x in self.projection["rows"] if x["entity_id"] == "item:aether-wisp")
+        self.assertTrue(row["inherited_recipe_arithmetic"]["arithmetic_valid"])
+        self.assertFalse(row["inherited_recipe_arithmetic"]["current_admission"])
+        self.assertNotIn("gold", row["inherited_recipe_arithmetic"])
+        from tools.item_rift_scope import inherited_item_recipe_arithmetic
+        pointer = {"state": "inherited_reference", "source_blob": "fixture", "source_path": "fixture", "locator": ["items", "x", "recipe"]}
+        pack = {"items": {"x": {"recipe": ["a"], "gold": 800}, "a": {"gold": 500}},
+                "combat": {"recipes": {"x": {"parts": ["a"], "combine": 300, "gold": 800, "patch": "7.3g"}}}}
+        self.assertTrue(inherited_item_recipe_arithmetic(pack, pointer)["arithmetic_valid"])
+        pack["combat"]["recipes"]["x"]["combine"] = 301
+        self.assertFalse(inherited_item_recipe_arithmetic(pack, pointer)["arithmetic_valid"])

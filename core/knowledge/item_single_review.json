@@ -6141,6 +6141,21 @@
         },
         "limitation": "Resilience and Countercurrent separately described; later 7.1e crit coefficient retained.",
         "current_admission": false
+      },
+      {
+        "entity_id": "item:sterak-s-gage",
+        "source_patch": "4.4",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+        "section": "GAMEPLAY CHANGES / ITEMS / STERAK'S GAGE",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "shield_decay_current_value_basis": true,
+          "partial_absorption_no_early_zero": true
+        },
+        "limitation": "Historical clarification of decay basis, not exact rate or tick curve.",
+        "current_admission": false
       }
     ],
     "source_conflicts": [
@@ -17021,6 +17036,7 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
+            "4.4",
             "7.2",
             "7.3"
           ],

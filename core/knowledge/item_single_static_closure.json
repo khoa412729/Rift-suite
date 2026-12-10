@@ -264,7 +264,7 @@
       "entity_id": "item:catalyst-of-aeons",
       "source_id": "wrstats",
       "source_locator": "https://wrstats.app/en/items/catalyst-of-aeons",
-      "source_patch": "7.3g",
+      "source_patch": "7.3h",
       "patch_basis": "site header on retrieved item page; not a client version claim",
       "retrieved_at": "2026-12-10",
       "map": "summoners_rift",
@@ -283,15 +283,51 @@
         }
       ],
       "combine_gold": 600,
-      "effect": {},
-      "limitation": "Reuse existing Eternity community terms; toggle/cap sampling remains unresolved.",
-      "current_admission": false
+      "effect": {
+        "mana_from_champion_damage_ratio": 0.15,
+        "heal_mana_spent_ratio": 0.2,
+        "heal_cap_per_cast": 15,
+        "enemy_champion_damage_trigger": true,
+        "mana_spent_trigger": true
+      },
+      "limitation": "Eternity; toggle/cap aggregation and sampling unstated.",
+      "remaining_source_questions": [
+        "toggle_and_cap_sampling"
+      ],
+      "current_admission": false,
+      "previous_reference": {
+        "entity_id": "item:catalyst-of-aeons",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/catalyst-of-aeons",
+        "source_patch": "7.3g",
+        "patch_basis": "site header on retrieved item page; not a client version claim",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "upstream_independence": "unresolved",
+        "stats": {
+          "health": 200,
+          "mana": 300
+        },
+        "price": 1100,
+        "components": [
+          {
+            "entity_id": "item:ruby-crystal",
+            "gold": 500
+          }
+        ],
+        "combine_gold": 600,
+        "effect": {},
+        "limitation": "Reuse existing Eternity community terms; toggle/cap sampling remains unresolved.",
+        "current_admission": false
+      }
     },
     {
       "entity_id": "item:warden-s-mail",
       "source_id": "wrstats",
       "source_locator": "https://wrstats.app/en/items/wardens-mail",
-      "source_patch": "7.3g",
+      "source_patch": "7.3h",
       "patch_basis": "site header on retrieved item page; not a client version claim",
       "retrieved_at": "2026-12-10",
       "map": "summoners_rift",
@@ -309,15 +345,48 @@
         }
       ],
       "combine_gold": 550,
-      "effect": {},
-      "limitation": "Reuse existing Cold Steel reference; exact broader attack predicate and stacking unresolved.",
-      "current_admission": false
+      "effect": {
+        "attacker_attack_speed_reduction_ratio": 0.15,
+        "duration_seconds": 1.5,
+        "struck_by_attack_trigger": true
+      },
+      "limitation": "Cold Steel; exact qualifying predicate and refresh unstated.",
+      "remaining_source_questions": [
+        "qualifying_attack_predicate_and_refresh"
+      ],
+      "current_admission": false,
+      "previous_reference": {
+        "entity_id": "item:warden-s-mail",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/wardens-mail",
+        "source_patch": "7.3g",
+        "patch_basis": "site header on retrieved item page; not a client version claim",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "upstream_independence": "unresolved",
+        "stats": {
+          "armor": 35
+        },
+        "price": 1050,
+        "components": [
+          {
+            "entity_id": "item:cloth-armor",
+            "gold": 500
+          }
+        ],
+        "combine_gold": 550,
+        "effect": {},
+        "limitation": "Reuse existing Cold Steel reference; exact broader attack predicate and stacking unresolved.",
+        "current_admission": false
+      }
     },
     {
       "entity_id": "item:spectre-s-cowl",
       "source_id": "wrstats",
       "source_locator": "https://wrstats.app/en/items/spectres-cowl",
-      "source_patch": "7.3g",
+      "source_patch": "7.3h",
       "patch_basis": "site header on retrieved item page; not a client version claim",
       "retrieved_at": "2026-12-10",
       "map": "summoners_rift",
@@ -336,9 +405,43 @@
         }
       ],
       "combine_gold": 600,
-      "effect": {},
-      "limitation": "Reuse existing Spectral Visit reference; regen basis and refresh cadence unresolved.",
-      "current_admission": false
+      "effect": {
+        "health_regen_ratio": 1.5,
+        "duration_seconds": 10,
+        "enemy_champion_damage_trigger": true
+      },
+      "limitation": "Spectral Visit; regen basis and refresh unstated.",
+      "remaining_source_questions": [
+        "regen_basis_and_refresh"
+      ],
+      "current_admission": false,
+      "previous_reference": {
+        "entity_id": "item:spectre-s-cowl",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/spectres-cowl",
+        "source_patch": "7.3g",
+        "patch_basis": "site header on retrieved item page; not a client version claim",
+        "retrieved_at": "2026-12-10",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global_reference_not_verified",
+        "upstream_independence": "unresolved",
+        "stats": {
+          "health": 175,
+          "mr": 20
+        },
+        "price": 1100,
+        "components": [
+          {
+            "entity_id": "item:null-magic-mantle",
+            "gold": 500
+          }
+        ],
+        "combine_gold": 600,
+        "effect": {},
+        "limitation": "Reuse existing Spectral Visit reference; regen basis and refresh cadence unresolved.",
+        "current_admission": false
+      }
     },
     {
       "entity_id": "item:oblivion-orb",
@@ -744,6 +847,137 @@
         "damage_radius_and_target_selection"
       ],
       "current_admission": false
+    },
+    {
+      "entity_id": "item:blade-of-the-ruined-king",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/blade-of-the-ruined-king",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ad": 40,
+        "attack_speed_ratio": 0.3,
+        "lifesteal_ratio": 0.12
+      },
+      "price": 3100,
+      "components": [
+        {
+          "entity_id": "item:vampiric-scepter",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:pickaxe",
+          "gold": 800
+        },
+        {
+          "entity_id": "item:recurve-bow",
+          "gold": 900
+        }
+      ],
+      "combine_gold": 200,
+      "effect": {
+        "current_health_ratio_melee": 0.09,
+        "current_health_ratio_ranged": 0.06,
+        "minimum_damage": 15,
+        "monster_cap": 100,
+        "drain_hit_count": 3,
+        "drain_slow_ratio": 0.3,
+        "drain_duration_seconds": 1.5,
+        "drain_cooldown_seconds": 30
+      },
+      "limitation": "Card agrees with owner visible terms; acquisition supplements owner capture; drain reset/window and rounding unknown.",
+      "remaining_source_questions": [],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:sheen",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/sheen",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ability_haste": 10
+      },
+      "price": 800,
+      "components": [
+        {
+          "entity_id": "item:ring-of-revelation",
+          "gold": 300
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {
+        "spellblade_base_ad_ratio": 1,
+        "window_seconds": 10,
+        "cooldown_seconds": 1.5,
+        "ability_then_next_attack_trigger": true,
+        "structure_damage_reduced": true
+      },
+      "limitation": "Raw physical bonus; structure coefficient unspecified.",
+      "remaining_source_questions": [
+        "structure_damage_multiplier"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:trinity-force",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/trinity-force",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 333,
+        "ad": 36,
+        "attack_speed_ratio": 0.3,
+        "ability_haste": 15
+      },
+      "price": 3333,
+      "components": [
+        {
+          "entity_id": "item:sheen",
+          "gold": 800
+        },
+        {
+          "entity_id": "item:phage",
+          "gold": 1000
+        },
+        {
+          "entity_id": "item:hearthbound-axe",
+          "gold": 1200
+        }
+      ],
+      "combine_gold": 333,
+      "effect": {
+        "spellblade_base_ad_ratio": 2,
+        "window_seconds": 10,
+        "cooldown_seconds": 1.5,
+        "ability_then_next_attack_trigger": true,
+        "structure_damage_reduced": true,
+        "valor_on_hit_movement_speed": 20,
+        "valor_duration_seconds": 2,
+        "valor_movement_nonstacking": true,
+        "valor_ranged_multiplier": 0.5
+      },
+      "limitation": "Standard tab, not Yordle; structure coefficient unspecified; no old kill-triggered Valor inferred.",
+      "remaining_source_questions": [
+        "structure_damage_multiplier"
+      ],
+      "current_admission": false
     }
   ],
   "conflict_dispositions": [
@@ -888,8 +1122,776 @@
   },
   "gap_counter_policy": {
     "schema": 1,
-    "dimension_decisions": [],
-    "issue_decisions": [],
+    "dimension_decisions": [
+      {
+        "id": "item:brawler-s-gloves|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Owner selected tooltip agrees with sole displayed base stat in pinned R2; documentary list only.",
+        "evidence": [
+          "912f0657787d83014631adb6cb0e35af2339c9e162b3bc084e1acae7425cb118"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:brawler-s-gloves|all_effect_components",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "912f0657787d83014631adb6cb0e35af2339c9e162b3bc084e1acae7425cb118"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:brawler-s-gloves|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "912f0657787d83014631adb6cb0e35af2339c9e162b3bc084e1acae7425cb118"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:brawler-s-gloves|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "912f0657787d83014631adb6cb0e35af2339c9e162b3bc084e1acae7425cb118"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:brawler-s-gloves|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "912f0657787d83014631adb6cb0e35af2339c9e162b3bc084e1acae7425cb118"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:long-sword|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Owner selected tooltip agrees with sole displayed base stat in pinned R2; documentary list only.",
+        "evidence": [
+          "c7eefdc1386781bb3080369a8cc437469cccb22ec6597da29b887ffa987cb0e5"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:long-sword|all_effect_components",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "c7eefdc1386781bb3080369a8cc437469cccb22ec6597da29b887ffa987cb0e5"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:long-sword|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "c7eefdc1386781bb3080369a8cc437469cccb22ec6597da29b887ffa987cb0e5"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:long-sword|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "c7eefdc1386781bb3080369a8cc437469cccb22ec6597da29b887ffa987cb0e5"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:long-sword|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "c7eefdc1386781bb3080369a8cc437469cccb22ec6597da29b887ffa987cb0e5"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:dagger|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Owner selected tooltip agrees with sole displayed base stat in pinned R2; documentary list only.",
+        "evidence": [
+          "9bb845459abdcfca7b42064370adb6f2bcd6641fc846c73c718dd8f4010f77e1"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:dagger|all_effect_components",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "9bb845459abdcfca7b42064370adb6f2bcd6641fc846c73c718dd8f4010f77e1"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:dagger|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "9bb845459abdcfca7b42064370adb6f2bcd6641fc846c73c718dd8f4010f77e1"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:dagger|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "9bb845459abdcfca7b42064370adb6f2bcd6641fc846c73c718dd8f4010f77e1"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:dagger|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "9bb845459abdcfca7b42064370adb6f2bcd6641fc846c73c718dd8f4010f77e1"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:amplifying-tome|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Owner selected tooltip agrees with sole displayed base stat in pinned R2; documentary list only.",
+        "evidence": [
+          "4cb165041b319e9eac453ef12213ae8396e255700ba9a8ca471d7565dc62b621"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:amplifying-tome|all_effect_components",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "4cb165041b319e9eac453ef12213ae8396e255700ba9a8ca471d7565dc62b621"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:amplifying-tome|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "4cb165041b319e9eac453ef12213ae8396e255700ba9a8ca471d7565dc62b621"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:amplifying-tome|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "4cb165041b319e9eac453ef12213ae8396e255700ba9a8ca471d7565dc62b621"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:amplifying-tome|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "4cb165041b319e9eac453ef12213ae8396e255700ba9a8ca471d7565dc62b621"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:ruby-crystal|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Owner selected tooltip agrees with sole displayed base stat in pinned R2; documentary list only.",
+        "evidence": [
+          "130a0556c656986d47da50e0b581f0a2bfbb976e6846ac19f7dbd40c654ea9ec"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:ruby-crystal|all_effect_components",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "130a0556c656986d47da50e0b581f0a2bfbb976e6846ac19f7dbd40c654ea9ec"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:ruby-crystal|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "130a0556c656986d47da50e0b581f0a2bfbb976e6846ac19f7dbd40c654ea9ec"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:ruby-crystal|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "130a0556c656986d47da50e0b581f0a2bfbb976e6846ac19f7dbd40c654ea9ec"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:ruby-crystal|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "130a0556c656986d47da50e0b581f0a2bfbb976e6846ac19f7dbd40c654ea9ec"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:ring-of-revelation|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Owner selected tooltip agrees with sole displayed base stat in pinned R2; documentary list only.",
+        "evidence": [
+          "06d117b48de676452dfce349cbd9dbc50dfd6ac276ddce53101a9baf5008ac9c"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:ring-of-revelation|all_effect_components",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "06d117b48de676452dfce349cbd9dbc50dfd6ac276ddce53101a9baf5008ac9c"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:ring-of-revelation|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "06d117b48de676452dfce349cbd9dbc50dfd6ac276ddce53101a9baf5008ac9c"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:ring-of-revelation|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "06d117b48de676452dfce349cbd9dbc50dfd6ac276ddce53101a9baf5008ac9c"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:ring-of-revelation|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "06d117b48de676452dfce349cbd9dbc50dfd6ac276ddce53101a9baf5008ac9c"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:null-magic-mantle|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Owner selected tooltip agrees with sole displayed base stat in pinned R2; documentary list only.",
+        "evidence": [
+          "2bd605ac60216a9926f49af69d93a508570da977106f174ea914aa0f252c0b71"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:null-magic-mantle|all_effect_components",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "2bd605ac60216a9926f49af69d93a508570da977106f174ea914aa0f252c0b71"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:null-magic-mantle|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "2bd605ac60216a9926f49af69d93a508570da977106f174ea914aa0f252c0b71"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:null-magic-mantle|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "2bd605ac60216a9926f49af69d93a508570da977106f174ea914aa0f252c0b71"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:null-magic-mantle|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "2bd605ac60216a9926f49af69d93a508570da977106f174ea914aa0f252c0b71"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:cloth-armor|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Owner selected tooltip agrees with sole displayed base stat in pinned R2; documentary list only.",
+        "evidence": [
+          "1c4d098b05e9827ac9bcef208ded99f4e6e32042661229d53a4f47a1a5a89c21"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:cloth-armor|all_effect_components",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "1c4d098b05e9827ac9bcef208ded99f4e6e32042661229d53a4f47a1a5a89c21"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:cloth-armor|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "1c4d098b05e9827ac9bcef208ded99f4e6e32042661229d53a4f47a1a5a89c21"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:cloth-armor|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "1c4d098b05e9827ac9bcef208ded99f4e6e32042661229d53a4f47a1a5a89c21"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:cloth-armor|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "1c4d098b05e9827ac9bcef208ded99f4e6e32042661229d53a4f47a1a5a89c21"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:boots-of-speed|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Owner selected tooltip agrees with sole displayed base stat in pinned R2; documentary list only.",
+        "evidence": [
+          "3b9646488191ff63c44a3a9e3727b434d78579e930b2df1adabbfba6120cf4dc"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:boots-of-speed|all_effect_components",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "3b9646488191ff63c44a3a9e3727b434d78579e930b2df1adabbfba6120cf4dc"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:boots-of-speed|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "3b9646488191ff63c44a3a9e3727b434d78579e930b2df1adabbfba6120cf4dc"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:boots-of-speed|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "3b9646488191ff63c44a3a9e3727b434d78579e930b2df1adabbfba6120cf4dc"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:boots-of-speed|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Reviewed selected basic tooltip and pinned R2; no effect displayed. Omission not proof of absence; reopen on new evidence.",
+        "evidence": [
+          "3b9646488191ff63c44a3a9e3727b434d78579e930b2df1adabbfba6120cf4dc"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:tear-of-the-goddess|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Owner displayed base stats; adaptive alternatives distinct, growth not base stat.",
+        "evidence": [
+          "4d53f88e7ca2ec5ce69766e6ebcd3ee3226cdff32d97b7e4f9ed8c1536eed59c"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:tear-of-the-goddess|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Tooltip states trigger/recipient or upgrade condition; hidden order unknown.",
+        "evidence": [
+          "4d53f88e7ca2ec5ce69766e6ebcd3ee3226cdff32d97b7e4f9ed8c1536eed59c"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:tear-of-the-goddess|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Tooltip states charge/interval and caps; hidden timing unknown.",
+        "evidence": [
+          "4d53f88e7ca2ec5ce69766e6ebcd3ee3226cdff32d97b7e4f9ed8c1536eed59c"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:relic-shield|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Owner displayed base stats; adaptive alternatives distinct, growth not base stat.",
+        "evidence": [
+          "74478e06c5f4482414f167d6631621bc35c825a38b3b690285914991843a1990",
+          "a7c0b102ffd52ff817bd19963cb87fdc8a776a4b10f1166e9949b2fdc91f6d54",
+          "54dd6c6a5c5904bfcb5746fbdcdf22d3f8e0c17ec875702f8e3f33a689e9007b",
+          "39377db4fd96041b64d2cadcfbc9d8e01de539516061d2d6fc3fd79cdffe396a"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:relic-shield|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Tooltip states trigger/recipient or upgrade condition; hidden order unknown.",
+        "evidence": [
+          "74478e06c5f4482414f167d6631621bc35c825a38b3b690285914991843a1990",
+          "a7c0b102ffd52ff817bd19963cb87fdc8a776a4b10f1166e9949b2fdc91f6d54",
+          "54dd6c6a5c5904bfcb5746fbdcdf22d3f8e0c17ec875702f8e3f33a689e9007b",
+          "39377db4fd96041b64d2cadcfbc9d8e01de539516061d2d6fc3fd79cdffe396a"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:relic-shield|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Tooltip states charge/interval and caps; hidden timing unknown.",
+        "evidence": [
+          "74478e06c5f4482414f167d6631621bc35c825a38b3b690285914991843a1990",
+          "a7c0b102ffd52ff817bd19963cb87fdc8a776a4b10f1166e9949b2fdc91f6d54",
+          "54dd6c6a5c5904bfcb5746fbdcdf22d3f8e0c17ec875702f8e3f33a689e9007b",
+          "39377db4fd96041b64d2cadcfbc9d8e01de539516061d2d6fc3fd79cdffe396a"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:spectral-sickle|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Owner displayed base stats; adaptive alternatives distinct, growth not base stat.",
+        "evidence": [
+          "eb25a708b4915b328f5900723a7d64473cfdad2694b77e507741d50bcdaa6c4a",
+          "4213f991efa41ef9a05dc182a3977a9186fcc8f5c258e66a82f0eb91ab46d549",
+          "88a584c20a1bc007e927c937743d97443702c330495e3009c074ac3f9c7406be",
+          "799f661d85e09d9737c57369e9aded3824f4b60aa532f6e3b4b1dcb37c203c25"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:spectral-sickle|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Tooltip states trigger/recipient or upgrade condition; hidden order unknown.",
+        "evidence": [
+          "eb25a708b4915b328f5900723a7d64473cfdad2694b77e507741d50bcdaa6c4a",
+          "4213f991efa41ef9a05dc182a3977a9186fcc8f5c258e66a82f0eb91ab46d549",
+          "88a584c20a1bc007e927c937743d97443702c330495e3009c074ac3f9c7406be",
+          "799f661d85e09d9737c57369e9aded3824f4b60aa532f6e3b4b1dcb37c203c25"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:spectral-sickle|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Tooltip states charge/interval and caps; hidden timing unknown.",
+        "evidence": [
+          "eb25a708b4915b328f5900723a7d64473cfdad2694b77e507741d50bcdaa6c4a",
+          "4213f991efa41ef9a05dc182a3977a9186fcc8f5c258e66a82f0eb91ab46d549",
+          "88a584c20a1bc007e927c937743d97443702c330495e3009c074ac3f9c7406be",
+          "799f661d85e09d9737c57369e9aded3824f4b60aa532f6e3b4b1dcb37c203c25"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:bulwark-of-the-mountain|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Owner displayed base stats; adaptive alternatives distinct, growth not base stat.",
+        "evidence": [
+          "da71a43a941e4d82f06e0a40e36cc4dacb8ef8fb9919cd38b7b800ad24474497",
+          "d57db825a339256337662bbcd88b9ecc9f4a08b7b398e27a3e2e61e021f17bc9"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:bulwark-of-the-mountain|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Tooltip states trigger/recipient or upgrade condition; hidden order unknown.",
+        "evidence": [
+          "da71a43a941e4d82f06e0a40e36cc4dacb8ef8fb9919cd38b7b800ad24474497",
+          "d57db825a339256337662bbcd88b9ecc9f4a08b7b398e27a3e2e61e021f17bc9"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:bulwark-of-the-mountain|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Tooltip states charge/interval and caps; hidden timing unknown.",
+        "evidence": [
+          "da71a43a941e4d82f06e0a40e36cc4dacb8ef8fb9919cd38b7b800ad24474497",
+          "d57db825a339256337662bbcd88b9ecc9f4a08b7b398e27a3e2e61e021f17bc9"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:black-mist-scythe|complete_stat_set",
+        "status": "reference_addressed",
+        "reason": "Owner displayed base stats; adaptive alternatives distinct, growth not base stat.",
+        "evidence": [
+          "9dde755ee04d9335ae8b2d8f4fd8e22e97aefd4ebae1825906f1cb3e56999dbf",
+          "63ed7bf9ccc55b9a17589a0c9d366257f418237d77f5cdcfa464fed60343dd1b"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:black-mist-scythe|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Tooltip states trigger/recipient or upgrade condition; hidden order unknown.",
+        "evidence": [
+          "9dde755ee04d9335ae8b2d8f4fd8e22e97aefd4ebae1825906f1cb3e56999dbf",
+          "63ed7bf9ccc55b9a17589a0c9d366257f418237d77f5cdcfa464fed60343dd1b"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:black-mist-scythe|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Tooltip states charge/interval and caps; hidden timing unknown.",
+        "evidence": [
+          "9dde755ee04d9335ae8b2d8f4fd8e22e97aefd4ebae1825906f1cb3e56999dbf",
+          "63ed7bf9ccc55b9a17589a0c9d366257f418237d77f5cdcfa464fed60343dd1b"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:sheen|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Explicit named component, triggering event and timing/cap; unresolved detailed questions retained.",
+        "evidence": [
+          "https://wrstats.app/en/items/sheen"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:sheen|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Explicit named component, triggering event and timing/cap; unresolved detailed questions retained.",
+        "evidence": [
+          "https://wrstats.app/en/items/sheen"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:sheen|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Explicit named component, triggering event and timing/cap; unresolved detailed questions retained.",
+        "evidence": [
+          "https://wrstats.app/en/items/sheen"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:trinity-force|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Explicit named component, triggering event and timing/cap; unresolved detailed questions retained.",
+        "evidence": [
+          "https://wrstats.app/en/items/trinity-force"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:trinity-force|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Explicit named component, triggering event and timing/cap; unresolved detailed questions retained.",
+        "evidence": [
+          "https://wrstats.app/en/items/trinity-force"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:trinity-force|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Explicit named component, triggering event and timing/cap; unresolved detailed questions retained.",
+        "evidence": [
+          "https://wrstats.app/en/items/trinity-force"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:warden-s-mail|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Explicit named component, triggering event and timing/cap; unresolved detailed questions retained.",
+        "evidence": [
+          "https://wrstats.app/en/items/wardens-mail"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:warden-s-mail|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Explicit named component, triggering event and timing/cap; unresolved detailed questions retained.",
+        "evidence": [
+          "https://wrstats.app/en/items/wardens-mail"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:warden-s-mail|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Explicit named component, triggering event and timing/cap; unresolved detailed questions retained.",
+        "evidence": [
+          "https://wrstats.app/en/items/wardens-mail"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:spectre-s-cowl|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Explicit named component, triggering event and timing/cap; unresolved detailed questions retained.",
+        "evidence": [
+          "https://wrstats.app/en/items/spectres-cowl"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:spectre-s-cowl|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Explicit named component, triggering event and timing/cap; unresolved detailed questions retained.",
+        "evidence": [
+          "https://wrstats.app/en/items/spectres-cowl"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:spectre-s-cowl|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Explicit named component, triggering event and timing/cap; unresolved detailed questions retained.",
+        "evidence": [
+          "https://wrstats.app/en/items/spectres-cowl"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:catalyst-of-aeons|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Explicit named component, triggering event and timing/cap; unresolved detailed questions retained.",
+        "evidence": [
+          "https://wrstats.app/en/items/catalyst-of-aeons"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:catalyst-of-aeons|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Explicit named component, triggering event and timing/cap; unresolved detailed questions retained.",
+        "evidence": [
+          "https://wrstats.app/en/items/catalyst-of-aeons"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:catalyst-of-aeons|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Explicit named component, triggering event and timing/cap; unresolved detailed questions retained.",
+        "evidence": [
+          "https://wrstats.app/en/items/catalyst-of-aeons"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:blade-of-the-ruined-king|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Owner tooltip and community card agree on displayed components, branches and limits. Reset/rounding unknown separately.",
+        "evidence": [
+          "037ca854d61ff89c6d4e9310a68aafeb68db00b824a046a7c6de3b748a8f68c8",
+          "https://wrstats.app/en/items/blade-of-the-ruined-king"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:blade-of-the-ruined-king|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Owner tooltip and community card agree on displayed components, branches and limits. Reset/rounding unknown separately.",
+        "evidence": [
+          "037ca854d61ff89c6d4e9310a68aafeb68db00b824a046a7c6de3b748a8f68c8",
+          "https://wrstats.app/en/items/blade-of-the-ruined-king"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:blade-of-the-ruined-king|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Owner tooltip and community card agree on displayed components, branches and limits. Reset/rounding unknown separately.",
+        "evidence": [
+          "037ca854d61ff89c6d4e9310a68aafeb68db00b824a046a7c6de3b748a8f68c8",
+          "https://wrstats.app/en/items/blade-of-the-ruined-king"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:blade-of-the-ruined-king|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Owner tooltip and community card agree on displayed components, branches and limits. Reset/rounding unknown separately.",
+        "evidence": [
+          "037ca854d61ff89c6d4e9310a68aafeb68db00b824a046a7c6de3b748a8f68c8",
+          "https://wrstats.app/en/items/blade-of-the-ruined-king"
+        ],
+        "reviewed_at": "2026-12-10"
+      }
+    ],
+    "issue_decisions": [
+      {
+        "id": "item:blade-of-the-ruined-king|owner_unknown|recipe and combine price",
+        "status": "reference_addressed",
+        "reason": "7.3h card: 1200+800+900+200=3100.",
+        "evidence": [
+          "https://wrstats.app/en/items/blade-of-the-ruined-king"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:sterak-s-gage|question|shield_decay_curve",
+        "status": "source_limited",
+        "reason": "Riot 4.4 establishes current shield basis and no early zero on partial absorption. Tick/rate curve unstated.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:mantle-of-the-twelfth-hour|conflict|effect.heal_health_basis",
+        "status": "reference_addressed",
+        "reason": "Riot 7.3 explicitly says bonus health; community omission is not affirmative max-health contradiction.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10"
+      }
+    ],
     "question_routes": {
       "damage_predicate_for_shield_absorption": "empirical_detail_deferred",
       "tick_order_and_partial_ticks": "empirical_detail_deferred",
@@ -927,8 +1929,48 @@
     },
     "owner_name_aliases": {
       "Liềm Ma": "item:spectral-sickle",
-      "Khiên Cổ Vật": "item:relic-shield"
+      "Khiên Cổ Vật": "item:relic-shield",
+      "Nhẫn Thiên Khải": "item:ring-of-revelation",
+      "Pháo Đài Sơn Thạch": "item:bulwark-of-the-mountain",
+      "Pháo Đài Sơn Thạch (continuation candidate)": "item:bulwark-of-the-mountain",
+      "Lưỡi Hái Sương Đen": "item:black-mist-scythe"
     },
-    "policy": "Nine finite review cells per candidate; named issues overlap cells. Routes prioritize documentary vs deferred work, not proof that no source can answer. Explicit dispositions require same-item evidence and reason. No automatic game verification or closure."
+    "policy": "Nine finite review cells per candidate; named issues overlap cells. Routes prioritize documentary vs deferred work, not proof that no source can answer. Explicit dispositions require same-item evidence and reason. No automatic game verification or closure.",
+    "owner_alias_evidence": [
+      {
+        "entity_id": "item:ring-of-revelation",
+        "names": [
+          "Nhẫn Thiên Khải"
+        ],
+        "locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+          "https://wildrift.leagueoflegends.com/vi-vn/news/game-updates/wild-rift-patch-notes-4-4/"
+        ],
+        "reason": "Matching bilingual heading, later 7.2 owner stat/price match."
+      },
+      {
+        "entity_id": "item:bulwark-of-the-mountain",
+        "names": [
+          "Pháo Đài Sơn Thạch",
+          "Pháo Đài Sơn Thạch (continuation candidate)"
+        ],
+        "locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0/",
+          "https://wildrift.leagueoflegends.com/vi-vn/news/game-updates/wild-rift-patch-notes-5-0/"
+        ],
+        "reason": "Paired 750g Relic Shield quest; continuation linked by existing receipt."
+      },
+      {
+        "entity_id": "item:black-mist-scythe",
+        "names": [
+          "Lưỡi Hái Sương Đen"
+        ],
+        "locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0/",
+          "https://wildrift.leagueoflegends.com/vi-vn/news/game-updates/wild-rift-patch-notes-5-0/"
+        ],
+        "reason": "Paired 750g Spectral Sickle quest."
+      }
+    ]
   }
 }

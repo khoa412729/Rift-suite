@@ -195,7 +195,7 @@ def single_item_gap_counter(projection, closure, intake):
         # Addressed means a bounded reference, not exact-current facts.
         # Inherited recipe pointers alone may omit full component costs.
         acq = any(row.get(k) for k in ("historical_recipe", "community_recipe",
-                                     "residual_recipe_reference")) or bool(final.get("components"))
+                                     "residual_recipe_reference")) or bool(final.get("components")) or (row.get("inherited_recipe_arithmetic") or {}).get("arithmetic_valid") is True
         has_conflict = any(i["status"] == ACTIVE and i["kind"] in {"conflict", "same_patch_stat"}
                            for i in by_issue[e])
         defaults = {
