@@ -929,8 +929,20 @@ def spell_pair_reference(demand, records, first, second, *, patch="7.3h",
             if cid not in claims or claims[cid]["source_locator"] not in ref["source_locators"]:
                 raise ValueError("missing provenance")
         refs.append(ref)
-    return {**pair[0], "references": refs, "target_patch": patch,
-            "runtime_activation_allowed": False}
+    parameters = {x["id"]: x for x in r.get("parameter_references", [])}
+    selected_parameters = []
+    for key in pair[0].get("parameter_reference_ids", []):
+        parameter = parameters[key]
+        if parameter["current_interaction_admitted"] is not False:
+            raise ValueError("unexpected parameter interaction admission")
+        if parameter["status"] == "exact_target_publisher_parameter" and parameter["source_patch"] != patch:
+            raise ValueError("wrong target parameter patch")
+        for cid in parameter["claim_ids"]:
+            if cid not in claims or claims[cid]["source_locator"] != parameter["source_locator"]:
+                raise ValueError("missing parameter provenance")
+        selected_parameters.append(parameter)
+    return {**pair[0], "references": refs, "parameter_references": selected_parameters,
+            "target_patch": patch, "runtime_activation_allowed": False}
 
 
 def spell_pair_scenario(key, **inputs):
@@ -967,6 +979,35 @@ def spell_pair_scenario(key, **inputs):
         result = {"first_then_second_lethal_position":order(a,b),
                   "second_then_first_lethal_position":order(b,a),
                   "actual_server_order":None}
+    elif key == "heal_overlap_comparison":
+        _check_reference_inputs({"raw_heal":"number","missing_health":"number",
+                                 "repeat_multiplier":"ratio","wounds_ratio":"ratio"}, inputs)
+        h,m,f,w = (inputs[k] for k in ("raw_heal","missing_health","repeat_multiplier","wounds_ratio"))
+        result = {"multiplicative":min(m,h*f*(1-w)),
+                  "strongest_only":min(m,h*min(f,1-w)),
+                  "additive_reductions":min(m,h*max(0,f-w)),
+                  "actual_combination_policy":None}
+    elif key == "teleport_destination_candidate":
+        _check_reference_inputs({"elapsed":"number","early_limit":"number",
+                                 "allied_structure":"bool","allied_champion":"bool",
+                                 "allied_ward":"bool","enemy_inhibitor_area":"bool"}, inputs)
+        s,c,w = (inputs[k] for k in ("allied_structure","allied_champion","allied_ward"))
+        if sum((s,c,w)) > 1:
+            raise ValueError("ambiguous destination class")
+        result = {"conditional_destination_eligible":not inputs["enemy_inhibitor_area"] and
+                  (s or (inputs["elapsed"] >= inputs["early_limit"] and (c or w))),
+                  "actual_channel_completion":None,"actual_refund":None}
+    elif key == "smite_tier_candidate":
+        _check_reference_inputs({"consumed_stacks":"count","first_threshold":"count",
+                                 "second_threshold":"count","base_damage":"number",
+                                 "first_damage":"number","second_damage":"number"}, inputs)
+        n,a,b = (inputs[k] for k in ("consumed_stacks","first_threshold","second_threshold"))
+        if not 0 < a < b:
+            raise ValueError("invalid upgrade thresholds")
+        tier = 2 if n >= b else 1 if n >= a else 0
+        result = {"conditional_tier":tier,
+                  "conditional_monster_damage":inputs[("base_damage","first_damage","second_damage")[tier]],
+                  "actual_cast_charges":None,"actual_champion_damage":None}
     else:
         raise ValueError("unknown spell pair scenario")
     return {"scenario":key,"result":result,"status":"conditional_arithmetic_only",

@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3 spell × spell interaction resolution (owner 2026-12-10)",
+    "active_batch": "C3 spell pair parameter and component followup",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Qualify 45 spell pair dispositions by exact current scope and component evidence; prioritize repeat Heal, Ignite wounds, Cleanse removal, Exhaust true damage, Teleport channel and Smite race. No champion-specific interactions.",
+    "next": "Resolve recent Heal mark duration, Ignite/Exhaust component removal by Cleanse, true damage eligibility, repeated debuffs, channel cancellation, upgraded Smite champion cast. Spell-only scope; preserve unknowns.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1030,7 +1030,7 @@
       ]
     },
     "spell_pair_resolution": {
-      "baseline": "0db710940b609ad7a6b4f5114f194bd8d960775c",
+      "baseline": "932205470443d0e259d0ac5f6ac0449f685b9d60",
       "evidence": "knowledge/consumer_demand.json#spell_pair_resolution",
       "stats": {
         "identities": 9,
@@ -1038,7 +1038,11 @@
         "same_identity_pairs": 9,
         "total_pairs": 45,
         "publisher_general_relation_pairs": 2,
-        "current_admitted": 0
+        "current_admitted": 0,
+        "parameter_references": 18,
+        "exact_target_parameter_references": 1,
+        "component_mapped_pairs": 45,
+        "component_question_groups": 178
       },
       "prior_ci": [
         {
@@ -1063,7 +1067,14 @@
         }
       ],
       "status": "candidate_native_ci_pending",
-      "prior_queue": "C3/C4 equipment and combat resolution retained; champion-specific interaction deferred."
+      "prior_queue": "C3/C4 equipment and combat resolution retained; champion-specific interaction deferred.",
+      "followup": {
+        "core": 48465043589,
+        "yi": 48465043607,
+        "laboratory": 48465043653,
+        "strategy": 48465043590,
+        "conclusion": "success"
+      }
     }
   }
 }

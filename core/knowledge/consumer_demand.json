@@ -56541,13 +56541,19 @@
           "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
           "https://support.riotgames.com/en-us/wild-rift/gameplay/spells/"
         ],
-        "relation": "Riot support dated 2024-09-24 explicitly confirms reduced restoration on recipients recently healed by Heal. Current factor and window are not established by the publisher article.",
+        "relation": "4.4 explicitly retains half healing for recently affected recipients. 2024 support corroborates qualitative penalty; 6.0 speed duration is separate.",
         "unknown": [
-          "repeat_heal_ratio",
+          "repeat_heal_current_patch_continuity",
           "recipient_mark_duration",
           "whether_speed_is_reduced"
         ],
-        "current_admission": false
+        "current_admission": false,
+        "parameter_reference_ids": [
+          "heal_repeat_factor",
+          "heal_repeat_base",
+          "heal_speed",
+          "heal_speed_duration"
+        ]
       },
       {
         "id": "ignite_wounds",
@@ -56571,7 +56577,11 @@
           "tick_vs_heal_order",
           "repeated_heal_combination"
         ],
-        "current_admission": false
+        "current_admission": false,
+        "parameter_reference_ids": [
+          "ignite_wounds_history",
+          "heal_repeat_factor"
+        ]
       },
       {
         "id": "cleanse_debuff",
@@ -56598,7 +56608,10 @@
           "exhaust_damage_reduction",
           "reapplication_during_immunity"
         ],
-        "current_admission": false
+        "current_admission": false,
+        "parameter_reference_ids": [
+          "cleanse_immunity"
+        ]
       },
       {
         "id": "barrier_pool",
@@ -56713,14 +56726,19 @@
         "source_locators": [
           "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/"
         ],
-        "relation": "6.2 publishes 3.5s channel, structures only in first 360s, and later allied structure/champion/ward destination classes; no exact spell-cast cancellation table.",
+        "relation": "6.2 defines channel and destination limits; 7.3h directly publishes cooldown 180s from 150s. Cancel/refund and concurrent casts remain unknown.",
         "unknown": [
           "same_caster_other_spell_during_channel",
           "enemy_spell_interrupt",
           "target_death",
           "cooldown_refund"
         ],
-        "current_admission": false
+        "current_admission": false,
+        "parameter_reference_ids": [
+          "teleport_cooldown_current",
+          "teleport_channel",
+          "teleport_early_limit"
+        ]
       },
       {
         "id": "smite_variants",
@@ -56738,14 +56756,23 @@
           "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
           "https://support.riotgames.com/en-us/wild-rift/gameplay/spells/"
         ],
-        "relation": "7.3 historical monster cast tiers 600/1000/1400, upgrades at 8/20 consumed conservation stacks. Charges, conservation, cast damage, jungle burn and healing are different mechanisms. Old 2024 support red/blue variants are historical, not assumed current.",
+        "relation": "3.5 explicitly removed Challenger/Challenging Smite; 2024 support retains obsolete variant text. 7.3 introduces two consumed-stack upgrade thresholds and removes cast heal. 3.5 champion-target numbers historical only.",
         "unknown": [
           "champion_target_eligibility",
           "charge_recharge",
           "double_smite_same_tick",
           "burn_prior_value_discontinuity"
         ],
-        "current_admission": false
+        "current_admission": false,
+        "parameter_reference_ids": [
+          "smite_red_removed",
+          "smite_champion_damage",
+          "smite_champion_steal",
+          "smite_champion_steal_duration",
+          "smite_tiers",
+          "smite_consumed_stacks",
+          "smite_cast_heal_removed"
+        ]
       },
       {
         "id": "heal_smite_sustain",
@@ -56770,7 +56797,13 @@
           "jungle_heal_wounds",
           "overheal"
         ],
-        "current_admission": false
+        "current_admission": false,
+        "parameter_reference_ids": [
+          "smite_cast_heal_removed",
+          "smite_large_monster_heal",
+          "smite_jungle_heal",
+          "heal_repeat_factor"
+        ]
       },
       {
         "id": "loadout",
@@ -56819,7 +56852,22 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_shield"
+          ],
+          "second": [
+            "self_shield"
+          ]
+        },
+        "component_questions": [
+          "same-recipient pool vs separate self shields; same-player duplicate legality",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": []
       },
       {
         "entities": [
@@ -56841,7 +56889,26 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_shield"
+          ],
+          "second": [
+            "remove_disables",
+            "remove_spell_debuffs",
+            "disable_immunity"
+          ]
+        },
+        "component_questions": [
+          "shield preservation, cast eligibility under disables",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": [
+          "cleanse_immunity"
+        ]
       },
       {
         "entities": [
@@ -56863,7 +56930,23 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_shield"
+          ],
+          "second": [
+            "enemy_slow",
+            "outgoing_damage_reduction"
+          ]
+        },
+        "component_questions": [
+          "incoming reduction before shield and expiry",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": []
       },
       {
         "entities": [
@@ -56873,6 +56956,7 @@
         "family": "relocation",
         "question": "shield persistence and cast ordering",
         "reference_ids": [
+          "barrier_pool",
           "movement"
         ],
         "same_player_loadout_legal": null,
@@ -56884,7 +56968,22 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_shield"
+          ],
+          "second": [
+            "self_blink"
+          ]
+        },
+        "component_questions": [
+          "shield persistence and cast ordering",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": []
       },
       {
         "entities": [
@@ -56906,7 +57005,24 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_shield"
+          ],
+          "second": [
+            "self_speed",
+            "collision_bypass",
+            "takedown_extension"
+          ]
+        },
+        "component_questions": [
+          "shield persistence; movement is separate",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": []
       },
       {
         "entities": [
@@ -56928,7 +57044,31 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_shield"
+          ],
+          "second": [
+            "self_heal",
+            "ally_heal",
+            "recipient_repeat_mark",
+            "self_speed",
+            "ally_speed"
+          ]
+        },
+        "component_questions": [
+          "heal does not become a shield by default; order at lethal threshold",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": [
+          "heal_repeat_factor",
+          "heal_repeat_base",
+          "heal_speed",
+          "heal_speed_duration"
+        ]
       },
       {
         "entities": [
@@ -56939,7 +57079,7 @@
         "question": "per-tick true damage absorption and expiry",
         "reference_ids": [
           "barrier_pool",
-          "smite_variants"
+          "ignite_wounds"
         ],
         "same_player_loadout_legal": null,
         "contexts": {
@@ -56950,7 +57090,27 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_shield"
+          ],
+          "second": [
+            "enemy_periodic_true_damage",
+            "enemy_wounds",
+            "enemy_vision"
+          ]
+        },
+        "component_questions": [
+          "tick_before_expiry",
+          "tick_at_expiry",
+          "tick_after_expiry",
+          "shield_eligible_for_true_damage"
+        ],
+        "parameter_reference_ids": [
+          "ignite_wounds_history",
+          "heal_repeat_factor"
+        ]
       },
       {
         "entities": [
@@ -56972,7 +57132,36 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_shield"
+          ],
+          "second": [
+            "monster_cast_damage",
+            "upgraded_champion_damage_candidate",
+            "upgraded_champion_speed_steal_candidate",
+            "jungle_burn",
+            "jungle_heal",
+            "large_monster_kill_heal",
+            "charges",
+            "consumed_conservation_stacks"
+          ]
+        },
+        "component_questions": [
+          "champion_target_eligibility",
+          "shield_eligible_for_true_damage",
+          "monster_cast_not_champion_damage"
+        ],
+        "parameter_reference_ids": [
+          "smite_red_removed",
+          "smite_champion_damage",
+          "smite_champion_steal",
+          "smite_champion_steal_duration",
+          "smite_tiers",
+          "smite_consumed_stacks",
+          "smite_cast_heal_removed"
+        ]
       },
       {
         "entities": [
@@ -56993,7 +57182,28 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_shield"
+          ],
+          "second": [
+            "channel",
+            "allied_destination",
+            "cooldown"
+          ]
+        },
+        "component_questions": [
+          "shield persistence and cast interruption",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": [
+          "teleport_cooldown_current",
+          "teleport_channel",
+          "teleport_early_limit"
+        ]
       },
       {
         "entities": [
@@ -57014,7 +57224,28 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "remove_disables",
+            "remove_spell_debuffs",
+            "disable_immunity"
+          ],
+          "second": [
+            "remove_disables",
+            "remove_spell_debuffs",
+            "disable_immunity"
+          ]
+        },
+        "component_questions": [
+          "same-player duplicate legality, overlapping immunity across repeated casts",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": [
+          "cleanse_immunity"
+        ]
       },
       {
         "entities": [
@@ -57025,7 +57256,7 @@
         "question": "slow and outgoing damage reduction checked separately",
         "reference_ids": [
           "cleanse_debuff",
-          "smite_variants"
+          "exhaust_damage"
         ],
         "same_player_loadout_legal": null,
         "contexts": {
@@ -57036,7 +57267,26 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "remove_disables",
+            "remove_spell_debuffs",
+            "disable_immunity"
+          ],
+          "second": [
+            "enemy_slow",
+            "outgoing_damage_reduction"
+          ]
+        },
+        "component_questions": [
+          "slow_remaining",
+          "damage_reduction_remaining",
+          "reapply_during_immunity"
+        ],
+        "parameter_reference_ids": [
+          "cleanse_immunity"
+        ]
       },
       {
         "entities": [
@@ -57058,7 +57308,26 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "remove_disables",
+            "remove_spell_debuffs",
+            "disable_immunity"
+          ],
+          "second": [
+            "self_blink"
+          ]
+        },
+        "component_questions": [
+          "cast after removal vs before removal",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": [
+          "cleanse_immunity"
+        ]
       },
       {
         "entities": [
@@ -57068,6 +57337,7 @@
         "family": "movement",
         "question": "slow removal and speed-buff persistence",
         "reference_ids": [
+          "cleanse_debuff",
           "movement"
         ],
         "same_player_loadout_legal": null,
@@ -57079,7 +57349,28 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "remove_disables",
+            "remove_spell_debuffs",
+            "disable_immunity"
+          ],
+          "second": [
+            "self_speed",
+            "collision_bypass",
+            "takedown_extension"
+          ]
+        },
+        "component_questions": [
+          "slow removal and speed-buff persistence",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": [
+          "cleanse_immunity"
+        ]
       },
       {
         "entities": [
@@ -57101,7 +57392,32 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "remove_disables",
+            "remove_spell_debuffs",
+            "disable_immunity"
+          ],
+          "second": [
+            "self_heal",
+            "ally_heal",
+            "recipient_repeat_mark",
+            "self_speed",
+            "ally_speed"
+          ]
+        },
+        "component_questions": [
+          "whether removal changes wounds/Heal eligibility; same-event order",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": [
+          "cleanse_immunity",
+          "ignite_wounds_history",
+          "heal_repeat_factor"
+        ]
       },
       {
         "entities": [
@@ -57112,7 +57428,7 @@
         "question": "damage ticks, wounds, vision checked separately",
         "reference_ids": [
           "cleanse_debuff",
-          "smite_variants"
+          "ignite_wounds"
         ],
         "same_player_loadout_legal": null,
         "contexts": {
@@ -57123,7 +57439,30 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "remove_disables",
+            "remove_spell_debuffs",
+            "disable_immunity"
+          ],
+          "second": [
+            "enemy_periodic_true_damage",
+            "enemy_wounds",
+            "enemy_vision"
+          ]
+        },
+        "component_questions": [
+          "remaining_dot_ticks",
+          "wounds_remaining",
+          "vision_remaining",
+          "reapply_during_immunity"
+        ],
+        "parameter_reference_ids": [
+          "cleanse_immunity",
+          "ignite_wounds_history",
+          "heal_repeat_factor"
+        ]
       },
       {
         "entities": [
@@ -57145,7 +57484,39 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "remove_disables",
+            "remove_spell_debuffs",
+            "disable_immunity"
+          ],
+          "second": [
+            "monster_cast_damage",
+            "upgraded_champion_damage_candidate",
+            "upgraded_champion_speed_steal_candidate",
+            "jungle_burn",
+            "jungle_heal",
+            "large_monster_kill_heal",
+            "charges",
+            "consumed_conservation_stacks"
+          ]
+        },
+        "component_questions": [
+          "upgraded_champion_eligibility",
+          "speed_steal_removal",
+          "damage_already_resolved"
+        ],
+        "parameter_reference_ids": [
+          "cleanse_immunity",
+          "smite_red_removed",
+          "smite_champion_damage",
+          "smite_champion_steal",
+          "smite_champion_steal_duration",
+          "smite_tiers",
+          "smite_consumed_stacks",
+          "smite_cast_heal_removed"
+        ]
       },
       {
         "entities": [
@@ -57166,7 +57537,30 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "remove_disables",
+            "remove_spell_debuffs",
+            "disable_immunity"
+          ],
+          "second": [
+            "channel",
+            "allied_destination",
+            "cooldown"
+          ]
+        },
+        "component_questions": [
+          "cast during channel, cancellation and immunity",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": [
+          "teleport_cooldown_current",
+          "teleport_channel",
+          "teleport_early_limit"
+        ]
       },
       {
         "entities": [
@@ -57187,7 +57581,26 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "enemy_slow",
+            "outgoing_damage_reduction"
+          ],
+          "second": [
+            "enemy_slow",
+            "outgoing_damage_reduction"
+          ]
+        },
+        "component_questions": [
+          "same_target",
+          "different_targets",
+          "slow_vs_damage_reduction",
+          "refresh_vs_stack"
+        ],
+        "parameter_reference_ids": [
+          "cleanse_immunity"
+        ]
       },
       {
         "entities": [
@@ -57208,7 +57621,23 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "enemy_slow",
+            "outgoing_damage_reduction"
+          ],
+          "second": [
+            "self_blink"
+          ]
+        },
+        "component_questions": [
+          "slow vs blink distance and cast eligibility",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": []
       },
       {
         "entities": [
@@ -57229,7 +57658,25 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "enemy_slow",
+            "outgoing_damage_reduction"
+          ],
+          "second": [
+            "self_speed",
+            "collision_bypass",
+            "takedown_extension"
+          ]
+        },
+        "component_questions": [
+          "slow and speed stacking/caps",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": []
       },
       {
         "entities": [
@@ -57250,7 +57697,27 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "enemy_slow",
+            "outgoing_damage_reduction"
+          ],
+          "second": [
+            "self_heal",
+            "ally_heal",
+            "recipient_repeat_mark",
+            "self_speed",
+            "ally_speed"
+          ]
+        },
+        "component_questions": [
+          "slow and Heal speed boost; healing independent of damage reduction",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": []
       },
       {
         "entities": [
@@ -57271,7 +57738,25 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "enemy_slow",
+            "outgoing_damage_reduction"
+          ],
+          "second": [
+            "enemy_periodic_true_damage",
+            "enemy_wounds",
+            "enemy_vision"
+          ]
+        },
+        "component_questions": [
+          "cast_before_dot",
+          "cast_after_dot",
+          "true_damage_eligibility",
+          "expiry_mid_dot"
+        ],
+        "parameter_reference_ids": []
       },
       {
         "entities": [
@@ -57292,7 +57777,29 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "enemy_slow",
+            "outgoing_damage_reduction"
+          ],
+          "second": [
+            "monster_cast_damage",
+            "upgraded_champion_damage_candidate",
+            "upgraded_champion_speed_steal_candidate",
+            "jungle_burn",
+            "jungle_heal",
+            "large_monster_kill_heal",
+            "charges",
+            "consumed_conservation_stacks"
+          ]
+        },
+        "component_questions": [
+          "champion_cast_vs_monster_cast",
+          "jungle_burn_eligibility",
+          "true_damage_modifier"
+        ],
+        "parameter_reference_ids": []
       },
       {
         "entities": [
@@ -57313,7 +57820,29 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "enemy_slow",
+            "outgoing_damage_reduction"
+          ],
+          "second": [
+            "channel",
+            "allied_destination",
+            "cooldown"
+          ]
+        },
+        "component_questions": [
+          "slow/damage modifier vs interruption",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": [
+          "teleport_cooldown_current",
+          "teleport_channel",
+          "teleport_early_limit"
+        ]
       },
       {
         "entities": [
@@ -57334,7 +57863,22 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_blink"
+          ],
+          "second": [
+            "self_blink"
+          ]
+        },
+        "component_questions": [
+          "separate casters or repeat cast; no duplicate loadout assumption",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": []
       },
       {
         "entities": [
@@ -57355,7 +57899,24 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_blink"
+          ],
+          "second": [
+            "self_speed",
+            "collision_bypass",
+            "takedown_extension"
+          ]
+        },
+        "component_questions": [
+          "blink vs movement buff and collision",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": []
       },
       {
         "entities": [
@@ -57376,7 +57937,26 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_blink"
+          ],
+          "second": [
+            "self_heal",
+            "ally_heal",
+            "recipient_repeat_mark",
+            "self_speed",
+            "ally_speed"
+          ]
+        },
+        "component_questions": [
+          "ally selection before/after relocation",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": []
       },
       {
         "entities": [
@@ -57397,7 +57977,24 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_blink"
+          ],
+          "second": [
+            "enemy_periodic_true_damage",
+            "enemy_wounds",
+            "enemy_vision"
+          ]
+        },
+        "component_questions": [
+          "cast range and target visibility before/after relocation",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": []
       },
       {
         "entities": [
@@ -57407,7 +58004,8 @@
         "family": "range",
         "question": "monster cast range and target selection before/after relocation",
         "reference_ids": [
-          "movement"
+          "movement",
+          "smite_variants"
         ],
         "same_player_loadout_legal": null,
         "contexts": {
@@ -57418,7 +58016,37 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_blink"
+          ],
+          "second": [
+            "monster_cast_damage",
+            "upgraded_champion_damage_candidate",
+            "upgraded_champion_speed_steal_candidate",
+            "jungle_burn",
+            "jungle_heal",
+            "large_monster_kill_heal",
+            "charges",
+            "consumed_conservation_stacks"
+          ]
+        },
+        "component_questions": [
+          "monster cast range and target selection before/after relocation",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": [
+          "smite_red_removed",
+          "smite_champion_damage",
+          "smite_champion_steal",
+          "smite_champion_steal_duration",
+          "smite_tiers",
+          "smite_consumed_stacks",
+          "smite_cast_heal_removed"
+        ]
       },
       {
         "entities": [
@@ -57439,7 +58067,28 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_blink"
+          ],
+          "second": [
+            "channel",
+            "allied_destination",
+            "cooldown"
+          ]
+        },
+        "component_questions": [
+          "cast_before_channel",
+          "cast_during_channel",
+          "cancel_refund",
+          "destination_revalidation"
+        ],
+        "parameter_reference_ids": [
+          "teleport_cooldown_current",
+          "teleport_channel",
+          "teleport_early_limit"
+        ]
       },
       {
         "entities": [
@@ -57460,7 +58109,26 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_speed",
+            "collision_bypass",
+            "takedown_extension"
+          ],
+          "second": [
+            "self_speed",
+            "collision_bypass",
+            "takedown_extension"
+          ]
+        },
+        "component_questions": [
+          "separate self buffs, same-player repeat/duplicate legality",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": []
       },
       {
         "entities": [
@@ -57481,7 +58149,28 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_speed",
+            "collision_bypass",
+            "takedown_extension"
+          ],
+          "second": [
+            "self_heal",
+            "ally_heal",
+            "recipient_repeat_mark",
+            "self_speed",
+            "ally_speed"
+          ]
+        },
+        "component_questions": [
+          "two speed boosts, duration and cap",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": []
       },
       {
         "entities": [
@@ -57502,7 +58191,26 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_speed",
+            "collision_bypass",
+            "takedown_extension"
+          ],
+          "second": [
+            "enemy_periodic_true_damage",
+            "enemy_wounds",
+            "enemy_vision"
+          ]
+        },
+        "component_questions": [
+          "Ignite kill credit extends Ghost if qualifying",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": []
       },
       {
         "entities": [
@@ -57512,7 +58220,9 @@
         "family": "takedown",
         "question": "champion target eligibility/kill credit; jungle movement separate",
         "reference_ids": [
-          "ghost_takedown"
+          "ghost_takedown",
+          "smite_variants",
+          "movement"
         ],
         "same_player_loadout_legal": null,
         "contexts": {
@@ -57523,7 +58233,39 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_speed",
+            "collision_bypass",
+            "takedown_extension"
+          ],
+          "second": [
+            "monster_cast_damage",
+            "upgraded_champion_damage_candidate",
+            "upgraded_champion_speed_steal_candidate",
+            "jungle_burn",
+            "jungle_heal",
+            "large_monster_kill_heal",
+            "charges",
+            "consumed_conservation_stacks"
+          ]
+        },
+        "component_questions": [
+          "champion target eligibility/kill credit; jungle movement separate",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": [
+          "smite_red_removed",
+          "smite_champion_damage",
+          "smite_champion_steal",
+          "smite_champion_steal_duration",
+          "smite_tiers",
+          "smite_consumed_stacks",
+          "smite_cast_heal_removed"
+        ]
       },
       {
         "entities": [
@@ -57544,7 +58286,30 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_speed",
+            "collision_bypass",
+            "takedown_extension"
+          ],
+          "second": [
+            "channel",
+            "allied_destination",
+            "cooldown"
+          ]
+        },
+        "component_questions": [
+          "speed persistence and cast during channel",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": [
+          "teleport_cooldown_current",
+          "teleport_channel",
+          "teleport_early_limit"
+        ]
       },
       {
         "entities": [
@@ -57565,7 +58330,35 @@
         "state": "publisher_general_relation_current_details_unresolved",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_heal",
+            "ally_heal",
+            "recipient_repeat_mark",
+            "self_speed",
+            "ally_speed"
+          ],
+          "second": [
+            "self_heal",
+            "ally_heal",
+            "recipient_repeat_mark",
+            "self_speed",
+            "ally_speed"
+          ]
+        },
+        "component_questions": [
+          "recent_mark_per_recipient",
+          "repeat_heal_half_historical",
+          "mark_duration_and_refresh",
+          "separate_speed_effect"
+        ],
+        "parameter_reference_ids": [
+          "heal_repeat_factor",
+          "heal_repeat_base",
+          "heal_speed",
+          "heal_speed_duration"
+        ]
       },
       {
         "entities": [
@@ -57575,6 +58368,7 @@
         "family": "healing_suppression",
         "question": "wounds ratio, ticks, repeat-Heal overlap",
         "reference_ids": [
+          "repeat_heal",
           "ignite_wounds"
         ],
         "same_player_loadout_legal": null,
@@ -57586,7 +58380,34 @@
         "state": "publisher_general_relation_current_details_unresolved",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_heal",
+            "ally_heal",
+            "recipient_repeat_mark",
+            "self_speed",
+            "ally_speed"
+          ],
+          "second": [
+            "enemy_periodic_true_damage",
+            "enemy_wounds",
+            "enemy_vision"
+          ]
+        },
+        "component_questions": [
+          "wounds_active_at_heal",
+          "repeat_mark_at_heal",
+          "combined_modifier_policy",
+          "clamp_to_missing_health"
+        ],
+        "parameter_reference_ids": [
+          "heal_repeat_factor",
+          "heal_repeat_base",
+          "heal_speed",
+          "heal_speed_duration",
+          "ignite_wounds_history"
+        ]
       },
       {
         "entities": [
@@ -57607,7 +58428,38 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_heal",
+            "ally_heal",
+            "recipient_repeat_mark",
+            "self_speed",
+            "ally_speed"
+          ],
+          "second": [
+            "monster_cast_damage",
+            "upgraded_champion_damage_candidate",
+            "upgraded_champion_speed_steal_candidate",
+            "jungle_burn",
+            "jungle_heal",
+            "large_monster_kill_heal",
+            "charges",
+            "consumed_conservation_stacks"
+          ]
+        },
+        "component_questions": [
+          "heal_mark_scope",
+          "cast_vs_large_monster_kill",
+          "wounds_at_heal",
+          "missing_health"
+        ],
+        "parameter_reference_ids": [
+          "smite_cast_heal_removed",
+          "smite_large_monster_heal",
+          "smite_jungle_heal",
+          "heal_repeat_factor"
+        ]
       },
       {
         "entities": [
@@ -57628,7 +58480,32 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "self_heal",
+            "ally_heal",
+            "recipient_repeat_mark",
+            "self_speed",
+            "ally_speed"
+          ],
+          "second": [
+            "channel",
+            "allied_destination",
+            "cooldown"
+          ]
+        },
+        "component_questions": [
+          "ally selection/range and cast during channel",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": [
+          "teleport_cooldown_current",
+          "teleport_channel",
+          "teleport_early_limit"
+        ]
       },
       {
         "entities": [
@@ -57649,7 +58526,30 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "enemy_periodic_true_damage",
+            "enemy_wounds",
+            "enemy_vision"
+          ],
+          "second": [
+            "enemy_periodic_true_damage",
+            "enemy_wounds",
+            "enemy_vision"
+          ]
+        },
+        "component_questions": [
+          "same_target",
+          "different_targets",
+          "refresh_vs_stack",
+          "kill_credit",
+          "wounds_magnitude"
+        ],
+        "parameter_reference_ids": [
+          "ignite_wounds_history",
+          "heal_repeat_factor"
+        ]
       },
       {
         "entities": [
@@ -57671,7 +58571,41 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "enemy_periodic_true_damage",
+            "enemy_wounds",
+            "enemy_vision"
+          ],
+          "second": [
+            "monster_cast_damage",
+            "upgraded_champion_damage_candidate",
+            "upgraded_champion_speed_steal_candidate",
+            "jungle_burn",
+            "jungle_heal",
+            "large_monster_kill_heal",
+            "charges",
+            "consumed_conservation_stacks"
+          ]
+        },
+        "component_questions": [
+          "target eligibility differs; lethal order only if same target eligible",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": [
+          "smite_red_removed",
+          "smite_champion_damage",
+          "smite_champion_steal",
+          "smite_champion_steal_duration",
+          "smite_tiers",
+          "smite_consumed_stacks",
+          "smite_cast_heal_removed",
+          "ignite_wounds_history",
+          "heal_repeat_factor"
+        ]
       },
       {
         "entities": [
@@ -57692,7 +58626,30 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "enemy_periodic_true_damage",
+            "enemy_wounds",
+            "enemy_vision"
+          ],
+          "second": [
+            "channel",
+            "allied_destination",
+            "cooldown"
+          ]
+        },
+        "component_questions": [
+          "periodic damage interruption and target death",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": [
+          "teleport_cooldown_current",
+          "teleport_channel",
+          "teleport_early_limit"
+        ]
       },
       {
         "entities": [
@@ -57713,7 +58670,45 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "monster_cast_damage",
+            "upgraded_champion_damage_candidate",
+            "upgraded_champion_speed_steal_candidate",
+            "jungle_burn",
+            "jungle_heal",
+            "large_monster_kill_heal",
+            "charges",
+            "consumed_conservation_stacks"
+          ],
+          "second": [
+            "monster_cast_damage",
+            "upgraded_champion_damage_candidate",
+            "upgraded_champion_speed_steal_candidate",
+            "jungle_burn",
+            "jungle_heal",
+            "large_monster_kill_heal",
+            "charges",
+            "consumed_conservation_stacks"
+          ]
+        },
+        "component_questions": [
+          "same_monster",
+          "each_caster_tier",
+          "same_timestamp_order",
+          "first_lethal",
+          "charges_independent"
+        ],
+        "parameter_reference_ids": [
+          "smite_red_removed",
+          "smite_champion_damage",
+          "smite_champion_steal",
+          "smite_champion_steal_duration",
+          "smite_tiers",
+          "smite_consumed_stacks",
+          "smite_cast_heal_removed"
+        ]
       },
       {
         "entities": [
@@ -57723,7 +58718,8 @@
         "family": "channel",
         "question": "cast during channel, objective target range",
         "reference_ids": [
-          "teleport_channel"
+          "teleport_channel",
+          "smite_variants"
         ],
         "same_player_loadout_legal": null,
         "contexts": {
@@ -57734,7 +58730,42 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "monster_cast_damage",
+            "upgraded_champion_damage_candidate",
+            "upgraded_champion_speed_steal_candidate",
+            "jungle_burn",
+            "jungle_heal",
+            "large_monster_kill_heal",
+            "charges",
+            "consumed_conservation_stacks"
+          ],
+          "second": [
+            "channel",
+            "allied_destination",
+            "cooldown"
+          ]
+        },
+        "component_questions": [
+          "cast during channel, objective target range",
+          "source_target_eligibility",
+          "cast_or_effect_order",
+          "current_scope_evidence"
+        ],
+        "parameter_reference_ids": [
+          "teleport_cooldown_current",
+          "teleport_channel",
+          "teleport_early_limit",
+          "smite_red_removed",
+          "smite_champion_damage",
+          "smite_champion_steal",
+          "smite_champion_steal_duration",
+          "smite_tiers",
+          "smite_consumed_stacks",
+          "smite_cast_heal_removed"
+        ]
       },
       {
         "entities": [
@@ -57755,7 +58786,30 @@
         "state": "unresolved_interaction",
         "actual_result": null,
         "current_admission": false,
-        "fixture_executed": false
+        "fixture_executed": false,
+        "effect_components": {
+          "first": [
+            "channel",
+            "allied_destination",
+            "cooldown"
+          ],
+          "second": [
+            "channel",
+            "allied_destination",
+            "cooldown"
+          ]
+        },
+        "component_questions": [
+          "independent_channels",
+          "same_destination",
+          "target_death",
+          "same_timestamp_completion"
+        ],
+        "parameter_reference_ids": [
+          "teleport_cooldown_current",
+          "teleport_channel",
+          "teleport_early_limit"
+        ]
       }
     ],
     "stats": {
@@ -57764,7 +58818,11 @@
       "same_identity_pairs": 9,
       "total_pairs": 45,
       "publisher_general_relation_pairs": 2,
-      "current_admitted": 0
+      "current_admitted": 0,
+      "parameter_references": 18,
+      "exact_target_parameter_references": 1,
+      "component_mapped_pairs": 45,
+      "component_question_groups": 178
     },
     "fixture_execution": "not_executed",
     "runtime_activation_allowed": false,
@@ -57773,6 +58831,349 @@
       "6.0 to 6.0d immunity is an explicit patch transition, not same-scope contradiction.",
       "Ignite 2.4 .60 vs 2024 support .50, community .60: current coefficient unresolved.",
       "No PC or Adventure mode values. No client test."
-    ]
+    ],
+    "parameter_references": [
+      {
+        "id": "heal_repeat_factor",
+        "entity_id": "spell:heal",
+        "source_patch": "4.4",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+        "section": "Gameplay / HEAL",
+        "parameter": "repeat_heal_multiplier",
+        "value": 0.5,
+        "boundary": "Recipient recently affected by Heal; mark duration unknown",
+        "claim_ids": [],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "heal_repeat_base",
+        "entity_id": "spell:heal",
+        "source_patch": "4.4",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+        "section": "Gameplay / HEAL",
+        "parameter": "heal_amount_range",
+        "value": [
+          90,
+          370
+        ],
+        "boundary": "Historical amount for self and most wounded nearby ally",
+        "claim_ids": [],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "heal_speed",
+        "entity_id": "spell:heal",
+        "source_patch": "4.4",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+        "section": "Gameplay / HEAL",
+        "parameter": "speed_ratio",
+        "value": 0.3,
+        "boundary": "No claim speed is halved",
+        "claim_ids": [],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "heal_speed_duration",
+        "entity_id": "spell:heal",
+        "source_patch": "6.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+        "section": "Summoner Spells / Heal",
+        "parameter": "speed_duration",
+        "value": 2,
+        "boundary": "Speed duration, not repeat mark duration",
+        "claim_ids": [
+          "breadth-6.0-spell-heal-effect-duration-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "teleport_cooldown_current",
+        "entity_id": "spell:teleport",
+        "source_patch": "7.3h",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+        "section": "Spells / Teleport",
+        "parameter": "cooldown",
+        "value": 180,
+        "boundary": "Direct delta from 150; not cancellation/refund",
+        "claim_ids": [
+          "7.3h-teleport-cooldown"
+        ],
+        "status": "exact_target_publisher_parameter",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "teleport_channel",
+        "entity_id": "spell:teleport",
+        "source_patch": "6.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/",
+        "section": "SPELLS / TELEPORT",
+        "parameter": "channel_time",
+        "value": 3.5,
+        "boundary": "Successful uninterrupted channel",
+        "claim_ids": [
+          "spells1-6.2-teleport-effect-channel-time-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "teleport_early_limit",
+        "entity_id": "spell:teleport",
+        "source_patch": "6.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/",
+        "section": "SPELLS / TELEPORT",
+        "parameter": "early_structure_only_seconds",
+        "value": 360,
+        "boundary": "Allied structures only early; enemy inhibitor exclusion",
+        "claim_ids": [
+          "spells1-6.2-teleport-effect-initial-structure-only-time-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "smite_red_removed",
+        "entity_id": "spell:smite",
+        "source_patch": "3.5",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-5/",
+        "section": "JUNGLE / ADJUSTMENTS TO SMITE, CHALLENGER SMITE, AND CHILLING SMITE",
+        "parameter": "challenging_smite_removed",
+        "value": true,
+        "boundary": "Explicit historical removal; outdated support cannot resurrect",
+        "claim_ids": [],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "smite_champion_damage",
+        "entity_id": "spell:smite",
+        "source_patch": "3.5",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-5/",
+        "section": "JUNGLE / ADJUSTMENTS TO SMITE, CHALLENGER SMITE, AND CHILLING SMITE",
+        "parameter": "chilling_champion_damage_range",
+        "value": [
+          38,
+          184
+        ],
+        "boundary": "Historical champion damage only",
+        "claim_ids": [],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "smite_champion_steal",
+        "entity_id": "spell:smite",
+        "source_patch": "3.5",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-5/",
+        "section": "JUNGLE / ADJUSTMENTS TO SMITE, CHALLENGER SMITE, AND CHILLING SMITE",
+        "parameter": "chilling_speed_steal",
+        "value": 0.25,
+        "boundary": "Historical champion speed steal",
+        "claim_ids": [],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "smite_champion_steal_duration",
+        "entity_id": "spell:smite",
+        "source_patch": "3.5",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-5/",
+        "section": "JUNGLE / ADJUSTMENTS TO SMITE, CHALLENGER SMITE, AND CHILLING SMITE",
+        "parameter": "chilling_speed_steal_seconds",
+        "value": 2,
+        "boundary": "Historical duration; stacking unknown",
+        "claim_ids": [],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "smite_cast_heal_removed",
+        "entity_id": "spell:smite",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Jungle / Smite Adjustments",
+        "parameter": "cast_heal_removed",
+        "value": true,
+        "boundary": "Large monster kill heal replaces cast heal",
+        "claim_ids": [
+          "spells1-7.3-smite-effect-rule-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "smite_tiers",
+        "entity_id": "spell:smite",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Jungle / Smite Upgrade Rules",
+        "parameter": "monster_cast_tiers",
+        "value": [
+          600,
+          1000,
+          1400
+        ],
+        "boundary": "Not champion cast damage",
+        "claim_ids": [
+          "7.3-smite-initial",
+          "7.3-smite-upgrade1",
+          "7.3-smite-upgrade2"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "smite_consumed_stacks",
+        "entity_id": "spell:smite",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Jungle / Smite Upgrade Rules",
+        "parameter": "upgrade_consumed_stacks",
+        "value": [
+          8,
+          20
+        ],
+        "boundary": "Cumulative consumed stacks, not charges",
+        "claim_ids": [
+          "7.3-smite-stacks1",
+          "7.3-smite-stacks2"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "smite_large_monster_heal",
+        "entity_id": "spell:smite",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Jungle / Smite Adjustments",
+        "parameter": "large_monster_kill_heal_range",
+        "value": [
+          100,
+          260
+        ],
+        "boundary": "Monster level capped at 9; no interpolation",
+        "claim_ids": [
+          "spells1-7.3-smite-heal-large-monster-kill-range-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "smite_jungle_heal",
+        "entity_id": "spell:smite",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Jungle / Smite Adjustments",
+        "parameter": "jungle_heal_per_second_range",
+        "value": [
+          5,
+          35
+        ],
+        "boundary": "Champion level scaling, separate from kill heal",
+        "claim_ids": [
+          "spells1-7.3-smite-heal-per-second-range-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "cleanse_immunity",
+        "entity_id": "spell:cleanse",
+        "source_patch": "6.0d",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0d/",
+        "section": "Summoner Spells / Cleanse",
+        "parameter": "disable_immunity_seconds",
+        "value": 0.25,
+        "boundary": "Not proof of immunity to all debuffs",
+        "claim_ids": [
+          "breadth2-6.0d-spell-cleanse-effect-cc-immunity-duration-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "ignite_wounds_history",
+        "entity_id": "spell:ignite",
+        "source_patch": "2.4",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4/",
+        "section": "Summoner Spells / Ignite",
+        "parameter": "wounds_ratio",
+        "value": 0.6,
+        "boundary": "2024 support .50 conflict retained",
+        "claim_ids": [
+          "spells1-2.4-ignite-effect-healing-reduction-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      }
+    ],
+    "followup": {
+      "baseline": "932205470443d0e259d0ac5f6ac0449f685b9d60",
+      "source_review_date": "2026-12-10",
+      "prior_ci": {
+        "core": 48465043589,
+        "yi": 48465043607,
+        "laboratory": 48465043653,
+        "strategy": 48465043590,
+        "conclusion": "success"
+      },
+      "pair_reference_corrections": 9,
+      "source_conflicts": [
+        {
+          "subject": "smite_variant",
+          "resolution": "3.5 explicitly removes red Smite; 2024 support text is outdated.",
+          "sources": [
+            "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-5/",
+            "https://support.riotgames.com/en-us/wild-rift/gameplay/spells/"
+          ]
+        },
+        {
+          "subject": "ignite_wounds",
+          "resolution": "Historical .60 and 2024 support .50; current unknown.",
+          "sources": [
+            "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4/",
+            "https://support.riotgames.com/en-us/wild-rift/gameplay/spells/"
+          ]
+        },
+        {
+          "subject": "smite_champion_cast",
+          "resolution": "Community tooltip reports upgraded 40 true damage and .25 speed steal for 2s; no current admission.",
+          "sources": [
+            "https://wrstats.app/en/spells/smite",
+            "https://wrpocket.app/en/spells/smite"
+          ],
+          "status": "discovery_only"
+        },
+        {
+          "subject": "cleanse_spell_debuff_components",
+          "resolution": "Community suggests Ignite/Exhaust eligible; component removal not established.",
+          "sources": [
+            "https://hasagi.gg/summoner-spell-anti-cc-cleanse-datang-ke-wild-rift-ini-yang-harus-kamu-tahu/",
+            "https://www.riftpatchnotes.com/system/summoner-spells"
+          ],
+          "status": "discovery_only"
+        },
+        {
+          "subject": "heal_recent_mark_duration",
+          "resolution": "Not specified in 4.4; do not substitute speed duration or PC value.",
+          "sources": [
+            "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/"
+          ]
+        },
+        {
+          "subject": "excluded_mode_spell_changes",
+          "resolution": "6.0 enhanced spell effects in special-mode section excluded.",
+          "sources": [
+            "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/"
+          ]
+        }
+      ],
+      "limitations": "Exact target parameter is not a full current pair admission. No client."
+    }
   }
 }

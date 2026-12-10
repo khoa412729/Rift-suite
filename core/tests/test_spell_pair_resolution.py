@@ -72,3 +72,54 @@ class SpellPairResolutionTests(unittest.TestCase):
         for value in (-1,float("nan"),float("inf"),True):
             with self.assertRaises(ValueError):
                 spell_pair_scenario("shield_tick",eligible_damage=value,active_eligible_shield=50)
+
+    def test_parameter_receipts_and_scope(self):
+        r=self.d["spell_pair_resolution"]
+        self.assertEqual(len(r["parameter_references"]),18)
+        self.assertEqual(len({x["id"] for x in r["parameter_references"]}),18)
+        self.assertEqual(r["stats"]["exact_target_parameter_references"],1)
+        for p in r["pairs"]:
+            a,b=p["entities"]
+            x=spell_pair_reference(self.d,self.rows,a,b)
+            self.assertTrue(x["effect_components"]["first"])
+            self.assertTrue(x["effect_components"]["second"])
+            self.assertTrue(x["component_questions"])
+            self.assertEqual(set(x["parameter_reference_ids"]),{z["id"] for z in x["parameter_references"]})
+            self.assertTrue(all(not z["current_interaction_admitted"] for z in x["parameter_references"]))
+        h=spell_pair_reference(self.d,self.rows,"spell:heal","spell:heal")
+        self.assertEqual(next(z["value"] for z in h["parameter_references"] if z["id"]=="heal_repeat_factor"),.5)
+        t=spell_pair_reference(self.d,self.rows,"spell:flash","spell:teleport")
+        self.assertEqual(next(z["value"] for z in t["parameter_references"] if z["id"]=="teleport_cooldown_current"),180)
+        bad=deepcopy(self.d)
+        next(z for z in bad["spell_pair_resolution"]["parameter_references"] if z["id"]=="teleport_cooldown_current")["source_patch"]="7.3g"
+        with self.assertRaises(ValueError):
+            spell_pair_reference(bad,self.rows,"spell:flash","spell:teleport")
+
+    def test_heal_overlap_policy_unknown(self):
+        x=spell_pair_scenario("heal_overlap_comparison",raw_heal=200,missing_health=500,
+                              repeat_multiplier=.5,wounds_ratio=.6)["result"]
+        self.assertAlmostEqual(x["multiplicative"],40)
+        self.assertAlmostEqual(x["strongest_only"],80)
+        self.assertEqual(x["additive_reductions"],0)
+        self.assertIsNone(x["actual_combination_policy"])
+
+    def test_teleport_boundary_conditional(self):
+        a=dict(early_limit=360,allied_structure=False,allied_champion=True,
+               allied_ward=False,enemy_inhibitor_area=False)
+        for sec,expected in ((359.99,False),(360,True),(361,True)):
+            x=spell_pair_scenario("teleport_destination_candidate",elapsed=sec,**a)["result"]
+            self.assertEqual(x["conditional_destination_eligible"],expected)
+            self.assertIsNone(x["actual_channel_completion"])
+        a["enemy_inhibitor_area"]=True
+        self.assertFalse(spell_pair_scenario("teleport_destination_candidate",elapsed=400,**a)["result"]["conditional_destination_eligible"])
+
+    def test_smite_upgrade_not_charges(self):
+        for n,expected in ((0,600),(7,600),(8,1000),(19,1000),(20,1400),(40,1400)):
+            x=spell_pair_scenario("smite_tier_candidate",consumed_stacks=n,first_threshold=8,
+                second_threshold=20,base_damage=600,first_damage=1000,second_damage=1400)["result"]
+            self.assertEqual(x["conditional_monster_damage"],expected)
+            self.assertIsNone(x["actual_cast_charges"])
+            self.assertIsNone(x["actual_champion_damage"])
+        with self.assertRaises(ValueError):
+            spell_pair_scenario("smite_tier_candidate",consumed_stacks=7.5,first_threshold=8,
+                second_threshold=20,base_damage=600,first_damage=1000,second_damage=1400)
