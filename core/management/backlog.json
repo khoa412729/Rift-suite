@@ -867,7 +867,7 @@
     "planning_only": false,
     "status": "final_static_review_closed_candidate_native_ci_pending_empirical_deferred",
     "evidence": "knowledge/rune_spell_resolution.json",
-    "next": "Complete remaining source-limited single item effect/stat and exception gaps; use normalized pointer projection and integrated 97-item review. Do not start item × rune until executable gaps are addressed.",
+    "next": "Continue unresolved individual-item effect components, complete stat sets and precise exceptions across all 177 candidates. Use existing scoped ledger links rather than duplicate data; 45 residual reviews recorded, not closure.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1457,7 +1457,7 @@
     "item_single_review": {
       "baseline": "85a4c6065c4bc3bae2708a345ed6e1538d828cd7",
       "receipt": "knowledge/item_single_review.json",
-      "status": "single_item_integrated_depth_partial_ci_pending",
+      "status": "single_item_residual_depth_partial_ci_pending",
       "catalog_candidates": 177,
       "strict_identities": 175,
       "quantitative_reference_identities": 136,
@@ -1552,7 +1552,7 @@
       ],
       "recipe_dispositions": 177,
       "residual_recipe_dispositions": 20,
-      "publisher_depth_rows": 165,
+      "publisher_depth_rows": 178,
       "empirical_confirmation_required_for_static_work": false,
       "parameter_followup_rows": 50,
       "parameter_followup_identities": 36,
@@ -1567,6 +1567,24 @@
         "ci": "pending",
         "external_empirical_required": false,
         "remaining_without_supplemental_publisher_depth": 45
+      },
+      "residual_depth_pass": {
+        "baseline": "b9258d3d27a9f3a7a1b6657f7b38926962aea457",
+        "reviewed_residual": 45,
+        "added_publisher_rows": 13,
+        "added_supplemental_identities": 9,
+        "remaining_without_supplemental_publisher_depth": 36,
+        "community_reference_rows": 3,
+        "strict_claim_links": 160,
+        "all_source_fields_closed": false,
+        "ci": "pending",
+        "external_empirical_required": false,
+        "prior_ci": [
+          48505781698,
+          48505773854,
+          48505773564,
+          48505773723
+        ]
       }
     }
   }

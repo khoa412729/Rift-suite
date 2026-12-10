@@ -1351,7 +1351,7 @@ def single_item_depth_catalog(review, candidate_ids):
     for row in data.get("publisher_fields", []):
         entity, patch = row["entity_id"], row["source_patch"]
         if (entity not in candidate_ids or (entity, patch) in fields
-                or patch not in ("4.4","4.4a","5.2","7.0","7.0d","7.1e","7.1g","7.2","7.2a","7.2c","7.2e","7.3","7.3a","7.3b","7.3d","7.3f","7.3g","7.3h")
+                or patch not in ("4.4","4.4a","5.2","6.3","7.0","7.0d","7.1e","7.1g","7.2","7.2a","7.2c","7.2e","7.3","7.3a","7.3b","7.3d","7.3f","7.3g","7.3h")
                 or row["source_locator"] != _single_item_publisher_url(patch)
                 or row["source_id"] != "riot_global"
                 or row["map"] != "summoners_rift" or row["mode"] != "standard_balance"
@@ -1471,6 +1471,53 @@ def single_item_field_review(projection):
             "runtime_activation_allowed":False}
 
 
+def residual_single_item_depth_catalog(review, records, receipt, candidate_ids):
+    """Validate residual review pointers and minimal community facts; never admit."""
+    data = review.get("depth_review", {}).get("residual_depth_pass")
+    if not data:
+        return {}, {}
+    entries = data["rows"]
+    original = review["depth_review"]["integrated_depth_pass"]["reviewed_rows"]
+    expected = {r["entity_id"] for r in original if not r["publisher_depth_added"]}
+    if len(entries) != 45 or {r["entity_id"] for r in entries} != expected or len(expected) != 45:
+        raise ValueError("residual single item identity mismatch")
+    by_id = {r["id"]: r for r in records}
+    out = {}
+    for row in entries:
+        entity = row["entity_id"]
+        if entity not in candidate_ids or row["current_admission"] is not False:
+            raise ValueError("invalid residual identity or admission")
+        ids = row["strict_publisher_claim_ids"]
+        if len(ids) != len(set(ids)) or set(ids) != {cid for group in row["field_claim_ids"].values() for cid in group}:
+            raise ValueError("residual duplicate or ungrouped reference")
+        for field, group in row["field_claim_ids"].items():
+            for cid in group:
+                claim = by_id.get(cid)
+                scope = receipt["reviewed_claims"].get(cid)
+                if (not claim or not scope or scope["map"] != "summoners_rift"
+                        or receipt["aliases"].get(claim["entity_id"], claim["entity_id"]) != entity
+                        or claim["field"] != field or claim["domain"] != "item"
+                        or claim["source_id"] != "riot_global" or claim["mode"] != "standard_balance"
+                        or claim["region"] != "global" or claim["value"] is None
+                        or patch_order(claim["patch"]) > patch_order("7.3h")
+                        or any(scope[k] != claim[k] for k in ("entity_id","patch","field","source_locator"))):
+                    raise ValueError("invalid residual publisher reference")
+        out[entity] = row
+    community = {}
+    for row in data["community_rows"]:
+        entity = row["entity_id"]
+        if (entity not in expected or entity in community or row["source_id"] != "wrpocket"
+                or not row["source_locator"].startswith("https://wrpocket.app/en/items/")
+                or row["source_patch"] != "unknown" or row["map"] != "summoners_rift"
+                or row["mode"] != "standard_balance" or row["current_admission"] is not False
+                or row["upstream_independence"] != "unresolved"):
+            raise ValueError("invalid residual community reference")
+        for value in row["parameters"].values():
+            _number(value)
+        community[entity] = row
+    return out, community
+
+
 def single_item_profiles(records, demand, review):
     """Join existing evidence pointers for each single-item candidate, without admission."""
     if (review["target_patch"], review["map"], review["mode"], review["region"]) != (
@@ -1533,6 +1580,7 @@ def single_item_profiles(records, demand, review):
     community = community_single_item_catalog(review)
     residual_recipes = residual_recipe_catalog(review, set(candidates))
     depth = single_item_depth_catalog(review, set(candidates))
+    residual_depth, residual_community = residual_single_item_depth_catalog(review, records, receipt, set(candidates))
     conflicts = review.get("depth_review", {}).get("source_conflicts", [])
     records_by_id = {r["id"]: r for r in records}
     rows = []
@@ -1559,6 +1607,8 @@ def single_item_profiles(records, demand, review):
             "historical_static_modifiers": modifiers.get(entity, []),
             "unresolved_effect": residual.get(entity),
             "community_reference": community.get(entity),
+            "residual_depth_review": residual_depth.get(entity),
+            "residual_community_reference": residual_community.get(entity),
             "publisher_depth": [v for (e,p),v in depth.items() if e == entity],
             "depth_arithmetic_keys": sorted(k for k, spec in SINGLE_ITEM_DEPTH_REFERENCES.items() if spec[0] == entity and (entity,spec[1]) in depth),
             "depth_conflicts": [v for v in conflicts if v["entity_id"] == entity],
@@ -1638,6 +1688,7 @@ def single_item_source_index(row, records_by_id):
         key = (source or "unknown", locator, patch or "unknown")
         groups.setdefault(key, set()).add(claim)
     claim_ids = set(row["rule_claim_ids"])
+    claim_ids.update((row.get("residual_depth_review") or {}).get("strict_publisher_claim_ids", []))
     for claim in row["price_claims"] + row["stat_claims"] + row["effect_claims"]:
         claim_ids.update(claim["history_claim_ids"])
     for claim_id in sorted(claim_ids):
@@ -1646,7 +1697,7 @@ def single_item_source_index(row, records_by_id):
             add(claim["source_id"], claim["source_locator"], claim["patch"], claim_id)
     for ref in row["publisher_depth"]:
         add(ref["source_id"], ref["source_locator"], ref["source_patch"], "publisher_depth")
-    for key in ("historical_recipe", "community_recipe", "residual_recipe_reference", "community_reference"):
+    for key in ("historical_recipe", "community_recipe", "residual_recipe_reference", "community_reference", "residual_community_reference"):
         ref = row.get(key)
         if ref:
             add(ref.get("source_id", "riot_global"), ref.get("source_locator"), ref.get("source_patch", "unknown"), key)

@@ -260,3 +260,28 @@ class SingleItemReview(unittest.TestCase):
         red=next(x for x in self.by["item:redemption"]["publisher_depth"] if x["source_patch"]=="7.2")
         self.assertTrue(red["parameters"]["usable_while_dead"])
         self.assertFalse(red["current_admission"])
+
+    def test_residual_depth_pass_uses_exact_claims(self):
+        data=self.review["depth_review"]["residual_depth_pass"]
+        self.assertEqual(len(data["rows"]),45)
+        self.assertEqual(sum(r["residual_depth_review"] is not None for r in self.by.values()),45)
+        self.assertEqual(sum(r["residual_community_reference"] is not None for r in self.by.values()),3)
+        shojin=next(x for x in self.by["item:spear-of-shojin"]["publisher_depth"] if x["source_patch"]=="7.0")
+        self.assertTrue(shojin["parameters"]["dragon_awakening_removed"])
+        self.assertEqual(shojin["parameters"]["stack_cap"],4)
+        self.assertEqual(self.by["item:rod-of-ages"]["residual_community_reference"]["parameters"]["veteran_stack_cap"],10)
+        self.assertEqual(self.by["item:warmog-s-armor"]["residual_community_reference"]["parameters"]["no_damage_seconds"],5)
+        self.assertNotIn("7.3g",{x["source_patch"] for x in self.by["item:warmog-s-armor"]["publisher_depth"]})
+        merc=next(x for x in self.by["item:mercurial-scimitar"]["publisher_depth"] if x["source_patch"]=="7.3")
+        self.assertEqual(merc["parameters"]["lifesteal_ratio"],.12)
+        for mutation in ("reference","mode","admission"):
+            bad=deepcopy(self.review)
+            residual=bad["depth_review"]["residual_depth_pass"]
+            if mutation=="reference":
+                residual["rows"][0]["strict_publisher_claim_ids"].append("invalid")
+            elif mutation=="mode":
+                residual["community_rows"][0]["map"]="howling_abyss"
+            else:
+                residual["rows"][0]["current_admission"]=True
+            with self.assertRaises(ValueError):
+                single_item_profiles(self.records,self.demand,bad)

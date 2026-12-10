@@ -1977,7 +1977,7 @@
     }
   ],
   "limitations": [
-    "Community locators only; do not ingest numerical coefficients or copy descriptions.",
+    "Earlier discovery-only restriction superseded by owner direction 2026-12-10: isolated community facts permitted for internal reference, not bulk ingestion, current admission or redistribution.",
     "No live purchase legality, passive absence, current complete formula or current patch carry-forward asserted.",
     "Historical recipe prices are not live prices; no cross-item combat interaction, runtime or scoring changes.",
     "Two broader catalog candidates outside strict receipt must not enter strict selection."
@@ -5101,9 +5101,232 @@
         "map": "summoners_rift",
         "mode": "standard_balance",
         "parameters": {
-          "physical_vamp_removed": true
+          "physical_vamp_removed": true,
+          "lifesteal_ratio": 0.12
         },
-        "limitation": "Publisher states replacement by lifesteal; amount not restated in this row.",
+        "limitation": "Physical vamp explicitly replaced by 12% lifesteal; not an additive stat.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:spear-of-shojin",
+        "source_patch": "7.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "section": "Standard item section / spear-of-shojin",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3100,
+          "health": 450,
+          "ad": 45,
+          "ability_haste_removed": true,
+          "basic_ability_haste": 25,
+          "damage_amp_per_stack": 0.03,
+          "stack_cap": 4,
+          "duration_seconds": 6,
+          "rising_dragon_removed": true,
+          "dragon_awakening_removed": true
+        },
+        "limitation": "Ability damage to enemies or monsters grants stacks; amplification covers champion ability and passive damage. No ultimate-cast condition remains in this historical redesign; stack refresh semantics unspecified.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:maw-of-malmortius",
+        "source_patch": "7.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "section": "Standard item section / maw-of-malmortius",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "health_threshold_ratio": 0.35,
+          "shield_min": 220,
+          "shield_max": 530,
+          "shield_duration_seconds": 3,
+          "combat_omnivamp_ratio": 0.1,
+          "demonbane_removed": true
+        },
+        "limitation": "Incoming magic damage crossing HP threshold triggers magic-only shield; omnivamp persists through combat. Shield level interpolation and exact combat exit unspecified.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:thornmail",
+        "source_patch": "7.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "section": "Standard item section / thornmail",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "thorns_base": 20,
+          "thorns_bonus_armor_ratio": 0.06,
+          "thorns_bonus_health_ratio": 0.02,
+          "wounds_seconds": 3
+        },
+        "limitation": "Separate reflected magic damage on being attacked and anti-heal on attacking/damaging or being attacked by enemy champions. Wounds magnitude not restated; no same-event ordering assumed.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:thornmail",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / thornmail",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "thorns_bonus_health_ratio": 0.01
+        },
+        "limitation": "Later Thorns health coefficient delta; do not apply older 2% term as current.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:warmog-s-armor",
+        "source_patch": "7.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "section": "Standard item section / warmog-s-armor",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "health_regen_ratio": 1,
+          "ability_haste": 20,
+          "regen_max_health_per_second": 0.035,
+          "received_heal_shield_amp": 0.3
+        },
+        "limitation": "Blessed applies to received healing and shielding; Warmog regeneration eligibility not restated.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:radiant-virtue",
+        "source_patch": "6.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3/",
+        "section": "Standard item section / radiant-virtue",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2850,
+          "health": 300,
+          "armor": 45,
+          "ability_haste": 15,
+          "ultimate_max_health_ratio": 0.125,
+          "duration_seconds": 6,
+          "ally_range_units": 1200,
+          "heal_owner_max_health_per_second": 0.03,
+          "cooldown_seconds": 60,
+          "ranged_heal_multiplier": 0.5
+        },
+        "limitation": "Ultimate cast initiates temporary max HP gain and healing for self and nearby allies; heal uses owner max HP; ranged reduction stated, exact sampling/tick order not specified.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:rod-of-ages",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / rod-of-ages",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2700,
+          "ap": 50,
+          "health": 350,
+          "mana": 400,
+          "veteran_health_per_stack": 15,
+          "veteran_mana_per_stack": 30,
+          "veteran_ap_per_stack": 4
+        },
+        "limitation": "Veteran per-stack stats explicitly stated; parenthetical totals inconsistent with a single inferred stack count. Do not derive stack cap or schedule from those totals.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:goredrinker",
+        "source_patch": "7.3f",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "section": "Standard item section / goredrinker",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "health": 400
+        },
+        "limitation": "Additional HP change omitted by existing ledger AD-only claim. AD 45 already retained there.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:navori-quickblades",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / navori-quickblades",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2650,
+          "attack_speed_ratio": 0.4,
+          "movement_speed_ratio": 0.04
+        },
+        "limitation": "New base-stat delta; older 7.1b attack-trigger rule retained separately. No ultimate cooldown reduction inferred.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:jaurim-s-fist",
+        "source_patch": "4.4",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+        "section": "Standard item section / jaurim-s-fist",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 1100,
+          "health": 175
+        },
+        "limitation": "Historical price and health change; 7.3 recipe price pointer supersedes historical price only.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:rod-of-ages",
+        "source_patch": "7.3f",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "section": "Standard item section / rod-of-ages",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "mana_refund_ratio": 0.2,
+          "veteran_health_per_stack": 20,
+          "veteran_mana_per_stack": 40
+        },
+        "limitation": "Published deltas; existing ledger is linked rather than used as proof of whole current profile.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:maw-of-malmortius",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / maw-of-malmortius",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "cooldown_seconds": 75
+        },
+        "limitation": "Lifeline cooldown delta; threshold not repeated.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:warmog-s-armor",
+        "source_patch": "7.3b",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+        "section": "Standard item section / warmog-s-armor",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "health_threshold": 1250
+        },
+        "limitation": "Threshold adjustment. Publisher does not explicitly state bonus vs max health here; community effect text separately supplies bonus-health interpretation.",
         "current_admission": false
       }
     ],
@@ -5208,6 +5431,22 @@
         "field": "effect.form",
         "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
         "disposition": "Standard Rift active area burst; alternate modes retain previous stats/effect; separate source scope, not same-item numeric conflict."
+      },
+      {
+        "entity_id": "item:rod-of-ages",
+        "field": "effect.veteran_stack_cap",
+        "publisher": {
+          "patch": "7.2",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "note": "Per-stack values and parenthetical totals do not identify one coherent count."
+        },
+        "community": {
+          "patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items/rod-of-ages",
+          "stack_cap": 10,
+          "period_seconds": 35
+        },
+        "disposition": "Do not derive cap from inconsistent publisher totals; use community scoped cadence and cap only. Preserve disagreement and avoid current admission."
       }
     ],
     "catalog_boundary": {
@@ -10910,6 +11149,1733 @@
       "current_admission": false,
       "normalized_inherited_stat_keys": 22,
       "remaining_without_supplemental_publisher_depth": 45
+    },
+    "residual_depth_pass": {
+      "baseline": "b9258d3d27a9f3a7a1b6657f7b38926962aea457",
+      "reviewed_at": "2026-12-10",
+      "original_residual_count": 45,
+      "rows": [
+        {
+          "entity_id": "item:b-f-sword",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.3-item-b-f-sword-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.3-item-b-f-sword-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "ad"
+          ],
+          "profile_kind": "stat_only_candidate_not_passive_absence",
+          "effect_scope": "no independent effect established by reviewed references; omission not proof of absence",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "passive_absence",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:blasting-wand",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.2-item-blasting-wand-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.2-item-blasting-wand-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "ap"
+          ],
+          "profile_kind": "stat_only_candidate_not_passive_absence",
+          "effect_scope": "no independent effect established by reviewed references; omission not proof of absence",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "passive_absence",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:boots-of-speed",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.2-item-boots-of-speed-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.2-item-boots-of-speed-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "ms"
+          ],
+          "profile_kind": "stat_only_candidate_not_passive_absence",
+          "effect_scope": "no independent effect established by reviewed references; omission not proof of absence",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "passive_absence",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:bramble-vest",
+          "strict_publisher_claim_ids": [
+            "itemdepth2-2.4-item-bramble-vest-effect-duration-20261209",
+            "itemdepth2-2.4-item-bramble-vest-effect-thorns-damage-20261209",
+            "itemdepth2-4.1-item-bramble-vest-effect-thorns-damage-20261209",
+            "itemdepth2-7.0-item-bramble-vest-effect-purchase-exclusivity-20261209"
+          ],
+          "field_claim_ids": {
+            "effect.thorns_damage": [
+              "itemdepth2-2.4-item-bramble-vest-effect-thorns-damage-20261209",
+              "itemdepth2-4.1-item-bramble-vest-effect-thorns-damage-20261209"
+            ],
+            "effect.duration": [
+              "itemdepth2-2.4-item-bramble-vest-effect-duration-20261209"
+            ],
+            "effect.purchase_exclusivity": [
+              "itemdepth2-7.0-item-bramble-vest-effect-purchase-exclusivity-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "armor"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Historical 4.1 Thorns formula and 2.4 antiheal duration are separate; 7.0 Thorns exclusivity is not proof that all trigger behavior is unchanged.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:brawler-s-gloves",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.3-item-brawler-s-gloves-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.3-item-brawler-s-gloves-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "crit"
+          ],
+          "profile_kind": "stat_only_candidate_not_passive_absence",
+          "effect_scope": "no independent effect established by reviewed references; omission not proof of absence",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "passive_absence",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:catalyst-of-aeons",
+          "strict_publisher_claim_ids": [
+            "itemdepth2-6.1b-item-catalyst-of-aeons-price-20261209",
+            "itemdepth2-7.0-item-catalyst-of-aeons-effect-purchase-exclusivity-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itemdepth2-6.1b-item-catalyst-of-aeons-price-20261209"
+            ],
+            "effect.purchase_exclusivity": [
+              "itemdepth2-7.0-item-catalyst-of-aeons-effect-purchase-exclusivity-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "hp",
+            "mana"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Reuse existing community Eternity terms, no extra duplicate receipt; per-cast/toggle sampling remains source-limited.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:caulfield-s-warhammer",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.3-item-caulfield-s-warhammer-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.3-item-caulfield-s-warhammer-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "ad",
+            "haste"
+          ],
+          "profile_kind": "stat_only_candidate_not_passive_absence",
+          "effect_scope": "no independent effect established by reviewed references; omission not proof of absence",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "passive_absence",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:chain-vest",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.3-item-chain-vest-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.3-item-chain-vest-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "armor"
+          ],
+          "profile_kind": "stat_only_candidate_not_passive_absence",
+          "effect_scope": "no independent effect established by reviewed references; omission not proof of absence",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "passive_absence",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:chempunk-chainsword",
+          "strict_publisher_claim_ids": [
+            "breadth-4.4-item-chempunk-chainsword-effect-rule-20261209",
+            "wide5-4.4b-item-chempunk-chainsword-stats-attack_damage-20261209",
+            "wide5-4.4b-item-chempunk-chainsword-stats-health-20261209"
+          ],
+          "field_claim_ids": {
+            "effect.rule": [
+              "breadth-4.4-item-chempunk-chainsword-effect-rule-20261209"
+            ],
+            "stats.attack_damage": [
+              "wide5-4.4b-item-chempunk-chainsword-stats-attack_damage-20261209"
+            ],
+            "stats.health": [
+              "wide5-4.4b-item-chempunk-chainsword-stats-health-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "ad",
+            "haste",
+            "hp"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Use scoped effect rules and numeric field references independently; missing trigger, timing or exception semantics remain unknown.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:cloth-armor",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.3-item-cloth-armor-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.3-item-cloth-armor-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "armor"
+          ],
+          "profile_kind": "stat_only_candidate_not_passive_absence",
+          "effect_scope": "no independent effect established by reviewed references; omission not proof of absence",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "passive_absence",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:dawnshroud",
+          "strict_publisher_claim_ids": [
+            "itemdepth2-4.0-item-dawnshroud-effect-cooldown-20261209",
+            "itemdepth2-4.0-item-dawnshroud-effect-dawnbringer-damage-20261209",
+            "itemdepth2-4.0-item-dawnshroud-effect-duration-20261209",
+            "itemdepth2-4.0-item-dawnshroud-effect-rule-20261209",
+            "itemdepth2-4.0-item-dawnshroud-price-20261209",
+            "itemdepth2-4.0-item-dawnshroud-stats-armor-20261209",
+            "itemdepth2-4.0-item-dawnshroud-stats-health-20261209",
+            "itemdepth2-4.0-item-dawnshroud-stats-magic-resistance-20261209",
+            "itemdepth2-6.3-item-dawnshroud-effect-dawnbringer-damage-20261209",
+            "itemdepth2-6.3-item-dawnshroud-effect-dawnbringer-resistance-amp-20261209",
+            "itemdepth2-6.3-item-dawnshroud-effect-rule-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itemdepth2-4.0-item-dawnshroud-price-20261209"
+            ],
+            "stats.health": [
+              "itemdepth2-4.0-item-dawnshroud-stats-health-20261209"
+            ],
+            "stats.armor": [
+              "itemdepth2-4.0-item-dawnshroud-stats-armor-20261209"
+            ],
+            "stats.magic_resistance": [
+              "itemdepth2-4.0-item-dawnshroud-stats-magic-resistance-20261209"
+            ],
+            "effect.dawnbringer_damage": [
+              "itemdepth2-4.0-item-dawnshroud-effect-dawnbringer-damage-20261209",
+              "itemdepth2-6.3-item-dawnshroud-effect-dawnbringer-damage-20261209"
+            ],
+            "effect.duration": [
+              "itemdepth2-4.0-item-dawnshroud-effect-duration-20261209"
+            ],
+            "effect.cooldown": [
+              "itemdepth2-4.0-item-dawnshroud-effect-cooldown-20261209"
+            ],
+            "effect.rule": [
+              "itemdepth2-4.0-item-dawnshroud-effect-rule-20261209",
+              "itemdepth2-6.3-item-dawnshroud-effect-rule-20261209"
+            ],
+            "effect.dawnbringer_resistance_amp": [
+              "itemdepth2-6.3-item-dawnshroud-effect-dawnbringer-resistance-amp-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "armor",
+            "hp",
+            "mr"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Use scoped effect rules and numeric field references independently; missing trigger, timing or exception semantics remain unknown.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:death-s-dance",
+          "strict_publisher_claim_ids": [
+            "7.3a-deaths-dance-price",
+            "core-c2c3-7.3-death-s-dance-rule-20261209",
+            "riftitem-7.3-item-death-s-dance-effect-cauterize-duration-20261209",
+            "riftitem-7.3-item-death-s-dance-effect-cauterize-melee-ratio-20261209",
+            "riftitem-7.3-item-death-s-dance-effect-cauterize-ranged-ratio-20261209",
+            "riftitem-7.3-item-death-s-dance-effect-defy-heal-bonus-ad-ratio-20261209",
+            "riftitem-7.3-item-death-s-dance-effect-defy-heal-duration-20261209",
+            "riftitem-7.3-item-death-s-dance-effect-takedown-credit-window-20261209",
+            "riftitem-7.3-item-death-s-dance-price-20261209",
+            "riftitem-7.3-item-death-s-dance-stats-armor-20261209",
+            "riftitem-7.3-item-death-s-dance-stats-attack-damage-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "7.3a-deaths-dance-price",
+              "riftitem-7.3-item-death-s-dance-price-20261209"
+            ],
+            "effect.rule": [
+              "core-c2c3-7.3-death-s-dance-rule-20261209"
+            ],
+            "stats.attack_damage": [
+              "riftitem-7.3-item-death-s-dance-stats-attack-damage-20261209"
+            ],
+            "stats.armor": [
+              "riftitem-7.3-item-death-s-dance-stats-armor-20261209"
+            ],
+            "effect.defy_heal_bonus_ad_ratio": [
+              "riftitem-7.3-item-death-s-dance-effect-defy-heal-bonus-ad-ratio-20261209"
+            ],
+            "effect.defy_heal_duration": [
+              "riftitem-7.3-item-death-s-dance-effect-defy-heal-duration-20261209"
+            ],
+            "effect.takedown_credit_window": [
+              "riftitem-7.3-item-death-s-dance-effect-takedown-credit-window-20261209"
+            ],
+            "effect.cauterize_melee_ratio": [
+              "riftitem-7.3-item-death-s-dance-effect-cauterize-melee-ratio-20261209"
+            ],
+            "effect.cauterize_ranged_ratio": [
+              "riftitem-7.3-item-death-s-dance-effect-cauterize-ranged-ratio-20261209"
+            ],
+            "effect.cauterize_duration": [
+              "riftitem-7.3-item-death-s-dance-effect-cauterize-duration-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "ad",
+            "armor",
+            "haste"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "7.3 source restates physical and magic storage, differentiated 30%/12%, three-second true-damage repayment; Defy damage credit 3s and 90% bonus AD heal over 2s. Existing 7.3 scoped claims are linked. Older 4.4 minion/monster exclusion cannot be silently carried forward.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:divine-sunderer",
+          "strict_publisher_claim_ids": [
+            "7.3d-divine-price",
+            "breadth-6.0-item-divine-sunderer-effect-rule-20261209",
+            "itemdepth2-7.0-item-divine-sunderer-effect-purchase-exclusivity-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "7.3d-divine-price"
+            ],
+            "effect.rule": [
+              "breadth-6.0-item-divine-sunderer-effect-rule-20261209"
+            ],
+            "effect.purchase_exclusivity": [
+              "itemdepth2-7.0-item-divine-sunderer-effect-purchase-exclusivity-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "ad",
+            "haste",
+            "hp"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Use scoped effect rules and numeric field references independently; missing trigger, timing or exception semantics remain unknown.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:duskblade-of-draktharr",
+          "strict_publisher_claim_ids": [
+            "itemdepth2-4.3d-item-duskblade-of-draktharr-effect-nightstalker-damage-range-20261209",
+            "itemdepth2-4.3d-item-duskblade-of-draktharr-effect-nightstalker-slow-duration-20261209",
+            "itemdepth2-4.3d-item-duskblade-of-draktharr-stats-flat-armor-penetration-20261209"
+          ],
+          "field_claim_ids": {
+            "stats.flat_armor_penetration": [
+              "itemdepth2-4.3d-item-duskblade-of-draktharr-stats-flat-armor-penetration-20261209"
+            ],
+            "effect.nightstalker_damage_range": [
+              "itemdepth2-4.3d-item-duskblade-of-draktharr-effect-nightstalker-damage-range-20261209"
+            ],
+            "effect.nightstalker_slow_duration": [
+              "itemdepth2-4.3d-item-duskblade-of-draktharr-effect-nightstalker-slow-duration-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "ad",
+            "flatArmorPen",
+            "haste"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Use scoped effect rules and numeric field references independently; missing trigger, timing or exception semantics remain unknown.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:echoes-of-helia",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.3-item-echoes-of-helia-effect-damage-storage-ratio-20261209",
+            "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209",
+            "itembreadth-7.3-item-echoes-of-helia-effect-storage-cap-range-20261209",
+            "itembreadth-7.3-item-echoes-of-helia-price-20261209",
+            "itembreadth-7.3-item-echoes-of-helia-stats-ability-haste-20261209",
+            "itembreadth-7.3-item-echoes-of-helia-stats-ability-power-20261209",
+            "itembreadth-7.3-item-echoes-of-helia-stats-health-20261209",
+            "itembreadth-7.3-item-echoes-of-helia-stats-mana-regen-ratio-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.3-item-echoes-of-helia-price-20261209"
+            ],
+            "stats.health": [
+              "itembreadth-7.3-item-echoes-of-helia-stats-health-20261209"
+            ],
+            "stats.ability_power": [
+              "itembreadth-7.3-item-echoes-of-helia-stats-ability-power-20261209"
+            ],
+            "stats.ability_haste": [
+              "itembreadth-7.3-item-echoes-of-helia-stats-ability-haste-20261209"
+            ],
+            "stats.mana_regen_ratio": [
+              "itembreadth-7.3-item-echoes-of-helia-stats-mana-regen-ratio-20261209"
+            ],
+            "effect.damage_storage_ratio": [
+              "itembreadth-7.3-item-echoes-of-helia-effect-damage-storage-ratio-20261209"
+            ],
+            "effect.storage_cap_range": [
+              "itembreadth-7.3-item-echoes-of-helia-effect-storage-cap-range-20261209"
+            ],
+            "effect.rule": [
+              "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "ap",
+            "haste",
+            "hp",
+            "manaRegen"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "7.3 existing ledger covers all four base stats, price, pre-mitigation storage, cap and ally-only consumption; simultaneous targets and proc ordering not stated.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:edge-of-night",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.2-item-edge-of-night-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.2-item-edge-of-night-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "ad",
+            "flatArmorPen",
+            "hp"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Use scoped effect rules and numeric field references independently; missing trigger, timing or exception semantics remain unknown.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:executioner-s-calling",
+          "strict_publisher_claim_ids": [
+            "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209",
+            "riftitem-7.3-item-executioner-s-calling-price-20261209"
+          ],
+          "field_claim_ids": {
+            "effect.rule": [
+              "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209"
+            ],
+            "price": [
+              "riftitem-7.3-item-executioner-s-calling-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "ad"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Use scoped effect rules and numeric field references independently; missing trigger, timing or exception semantics remain unknown.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:giant-s-belt",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.3-item-giant-s-belt-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.3-item-giant-s-belt-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "hp"
+          ],
+          "profile_kind": "stat_only_candidate_not_passive_absence",
+          "effect_scope": "no independent effect established by reviewed references; omission not proof of absence",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "passive_absence",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:glacial-shroud",
+          "strict_publisher_claim_ids": [
+            "itemdepth2-5.0-item-glacial-shroud-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itemdepth2-5.0-item-glacial-shroud-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "armor",
+            "haste",
+            "mana"
+          ],
+          "profile_kind": "stat_only_candidate_not_passive_absence",
+          "effect_scope": "no independent effect established by reviewed references; omission not proof of absence",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "passive_absence",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:goredrinker",
+          "strict_publisher_claim_ids": [
+            "7.3f-goredrinker-ad",
+            "assetdepth-7.2-item-goredrinker-effect-active-damage-total-ad-ratio-20261209",
+            "assetdepth-7.2-item-goredrinker-effect-cooldown-20261209",
+            "assetdepth-7.2-item-goredrinker-effect-heal-missing-health-ratio-20261209",
+            "assetdepth-7.2-item-goredrinker-effect-heal-total-ad-ratio-20261209",
+            "assetdepth-7.2-item-goredrinker-effect-rule-20261209",
+            "assetdepth-7.2-item-goredrinker-price-20261209",
+            "assetdepth-7.2-item-goredrinker-stats-ability-haste-20261209",
+            "assetdepth-7.2-item-goredrinker-stats-attack-damage-20261209",
+            "assetdepth-7.2-item-goredrinker-stats-health-20261209",
+            "assetdepth-7.2-item-goredrinker-stats-omnivamp-20261209"
+          ],
+          "field_claim_ids": {
+            "stats.attack_damage": [
+              "7.3f-goredrinker-ad",
+              "assetdepth-7.2-item-goredrinker-stats-attack-damage-20261209"
+            ],
+            "price": [
+              "assetdepth-7.2-item-goredrinker-price-20261209"
+            ],
+            "stats.health": [
+              "assetdepth-7.2-item-goredrinker-stats-health-20261209"
+            ],
+            "stats.ability_haste": [
+              "assetdepth-7.2-item-goredrinker-stats-ability-haste-20261209"
+            ],
+            "stats.omnivamp": [
+              "assetdepth-7.2-item-goredrinker-stats-omnivamp-20261209"
+            ],
+            "effect.active_damage_total_ad_ratio": [
+              "assetdepth-7.2-item-goredrinker-effect-active-damage-total-ad-ratio-20261209"
+            ],
+            "effect.heal_total_ad_ratio": [
+              "assetdepth-7.2-item-goredrinker-effect-heal-total-ad-ratio-20261209"
+            ],
+            "effect.heal_missing_health_ratio": [
+              "assetdepth-7.2-item-goredrinker-effect-heal-missing-health-ratio-20261209"
+            ],
+            "effect.cooldown": [
+              "assetdepth-7.2-item-goredrinker-effect-cooldown-20261209"
+            ],
+            "effect.rule": [
+              "assetdepth-7.2-item-goredrinker-effect-rule-20261209"
+            ]
+          },
+          "supplemental_patches": [
+            "7.3f"
+          ],
+          "stat_keys": [
+            "ad",
+            "haste",
+            "hp",
+            "omnivamp"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Use scoped effect rules and numeric field references independently; missing trigger, timing or exception semantics remain unknown.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:heartsteel",
+          "strict_publisher_claim_ids": [
+            "breadth-5.0-item-heartsteel-effect-cooldown-20261209",
+            "breadth-5.0-item-heartsteel-effect-rule-20261209",
+            "breadth-5.0-item-heartsteel-price-20261209",
+            "breadth-5.0-item-heartsteel-stats-health-20261209",
+            "breadth-6.0-item-heartsteel-effect-rule-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "breadth-5.0-item-heartsteel-price-20261209"
+            ],
+            "stats.health": [
+              "breadth-5.0-item-heartsteel-stats-health-20261209"
+            ],
+            "effect.cooldown": [
+              "breadth-5.0-item-heartsteel-effect-cooldown-20261209"
+            ],
+            "effect.rule": [
+              "breadth-5.0-item-heartsteel-effect-rule-20261209",
+              "breadth-6.0-item-heartsteel-effect-rule-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "haste",
+            "hp"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "5.0 and 6.0 standard charge references; 7.3g Original Heartsteel change explicitly belongs to AAA ARAM, not standard Rift.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:hexdrinker",
+          "strict_publisher_claim_ids": [
+            "itemdepth2-4.4-item-hexdrinker-effect-rule-20261209",
+            "itemdepth2-4.4-item-hexdrinker-price-20261209",
+            "itemdepth2-4.4-item-hexdrinker-stats-attack-damage-20261209",
+            "itemdepth2-4.4-item-hexdrinker-stats-magic-resistance-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itemdepth2-4.4-item-hexdrinker-price-20261209"
+            ],
+            "stats.attack_damage": [
+              "itemdepth2-4.4-item-hexdrinker-stats-attack-damage-20261209"
+            ],
+            "stats.magic_resistance": [
+              "itemdepth2-4.4-item-hexdrinker-stats-magic-resistance-20261209"
+            ],
+            "effect.rule": [
+              "itemdepth2-4.4-item-hexdrinker-effect-rule-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "ad",
+            "mr"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "4.4 expressly removed Lifeline; do not infer current passive absence from inherited text.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:hollow-radiance",
+          "strict_publisher_claim_ids": [
+            "itemdepth2-7.0-item-hollow-radiance-effect-desolate-damage-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-effect-duration-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-effect-immolate-bonus-health-ratio-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-effect-immolate-damage-base-range-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-effect-immolate-minion-multiplier-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-effect-immolate-monster-multiplier-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-effect-purchase-exclusivity-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-effect-rule-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-price-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-stats-ability-haste-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-stats-health-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-stats-magic-resistance-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itemdepth2-7.0-item-hollow-radiance-price-20261209"
+            ],
+            "stats.health": [
+              "itemdepth2-7.0-item-hollow-radiance-stats-health-20261209"
+            ],
+            "stats.magic_resistance": [
+              "itemdepth2-7.0-item-hollow-radiance-stats-magic-resistance-20261209"
+            ],
+            "stats.ability_haste": [
+              "itemdepth2-7.0-item-hollow-radiance-stats-ability-haste-20261209"
+            ],
+            "effect.immolate_damage_base_range": [
+              "itemdepth2-7.0-item-hollow-radiance-effect-immolate-damage-base-range-20261209"
+            ],
+            "effect.immolate_bonus_health_ratio": [
+              "itemdepth2-7.0-item-hollow-radiance-effect-immolate-bonus-health-ratio-20261209"
+            ],
+            "effect.duration": [
+              "itemdepth2-7.0-item-hollow-radiance-effect-duration-20261209"
+            ],
+            "effect.immolate_monster_multiplier": [
+              "itemdepth2-7.0-item-hollow-radiance-effect-immolate-monster-multiplier-20261209"
+            ],
+            "effect.immolate_minion_multiplier": [
+              "itemdepth2-7.0-item-hollow-radiance-effect-immolate-minion-multiplier-20261209"
+            ],
+            "effect.desolate_damage": [
+              "itemdepth2-7.0-item-hollow-radiance-effect-desolate-damage-20261209"
+            ],
+            "effect.rule": [
+              "itemdepth2-7.0-item-hollow-radiance-effect-rule-20261209"
+            ],
+            "effect.purchase_exclusivity": [
+              "itemdepth2-7.0-item-hollow-radiance-effect-purchase-exclusivity-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "haste",
+            "hp",
+            "mr"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Use scoped effect rules and numeric field references independently; missing trigger, timing or exception semantics remain unknown.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:iceborn-gauntlet",
+          "strict_publisher_claim_ids": [
+            "family-3.2a-item-iceborn-gauntlet-effect-rule-20261209",
+            "itemdepth2-7.0-item-iceborn-gauntlet-effect-purchase-exclusivity-20261209",
+            "riftitem-3.2a-item-iceborn-gauntlet-effect-spellblade-damage-20261209",
+            "riftitem-3.2a-item-iceborn-gauntlet-price-20261209",
+            "riftitem-3.2a-item-iceborn-gauntlet-stats-health-20261209",
+            "riftitem-3.2a-item-iceborn-gauntlet-stats-mana-20261209"
+          ],
+          "field_claim_ids": {
+            "effect.rule": [
+              "family-3.2a-item-iceborn-gauntlet-effect-rule-20261209"
+            ],
+            "effect.purchase_exclusivity": [
+              "itemdepth2-7.0-item-iceborn-gauntlet-effect-purchase-exclusivity-20261209"
+            ],
+            "price": [
+              "riftitem-3.2a-item-iceborn-gauntlet-price-20261209"
+            ],
+            "stats.mana": [
+              "riftitem-3.2a-item-iceborn-gauntlet-stats-mana-20261209"
+            ],
+            "stats.health": [
+              "riftitem-3.2a-item-iceborn-gauntlet-stats-health-20261209"
+            ],
+            "effect.spellblade_damage": [
+              "riftitem-3.2a-item-iceborn-gauntlet-effect-spellblade-damage-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "armor",
+            "haste",
+            "hp",
+            "mana"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "3.2a spellblade AD and bonus armor terms are historical; current field basis, slow radius and duration still require newer documentation.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:jaurim-s-fist",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.3-item-jaurim-s-fist-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.3-item-jaurim-s-fist-price-20261209"
+            ]
+          },
+          "supplemental_patches": [
+            "4.4"
+          ],
+          "stat_keys": [
+            "ad",
+            "hp"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Use scoped effect rules and numeric field references independently; missing trigger, timing or exception semantics remain unknown.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:kindlegem",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.3-item-kindlegem-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.3-item-kindlegem-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "haste",
+            "hp"
+          ],
+          "profile_kind": "stat_only_candidate_not_passive_absence",
+          "effect_scope": "no independent effect established by reviewed references; omission not proof of absence",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "passive_absence",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:long-sword",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.3-item-long-sword-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.3-item-long-sword-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "ad"
+          ],
+          "profile_kind": "stat_only_candidate_not_passive_absence",
+          "effect_scope": "no independent effect established by reviewed references; omission not proof of absence",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "passive_absence",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:lord-dominik-s-regard",
+          "strict_publisher_claim_ids": [
+            "itemdepth2-7.1-item-lord-dominik-s-regard-effect-giant-slayer-cap-bonus-health-20261209",
+            "itemdepth2-7.1-item-lord-dominik-s-regard-effect-giant-slayer-max-amp-20261209",
+            "itemdepth2-7.1-item-lord-dominik-s-regard-effect-rule-20261209",
+            "itemdepth2-7.1-item-lord-dominik-s-regard-price-20261209",
+            "itemdepth2-7.1-item-lord-dominik-s-regard-stats-armor-penetration-20261209",
+            "itemdepth2-7.1-item-lord-dominik-s-regard-stats-attack-damage-20261209",
+            "itemdepth2-7.1-item-lord-dominik-s-regard-stats-critical-chance-20261209",
+            "itemdepth2-7.2b-item-lord-dominik-s-regard-stats-attack-damage-20261209",
+            "itemdepth2-7.3-item-lord-dominik-s-regard-recipe-20261209",
+            "itemdepth2-7.3-item-lord-dominik-s-regard-stats-armor-penetration-20261209",
+            "itemdepth2-7.3-item-lord-dominik-s-regard-stats-attack-damage-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itemdepth2-7.1-item-lord-dominik-s-regard-price-20261209"
+            ],
+            "stats.attack_damage": [
+              "itemdepth2-7.1-item-lord-dominik-s-regard-stats-attack-damage-20261209",
+              "itemdepth2-7.2b-item-lord-dominik-s-regard-stats-attack-damage-20261209",
+              "itemdepth2-7.3-item-lord-dominik-s-regard-stats-attack-damage-20261209"
+            ],
+            "stats.armor_penetration": [
+              "itemdepth2-7.1-item-lord-dominik-s-regard-stats-armor-penetration-20261209",
+              "itemdepth2-7.3-item-lord-dominik-s-regard-stats-armor-penetration-20261209"
+            ],
+            "stats.critical_chance": [
+              "itemdepth2-7.1-item-lord-dominik-s-regard-stats-critical-chance-20261209"
+            ],
+            "effect.giant_slayer_max_amp": [
+              "itemdepth2-7.1-item-lord-dominik-s-regard-effect-giant-slayer-max-amp-20261209"
+            ],
+            "effect.giant_slayer_cap_bonus_health": [
+              "itemdepth2-7.1-item-lord-dominik-s-regard-effect-giant-slayer-cap-bonus-health-20261209"
+            ],
+            "effect.rule": [
+              "itemdepth2-7.1-item-lord-dominik-s-regard-effect-rule-20261209"
+            ],
+            "recipe": [
+              "itemdepth2-7.3-item-lord-dominik-s-regard-recipe-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "ad",
+            "armorPenPct",
+            "crit"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Use scoped effect rules and numeric field references independently; missing trigger, timing or exception semantics remain unknown.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:maw-of-malmortius",
+          "strict_publisher_claim_ids": [
+            "family-7.2-item-maw-of-malmortius-effect-cooldown-20261209",
+            "family-7.2-item-maw-of-malmortius-effect-rule-20261209",
+            "itemdepth2-7.0-item-maw-of-malmortius-effect-purchase-exclusivity-20261209"
+          ],
+          "field_claim_ids": {
+            "effect.rule": [
+              "family-7.2-item-maw-of-malmortius-effect-rule-20261209"
+            ],
+            "effect.cooldown": [
+              "family-7.2-item-maw-of-malmortius-effect-cooldown-20261209"
+            ],
+            "effect.purchase_exclusivity": [
+              "itemdepth2-7.0-item-maw-of-malmortius-effect-purchase-exclusivity-20261209"
+            ]
+          },
+          "supplemental_patches": [
+            "7.0",
+            "7.2"
+          ],
+          "stat_keys": [
+            "ad",
+            "haste",
+            "mr"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "7.0 replaces Demonbane with Lifeline, 7.2 cooldown change; do not combine shields from mutually different historical designs.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:navori-quickblades",
+          "strict_publisher_claim_ids": [
+            "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209",
+            "breadth2-7.1b-item-navori-quickblades-price-20261209",
+            "breadth2-7.1b-item-navori-quickblades-stats-attack-damage-20261209",
+            "breadth2-7.1b-item-navori-quickblades-stats-attack-speed-bonus-20261209",
+            "breadth2-7.1b-item-navori-quickblades-stats-movement-speed-bonus-20261209",
+            "breadth2-7.2b-item-navori-quickblades-price-20261209"
+          ],
+          "field_claim_ids": {
+            "effect.rule": [
+              "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209"
+            ],
+            "price": [
+              "breadth2-7.1b-item-navori-quickblades-price-20261209",
+              "breadth2-7.2b-item-navori-quickblades-price-20261209"
+            ],
+            "stats.attack_damage": [
+              "breadth2-7.1b-item-navori-quickblades-stats-attack-damage-20261209"
+            ],
+            "stats.attack_speed_bonus": [
+              "breadth2-7.1b-item-navori-quickblades-stats-attack-speed-bonus-20261209"
+            ],
+            "stats.movement_speed_bonus": [
+              "breadth2-7.1b-item-navori-quickblades-stats-movement-speed-bonus-20261209"
+            ]
+          },
+          "supplemental_patches": [
+            "7.3"
+          ],
+          "stat_keys": [
+            "as",
+            "crit",
+            "msPct"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "7.1b removed critical-only trigger/Impermanence; 7.3 price, AS and MS deltas. Retain attack event, basic ability only, remaining cooldown; no ultimate or proc cadence assumption.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:negatron-cloak",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.3-item-negatron-cloak-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.3-item-negatron-cloak-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "mr"
+          ],
+          "profile_kind": "stat_only_candidate_not_passive_absence",
+          "effect_scope": "no independent effect established by reviewed references; omission not proof of absence",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "passive_absence",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:null-magic-mantle",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.3-item-null-magic-mantle-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.3-item-null-magic-mantle-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "mr"
+          ],
+          "profile_kind": "stat_only_candidate_not_passive_absence",
+          "effect_scope": "no independent effect established by reviewed references; omission not proof of absence",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "passive_absence",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:oblivion-orb",
+          "strict_publisher_claim_ids": [
+            "breadth2-2.4-item-oblivion-orb-effect-rule-20261209",
+            "breadth2-2.4-item-oblivion-orb-price-20261209",
+            "breadth2-2.4-item-oblivion-orb-stats-ability-power-20261209"
+          ],
+          "field_claim_ids": {
+            "effect.rule": [
+              "breadth2-2.4-item-oblivion-orb-effect-rule-20261209"
+            ],
+            "price": [
+              "breadth2-2.4-item-oblivion-orb-price-20261209"
+            ],
+            "stats.ability_power": [
+              "breadth2-2.4-item-oblivion-orb-stats-ability-power-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "ap",
+            "hp"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Use scoped effect rules and numeric field references independently; missing trigger, timing or exception semantics remain unknown.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:radiant-virtue",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.3-item-radiant-virtue-price-20261209",
+            "itembreadth-7.3-item-radiant-virtue-stats-ability-haste-20261209",
+            "itembreadth-7.3-item-radiant-virtue-stats-armor-20261209",
+            "itembreadth-7.3-item-radiant-virtue-stats-magic-resistance-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.3-item-radiant-virtue-price-20261209"
+            ],
+            "stats.armor": [
+              "itembreadth-7.3-item-radiant-virtue-stats-armor-20261209"
+            ],
+            "stats.magic_resistance": [
+              "itembreadth-7.3-item-radiant-virtue-stats-magic-resistance-20261209"
+            ],
+            "stats.ability_haste": [
+              "itembreadth-7.3-item-radiant-virtue-stats-ability-haste-20261209"
+            ]
+          },
+          "supplemental_patches": [
+            "6.3"
+          ],
+          "stat_keys": [
+            "armor",
+            "haste",
+            "hp",
+            "mr"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Use scoped effect rules and numeric field references independently; missing trigger, timing or exception semantics remain unknown.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:rod-of-ages",
+          "strict_publisher_claim_ids": [
+            "7.3f-rod-hp-stack",
+            "7.3f-rod-mana-refund",
+            "7.3f-rod-mana-stack",
+            "7.3f-rod-price",
+            "itemdepth2-7.0-item-rod-of-ages-effect-purchase-exclusivity-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "7.3f-rod-price"
+            ],
+            "effect.mana_refund_ratio": [
+              "7.3f-rod-mana-refund"
+            ],
+            "effect.health_per_stack": [
+              "7.3f-rod-hp-stack"
+            ],
+            "effect.mana_per_stack": [
+              "7.3f-rod-mana-stack"
+            ],
+            "effect.purchase_exclusivity": [
+              "itemdepth2-7.0-item-rod-of-ages-effect-purchase-exclusivity-20261209"
+            ]
+          },
+          "supplemental_patches": [
+            "7.2",
+            "7.3f"
+          ],
+          "stat_keys": [
+            "ap",
+            "hp",
+            "mana"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "7.2 Veteran parenthetical totals do not establish common stack count; newer community effect heading gives cap and cadence, historical modeled text is stale.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:ruby-crystal",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.3-item-ruby-crystal-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.3-item-ruby-crystal-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "hp"
+          ],
+          "profile_kind": "stat_only_candidate_not_passive_absence",
+          "effect_scope": "no independent effect established by reviewed references; omission not proof of absence",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "passive_absence",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:serpent-s-fang",
+          "strict_publisher_claim_ids": [
+            "breadth-3.4-item-serpent-s-fang-effect-duration-20261209",
+            "breadth-3.4-item-serpent-s-fang-effect-rule-20261209",
+            "breadth-3.4-item-serpent-s-fang-price-20261209",
+            "breadth-3.4-item-serpent-s-fang-stats-attack-damage-20261209",
+            "breadth-4.4-item-serpent-s-fang-effect-rule-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "breadth-3.4-item-serpent-s-fang-price-20261209"
+            ],
+            "stats.attack_damage": [
+              "breadth-3.4-item-serpent-s-fang-stats-attack-damage-20261209"
+            ],
+            "effect.duration": [
+              "breadth-3.4-item-serpent-s-fang-effect-duration-20261209"
+            ],
+            "effect.rule": [
+              "breadth-3.4-item-serpent-s-fang-effect-rule-20261209",
+              "breadth-4.4-item-serpent-s-fang-effect-rule-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "ad",
+            "flatArmorPen",
+            "haste"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Use scoped effect rules and numeric field references independently; missing trigger, timing or exception semantics remain unknown.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:serrated-dirk",
+          "strict_publisher_claim_ids": [
+            "itembreadth-7.3-item-serrated-dirk-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itembreadth-7.3-item-serrated-dirk-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "ad",
+            "flatArmorPen"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Use scoped effect rules and numeric field references independently; missing trigger, timing or exception semantics remain unknown.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:sheen",
+          "strict_publisher_claim_ids": [
+            "breadth-4.4-item-sheen-price-20261209",
+            "focus3-2.2-item-sheen-price-20261209",
+            "itemdepth2-7.0-item-sheen-effect-purchase-exclusivity-20261209",
+            "wide3-7.0-item-sheen-effect-rule-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "breadth-4.4-item-sheen-price-20261209",
+              "focus3-2.2-item-sheen-price-20261209"
+            ],
+            "effect.rule": [
+              "wide3-7.0-item-sheen-effect-rule-20261209"
+            ],
+            "effect.purchase_exclusivity": [
+              "itemdepth2-7.0-item-sheen-effect-purchase-exclusivity-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "haste"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "7.3g site-labeled community Spellblade reference already exists; keep conditional nonstructure term, no unsupported structure multiplier.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:spear-of-shojin",
+          "strict_publisher_claim_ids": [
+            "breadth-5.0-item-spear-of-shojin-effect-cooldown-20261209",
+            "breadth-5.0-item-spear-of-shojin-effect-rule-20261209",
+            "breadth-5.0-item-spear-of-shojin-price-20261209",
+            "breadth-5.0-item-spear-of-shojin-stats-attack-damage-20261209",
+            "breadth-5.0-item-spear-of-shojin-stats-health-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "breadth-5.0-item-spear-of-shojin-price-20261209"
+            ],
+            "stats.health": [
+              "breadth-5.0-item-spear-of-shojin-stats-health-20261209"
+            ],
+            "stats.attack_damage": [
+              "breadth-5.0-item-spear-of-shojin-stats-attack-damage-20261209"
+            ],
+            "effect.cooldown": [
+              "breadth-5.0-item-spear-of-shojin-effect-cooldown-20261209"
+            ],
+            "effect.rule": [
+              "breadth-5.0-item-spear-of-shojin-effect-rule-20261209"
+            ]
+          },
+          "supplemental_patches": [
+            "7.0"
+          ],
+          "stat_keys": [
+            "ad",
+            "hp"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "7.0 redesign supersedes 5.0 ultimate-cast trigger: do not combine old movement/ultimate mechanic with new Focused Will.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:spectre-s-cowl",
+          "strict_publisher_claim_ids": [
+            "itemdepth2-6.0-item-spectre-s-cowl-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "itemdepth2-6.0-item-spectre-s-cowl-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "hp",
+            "mr"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Reuse existing community regeneration terms; basis caller supplied.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:thornmail",
+          "strict_publisher_claim_ids": [
+            "7.3b-thornmail-price",
+            "itemdepth2-7.0-item-thornmail-effect-purchase-exclusivity-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "7.3b-thornmail-price"
+            ],
+            "effect.purchase_exclusivity": [
+              "itemdepth2-7.0-item-thornmail-effect-purchase-exclusivity-20261209"
+            ]
+          },
+          "supplemental_patches": [
+            "7.0",
+            "7.2"
+          ],
+          "stat_keys": [
+            "armor",
+            "hp"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Use scoped effect rules and numeric field references independently; missing trigger, timing or exception semantics remain unknown.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:warden-s-mail",
+          "strict_publisher_claim_ids": [
+            "focus3-2.2-item-warden-s-mail-price-20261209"
+          ],
+          "field_claim_ids": {
+            "price": [
+              "focus3-2.2-item-warden-s-mail-price-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "armor"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Reuse community Cold Steel term; narrower basic-attack predicate only, final AS ordering and stacking unresolved.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:warmog-s-armor",
+          "strict_publisher_claim_ids": [
+            "7.3b-warmog-threshold",
+            "accel-7.3b-item-warmog-s-armor-effect-trigger-health-threshold-20261209",
+            "breadth-6.0-item-warmog-s-armor-effect-rule-20261209"
+          ],
+          "field_claim_ids": {
+            "effect.trigger_health_threshold": [
+              "7.3b-warmog-threshold",
+              "accel-7.3b-item-warmog-s-armor-effect-trigger-health-threshold-20261209"
+            ],
+            "effect.rule": [
+              "breadth-6.0-item-warmog-s-armor-effect-rule-20261209"
+            ]
+          },
+          "supplemental_patches": [
+            "7.0",
+            "7.3b"
+          ],
+          "stat_keys": [
+            "haste",
+            "hp"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "7.0 regen and Blessed, 7.3b threshold plus undated community condition. 7.3g HP and cooldown buff belongs to AAA ARAM.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:winter-s-approach",
+          "strict_publisher_claim_ids": [
+            "breadth2-7.3-item-winter-s-approach-effect-mana-per-stack-20261209",
+            "breadth2-7.3-item-winter-s-approach-effect-mana-refund-ratio-20261209",
+            "breadth2-7.3-item-winter-s-approach-effect-rule-20261209",
+            "breadth2-7.3-item-winter-s-approach-stats-health-20261209",
+            "itemdepth2-7.0-item-winter-s-approach-effect-purchase-exclusivity-20261209"
+          ],
+          "field_claim_ids": {
+            "effect.rule": [
+              "breadth2-7.3-item-winter-s-approach-effect-rule-20261209"
+            ],
+            "stats.health": [
+              "breadth2-7.3-item-winter-s-approach-stats-health-20261209"
+            ],
+            "effect.mana_per_stack": [
+              "breadth2-7.3-item-winter-s-approach-effect-mana-per-stack-20261209"
+            ],
+            "effect.mana_refund_ratio": [
+              "breadth2-7.3-item-winter-s-approach-effect-mana-refund-ratio-20261209"
+            ],
+            "effect.purchase_exclusivity": [
+              "itemdepth2-7.0-item-winter-s-approach-effect-purchase-exclusivity-20261209"
+            ]
+          },
+          "supplemental_patches": [],
+          "stat_keys": [
+            "haste",
+            "hp",
+            "mana"
+          ],
+          "profile_kind": "effect_bearing_or_unresolved",
+          "effect_scope": "Use scoped effect rules and numeric field references independently; missing trigger, timing or exception semantics remain unknown.",
+          "missing_dimensions": [
+            "complete_stat_set",
+            "unrestated_effect_components",
+            "unrestated_activation_targets",
+            "unrestated_timing_limits",
+            "unrestated_exceptions",
+            "patch_continuity"
+          ],
+          "current_admission": false
+        }
+      ],
+      "added_publisher_rows": 13,
+      "additional_supplemental_entities": 9,
+      "remaining_without_supplemental_publisher_depth": 36,
+      "community_rows": [
+        {
+          "entity_id": "item:edge-of-night",
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items/edge-of-night",
+          "source_patch": "unknown",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "annul_cooldown_seconds": 35,
+            "ad": 50,
+            "health": 250,
+            "flat_armor_penetration": 12
+          },
+          "limitation": "One hostile ability blocked; start/restart rules and blocked payload exceptions not documented; use effect/stat sections, not modeled gold-efficiency assumptions.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:rod-of-ages",
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items/rod-of-ages",
+          "source_patch": "unknown",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "champion_damage_mana_ratio": 0.2,
+            "mana_spent_heal_ratio": 0.2,
+            "heal_cap_per_cast": 25,
+            "veteran_health_per_stack": 20,
+            "veteran_mana_per_stack": 40,
+            "veteran_ap_per_stack": 4,
+            "veteran_period_seconds": 35,
+            "veteran_stack_cap": 10
+          },
+          "limitation": "Effect section is internally inconsistent with older modeling commentary and Riot 7.2 parenthetical totals; cap and cadence remain community-scoped only. No gold-efficiency assumptions imported.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:warmog-s-armor",
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items/warmogs-armor",
+          "source_patch": "unknown",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "bonus_health_threshold": 1250,
+            "no_damage_seconds": 5,
+            "regen_max_health_per_second": 0.035,
+            "received_heal_shield_amp": 0.3
+          },
+          "limitation": "Effect section distinguishes bonus-health threshold; publisher 7.3b says threshold only. Older modeling commentary says 950 instead of publisher's 900; exclude modeled assumptions and alternate-mode values.",
+          "current_admission": false
+        }
+      ],
+      "scope_exclusions": [
+        {
+          "entity_id": "item:warmog-s-armor",
+          "source_patch": "7.3g",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+          "excluded_mode": "aaa_aram",
+          "reason": "HP/cooldown changes are in AAA ARAM item subsection."
+        },
+        {
+          "entity_id": "item:heartsteel",
+          "source_patch": "7.3g",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+          "excluded_mode": "aaa_aram",
+          "reason": "Original Heartsteel charge change is under AAA ARAM item subsection."
+        }
+      ],
+      "current_admission": false,
+      "policy": "Scoped publisher references are exact ledger pointers; no duplicate ledger values. Community effect headings are isolated and never runtime admitted. Static candidate status is not proof of absence. Do not claim current or internal closure."
     }
   }
 }
