@@ -13,8 +13,8 @@
   "policy": "Internal documentary review only. File inventory is not claim coverage. Sample facts are literal visible UI observations, not independent gameplay observations, canonical admission, exact patch or legal-mode proof. Preserve conflicts. Map-specific records require explicit scope; do not import ARAM variants. Existing rights and release gates remain. No raw images in repository. Owner confirms supplied batch is the current patch as of 2026-12-10; prioritize owner evidence for visible compatible fields. Numeric patch label and independent gameplay verification remain separate.",
   "counts": {
     "files": 165,
-    "visually_reviewed": 58,
-    "pending": 107,
+    "visually_reviewed": 73,
+    "pending": 92,
     "gameplay_tests": 0,
     "canonical_admissions": 0,
     "direct_owner_attachments": 1
@@ -1977,21 +1977,67 @@
           "name": "Screenshot_2026-12-10-21-54-35-503_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1039480,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "e11759f80bb672f0875b06e5b8b6c5c24d46a0db51e8d73dc1554bfbad1460b4",
+            "entity_candidate": "Bệ Đá Cổ / Fountain",
+            "locator": "arena guide, Wild Rift map tab, left scrollable text",
+            "facts": {
+              "rapid_health_restoration": true,
+              "shop_access": true,
+              "movement_speed_bonus_displayed_range": [
+                0.4,
+                0.8
+              ],
+              "movement_speed_area": "between own fountain and inhibitor turret",
+              "movement_speed_depends_on_match_time": true
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Healing percentage not shown; separate conditional 30% speed in next scroll."
+          }
         },
         {
           "id": "1dn1D7-zs_RxCWUUeL5wWWfr0KZleUV66",
           "name": "Screenshot_2026-12-10-21-54-43-670_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1047163,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "a0a89acece3d30af861a136d08f0c23b8f103e41a0bce5928a2ba8fdc4e00ddc",
+            "entity_candidate": "Bệ Đá Cổ / Fountain",
+            "locator": "arena guide, Wild Rift map tab, left scrollable text",
+            "facts": {
+              "movement_speed_bonus_displayed_range": [
+                0.4,
+                0.8
+              ],
+              "initial_window_s": 30,
+              "initial_movement_speed_bonus": 0.8,
+              "initial_bonus_duration_s": 10,
+              "recall_after_s": 30,
+              "recall_movement_speed_bonus": 0.3,
+              "recall_bonus_duration_s": 8
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Keep both displayed area range and specific initial/recall clauses; do not combine them into invented speed formula."
+          }
         },
         {
           "id": "1O6Lytwi2teJIc7UXmwR7JzctUVXddaRS",
           "name": "Screenshot_2026-12-10-21-55-00-088_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1029473,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "1a326257d8da6661f0c22665cf7ba83d599d97b65b74231e842ae708a9803f28",
+            "entity_candidate": "Nhà Chính / Nexus",
+            "locator": "arena guide, Wild Rift map tab, left scrollable text",
+            "facts": {
+              "initial_target": "first enemy entering range",
+              "champion_aggro_trigger": "attack enemy champion within enemy Nexus attack range",
+              "champion_aggro_priority": "highest",
+              "armor_penetration": 0.5
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Range/retarget edge cases not shown."
+          }
         },
         {
           "id": "1JUfw5K37H0WUB9EkkVHxY2HbT6jMcDcw",
@@ -2018,84 +2064,275 @@
           "name": "Screenshot_2026-12-10-21-55-06-981_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1021406,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "5f519a745ae00ac310318eeb7134679a4fc226183845f17358e7054f22a14793",
+            "entity_candidate": "Nhà Chính / Nexus",
+            "locator": "arena guide, Wild Rift map tab, left scrollable text",
+            "facts": {
+              "heal_per_second_when_not_attacked": 25,
+              "regeneration_thresholds": [
+                0.4,
+                0.7
+              ],
+              "regen_cap_between_40_and_70_percent": 0.7,
+              "regen_cap_at_or_below_40_percent": 0.4
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. No full-health tier rule or inactivity delay shown."
+          }
         },
         {
           "id": "1xBZz0-wsiafmGNHp9D5HBD01IMoPkaxQ",
           "name": "Screenshot_2026-12-10-21-55-11-177_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1040510,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "eea5cb8db5ad50d90f67e13e58029646f1dd5c5e3de55e3de98df83fc8569e31",
+            "entity_candidate": "Nhà Chính / Nexus",
+            "locator": "arena guide, Wild Rift map tab, left scrollable text",
+            "facts": {
+              "no_enemy_minions_in_range_damage_taken_reduction": 0.8,
+              "no_enemy_minions_in_range_outgoing_damage_increase": 0.2,
+              "extra_damage_removed_at_minute": 18,
+              "initial_shield_max_health_ratio": 1,
+              "shield_decay_start_minute": 11,
+              "shield_decay_end_minute": 15
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Decay curve not shown."
+          }
         },
         {
           "id": "1CdgFNNrxDo5aPBtf6J5jLpwJZH8Vf7k6",
           "name": "Screenshot_2026-12-10-21-55-34-947_com.riotgames.league.wildriftvn.jpg",
           "bytes": 993682,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "2897683afc3f55fe77321829db7cc12b2881d53a50d6bbac4f446dd4409d1ff5",
+            "entity_candidate": "Trụ Nhà Lính / Inhibitor turret",
+            "locator": "arena guide, Wild Rift map tab, left scrollable text",
+            "facts": {
+              "plate_reward_health_thresholds": [
+                0.9,
+                0.75,
+                0.55,
+                0.3,
+                0
+              ],
+              "plate_reward_gold": 120,
+              "plate_reward_recipients": "nearby allied champions",
+              "destroy_reward_gold": 25,
+              "destroy_reward_recipients": "allied champions",
+              "plate_destroy_grants_armor_mr_displayed_stacks": 20,
+              "plate_defense_duration_s": 30,
+              "additional_armor_mr_per_nearby_enemy_champion": 5
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Tooltip wording says 20 stacks of armor and magic resistance; exact units and gold splitting not inferred."
+          }
         },
         {
           "id": "1pmcsdNumn2oezajgKTD6Rb0dgPuIWg_U",
           "name": "Screenshot_2026-12-10-21-55-39-086_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1003054,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "c34b7c54e9b13951c7d44803805cd154c46df198f07d7f98711a0754c38c7996",
+            "entity_candidate": "Trụ Nhà Lính / Inhibitor turret",
+            "locator": "arena guide, Wild Rift map tab, left scrollable text",
+            "facts": {
+              "initial_target": "first enemy entering range",
+              "champion_aggro_trigger": "attack enemy champion within enemy turret range",
+              "champion_aggro_priority": "highest",
+              "armor_penetration": 0.5,
+              "champion_damage_buff_duration_s": 2
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Damage buff number continues next scroll."
+          }
         },
         {
           "id": "1dAKZeNDlHPLtP1AANvg7rlby79kCXF8h",
           "name": "Screenshot_2026-12-10-21-55-45-859_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1013402,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "591a2f3c2ef6b3b7ee8b38b7e83d36283243b7840afee2e608856a236cf0f9e8",
+            "entity_candidate": "Trụ Nhà Lính / Inhibitor turret",
+            "locator": "arena guide, Wild Rift map tab, left scrollable text",
+            "facts": {
+              "champion_damage_buff_duration_s": 2,
+              "damage_increase_per_stack_displayed": 0.5,
+              "max_stacks": 4,
+              "reveals_hidden_nearby": true,
+              "no_enemy_minion_damage_taken_reduction": 0.75,
+              "no_enemy_minion_outgoing_damage_increase": 0.1,
+              "crystal_detonation_disabled_under_backdoor_protection": true
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Stack arithmetic and precise reveal radius not inferred."
+          }
         },
         {
           "id": "1-58APi05Uaz9-F_h_5XFkEIt8Rit79bF",
           "name": "Screenshot_2026-12-10-21-55-49-860_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1020657,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "6c1eb6283c61fa862cd141b78669de2bcb297b1c7e249d261ae29d4cb15dbdb1",
+            "entity_candidate": "Trụ Nhà Lính / Inhibitor turret",
+            "locator": "arena guide, Wild Rift map tab, left scrollable text",
+            "facts": {
+              "extra_damage_removed_at_minute": 18,
+              "crystals_only_on_attackable_turrets": true,
+              "inner_and_inhibitor_crystals_blocked_while_outer_turrets_remain": true,
+              "first_champion_attack_on_crystallized_turret_detonates": true,
+              "detonation_damage_type": "true",
+              "growth_restarts_after_detonation": true,
+              "first_growth_start_s": 50
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. No detonation damage amount shown."
+          }
         },
         {
           "id": "1SQtDyXIP3yAvwMFWdQRzqRPskvjspYA4",
           "name": "Screenshot_2026-12-10-21-55-55-175_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1021267,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "538edb527f9c68b736cb3438225134f4f11d40c723381cbb49dc19c22a89ec1b",
+            "entity_candidate": "Trụ Nhà Lính / Inhibitor turret",
+            "locator": "arena guide, Wild Rift map tab, left scrollable text",
+            "facts": {
+              "first_growth_start_s": 50,
+              "enemy_champion_proximity_threshold": 850,
+              "nearby_enemy_at_growth_start_prevents_detonatable_crystal_formation": true,
+              "growth_progress_continues_during_proximity": true,
+              "accumulated_crystals_form_when_no_enemy_nearby": true,
+              "low_growth_duration_s": 30,
+              "low_growth_reduced_detonation_damage": true
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. No exact damage curve shown."
+          }
         },
         {
           "id": "12UL0BH5rnLdWCdTbJcw7-38mWLAjR_QX",
           "name": "Screenshot_2026-12-10-21-55-59-701_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1007310,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "d60dbf8a312387881dbdf87ba04e18410e974ce25f200de146c347bc22f5dfec",
+            "entity_candidate": "Trụ Nhà Lính / Inhibitor turret",
+            "locator": "arena guide, Wild Rift map tab, left scrollable text",
+            "facts": {
+              "advanced_growth_duration_s": 160,
+              "advanced_growth_detonation_damage_increases_with_time": true,
+              "high_growth_max_true_damage": true,
+              "inhibitor_destroyed_before_minute": 13,
+              "inhibitor_respawn_before_13_minutes": 4
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Next scroll has remaining respawn tiers."
+          }
         },
         {
           "id": "1qR8-XVkB9vckGWdAg04Ttiwbwgr63rjO",
           "name": "Screenshot_2026-12-10-21-56-03-237_com.riotgames.league.wildriftvn.jpg",
           "bytes": 990134,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "fe354870172093aa6eaedf588a6d6e4e6cd1a8849ab67e60eb90bb8039aefa5d",
+            "entity_candidate": "Trụ Nhà Lính / Inhibitor turret",
+            "locator": "arena guide, Wild Rift map tab, left scrollable text",
+            "facts": {
+              "inhibitor_respawn_tiers": [
+                {
+                  "destroyed_before_minute": 13,
+                  "respawn_minutes": 4
+                },
+                {
+                  "destroyed_between_minutes": [
+                    13,
+                    18
+                  ],
+                  "respawn_minutes": 5
+                },
+                {
+                  "destroyed_between_minutes": [
+                    18,
+                    19
+                  ],
+                  "respawn_minutes": 6
+                },
+                {
+                  "destroyed_after_minute": 19,
+                  "respawn": false
+                }
+              ]
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Exact equality boundary semantics not tested; applies to turret or inhibitor destruction per tooltip."
+          }
         },
         {
           "id": "1uHI8m4YpJtIdgJ8v6XAHWi5tUzMBZJXd",
           "name": "Screenshot_2026-12-10-21-56-12-039_com.riotgames.league.wildriftvn.jpg",
           "bytes": 985823,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "4c1284c17e7d39cd2c62d2abeb02a24bb4f328f88adef92aca72776fe8c06593",
+            "entity_candidate": "Trụ Nhà Lính / Inhibitor turret",
+            "locator": "arena guide, Wild Rift map tab, left scrollable text",
+            "facts": {
+              "destroy_enemy_inhibitor_turret_spawns_allied_super_minions_in_lane": true,
+              "attack_speed_increases_against_champions": true,
+              "damage_stacks_faster_against_champions": true
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Introduction tab; no numerical attack speed shown."
+          }
         },
         {
           "id": "1bALSSWn7f293CbZBTUqn3kubS-FdAXX7",
           "name": "Screenshot_2026-12-10-21-56-14-904_com.riotgames.league.wildriftvn.jpg",
           "bytes": 987825,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "24ab0d806441824787219a4491cb5c079ddf519fbe0787a13f0f435749a9af90",
+            "entity_candidate": "Trụ Nhà Lính / Inhibitor turret",
+            "locator": "arena guide, Wild Rift map tab, left scrollable text",
+            "facts": {
+              "destroy_enemy_inhibitor_turret_spawns_allied_super_minions_in_lane": true,
+              "destroyed_turret_respawns_as_inhibitor": true,
+              "super_minions_stop_after_inhibitor_respawn": true
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. Introduction continuation."
+          }
         },
         {
           "id": "1WXSntLwCxYEdJe5D8fyR8pyn-5d2Ac8B",
           "name": "Screenshot_2026-12-10-21-56-20-982_com.riotgames.league.wildriftvn.jpg",
           "bytes": 932924,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "60db8b28b7d7875b4a34b38324e1e855610e78ac3ed85bbc893458ae649f1b45",
+            "entity_candidate": "Trụ Trong / Inner turret",
+            "locator": "arena guide, Wild Rift map tab, left scrollable text",
+            "facts": {
+              "crystals_accumulate_over_time": true,
+              "first_champion_attack_on_crystal_detonates": true,
+              "detonation_damage_type": "true",
+              "plate_rewards_gold_to_nearby_allied_champions": true,
+              "all_turrets_extra_damage_from_melee_champions": 0.2,
+              "attack_speed_increases_against_champions": true,
+              "damage_stacks_faster_against_champions": true
+            },
+            "scope_limit": "Owner-confirmed current Wild Rift map guide. All-turret melee bonus explicitly stated; detail tab not yet read."
+          }
         },
         {
           "id": "1ZEmGINLeLXjxikmAb5MeZXZbQRIUrlFC",
@@ -2761,7 +2998,7 @@
   "validation": {
     "unique_file_ids": true,
     "all_jpeg": true,
-    "raw_sha256_for_sample_count": 58,
+    "raw_sha256_for_sample_count": 73,
     "independent_review": false,
     "ci": "pending",
     "direct_attachment_hash_count": 1
@@ -2938,5 +3175,13 @@
       "event ordering and exclusions for simultaneous hits",
       "ice defense/slow formula unit ambiguity"
     ]
+  },
+  "map_folder_review": {
+    "state": "partial_visual_extract",
+    "reviewed": 16,
+    "total": 108,
+    "scope": "Wild Rift map tab, explicit other modes kept separate. Scroll continuations joined by title and overlapping text.",
+    "last_capture": "21-56-20-982",
+    "next": "Continue from 21-57-19-844."
   }
 }
