@@ -10,7 +10,7 @@ class CombatResolutionTests(unittest.TestCase):
         d=load("knowledge/consumer_demand.json")
         rows=load("knowledge/research.json")["records"]
         r=combat_resolution_references(d,rows)
-        self.assertEqual(len(r["rules"]),17)
+        self.assertEqual(len(r["rules"]),25)
         self.assertEqual(len(r["hypotheses"]),6)
         self.assertEqual({x["family"] for x in r["rules"]+r["hypotheses"]},
                          {"attack","resistance","damage","stacking","sustain"})
@@ -100,3 +100,20 @@ class CombatResolutionTests(unittest.TestCase):
             scenario("modifier_comparison",raw=100,first=1.1,second=.3)
         with self.assertRaises(ValueError):
             scenario("unreviewed")
+
+    def test_resistance_damage_curve_hypotheses(self):
+        for negative,true_damage,expected in ((False,False,50),(True,False,150),(False,True,100)):
+            out=self.val("resistance_damage_candidate",raw=100,resistance_magnitude=100,
+                         negative_resistance=negative,true_damage=true_damage)
+            self.assertAlmostEqual(out["conditional_resolved_damage"],expected)
+            self.assertIsNone(out["actual_damage"])
+
+    def test_bounded_shared_shred_reference(self):
+        out=self.val("bounded_stack_candidate",existing_stacks=2,eligible_new_stacks=4,
+                     cap=4,amount_per_stack=.075)
+        self.assertEqual(out["conditional_stacks"],4)
+        self.assertAlmostEqual(out["conditional_modifier"],.3)
+        self.assertIsNone(out["actual_same_hit_modifier"])
+        with self.assertRaises(ValueError):
+            scenario("bounded_stack_candidate",existing_stacks=5,eligible_new_stacks=0,
+                     cap=4,amount_per_stack=.075)

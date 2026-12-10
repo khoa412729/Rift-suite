@@ -55687,7 +55687,7 @@
         "family": "damage",
         "source_patch": "7.2",
         "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
-        "section": "Items / Riftmaker",
+        "section": "Damage Amplification Mechanic Update",
         "relation": "Percentage item/rune modifiers can affect true damage; do not generalize to all skills/spells.",
         "open_question": "Exhaust, flat blocks, deferred true damage, stacking of multiple modifiers.",
         "claim_ids": [
@@ -55842,6 +55842,159 @@
         ],
         "status": "historical_publisher_reference",
         "current_admission": false
+      },
+      {
+        "id": "reduction_rework",
+        "family": "damage",
+        "source_patch": "5.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-5-0/",
+        "section": "Game Mechanics Changes / Changes to stacking damage reduction",
+        "relation": "Multiple percentage reductions were recalculated to reduce stacked benefit; no published equation.",
+        "open_question": "Recover exact formula; distinguish modifier eligibility from order and flat block.",
+        "claim_ids": [],
+        "entities": [
+          "mechanic:damage-reduction"
+        ],
+        "facts": {},
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "stack_decay",
+        "family": "stacking",
+        "source_patch": "5.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-5-0/",
+        "section": "Rune stacks optimization",
+        "relation": "Conqueror and Kraken Slayer changed to lose one stack per 0.5 seconds, as Lethal Tempo then did.",
+        "open_question": "Do not assume 7.3 rework retained expiry trigger, counter logic or decay.",
+        "claim_ids": [],
+        "entities": [
+          "rune:conqueror",
+          "rune:kraken-slayer",
+          "rune:lethal-tempo"
+        ],
+        "facts": {
+          "decay_interval_seconds": 0.5
+        },
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "bloodletter_shred",
+        "family": "resistance",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Mage item updates / Bloodletter's Curse",
+        "relation": "Magic damage from abilities/passives on champions applies target MR reduction benefiting allies; four 7.5% increments reach 30%.",
+        "open_question": "First-hit effect, per-source cooldown, multiple owners, MR penetration order.",
+        "claim_ids": [],
+        "entities": [
+          "item:bloodletter-s-curse"
+        ],
+        "facts": {
+          "reduction_per_stack": 0.075,
+          "max_reduction": 0.3,
+          "duration_seconds": 6
+        },
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "mage_pen_distribution",
+        "family": "resistance",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Mage item updates / All Tier 3 Mage Items Adjustments",
+        "relation": "General tier-3 mage-item magic penetration removed; specialist penetration/shred sources remain distinct.",
+        "open_question": "Current values, shop eligibility, percentage/flat order and ability-specific shred.",
+        "claim_ids": [],
+        "entities": [
+          "item:void-amethyst",
+          "item:cryptbloom",
+          "item:bloodletter-s-curse"
+        ],
+        "facts": {
+          "general_tier3_pen_after": 0
+        },
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "spell_shield",
+        "family": "sustain",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Mage item updates / Banshee's Veil / Annul",
+        "relation": "One qualifying enemy ability is blocked; not a numerical damage absorption pool.",
+        "open_question": "Multi-part spell, on-hit ability, debuff and item proc eligibility.",
+        "claim_ids": [],
+        "entities": [
+          "item:banshee-s-veil",
+          "ability:jax-e"
+        ],
+        "facts": {
+          "ability_blocks": 1,
+          "cooldown_seconds": 30
+        },
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "spellblade_heal",
+        "family": "sustain",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Dusk and Dawn / Spellblade",
+        "relation": "Next attack after ability adds separate damage and healing, followed by delayed additional on-hit.",
+        "open_question": "Heal/shield modifiers, damage denial, secondary on-hit and proc eligibility.",
+        "claim_ids": [],
+        "entities": [
+          "item:dusk-and-dawn",
+          "rune:revitalize",
+          "spell:ignite"
+        ],
+        "facts": {
+          "heal_ap_ratio": 0.1,
+          "heal_bonus_health_ratio": 0.03,
+          "cooldown_seconds": 1.5
+        },
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "lifeline_shield_break",
+        "family": "stacking",
+        "source_patch": "5.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-5-0/",
+        "section": "New item VFX / Spell VFX",
+        "relation": "Announced shield-break feedback distinguishes finite absorption from spell denial for historical Lifeline and Barrier.",
+        "open_question": "No shield precedence or same-hit activation inferred.",
+        "claim_ids": [],
+        "entities": [
+          "item:seraph-s-embrace",
+          "item:sterak-s-gage",
+          "item:immortal-shieldbow",
+          "spell:barrier"
+        ],
+        "facts": {},
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "smite_damage_class",
+        "family": "damage",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Battlefield adjustments / Smite Adjustments",
+        "relation": "Smite-related jungle burn is a true-damage event, with separate jungle healing behavior.",
+        "open_question": "Do not use champion damage eligibility or general lifesteal; preserve subsequent patch deltas.",
+        "claim_ids": [],
+        "entities": [
+          "spell:smite"
+        ],
+        "facts": {},
+        "status": "historical_publisher_reference",
+        "current_admission": false
       }
     ],
     "hypotheses": [
@@ -55871,9 +56024,10 @@
           "item:malignance"
         ],
         "source_locators": [
-          "https://hub-game.com/wildrift/en/calculator"
+          "https://hub-game.com/wildrift/en/calculator",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
         ],
-        "candidate": "Test same four stages as armor, not established equivalence.",
+        "candidate": "Publisher 7.2 separates shared Bloodletter shred from personal penetration; four-stage ordering remains a test hypothesis.",
         "open_question": "Verify flat and percentage MR reductions, personal penetration and effects of negative MR.",
         "status": "unresolved_hypothesis_locator_only",
         "current_admission": false
@@ -55888,7 +56042,8 @@
           "spell:exhaust"
         ],
         "source_locators": [
-          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-5-0/"
         ],
         "candidate": "Partial order only; compare mitigation, redirect, defer, typed shield and health loss permutations.",
         "open_question": "No universal total order or stacking law established.",
@@ -55958,6 +56113,36 @@
     "policy": "Source patch never promoted to target. Community sources locator-only; arithmetic scenarios use explicit caller assumptions, no universal event engine. Existing strict item scope and consumer projections preserved.",
     "current_rules_admitted": 0,
     "client_fixture_execution": "not_executed",
-    "runtime_activation_allowed": false
+    "runtime_activation_allowed": false,
+    "followup": {
+      "baseline": "104f0733584e3a3575cd212aa01945f0ff4ce6f6",
+      "baseline_ci": [
+        {
+          "name": "Suite laboratory QA",
+          "run_id": 48461637199,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite strategy QA",
+          "run_id": 48461637172,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite core QA",
+          "run_id": 48461637240,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "run_id": 48461637135,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "notes": "7.2 true damage rule is a global mechanic update, not just Riftmaker. 5.0 confirms reduction stacking changed but does not publish the equation. No inference from 7.3f/7.3h AAA ARAM balance."
+    }
   }
 }

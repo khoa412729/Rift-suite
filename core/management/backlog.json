@@ -867,7 +867,7 @@
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Verify combat-reference native QA; qualify six open interaction families with exact-scope publisher or owner/client evidence; preserve five locator-only equipment effects and current shop gaps.",
+    "next": "Verify exact candidate native QA; distinguish published historical stacking change from still-unverified current formula; qualify remaining resistance and interaction order and five equipment source leads.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -984,12 +984,19 @@
       "baseline": "e1bd5db94475623016dc621a1927cd404f9ada3c",
       "receipt": "knowledge/consumer_demand.json#combat_resolution",
       "state": "candidate_native_ci_pending",
-      "historical_publisher_relations": 17,
+      "historical_publisher_relations": 25,
       "unresolved_hypotheses": 6,
-      "conditional_arithmetic_scenarios": 8,
+      "conditional_arithmetic_scenarios": 10,
       "current_admissions": 0,
       "acceptance": "Native QA verifies receipt provenance, scope, distinct event counters, finite inputs, damage conservation and unknown results. No gameplay test.",
-      "rollback": "Revert this candidate only; no runtime, R2 or scoring change."
+      "rollback": "Revert this candidate only; no runtime, R2 or scoring change.",
+      "previous_candidate": {
+        "commit": "104f0733584e3a3575cd212aa01945f0ff4ce6f6",
+        "core_ci": 48461637240,
+        "core_conclusion": "success",
+        "yi_ci": 48461637135,
+        "yi_conclusion": "success"
+      }
     }
   }
 }

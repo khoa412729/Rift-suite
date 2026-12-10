@@ -927,6 +927,22 @@ def combat_resolution_scenario(key, **inputs):
         result = {"flat_reduction_first_shared": a, "flat_reduction_first_effective": pen(a),
                   "percent_reduction_first_shared": b, "percent_reduction_first_effective": pen(b),
                   "actual_order": None, "negative_resistance_game_rule": None}
+    elif key == "resistance_damage_candidate":
+        _check_reference_inputs({"raw": "number", "resistance_magnitude": "number",
+                                 "negative_resistance": "bool", "true_damage": "bool"}, inputs)
+        # The resistance curve is a model hypothesis, not an admitted WR rule.
+        x = inputs["resistance_magnitude"]
+        factor = 1 if inputs["true_damage"] else (2-100/(100+x) if inputs["negative_resistance"] else 100/(100+x))
+        result = {"conditional_factor": factor, "conditional_resolved_damage": inputs["raw"]*factor,
+                  "actual_damage": None}
+    elif key == "bounded_stack_candidate":
+        _check_reference_inputs({"existing_stacks": "count", "eligible_new_stacks": "count",
+                                 "cap": "count", "amount_per_stack": "ratio"}, inputs)
+        if inputs["existing_stacks"] > inputs["cap"]:
+            raise ValueError("existing stacks exceed cap")
+        n = min(inputs["cap"],inputs["existing_stacks"]+inputs["eligible_new_stacks"])
+        result = {"conditional_stacks": n, "conditional_modifier": n*inputs["amount_per_stack"],
+                  "actual_same_hit_modifier": None}
     elif key == "crit_component":
         _check_reference_inputs({"raw": "number", "multiplier": "number", "eligible": "bool",
                                  "critical": "bool"}, inputs)
