@@ -230,7 +230,7 @@
           "check": "item_rift_scope: 183 section-reviewed claims, 769 pending; native CI pending."
         }
       ],
-      "next_action": "C3 standard Summoner's Rift only: review remaining main gameplay sections, classify historical/shop availability and variants, close numeric/trigger/interaction gaps; never import AAA/ARAM/Adventure-only items or values; no patch carry-forward."
+      "next_action": "C3/C4 standard Summoner's Rift only: continue remaining numeric/trigger/interaction and exact shop scope research; use matched batch strict lookup (tools.item_rift_scope --all-catalog) alongside ordinary knowledge delivery; never import AAA/ARAM/Adventure-only values or infer patch carry-forward. Candidate CI pending; preserve source and release gates."
     },
     {
       "id": "RC-006",

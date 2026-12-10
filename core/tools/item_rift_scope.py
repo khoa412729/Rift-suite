@@ -35,6 +35,54 @@ def select(records, receipt, entity, patch, field=None, map_id="summoners_rift",
             "records": matched, "canonical_value": None, "current_shop_legal": None,
             "runtime_activation_allowed": False}
 
+
+def select_many(records, receipt, queries):
+    """Read-only batch using the same exact-scope selector and one ledger pass.
+
+    Each query is a dict of select() keyword arguments. Preserve input order,
+    duplicate queries, record order and all existing rejection semantics.
+    No persistent cache, source mutation or cross-patch inference.
+    """
+    from collections import defaultdict
+    index = defaultdict(list)
+    visits = 0
+    for row in records:
+        visits += 1
+        if row["domain"] == "item":
+            entity = receipt["aliases"].get(row["entity_id"], row["entity_id"])
+            index[(entity, row["patch"])].append(row)
+    results = []
+    candidate_visits = 0
+    for query in queries:
+        subset = index.get((query["entity"], query["patch"]), ())
+        candidate_visits += len(subset)
+        results.append(select(subset, receipt, **query))
+    return {"results": results, "metrics": {
+        "queries": len(results), "ledger_rows_indexed": visits,
+        "candidate_rows_examined": candidate_visits,
+        "batch_record_visits": visits + candidate_visits,
+        "repeated_scan_record_visits": visits * len(results),
+    }}
+
+
+def catalog_batch(records, receipt, patch, field=None):
+    """Full strict receipt catalog, not the verified live shop.
+
+    Compact output contains only claim pointers and explicit unknowns.
+    """
+    queries = [{"entity": entity, "patch": patch, "field": field}
+               for entity in sorted(receipt["catalog_ids"])]
+    batch = select_many(records, receipt, queries)
+    rows = [{"entity_id": result["entity_id"],
+             "claim_ids": [hit["record"]["id"] for hit in result["records"]],
+             "canonical_value": None, "current_shop_legal": None}
+            for result in batch["results"]]
+    return {"patch": patch, "field": field, "map": "summoners_rift",
+            "mode": "standard_balance", "catalog_kind": "historical_receipt_catalog",
+            "rows": rows, "metrics": batch["metrics"],
+            "runtime_activation_allowed": False}
+
+
 def current_receipt(demand):
     base = demand["item_rift_scope"]
     follow = demand["item_rift_scope_followup"]
@@ -612,13 +660,24 @@ def rule_interaction_reference(catalog, key, **inputs):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--entity", required=True)
+    choice = parser.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--entity")
+    choice.add_argument("--all-catalog", action="store_true",
+                        help="Batch exact-scope reference pointers for the receipt catalog")
     parser.add_argument("--patch", required=True)
     parser.add_argument("--field")
     parser.add_argument("--map", default="summoners_rift")
     parser.add_argument("--mode", default="standard_balance")
     a = parser.parse_args()
-    print(json.dumps(select(load("knowledge/research.json")["records"], current_receipt(load("knowledge/consumer_demand.json")), a.entity, a.patch, a.field, a.map, a.mode), ensure_ascii=False, sort_keys=True))
+    records = load("knowledge/research.json")["records"]
+    receipt = current_receipt(load("knowledge/consumer_demand.json"))
+    if a.all_catalog:
+        if a.map != "summoners_rift" or a.mode != "standard_balance":
+            parser.error("standard Summoner's Rift only")
+        result = catalog_batch(records, receipt, a.patch, a.field)
+    else:
+        result = select(records, receipt, a.entity, a.patch, a.field, a.map, a.mode)
+    print(json.dumps(result, ensure_ascii=False, sort_keys=True))
 
 if __name__ == "__main__":
     main()
