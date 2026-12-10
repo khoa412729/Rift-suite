@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3 rune × rune static resolution",
+    "active_batch": "C3 rune × rune final static closure",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "residual_static_review_complete_candidate_native_ci_pending_empirical_deferred",
+    "status": "final_static_review_closed_candidate_native_ci_pending_empirical_deferred",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "After candidate CI proceed to rune × spell. Residual rune pairs dispositioned; no further sweep absent new evidence. RC-018 deferred.",
+    "next": "Verify exact candidate CI; then rune × spell. Reopen rune × rune only for material new source evidence or explicit owner direction; RC-018 deferred.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1203,8 +1203,8 @@
         "conditional_formulas": 12
       },
       "receipt": "knowledge/consumer_demand.json#rune_pair_resolution",
-      "status": "residual_static_review_complete_candidate_native_ci_pending_empirical_deferred",
-      "rollback": "revert candidate only",
+      "status": "final_static_review_closed_candidate_native_ci_pending_empirical_deferred",
+      "rollback": "Revert final context candidate only; preserve base matrix and residual review.",
       "current_admission": false,
       "static_review": {
         "baseline": "7f98299ed609b083e65378306a15afc958ff05c6",
@@ -1260,6 +1260,49 @@
         "source_review": "Bounded existing publisher claim review plus targeted public lookup Botanist, First Strike, Hexflash/Nimbus. Community conflict discovery-only.",
         "policy": "No material shared event, recipient or stat predicate: retain unknown, not independence. Do not repeat absent new source evidence.",
         "current_admission": 0
+      },
+      "final_review": {
+        "receipt": "knowledge/rune_pair_context_review.json",
+        "baseline": "358f9ccde2a13ccadfe8d3902a8ec0c3915b1362",
+        "stats": {
+          "base_pairs": 1378,
+          "base_candidates": 759,
+          "added_context_references": 15,
+          "new_candidate_pairs": 2,
+          "combined_candidates": 761,
+          "remaining_unmapped": 617,
+          "directional_questions": 1177,
+          "conditional_formulas": 12,
+          "current_admission": 0
+        },
+        "prior_ci": [
+          {
+            "name": "Suite core QA",
+            "id": 48475040300,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48475040282,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48475040491,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48475040443,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "empirical_deferred": true,
+        "release_admitted": false
       }
     }
   }

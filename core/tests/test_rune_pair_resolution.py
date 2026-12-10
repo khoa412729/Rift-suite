@@ -143,3 +143,39 @@ class RunePairResolutionTests(unittest.TestCase):
         self.assertEqual(len(c), 1)
         self.assertEqual(len(c[0]["discovery_only"]), 2)
         self.assertTrue(self.pair("botanist", "cheap-shot")["reference_ids"])
+
+    def test_final_context_review(self):
+        z = load("knowledge/rune_pair_context_review.json")
+        r = self.r
+        refs = {x["id"]: x for x in load("knowledge/research.json")["records"]}
+        s = z["stats"]
+        self.assertEqual(s["base_pairs"], len(self.pairs))
+        self.assertEqual(s["base_candidates"], r["stats"]["mechanism_or_reference_candidates"])
+        self.assertEqual(len(z["entries"]), s["added_context_references"])
+        self.assertEqual(len({e["id"] for e in z["entries"]}), len(z["entries"]))
+        new_pairs = set()
+        contexts = set()
+        for e in z["entries"]:
+            p = self.pairs[tuple(e["entities"])]
+            new = not (p["mechanism_ids"] or p["reference_ids"])
+            self.assertEqual(e["new_candidate"], new)
+            if new:
+                new_pairs.add(tuple(e["entities"]))
+            self.assertFalse(e["current_admission"])
+            self.assertTrue(e["unknown"])
+            self.assertEqual({refs[k]["entity_id"] for k in e["claim_ids"]}, set(e["entities"]))
+            for k in e["claim_ids"]:
+                self.assertEqual(refs[k]["source_id"], "riot_global")
+                self.assertEqual(refs[k]["mode"], "standard_balance")
+                self.assertIsNotNone(refs[k]["value"])
+            if e["context"] == "same_owner":
+                self.assertTrue(p["same_owner_declared_possible"])
+            key = (tuple(e["entities"]), e["kind"], e["context"])
+            self.assertNotIn(key, contexts)
+            contexts.add(key)
+        self.assertEqual(len(new_pairs), s["new_candidate_pairs"])
+        self.assertEqual(s["combined_candidates"], s["base_candidates"] + len(new_pairs))
+        self.assertEqual(s["remaining_unmapped"], len(self.pairs) - s["combined_candidates"])
+        self.assertEqual(s["current_admission"], 0)
+        for a,b,kind,context in (("aery","guardian","shield_overlap","ally"), ("aery","aery","shield_overlap","ally"), ("font-of-life","guardian","ally_sustain_overlap","ally"), ("font-of-life","second-wind","heal_overlap","ally"), ("first-strike","legend-alacrity","attack_cadence","same_owner")):
+            self.assertIn((tuple(sorted(("rune:"+a,"rune:"+b))), kind, context), contexts)
