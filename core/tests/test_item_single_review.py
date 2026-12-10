@@ -232,3 +232,31 @@ class SingleItemReview(unittest.TestCase):
         self.assertEqual(values("blade-of-the-ruined-king","7.3h")["current_health_ratio_melee"],.09)
         self.assertEqual(len(self.by["item:verdant-barrier"]["depth_conflicts"]),1)
         self.assertTrue(all(v["current_admission"] is False for row in self.by.values() for v in row["publisher_depth"]))
+
+    def test_integrated_item_depth_and_source_index(self):
+        from pathlib import Path
+        from tools.item_rift_scope import single_item_inherited_profiles, ITEM_INHERITED_STAT_FIELDS
+        root=Path(__file__).resolve().parents[2]/"laboratory"
+        joined=single_item_inherited_profiles(self.result,root)
+        review=self.review["depth_review"]["integrated_depth_pass"]
+        rows=review["reviewed_rows"]
+        self.assertEqual(len(rows),97)
+        self.assertEqual(len({r["entity_id"] for r in rows}),97)
+        self.assertTrue(all(not r["current_admission"] for r in rows))
+        self.assertEqual(len(ITEM_INHERITED_STAT_FIELDS),22)
+        seen=set()
+        for row in joined["rows"]:
+            normalized=row["normalized_inherited_stat_pointers"]
+            seen.update(x["raw_key"] for x in normalized)
+            self.assertTrue(all("numeric_value" not in x["pointer"] and not x["current_admission"] for x in normalized))
+            self.assertEqual(len(normalized),len({x["field"] for x in normalized}))
+            groups=row["deduplicated_source_index"]
+            self.assertEqual(len(groups),len({(x["source_id"],x["source_locator"],x["source_patch"]) for x in groups}))
+        self.assertEqual(seen,set(ITEM_INHERITED_STAT_FIELDS))
+        self.assertTrue(self.by["item:redemption"]["deduplicated_source_index"])
+        self.assertTrue(any("publisher_depth" in x["references"] for x in self.by["item:redemption"]["deduplicated_source_index"]))
+        vb=next(x for x in self.by["item:verdant-barrier"]["publisher_depth"] if x["source_patch"]=="7.2e")
+        self.assertEqual(vb["parameters"]["annul_cooldown_seconds"],65)
+        red=next(x for x in self.by["item:redemption"]["publisher_depth"] if x["source_patch"]=="7.2")
+        self.assertTrue(red["parameters"]["usable_while_dead"])
+        self.assertFalse(red["current_admission"])

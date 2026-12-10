@@ -1341,7 +1341,7 @@ def evaluate_community_single_item_reference(review, key, **inputs):
 
 def _single_item_publisher_url(patch):
     return ("https://wildrift.leagueoflegends.com/en-us/news/game-updates/"
-            "wild-rift-patch-notes-" + ("70" if patch == "7.0" else patch.replace(".", "-")) + "/")
+            "wild-rift-patch-notes-" + ({"7.0": "70", "7.2e": "72e", "5.2": "52"}.get(patch, patch.replace(".", "-"))) + "/")
 
 
 def single_item_depth_catalog(review, candidate_ids):
@@ -1351,7 +1351,7 @@ def single_item_depth_catalog(review, candidate_ids):
     for row in data.get("publisher_fields", []):
         entity, patch = row["entity_id"], row["source_patch"]
         if (entity not in candidate_ids or (entity, patch) in fields
-                or patch not in ("4.4","4.4a","7.0","7.2","7.2a","7.3","7.3a","7.3b","7.3d","7.3f","7.3g","7.3h")
+                or patch not in ("4.4","4.4a","5.2","7.0","7.0d","7.1e","7.1g","7.2","7.2a","7.2c","7.2e","7.3","7.3a","7.3b","7.3d","7.3f","7.3g","7.3h")
                 or row["source_locator"] != _single_item_publisher_url(patch)
                 or row["source_id"] != "riot_global"
                 or row["map"] != "summoners_rift" or row["mode"] != "standard_balance"
@@ -1534,6 +1534,7 @@ def single_item_profiles(records, demand, review):
     residual_recipes = residual_recipe_catalog(review, set(candidates))
     depth = single_item_depth_catalog(review, set(candidates))
     conflicts = review.get("depth_review", {}).get("source_conflicts", [])
+    records_by_id = {r["id"]: r for r in records}
     rows = []
     for item in catalog["items"]:
         entity = item["entity_id"]
@@ -1568,12 +1569,94 @@ def single_item_profiles(records, demand, review):
             "current_complete_formula": None,
             "current_passive_absent_confirmed": False,
         }
+        row["deduplicated_source_index"] = single_item_source_index(row, records_by_id)
         rows.append(row)
     if len(rows) != len(candidates) or {r["entity_id"] for r in rows} != set(candidates):
         raise ValueError("catalog coverage mismatch")
     return {"target_patch":"7.3h", "map":"summoners_rift", "mode":"standard_balance",
             "rows":rows, "runtime_activation_allowed":False}
 
+
+
+# Inherited stat vocabulary: pointers and unit transformations only, no raw export.
+# Adaptive AD and AP are alternate candidates, never summed.
+ITEM_INHERITED_STAT_FIELDS = {
+    "hp": ("stats.health", "health", 1),
+    "mr": ("stats.magic_resistance", "resistance", 1),
+    "haste": ("stats.ability_haste", "haste", 1),
+    "armor": ("stats.armor", "resistance", 1),
+    "ap": ("stats.ability_power", "ability_power", 1),
+    "mana": ("stats.mana", "resource", 1),
+    "as": ("stats.attack_speed_bonus", "ratio", 0.01),
+    "ms": ("stats.movement_speed_flat", "movement_speed", 1),
+    "ad": ("stats.attack_damage", "damage", 1),
+    "lifesteal": ("stats.lifesteal", "ratio", 0.01),
+    "flatArmorPen": ("stats.flat_armor_penetration", "penetration", 1),
+    "manaRegen": ("stats.mana_regen_ratio", "ratio", 0.01),
+    "flatMagicPen": ("stats.flat_magic_penetration", "penetration", 1),
+    "tenacity": ("stats.tenacity", "ratio", 0.01),
+    "msPct": ("stats.movement_speed_bonus", "ratio", 0.01),
+    "magicPenPct": ("stats.magic_penetration_ratio", "ratio", 0.01),
+    "healShield": ("stats.heal_shield_power", "ratio", 0.01),
+    "omnivamp": ("stats.omnivamp", "ratio", 0.01),
+    "crit": ("stats.critical_chance", "ratio", 0.01),
+    "armorPenPct": ("stats.armor_penetration", "ratio", 0.01),
+    "adaptiveAD": ("stats.adaptive_attack_damage", "damage", 1),
+    "adaptiveAP": ("stats.adaptive_ability_power", "ability_power", 1),
+}
+
+
+def normalized_inherited_item_stat_pointers(k, p, manifest, entity, index):
+    hit = index.get(entity)
+    if hit is None:
+        return []
+    i, path = hit
+    from tools.r2_local_reader import inherited_query
+    stats = p["items"][path[-1]].get("stats", {})
+    unknown = set(stats) - set(ITEM_INHERITED_STAT_FIELDS)
+    if unknown:
+        raise ValueError("unmapped inherited item stat keys: " + repr(sorted(unknown)))
+    rows = []
+    for raw_key in sorted(stats):
+        field, unit, factor = ITEM_INHERITED_STAT_FIELDS[raw_key]
+        pointer = inherited_query(k, p, manifest, entity, "stats." + raw_key, _index=index)
+        value = pointer.pop("numeric_value")
+        if pointer["state"] != "inherited_reference" or type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+            raise ValueError("invalid inherited item stat")
+        rows.append({"field": field, "unit": unit, "raw_key": raw_key, "scale": factor,
+                     "pointer": pointer, "adaptive_alternative": raw_key in ("adaptiveAD", "adaptiveAP"),
+                     "current_admission": False})
+    return rows
+
+
+def single_item_source_index(row, records_by_id):
+    """Deduplicate source references without dropping historical claim IDs."""
+    groups = {}
+    def add(source, locator, patch, claim):
+        if not locator:
+            return
+        key = (source or "unknown", locator, patch or "unknown")
+        groups.setdefault(key, set()).add(claim)
+    claim_ids = set(row["rule_claim_ids"])
+    for claim in row["price_claims"] + row["stat_claims"] + row["effect_claims"]:
+        claim_ids.update(claim["history_claim_ids"])
+    for claim_id in sorted(claim_ids):
+        claim = records_by_id.get(claim_id)
+        if claim is not None:
+            add(claim["source_id"], claim["source_locator"], claim["patch"], claim_id)
+    for ref in row["publisher_depth"]:
+        add(ref["source_id"], ref["source_locator"], ref["source_patch"], "publisher_depth")
+    for key in ("historical_recipe", "community_recipe", "residual_recipe_reference", "community_reference"):
+        ref = row.get(key)
+        if ref:
+            add(ref.get("source_id", "riot_global"), ref.get("source_locator"), ref.get("source_patch", "unknown"), key)
+            cross = ref.get("crosscheck")
+            if cross:
+                add(cross["source_id"], cross["source_locator"], cross.get("patch"), key + "_crosscheck")
+    for ref in row["historical_static_modifiers"]:
+        add("riot_global", ref["source_locator"], ref["source_patch"], ref["field"])
+    return [{"source_id": s, "source_locator": loc, "source_patch": patch, "references": sorted(claims)}
+            for (s, loc, patch), claims in sorted(groups.items())]
 
 
 def single_item_inherited_profiles(projection, source_root):
@@ -1592,7 +1675,8 @@ def single_item_inherited_profiles(projection, source_root):
         for field in ("gold", "stats", "recipe", "effect", "category"):
             hit = inherited_query(k, p, manifest, entity, field, _index=index)
             pointers[field] = {key: value for key, value in hit.items() if key != "numeric_value"}
-        rows.append({**row, "inherited_r2_pointers":pointers})
+        rows.append({**row, "inherited_r2_pointers":pointers,
+                     "normalized_inherited_stat_pointers": normalized_inherited_item_stat_pointers(k, p, manifest, entity, index)})
     result = {**projection, "rows":rows, "inherited_baseline":"7.3g", "inherited_values_exported":False}
     result["field_review"] = single_item_field_review(result)
     return result
