@@ -52177,6 +52177,1576 @@
       "fixture_execution": "not executed",
       "current_interaction_rules_admitted": 0,
       "runtime_activation_allowed": false
+    },
+    "completion_7_3h": {
+      "baseline": "e725e360ed2c0619fcca73c1e57ceb68664dd0c9",
+      "target_patch": "7.3h",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "source_review_date": "2026-12-10",
+      "patch_chain": {
+        "7.3": {
+          "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "scope": "standard item sections only; ignore Adventure balance"
+        },
+        "7.3a": {
+          "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+          "scope": "standard item sections only; ignore Adventure balance"
+        },
+        "7.3b": {
+          "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+          "scope": "standard item sections only; ignore Adventure balance"
+        },
+        "7.3c": {
+          "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3c/",
+          "scope": "AAA ARAM only; no standard item delta"
+        },
+        "7.3d": {
+          "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+          "scope": "standard item sections only; ignore Adventure balance"
+        },
+        "7.3e": {
+          "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3e/",
+          "scope": "AAA ARAM only; no standard item delta"
+        },
+        "7.3f": {
+          "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+          "scope": "standard item sections only; ignore Adventure balance"
+        },
+        "7.3g": {
+          "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+          "scope": "standard item sections only; ignore Adventure balance"
+        },
+        "7.3h": {
+          "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+          "scope": "standard item sections only; ignore Adventure balance"
+        }
+      },
+      "additional_publisher_references": [
+        {
+          "entity_id": "item:experimental-hexplate",
+          "patch": "7.0d",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-0d/",
+          "section": "Gameplay / Experimental Hexplate before GAME MODE CHANGES",
+          "facts": {
+            "price": 3000,
+            "health": 400,
+            "attack_damage": 35,
+            "attack_speed_ratio": 0.2,
+            "ultimate_haste": 20,
+            "overdrive_melee_as": 0.4,
+            "overdrive_ranged_as": 0.2,
+            "overdrive_melee_ms": 0.2,
+            "overdrive_ranged_ms": 0.1,
+            "duration_seconds": 8,
+            "cooldown_seconds": 30
+          },
+          "condition": "ultimate cast; melee and ranged distinct",
+          "note": "New standard item; 7.0 AAA ARAM excluded rows remain excluded."
+        },
+        {
+          "entity_id": "item:fimbulwinter",
+          "patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "section": "Item Adjustments / Fimbulwinter",
+          "facts": {
+            "health": 500,
+            "awe_max_mana_health_ratio": 0.15,
+            "mana_refund_ratio": 0.15,
+            "shield_base": 120,
+            "shield_max_mana_ratio": 0.045,
+            "nearby_multiple_multiplier": 1.8,
+            "ranged_multiplier": 0.5,
+            "shield_duration_seconds": 3,
+            "cooldown_seconds": 8
+          },
+          "condition": "impair enemy champion movement; more than one nearby enemy champion enhances shield",
+          "note": "Transformation candidate; do not classify as independent purchase."
+        },
+        {
+          "entity_id": "item:mejai-s-soulstealer",
+          "patch": "4.4",
+          "source_locator": "https://wildrift.leagueoflegends.com/fr-fr/news/game-updates/wild-rift-patch-notes-4-4/",
+          "section": "Gameplay / new mage items / Voleur d'âmes de Mejai",
+          "facts": {
+            "price": 1500,
+            "health": 100,
+            "ability_power": 30,
+            "magic_penetration_ratio": 0.07,
+            "stack_cap": 30,
+            "death_loss": 10,
+            "melee_kill_stacks": 3,
+            "ranged_kill_stacks": 4,
+            "assist_stacks": 2,
+            "ap_per_stack": 5,
+            "ms_threshold": 10,
+            "ms_ratio": 0.1
+          },
+          "condition": "champion takedowns and death; stack-dependent AP and movement speed",
+          "note": "Historical introduction only."
+        },
+        {
+          "entity_id": "item:mejai-s-soulstealer",
+          "patch": "4.4a",
+          "source_locator": "https://wildrift.leagueoflegends.com/fr-fr/news/game-updates/wild-rift-patch-notes-4-4a/",
+          "section": "Gameplay / items / Voleur d'âmes de Mejai",
+          "facts": {
+            "price": 1800,
+            "health": 70,
+            "ability_power": 25
+          },
+          "condition": "base-stat change only",
+          "note": "Do not promote 4.4 passives to current."
+        },
+        {
+          "entity_id": "item:fated-ashes",
+          "patch": "7.2",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "section": "Mage Item Updates / Fated Ashes",
+          "facts": {
+            "price": 900,
+            "ability_power": 40,
+            "burn_total": 15,
+            "duration_seconds": 3,
+            "additional_monster_damage": 45
+          },
+          "condition": "damaging abilities; monster bonus distinct",
+          "note": "7.3h replaces price and AP only; refresh/tick behavior not stated."
+        }
+      ],
+      "reference_status": "staged in existing receipt; not added to historical ledger",
+      "catalog": {
+        "rows": [
+          {
+            "entity_id": "item:abyssal-mask",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 5,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:aether-wisp",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:amaranth-s-twinguard",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:amplifying-tome",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:archangel-s-staff",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 5,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:ardent-censer",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 7,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:armorcrusher-boots",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 5,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:armored-advance",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 7,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:b-f-sword",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:bami-s-cinder",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:bandleglass-mirror",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:banshee-s-veil",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:berserker-s-greaves",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:black-cleaver",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:black-mist-scythe",
+            "purchase_class": "transformation_or_upgrade_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:blackfire-torch",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:blade-of-the-ruined-king",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 11,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:blasting-wand",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:bloodletter-s-curse",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:bloodthirster",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:boots-of-dynamism",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:boots-of-mana",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:boots-of-speed",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:bramble-vest",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:brawler-s-gloves",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:bulwark-of-the-mountain",
+            "purchase_class": "transformation_or_upgrade_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:catalyst-of-aeons",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:caulfield-s-warhammer",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:chain-vest",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:chainlaced-crushers",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 7,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:chempunk-chainsword",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:cloth-armor",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:cosmic-drive",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 7,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:crimson-lucidity",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 8,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:cryptbloom",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 7,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:dagger",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:dawnshroud",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 8,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:dead-man-s-plate",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:death-s-dance",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 9,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:diadem-of-songs",
+            "purchase_class": "transformation_or_upgrade_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 10,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:divine-sunderer",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:dusk-and-dawn",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:duskblade-of-draktharr",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:echoes-of-helia",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 7,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:eclipse",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:edge-of-night",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:essence-reaver",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:executioner-s-calling",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:experimental-hexplate",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 0,
+            "additional_publisher_reference_patches": [
+              "7.0d"
+            ]
+          },
+          {
+            "entity_id": "item:fated-ashes",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": [
+              "7.2"
+            ]
+          },
+          {
+            "entity_id": "item:fiendhunter-bolts",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 13,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:fiendish-codex",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:fimbulwinter",
+            "purchase_class": "transformation_or_upgrade_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 0,
+            "additional_publisher_reference_patches": [
+              "7.3"
+            ]
+          },
+          {
+            "entity_id": "item:forbidden-idol",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:force-of-nature",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:frozen-heart",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:galeforce",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 9,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:gargoyle-stoneplate",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 9,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:giant-s-belt",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:glacial-shroud",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:gluttonous-greaves",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 5,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:goredrinker",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 9,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:guardian-angel",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:guinsoo-s-rageblade",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 8,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:gunmetal-greaves",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 7,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:harmonic-echo",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 8,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:haunting-guise",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:hearthbound-axe",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:heartsteel",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:hexdrinker",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:hexoptics-c44",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 8,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:hextech-alternator",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:hextech-rocketbelt",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 8,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:hollow-radiance",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 11,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:horizon-focus",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:hullbreaker",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 6,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:iceborn-gauntlet",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 5,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:immortal-shieldbow",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:immortal-treads",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 7,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:imperial-mandate",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 7,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:infinity-edge",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:infinity-orb",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:ionian-boots-of-lucidity",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:jaurim-s-fist",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:kaenic-rookern",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 7,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:kindlegem",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:kircheis-shard",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:knight-s-vow",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:kraken-slayer",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:last-whisper",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:liandry-s-torment",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:lich-bane",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 10,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:long-sword",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:lord-dominik-s-regard",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 7,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:lost-chapter",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:luden-s-echo",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 7,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:malignance",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:manamune",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 11,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:mantle-of-the-twelfth-hour",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:maw-of-malmortius",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:mejai-s-soulstealer",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 0,
+            "additional_publisher_reference_patches": [
+              "4.4",
+              "4.4a"
+            ]
+          },
+          {
+            "entity_id": "item:mercurial-scimitar",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 9,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:mercury-s-treads",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 5,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:mikael-s-blessing",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 8,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:morellonomicon",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:mortal-reminder",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 6,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:muramana",
+            "purchase_class": "transformation_or_upgrade_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 9,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:nashor-s-tooth",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:navori-quickblades",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:needlessly-large-rod",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:negatron-cloak",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:noonquiver",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:null-magic-mantle",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:oblivion-orb",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:oceanid-s-trident",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:overlord-s-bloodmail",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:phage",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:phantom-dancer",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 6,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:pickaxe",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:plated-steelcaps",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:quicksilver-sash",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 7,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:rabadon-s-deathcap",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:radiant-virtue",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:randuin-s-omen",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:rapid-firecannon",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 7,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:recurve-bow",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:redemption",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 15,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:relic-shield",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 8,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:riftmaker",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:ring-of-revelation",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:rod-of-ages",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 5,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:ruby-crystal",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:runaan-s-hurricane",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 5,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:rylai-s-crystal-scepter",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:seeker-s-armguard",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 5,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:seraph-s-embrace",
+            "purchase_class": "transformation_or_upgrade_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 6,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:serpent-s-fang",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:serrated-dirk",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:serylda-s-grudge",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 7,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:sheen",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:shurelya-s-battlesong",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 8,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:spear-of-shojin",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:spectral-sickle",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 6,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:spectre-s-cowl",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:spellslinger-s-shoes",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 6,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:staff-of-flowing-water",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 8,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:statikk-shiv",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:sterak-s-gage",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:stormrazor",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:stormsurge",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:stridebreaker",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 10,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:sundered-sky",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 7,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:sunfire-aegis",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:tear-of-the-goddess",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 5,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:terminus",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 8,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:the-collector",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:thornmail",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:titanic-hydra",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:trinity-force",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 5,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:unending-despair",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:vampiric-scepter",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:verdant-barrier",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:void-amethyst",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:void-staff",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:warden-s-mail",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:warmog-s-armor",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:whispering-circlet",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 12,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:winged-moonplate",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:winter-s-approach",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 4,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:wit-s-end",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 3,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:yordle-trap",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 2,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:youmuu-s-ghostblade",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 6,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:yun-tal-wildarrows",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 11,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:zeal",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 1,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:zeke-s-convergence",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 10,
+            "additional_publisher_reference_patches": []
+          },
+          {
+            "entity_id": "item:zhonya-s-hourglass",
+            "purchase_class": "purchase_or_component_candidate",
+            "current_shop_legal": null,
+            "latest_field_groups": 5,
+            "additional_publisher_reference_patches": []
+          }
+        ],
+        "source_discovery": [
+          "https://www.wildriftfire.com/item-list",
+          "https://wrmeta.net/en/items/",
+          "https://wildrifttools.com/items/"
+        ],
+        "historical_removed_7_3": [
+          "magnetic-blaster",
+          "soul-transfer",
+          "cloak-of-agility",
+          "nashors-talon",
+          "searing-crown",
+          "surging-scales",
+          "stinger",
+          "shimmering-spark"
+        ],
+        "historical_removed_7_2": [
+          "prophet-s-pendant",
+          "bandle-fantasy",
+          "psychic-projector",
+          "crown-of-the-shattered-queen",
+          "awakened-soulstealer"
+        ],
+        "limitations": "Community lists differ in scope, update date, and include removed or transformed items. No import of community stats or complete live shop manifest. Preserve 177 candidate identities; do not infer legality."
+      },
+      "field_projection": {
+        "groups": 731,
+        "conflicts": 2,
+        "exact": 3,
+        "older_candidates": 726,
+        "policy": "Group by normalized entity, field, variant. Latest patch is a research candidate, not a current fact. Same-patch disagreement withheld. Effect rules, variants, removal evidence and numeric semantics cannot be silently merged."
+      },
+      "formula_references": [
+        {
+          "key": "bork_melee",
+          "entity_id": "item:blade-of-the-ruined-king",
+          "expression": "max(15, 0.09 * target_current_health), monster cap 100",
+          "patch": "7.3h",
+          "sources": [
+            "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+          ],
+          "status": "reconstructed_candidate",
+          "inputs": [
+            "target_current_health",
+            "monster"
+          ],
+          "limits": "0.09 direct; floor and cap historical 7.3. Ranged not inferred: 7.3 says .07, unadmitted 7.3g discovery says .06; 7.3h does not restate ranged."
+        },
+        {
+          "key": "luden",
+          "entity_id": "item:luden-s-echo",
+          "expression": "primary = 80 + 0.09*AP + (5-secondary_count)*(22.5+0.014*AP); secondary each = 80+0.09*AP",
+          "patch": "7.3f",
+          "sources": [
+            "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/"
+          ],
+          "status": "reconstructed_candidate",
+          "inputs": [
+            "ap",
+            "secondary_count"
+          ],
+          "limits": "9s and targeting from 7.3; interpretation of subsequent projectile wording follows prior primary unused-slot bonus, not gameplay verified."
+        },
+        {
+          "key": "dusk_and_dawn",
+          "entity_id": "item:dusk-and-dawn",
+          "expression": "magic = 0.75*base_AD + 0.1*AP; heal = 0.1*AP + 0.03*bonus_health",
+          "patch": "7.3",
+          "sources": [
+            "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+          ],
+          "status": "historical_formula_candidate",
+          "inputs": [
+            "base_ad",
+            "ap",
+            "bonus_health"
+          ],
+          "limits": "Extra on-hit separately scheduled; structure modifier and timing unspecified."
+        },
+        {
+          "key": "fimbulwinter",
+          "entity_id": "item:fimbulwinter",
+          "expression": "(120 + 0.045*max_mana) * (1.8 if multiple else 1) * (0.5 if ranged else 1)",
+          "patch": "7.3",
+          "sources": [
+            "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+          ],
+          "status": "historical_formula_candidate",
+          "inputs": [
+            "max_mana",
+            "multiple",
+            "ranged"
+          ],
+          "limits": "Raw shield only; multiplicative interpretation; shield amplification/suppression separate."
+        },
+        {
+          "key": "sunfire",
+          "entity_id": "item:sunfire-aegis",
+          "expression": "20+0.015*bonus_health; monster multiplier 1.3",
+          "patch": "7.3",
+          "sources": [
+            "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+          ],
+          "status": "historical_formula_candidate",
+          "inputs": [
+            "bonus_health",
+            "monster"
+          ],
+          "limits": "Minion range 1.75–2.5 not implemented: no interpolation."
+        },
+        {
+          "key": "guinsoo",
+          "entity_id": "item:guinsoo-s-rageblade",
+          "expression": "0.25 + 0.08*stacks, stacks 0..4; 30 magic on-hit",
+          "patch": "7.3g",
+          "sources": [
+            "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/"
+          ],
+          "status": "reconstructed_candidate",
+          "inputs": [
+            "stacks"
+          ],
+          "limits": "Item base AS and stacking bonus only; total AS cap not modeled. Every third basic attack at max stacks grants extra on-hit, not necessarily an extra attack."
+        },
+        {
+          "key": "bloodletter",
+          "entity_id": "item:bloodletter-s-curse",
+          "expression": "min(0.30, 0.075*stacks)",
+          "patch": "7.2",
+          "sources": [
+            "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+          ],
+          "status": "historical_formula_candidate",
+          "inputs": [
+            "stacks"
+          ],
+          "limits": "Target MR reduction only, 6s; not personal pen. Application order not established."
+        },
+        {
+          "key": "unending_despair",
+          "entity_id": "item:unending-despair",
+          "expression": "raw_magic=0.03*max_health; raw_heal=2.5*damage_dealt",
+          "patch": "7.0d",
+          "sources": [
+            "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-0d/"
+          ],
+          "status": "historical_formula_candidate",
+          "inputs": [
+            "max_health",
+            "damage_dealt"
+          ],
+          "limits": "4s fixed interval; damage dealt is caller-supplied, not raw damage."
+        }
+      ],
+      "interaction_policy": {
+        "historical_purchase_series_patch": "7.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "scope": "Different family members historically exclusive; transformed forms grouped; actual 7.3h purchase not assumed.",
+        "resolved_reference_boundaries": [
+          "On-hit duplication is not an additional basic attack unless separately established.",
+          "Armor/MR reduction targets defender; penetration applies to owner; order not inferred.",
+          "Fixed Unending Despair interval is not reduced by item haste.",
+          "Fimbulwinter raw shield and heal/shield suppression separate.",
+          "Titanic Colossus removed in standard 7.0d, no old bonus-health AD retained."
+        ],
+        "unresolved": [
+          "on_hit_attack",
+          "spellblade",
+          "armor",
+          "magic_resistance",
+          "healing_shields",
+          "lifeline",
+          "health_scaling",
+          "cooldown"
+        ],
+        "current_interactions_admitted": 0
+      },
+      "current_complete_formulas_admitted": 0,
+      "runtime_activation_allowed": false
     }
   }
 }

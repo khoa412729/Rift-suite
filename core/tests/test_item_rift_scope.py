@@ -156,3 +156,48 @@ class ItemRiftScopeTests(unittest.TestCase):
         self.assertEqual(interaction['current_interaction_rules_admitted'], 0)
         self.assertFalse(cat['runtime_activation_allowed'])
         self.assertFalse(interaction['runtime_activation_allowed'])
+
+    def test_completion_reference_arithmetic(self):
+        from tools.item_rift_scope import evaluate_reference as ev
+        def val(key, name, **kwargs):
+            r = ev(key, **kwargs)
+            self.assertFalse(r["runtime_activation_allowed"])
+            self.assertFalse(r["current_gameplay_verified"])
+            return r["result"][name]
+        self.assertAlmostEqual(val("bork_melee","raw_physical",target_current_health=1000,monster=False),90)
+        self.assertEqual(val("bork_melee","raw_physical",target_current_health=10,monster=False),15)
+        self.assertEqual(val("bork_melee","raw_physical",target_current_health=5000,monster=True),100)
+        self.assertAlmostEqual(val("luden","primary_magic",ap=100,secondary_count=0),208.5)
+        self.assertAlmostEqual(val("luden","primary_magic",ap=100,secondary_count=5),89)
+        self.assertAlmostEqual(val("dusk_and_dawn","raw_magic",base_ad=100,ap=200,bonus_health=500),95)
+        self.assertAlmostEqual(val("dusk_and_dawn","raw_heal",base_ad=100,ap=200,bonus_health=500),35)
+        self.assertAlmostEqual(val("fimbulwinter","raw_shield",max_mana=1000,multiple=True,ranged=True),148.5)
+        self.assertAlmostEqual(val("sunfire","raw_magic_per_tick",bonus_health=1000,monster=True),45.5)
+        self.assertAlmostEqual(val("guinsoo","item_attack_speed_ratio",stacks=4),.57)
+        self.assertAlmostEqual(val("bloodletter","target_mr_reduction_ratio",stacks=4),.30)
+        self.assertAlmostEqual(val("unending_despair","raw_heal",max_health=3000,damage_dealt=50),125)
+        for key, args in (("luden",dict(ap=10,secondary_count=6)),("guinsoo",dict(stacks=5)),("bork_melee",dict(target_current_health=-1,monster=False)),("bork_melee",dict(target_current_health=100,monster=1))):
+            with self.assertRaises(ValueError):
+                ev(key, **args)
+
+    def test_completion_projection_and_historical_purchase_boundary(self):
+        from tools.item_rift_scope import current_receipt, latest_field_candidates, historical_purchase_conflicts
+        from collections import Counter
+        d = load("knowledge/consumer_demand.json")
+        c = d["item_rift_scope_followup"]["completion_7_3h"]
+        self.assertEqual(len(c["catalog"]["rows"]),177)
+        self.assertTrue(all(r["current_shop_legal"] is None for r in c["catalog"]["rows"]))
+        self.assertEqual(len(c["additional_publisher_references"]),5)
+        self.assertEqual(len(c["formula_references"]),8)
+        rows = latest_field_candidates(load("knowledge/research.json")["records"],current_receipt(d))
+        counts = Counter(r["status"] for r in rows)
+        self.assertEqual(len(rows),c["field_projection"]["groups"])
+        self.assertEqual(counts["conflict"],c["field_projection"]["conflicts"])
+        self.assertEqual(counts["exact_patch_reference"],c["field_projection"]["exact"])
+        self.assertTrue(all(r["canonical_value"] is None for r in rows))
+        ids = ["item:trinity-force","item:lich-bane"]
+        self.assertEqual(historical_purchase_conflicts(d,ids,"7.0")["conflicts"][0]["family"],"spellblade")
+        self.assertIsNone(historical_purchase_conflicts(d,ids,"7.3h")["conflicts"])
+        self.assertEqual(historical_purchase_conflicts(d,["item:manamune","item:muramana"],"7.0")["conflicts"],[])
+        self.assertEqual(c["current_complete_formulas_admitted"],0)
+        self.assertFalse(c["runtime_activation_allowed"])
