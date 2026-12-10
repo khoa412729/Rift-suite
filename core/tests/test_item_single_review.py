@@ -161,6 +161,18 @@ class SingleItemReview(unittest.TestCase):
             ("phantom_dancer_movement_7_3",dict(stacks=8),.05),
             ("force_nature_mr_7_3",dict(stacks=4),70),
             ("phage_move_7_3",dict(ranged=True,eligible_hit=True),10),
+            ("muramana_attack_7_3",dict(max_mana=2000),30),
+            ("muramana_ability_7_3",dict(max_mana=2000,ranged=True),60),
+            ("manamune_ad_7_3",dict(max_mana=2000),40),
+            ("manamune_charge_7_3",dict(eligible_triggers=60),700),
+            ("circlet_charge_7_3",dict(eligible_triggers=50),700),
+            ("diadem_heal_7_3",dict(max_mana=2000,eligible=True),16),
+            ("seraph_shield_term_7_2a",dict(max_mana=2000),320),
+            ("relic_tribute_gold_7_0",dict(eligible_consumed_orbs=3),195),
+            ("sickle_tribute_gold_7_0",dict(eligible_consumed_orbs=3),195),
+            ("scythe_gold_7_3f",dict(eligible_completed_minutes=3),180),
+            ("bulwark_gold_7_3f",dict(eligible_completed_minutes=3),180),
+            ("rabadon_amp_7_2",dict(eligible_ap_basis=200),60),
         ]
         self.assertEqual({c[0] for c in cases},set(SINGLE_ITEM_DEPTH_REFERENCES))
         for key,inputs,expected in cases:
@@ -184,5 +196,25 @@ class SingleItemReview(unittest.TestCase):
         self.assertFalse(by["item:black-cleaver"]["community_recipe"]["current_admission"])
         bad=deepcopy(self.review)
         bad["depth_review"]["community_recipe_rows"][0]["total_gold"]+=1
+        with self.assertRaises(ValueError):
+            single_item_profiles(self.records,self.demand,bad)
+
+    def test_residual_recipe_review(self):
+        from pathlib import Path
+        from tools.item_rift_scope import single_item_inherited_profiles
+        root=Path(__file__).resolve().parents[2]/"laboratory"
+        joined=single_item_inherited_profiles(self.result,root)
+        self.assertEqual(sum(r["residual_recipe_reference"] is not None for r in joined["rows"]),20)
+        counts=joined["field_review"]["counts"]["recipe_or_upgrade"]
+        self.assertEqual(counts["automatic_upgrade_reference"],6)
+        self.assertEqual(counts["direct_purchase_reference"],13)
+        self.assertEqual(counts["component_recipe_reference"],1)
+        self.assertEqual(counts.get("missing_or_not_applicable_unresolved",0),0)
+        mejai=self.by["item:mejai-s-soulstealer"]["residual_recipe_reference"]
+        self.assertEqual(mejai["combine_gold_derived"],1300)
+        self.assertFalse(self.by["item:mejai-s-soulstealer"]["strict_identity"])
+        self.assertEqual(self.by["item:fimbulwinter"]["residual_recipe_reference"]["parent_entity_id"],"item:winter-s-approach")
+        bad=deepcopy(self.review)
+        bad["depth_review"]["residual_recipe_review"]["rows"][0]["map"]="howling_abyss"
         with self.assertRaises(ValueError):
             single_item_profiles(self.records,self.demand,bad)

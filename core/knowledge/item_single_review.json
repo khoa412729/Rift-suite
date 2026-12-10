@@ -2732,6 +2732,359 @@
         },
         "limitation": "Historical champion attack reduction.",
         "current_admission": false
+      },
+      {
+        "entity_id": "item:tear-of-the-goddess",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / tear-of-the-goddess",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 500,
+          "mana": 200,
+          "ability_haste": 5,
+          "mana_per_trigger": 6
+        },
+        "limitation": "Basic item from 7.2; no assumed current values.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:tear-of-the-goddess",
+        "source_patch": "7.2a",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2a/",
+        "section": "Standard item section / tear-of-the-goddess",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "mana_per_trigger": 5
+        },
+        "limitation": "Patch delta only.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:tear-of-the-goddess",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / tear-of-the-goddess",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 400,
+          "ability_haste_removed": true
+        },
+        "limitation": "Do not carry former haste into later reference.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:manamune",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / manamune",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2900,
+          "ad": 40,
+          "mana": 500,
+          "ability_haste": 15,
+          "ad_max_mana_ratio": 0.02,
+          "mana_refund_ratio": 0.15,
+          "mana_per_trigger": 14,
+          "mana_cap": 700,
+          "window_seconds": 10,
+          "window_max_triggers": 3
+        },
+        "limitation": "Eligible attacks or mana expenditure supplied; no scheduler.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:muramana",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / muramana",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2900,
+          "ad": 40,
+          "ability_haste": 15,
+          "ad_max_mana_ratio": 0.02,
+          "mana_refund_ratio": 0.15,
+          "attack_max_mana_ratio": 0.015,
+          "ability_melee_max_mana_ratio": 0.035,
+          "ability_ranged_max_mana_ratio": 0.03
+        },
+        "limitation": "Isolated bonus physical damage; no duplicate event dispatch inferred.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:archangel-s-staff",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / archangel-s-staff",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3000,
+          "ap": 60,
+          "ability_haste": 25,
+          "mana_per_trigger": 14
+        },
+        "limitation": "Published changes only.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:seraph-s-embrace",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / seraph-s-embrace",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "ap": 60,
+          "ability_haste": 25,
+          "ap_max_mana_ratio": 0.02,
+          "shield_max_mana_ratio": 0.2,
+          "cooldown_seconds": 70
+        },
+        "limitation": "Historical values; later shield nerf retained separately.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:seraph-s-embrace",
+        "source_patch": "7.2a",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2a/",
+        "section": "Standard item section / seraph-s-embrace",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "shield_max_mana_ratio": 0.16
+        },
+        "limitation": "Shield coefficient change only; eligibility/other terms not restated.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:whispering-circlet",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / whispering-circlet",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2400,
+          "health": 200,
+          "mana": 500,
+          "base_mana_regen_ratio": 0.5,
+          "heal_shield_ratio": 0.08,
+          "harmony_max_mana_ratio": 0.005,
+          "mana_refund_ratio": 0.25,
+          "mana_per_trigger": 14,
+          "mana_cap": 700,
+          "window_seconds": 10,
+          "window_max_triggers": 2
+        },
+        "limitation": "Harmony ratio published as percent of mana; no normalization to final heal multiplier assumed.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:diadem-of-songs",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / diadem-of-songs",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "health": 200,
+          "mana": 1200,
+          "base_mana_regen_ratio": 0.5,
+          "heal_shield_ratio": 0.08,
+          "harmony_max_mana_ratio": 0.005,
+          "mana_refund_ratio": 0.25,
+          "heal_max_mana_ratio": 0.008,
+          "combat_window_seconds": 3,
+          "range_units": 800,
+          "period_seconds": 1
+        },
+        "limitation": "Caller identifies eligible lowest-health ally; no self, snapshot or tick order inferred.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:relic-shield",
+        "source_patch": "7.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "section": "Standard item section / relic-shield",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "orb_cap": 3,
+          "orb_period_seconds": 30,
+          "gold_per_orb": 65,
+          "heal_low": 20,
+          "heal_high": 80,
+          "minion_execute_threshold": 0.65
+        },
+        "limitation": "Nearby ally required; champion/structure damage, low-health minion attack, or nearby minion death at full charges are separate trigger branches.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:spectral-sickle",
+        "source_patch": "7.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "section": "Standard item section / spectral-sickle",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "orb_cap": 3,
+          "orb_period_seconds": 30,
+          "gold_per_orb": 65,
+          "heal_low": 20,
+          "heal_high": 80,
+          "minion_execute_threshold": 0.65
+        },
+        "limitation": "Nearby ally required; champion/structure damage, low-health minion attack, or nearby minion death at full charges are separate trigger branches.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:black-mist-scythe",
+        "source_patch": "7.3f",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "section": "Standard item section / black-mist-scythe",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "gold_per_minute": 60
+        },
+        "limitation": "Only passive gold rate delta, not acquisition threshold or other Soulcast terms.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:bulwark-of-the-mountain",
+        "source_patch": "7.3f",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "section": "Standard item section / bulwark-of-the-mountain",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "gold_per_minute": 60
+        },
+        "limitation": "Only passive gold rate delta, not acquisition threshold or other Soulcast terms.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:rabadon-s-deathcap",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / rabadon-s-deathcap",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "ap": 130,
+          "ap_amp_ratio": 0.3
+        },
+        "limitation": "Isolated AP multiplier, no order with other sources inferred.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:guardian-angel",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / guardian-angel",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3200,
+          "ad": 45,
+          "revive_mana_ratio": 1,
+          "cooldown_seconds": 180
+        },
+        "limitation": "Revive mana delta; health and delay not restated.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:infinity-edge",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / infinity-edge",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "ad": 75,
+          "crit_damage_multiplier": 2.3,
+          "limit_break_removed": true
+        },
+        "limitation": "Normal critical strike multiplier, champion exceptions separate.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:serylda-s-grudge",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / serylda-s-grudge",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3100,
+          "ad": 50,
+          "armor_penetration_ratio": 0.35,
+          "slow_health_threshold": 0.6,
+          "slow_ratio": 0.3,
+          "slow_seconds": 1,
+          "frostbite_removed": true
+        },
+        "limitation": "Active ability or empowered attack, target below threshold.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:mortal-reminder",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / mortal-reminder",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3000,
+          "ad": 35,
+          "armor_penetration_ratio": 0.3,
+          "wounds_ratio": 0.5,
+          "wounds_seconds": 3,
+          "attack_speed_removed": true
+        },
+        "limitation": "Physical damage to enemy champion.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:ardent-censer",
+        "source_patch": "7.3g",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+        "section": "Standard item section / ardent-censer",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "attack_speed_ratio": 0.25
+        },
+        "limitation": "Standard item section; no carry-forward of other effect terms.",
+        "current_admission": false
       }
     ],
     "source_conflicts": [
@@ -2772,6 +3125,42 @@
           ]
         },
         "disposition": "historical stale or conflict; use publisher patch scope; current not inferred"
+      },
+      {
+        "entity_id": "item:spectral-sickle",
+        "field": "quest_gold",
+        "publisher": {
+          "patch": "4.3",
+          "value": 500,
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-3/"
+        },
+        "community": {
+          "patch": "unknown",
+          "value": 750,
+          "source_locator": "https://wrpocket.app/en/items/spectral-sickle"
+        },
+        "disposition": "historical vs undated source; retain both; no assumption about change date"
+      },
+      {
+        "entity_id": "item:relic-shield",
+        "field": "quest_gold",
+        "publisher": {
+          "patch": "4.3",
+          "value": 500,
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-3/"
+        },
+        "community": {
+          "patch": "unknown",
+          "value": 750,
+          "source_locator": "https://wrpocket.app/en/items/relic-shield"
+        },
+        "disposition": "historical vs undated source; retain both"
+      },
+      {
+        "entity_id": "item:diadem-of-songs",
+        "field": "harmony_7_3g",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+        "disposition": "7.3g 0.18% mention is under AAA ARAM; exclude from standard Rift. Do not merge mode-specific adjustment."
       }
     ],
     "catalog_boundary": {
@@ -3073,6 +3462,337 @@
         "item:crimson-lucidity"
       ],
       "current_admission": false
+    },
+    "residual_recipe_review": {
+      "baseline": "91c1e03cae2e8985d996964d58c1858dd7b12c63",
+      "rows": [
+        {
+          "entity_id": "item:amplifying-tome",
+          "kind": "direct_purchase_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items",
+          "price": 500,
+          "stats": {
+            "ap": 20
+          },
+          "limitation": "Listed as basic or starter with no component recipe displayed; absence not empirically proved.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:boots-of-speed",
+          "kind": "direct_purchase_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items",
+          "price": 400,
+          "stats": {
+            "movement_speed": 25
+          },
+          "limitation": "Listed as basic or starter with no component recipe displayed; absence not empirically proved.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:brawler-s-gloves",
+          "kind": "direct_purchase_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items",
+          "price": 500,
+          "stats": {
+            "crit_ratio": 0.1
+          },
+          "limitation": "Listed as basic or starter with no component recipe displayed; absence not empirically proved.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:cloth-armor",
+          "kind": "direct_purchase_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items",
+          "price": 500,
+          "stats": {
+            "armor": 20
+          },
+          "limitation": "Listed as basic or starter with no component recipe displayed; absence not empirically proved.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:dagger",
+          "kind": "direct_purchase_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items",
+          "price": 400,
+          "stats": {
+            "attack_speed_ratio": 0.12
+          },
+          "limitation": "Listed as basic or starter with no component recipe displayed; absence not empirically proved.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:forbidden-idol",
+          "kind": "direct_purchase_reference",
+          "source_id": "riot_global",
+          "source_patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "price": 700,
+          "stats": {
+            "heal_shield_ratio": 0.06
+          },
+          "limitation": "Publisher explicitly states no recipe.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:long-sword",
+          "kind": "direct_purchase_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items",
+          "price": 500,
+          "stats": {
+            "ad": 12
+          },
+          "limitation": "Listed as basic or starter with no component recipe displayed; absence not empirically proved.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:null-magic-mantle",
+          "kind": "direct_purchase_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items",
+          "price": 500,
+          "stats": {
+            "mr": 20
+          },
+          "limitation": "Listed as basic or starter with no component recipe displayed; absence not empirically proved.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:relic-shield",
+          "kind": "direct_purchase_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items",
+          "price": 500,
+          "stats": {
+            "health": 125
+          },
+          "limitation": "Listed as basic or starter with no component recipe displayed; absence not empirically proved.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:ring-of-revelation",
+          "kind": "direct_purchase_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items",
+          "price": 300,
+          "stats": {
+            "ability_haste": 5
+          },
+          "limitation": "Listed as basic or starter with no component recipe displayed; absence not empirically proved.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:ruby-crystal",
+          "kind": "direct_purchase_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items",
+          "price": 500,
+          "stats": {
+            "health": 150
+          },
+          "limitation": "Listed as basic or starter with no component recipe displayed; absence not empirically proved.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:spectral-sickle",
+          "kind": "direct_purchase_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items",
+          "price": 500,
+          "stats": {},
+          "limitation": "Listed as basic or starter with no component recipe displayed; absence not empirically proved.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:tear-of-the-goddess",
+          "kind": "direct_purchase_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items",
+          "price": 400,
+          "stats": {
+            "mana": 200
+          },
+          "limitation": "Listed as basic or starter with no component recipe displayed; absence not empirically proved.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:black-mist-scythe",
+          "kind": "automatic_upgrade_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items/spectral-sickle",
+          "parent_entity_id": "item:spectral-sickle",
+          "trigger_unit": "quest_gold",
+          "threshold": 750,
+          "limitation": "Transformation, not a separately purchased recipe; no inference of exact upgrade event order.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:bulwark-of-the-mountain",
+          "kind": "automatic_upgrade_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items/relic-shield",
+          "parent_entity_id": "item:relic-shield",
+          "trigger_unit": "quest_gold",
+          "threshold": 750,
+          "limitation": "Transformation, not a separately purchased recipe; no inference of exact upgrade event order.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:diadem-of-songs",
+          "kind": "automatic_upgrade_reference",
+          "source_id": "riot_global",
+          "source_patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "parent_entity_id": "item:whispering-circlet",
+          "trigger_unit": "bonus_mana",
+          "threshold": 700,
+          "limitation": "Transformation, not a separately purchased recipe; no inference of exact upgrade event order.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:fimbulwinter",
+          "kind": "automatic_upgrade_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items/winters-approach",
+          "parent_entity_id": "item:winter-s-approach",
+          "trigger_unit": "bonus_mana",
+          "threshold": 700,
+          "limitation": "Transformation, not a separately purchased recipe; no inference of exact upgrade event order.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:muramana",
+          "kind": "automatic_upgrade_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items/manamune",
+          "parent_entity_id": "item:manamune",
+          "trigger_unit": "bonus_mana",
+          "threshold": 700,
+          "limitation": "Transformation, not a separately purchased recipe; no inference of exact upgrade event order.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:seraph-s-embrace",
+          "kind": "automatic_upgrade_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items",
+          "parent_entity_id": "item:archangel-s-staff",
+          "trigger_unit": "bonus_mana",
+          "threshold": 700,
+          "limitation": "Transformation, not a separately purchased recipe; no inference of exact upgrade event order.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        },
+        {
+          "entity_id": "item:mejai-s-soulstealer",
+          "kind": "component_recipe_reference",
+          "source_id": "wrpocket",
+          "source_patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items",
+          "price": 1800,
+          "components": [
+            {
+              "entity_id": "item:amplifying-tome",
+              "gold": 500
+            }
+          ],
+          "combine_gold_derived": 1300,
+          "stats": {
+            "ap": 25,
+            "health": 70
+          },
+          "limitation": "Listed component and total price; combine gold derived by subtraction. Remains outside strict inherited catalog.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "retrieved_at": "2026-12-10"
+        }
+      ],
+      "policy": "Reference disposition, not current shop proof; no empty recipe imputation.",
+      "previous_missing": 20,
+      "reference_rows": 20,
+      "automatic_upgrades": 6,
+      "direct_purchase_candidates": 13,
+      "component_recipe_candidates": 1
     }
   }
 }

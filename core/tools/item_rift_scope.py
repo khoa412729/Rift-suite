@@ -1341,7 +1341,7 @@ def evaluate_community_single_item_reference(review, key, **inputs):
 
 def _single_item_publisher_url(patch):
     return ("https://wildrift.leagueoflegends.com/en-us/news/game-updates/"
-            "wild-rift-patch-notes-" + patch.replace(".", "-") + "/")
+            "wild-rift-patch-notes-" + ("70" if patch == "7.0" else patch.replace(".", "-")) + "/")
 
 
 def single_item_depth_catalog(review, candidate_ids):
@@ -1351,7 +1351,7 @@ def single_item_depth_catalog(review, candidate_ids):
     for row in data.get("publisher_fields", []):
         entity, patch = row["entity_id"], row["source_patch"]
         if (entity not in candidate_ids or (entity, patch) in fields
-                or patch not in ("4.4","4.4a","7.2","7.3","7.3g","7.3h")
+                or patch not in ("4.4","4.4a","7.0","7.2","7.2a","7.3","7.3f","7.3g","7.3h")
                 or row["source_locator"] != _single_item_publisher_url(patch)
                 or row["source_id"] != "riot_global"
                 or row["map"] != "summoners_rift" or row["mode"] != "standard_balance"
@@ -1365,6 +1365,18 @@ def single_item_depth_catalog(review, candidate_ids):
 
 
 SINGLE_ITEM_DEPTH_REFERENCES = {
+    "muramana_attack_7_3": ("item:muramana","7.3",{"max_mana":"number"},lambda p,x:p["attack_max_mana_ratio"]*x["max_mana"],"raw_bonus_physical"),
+    "muramana_ability_7_3": ("item:muramana","7.3",{"max_mana":"number","ranged":"bool"},lambda p,x:p["ability_ranged_max_mana_ratio" if x["ranged"] else "ability_melee_max_mana_ratio"]*x["max_mana"],"raw_bonus_physical"),
+    "manamune_ad_7_3": ("item:manamune","7.3",{"max_mana":"number"},lambda p,x:p["ad_max_mana_ratio"]*x["max_mana"],"bonus_ad"),
+    "manamune_charge_7_3": ("item:manamune","7.3",{"eligible_triggers":"count"},lambda p,x:min(p["mana_cap"],p["mana_per_trigger"]*x["eligible_triggers"]),"bonus_mana"),
+    "circlet_charge_7_3": ("item:whispering-circlet","7.3",{"eligible_triggers":"count"},lambda p,x:min(p["mana_cap"],p["mana_per_trigger"]*x["eligible_triggers"]),"bonus_mana"),
+    "diadem_heal_7_3": ("item:diadem-of-songs","7.3",{"max_mana":"number","eligible":"bool"},lambda p,x:p["heal_max_mana_ratio"]*x["max_mana"] if x["eligible"] else 0,"raw_heal_per_tick"),
+    "seraph_shield_term_7_2a": ("item:seraph-s-embrace","7.2a",{"max_mana":"number"},lambda p,x:p["shield_max_mana_ratio"]*x["max_mana"],"raw_shield_coefficient_term"),
+    "relic_tribute_gold_7_0": ("item:relic-shield","7.0",{"eligible_consumed_orbs":"count"},lambda p,x:p["gold_per_orb"]*x["eligible_consumed_orbs"],"gold"),
+    "sickle_tribute_gold_7_0": ("item:spectral-sickle","7.0",{"eligible_consumed_orbs":"count"},lambda p,x:p["gold_per_orb"]*x["eligible_consumed_orbs"],"gold"),
+    "scythe_gold_7_3f": ("item:black-mist-scythe","7.3f",{"eligible_completed_minutes":"count"},lambda p,x:p["gold_per_minute"]*x["eligible_completed_minutes"],"gold"),
+    "bulwark_gold_7_3f": ("item:bulwark-of-the-mountain","7.3f",{"eligible_completed_minutes":"count"},lambda p,x:p["gold_per_minute"]*x["eligible_completed_minutes"],"gold"),
+    "rabadon_amp_7_2": ("item:rabadon-s-deathcap","7.2",{"eligible_ap_basis":"number"},lambda p,x:p["ap_amp_ratio"]*x["eligible_ap_basis"],"isolated_bonus_ap"),
     "fimbulwinter_shield_7_3": ("item:fimbulwinter","7.3",{"max_mana":"number","multiple_enemy_champions":"bool","ranged":"bool","eligible":"bool"},lambda p,x: (p["shield_base"]+p["shield_mana_ratio"]*x["max_mana"])*(1+p["shield_multiple_enemy_amp"] if x["multiple_enemy_champions"] else 1)*(p["shield_ranged_multiplier"] if x["ranged"] else 1) if x["eligible"] else 0,"raw_shield"),
     "fimbulwinter_health_7_3": ("item:fimbulwinter","7.3",{"max_mana":"number"},lambda p,x:p["max_mana_health_ratio"]*x["max_mana"],"bonus_health"),
     "fimbulwinter_refund_7_3": ("item:fimbulwinter","7.3",{"mana_spent":"number"},lambda p,x:p["mana_refund_ratio"]*x["mana_spent"],"raw_mana_refund"),
@@ -1401,6 +1413,33 @@ def evaluate_single_item_depth_reference(review, candidate_ids, key, **inputs):
             "current_complete_formula":None,"current_shop_legal":None,"runtime_activation_allowed":False}
 
 
+def residual_recipe_catalog(review, candidate_ids):
+    """Scope-preserving review of purchases and upgrades outside ordinary recipes."""
+    result={}
+    for row in review.get("depth_review",{}).get("residual_recipe_review",{}).get("rows",[]):
+        entity=row["entity_id"]
+        if (entity not in candidate_ids or entity in result or row["map"]!="summoners_rift"
+                or row["mode"]!="standard_balance" or row["current_admission"] is not False
+                or row["kind"] not in ("direct_purchase_reference","automatic_upgrade_reference","component_recipe_reference")):
+            raise ValueError("invalid residual recipe disposition")
+        if row["source_id"]=="riot_global":
+            if row["source_locator"]!=_single_item_publisher_url(row["source_patch"]):
+                raise ValueError("invalid publisher locator")
+        elif row["source_id"]!="wrpocket" or row["source_patch"]!="unknown" or not row["source_locator"].startswith("https://wrpocket.app/en/items"):
+            raise ValueError("invalid community locator")
+        if row["kind"]=="automatic_upgrade_reference":
+            if row["parent_entity_id"] not in candidate_ids or row["parent_entity_id"]==entity or row["trigger_unit"] not in ("quest_gold","bonus_mana") or type(row["threshold"]) is not int or row["threshold"]<=0:
+                raise ValueError("invalid upgrade reference")
+        else:
+            if type(row["price"]) is not int or row["price"]<=0:
+                raise ValueError("invalid direct price")
+            if row["kind"]=="component_recipe_reference":
+                if not row["components"] or any(c["entity_id"] not in candidate_ids or type(c["gold"]) is not int or c["gold"]<=0 for c in row["components"]) or type(row["combine_gold_derived"]) is not int or row["combine_gold_derived"]<0 or sum(c["gold"] for c in row["components"])+row["combine_gold_derived"]!=row["price"]:
+                    raise ValueError("invalid component recipe reference")
+        result[entity]=row
+    return result
+
+
 def single_item_field_review(projection):
     """Measure references separately from actual per-field completion; never imply absence."""
     from collections import Counter
@@ -1409,16 +1448,17 @@ def single_item_field_review(projection):
         inherited=row.get("inherited_r2_pointers",{})
         def has(field):
             return inherited.get(field,{}).get("state")=="inherited_reference"
-        price=bool(row["price_claims"] or has("gold") or any("price" in v["parameters"] for v in row["publisher_depth"]))
+        acquisition=row.get("residual_recipe_reference") or {}
+        price=bool("price" in acquisition or row["price_claims"] or has("gold") or any("price" in v["parameters"] for v in row["publisher_depth"]))
         stat_keys={"ad","ap","hp","health","armor","mr","ability_haste","attack_speed_ratio","crit_ratio","mana","movement_speed","adaptive_ad","adaptive_ap","omnivamp_ratio"}
-        stats=bool(row["stat_claims"] or has("stats") or row["historical_static_modifiers"] or any(stat_keys.intersection(v["parameters"]) for v in row["publisher_depth"]))
-        recipe=bool(row["historical_recipe"] or row.get("community_recipe") or has("recipe") or any(v["parameters"].get("no_recipe") is True for v in row["publisher_depth"]))
+        stats=bool(acquisition.get("stats") or row["stat_claims"] or has("stats") or row["historical_static_modifiers"] or any(stat_keys.intersection(v["parameters"]) for v in row["publisher_depth"]))
+        recipe=bool(acquisition or row["historical_recipe"] or row.get("community_recipe") or has("recipe") or any(v["parameters"].get("no_recipe") is True for v in row["publisher_depth"]))
         effect=bool(row["effect_claims"] or row["rule_claim_ids"] or row["community_reference"] or has("effect") or any(set(v["parameters"])-stat_keys-{"price","no_recipe"}-{k for k in v["parameters"] if k.endswith("_removed")} for v in row["publisher_depth"]))
         conflict=bool(row["depth_conflicts"] or any(v["status"]=="conflict" for v in row["effect_claims"]+row["price_claims"]+row["stat_claims"]))
         fields={"identity_and_availability":"candidate_not_current_shop_verified",
                 "price":"reference_only" if price else "missing_reference",
                 "complete_stat_set":"partial_or_inherited_reference" if stats else "missing_reference",
-                "recipe_or_upgrade":"reference_only" if recipe else "missing_or_not_applicable_unresolved",
+                "recipe_or_upgrade":acquisition.get("kind","reference_only") if recipe else "missing_or_not_applicable_unresolved",
                 "all_effect_components":"partial_or_inherited_reference" if effect else "missing_or_not_applicable_unresolved",
                 "activation_and_targets":"review_required",
                 "timing_and_limits":"review_required",
@@ -1491,6 +1531,7 @@ def single_item_profiles(records, demand, review):
             for r in residual.values()):
         raise ValueError("residual effect scope mismatch")
     community = community_single_item_catalog(review)
+    residual_recipes = residual_recipe_catalog(review, set(candidates))
     depth = single_item_depth_catalog(review, set(candidates))
     conflicts = review.get("depth_review", {}).get("source_conflicts", [])
     rows = []
@@ -1512,6 +1553,7 @@ def single_item_profiles(records, demand, review):
             "staged_reference_locators": sorted({r["source_locator"] for r in item["staged_references"]}),
             "delta_references": deltas.get(entity, []),
             "historical_recipe": recipes.get(entity),
+            "residual_recipe_reference": residual_recipes.get(entity),
             "community_recipe": community_recipes.get(entity),
             "historical_static_modifiers": modifiers.get(entity, []),
             "unresolved_effect": residual.get(entity),
