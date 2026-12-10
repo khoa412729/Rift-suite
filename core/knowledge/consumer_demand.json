@@ -56507,4 +56507,1272 @@
       "client_fixture_execution": "not_executed"
     }
   }
+,
+  "spell_pair_resolution": {
+    "schema": 1,
+    "baseline": "0db710940b609ad7a6b4f5114f194bd8d960775c",
+    "target_patch": "7.3h",
+    "game": "wild_rift",
+    "map": "summoners_rift",
+    "mode": "standard_balance",
+    "region": "global",
+    "catalog": [
+      "spell:barrier",
+      "spell:cleanse",
+      "spell:exhaust",
+      "spell:flash",
+      "spell:ghost",
+      "spell:heal",
+      "spell:ignite",
+      "spell:smite",
+      "spell:teleport"
+    ],
+    "pair_policy": "Unordered identity pairs including diagonal; context and direction matter. Matrix is research disposition, not proof of legal or interacting pairs. No champion-specific skills, runes or items.",
+    "references": [
+      {
+        "id": "repeat_heal",
+        "entities": [
+          "spell:heal"
+        ],
+        "claim_ids": [
+          "spells1-6.0-heal-effect-rule-20261209"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+          "https://support.riotgames.com/en-us/wild-rift/gameplay/spells/"
+        ],
+        "relation": "Riot support dated 2024-09-24 explicitly confirms reduced restoration on recipients recently healed by Heal. Current factor and window are not established by the publisher article.",
+        "unknown": [
+          "repeat_heal_ratio",
+          "recipient_mark_duration",
+          "whether_speed_is_reduced"
+        ],
+        "current_admission": false
+      },
+      {
+        "id": "ignite_wounds",
+        "entities": [
+          "spell:ignite",
+          "spell:heal"
+        ],
+        "claim_ids": [
+          "spells1-2.4-ignite-effect-rule-20261209",
+          "spells1-6.0-heal-effect-rule-20261209"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+          "https://support.riotgames.com/en-us/wild-rift/gameplay/spells/",
+          "https://wrpocket.app/en/spells"
+        ],
+        "relation": "Ignite applies healing reduction; Heal restores health. Active recipient wounds reduce eligible healing. Historic 2.4 ratio .60; 2024 support says .50, unversioned community tooltip reports .60. No current coefficient selected.",
+        "unknown": [
+          "current_wounds_ratio",
+          "tick_vs_heal_order",
+          "repeated_heal_combination"
+        ],
+        "current_admission": false
+      },
+      {
+        "id": "cleanse_debuff",
+        "entities": [
+          "spell:cleanse",
+          "spell:ignite",
+          "spell:exhaust"
+        ],
+        "claim_ids": [
+          "breadth-6.0-spell-cleanse-effect-rule-20261209",
+          "spells1-6.0d-cleanse-effect-rule-20261209",
+          "spells1-6.0-exhaust-effect-rule-20261209"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0d/"
+        ],
+        "relation": "6.0 introduces spell-debuff removal; 6.0d explicitly changes disable immunity from .75s to .25s. Do not treat this as proof of each debuff component removal or immunity.",
+        "unknown": [
+          "ignite_dot",
+          "ignite_wounds",
+          "ignite_vision",
+          "exhaust_slow",
+          "exhaust_damage_reduction",
+          "reapplication_during_immunity"
+        ],
+        "current_admission": false
+      },
+      {
+        "id": "barrier_pool",
+        "entities": [
+          "spell:barrier",
+          "spell:ignite"
+        ],
+        "claim_ids": [
+          "spells1-6.0-barrier-effect-rule-20261209",
+          "spells1-3.1-ignite-effect-rule-20261209"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/"
+        ],
+        "relation": "Barrier is a finite-duration shield; Ignite is periodic true damage. Eligibility and exact tick/expiry timing require a separate interaction check.",
+        "unknown": [
+          "true_damage_absorption",
+          "tick_schedule",
+          "expiry_priority"
+        ],
+        "current_admission": false
+      },
+      {
+        "id": "exhaust_damage",
+        "entities": [
+          "spell:exhaust",
+          "spell:ignite",
+          "spell:smite"
+        ],
+        "claim_ids": [
+          "spells1-6.0-exhaust-effect-rule-20261209",
+          "wide4-7.2-mechanic-true-damage-amplification-effect-rule-20261209",
+          "spells1-7.3-smite-effect-rule-20261209"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "https://support.riotgames.com/en-us/wild-rift/gameplay/spells/"
+        ],
+        "relation": "Riot support describes outgoing damage reduction; 7.2 true damage modifier statement names items/runes only. No spell damage reduction result follows.",
+        "unknown": [
+          "ignite_true_damage",
+          "smite_monster_cast",
+          "smite_jungle_burn",
+          "already_applied_dot"
+        ],
+        "current_admission": false
+      },
+      {
+        "id": "ghost_takedown",
+        "entities": [
+          "spell:ghost",
+          "spell:ignite",
+          "spell:smite"
+        ],
+        "claim_ids": [
+          "spells1-2.2-ghost-effect-rule-20261209"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-2/",
+          "https://support.riotgames.com/en-us/wild-rift/gameplay/spells/"
+        ],
+        "relation": "Historical Ghost extends and reapplies burst after qualifying champion takedown; spell damage kill credit eligibility and current timing must be checked.",
+        "unknown": [
+          "ignite_kill_credit",
+          "smite_champion_target",
+          "current_extension"
+        ],
+        "current_admission": false
+      },
+      {
+        "id": "movement",
+        "entities": [
+          "spell:ghost",
+          "spell:heal",
+          "spell:exhaust",
+          "spell:flash",
+          "spell:teleport"
+        ],
+        "claim_ids": [
+          "spells1-2.2-ghost-effect-rule-20261209",
+          "spells1-6.0-heal-effect-rule-20261209",
+          "spells1-6.0-exhaust-effect-rule-20261209",
+          "spells1-6.2-teleport-effect-rule-20261209"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-2/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/",
+          "https://support.riotgames.com/en-us/wild-rift/gameplay/spells/"
+        ],
+        "relation": "Speed buffs, slow, blink and channel relocation are distinct event types. Riot support describes Ghost collision bypass and Flash short relocation; no stacking order implied.",
+        "unknown": [
+          "speed_stack_policy",
+          "slow_curve",
+          "movement_caps",
+          "flash_while_slowed",
+          "buff_persistence"
+        ],
+        "current_admission": false
+      },
+      {
+        "id": "teleport_channel",
+        "entities": [
+          "spell:teleport"
+        ],
+        "claim_ids": [
+          "spells1-6.2-teleport-effect-rule-20261209"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/"
+        ],
+        "relation": "6.2 publishes 3.5s channel, structures only in first 360s, and later allied structure/champion/ward destination classes; no exact spell-cast cancellation table.",
+        "unknown": [
+          "same_caster_other_spell_during_channel",
+          "enemy_spell_interrupt",
+          "target_death",
+          "cooldown_refund"
+        ],
+        "current_admission": false
+      },
+      {
+        "id": "smite_variants",
+        "entities": [
+          "spell:smite"
+        ],
+        "claim_ids": [
+          "spells1-7.3-smite-effect-rule-20261209",
+          "spells1-7.3a-smite-effect-rule-20261209",
+          "spells1-7.3f-smite-effect-rule-20261209"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+          "https://support.riotgames.com/en-us/wild-rift/gameplay/spells/"
+        ],
+        "relation": "7.3 historical monster cast tiers 600/1000/1400, upgrades at 8/20 consumed conservation stacks. Charges, conservation, cast damage, jungle burn and healing are different mechanisms. Old 2024 support red/blue variants are historical, not assumed current.",
+        "unknown": [
+          "champion_target_eligibility",
+          "charge_recharge",
+          "double_smite_same_tick",
+          "burn_prior_value_discontinuity"
+        ],
+        "current_admission": false
+      },
+      {
+        "id": "heal_smite_sustain",
+        "entities": [
+          "spell:heal",
+          "spell:smite",
+          "spell:ignite"
+        ],
+        "claim_ids": [
+          "spells1-6.0-heal-effect-rule-20261209",
+          "spells1-7.3-smite-effect-rule-20261209",
+          "spells1-2.4-ignite-effect-rule-20261209"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4/"
+        ],
+        "relation": "Smite jungle healing is a distinct source from Heal; whether Heal's recipient mark affects it and how wounds combine must be checked.",
+        "unknown": [
+          "recent_heal_mark_scope",
+          "jungle_heal_wounds",
+          "overheal"
+        ],
+        "current_admission": false
+      },
+      {
+        "id": "loadout",
+        "entities": [
+          "spell:barrier",
+          "spell:cleanse",
+          "spell:exhaust",
+          "spell:flash",
+          "spell:ghost",
+          "spell:heal",
+          "spell:ignite",
+          "spell:smite",
+          "spell:teleport"
+        ],
+        "claim_ids": [],
+        "source_locators": [
+          "https://wrpocket.app/en/spells"
+        ],
+        "relation": "Nine inherited spell identities are a candidate inventory, not verified 7.3h loadout legality. Same-player duplicate selection, role restrictions, upgraded forms and parallel cooldowns are separate questions.",
+        "unknown": [
+          "same_player_duplicate_selection",
+          "current_legal_pairs",
+          "shared_cooldown",
+          "cast_lockout"
+        ],
+        "current_admission": false
+      }
+    ],
+    "pairs": [
+      {
+        "entities": [
+          "spell:barrier",
+          "spell:barrier"
+        ],
+        "family": "repeat_shield",
+        "question": "same-recipient pool vs separate self shields; same-player duplicate legality",
+        "reference_ids": [
+          "barrier_pool"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "duplicate_selection_unverified_or_repeated_cast",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:barrier",
+          "spell:cleanse"
+        ],
+        "family": "survival_sequence",
+        "question": "shield preservation, cast eligibility under disables",
+        "reference_ids": [
+          "barrier_pool",
+          "cleanse_debuff"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:barrier",
+          "spell:exhaust"
+        ],
+        "family": "damage_routing",
+        "question": "incoming reduction before shield and expiry",
+        "reference_ids": [
+          "barrier_pool",
+          "exhaust_damage"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:barrier",
+          "spell:flash"
+        ],
+        "family": "relocation",
+        "question": "shield persistence and cast ordering",
+        "reference_ids": [
+          "movement"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:barrier",
+          "spell:ghost"
+        ],
+        "family": "survival_movement",
+        "question": "shield persistence; movement is separate",
+        "reference_ids": [
+          "barrier_pool",
+          "movement"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:barrier",
+          "spell:heal"
+        ],
+        "family": "health_shield",
+        "question": "heal does not become a shield by default; order at lethal threshold",
+        "reference_ids": [
+          "barrier_pool",
+          "repeat_heal"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:barrier",
+          "spell:ignite"
+        ],
+        "family": "damage_absorption",
+        "question": "per-tick true damage absorption and expiry",
+        "reference_ids": [
+          "barrier_pool",
+          "smite_variants"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:barrier",
+          "spell:smite"
+        ],
+        "family": "damage_absorption",
+        "question": "if champion-target cast eligible; jungle damage is separate",
+        "reference_ids": [
+          "barrier_pool",
+          "smite_variants"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:barrier",
+          "spell:teleport"
+        ],
+        "family": "channel",
+        "question": "shield persistence and cast interruption",
+        "reference_ids": [
+          "teleport_channel"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:cleanse",
+          "spell:cleanse"
+        ],
+        "family": "repeat_immunity",
+        "question": "same-player duplicate legality, overlapping immunity across repeated casts",
+        "reference_ids": [
+          "cleanse_debuff"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "duplicate_selection_unverified_or_repeated_cast",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:cleanse",
+          "spell:exhaust"
+        ],
+        "family": "debuff_removal",
+        "question": "slow and outgoing damage reduction checked separately",
+        "reference_ids": [
+          "cleanse_debuff",
+          "smite_variants"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:cleanse",
+          "spell:flash"
+        ],
+        "family": "cast_eligibility",
+        "question": "cast after removal vs before removal",
+        "reference_ids": [
+          "cleanse_debuff",
+          "movement"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:cleanse",
+          "spell:ghost"
+        ],
+        "family": "movement",
+        "question": "slow removal and speed-buff persistence",
+        "reference_ids": [
+          "movement"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:cleanse",
+          "spell:heal"
+        ],
+        "family": "debuff_heal",
+        "question": "whether removal changes wounds/Heal eligibility; same-event order",
+        "reference_ids": [
+          "cleanse_debuff",
+          "ignite_wounds"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:cleanse",
+          "spell:ignite"
+        ],
+        "family": "debuff_removal",
+        "question": "damage ticks, wounds, vision checked separately",
+        "reference_ids": [
+          "cleanse_debuff",
+          "smite_variants"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:cleanse",
+          "spell:smite"
+        ],
+        "family": "debuff_removal",
+        "question": "only if a current champion-target debuff exists",
+        "reference_ids": [
+          "cleanse_debuff",
+          "smite_variants"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:cleanse",
+          "spell:teleport"
+        ],
+        "family": "channel",
+        "question": "cast during channel, cancellation and immunity",
+        "reference_ids": [
+          "teleport_channel"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:exhaust",
+          "spell:exhaust"
+        ],
+        "family": "repeat_debuff",
+        "question": "strongest-only, refresh or stacking; independent targets",
+        "reference_ids": [
+          "cleanse_debuff"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "duplicate_selection_unverified_or_repeated_cast",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:exhaust",
+          "spell:flash"
+        ],
+        "family": "movement",
+        "question": "slow vs blink distance and cast eligibility",
+        "reference_ids": [
+          "movement"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:exhaust",
+          "spell:ghost"
+        ],
+        "family": "movement",
+        "question": "slow and speed stacking/caps",
+        "reference_ids": [
+          "movement"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:exhaust",
+          "spell:heal"
+        ],
+        "family": "movement",
+        "question": "slow and Heal speed boost; healing independent of damage reduction",
+        "reference_ids": [
+          "movement"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:exhaust",
+          "spell:ignite"
+        ],
+        "family": "damage_modifier",
+        "question": "true damage eligibility and snapshot on existing DoT",
+        "reference_ids": [
+          "exhaust_damage"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:exhaust",
+          "spell:smite"
+        ],
+        "family": "damage_modifier",
+        "question": "monster true damage, burn, champion-target damage if legal",
+        "reference_ids": [
+          "exhaust_damage"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:exhaust",
+          "spell:teleport"
+        ],
+        "family": "channel",
+        "question": "slow/damage modifier vs interruption",
+        "reference_ids": [
+          "teleport_channel"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:flash",
+          "spell:flash"
+        ],
+        "family": "relocation",
+        "question": "separate casters or repeat cast; no duplicate loadout assumption",
+        "reference_ids": [
+          "movement"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "duplicate_selection_unverified_or_repeated_cast",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:flash",
+          "spell:ghost"
+        ],
+        "family": "movement",
+        "question": "blink vs movement buff and collision",
+        "reference_ids": [
+          "movement"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:flash",
+          "spell:heal"
+        ],
+        "family": "relocation",
+        "question": "ally selection before/after relocation",
+        "reference_ids": [
+          "movement"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:flash",
+          "spell:ignite"
+        ],
+        "family": "range",
+        "question": "cast range and target visibility before/after relocation",
+        "reference_ids": [
+          "movement"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:flash",
+          "spell:smite"
+        ],
+        "family": "range",
+        "question": "monster cast range and target selection before/after relocation",
+        "reference_ids": [
+          "movement"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:flash",
+          "spell:teleport"
+        ],
+        "family": "channel",
+        "question": "blink during channel; cancel/refund",
+        "reference_ids": [
+          "teleport_channel"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:ghost",
+          "spell:ghost"
+        ],
+        "family": "repeat_speed",
+        "question": "separate self buffs, same-player repeat/duplicate legality",
+        "reference_ids": [
+          "movement"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "duplicate_selection_unverified_or_repeated_cast",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:ghost",
+          "spell:heal"
+        ],
+        "family": "movement",
+        "question": "two speed boosts, duration and cap",
+        "reference_ids": [
+          "movement"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:ghost",
+          "spell:ignite"
+        ],
+        "family": "takedown",
+        "question": "Ignite kill credit extends Ghost if qualifying",
+        "reference_ids": [
+          "ghost_takedown"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:ghost",
+          "spell:smite"
+        ],
+        "family": "takedown",
+        "question": "champion target eligibility/kill credit; jungle movement separate",
+        "reference_ids": [
+          "ghost_takedown"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:ghost",
+          "spell:teleport"
+        ],
+        "family": "channel",
+        "question": "speed persistence and cast during channel",
+        "reference_ids": [
+          "teleport_channel"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:heal",
+          "spell:heal"
+        ],
+        "family": "repeat_heal",
+        "question": "recipient-specific penalty, factor, duration and target choice",
+        "reference_ids": [
+          "repeat_heal"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "duplicate_selection_unverified_or_repeated_cast",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "publisher_general_relation_current_details_unresolved",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:heal",
+          "spell:ignite"
+        ],
+        "family": "healing_suppression",
+        "question": "wounds ratio, ticks, repeat-Heal overlap",
+        "reference_ids": [
+          "ignite_wounds"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "publisher_general_relation_current_details_unresolved",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:heal",
+          "spell:smite"
+        ],
+        "family": "sustain",
+        "question": "separate spell and jungle healing; wounds and repeat mark",
+        "reference_ids": [
+          "heal_smite_sustain"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:heal",
+          "spell:teleport"
+        ],
+        "family": "channel",
+        "question": "ally selection/range and cast during channel",
+        "reference_ids": [
+          "teleport_channel"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:ignite",
+          "spell:ignite"
+        ],
+        "family": "repeat_dot",
+        "question": "stack, refresh, overwrite, kill credit and wounds",
+        "reference_ids": [
+          "ignite_wounds"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "duplicate_selection_unverified_or_repeated_cast",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:ignite",
+          "spell:smite"
+        ],
+        "family": "damage_race",
+        "question": "target eligibility differs; lethal order only if same target eligible",
+        "reference_ids": [
+          "smite_variants",
+          "ignite_wounds"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:ignite",
+          "spell:teleport"
+        ],
+        "family": "channel",
+        "question": "periodic damage interruption and target death",
+        "reference_ids": [
+          "teleport_channel"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:smite",
+          "spell:smite"
+        ],
+        "family": "objective_race",
+        "question": "same tick damage, charge and upgrade tier, multiple owners",
+        "reference_ids": [
+          "smite_variants"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "duplicate_selection_unverified_or_repeated_cast",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:smite",
+          "spell:teleport"
+        ],
+        "family": "channel",
+        "question": "cast during channel, objective target range",
+        "reference_ids": [
+          "teleport_channel"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "cast_sequence_candidate",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      },
+      {
+        "entities": [
+          "spell:teleport",
+          "spell:teleport"
+        ],
+        "family": "parallel_channel",
+        "question": "multiple casters, destination changes/death and cancellation",
+        "reference_ids": [
+          "teleport_channel"
+        ],
+        "same_player_loadout_legal": null,
+        "contexts": {
+          "same_caster": "duplicate_selection_unverified_or_repeated_cast",
+          "ally": "target_and_source_eligibility_required",
+          "enemy": "target_and_source_eligibility_required"
+        },
+        "state": "unresolved_interaction",
+        "actual_result": null,
+        "current_admission": false,
+        "fixture_executed": false
+      }
+    ],
+    "stats": {
+      "identities": 9,
+      "distinct_pairs": 36,
+      "same_identity_pairs": 9,
+      "total_pairs": 45,
+      "publisher_general_relation_pairs": 2,
+      "current_admitted": 0
+    },
+    "fixture_execution": "not_executed",
+    "runtime_activation_allowed": false,
+    "source_notes": [
+      "Publisher support page is dated 2024-09-24, predates Cleanse and Teleport introduction; historical only. Existing riot_global patch locators and exact claim IDs preserved. Community tooltip discovery not independent publisher evidence.",
+      "6.0 to 6.0d immunity is an explicit patch transition, not same-scope contradiction.",
+      "Ignite 2.4 .60 vs 2024 support .50, community .60: current coefficient unresolved.",
+      "No PC or Adventure mode values. No client test."
+    ]
+  }
 }

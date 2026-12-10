@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3/C4 Combat Resolution cross-domain followup",
+    "active_batch": "C3 spell × spell interaction resolution (owner 2026-12-10)",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Verify candidate native CI, qualify remaining interaction families with exact-scope evidence, continue remaining equipment source gaps.",
+    "next": "Qualify 45 spell pair dispositions by exact current scope and component evidence; prioritize repeat Heal, Ignite wounds, Cleanse removal, Exhaust true damage, Teleport channel and Smite race. No champion-specific interactions.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1028,6 +1028,42 @@
           "conclusion": "success"
         }
       ]
+    },
+    "spell_pair_resolution": {
+      "baseline": "0db710940b609ad7a6b4f5114f194bd8d960775c",
+      "evidence": "knowledge/consumer_demand.json#spell_pair_resolution",
+      "stats": {
+        "identities": 9,
+        "distinct_pairs": 36,
+        "same_identity_pairs": 9,
+        "total_pairs": 45,
+        "publisher_general_relation_pairs": 2,
+        "current_admitted": 0
+      },
+      "prior_ci": [
+        {
+          "name": "Suite core QA",
+          "id": 48462000764,
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48462000714,
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48462000991,
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48462000689,
+          "conclusion": "success"
+        }
+      ],
+      "status": "candidate_native_ci_pending",
+      "prior_queue": "C3/C4 equipment and combat resolution retained; champion-specific interaction deferred."
     }
   }
 }

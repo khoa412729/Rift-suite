@@ -905,6 +905,74 @@ def combat_resolution_references(demand, records):
     return r
 
 
+def spell_pair_reference(demand, records, first, second, *, patch="7.3h",
+                         map_name="summoners_rift", mode="standard_balance", region="global"):
+    """Research dispositions, not legal loadouts or executable spell effects."""
+    if (patch, map_name, mode, region) != ("7.3h", "summoners_rift", "standard_balance", "global"):
+        raise ValueError("unsupported spell pair research scope")
+    r = demand["spell_pair_resolution"]
+    if r["runtime_activation_allowed"] is not False or r["stats"]["current_admitted"] != 0:
+        raise ValueError("unexpected spell pair admission")
+    if first not in r["catalog"] or second not in r["catalog"]:
+        raise ValueError("unknown spell identity")
+    pair = [x for x in r["pairs"] if x["entities"] == sorted([first, second])]
+    if len(pair) != 1 or pair[0]["current_admission"] is not False:
+        raise ValueError("missing or duplicate pair")
+    sources = {x["id"]: x for x in r["references"]}
+    claims = {x["id"]: x for x in records}
+    refs = []
+    for key in pair[0]["reference_ids"]:
+        ref = sources[key]
+        if ref["current_admission"] is not False:
+            raise ValueError("unexpected source admission")
+        for cid in ref["claim_ids"]:
+            if cid not in claims or claims[cid]["source_locator"] not in ref["source_locators"]:
+                raise ValueError("missing provenance")
+        refs.append(ref)
+    return {**pair[0], "references": refs, "target_patch": patch,
+            "runtime_activation_allowed": False}
+
+
+def spell_pair_scenario(key, **inputs):
+    """Compare explicit conditional inputs; no game-specific defaults."""
+    if key == "repeat_heal":
+        _check_reference_inputs({"raw_heal":"number", "missing_health":"number",
+                                 "recently_healed":"bool", "repeat_multiplier":"ratio",
+                                 "wounds_ratio":"ratio"}, inputs)
+        h = inputs["raw_heal"]*(inputs["repeat_multiplier"] if inputs["recently_healed"] else 1)
+        return combat_resolution_scenario("healing_component", raw_heal=h, amp_multiplier=1,
+                  reduction=inputs["wounds_ratio"], missing_health=inputs["missing_health"])
+    if key == "shield_tick":
+        _check_reference_inputs({"eligible_damage":"number", "active_eligible_shield":"number"}, inputs)
+        d, s = inputs["eligible_damage"], inputs["active_eligible_shield"]
+        absorbed = min(d,s)
+        result = {"absorbed":absorbed, "health_damage":d-absorbed,
+                  "remaining_shield":s-absorbed, "actual_tick_eligibility":None}
+    elif key == "cleanse_components":
+        _check_reference_inputs({"active_dot":"bool", "active_wounds":"bool", "active_slow":"bool",
+                                 "active_damage_reduction":"bool", "removes_dot":"bool",
+                                 "removes_wounds":"bool", "removes_slow":"bool",
+                                 "removes_damage_reduction":"bool"}, inputs)
+        result = {k: inputs["active_"+k] and not inputs["removes_"+k]
+                  for k in ("dot","wounds","slow","damage_reduction")}
+        result["actual_removal_policy"] = None
+    elif key == "objective_race":
+        _check_reference_inputs({"health":"number","first_eligible_damage":"number",
+                                 "second_eligible_damage":"number"}, inputs)
+        h,a,b = inputs["health"],inputs["first_eligible_damage"],inputs["second_eligible_damage"]
+        def order(x,y):
+            if h == 0:
+                return None
+            return 1 if x >= h else 2 if x+y >= h else None
+        result = {"first_then_second_lethal_position":order(a,b),
+                  "second_then_first_lethal_position":order(b,a),
+                  "actual_server_order":None}
+    else:
+        raise ValueError("unknown spell pair scenario")
+    return {"scenario":key,"result":result,"status":"conditional_arithmetic_only",
+            "current_interaction_admitted":False,"runtime_activation_allowed":False}
+
+
 def combat_resolution_lookup(demand, records, patch, *, entity=None, family=None,
                              region="global", mode="standard_balance", map_name="summoners_rift"):
     """Exact source patch navigation; hypotheses are separate and never admitted."""
