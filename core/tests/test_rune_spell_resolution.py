@@ -76,7 +76,7 @@ class RuneSpellResolutionTests(unittest.TestCase):
         self.assertEqual(r["depth_review"]["initial_residual_pairs_reviewed"], 209)
         self.assertEqual(r["stats"]["static_dispositions"], len(self.pairs))
         z = r["depth_review"]
-        self.assertEqual(r["stats"]["candidate_pairs"], z["initial_stats"]["candidate_pairs"] + z["new_candidate_pairs"] - z["removed_candidate_pairs"])
+        self.assertEqual(r["final_review"]["initial_stats"]["candidate_pairs"], z["initial_stats"]["candidate_pairs"] + z["new_candidate_pairs"] - z["removed_candidate_pairs"])
         for (a,b),p in self.pairs.items():
             self.assertTrue(p["static_disposition"])
             self.assertEqual(set(p["rules"]), {x["id"] for x in p.get("rule_dispositions",[])})
@@ -108,3 +108,59 @@ class RuneSpellResolutionTests(unittest.TestCase):
             self.assertAlmostEqual(f["illustrative_inputs"]["delta"] * f["claims"][0]["value"], f["illustrative_result"])
         self.assertAlmostEqual(fs["revitalize_low_add"]["illustrative_result"],200*(1+.05+.1))
         self.assertAlmostEqual(fs["revitalize_low_mult"]["illustrative_result"],200*1.05*1.1)
+
+    def test_final_scope_and_residual_review(self):
+        r = self.r
+        z = r["final_review"]
+        self.assertEqual(z["reviewed_residual_pairs"], 176)
+        self.assertEqual(z["reviewed_existing_candidate_pairs"], 292)
+        self.assertEqual(r["stats"]["candidate_pairs"], z["initial_stats"]["candidate_pairs"] + z["new_candidate_pairs"] - z["removed_candidate_pairs"])
+        counts = {"material_or_general": 0, "boundary_only": 0, "no_material_dependency_identified": 0}
+        for p in self.pairs.values():
+            k = "material_or_general" if any(self.rules[i]["kind"] != "scope_boundary" for i in p["rules"]) else "boundary_only" if p["rules"] else "no_material_dependency_identified"
+            self.assertEqual(p["final_classification"], k)
+            counts[k] += 1
+        self.assertEqual(counts, z["classifications"])
+        self.assertEqual(sum(counts.values()), 468)
+        self.assertEqual(counts["material_or_general"], r["stats"]["material_or_general_pairs"])
+        self.assertEqual(counts["boundary_only"], r["stats"]["boundary_only_pairs"])
+        for a in ("battle-zeal","cut-down","axiom-arcanist"):
+            for b in ("ignite","smite"):
+                self.assertNotIn("damage_modifier", self.pairs["rune:"+a,"spell:"+b]["rules"])
+        for a in ("courage-of-the-colossus","ice-overlord","perseverance"):
+            self.assertNotIn("slow_proc", self.pairs["rune:"+a,"spell:exhaust"]["rules"])
+            self.assertIn("slow_immobilization_boundary", self.pairs["rune:"+a,"spell:exhaust"]["rules"])
+        self.assertNotIn("ghost_takedown", self.pairs["rune:aery","spell:ghost"]["rules"])
+        self.assertEqual(r["retired_formulas"][0]["id"], "ignite_amp_cut_down")
+        self.assertFalse(r["retired_formulas"][0]["active"])
+        self.assertEqual(z["current_admission"], 0)
+
+    def test_every_active_formula_arithmetic(self):
+        fs = {x["id"]: x for x in self.r["conditional_formulas"]}
+        def calculate(f):
+            i = f["illustrative_inputs"]
+            c = [x["value"] for x in f["claims"]]
+            p = [x["value"] for x in f["spell_parameters"]]
+            k = f["id"]
+            if k in ("smite_bonus_ad","smite_ap","smite_armor","smite_mr","smite_hp"):
+                return i["delta"]*c[0]
+            if k == "heal_amp_base": return i["H"]*(1+c[0])
+            if k == "shield_amp_base": return i["S"]*(1+c[0])
+            if k == "revitalize_low_add": return i["X"]*(1+sum(c))
+            if k == "revitalize_low_mult": return i["X"]*(1+c[0])*(1+c[1])
+            if k == "ignite_wounds_history": return i["H"]*(1-p[0])
+            if k == "heal_repeat_amp": return i["H"]*p[0]*(1+c[0])
+            if k == "exhaust_slow_resist": return p[0]*(1-c[0])
+            if k == "celerity_spell_speed": return i["delta"]*(1+c[0])
+            if k == "ignite_amp_empowerment": return i["packet"]*(1+c[0])
+            if k == "heal_sequential_clamp":
+                h = min(i["M"],i["H1"])
+                return h+min(max(0,i["M"]-h),i["H2"])
+            if k == "shield_overlap_separate_pools": return max(0,i["D"]-i["S1"]-i["S2"])
+            if k == "smite_combined_delta": return sum(i[n]*v for n,v in zip(("dAD","dAP","dAR","dMR","dHP"),c))
+            if k == "ghost_extension_historical": return i["remaining"]+p[0]*i["n"]
+            if k == "ignite_wounds_clamp": return min(i["M"],i["H"]*(1-p[0]))
+            self.fail("unreviewed active formula: "+k)
+        for f in fs.values():
+            with self.subTest(formula=f["id"]):
+                self.assertAlmostEqual(calculate(f),f["illustrative_result"])
