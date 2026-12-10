@@ -1338,6 +1338,98 @@ def evaluate_community_single_item_reference(review, key, **inputs):
             "current_complete_formula":None,"runtime_activation_allowed":False}
 
 
+
+def _single_item_publisher_url(patch):
+    return ("https://wildrift.leagueoflegends.com/en-us/news/game-updates/"
+            "wild-rift-patch-notes-" + patch.replace(".", "-") + "/")
+
+
+def single_item_depth_catalog(review, candidate_ids):
+    """Supplemental publisher terms, including two candidates outside strict selector."""
+    data = review.get("depth_review", {})
+    fields = {}
+    for row in data.get("publisher_fields", []):
+        entity, patch = row["entity_id"], row["source_patch"]
+        if (entity not in candidate_ids or (entity, patch) in fields
+                or patch not in ("4.4","4.4a","7.2","7.3","7.3h")
+                or row["source_locator"] != _single_item_publisher_url(patch)
+                or row["source_id"] != "riot_global"
+                or row["map"] != "summoners_rift" or row["mode"] != "standard_balance"
+                or row["current_admission"] is not False or not row["parameters"]):
+            raise ValueError("invalid publisher single item depth reference")
+        for value in row["parameters"].values():
+            if type(value) is not bool:
+                _number(value)
+        fields[(entity, patch)] = row
+    return fields
+
+
+SINGLE_ITEM_DEPTH_REFERENCES = {
+    "fimbulwinter_shield_7_3": ("item:fimbulwinter","7.3",{"max_mana":"number","multiple_enemy_champions":"bool","ranged":"bool","eligible":"bool"},lambda p,x: (p["shield_base"]+p["shield_mana_ratio"]*x["max_mana"])*(1+p["shield_multiple_enemy_amp"] if x["multiple_enemy_champions"] else 1)*(p["shield_ranged_multiplier"] if x["ranged"] else 1) if x["eligible"] else 0,"raw_shield"),
+    "fimbulwinter_health_7_3": ("item:fimbulwinter","7.3",{"max_mana":"number"},lambda p,x:p["max_mana_health_ratio"]*x["max_mana"],"bonus_health"),
+    "fimbulwinter_refund_7_3": ("item:fimbulwinter","7.3",{"mana_spent":"number"},lambda p,x:p["mana_refund_ratio"]*x["mana_spent"],"raw_mana_refund"),
+    "mejai_kill_4_4": ("item:mejai-s-soulstealer","4.4",{"stacks":"count","ranged":"bool"},lambda p,x:min(p["stack_cap"],bounded(x["stacks"],[0,p["stack_cap"]])+p["ranged_kill" if x["ranged"] else "melee_kill"]),"next_stack_count"),
+    "mejai_assist_4_4": ("item:mejai-s-soulstealer","4.4",{"stacks":"count"},lambda p,x:min(p["stack_cap"],bounded(x["stacks"],[0,p["stack_cap"]])+p["assist"]),"next_stack_count"),
+    "mejai_death_4_4": ("item:mejai-s-soulstealer","4.4",{"stacks":"count"},lambda p,x:max(0,bounded(x["stacks"],[0,p["stack_cap"]])-p["death_loss"]),"next_stack_count"),
+    "mejai_ap_4_4": ("item:mejai-s-soulstealer","4.4",{"stacks":"count"},lambda p,x:p["ap_per_stack"]*bounded(x["stacks"],[0,p["stack_cap"]]),"bonus_ap"),
+    "mejai_movement_4_4": ("item:mejai-s-soulstealer","4.4",{"stacks":"count"},lambda p,x:p["movement_ratio"] if bounded(x["stacks"],[0,p["stack_cap"]])>=p["movement_stack_threshold"] else 0,"movement_ratio"),
+    "riftmaker_amp_7_2": ("item:riftmaker","7.2",{"eligible_completed_seconds":"count"},lambda p,x:min(p["amp_cap"],p["amp_per_second"]*x["eligible_completed_seconds"]),"isolated_damage_amp_ratio"),
+    "riftmaker_ap_7_2": ("item:riftmaker","7.2",{"bonus_health":"number"},lambda p,x:p["ap_bonus_health_ratio"]*x["bonus_health"],"bonus_ap"),
+    "blackfire_tick_7_2": ("item:blackfire-torch","7.2",{"ability_power":"number","monster":"bool"},lambda p,x:p["monster_damage_per_second" if x["monster"] else "damage_per_second"]+p["ap_ratio"]*x["ability_power"],"raw_magic_per_second"),
+    "blackfire_ap_ratio_7_2": ("item:blackfire-torch","7.2",{"eligible_targets":"count"},lambda p,x:p["ap_per_eligible_target_ratio"]*x["eligible_targets"],"isolated_ap_ratio"),
+    "dusk_dawn_damage_7_3": ("item:dusk-and-dawn","7.3",{"base_ad":"number","ability_power":"number","eligible_non_structure_hit":"bool"},lambda p,x:(p["base_ad_damage_ratio"]*x["base_ad"]+p["ap_damage_ratio"]*x["ability_power"]) if x["eligible_non_structure_hit"] else 0,"raw_magic"),
+    "dusk_dawn_heal_7_3": ("item:dusk-and-dawn","7.3",{"bonus_health":"number","ability_power":"number","eligible_hit":"bool"},lambda p,x:(p["bonus_health_heal_ratio"]*x["bonus_health"]+p["ap_heal_ratio"]*x["ability_power"]) if x["eligible_hit"] else 0,"raw_heal"),
+    "phantom_dancer_movement_7_3": ("item:phantom-dancer","7.3",{"stacks":"count"},lambda p,x:min(p["stack_cap"],x["stacks"])*p["movement_per_stack"],"isolated_movement_ratio"),
+    "force_nature_mr_7_3": ("item:force-of-nature","7.3",{"stacks":"count"},lambda p,x:p["max_stack_mr"] if min(p["stack_cap"],x["stacks"])==p["stack_cap"] else 0,"bonus_mr"),
+    "phage_move_7_3": ("item:phage","7.3",{"ranged":"bool","eligible_hit":"bool"},lambda p,x:p["movement_speed_ranged" if x["ranged"] else "movement_speed_melee"] if x["eligible_hit"] else 0,"flat_movement_speed"),
+}
+
+
+def evaluate_single_item_depth_reference(review, candidate_ids, key, **inputs):
+    if key not in SINGLE_ITEM_DEPTH_REFERENCES:
+        raise ValueError("unknown isolated item depth term")
+    entity, patch, types, op, output = SINGLE_ITEM_DEPTH_REFERENCES[key]
+    row = single_item_depth_catalog(review, candidate_ids).get((entity,patch))
+    if row is None:
+        raise ValueError("missing exact scoped publisher reference")
+    _check_reference_inputs(types,inputs)
+    result = op(row["parameters"],inputs)
+    if not math.isfinite(result):
+        raise ValueError("nonfinite result")
+    return {"entity_id":entity,"source_patch":patch,"source_locator":row["source_locator"],
+            "reference_key":key,"result":result,"output":output,"limitation":row["limitation"],
+            "current_complete_formula":None,"current_shop_legal":None,"runtime_activation_allowed":False}
+
+
+def single_item_field_review(projection):
+    """Measure references separately from actual per-field completion; never imply absence."""
+    from collections import Counter
+    rows=[]
+    for row in projection["rows"]:
+        inherited=row.get("inherited_r2_pointers",{})
+        def has(field):
+            return inherited.get(field,{}).get("state")=="inherited_reference"
+        price=bool(row["price_claims"] or has("gold") or any("price" in v["parameters"] for v in row["publisher_depth"]))
+        stats=bool(row["stat_claims"] or has("stats") or row["historical_static_modifiers"])
+        recipe=bool(row["historical_recipe"] or has("recipe") or any(v["parameters"].get("no_recipe") is True for v in row["publisher_depth"]))
+        effect=bool(row["effect_claims"] or row["rule_claim_ids"] or row["community_reference"] or has("effect") or row["publisher_depth"])
+        conflict=bool(row["depth_conflicts"] or any(v["status"]=="conflict" for v in row["effect_claims"]+row["price_claims"]+row["stat_claims"]))
+        fields={"identity_and_availability":"candidate_not_current_shop_verified",
+                "price":"reference_only" if price else "missing_reference",
+                "complete_stat_set":"partial_or_inherited_reference" if stats else "missing_reference",
+                "recipe_or_upgrade":"reference_only" if recipe else "missing_or_not_applicable_unresolved",
+                "all_effect_components":"partial_or_inherited_reference" if effect else "missing_or_not_applicable_unresolved",
+                "activation_and_targets":"review_required",
+                "timing_and_limits":"review_required",
+                "exceptions_and_variants":"review_required",
+                "patch_continuity":"conflict_or_discontinuity" if conflict else "not_established"}
+        rows.append({"entity_id":row["entity_id"],"fields":fields,"complete":False,
+                     "source_conflict":conflict})
+    counts={field:dict(Counter(row["fields"][field] for row in rows)) for field in rows[0]["fields"]} if rows else {}
+    return {"rows":rows,"counts":counts,"complete_current_items":0,"catalog_candidates":len(rows),
+            "runtime_activation_allowed":False}
+
+
 def single_item_profiles(records, demand, review):
     """Join existing evidence pointers for each single-item candidate, without admission."""
     if (review["target_patch"], review["map"], review["mode"], review["region"]) != (
@@ -1362,9 +1454,9 @@ def single_item_profiles(records, demand, review):
     recipes = {}
     for row in review["recipes"]:
         entity = row["entity_id"]
-        if (entity not in strict or entity in recipes or row["source_patch"] != "7.3"
+        if (entity not in strict or entity in recipes or row["source_patch"] not in ("7.2","7.3")
             or row["current_admission"] is not False
-            or row["source_locator"] != "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+            or row["source_locator"] != _single_item_publisher_url(row["source_patch"])
             or not row["components"]
             or any(c["entity_id"] not in strict or type(c["gold"]) is not int or c["gold"] <= 0 for c in row["components"])
             or type(row["combine_gold"]) is not int or row["combine_gold"] < 0
@@ -1387,6 +1479,8 @@ def single_item_profiles(records, demand, review):
             for r in residual.values()):
         raise ValueError("residual effect scope mismatch")
     community = community_single_item_catalog(review)
+    depth = single_item_depth_catalog(review, set(candidates))
+    conflicts = review.get("depth_review", {}).get("source_conflicts", [])
     rows = []
     for item in catalog["items"]:
         entity = item["entity_id"]
@@ -1409,6 +1503,9 @@ def single_item_profiles(records, demand, review):
             "historical_static_modifiers": modifiers.get(entity, []),
             "unresolved_effect": residual.get(entity),
             "community_reference": community.get(entity),
+            "publisher_depth": [v for (e,p),v in depth.items() if e == entity],
+            "depth_arithmetic_keys": sorted(k for k, spec in SINGLE_ITEM_DEPTH_REFERENCES.items() if spec[0] == entity and (entity,spec[1]) in depth),
+            "depth_conflicts": [v for v in conflicts if v["entity_id"] == entity],
             "community_arithmetic_keys": sorted(key for key, spec in COMMUNITY_SINGLE_ITEM_REFERENCES.items()
                                                 if spec[0] == entity and entity in community),
             "has_any_quantitative_reference": item["has_quantitative_reference"] or entity in community,
@@ -1441,7 +1538,9 @@ def single_item_inherited_profiles(projection, source_root):
             hit = inherited_query(k, p, manifest, entity, field, _index=index)
             pointers[field] = {key: value for key, value in hit.items() if key != "numeric_value"}
         rows.append({**row, "inherited_r2_pointers":pointers})
-    return {**projection, "rows":rows, "inherited_baseline":"7.3g", "inherited_values_exported":False}
+    result = {**projection, "rows":rows, "inherited_baseline":"7.3g", "inherited_values_exported":False}
+    result["field_review"] = single_item_field_review(result)
+    return result
 
 
 def inherited_trinity_spellblade_reference(source_root, *, base_ad, eligible_hit):

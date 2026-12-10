@@ -27,7 +27,7 @@ class SingleItemReview(unittest.TestCase):
         self.assertFalse(self.result["runtime_activation_allowed"])
 
     def test_recipes_and_modifier_references(self):
-        self.assertEqual(sum(r["historical_recipe"] is not None for r in self.by.values()), 19)
+        self.assertEqual(sum(r["historical_recipe"] is not None for r in self.by.values()), 75)
         trinity = self.by["item:trinity-force"]["historical_recipe"]
         self.assertEqual(trinity["total_gold"], 3333)
         self.assertEqual(trinity["source_patch"], "7.3")
@@ -123,3 +123,55 @@ class SingleItemReview(unittest.TestCase):
             ev(self.review,"sheen_spellblade",base_ad=100,eligible_non_structure_hit=1)
         with self.assertRaises(ValueError):
             ev(self.review,"sheen_spellblade",base_ad=100,eligible_non_structure_hit=True,structure=True)
+
+    def test_depth_publisher_recipes_and_boundaries(self):
+        from tools.item_rift_scope import single_item_field_review
+        self.assertEqual(self.by["item:riftmaker"]["historical_recipe"]["source_patch"],"7.2")
+        self.assertEqual(self.by["item:riftmaker"]["historical_recipe"]["total_gold"],3100)
+        self.assertEqual(self.by["item:manamune"]["historical_recipe"]["total_gold"],2900)
+        self.assertEqual(self.by["item:knight-s-vow"]["historical_recipe"]["total_gold"],2450)
+        self.assertFalse(self.by["item:fimbulwinter"]["strict_identity"])
+        self.assertFalse(self.by["item:mejai-s-soulstealer"]["strict_identity"])
+        self.assertEqual(len(self.by["item:mejai-s-soulstealer"]["publisher_depth"]),2)
+        self.assertEqual(len(self.by["item:fated-ashes"]["depth_conflicts"]),1)
+        result=single_item_field_review(self.result)
+        self.assertEqual(result["catalog_candidates"],177)
+        self.assertEqual(result["complete_current_items"],0)
+        self.assertEqual(len(result["counts"]),9)
+        self.assertTrue(all(sum(v.values())==177 for v in result["counts"].values()))
+        self.assertTrue(all(not r["complete"] for r in result["rows"]))
+
+    def test_depth_arithmetic(self):
+        from tools.item_rift_scope import evaluate_single_item_depth_reference as ev, SINGLE_ITEM_DEPTH_REFERENCES
+        cases=[
+            ("fimbulwinter_shield_7_3",dict(max_mana=2000,multiple_enemy_champions=True,ranged=True,eligible=True),189),
+            ("fimbulwinter_health_7_3",dict(max_mana=2000),300),
+            ("fimbulwinter_refund_7_3",dict(mana_spent=100),15),
+            ("mejai_kill_4_4",dict(stacks=28,ranged=True),30),
+            ("mejai_assist_4_4",dict(stacks=0),2),
+            ("mejai_death_4_4",dict(stacks=3),0),
+            ("mejai_ap_4_4",dict(stacks=30),150),
+            ("mejai_movement_4_4",dict(stacks=10),.1),
+            ("riftmaker_amp_7_2",dict(eligible_completed_seconds=8),.08),
+            ("riftmaker_ap_7_2",dict(bonus_health=1000),20),
+            ("blackfire_tick_7_2",dict(ability_power=200,monster=True),44),
+            ("blackfire_ap_ratio_7_2",dict(eligible_targets=3),.12),
+            ("dusk_dawn_damage_7_3",dict(base_ad=100,ability_power=200,eligible_non_structure_hit=True),95),
+            ("dusk_dawn_heal_7_3",dict(bonus_health=1000,ability_power=200,eligible_hit=True),50),
+            ("phantom_dancer_movement_7_3",dict(stacks=8),.05),
+            ("force_nature_mr_7_3",dict(stacks=4),70),
+            ("phage_move_7_3",dict(ranged=True,eligible_hit=True),10),
+        ]
+        self.assertEqual({c[0] for c in cases},set(SINGLE_ITEM_DEPTH_REFERENCES))
+        for key,inputs,expected in cases:
+            with self.subTest(key=key):
+                out=ev(self.review,set(self.by),key,**inputs)
+                self.assertAlmostEqual(out["result"],expected)
+                self.assertIsNone(out["current_complete_formula"])
+                self.assertFalse(out["runtime_activation_allowed"])
+        with self.assertRaises(ValueError):
+            ev(self.review,set(self.by),"mejai_ap_4_4",stacks=31)
+        bad=deepcopy(self.review)
+        bad["depth_review"]["publisher_fields"][0]["map"]="howling_abyss"
+        with self.assertRaises(ValueError):
+            single_item_profiles(self.records,self.demand,bad)
