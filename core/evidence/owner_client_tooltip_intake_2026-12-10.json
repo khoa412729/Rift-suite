@@ -13,8 +13,8 @@
   "policy": "Internal documentary review only. File inventory is not claim coverage. Sample facts are literal visible UI observations, not independent gameplay observations, canonical admission, exact patch or legal-mode proof. Preserve conflicts. Map-specific records require explicit scope; do not import ARAM variants. Existing rights and release gates remain. No raw images in repository. Owner confirms supplied batch is the current patch as of 2026-12-10; prioritize owner evidence for visible compatible fields. Numeric patch label and independent gameplay verification remain separate.",
   "counts": {
     "files": 165,
-    "visually_reviewed": 37,
-    "pending": 128,
+    "visually_reviewed": 58,
+    "pending": 107,
     "gameplay_tests": 0,
     "canonical_admissions": 0,
     "direct_owner_attachments": 1
@@ -843,21 +843,160 @@
           "name": "Screenshot_2026-12-10-21-44-49-603_com.riotgames.league.wildriftvn.jpg",
           "bytes": 885688,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "ff2bc2d0f686363e8dac0d7955bb0a0eb3ad88df4d222756be219ea358b72da0",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Sốc Điện / Electrocute",
+                "facts": {
+                  "same_enemy_champion_hits": 3,
+                  "window_s": 3,
+                  "hit_methods": [
+                    "basic attack",
+                    "ability"
+                  ],
+                  "adaptive_damage_base_endpoints": [
+                    60,
+                    210
+                  ],
+                  "bonus_ad_ratio": 0.1,
+                  "ap_ratio": 0.05,
+                  "cooldown_s_endpoints": [
+                    20,
+                    13
+                  ]
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Thu Thập Hắc Ám / Dark Harvest",
+                "facts": {
+                  "enemy_champion_health_below_ratio": 0.5,
+                  "damage_type": "adaptive",
+                  "base_damage": 35,
+                  "damage_per_soul": 11,
+                  "bonus_ad_ratio": 0.1,
+                  "ap_ratio": 0.05,
+                  "cooldown_s": 20,
+                  "takedown_resets_cooldown_to_s": 1,
+                  "permanent_damage_gain_per_soul": 11
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "17Zq0nejnO2z7yigPoJZ-xXfx2dsE4vkR",
           "name": "Screenshot_2026-12-10-21-45-27-776_com.riotgames.league.wildriftvn.jpg",
           "bytes": 913006,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "0cd6ebb9c21d1f5ddda613a6f946c13e3afe9c25bc131a65a23ad1a2a13c3591",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Cường Lực / Press the Attack",
+                "facts": {
+                  "consecutive_basic_attacks": 3,
+                  "target": "enemy champion",
+                  "adaptive_damage_endpoints": [
+                    40,
+                    165
+                  ],
+                  "damage_amplification": 0.08,
+                  "amplification_targets": "champions only",
+                  "amplification_end": "leave combat with champions",
+                  "cooldown_s": 4
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Nhịp Độ Chết Người / Lethal Tempo",
+                "facts": {
+                  "trigger": "attack enemy champion",
+                  "max_stacks": 6,
+                  "stack_duration_s": 6,
+                  "melee_as_per_stack": 0.06,
+                  "ranged_as_per_stack": 0.048,
+                  "max_stack_attack_projectile": true,
+                  "melee_adaptive_damage_endpoints": [
+                    9,
+                    30
+                  ],
+                  "ranged_adaptive_damage_endpoints": [
+                    6,
+                    20
+                  ],
+                  "melee_damage_increase_per_one_percent_bonus_as": 0.005,
+                  "ranged_damage_increase_per_one_percent_bonus_as": 0.0033
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "1ysEXjZk-nrvTbV500zBm1QTkMmvyC8jm",
           "name": "Screenshot_2026-12-10-21-45-40-589_com.riotgames.league.wildriftvn.jpg",
           "bytes": 949062,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "216af8c15ba78e3dd76333695f2c95e0b7efdc57745852baeed2abaa86f1ec90",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Bước Chân Thần Tốc / Fleet Footwork",
+                "facts": {
+                  "charge_sources": [
+                    "movement",
+                    "attacks",
+                    "abilities"
+                  ],
+                  "activation_stacks": 100,
+                  "bonus_attack_speed": 0.4,
+                  "heal_base_endpoints": [
+                    15,
+                    110
+                  ],
+                  "heal_bonus_ad_ratio": 0.15,
+                  "heal_ap_ratio": 0.1,
+                  "movement_speed_bonus": 0.2,
+                  "movement_speed_duration_s": 1,
+                  "champion_hit_missing_mana_or_energy_restore_ratio": 0.08,
+                  "melee_minion_monster_heal_multiplier": 0.35,
+                  "ranged_minion_monster_heal_multiplier": 0.15
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Chinh Phục / Conqueror",
+                "facts": {
+                  "trigger": "distinct attacks or abilities hitting champions",
+                  "max_stacks": 6,
+                  "stack_duration_s": 6,
+                  "bonus_ad_per_stack_endpoints": [
+                    3,
+                    5
+                  ],
+                  "ap_per_stack_endpoints": [
+                    5,
+                    8
+                  ],
+                  "max_stack_melee_omnivamp": 0.09,
+                  "max_stack_ranged_omnivamp": 0.05
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "16ruRlz4YyvsqgghTcYF_0SkFzDRzquIZ",
@@ -912,126 +1051,919 @@
           "name": "Screenshot_2026-12-10-21-45-50-044_com.riotgames.league.wildriftvn.jpg",
           "bytes": 859799,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "cc809ba750d48ddb8a560d194b1fdd894a0d81a9c08818f6d2a0c9e9622d1522",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Aery",
+                "facts": {
+                  "trigger": "attacks and abilities",
+                  "enemy_damage_base_endpoints": [
+                    15,
+                    70
+                  ],
+                  "ally_shield_base_endpoints": [
+                    20,
+                    100
+                  ],
+                  "damage_bonus_ad_ratio": 0.1,
+                  "damage_ap_ratio": 0.05,
+                  "shield_bonus_ad_ratio": 0.1,
+                  "shield_ap_ratio": 0.05,
+                  "available_again": "after Aery returns"
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Thiên Thạch Bí Ẩn / Arcane Comet",
+                "facts": {
+                  "trigger": "ability damages champion",
+                  "damage_base_endpoints": [
+                    15,
+                    100
+                  ],
+                  "damage_gain_per_total_enemy_champion_hit": 2,
+                  "bonus_ad_ratio": 0.1,
+                  "ap_ratio": 0.05,
+                  "cooldown_s_endpoints": [
+                    16,
+                    8
+                  ]
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "15DrDFaPEfcrynX02kbXYeuk5lPdyNlFM",
           "name": "Screenshot_2026-12-10-21-45-57-480_com.riotgames.league.wildriftvn.jpg",
           "bytes": 914514,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "cad136c784fa368917732e620c3e3e2e9e383e5384088bb8a02419bc6da4c573",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Tăng Tốc Pha / Phase Rush",
+                "facts": {
+                  "enemy_champion_hits": 3,
+                  "hit_window_s": 4,
+                  "hit_methods": [
+                    "attacks",
+                    "abilities"
+                  ],
+                  "duration_s": 3,
+                  "melee_movement_speed_endpoints": [
+                    0.4,
+                    0.6
+                  ],
+                  "ranged_movement_speed_endpoints": [
+                    0.2,
+                    0.35
+                  ],
+                  "basic_ability_haste": 10,
+                  "basic_ability_remaining_cooldown_reduction": 0.2,
+                  "cooldown_s_endpoints": [
+                    21,
+                    7
+                  ]
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Đòn Phủ Đầu / First Strike",
+                "facts": {
+                  "combat_initiation_window_s": 0.25,
+                  "initial_gold": 10,
+                  "duration_s": 3,
+                  "bonus_true_damage_ratio": 0.07,
+                  "gold_awarded_after_effect": true,
+                  "failed_damage_window_cooldown_s": 10
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "1aY0TJcHE480lAwz7EmF8yi6FWL1iUIA-",
           "name": "Screenshot_2026-12-10-21-46-05-969_com.riotgames.league.wildriftvn.jpg",
           "bytes": 940290,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "eeb1d24e04b2199a568af069c66b354fe3a0c48d902ed85cf13c0eab9dfa77ed",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Đòn Phủ Đầu / First Strike",
+                "facts": {
+                  "gold_from_bonus_damage_melee": 0.6,
+                  "gold_from_bonus_damage_ranged": 0.45,
+                  "cooldown_s_endpoints": [
+                    20,
+                    13
+                  ],
+                  "failed_damage_window_s": 0.25,
+                  "failed_damage_window_cooldown_s": 10
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Bá Chủ Vùng Băng",
+                "facts": {
+                  "trigger": "immobilize enemy champion",
+                  "rays": 3,
+                  "ice_zone_duration_s": 3,
+                  "slow_persists_after_leaving_s": 1.5,
+                  "slow_formula_display": "(1% of own bonus health + 15)%",
+                  "defense_formula_display": "35 + 75% bonus armor and magic resistance",
+                  "defense_duration_s": 2.5,
+                  "explosion_magic_damage_base_endpoints": [
+                    15,
+                    100
+                  ],
+                  "explosion_bonus_health_ratio": 0.05,
+                  "cooldown_s": 20,
+                  "explosion_trigger": "after short unspecified delay"
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "1M5GV8cLJfKO1GWbr_FLvmP0odA8UC7e1",
           "name": "Screenshot_2026-12-10-21-46-23-804_com.riotgames.league.wildriftvn.jpg",
           "bytes": 919758,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "9fba2db80c50fc82b10cfd0649b337cb15f9ea7eb0726b1f58e94408f0c6d977",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Phát Bắn Đơn Giản / Cheap Shot",
+                "facts": {
+                  "target": "movement-impaired enemy",
+                  "true_damage_endpoints": [
+                    10,
+                    45
+                  ],
+                  "cooldown_s": 5
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Tác Động Bất Chợt / Sudden Impact",
+                "facts": {
+                  "trigger": [
+                    "dash",
+                    "leap",
+                    "teleport",
+                    "exit stealth"
+                  ],
+                  "next_attack_or_ability_champion_window_s": 4,
+                  "bonus_true_damage_endpoints": [
+                    10,
+                    65
+                  ],
+                  "cooldown_s": 15,
+                  "level_5_extra_true_damage": 5,
+                  "level_9_extra_true_damage": 5,
+                  "level_9_movement_speed_bonus": 0.1,
+                  "level_9_movement_speed_duration_s": 1.5
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Đòn Đánh Cường Hóa",
+                "facts": {
+                  "interval_s": 8,
+                  "next_attack_target": "enemy champion",
+                  "adaptive_damage_endpoints": [
+                    20,
+                    60
+                  ],
+                  "ranged_multiplier": 0.8
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "1eJOkDPHgAKmRRoucsMnrLZjJLS-A3yy5",
           "name": "Screenshot_2026-12-10-21-46-26-667_com.riotgames.league.wildriftvn.jpg",
           "bytes": 939520,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "f985a72eebd9a51aae41a392c1e59d9b3e93d7c26a4b67884e6e710e79ef2bea",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Liên Kích",
+                "facts": {
+                  "trigger": "active ability damages enemy champion and marks",
+                  "next_hits": 2,
+                  "next_hit_methods": [
+                    "basic attack",
+                    "active ability"
+                  ],
+                  "target": "same marked champion",
+                  "adaptive_damage_base_endpoints": [
+                    12,
+                    38
+                  ],
+                  "bonus_ad_ratio": 0.03,
+                  "ap_ratio": 0.015,
+                  "cooldown_s": 15
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Bạo Chúa",
+                "facts": {
+                  "enemy_champion_health_below_ratio": 0.5,
+                  "adaptive_damage_base_endpoints": [
+                    20,
+                    70
+                  ],
+                  "bonus_ad_ratio": 0.06,
+                  "ap_ratio": 0.03,
+                  "cooldown_s": 10
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Nguyệt Quế Cao Ngạo",
+                "facts": {
+                  "trigger": "enemy champion takedown participation within 3s of dealing damage to them",
+                  "adaptive_force_base": 5,
+                  "adaptive_force_per_champion_takedown": 1,
+                  "duration_s": 30
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "12-qZqBnUoyVL7eZ32aQFObOkvBjaEBUq",
           "name": "Screenshot_2026-12-10-21-46-31-650_com.riotgames.league.wildriftvn.jpg",
           "bytes": 940971,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "2757e7105daa3ccdb604d72f6a78321fe0142f8cfe2a5d9b128573d8f594152c",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Thu Thập Nhãn Cầu / Eyeball Collection",
+                "facts": {
+                  "trigger": "champion or epic monster takedown participation",
+                  "ad_per_stack": 1.5,
+                  "ap_per_stack": 3,
+                  "max_stacks": 8
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Thợ Săn Tàn Nhẫn / Relentless Hunter",
+                "facts": {
+                  "out_of_combat_flat_movement_speed_base": 10,
+                  "flat_movement_speed_per_champion_or_epic_monster_kill": 2,
+                  "max_stacks": 5
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Mắt Thây Ma / Zombie Ward",
+                "facts": {
+                  "trigger": "participate in enemy ward destruction",
+                  "ward_duration_s": 120,
+                  "ad_per_stack": 3,
+                  "ap_per_stack": 6,
+                  "max_stacks": 5,
+                  "ward_assist_eligible": true
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "15IZ6UO36tKjYtOLQ0M-aUpWvHWO76bPH",
           "name": "Screenshot_2026-12-10-21-46-39-494_com.riotgames.league.wildriftvn.jpg",
           "bytes": 859315,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "41d1c911177fd426b8c271e5653027b18d6348758e1341975cab99d3f95913c6",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Tàn Bạo / Brutal",
+                "facts": {
+                  "trigger": "basic attacks against enemy champions",
+                  "adaptive_on_hit_base": 5,
+                  "bonus_ad_ratio": 0.06,
+                  "ap_ratio": 0.03
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Đắc Thắng / Triumph",
+                "facts": {
+                  "trigger": "champion takedown participation",
+                  "missing_health_restore_ratio": 0.1,
+                  "max_mana_or_energy_restore_ratio": 0.1,
+                  "flat_movement_speed": 35,
+                  "duration_s": 2
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Sĩ Khí",
+                "facts": {
+                  "basic_ability_damage_amplification_per_stack": 0.014,
+                  "stack_interval_s": 1,
+                  "max_stacks": 3,
+                  "condition": "in combat with champions",
+                  "target": "enemy champion only"
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "19HQ2fYeqE1nmDz2rjTQ6SDFlrHtHnmYl",
           "name": "Screenshot_2026-12-10-21-46-41-576_com.riotgames.league.wildriftvn.jpg",
           "bytes": 844574,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "d0a22572582ecb13dbd2883b9868f5b27dcb9a92755214ec6ff06eb14084422c",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Chốt Chặn Cuối Cùng / Last Stand",
+                "facts": {
+                  "self_health_below_ratio": 0.6,
+                  "attack_damage_amplification_endpoints": [
+                    0.05,
+                    0.11
+                  ],
+                  "maximum_below_self_health_ratio": 0.3,
+                  "target": "enemy champion"
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Đốn Hạ / Cut Down",
+                "facts": {
+                  "enemy_health_above_ratio": 0.6,
+                  "attack_damage_amplification": 0.065,
+                  "target": "enemy champion"
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Nhát Chém Ân Huệ / Coup de Grace",
+                "facts": {
+                  "enemy_health_below_ratio": 0.4,
+                  "damage_amplification": 0.08,
+                  "target": "enemy champion"
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "1RiOog0JWUoGybUjtFto5kndqPFwdW-Em",
           "name": "Screenshot_2026-12-10-21-46-43-734_com.riotgames.league.wildriftvn.jpg",
           "bytes": 874482,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "9f9af1aa3f786b7c44a425a2b2e2dfb22612554878d0cdb18151b6b9abd7c07b",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Huyền Thoại: Tốc Độ Đánh / Legend: Alacrity",
+                "facts": {
+                  "base_attack_speed": 0.03,
+                  "max_additional_attack_speed": 0.18,
+                  "stack_sources": [
+                    "monsters",
+                    "enemy champions",
+                    "minions"
+                  ]
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Huyền Thoại: Gia Tốc / Legend: Haste",
+                "facts": {
+                  "base_ability_haste": 0,
+                  "max_additional_ability_haste": 15,
+                  "stack_sources": [
+                    "monsters",
+                    "enemy champions",
+                    "minions"
+                  ]
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Huyền Thoại: Hút Máu / Legend: Bloodline",
+                "facts": {
+                  "base_omnivamp": 0.01,
+                  "max_additional_omnivamp": 0.07,
+                  "stack_sources": [
+                    "monsters",
+                    "enemy champions",
+                    "minions"
+                  ]
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "1A1E7V_fBURxm25YaMiYbfv0KCzKXvK3r",
           "name": "Screenshot_2026-12-10-21-46-50-210_com.riotgames.league.wildriftvn.jpg",
           "bytes": 925865,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "42093b1b36de28f21cd6afd5d694377c9dcd52f8731c565f77e4f461afa2e0a3",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Tàn Phá Hủy Diệt / Demolish",
+                "facts": {
+                  "trigger": "third attack on turret",
+                  "damage_type": "physical",
+                  "melee_base": 85,
+                  "melee_max_health_ratio": 0.28,
+                  "ranged_base": 50,
+                  "ranged_max_health_ratio": 0.2,
+                  "cooldown_s": 30
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Suối Nguồn Sinh Mệnh / Font of Life",
+                "facts": {
+                  "trigger": "attack or ability hits enemy champion",
+                  "targets": [
+                    "self",
+                    "lowest-health nearby ally champion"
+                  ],
+                  "ally_heal_own_max_health_ratio": 0.015,
+                  "ally_heal_own_ap_ratio": 0.05,
+                  "self_heal_max_health_ratio": 0.01,
+                  "self_heal_ap_ratio": 0.05,
+                  "cooldown_s": 20,
+                  "melee_heal_multiplier": 1.3,
+                  "does_not_trigger": [
+                    "self or nearby ally at full health",
+                    "no nearby ally"
+                  ]
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "12OFUuqae9o8xyk_vXeRyzNnP41Jd3GAG",
           "name": "Screenshot_2026-12-10-21-46-55-010_com.riotgames.league.wildriftvn.jpg",
           "bytes": 942308,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "7c3213c1d030ba31bfbe7f2e577594ab61eda2537261194064eb9dbda3a8faa2",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Suối Nguồn Sinh Mệnh / Font of Life",
+                "facts": {
+                  "ally_heal_own_max_health_ratio": 0.015,
+                  "ally_heal_own_ap_ratio": 0.05,
+                  "self_heal_max_health_ratio": 0.01,
+                  "self_heal_ap_ratio": 0.05,
+                  "cooldown_s": 20,
+                  "melee_heal_multiplier": 1.3,
+                  "does_not_trigger": [
+                    "self or nearby ally at full health",
+                    "no nearby ally"
+                  ]
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Khổng Lồ Can Đảm / Courage of the Colossus",
+                "facts": {
+                  "trigger": "immobilize enemy champion",
+                  "shield_base_endpoints": [
+                    25,
+                    45
+                  ],
+                  "max_health_ratio": 0.01,
+                  "duration_s": 3,
+                  "cooldown_s": 18
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Vững Vàng",
+                "facts": {
+                  "armor_and_mr_base_ratio": 0.03,
+                  "armor_and_mr_per_nearby_enemy_champion_ratio": 0.02,
+                  "max_nearby_enemy_champions": 3,
+                  "max_stack_slow_resistance": 0.2
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "1YdLUCj7JOVl-UZoSnz_Xa3XDbNy9V4xe",
           "name": "Screenshot_2026-12-10-21-46-57-954_com.riotgames.league.wildriftvn.jpg",
           "bytes": 871448,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "a0b3ca913c7c61277c8c0af78615a24ffff490c844a5f70b2de906c66f422dc1",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Ngọn Gió Thứ Hai / Second Wind",
+                "facts": {
+                  "health_regen": 5,
+                  "health_regen_interval_s": 5,
+                  "trigger": "take enemy champion damage",
+                  "heal_base": 3,
+                  "heal_missing_health_ratio": 0.015,
+                  "heal_duration_s": 5,
+                  "melee_effect_multiplier": 2
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Quả Cầu Hư Không / Nullifying Orb",
+                "facts": {
+                  "trigger": "enemy champion damage reduces own health below 35% max",
+                  "shield_endpoints": [
+                    60,
+                    180
+                  ],
+                  "duration_s": 4,
+                  "cooldown_s": 60
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Giáp Cốt / Bone Plating",
+                "facts": {
+                  "trigger": "take champion damage",
+                  "includes_triggering_damage": true,
+                  "next_ability_or_attack_count": 3,
+                  "window_s": 1.5,
+                  "damage_reduction_endpoints": [
+                    30,
+                    60
+                  ],
+                  "cooldown_s": 40
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "1PLImSGvqH5WR5DsEVMZtex0bkJtFv_lE",
           "name": "Screenshot_2026-12-10-21-46-59-938_com.riotgames.league.wildriftvn.jpg",
           "bytes": 866546,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "eab0d99a57ebb00c780cddbac99e82a290265374195285657b236e8fbf49beee",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Lan Tràn / Overgrowth",
+                "facts": {
+                  "nearby_minion_or_monster_kills_per_stack": 3,
+                  "max_health_per_stack": 3,
+                  "stack_limit": "none stated; tooltip says unlimited",
+                  "additional_max_health_ratio_at_30_stacks": 0.03
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Tiếp Sức / Revitalize",
+                "facts": {
+                  "heal_shield_power": 0.05,
+                  "target_health_below_ratio": 0.4,
+                  "additional_effect_ratio": 0.1
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Bền Bỉ",
+                "facts": {
+                  "tenacity": 0.1,
+                  "immobilized_armor_mr_endpoints": [
+                    10,
+                    15
+                  ],
+                  "duration_s": 1.5,
+                  "refresh_on_repeated_immobilize": true
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "1fcIcY7VwfhKKGqN7D5UknuaGr0SzvfOT",
           "name": "Screenshot_2026-12-10-21-47-06-245_com.riotgames.league.wildriftvn.jpg",
           "bytes": 891739,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "f61705d938ebd40f510658e4bdef718233c4dc8dbc5927fc934e6529349ebc7c",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Bậc Thầy Nguyên Tố",
+                "facts": {
+                  "ultimate_damage_heal_shield_increase": 0.1,
+                  "ultimate_aoe_damage_increase": 0.05,
+                  "takedown_remaining_ultimate_cooldown_reduction": 0.07
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Dải Băng Năng Lượng / Manaflow Band",
+                "facts": {
+                  "trigger": "ability or empowered attack hits enemy champion",
+                  "permanent_max_mana_per_hit": 30,
+                  "max_mana_gain": 300
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Nhà Thực Vật Học / Botanist",
+                "facts": {
+                  "plant_destroy_gold": 10,
+                  "honeyfruit_healing_increase": 0.2,
+                  "scryer_bloom_vision_duration_increase": 0.2,
+                  "blast_cone_movement_speed_bonus": 0.4,
+                  "blast_cone_movement_speed_duration_s": 2.5
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "1QrQpAQMGZt1Z5t0SlzH_myzlbgnBWz8C",
           "name": "Screenshot_2026-12-10-21-47-08-564_com.riotgames.league.wildriftvn.jpg",
           "bytes": 902077,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "5117ce19d392e746f7f787a2e3064253af30ba69eb812901e0b6ce410eed037f",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Dải Băng Năng Lượng / Manaflow Band",
+                "facts": {
+                  "trigger": "ability or empowered attack hits enemy champion",
+                  "permanent_max_mana_per_hit": 30,
+                  "max_mana_gain": 300
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Nhà Thực Vật Học / Botanist",
+                "facts": {
+                  "plant_destroy_gold": 10,
+                  "honeyfruit_healing_increase": 0.2,
+                  "scryer_bloom_vision_duration_increase": 0.2,
+                  "blast_cone_movement_speed_bonus": 0.4,
+                  "blast_cone_movement_speed_duration_s": 2.5
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Tốc Biến Ma Thuật / Hexflash",
+                "facts": {
+                  "replaces_flash_while_on_cooldown": true,
+                  "max_channel_s": 2,
+                  "range_depends_on_channel": true,
+                  "cooldown_s": 18,
+                  "champion_combat_entry_cooldown_s": 6
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "1P6PibI0SDCSFvEXWo6rqafUX_mqBksuz",
           "name": "Screenshot_2026-12-10-21-47-11-949_com.riotgames.league.wildriftvn.jpg",
           "bytes": 865360,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "6f4e0ccba8c200aca43279dc067ee73518813f601d1c853aceeff72fd9654129",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Thăng Tiến Sức Mạnh / Transcendence",
+                "facts": {
+                  "level_1_ability_haste": 5,
+                  "level_5_additional_ability_haste": 5,
+                  "level_9_basic_ability_hit_remaining_cooldown_reduction": 0.08,
+                  "level_9_effect_cooldown_s": 8
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Mau Lẹ / Celerity",
+                "facts": {
+                  "movement_speed_increase": 0.02,
+                  "all_movement_speed_bonuses_increase": 0.07
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Tập Trung Tuyệt Đối / Absolute Focus",
+                "facts": {
+                  "self_health_above_ratio": 0.7,
+                  "adaptive_ad_endpoints": [
+                    2,
+                    18
+                  ],
+                  "adaptive_ap_endpoints": [
+                    3.3,
+                    30
+                  ]
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "1A2aFj4QOI920BwwR5bPfPD03iY5muGtI",
           "name": "Screenshot_2026-12-10-21-47-14-430_com.riotgames.league.wildriftvn.jpg",
           "bytes": 898344,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "571b9495895d4de1ce3fbf8b011e57ca54f94e02b15e3b932514757d7a1b2595",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Thiêu Rụi / Scorch",
+                "facts": {
+                  "trigger": "ability damages enemy champion",
+                  "magic_damage_endpoints": [
+                    21,
+                    49
+                  ],
+                  "delay_s": 1,
+                  "cooldown_s": 8
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Áo Choàng Mây / Nimbus Cloak",
+                "facts": {
+                  "trigger": "use summoner spell",
+                  "movement_speed_bonus_endpoints": [
+                    0.1,
+                    0.4
+                  ],
+                  "duration_s": 3,
+                  "bonus_depends_on_spell_cooldown": true
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Cuồng Phong Tích Tụ / Gathering Storm",
+                "facts": {
+                  "start_minute": 6,
+                  "interval_minutes": 3,
+                  "displayed_ad_totals": [
+                    2,
+                    5,
+                    9,
+                    14
+                  ],
+                  "displayed_ap_totals": [
+                    4,
+                    10,
+                    18,
+                    28
+                  ]
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         },
         {
           "id": "1A1wQM-w5xIIvA18n9O7u-c1ITFtsBME4",
           "name": "Screenshot_2026-12-10-21-47-16-201_com.riotgames.league.wildriftvn.jpg",
           "bytes": 920656,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "8e5e2e43f3e61f559bc9447aac4f7e2990963606913b9cf69614d88be166cf0b",
+            "locator": "rune list center pane; partial scrolls joined by overlapping rune text",
+            "entities": [
+              {
+                "entity_candidate": "Áo Choàng Mây / Nimbus Cloak",
+                "facts": {
+                  "trigger": "use summoner spell",
+                  "movement_speed_bonus_endpoints": [
+                    0.1,
+                    0.4
+                  ],
+                  "duration_s": 3,
+                  "bonus_depends_on_spell_cooldown": true
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Cuồng Phong Tích Tụ / Gathering Storm",
+                "facts": {
+                  "start_minute": 6,
+                  "interval_minutes": 3,
+                  "displayed_ad_totals": [
+                    2,
+                    5,
+                    9,
+                    14
+                  ],
+                  "displayed_ap_totals": [
+                    4,
+                    10,
+                    18,
+                    28
+                  ]
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              },
+              {
+                "entity_candidate": "Lọ Đựng Hạt Ixtal / Ixtali Seedjar",
+                "facts": {
+                  "trigger": "destroy plant",
+                  "seed_replaces_trinket_duration_s": 60,
+                  "allied_plant_destroy_drops_collectible_seed": true,
+                  "earliest_seed_collection_minute": 2,
+                  "per_plant_cooldown_s": 30,
+                  "seed_placed_grows_and_self_destroys_immediately": true,
+                  "placed_blast_cone_knockback_increased": true
+                },
+                "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
+              }
+            ],
+            "scope_limit": "Owner-confirmed latest patch build editor; exact map label not displayed. Vietnamese label retained; English mappings are candidates."
+          }
         }
       ]
     },
@@ -1829,7 +2761,7 @@
   "validation": {
     "unique_file_ids": true,
     "all_jpeg": true,
-    "raw_sha256_for_sample_count": 37,
+    "raw_sha256_for_sample_count": 58,
     "independent_review": false,
     "ci": "pending",
     "direct_attachment_hash_count": 1
@@ -1993,5 +2925,18 @@
       "1118UcDPDMwSZzePA7QbqEa4G8kfZfGyp"
     ],
     "limits": "Tooltip parameters only. Distinguish spell charges from Hunter Resource; no interaction behavior or unshown exceptions inferred."
+  },
+  "rune_folder_review": {
+    "state": "all_22_images_visual_extract_complete",
+    "images": 22,
+    "new_this_batch": 21,
+    "distinct_visible_rune_labels": 52,
+    "scope": "Visible rune descriptions extracted; repeated scroll references retained without treating them as distinct runes. Exact roster legality and unseen trigger details not inferred.",
+    "unresolved": [
+      "numeric level interpolation",
+      "precise cooldown-to-speed mapping for Nimbus Cloak",
+      "event ordering and exclusions for simultaneous hits",
+      "ice defense/slow formula unit ambiguity"
+    ]
   }
 }

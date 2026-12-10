@@ -1818,13 +1818,13 @@
       "baseline": "966f6f1fcfb49b6749b5b30f819bbc08a6a58bc7",
       "counts": {
         "files": 165,
-        "visually_reviewed": 37,
-        "pending": 128,
+        "visually_reviewed": 58,
+        "pending": 107,
         "gameplay_tests": 0,
         "canonical_admissions": 0,
         "direct_owner_attachments": 1
       },
-      "next": "Extract remaining 21 rune images and 107 Map Elements images; preserve mode-specific evidence.",
+      "next": "Extract remaining 107 Map Elements images; then reconcile current client documentary fields against existing knowledge records without altering runtime gates.",
       "prior_ci": [
         {
           "id": 48579296369,
@@ -1847,7 +1847,8 @@
       "owner_source_priority": "highest for visible compatible fields; latest patch confirmed by owner 2026-12-10",
       "reconciled_item": "item:blade-of-the-ruined-king",
       "item_folder_review": "22/22 selected tooltip images reviewed; not complete item catalog",
-      "spell_folder_review": "13/13 screenshots; 8 standard spell candidates and Arena Teleport exclusion"
+      "spell_folder_review": "13/13 screenshots; 8 standard spell candidates and Arena Teleport exclusion",
+      "rune_folder_review": "22/22 images; 52 distinct visible rune labels"
     }
   }
 }
