@@ -52184,12 +52184,12 @@
       "prior_core_tests": 181,
       "rule_composite_keys": 50,
       "rule_composite_items": 37,
-      "staged_source_receipts": 9,
-      "staged_composite_keys": 11,
-      "staged_composite_items": 7,
-      "total_named_arithmetic_keys": 126,
-      "items_with_any_quantitative_reference": 132,
-      "additional_identities": 23,
+      "staged_source_receipts": 13,
+      "staged_composite_keys": 17,
+      "staged_composite_items": 10,
+      "total_named_arithmetic_keys": 132,
+      "items_with_any_quantitative_reference": 134,
+      "additional_identities": 25,
       "unresolved_catalog_candidates": [
         "item:aether-wisp",
         "item:amplifying-tome",
@@ -52197,7 +52197,6 @@
         "item:bandleglass-mirror",
         "item:blasting-wand",
         "item:boots-of-dynamism",
-        "item:boots-of-mana",
         "item:boots-of-speed",
         "item:brawler-s-gloves",
         "item:catalyst-of-aeons",
@@ -52223,7 +52222,6 @@
         "item:noonquiver",
         "item:null-magic-mantle",
         "item:pickaxe",
-        "item:radiant-virtue",
         "item:ring-of-revelation",
         "item:ruby-crystal",
         "item:serrated-dirk",
@@ -52419,9 +52417,370 @@
           "status": "reference_only",
           "retrieved_at": "2026-12-10",
           "current_admission": false
+        },
+        {
+          "key": "radiant_6_3",
+          "entity_id": "item:radiant-virtue",
+          "patch": "6.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3/",
+          "section": "Items / New Items / Radiant Virtue",
+          "facts": {
+            "health_ratio": 0.125,
+            "heal_ratio": 0.03,
+            "ranged_heal_multiplier": 0.5,
+            "duration": 6,
+            "cooldown": 60,
+            "range": 1200
+          },
+          "condition": "Ultimate trigger; owner max-health basis supplied explicitly, not inferred from health increase.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global",
+          "source_id": "riot_global",
+          "status": "reference_only",
+          "retrieved_at": "2026-12-10",
+          "current_admission": false
+        },
+        {
+          "key": "radiant_7_0a",
+          "entity_id": "item:radiant-virtue",
+          "patch": "7.0a",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-0a/",
+          "section": "Items / Radiant Virtue",
+          "facts": {
+            "heal_ratio": 0.025
+          },
+          "condition": "Changed healing coefficient only; no carry-forward of other terms.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global",
+          "source_id": "riot_global",
+          "status": "reference_only",
+          "retrieved_at": "2026-12-10",
+          "current_admission": false
+        },
+        {
+          "key": "boots_mana_7_1",
+          "entity_id": "item:boots-of-mana",
+          "patch": "7.1",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-1/",
+          "section": "Items / Boots of Mana / Equilibrium",
+          "facts": {
+            "base_health_regen_ratio": 0.5
+          },
+          "condition": "Manaless champion condition; isolated bonus to base health regeneration.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global",
+          "source_id": "riot_global",
+          "status": "reference_only",
+          "retrieved_at": "2026-12-10",
+          "current_admission": false
+        },
+        {
+          "key": "mantle_7_3",
+          "entity_id": "item:mantle-of-the-twelfth-hour",
+          "patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "section": "Items / Mantle of the Twelfth Hour / Lifeline",
+          "facts": {
+            "health_threshold": 0.3,
+            "health_low": 200,
+            "health_high": 300,
+            "heal_low": 200,
+            "heal_high": 400,
+            "bonus_armor_ratio": 1.2,
+            "bonus_mr_ratio": 1.2,
+            "bonus_health_ratio": 0.15,
+            "duration": 5
+          },
+          "condition": "Level-scaled inputs supplied within published bounds; no inferred level curve or snapshot order.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global",
+          "source_id": "riot_global",
+          "status": "reference_only",
+          "retrieved_at": "2026-12-10",
+          "current_admission": false
         }
       ],
-      "policy": "Rule-derived arithmetic is tied to a reviewed rule ID and exact scope, with explicit numeric anchor. Staged publisher receipts remain outside ledger; no cross-patch mixing, interpolation or event ordering."
+      "policy": "Rule-derived arithmetic is tied to a reviewed rule ID and exact scope, with explicit numeric anchor. Staged publisher receipts remain outside ledger; no cross-patch mixing, interpolation or event ordering.",
+      "remaining_candidate_triage": [
+        {
+          "entity_id": "item:aether-wisp",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:amplifying-tome",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:b-f-sword",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:bandleglass-mirror",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:blasting-wand",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:boots-of-dynamism",
+          "disposition": "r2_upgrade_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:boots-of-speed",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:brawler-s-gloves",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:catalyst-of-aeons",
+          "disposition": "unresolved_effect_source",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:caulfield-s-warhammer",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:chain-vest",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:cloth-armor",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:dagger",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:edge-of-night",
+          "disposition": "unresolved_effect_source",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:fiendish-codex",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:forbidden-idol",
+          "disposition": "r2_static_modifier_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:giant-s-belt",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:glacial-shroud",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:hearthbound-axe",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:hexdrinker",
+          "disposition": "unresolved_effect_source",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:ionian-boots-of-lucidity",
+          "disposition": "r2_upgrade_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:jaurim-s-fist",
+          "disposition": "unresolved_effect_source",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:kindlegem",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:last-whisper",
+          "disposition": "r2_static_modifier_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:long-sword",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:lost-chapter",
+          "disposition": "unresolved_effect_source",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:needlessly-large-rod",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:negatron-cloak",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:noonquiver",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:null-magic-mantle",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:pickaxe",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:ring-of-revelation",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:ruby-crystal",
+          "disposition": "r2_stat_only_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:serrated-dirk",
+          "disposition": "r2_static_modifier_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:sheen",
+          "disposition": "unresolved_effect_source",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:spectre-s-cowl",
+          "disposition": "unresolved_effect_source",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:trinity-force",
+          "disposition": "unresolved_effect_source",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:vampiric-scepter",
+          "disposition": "r2_static_modifier_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:void-amethyst",
+          "disposition": "r2_static_modifier_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:void-staff",
+          "disposition": "r2_static_modifier_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:warden-s-mail",
+          "disposition": "unresolved_effect_source",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:winged-moonplate",
+          "disposition": "r2_static_modifier_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        },
+        {
+          "entity_id": "item:zeal",
+          "disposition": "r2_static_modifier_candidate",
+          "current_shop_legal": null,
+          "current_passive_absent_confirmed": false
+        }
+      ],
+      "remaining_candidate_triage_source": {
+        "path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+        "blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+        "policy": "Read-in-place candidate classification only; no raw copied text, no passive-absence or current legality assertion."
+      },
+      "ci_followup": {
+        "failed_commit": "3e220f92ebdb9cebd4c60b48b8afd12f25243943",
+        "run_id": 48455592322,
+        "cause": "Essence Reaver positive fixture exceeded published 0–80 critical damage bounds; corrected fixture and added negative boundary test; formula unchanged."
+      },
+      "remaining_candidate_triage_counts": {
+        "r2_stat_only_candidate": 24,
+        "r2_upgrade_candidate": 2,
+        "unresolved_effect_source": 9,
+        "r2_static_modifier_candidate": 8
+      }
     },
     "quantitative_expansion": {
       "baseline": "f75a001971c0997fbe1d4b1cab2974c94fd59f3a",

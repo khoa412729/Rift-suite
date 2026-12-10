@@ -469,6 +469,12 @@ RULE_COMBAT_REFERENCES = {
 }
 
 STAGED_COMBAT_REFERENCES = {
+    "radiant_max_health_gain": ("radiant_6_3", {"max_health_before":"number"}, lambda c, x: c['health_ratio']*x['max_health_before'], "raw_health_gain", "Historical ultimate-triggered effect."),
+    "radiant_heal_tick": ("radiant_6_3", {"owner_max_health_basis":"number","ranged":"bool"}, lambda c, x: c['heal_ratio']*x['owner_max_health_basis']*(c['ranged_heal_multiplier'] if x['ranged'] else 1), "raw_heal_per_second", "Caller supplies health snapshot and eligible target."),
+    "radiant_7_0a_heal_term": ("radiant_7_0a", {"owner_max_health_basis":"number"}, lambda c, x: c['heal_ratio']*x['owner_max_health_basis'], "raw_heal_coefficient_term", "No previous ranged multiplier carried forward."),
+    "boots_mana_7_1_regen": ("boots_mana_7_1", {"base_health_regen":"number","manaless":"bool"}, lambda c, x: c['base_health_regen_ratio']*x['base_health_regen'] if x['manaless'] else 0, "bonus_base_health_regeneration", "Manaless branch only; not total regeneration."),
+    "mantle_7_3_health_gain": ("mantle_7_3", {"level_health_gain":"number"}, lambda c, x: bounded(x['level_health_gain'],[c['health_low'],c['health_high']]), "raw_health_gain", "Caller establishes Lifeline eligibility; no inferred level interpolation."),
+    "mantle_7_3_total_heal": ("mantle_7_3", {"level_heal":"number","bonus_armor":"number","bonus_mr":"number","bonus_health":"number"}, lambda c, x: bounded(x['level_heal'],[c['heal_low'],c['heal_high']])+c['bonus_armor_ratio']*x['bonus_armor']+c['bonus_mr_ratio']*x['bonus_mr']+c['bonus_health_ratio']*x['bonus_health'], "raw_total_heal_over_duration", "Caller establishes trigger and snapshot; no tick schedule or heal modifiers."),
     "knight_redirect": ("knight_7_0d", {"eligible_damage_basis":"number"}, lambda c, x: c['redirect_ratio']*x['eligible_damage_basis'], "redirected_damage_component", "No mitigation stage or health threshold inferred."),
     "knight_heal": ("knight_7_0d", {"worthy_damage_dealt":"number"}, lambda c, x: c['heal_ratio']*x['worthy_damage_dealt'], "raw_heal", "Damage to champions by designated ally; no healing modifiers."),
     "thornmail_7_0_thorns": ("thornmail_7_0", {"bonus_armor":"number","bonus_health":"number"}, lambda c, x: c['base_damage']+c['bonus_armor_ratio']*x['bonus_armor']+c['bonus_health_ratio']*x['bonus_health'], "raw_magic_reflection", "Retaliation distinct from Entwine; historical."),

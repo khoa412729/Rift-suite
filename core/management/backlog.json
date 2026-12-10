@@ -854,12 +854,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C4 reviewed rule and source-bound quantitative equipment expansion",
+    "active_batch": "C4 quantitative expansion, boundary QA repair and remaining identity triage",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Disambiguate remaining candidates into passive-free components versus unresolved effects; obtain current shop/tooltip source, complete coefficient and interaction timing evidence; no current admission.",
+    "next": "Resolve active effect source gaps and exact-patch current coefficients, eligibility and ordering; verify shop catalog without client claims.",
     "tested_commit": "4738279d66620219624c50852174b04e73425bed",
     "core_ci": 48454760045
   }

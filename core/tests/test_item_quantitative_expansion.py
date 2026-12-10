@@ -128,7 +128,7 @@ class QuantitativeItemExpansion(unittest.TestCase):
         self.assertTrue(all(i["current_complete_formula"] is None for i in c["items"]))
         for key, spec in RULE_COMBAT_REFERENCES.items():
             args = {k:False if t=="bool" else "champion" if t=="target" else .3 if t=="ratio" else 1 if t in ("count","level") else 100 for k,t in spec[5].items()}
-            overrides = {"liandry_torment_bounds":{"published_ratio":.02},"oceanid_shield_bounds":{"published_reduction_ratio":.45},"serpent_4_4_shield_bounds":{"published_reduction_ratio":.45},"bloodthirster_overheal":{"level_cap":200},"guardian_angel_mana":{"max_mana":100,"mana_before":50}}
+            overrides = {"liandry_torment_bounds":{"published_ratio":.02},"oceanid_shield_bounds":{"published_reduction_ratio":.45},"serpent_4_4_shield_bounds":{"published_reduction_ratio":.45},"bloodthirster_overheal":{"level_cap":200},"guardian_angel_mana":{"max_mana":100,"mana_before":50},"essence_spellblade":{"crit_scaled_damage":40}}
             args.update(overrides.get(key,{}))
             with self.subTest(key=key):
                 out=ev(c,key,**args)
@@ -136,7 +136,7 @@ class QuantitativeItemExpansion(unittest.TestCase):
                 self.assertEqual(out["source"]["claim_id"],spec[3])
         for key, spec in STAGED_COMBAT_REFERENCES.items():
             args = {k:False if t=="bool" else .05 if t=="ratio" else 1 if t=="count" else 100 for k,t in spec[1].items()}
-            args.update({"bami_4_1_burn":{"level_damage":15},"maw_7_0_shield":{"level_shield":300,"magic_damage":True}}.get(key,{}))
+            args.update({"bami_4_1_burn":{"level_damage":15},"maw_7_0_shield":{"level_shield":300,"magic_damage":True},"mantle_7_3_health_gain":{"level_health_gain":250},"mantle_7_3_total_heal":{"level_heal":300}}.get(key,{}))
             with self.subTest(key=key):
                 self.assertFalse(ev(c,key,**args)["runtime_activation_allowed"])
 
@@ -144,6 +144,13 @@ class QuantitativeItemExpansion(unittest.TestCase):
         from tools.item_rift_scope import rule_quantitative_catalog, evaluate_rule_combat_reference as ev, rule_interaction_reference as it
         c=rule_quantitative_catalog(self.rows,self.demand,self.catalog)
         def val(key,**x): return ev(c,key,**x)["result"]
+        self.assertAlmostEqual(val("essence_spellblade",base_ad=100,crit_scaled_damage=40),175)
+        with self.assertRaises(ValueError):
+            val("essence_spellblade",base_ad=100,crit_scaled_damage=81)
+        self.assertAlmostEqual(val("radiant_max_health_gain",max_health_before=2000),250)
+        self.assertAlmostEqual(val("radiant_heal_tick",owner_max_health_basis=2000,ranged=True),30)
+        self.assertAlmostEqual(val("radiant_7_0a_heal_term",owner_max_health_basis=2000),50)
+        self.assertAlmostEqual(val("mantle_7_3_total_heal",level_heal=300,bonus_armor=100,bonus_mr=50,bonus_health=1000),630)
         self.assertEqual(val("nashor_gnaw",bonus_ap=200),55)
         self.assertAlmostEqual(val("navori_remaining_cd",remaining_basic_ability_cd=10),8.5)
         self.assertEqual(val("eclipse_shield",bonus_ad=100,ranged=True),88)
