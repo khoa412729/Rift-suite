@@ -501,6 +501,249 @@
         "damage_categories_within_passive_scope"
       ],
       "current_admission": false
+    },
+    {
+      "entity_id": "item:heartsteel",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/heartsteel",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 700,
+        "ability_haste": 20,
+        "health_regen_ratio": 1.5
+      },
+      "price": 2800,
+      "components": [
+        {
+          "entity_id": "item:giant-s-belt",
+          "gold": 1000
+        },
+        {
+          "entity_id": "item:kindlegem",
+          "gold": 1000
+        },
+        {
+          "entity_id": "item:ruby-crystal",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 300,
+      "effect": {
+        "charge_range_units": 700,
+        "charge_seconds": 2.5,
+        "damage_base": 140,
+        "own_max_health_damage_ratio": 0.035,
+        "health_gain_damage_dealt_ratio": 0.15,
+        "cooldown_per_target_seconds": 20,
+        "charged_attack_enemy_champion": true
+      },
+      "limitation": "Standard tab only; raw physical bonus and permanent health gain on damage dealt are separate. Arena stack cap and AAA ARAM Original Heartsteel changes excluded.",
+      "remaining_source_questions": [
+        "charge_interrupt_and_grace_period",
+        "post_mitigation_damage_basis_details",
+        "health_gain_sampling_and_rounding"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:sterak-s-gage",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/steraks-gage",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 400,
+        "tenacity_ratio": 0.2
+      },
+      "price": 3200,
+      "components": [
+        {
+          "entity_id": "item:b-f-sword",
+          "gold": 1500
+        },
+        {
+          "entity_id": "item:jaurim-s-fist",
+          "gold": 1200
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {
+        "bonus_ad_base_ad_ratio": 0.5,
+        "health_threshold_ratio": 0.35,
+        "shield_bonus_health_ratio": 0.75,
+        "shield_decay_seconds": 5,
+        "cooldown_seconds": 70,
+        "fury_duration_seconds": 8
+      },
+      "limitation": "Fury no longer grants additive tenacity in Riot 7.3; retain 70s community vs 75s publisher 7.2, exact change unlocated.",
+      "remaining_source_questions": [
+        "lifeline_cooldown_lineage",
+        "shield_decay_curve",
+        "fury_size_magnitude",
+        "crowd_control_removal_scope"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:mantle-of-the-twelfth-hour",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/mantle-of-the-twelfth-hour",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 600,
+        "ability_haste": 20
+      },
+      "price": 2550,
+      "components": [
+        {
+          "entity_id": "item:kindlegem",
+          "gold": 1000
+        },
+        {
+          "entity_id": "item:giant-s-belt",
+          "gold": 1000
+        }
+      ],
+      "combine_gold": 550,
+      "effect": {
+        "health_threshold_ratio": 0.3,
+        "bonus_health_min": 200,
+        "bonus_health_max": 300,
+        "heal_base_min": 200,
+        "heal_base_max": 400,
+        "heal_bonus_armor_ratio": 1.2,
+        "heal_bonus_mr_ratio": 1.2,
+        "heal_health_unspecified_basis_ratio": 0.15,
+        "duration_seconds": 5,
+        "temporary_size_ratio": 0.1,
+        "temporary_movement_speed_ratio": 0.1,
+        "temporary_tenacity_ratio": 0.2,
+        "cooldown_seconds": 70
+      },
+      "limitation": "Card headline omits bonus qualifier on healing HP term; Riot 7.3 says bonus health. Card 70s vs publisher 7.2 75s. Do not treat either temporary stat as base.",
+      "remaining_source_questions": [
+        "heal_health_basis_conflict",
+        "lifeline_cooldown_lineage",
+        "level_interpolation",
+        "pre_or_post_health_gain_snapshot",
+        "heal_tick_schedule"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:death-s-dance",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/deaths-dance",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ad": 50,
+        "armor": 45,
+        "ability_haste": 15
+      },
+      "price": 3300,
+      "components": [
+        {
+          "entity_id": "item:caulfield-s-warhammer",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:chain-vest",
+          "gold": 900
+        },
+        {
+          "entity_id": "item:pickaxe",
+          "gold": 800
+        }
+      ],
+      "combine_gold": 400,
+      "effect": {
+        "storage_melee_ratio": 0.3,
+        "storage_ranged_ratio": 0.12,
+        "storage_physical": true,
+        "storage_magic": true,
+        "repayment_true_damage": true,
+        "repayment_duration_seconds": 3,
+        "defy_damage_credit_window_seconds": 3,
+        "defy_heal_bonus_ad_ratio": 0.9,
+        "defy_heal_duration_seconds": 2,
+        "defy_clears_remaining_storage": true
+      },
+      "limitation": "Standard tab; 7.3a price increase aligns with Riot. Storage/repayment distinction explicit; no inference about damage sampling or tick merging.",
+      "remaining_source_questions": [
+        "pre_or_post_shield_storage_sampling",
+        "pool_tick_and_overlap_policy",
+        "defy_heal_sampling"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:dawnshroud",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/dawnshroud",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 250,
+        "armor": 50,
+        "mr": 30
+      },
+      "price": 2700,
+      "components": [
+        {
+          "entity_id": "item:spectre-s-cowl",
+          "gold": 1100
+        },
+        {
+          "entity_id": "item:chain-vest",
+          "gold": 900
+        }
+      ],
+      "combine_gold": 700,
+      "effect": {
+        "near_enemy_range_units": 400,
+        "reveal_seconds": 3,
+        "damage_base": 40,
+        "damage_bonus_health_ratio": 0.025,
+        "temporary_armor_amp_ratio": 0.2,
+        "temporary_mr_amp_ratio": 0.2,
+        "cooldown_seconds": 3,
+        "immobilize_or_be_immobilized_trigger": true
+      },
+      "limitation": "Community card supplies trigger distance and full effect terms consistent with Riot 6.3 damage and resistance change; resistance duration and total versus bonus resistance basis not expressly stated.",
+      "remaining_source_questions": [
+        "resistance_buff_duration",
+        "resistance_basis",
+        "damage_radius_and_target_selection"
+      ],
+      "current_admission": false
     }
   ],
   "conflict_dispositions": [
@@ -587,6 +830,24 @@
       "field": "effect.cooldown",
       "disposition": "unresolved_conflict_same_page_history_differs",
       "current_admission": false
+    },
+    {
+      "entity_id": "item:sterak-s-gage",
+      "field": "effect.cooldown",
+      "disposition": "source_specific_unresolved_no_current_admission",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:mantle-of-the-twelfth-hour",
+      "field": "effect.cooldown",
+      "disposition": "source_specific_unresolved_no_current_admission",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:mantle-of-the-twelfth-hour",
+      "field": "effect.heal_health_basis",
+      "disposition": "source_specific_unresolved_no_current_admission",
+      "current_admission": false
     }
   ],
   "source_notes": [
@@ -615,6 +876,14 @@
     "prior_bounded_review_closed": true,
     "added_publisher_rows": 5,
     "added_community_profiles": 3,
-    "current_admission": false
+    "current_admission": false,
+    "defense_depth": {
+      "baseline": "0a74aa67c11492b14eb8a66ad87d2ac6dabc26f4",
+      "added_community_profiles": 5,
+      "added_publisher_rows": 9,
+      "new_source_conflicts": 3,
+      "temporary_stat_reclassifications": 3,
+      "current_admission": false
+    }
   }
 }

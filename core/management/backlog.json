@@ -1552,7 +1552,7 @@
       ],
       "recipe_dispositions": 177,
       "residual_recipe_dispositions": 20,
-      "publisher_depth_rows": 217,
+      "publisher_depth_rows": 226,
       "empirical_confirmation_required_for_static_work": false,
       "parameter_followup_rows": 50,
       "parameter_followup_identities": 36,
@@ -1772,6 +1772,42 @@
           "tests": 268,
           "failures": 2,
           "reason": "Two existing assertions swapped six conflict crosschecks and nine final community references. Restore six and update closure count to nine; no guard or workflow removed.",
+          "ci": "pending"
+        },
+        "defense_depth": {
+          "baseline": "0a74aa67c11492b14eb8a66ad87d2ac6dabc26f4",
+          "prior_ci": [
+            {
+              "name": "Suite strategy QA",
+              "id": 48564526645,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Suite Yi Lab QA",
+              "id": 48564524319,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Suite core QA",
+              "id": 48564524357,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Suite laboratory QA",
+              "id": 48564524539,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "added_community_profiles": 5,
+          "added_publisher_rows": 9,
+          "new_source_conflicts": 3,
+          "temporary_stat_reclassifications": 3,
+          "static_review_closed": false,
+          "all_source_fields_closed": false,
           "ci": "pending"
         }
       }

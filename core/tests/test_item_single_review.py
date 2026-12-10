@@ -397,10 +397,10 @@ class SingleItemReview(unittest.TestCase):
         self.assertEqual(len(result["rows"]), 177)
         self.assertFalse(result["bounded_static_review_closed"])
         self.assertFalse(result["all_source_fields_closed"])
-        self.assertEqual(sum(len(r["static_conflict_dispositions"]) for r in result["rows"]), 14)
+        self.assertEqual(sum(len(r["static_conflict_dispositions"]) for r in result["rows"]), 17)
         self.assertTrue(all(r["current_complete_formula"] is None and r["current_shop_legal"] is None for r in result["rows"]))
         refs = {r["entity_id"]:r["final_community_reference"] for r in result["rows"] if r["final_community_reference"]}
-        self.assertEqual(len(refs), 9)
+        self.assertEqual(len(refs), 14)
         self.assertEqual(refs["item:edge-of-night"]["effect"]["cooldown_seconds"], 35)
         self.assertEqual(refs["item:serrated-dirk"]["stats"]["flat_armor_penetration"], 8)
         self.assertEqual(refs["item:oblivion-orb"]["stats"]["health"], 125)
@@ -442,3 +442,26 @@ class SingleItemReview(unittest.TestCase):
         bad.pop("reopened")
         with self.assertRaises(ValueError):
             apply_single_item_static_closure(self.result, self.review, bad)
+
+    def test_defensive_item_depth_and_temporary_stats(self):
+        from tools.item_rift_scope import apply_single_item_static_closure
+        joined = apply_single_item_static_closure(self.result, self.review, load("knowledge/item_single_static_closure.json"))
+        by = {r["entity_id"]: r for r in joined["rows"]}
+        for n in ("heartsteel", "sterak-s-gage", "mantle-of-the-twelfth-hour", "death-s-dance", "dawnshroud"):
+            row = by["item:" + n]
+            self.assertFalse(row["final_community_reference"]["current_admission"])
+            self.assertTrue(row["final_community_reference"]["remaining_source_questions"])
+            self.assertIsNone(row["current_complete_formula"])
+        for n in ("amaranth-s-twinguard", "mantle-of-the-twelfth-hour"):
+            row = by["item:" + n]
+            patch = next(x for x in row["publisher_depth"] if x["source_patch"] == "7.3")
+            self.assertEqual(patch["parameters"]["temporary_tenacity_ratio"], .2)
+            self.assertNotIn("tenacity_ratio", patch["parameters"])
+            self.assertFalse(any(x["field"] == "stats.tenacity" and x["source_patch"] == "7.3" and
+                                 "publisher_depth:tenacity_ratio" in x["references"] for x in row["normalized_publisher_stat_history"]))
+        mantle = by["item:mantle-of-the-twelfth-hour"]
+        self.assertEqual(mantle["final_community_reference"]["effect"]["cooldown_seconds"], 70)
+        self.assertEqual(next(x["parameters"]["cooldown_seconds"] for x in mantle["publisher_depth"] if x["source_patch"] == "7.2"), 75)
+        self.assertTrue(any(c["field"] == "effect.heal_health_basis" for c in mantle["depth_conflicts"]))
+        self.assertEqual(by["item:death-s-dance"]["final_community_reference"]["price"], 3300)
+        self.assertEqual(by["item:heartsteel"]["final_community_reference"]["effect"]["own_max_health_damage_ratio"], .035)

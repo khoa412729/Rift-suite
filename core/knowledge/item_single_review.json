@@ -2498,9 +2498,9 @@
           "stack_per_second": 1,
           "stack_cap": 5,
           "size_ratio": 0.2,
-          "tenacity_ratio": 0.2,
           "bonus_armor_ratio": 0.3,
-          "bonus_mr_ratio": 0.3
+          "bonus_mr_ratio": 0.3,
+          "temporary_tenacity_ratio": 0.2
         },
         "limitation": "Enemy-champion combat, max-stack branch, no stat order inferred.",
         "current_admission": false
@@ -3699,8 +3699,8 @@
           "heal_bonus_health_ratio": 0.15,
           "duration_seconds": 5,
           "size_ratio": 0.1,
-          "movement_speed_ratio": 0.1,
-          "tenacity_ratio": 0.2
+          "temporary_tenacity_ratio": 0.2,
+          "temporary_movement_speed_ratio": 0.1
         },
         "limitation": "Threshold crossing; health gain and heal terms separate; level curve and health snapshot unspecified.",
         "current_admission": false
@@ -6006,6 +6006,141 @@
         },
         "limitation": "Maximum ability amplification based on crit rate decreased from 12% to 9%; no linear interpolation inferred.",
         "current_admission": false
+      },
+      {
+        "entity_id": "item:death-s-dance",
+        "source_patch": "7.3a",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+        "section": "Standard item section / death-s-dance",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3300
+        },
+        "limitation": "Announced price increase from 3200; same patch source does not restate the stats.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:heartsteel",
+        "source_patch": "6.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+        "section": "Standard item section / heartsteel",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "damage_base": 140,
+          "own_max_health_damage_ratio": 0.035
+        },
+        "limitation": "Standard item endurance update; damage only, separate health gain and cooldown lineage.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:dawnshroud",
+        "source_patch": "6.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3/",
+        "section": "Standard item section / dawnshroud",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "damage_base": 40,
+          "damage_bonus_health_ratio": 0.025,
+          "temporary_armor_amp_ratio": 0.2,
+          "temporary_mr_amp_ratio": 0.2
+        },
+        "limitation": "Damage and resistance modifier updated; does not restate resistance duration.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:sterak-s-gage",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / sterak-s-gage",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "cooldown_seconds": 75
+        },
+        "limitation": "Publisher cooldown change, later 70s community reference retained separately.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:mantle-of-the-twelfth-hour",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / mantle-of-the-twelfth-hour",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "cooldown_seconds": 75
+        },
+        "limitation": "Publisher cooldown change, later 70s community reference retained separately.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:force-of-nature",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / force-of-nature",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "max_stack_magic_damage_reduction_ratio": 0.2
+        },
+        "limitation": "Historical reduction at full stacks; 7.3 removes that effect.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:sunfire-aegis",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / sunfire-aegis",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "damage_amp_per_stack": 0.05,
+          "stack_cap": 6
+        },
+        "limitation": "Historical stacking effect; 7.3 replaces the stack mechanism.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:divine-sunderer",
+        "source_patch": "6.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+        "section": "Standard item section / divine-sunderer",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "heal_melee_max_health_ratio": 0.06,
+          "heal_ranged_max_health_ratio": 0.025
+        },
+        "limitation": "Patch says max health but does not restate target versus owner basis; earlier source kept separately.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:randuin-s-omen",
+        "source_patch": "6.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3/",
+        "section": "Standard item section / randuin-s-omen",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "crit_damage_reduction_ratio": 0.2,
+          "countercurrent_movement_speed_per_stack": 0.05,
+          "countercurrent_slow_resist_per_stack": 0.05,
+          "countercurrent_stack_cap": 4
+        },
+        "limitation": "Resilience and Countercurrent separately described; later 7.1e crit coefficient retained.",
+        "current_admission": false
       }
     ],
     "source_conflicts": [
@@ -6376,6 +6511,51 @@
           "limitation": "Card says 70s while same site's 7.2 history and Riot say 75s. No dated change or level interpolation inferred.",
           "current_admission": false
         }
+      },
+      {
+        "entity_id": "item:sterak-s-gage",
+        "field": "effect.cooldown",
+        "publisher": {
+          "patch": "7.2",
+          "value": 75,
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        },
+        "community": {
+          "patch": "7.3g",
+          "value": 70,
+          "source_locator": "https://wrstats.app/en/items/steraks-gage"
+        },
+        "disposition": "Unresolved later community cooldown versus historical Riot; no dated transition located."
+      },
+      {
+        "entity_id": "item:mantle-of-the-twelfth-hour",
+        "field": "effect.cooldown",
+        "publisher": {
+          "patch": "7.2",
+          "value": 75,
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        },
+        "community": {
+          "patch": "7.3g",
+          "value": 70,
+          "source_locator": "https://wrstats.app/en/items/mantle-of-the-twelfth-hour"
+        },
+        "disposition": "Unresolved later community cooldown versus historical Riot; no dated transition located."
+      },
+      {
+        "entity_id": "item:mantle-of-the-twelfth-hour",
+        "field": "effect.heal_health_basis",
+        "publisher": {
+          "patch": "7.3",
+          "value": "bonus_health",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        },
+        "community": {
+          "patch": "7.3g",
+          "value": "unspecified_health",
+          "source_locator": "https://wrstats.app/en/items/mantle-of-the-twelfth-hour"
+        },
+        "disposition": "Community headline omits the bonus qualifier, its own change history and Riot specify bonus HP. Treat community basis as unspecified rather than contradicting it with max HP."
       }
     ],
     "catalog_boundary": {
@@ -14587,7 +14767,9 @@
           "stat_key_count": 3,
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
-          "supplemental_publisher_patches": [],
+          "supplemental_publisher_patches": [
+            "6.3"
+          ],
           "effect_reference_disposition": "source_terms_available_not_complete",
           "current_admission": false
         },
@@ -14630,7 +14812,8 @@
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
             "6.3",
-            "7.3"
+            "7.3",
+            "7.3a"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
           "current_admission": false
@@ -14677,7 +14860,8 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
-            "3.1"
+            "3.1",
+            "6.0"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
           "current_admission": false
@@ -14937,6 +15121,7 @@
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
             "6.2h",
+            "7.2",
             "7.3"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
@@ -15228,7 +15413,8 @@
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
             "5.0",
-            "5.0a"
+            "5.0a",
+            "6.0"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
           "current_admission": false
@@ -15857,6 +16043,7 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
+            "7.2",
             "7.3"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
@@ -16342,6 +16529,7 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
+            "6.3",
             "7.1e"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
@@ -16833,6 +17021,7 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
+            "7.2",
             "7.3"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
@@ -16945,6 +17134,7 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
+            "7.2",
             "7.3"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
