@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3/C4 combat resolution partial order and cross-domain references",
+    "active_batch": "C3/C4 Combat Resolution cross-domain followup",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Verify exact candidate native QA; distinguish published historical stacking change from still-unverified current formula; qualify remaining resistance and interaction order and five equipment source leads.",
+    "next": "Verify candidate native CI, qualify remaining interaction families with exact-scope evidence, continue remaining equipment source gaps.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -981,7 +981,7 @@
       "rollback": "Revert candidate commit only; preserve later knowledge changes and all evidence. Do not reset branch."
     },
     "combat_resolution": {
-      "baseline": "e1bd5db94475623016dc621a1927cd404f9ada3c",
+      "baseline": "84fead7557c5e59f4b4264335c15d4e26510836e",
       "receipt": "knowledge/consumer_demand.json#combat_resolution",
       "state": "candidate_native_ci_pending",
       "historical_publisher_relations": 25,
@@ -996,7 +996,38 @@
         "core_conclusion": "success",
         "yi_ci": 48461637135,
         "yi_conclusion": "success"
-      }
+      },
+      "reference_rules": 37,
+      "hypotheses": 10,
+      "conditional_scenarios": 12,
+      "status": "candidate_native_ci_pending",
+      "current_rules_admitted": 0,
+      "prior_ci": [
+        {
+          "name": "Suite strategy QA",
+          "id": 48461862955,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48461862948,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48461862929,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite core QA",
+          "id": 48461862936,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
     }
   }
 }

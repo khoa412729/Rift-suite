@@ -2,7 +2,7 @@
 import unittest
 from copy import deepcopy
 from tools.check_research_batch import load
-from tools.item_rift_scope import combat_resolution_references, combat_resolution_scenario as scenario
+from tools.item_rift_scope import combat_resolution_references, combat_resolution_lookup, combat_resolution_scenario as scenario
 
 
 class CombatResolutionTests(unittest.TestCase):
@@ -10,8 +10,8 @@ class CombatResolutionTests(unittest.TestCase):
         d=load("knowledge/consumer_demand.json")
         rows=load("knowledge/research.json")["records"]
         r=combat_resolution_references(d,rows)
-        self.assertEqual(len(r["rules"]),25)
-        self.assertEqual(len(r["hypotheses"]),6)
+        self.assertEqual(len(r["rules"]),37)
+        self.assertEqual(len(r["hypotheses"]),10)
         self.assertEqual({x["family"] for x in r["rules"]+r["hypotheses"]},
                          {"attack","resistance","damage","stacking","sustain"})
         self.assertFalse(r["runtime_activation_allowed"])
@@ -117,3 +117,46 @@ class CombatResolutionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             scenario("bounded_stack_candidate",existing_stacks=5,eligible_new_stacks=0,
                      cap=4,amount_per_stack=.075)
+
+    def test_exact_source_lookup_and_cross_scope(self):
+        d=load("knowledge/consumer_demand.json")
+        records=load("knowledge/research.json")["records"]
+        def get(p, **kw):
+            return combat_resolution_lookup(d,records,p,**kw)
+        self.assertEqual([r["id"] for r in get("7.3h")["references"]], ["bork_delta"])
+        for kwargs in ({"mode":"ranked"},{"map_name":"howling_abyss"},{"region":"cn"},{"mode":"aaa_aram"}):
+            self.assertEqual(get("7.3",**kwargs)["references"], [])
+            self.assertEqual(get("7.3",**kwargs)["hypotheses"], [])
+        self.assertIsNone(get("7.3")["global_order"])
+        self.assertEqual(get("7.3h",entity="ability:yasuo-r")["state"], "no_exact_scope")
+        row=get("7.2",entity="ability:yasuo-r")["references"][0]
+        self.assertEqual(row["parameters"]["basis"],"bonus_armor")
+
+    def test_bonus_armor_penetration_basis(self):
+        r=self.val("bonus_armor_pen_candidate",reduced_base_armor=80,reduced_bonus_armor=120,
+                   bonus_pen=.55,total_pen=.3,flat_pen=10)
+        self.assertAlmostEqual(r["conditional_effective_armor"],83.8)
+        self.assertAlmostEqual(r["incorrect_total_basis_comparison"],53)
+        self.assertIsNone(r["actual_order"])
+        zero=self.val("bonus_armor_pen_candidate",reduced_base_armor=80,reduced_bonus_armor=0,
+                      bonus_pen=.55,total_pen=0,flat_pen=0)
+        self.assertEqual(zero["conditional_effective_armor"],80)
+
+    def test_redirect_defer_partition(self):
+        r=self.val("redirect_defer_comparison",eligible_damage=1000,redirect_ratio=.12,defer_ratio=.3)
+        self.assertAlmostEqual(r["redirect_first"]["redirected"],120)
+        self.assertAlmostEqual(r["redirect_first"]["deferred"],264)
+        self.assertAlmostEqual(r["defer_first"]["redirected"],84)
+        self.assertAlmostEqual(r["defer_first"]["deferred"],300)
+        for k in ("redirect_first","defer_first"):
+            self.assertAlmostEqual(sum(r[k].values()),1000)
+        self.assertIsNone(r["actual_recipient_damage"])
+
+    def test_new_reference_boundaries(self):
+        d=load("knowledge/consumer_demand.json")["combat_resolution"]
+        by={x["id"]:x for x in d["rules"]}
+        self.assertTrue(by["force_of_nature"]["parameters"]["old_percent_reduction_removed"])
+        self.assertEqual(by["helia_ardent"]["parameters"]["basis"],"pre_mitigation")
+        self.assertTrue(by["kraken_yunara"]["parameters"]["yunara_q_spread_eligible"])
+        self.assertTrue(by["serpent_first_application"]["parameters"]["existing_shield_on_first_application"])
+        self.assertTrue(all(not x["current_admission"] for x in d["rules"]))

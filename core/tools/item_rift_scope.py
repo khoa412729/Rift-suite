@@ -905,6 +905,22 @@ def combat_resolution_references(demand, records):
     return r
 
 
+def combat_resolution_lookup(demand, records, patch, *, entity=None, family=None,
+                             region="global", mode="standard_balance", map_name="summoners_rift"):
+    """Exact source patch navigation; hypotheses are separate and never admitted."""
+    receipt = combat_resolution_references(demand, records)
+    if family is not None and family not in {"attack", "resistance", "damage", "stacking", "sustain"}:
+        raise ValueError("unknown combat family")
+    allowed = (region, mode, map_name) == ("global", "standard_balance", "summoners_rift")
+    def matches(row):
+        return (family is None or row["family"] == family) and (entity is None or entity in row["entities"])
+    refs = [row for row in receipt["rules"] if allowed and row["source_patch"] == patch and matches(row)]
+    hypotheses = [row for row in receipt["hypotheses"] if allowed and matches(row)]
+    return {"source_patch": patch, "state": "historical_reference" if refs else "no_exact_scope",
+            "references": refs, "hypotheses": hypotheses, "global_order": None,
+            "current_interaction_admitted": False, "runtime_activation_allowed": False}
+
+
 def combat_resolution_scenario(key, **inputs):
     """Isolated arithmetic for explicit hypothetical inputs only.
 
@@ -943,6 +959,30 @@ def combat_resolution_scenario(key, **inputs):
         n = min(inputs["cap"],inputs["existing_stacks"]+inputs["eligible_new_stacks"])
         result = {"conditional_stacks": n, "conditional_modifier": n*inputs["amount_per_stack"],
                   "actual_same_hit_modifier": None}
+    elif key == "bonus_armor_pen_candidate":
+        _check_reference_inputs({"reduced_base_armor": "number", "reduced_bonus_armor": "number",
+                                 "bonus_pen": "ratio", "total_pen": "ratio", "flat_pen": "number"}, inputs)
+        b, x, q, p, f = (inputs[k] for k in ("reduced_base_armor", "reduced_bonus_armor",
+                                             "bonus_pen", "total_pen", "flat_pen"))
+        # Given explicit nonnegative post-reduction pools, this candidate applies
+        # bonus penetration to bonus armor only and total penetration to both.
+        # This is not a rule for allocating target shred or negative armor.
+        total = b+x
+        result = {"shared_after_reduction": total, "bonus_only_ignored": x*q,
+                  "conditional_effective_armor": max(0,(b+x*(1-q))*(1-p)-f),
+                  "incorrect_total_basis_comparison": max(0,total*(1-q)*(1-p)-f),
+                  "actual_order": None, "actual_shred_allocation": None}
+    elif key == "redirect_defer_comparison":
+        _check_reference_inputs({"eligible_damage": "number", "redirect_ratio": "ratio",
+                                 "defer_ratio": "ratio"}, inputs)
+        d, r, q = (inputs[k] for k in ("eligible_damage","redirect_ratio","defer_ratio"))
+        # Alternative partitions on caller-supplied basis. No second
+        # mitigation, shield routing or recipient eligibility inferred.
+        result = {"redirect_first": {"redirected": d*r, "deferred": d*(1-r)*q,
+                                     "immediate": d*(1-r)*(1-q)},
+                  "defer_first": {"redirected": d*(1-q)*r, "deferred": d*q,
+                                  "immediate": d*(1-q)*(1-r)},
+                  "actual_order": None, "actual_recipient_damage": None}
     elif key == "crit_component":
         _check_reference_inputs({"raw": "number", "multiplier": "number", "eligible": "bool",
                                  "critical": "bool"}, inputs)

@@ -55995,6 +55995,288 @@
         "facts": {},
         "status": "historical_publisher_reference",
         "current_admission": false
+      },
+      {
+        "id": "bonus_armor_pen",
+        "family": "resistance",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Bonus Armor Penetration Adjustments",
+        "relation": "Both ultimate bonuses were changed from total armor penetration to bonus-armor-only penetration.",
+        "open_question": "Position of bonus penetration after target shred and relative to total penetration.",
+        "claim_ids": [],
+        "entities": [
+          "ability:yasuo-r",
+          "ability:k-sante-r"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false,
+        "parameters": {
+          "yasuo_bonus_armor_pen": 0.55,
+          "ksante_bonus_armor_pen": 0.5,
+          "basis": "bonus_armor"
+        }
+      },
+      {
+        "id": "terminus_stacks",
+        "family": "resistance",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Terminus",
+        "relation": "Light and dark stacks grant resistance and penetration respectively; distinguish these from shared target reduction.",
+        "open_question": "Alternation, trigger hit sampling and other penetration sources.",
+        "claim_ids": [
+          "7.3-terminus-pen",
+          "7.3-terminus-stacks",
+          "7.3-terminus-resist"
+        ],
+        "entities": [
+          "item:terminus"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false,
+        "parameters": {
+          "light_resistance_range": [
+            5,
+            8
+          ],
+          "dark_penetration_per_stack": 0.1,
+          "max_stacks": 3
+        }
+      },
+      {
+        "id": "zyra_pen_inheritance",
+        "family": "resistance",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Zyra",
+        "relation": "Plants inherit owner's flat and percent magic penetration.",
+        "open_question": "Snapshot at creation versus impact and minion/structure exceptions.",
+        "claim_ids": [],
+        "entities": [
+          "ability:zyra-p"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false,
+        "parameters": {
+          "inherits_flat_magic_pen": true,
+          "inherits_percent_magic_pen": true
+        }
+      },
+      {
+        "id": "crit_exceptions",
+        "family": "attack",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Marksman Champion Adjustments / Other Critical Strike Champion Adjustments",
+        "relation": "Normal crit multiplier is modified by named champion exceptions; ordinary crit and ability-specific coefficients cannot be conflated.",
+        "open_question": "Exact eligible components, overflow conversion and special crit ordering.",
+        "claim_ids": [
+          "7.3-infinity-crit"
+        ],
+        "entities": [
+          "ability:jhin-p",
+          "ability:senna-p",
+          "ability:yasuo-p",
+          "ability:yone-p",
+          "item:infinity-edge"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false,
+        "parameters": {
+          "jhin": 0.8,
+          "senna_basic_attack": 0.9,
+          "yasuo_attack_and_q": 0.9,
+          "yone_attack_and_q": 0.9,
+          "infinity_edge_normal_crit": 2.3
+        }
+      },
+      {
+        "id": "kraken_yunara",
+        "family": "attack",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Kraken Slayer / Bring It Down",
+        "relation": "Yunara Q spread explicitly qualifies for Bring It Down; do not generalize to all secondary hits.",
+        "open_question": "Counter credit for Guinsoo, Dusk and Runaan; per-target vs per-attack limit.",
+        "claim_ids": [
+          "accel-7.3-item-kraken-slayer-effect-rule-20261209"
+        ],
+        "entities": [
+          "item:kraken-slayer",
+          "ability:yunara-q"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false,
+        "parameters": {
+          "attack_period": 3,
+          "damage_type": "physical",
+          "missing_hp_amp_cap": 0.75,
+          "yunara_q_spread_eligible": true
+        }
+      },
+      {
+        "id": "runaan_secondary",
+        "family": "attack",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Runaan's Hurricane",
+        "relation": "Secondary bolts can crit and apply on-hit; they are not established as independent basic attack counter events.",
+        "open_question": "Per-item eligibility, recursion and snapshot.",
+        "claim_ids": [
+          "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209"
+        ],
+        "entities": [
+          "item:runaan-s-hurricane"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false,
+        "parameters": {
+          "secondary_targets": 2,
+          "bolt_ratio": 0.55
+        }
+      },
+      {
+        "id": "force_of_nature",
+        "family": "damage",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Force of Nature / Absorb",
+        "relation": "The former percentage mitigation was removed and replaced by a full-stack MR grant.",
+        "open_question": "Whether the final triggering hit uses the new MR.",
+        "claim_ids": [
+          "breadth2-7.3-item-force-of-nature-effect-rule-20261209"
+        ],
+        "entities": [
+          "item:force-of-nature"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false,
+        "parameters": {
+          "old_percent_reduction_removed": true,
+          "stack_cap": 4,
+          "full_stack_bonus_mr": 70
+        }
+      },
+      {
+        "id": "serpent_first_application",
+        "family": "sustain",
+        "source_patch": "3.4",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-4/",
+        "section": "Serpent's Fang / Shield Reaver",
+        "relation": "First debuff application affects existing shields; subsequent gains during the debuff are also eligible.",
+        "open_question": "Current coefficient, simultaneous suppression, shield priority and reapplication.",
+        "claim_ids": [
+          "breadth-3.4-item-serpent-s-fang-effect-rule-20261209"
+        ],
+        "entities": [
+          "item:serpent-s-fang",
+          "spell:barrier"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false,
+        "parameters": {
+          "existing_shield_on_first_application": true,
+          "new_shield_during_debuff": true
+        }
+      },
+      {
+        "id": "helia_ardent",
+        "family": "sustain",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Echoes of Helia / Ardent Censer",
+        "relation": "Helia stores pre-mitigation damage and consumes it on eligible other-ally healing/shielding; Censer also has an other-ally trigger.",
+        "open_question": "Summoner Heal eligibility, recursion, whether either effect precedes the other.",
+        "claim_ids": [
+          "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209"
+        ],
+        "entities": [
+          "item:echoes-of-helia",
+          "item:ardent-censer",
+          "spell:heal"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false,
+        "parameters": {
+          "storage_ratio": 0.3,
+          "storage_cap_range": [
+            80,
+            250
+          ],
+          "basis": "pre_mitigation",
+          "excludes_self": true
+        }
+      },
+      {
+        "id": "fimbulwinter_impairment",
+        "family": "sustain",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Fimbulwinter / Frozen Colossus",
+        "relation": "Movement impairment of a champion is the announced shield trigger; ranged efficiency is separate.",
+        "open_question": "Whether a given spell/rune impairment qualifies, simultaneous shields.",
+        "claim_ids": [],
+        "entities": [
+          "item:fimbulwinter",
+          "spell:exhaust"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false,
+        "parameters": {
+          "cooldown": 8,
+          "shield_duration": 3,
+          "ranged_efficiency": 0.5
+        }
+      },
+      {
+        "id": "redemption_delayed",
+        "family": "damage",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Redemption",
+        "relation": "Delayed area resolves ally healing and enemy max-health true damage; activation while dead is permitted.",
+        "open_question": "Cast versus impact snapshot and modifier eligibility, heal/damage order.",
+        "claim_ids": [
+          "assetdepth-7.2-item-redemption-effect-rule-20261209"
+        ],
+        "entities": [
+          "item:redemption",
+          "item:riftmaker",
+          "rune:conqueror"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false,
+        "parameters": {
+          "delay": 2.5,
+          "ally_heal_range": [
+            150,
+            350
+          ],
+          "enemy_max_hp_true_ratio": 0.1
+        }
+      },
+      {
+        "id": "cleanse_boundary",
+        "family": "stacking",
+        "source_patch": "6.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+        "section": "Summoner Spells / Cleanse",
+        "relation": "Announced removal of disables and disable immunity; do not infer removal of all damage or healing debuffs.",
+        "open_question": "Current immunity duration conflict and suppression/debuff exceptions.",
+        "claim_ids": [
+          "breadth-6.0-spell-cleanse-effect-rule-20261209"
+        ],
+        "entities": [
+          "spell:cleanse",
+          "spell:ignite",
+          "spell:exhaust"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false,
+        "parameters": {
+          "historical_immunity_seconds": 0.75
+        }
       }
     ],
     "hypotheses": [
@@ -56108,6 +56390,74 @@
         "open_question": "Current purchase eligibility, competing thresholds, lethal hit and existing shield.",
         "status": "unresolved_hypothesis_locator_only",
         "current_admission": false
+      },
+      {
+        "id": "bonus_pen_order",
+        "family": "resistance",
+        "entities": [
+          "ability:yasuo-r",
+          "ability:k-sante-r",
+          "item:black-cleaver",
+          "item:mortal-reminder"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "candidate": "Compare a base/bonus split only after caller explicitly provides target-reduced components.",
+        "open_question": "Shared reduction allocation, cap and total/bonus penetration order.",
+        "status": "unresolved_hypothesis_locator_only",
+        "current_admission": false
+      },
+      {
+        "id": "lifesteal_basis",
+        "family": "sustain",
+        "entities": [
+          "item:blade-of-the-ruined-king",
+          "rune:conqueror",
+          "ability:master-yi-e"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "candidate": "Compare eligible raw, mitigated, shielded and health-loss bases separately.",
+        "open_question": "Overkill, true damage eligibility, stacking and recipient limits.",
+        "status": "unresolved_hypothesis_locator_only",
+        "current_admission": false
+      },
+      {
+        "id": "ally_proc_chain",
+        "family": "sustain",
+        "entities": [
+          "spell:heal",
+          "item:echoes-of-helia",
+          "item:ardent-censer",
+          "item:staff-of-flowing-waters"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "candidate": "Other-ally heal or shield may satisfy separate triggers, but their ordering and recursive credit are unknown.",
+        "open_question": "Compare self only, ally, full storage, zero storage and repeated heal.",
+        "status": "unresolved_hypothesis_locator_only",
+        "current_admission": false
+      },
+      {
+        "id": "summoner_cc_interaction",
+        "family": "stacking",
+        "entities": [
+          "spell:cleanse",
+          "spell:exhaust",
+          "spell:ignite",
+          "item:fimbulwinter"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "candidate": "Treat disable removal, damage modifiers, movement impairment and healing suppression as different event types.",
+        "open_question": "Exact current spell debuffs, exceptions and impairment eligibility.",
+        "status": "unresolved_hypothesis_locator_only",
+        "current_admission": false
       }
     ],
     "policy": "Source patch never promoted to target. Community sources locator-only; arithmetic scenarios use explicit caller assumptions, no universal event engine. Existing strict item scope and consumer projections preserved.",
@@ -56143,6 +56493,18 @@
         }
       ],
       "notes": "7.2 true damage rule is a global mechanic update, not just Riftmaker. 5.0 confirms reduction stacking changed but does not publish the equation. No inference from 7.3f/7.3h AAA ARAM balance."
+    },
+    "cross_domain_followup": {
+      "baseline": "84fead7557c5e59f4b4264335c15d4e26510836e",
+      "scope": "Extend existing Combat Resolution receipt without another engine or ledger",
+      "references_added": 12,
+      "hypotheses_added": 4,
+      "exact_source_lookup": true,
+      "source_conflicts": [
+        "7.3g Lethal Tempo ranged .048/.064 conflict remains unadmitted",
+        "Cleanse 6.0 publisher .75s versus 7.3g community .25s; do not assume current"
+      ],
+      "client_fixture_execution": "not_executed"
     }
   }
 }
