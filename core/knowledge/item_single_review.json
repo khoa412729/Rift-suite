@@ -2519,9 +2519,13 @@
           "ap_heal_ratio": 0.1,
           "bonus_health_heal_ratio": 0.03,
           "extra_on_hit": 1,
-          "cooldown_seconds": 1.5
+          "cooldown_seconds": 1.5,
+          "ap": 60,
+          "health": 300,
+          "attack_speed_ratio": 0.2,
+          "structure_damage_reduced": true
         },
-        "limitation": "Caller establishes eligible attack; structure reduction and additional on-hit delay unresolved.",
+        "limitation": "After ability, empowered hit deals magic damage and heals; second on-hit shortly afterward. Structure damage reduced; exact delay and coefficient unspecified.",
         "current_admission": false
       },
       {
@@ -2898,9 +2902,11 @@
           "mana_per_trigger": 14,
           "mana_cap": 700,
           "window_seconds": 10,
-          "window_max_triggers": 2
+          "window_max_triggers": 2,
+          "automatic_upgrade_at_cap": true,
+          "mana_spend_trigger": true
         },
-        "limitation": "Harmony ratio published as percent of mana; no normalization to final heal multiplier assumed.",
+        "limitation": "Mana spend only for charge; automatically upgrades at cap.",
         "current_admission": false
       },
       {
@@ -2921,9 +2927,11 @@
           "heal_max_mana_ratio": 0.008,
           "combat_window_seconds": 3,
           "range_units": 800,
-          "period_seconds": 1
+          "period_seconds": 1,
+          "lowest_health_ally_target": true,
+          "owner_or_recent_recipient_in_combat": true
         },
-        "limitation": "Caller identifies eligible lowest-health ally; no self, snapshot or tick order inferred.",
+        "limitation": "Nearby lowest-health allied champion each second if owner or recently healed/shielded ally is in combat. Do not assume percentage vs absolute beyond source wording; tie handling unknown.",
         "current_admission": false
       },
       {
@@ -3576,9 +3584,10 @@
           "base_mana_regen_ratio": 0.5,
           "cc_ability_haste": 20,
           "mark_duration_seconds": 4,
-          "mark_damage_amp": 0.07
+          "mark_damage_amp": 0.07,
+          "cc_enemy_champion_only": true
         },
-        "limitation": "CC enemy champion marks; ability haste applies to CC abilities.",
+        "limitation": "Control modifies haste for CC abilities; Command marks enemy champion on CC for 4 seconds. Stacking, exact CC categories and mark refresh unspecified.",
         "current_admission": false
       },
       {
@@ -3597,9 +3606,12 @@
           "mana_removed": true,
           "heal_shield_removed": true,
           "chain_heal_ratio": 0.3,
-          "chain_shield_ratio": 0.35
+          "chain_shield_ratio": 0.35,
+          "self_secondary_excluded": true,
+          "secondary_lowest_health_ratio": true,
+          "fallback_original_target": true
         },
-        "limitation": "Extra heal/shield routes to eligible allied champion or original recipient fallback; self excluded, range unspecified.",
+        "limitation": "Heal or shield ally champion; secondary recipient selection includes range, proximity and lowest relative HP; when no alternate ally is in range, original recipient gets extra. No selection tie-break/order inferred.",
         "current_admission": false
       },
       {
@@ -5783,6 +5795,145 @@
         },
         "limitation": "Official stat deltas; not whole profile.",
         "current_admission": false
+      },
+      {
+        "entity_id": "item:chempunk-chainsword",
+        "source_patch": "4.4",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+        "section": "Standard item section / chempunk-chainsword",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2800,
+          "ad": 40,
+          "health": 200,
+          "ability_haste": 10,
+          "wounds_ratio": 0.5
+        },
+        "limitation": "Complete introduction stat list; physical damage to enemy champions, duration not restated.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:radiant-virtue",
+        "source_patch": "6.3c",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3c/",
+        "section": "Standard item section / radiant-virtue",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "ultimate_max_health_ratio": 0.1
+        },
+        "limitation": "Owner maximum HP increase reduced from 12.5% to 10%.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:radiant-virtue",
+        "source_patch": "7.0a",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0a/",
+        "section": "Standard item section / radiant-virtue",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "heal_max_health_ratio_per_second": 0.025
+        },
+        "limitation": "Heal coefficient reduced from 3% to 2.5%; owner vs recipient basis not restated.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:spear-of-shojin",
+        "source_patch": "7.0a",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0a/",
+        "section": "Standard item section / spear-of-shojin",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "ad": 40,
+          "basic_ability_haste": 20
+        },
+        "limitation": "Historical Dragonforce haste delta, not an ultimate-trigger mechanic.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:blade-of-the-ruined-king",
+        "source_patch": "7.2a",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2a/",
+        "section": "Standard item section / blade-of-the-ruined-king",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "current_health_ratio_melee": 0.085
+        },
+        "limitation": "Melee 10% to 8.5%; 7.3h prior 8% discrepancy remains.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:staff-of-flowing-water",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / staff-of-flowing-water",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2400,
+          "health": 0,
+          "heal_shield_ratio": 0.08,
+          "ability_haste": 10,
+          "rapids_ap": 40,
+          "rapids_haste": 15,
+          "duration_seconds": 6,
+          "self_trigger_excluded": true,
+          "owner_and_ally_receive": true
+        },
+        "limitation": "Ally champion heal or shield other than self grants both owner and recipient buff. No radius, refresh or stacking assumption.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:ardent-censer",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / ardent-censer",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2400,
+          "ap": 50,
+          "heal_shield_ratio": 0.08,
+          "movement_speed_ratio": 0.04,
+          "ability_haste_removed": true,
+          "health_removed": true,
+          "attack_speed_buff_ratio": 0.3,
+          "on_hit_magic_damage": 25,
+          "duration_seconds": 6,
+          "self_trigger_excluded": true,
+          "owner_and_ally_receive": true
+        },
+        "limitation": "Eligible ally champion heal/shield grants owner and recipient temporary buff.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:redemption",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / Salvation (source heading)",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2450,
+          "health": 0,
+          "ap": 40,
+          "heal_shield_ratio": 0.08,
+          "ability_haste": 10
+        },
+        "limitation": "Publisher heading Salvation; matches 7.2 Redemption price and stat transition. Existing strict identity and source-specific alias uncertainty retained; no unsupported effect change.",
+        "current_admission": false
       }
     ],
     "source_conflicts": [
@@ -5933,7 +6084,12 @@
           "value": 0.09,
           "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
         },
-        "disposition": "7.3h exact announced new melee ratio is 9%; prior value in 7.3h differs from 7.3 introduction. Intermediate change or editorial inconsistency not inferred. Retain both, current admission false."
+        "disposition": "7.3h exact announced new melee ratio is 9%; prior value in 7.3h differs from 7.3 introduction. Intermediate change or editorial inconsistency not inferred. Retain both, current admission false.",
+        "historical_lineage": {
+          "source_patch": "7.2a",
+          "value": 0.085,
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2a/"
+        }
       },
       {
         "entity_id": "item:hollow-radiance",
@@ -5967,7 +6123,21 @@
           "ratio": 0.025,
           "source_locator": "https://wrpocket.app/en/items"
         },
-        "disposition": "Different bases; transition unknown."
+        "disposition": "Published magnitude lineage reconciled; owner vs recipient max Health remains unresolved, as does ranged branch continuity.",
+        "resolution": {
+          "health_gain": {
+            "source_patch": "6.3c",
+            "value": 0.1,
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3c/"
+          },
+          "heal_coefficient": {
+            "source_patch": "7.0a",
+            "value": 0.025,
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0a/"
+          },
+          "remaining": "Heal basis and ranged modifier continuity still unresolved",
+          "current_admission": false
+        }
       },
       {
         "entity_id": "item:oblivion-orb",
@@ -5998,6 +6168,21 @@
           "note": "Sharp +8"
         },
         "disposition": "Same display, not independent additive stats."
+      },
+      {
+        "entity_id": "item:maw-of-malmortius",
+        "field": "effect.cooldown",
+        "publisher": {
+          "patch": "7.2",
+          "value": 75,
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        },
+        "community": {
+          "patch": "unknown",
+          "value": 70,
+          "source_locator": "https://wrpocket.app/en/items"
+        },
+        "disposition": "Different source-specific values, no change date or exact current admission."
       }
     ],
     "catalog_boundary": {
@@ -13644,6 +13829,7 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
+            "7.3",
             "7.3g"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
@@ -13852,6 +14038,7 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
+            "7.2a",
             "7.3",
             "7.3h"
           ],
@@ -14085,6 +14272,7 @@
             "4.4"
           ],
           "supplemental_publisher_patches": [
+            "4.4",
             "4.4b"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
@@ -14453,7 +14641,9 @@
           ],
           "stat_key_count": 1,
           "has_inherited_effect": false,
-          "source_snapshot_patches": [],
+          "source_snapshot_patches": [
+            "7.2"
+          ],
           "supplemental_publisher_patches": [
             "7.2",
             "7.3h"
@@ -14482,7 +14672,9 @@
           ],
           "stat_key_count": 3,
           "has_inherited_effect": true,
-          "source_snapshot_patches": [],
+          "source_snapshot_patches": [
+            "7.3"
+          ],
           "supplemental_publisher_patches": [
             "7.3",
             "7.3d"
@@ -14817,7 +15009,9 @@
           ],
           "stat_key_count": 2,
           "has_inherited_effect": true,
-          "source_snapshot_patches": [],
+          "source_snapshot_patches": [
+            "7.3"
+          ],
           "supplemental_publisher_patches": [
             "7.3"
           ],
@@ -14878,7 +15072,9 @@
           ],
           "stat_key_count": 2,
           "has_inherited_effect": true,
-          "source_snapshot_patches": [],
+          "source_snapshot_patches": [
+            "7.3"
+          ],
           "supplemental_publisher_patches": [
             "7.3"
           ],
@@ -15033,7 +15229,9 @@
           ],
           "stat_key_count": 2,
           "has_inherited_effect": true,
-          "source_snapshot_patches": [],
+          "source_snapshot_patches": [
+            "7.3"
+          ],
           "supplemental_publisher_patches": [
             "7.3"
           ],
@@ -15845,7 +16043,9 @@
           ],
           "stat_key_count": 1,
           "has_inherited_effect": false,
-          "source_snapshot_patches": [],
+          "source_snapshot_patches": [
+            "7.3"
+          ],
           "supplemental_publisher_patches": [
             "7.3"
           ],
@@ -15923,9 +16123,13 @@
           ],
           "stat_key_count": 4,
           "has_inherited_effect": true,
-          "source_snapshot_patches": [],
-          "supplemental_publisher_patches": [
+          "source_snapshot_patches": [
             "6.3"
+          ],
+          "supplemental_publisher_patches": [
+            "6.3",
+            "6.3c",
+            "7.0a"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
           "current_admission": false
@@ -15961,7 +16165,9 @@
           ],
           "stat_key_count": 3,
           "has_inherited_effect": true,
-          "source_snapshot_patches": [],
+          "source_snapshot_patches": [
+            "7.3"
+          ],
           "supplemental_publisher_patches": [
             "7.3"
           ],
@@ -16013,7 +16219,8 @@
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
             "7.0",
-            "7.2"
+            "7.2",
+            "7.3"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
           "current_admission": false
@@ -16306,7 +16513,8 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
-            "7.0"
+            "7.0",
+            "7.0a"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
           "current_admission": false
@@ -16388,7 +16596,8 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
-            "7.2"
+            "7.2",
+            "7.3"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
           "current_admission": false
@@ -16404,7 +16613,9 @@
           ],
           "stat_key_count": 4,
           "has_inherited_effect": true,
-          "source_snapshot_patches": [],
+          "source_snapshot_patches": [
+            "7.3"
+          ],
           "supplemental_publisher_patches": [
             "7.3",
             "7.3b"
@@ -16441,7 +16652,9 @@
           ],
           "stat_key_count": 3,
           "has_inherited_effect": true,
-          "source_snapshot_patches": [],
+          "source_snapshot_patches": [
+            "7.3"
+          ],
           "supplemental_publisher_patches": [
             "7.3",
             "7.3d"
@@ -16931,7 +17144,9 @@
           ],
           "stat_key_count": 2,
           "has_inherited_effect": true,
-          "source_snapshot_patches": [],
+          "source_snapshot_patches": [
+            "7.3"
+          ],
           "supplemental_publisher_patches": [
             "7.3",
             "7.3a",
@@ -17217,6 +17432,132 @@
           ],
           "scope": "explicit_base_stat_list_at_source_patch_not_current",
           "current_admission": false
+        },
+        {
+          "entity_id": "item:pickaxe",
+          "source_patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "fields": [
+            "stats.attack_damage"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:hearthbound-axe",
+          "source_patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "fields": [
+            "stats.attack_damage",
+            "stats.attack_speed_bonus"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:hexoptics-c44",
+          "source_patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "fields": [
+            "stats.attack_damage",
+            "stats.critical_chance"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:yun-tal-wildarrows",
+          "source_patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "fields": [
+            "stats.attack_damage",
+            "stats.attack_speed_bonus",
+            "stats.critical_chance"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:stormrazor",
+          "source_patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "fields": [
+            "stats.attack_damage",
+            "stats.attack_speed_bonus",
+            "stats.critical_chance"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:rapid-firecannon",
+          "source_patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "fields": [
+            "stats.attack_speed_bonus",
+            "stats.critical_chance",
+            "stats.movement_speed_bonus"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:fiendhunter-bolts",
+          "source_patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "fields": [
+            "stats.attack_speed_bonus",
+            "stats.critical_chance",
+            "stats.movement_speed_bonus"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:immortal-shieldbow",
+          "source_patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "fields": [
+            "stats.attack_damage",
+            "stats.critical_chance"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:statikk-shiv",
+          "source_patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "fields": [
+            "stats.ability_power",
+            "stats.attack_damage",
+            "stats.attack_speed_bonus",
+            "stats.movement_speed_bonus"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:fated-ashes",
+          "source_patch": "7.2",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "fields": [
+            "stats.ability_power"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:radiant-virtue",
+          "source_patch": "6.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3/",
+          "fields": [
+            "stats.ability_haste",
+            "stats.armor",
+            "stats.health"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
         }
       ],
       "community_rows": [
@@ -17381,11 +17722,54 @@
           },
           "limitation": "Different health basis from 6.3; no transition date inferred.",
           "current_admission": false
+        },
+        {
+          "entity_id": "item:duskblade-of-draktharr",
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items",
+          "source_patch": "unknown",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "slow_ratio": 0.99,
+            "cooldown_seconds": 10,
+            "takedown_refreshes": true,
+            "first_basic_attack_against_enemy_champion": true
+          },
+          "limitation": "Do not infer per-target vs global cooldown or exactly when takedown credit resets.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:maw-of-malmortius",
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items",
+          "source_patch": "unknown",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "cooldown_seconds": 70
+          },
+          "limitation": "Riot 7.2 announces 75s; change date not located. Preserve conflict.",
+          "current_admission": false
         }
       ],
-      "added_publisher_rows": 11,
+      "added_publisher_rows": 19,
       "closure": "partial_source_review_no_current_admission",
-      "current_admission": false
+      "current_admission": false,
+      "final_integration": {
+        "baseline": "f48a3871e368d03d38e1bf6535a2ac646c82ae6b",
+        "added_publisher_rows": 8,
+        "enriched_publisher_rows": 5,
+        "additional_community_rows": 2,
+        "additional_full_source_lists": 11,
+        "policy": "All 177 × nine dimensions source evidence navigation, not certification of full or current knowledge. Do not pursue duplicate standalone publisher rows solely to fill count."
+      }
     }
   }
 }

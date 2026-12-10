@@ -867,7 +867,7 @@
     "planning_only": false,
     "status": "final_static_review_closed_candidate_native_ci_pending_empirical_deferred",
     "evidence": "knowledge/rune_spell_resolution.json",
-    "next": "Use normalized 177-candidate historical field history to reconcile actual same-patch contradictions and source-limited effect fields; no client prerequisite.",
+    "next": "Source inventory and nine-dimension navigation integrated for all 177 candidates. Do not chase duplicate receipt counts; review concrete unresolved source gaps and contradictions only. Exact-current and empirical work deferred.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1457,7 +1457,7 @@
     "item_single_review": {
       "baseline": "85a4c6065c4bc3bae2708a345ed6e1538d828cd7",
       "receipt": "knowledge/item_single_review.json",
-      "status": "single_item_integrated_field_pass_ci_pending",
+      "status": "single_item_integrated_source_inventory_ci_pending",
       "catalog_candidates": 177,
       "strict_identities": 175,
       "quantitative_reference_identities": 136,
@@ -1552,7 +1552,7 @@
       ],
       "recipe_dispositions": 177,
       "residual_recipe_dispositions": 20,
-      "publisher_depth_rows": 204,
+      "publisher_depth_rows": 212,
       "empirical_confirmation_required_for_static_work": false,
       "parameter_followup_rows": 50,
       "parameter_followup_identities": 36,
@@ -1622,9 +1622,9 @@
         "catalog_candidates": 177,
         "strict_identities": 175,
         "source_claim_links": 945,
-        "historical_full_stat_lists": 18,
-        "added_publisher_rows": 11,
-        "community_rows": 9,
+        "historical_full_stat_lists": 29,
+        "added_publisher_rows": 19,
+        "community_rows": 11,
         "added_conflict_dispositions": 4,
         "all_source_fields_closed": false,
         "ci": "pending",
@@ -1633,7 +1633,42 @@
           48511360081,
           48511360009,
           48511360030
-        ]
+        ],
+        "final_integration": {
+          "baseline": "f48a3871e368d03d38e1bf6535a2ac646c82ae6b",
+          "dimension_dispositions": 1593,
+          "source_snapshot_value_checks": 29,
+          "added_publisher_rows": 8,
+          "enriched_publisher_rows": 5,
+          "prior_ci": [
+            {
+              "name": "Suite strategy QA",
+              "id": 48516559353,
+              "conclusion": null,
+              "status": "in_progress"
+            },
+            {
+              "name": "Suite Yi Lab QA",
+              "id": 48516559316,
+              "conclusion": "success",
+              "status": "completed"
+            },
+            {
+              "name": "Suite core QA",
+              "id": 48516559339,
+              "conclusion": "success",
+              "status": "completed"
+            },
+            {
+              "name": "Suite laboratory QA",
+              "id": 48516559354,
+              "conclusion": "success",
+              "status": "completed"
+            }
+          ],
+          "all_source_fields_closed": false,
+          "ci": "pending"
+        }
       }
     }
   }

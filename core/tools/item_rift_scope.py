@@ -1351,7 +1351,7 @@ def single_item_depth_catalog(review, candidate_ids):
     for row in data.get("publisher_fields", []):
         entity, patch = row["entity_id"], row["source_patch"]
         if (entity not in candidate_ids or (entity, patch) in fields
-                or patch not in ("2.4","3.1","4.4","4.4a","4.4b","5.0","5.0a","5.2","6.0","6.3","7.0","7.0d","7.1","7.1e","7.1g","7.2","7.2a","7.2b","7.2c","7.2e","7.3","7.3a","7.3b","7.3d","7.3f","7.3g","7.3h")
+                or patch not in ("2.4","3.1","4.4","4.4a","4.4b","5.0","5.0a","5.2","6.0","6.3","6.3c","7.0","7.0a","7.0d","7.1","7.1e","7.1g","7.2","7.2a","7.2b","7.2c","7.2e","7.3","7.3a","7.3b","7.3d","7.3f","7.3g","7.3h")
                 or row["source_locator"] != _single_item_publisher_url(patch)
                 or row["source_id"] != "riot_global"
                 or row["map"] != "summoners_rift" or row["mode"] != "standard_balance"
@@ -1476,7 +1476,13 @@ def single_item_field_review(projection):
         rows.append({"entity_id":row["entity_id"],"fields":fields,"complete":False,
                      "source_conflict":conflict})
     counts={field:dict(Counter(row["fields"][field] for row in rows)) for field in rows[0]["fields"]} if rows else {}
+    source_counts={}
+    for row in projection["rows"]:
+        for dim, entry in row.get("source_field_evidence",{}).items():
+            counts_for_dim=source_counts.setdefault(dim,Counter())
+            counts_for_dim[entry["state"]]+=1
     return {"rows":rows,"counts":counts,"complete_current_items":0,"catalog_candidates":len(rows),
+            "source_evidence_counts":{k:dict(v) for k,v in source_counts.items()},
             "runtime_activation_allowed":False}
 
 
@@ -1647,6 +1653,95 @@ def single_item_stat_disagreements(history):
     return out
 
 
+def validate_item_stat_snapshots(row):
+    """A full-list reference must actually resolve all listed values at that source patch."""
+    history=row["normalized_publisher_stat_history"]
+    for snapshot in row["historical_stat_snapshots"]:
+        known={x["field"] for x in history if x["source_patch"]==snapshot["source_patch"]
+               and x["source_id"]=="riot_global" and x["source_locator"]==snapshot["source_locator"]
+               and x["state"]=="reported_value"}
+        if not set(snapshot["fields"]) <= known:
+            raise ValueError("unresolved historical stat snapshot: "+row["entity_id"])
+
+
+def single_item_source_field_evidence(row, records_by_id):
+    """Collect specific source pointers for the nine review dimensions.
+
+    A pointer establishes a reviewable reference only. A missing or partial source
+    never proves passive absence, exact continuity, or complete mechanics.
+    """
+    fields={name:[] for name in ("identity_and_availability","price","complete_stat_set",
+                "recipe_or_upgrade","all_effect_components","activation_and_targets",
+                "timing_and_limits","exceptions_and_variants","patch_continuity")}
+    def put(key, source):
+        fields[key].append(source)
+    def classify_field(field, ref):
+        if field=="price": put("price",ref)
+        elif field=="recipe": put("recipe_or_upgrade",ref)
+        elif field.startswith("stats."): put("complete_stat_set",ref)
+        elif field.startswith("effect."):
+            if field=="effect.purchase_exclusivity":
+                put("exceptions_and_variants",ref)
+                put("recipe_or_upgrade",ref)
+                return
+            put("all_effect_components",ref)
+            if field=="effect.rule":
+                put("activation_and_targets",ref)
+            if any(k in field for k in ("duration","cooldown","delay","window","period","cap","stack","threshold","interval","charge")):
+                put("timing_and_limits",ref)
+            if any(k in field for k in ("target","melee","ranged","monster","minion","structure","immunity","exclusivity")):
+                put("exceptions_and_variants",ref)
+    for cid in (row.get("integrated_field_review") or {}).get("claim_ids",[]):
+        claim=records_by_id[cid]
+        field=claim["field"]
+        if field=="effect.rule" and isinstance(claim["value"],dict) and str(claim["value"].get("trigger","")).lower()=="purchase equipment":
+            put("exceptions_and_variants",{"claim_id":cid,"field":field})
+            put("recipe_or_upgrade",{"claim_id":cid,"field":field})
+        else:
+            classify_field(field,{"claim_id":cid,"field":field})
+    for ref in row["publisher_depth"]:
+        for k in ref["parameters"]:
+            pointer={"source_patch":ref["source_patch"],"source_locator":ref["source_locator"],"parameter":k}
+            if k in SINGLE_ITEM_STAT_PARAMETERS or k in SINGLE_ITEM_STAT_REMOVALS:
+                put("complete_stat_set",pointer)
+            elif k=="price":
+                put("price",pointer)
+            elif k=="no_recipe":
+                put("recipe_or_upgrade",pointer)
+            else:
+                classify_field("effect."+k,pointer)
+                if "trigger" in k or "recipient" in k:
+                    put("activation_and_targets",pointer)
+    for kind in ("community_reference","residual_community_reference","integrated_community_reference"):
+        ref=row.get(kind) or {}
+        for k in ref.get("parameters",{}):
+            pointer={"source_patch":ref["source_patch"],"source_locator":ref["source_locator"],"parameter":k}
+            if k in SINGLE_ITEM_STAT_PARAMETERS:
+                put("complete_stat_set",pointer)
+            else:
+                classify_field("effect."+k,pointer)
+    for kind in ("historical_recipe","community_recipe","residual_recipe_reference"):
+        ref=row.get(kind)
+        if ref:
+            put("recipe_or_upgrade",{"reference":kind,"source_patch":ref["source_patch"],"source_locator":ref["source_locator"]})
+            if "price" in ref or "total_gold" in ref:
+                put("price",{"reference":kind,"source_patch":ref["source_patch"],"source_locator":ref["source_locator"]})
+    for ref in row["historical_stat_snapshots"]:
+        put("complete_stat_set",{"reference":"historical_full_list","source_patch":ref["source_patch"],"source_locator":ref["source_locator"]})
+    for ref in row["depth_conflicts"]:
+        put("patch_continuity",{"reference":"source_conflict","field":ref["field"]})
+    for ref in row["same_patch_stat_disagreements"]:
+        put("patch_continuity",{"reference":"same_patch_conflict","field":ref["field"],"source_patch":ref["source_patch"]})
+    put("identity_and_availability",{"reference":"catalog_candidate","strict_identity":row["strict_identity"]})
+    result={}
+    for name, refs in fields.items():
+        unique={json.dumps(x,sort_keys=True):x for x in refs}
+        result[name]={"references":[unique[k] for k in sorted(unique)],
+                      "state":"source_reference_partial" if unique else "no_explicit_reference_in_reviewed_corpus",
+                      "current_admission":False}
+    return result
+
+
 def single_item_profiles(records, demand, review):
     """Join existing evidence pointers for each single-item candidate, without admission."""
     if (review["target_patch"], review["map"], review["mode"], review["region"]) != (
@@ -1754,6 +1849,8 @@ def single_item_profiles(records, demand, review):
         }
         row["normalized_publisher_stat_history"] = single_item_stat_history(row, records_by_id)
         row["same_patch_stat_disagreements"] = single_item_stat_disagreements(row["normalized_publisher_stat_history"])
+        validate_item_stat_snapshots(row)
+        row["source_field_evidence"] = single_item_source_field_evidence(row, records_by_id)
         row["deduplicated_source_index"] = single_item_source_index(row, records_by_id)
         rows.append(row)
     if len(rows) != len(candidates) or {r["entity_id"] for r in rows} != set(candidates):
@@ -1862,7 +1959,13 @@ def single_item_inherited_profiles(projection, source_root):
         for field in ("gold", "stats", "recipe", "effect", "category"):
             hit = inherited_query(k, p, manifest, entity, field, _index=index)
             pointers[field] = {key: value for key, value in hit.items() if key != "numeric_value"}
-        rows.append({**row, "inherited_r2_pointers":pointers,
+        evidence={key:{**value,"references":list(value["references"])} for key,value in row["source_field_evidence"].items()}
+        for field, dimension in (("gold","price"),("stats","complete_stat_set"),("recipe","recipe_or_upgrade"),("effect","all_effect_components"),("category","identity_and_availability")):
+            if pointers[field]["state"]=="inherited_reference":
+                evidence[dimension]["references"].append({"reference":"inherited_r2","pointer":pointers[field]})
+                if evidence[dimension]["state"]=="no_explicit_reference_in_reviewed_corpus":
+                    evidence[dimension]["state"]="inherited_reference_only"
+        rows.append({**row, "inherited_r2_pointers":pointers, "source_field_evidence":evidence,
                      "normalized_inherited_stat_pointers": normalized_inherited_item_stat_pointers(k, p, manifest, entity, index)})
     result = {**projection, "rows":rows, "inherited_baseline":"7.3g", "inherited_values_exported":False}
     result["field_review"] = single_item_field_review(result)

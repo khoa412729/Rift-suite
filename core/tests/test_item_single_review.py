@@ -344,3 +344,25 @@ class SingleItemReview(unittest.TestCase):
         self.assertEqual(single_item_stat_disagreements([r("7.2",35,"old"),r("7.3",50,"new")]),[])
         self.assertEqual(single_item_stat_disagreements([r("7.3",50,"a"),r("7.3",50,"b")]),[])
         self.assertEqual(single_item_stat_disagreements([r("7.3",50,"a"),r("7.3",55,"b")])[0]["candidate_values"],[50,55])
+
+    def test_source_snapshot_must_have_values_and_nine_dimension_evidence(self):
+        from pathlib import Path
+        from tools.item_rift_scope import single_item_inherited_profiles
+        joined=single_item_inherited_profiles(self.result,Path(__file__).resolve().parents[2]/"laboratory")
+        for row in joined["rows"]:
+            self.assertEqual(len(row["source_field_evidence"]),9)
+            self.assertTrue(all(not v["current_admission"] for v in row["source_field_evidence"].values()))
+            for snapshot in row["historical_stat_snapshots"]:
+                known={x["field"] for x in row["normalized_publisher_stat_history"] if
+                       x["source_patch"]==snapshot["source_patch"] and x["source_locator"]==snapshot["source_locator"]
+                       and x["state"]=="reported_value"}
+                self.assertTrue(set(snapshot["fields"])<=known)
+        self.assertEqual(sum(len(r["source_field_evidence"]) for r in joined["rows"]),1593)
+        self.assertEqual(len(self.by["item:chempunk-chainsword"]["historical_stat_snapshots"][0]["fields"]),3)
+        bad=deepcopy(self.review)
+        bad["depth_review"]["integrated_field_pass"]["source_stat_snapshots"][0]["fields"].append("stats.armor")
+        with self.assertRaises(ValueError):
+            single_item_profiles(self.records,self.demand,bad)
+        rv=self.by["item:radiant-virtue"]["depth_conflicts"]
+        basis=next(x for x in rv if x["field"]=="effect.heal_basis")
+        self.assertEqual(basis["resolution"]["heal_coefficient"]["value"],.025)
