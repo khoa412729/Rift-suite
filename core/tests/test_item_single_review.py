@@ -371,7 +371,7 @@ class SingleItemReview(unittest.TestCase):
         by = {r["entity_id"]: r for r in self.result["rows"]}
         refs = [(r, c["community_crosscheck"]) for r in by.values()
                 for c in r["depth_conflicts"] if c.get("community_crosscheck")]
-        self.assertEqual(len(refs), 6)
+        self.assertEqual(len(refs), 9)
         for row, ref in refs:
             self.assertFalse(ref["current_admission"])
             self.assertTrue(any(x["source_locator"] == ref["source_locator"]
@@ -395,7 +395,7 @@ class SingleItemReview(unittest.TestCase):
         receipt = load("knowledge/item_single_static_closure.json")
         result = apply_single_item_static_closure(self.result, self.review, receipt)
         self.assertEqual(len(result["rows"]), 177)
-        self.assertTrue(result["bounded_static_review_closed"])
+        self.assertFalse(result["bounded_static_review_closed"])
         self.assertFalse(result["all_source_fields_closed"])
         self.assertEqual(sum(len(r["static_conflict_dispositions"]) for r in result["rows"]), 14)
         self.assertTrue(all(r["current_complete_formula"] is None and r["current_shop_legal"] is None for r in result["rows"]))
@@ -413,3 +413,32 @@ class SingleItemReview(unittest.TestCase):
             else: bad["additional_references"][0]["combine_gold"] += 1
             with self.assertRaises(ValueError):
                 apply_single_item_static_closure(self.result, self.review, bad)
+
+    def test_reopened_item_depth_source_specific_profiles(self):
+        from tools.item_rift_scope import apply_single_item_static_closure, single_item_field_review
+        receipt = load("knowledge/item_single_static_closure.json")
+        joined = apply_single_item_static_closure(self.result, self.review, receipt)
+        by = {r["entity_id"]: r for r in joined["rows"]}
+        for entity in ("warmog-s-armor", "sundered-sky", "spear-of-shojin"):
+            row = by["item:" + entity]
+            ref = row["final_community_reference"]
+            self.assertEqual(ref["source_patch"], "7.3g")
+            self.assertFalse(ref["current_admission"])
+            self.assertTrue(ref["remaining_source_questions"])
+            self.assertEqual(ref["price"], sum(x["gold"] for x in ref["components"]) + ref["combine_gold"])
+            self.assertTrue(any(x["source_locator"] == ref["source_locator"] and "final_community_reference" in x["references"]
+                                for x in row["deduplicated_source_index"]))
+            self.assertTrue(any(x.get("reference") == "final_community_reference"
+                                for x in row["source_field_evidence"]["timing_and_limits"]["references"]))
+        self.assertEqual(by["item:warmog-s-armor"]["final_community_reference"]["stats"]["health_regen_ratio"], 1)
+        self.assertEqual(next(v["parameters"]["no_damage_seconds"] for v in by["item:warmog-s-armor"]["publisher_depth"]
+                              if v["source_patch"] == "6.2h"), 5)
+        self.assertEqual(by["item:sundered-sky"]["final_community_reference"]["effect"]["heal_base_ad_ratio"], 1.25)
+        self.assertEqual(by["item:spear-of-shojin"]["final_community_reference"]["effect"]["per_cast_lockout_seconds"], 1)
+        self.assertFalse(joined["bounded_static_review_closed"])
+        self.assertFalse(joined["all_source_fields_closed"])
+        self.assertEqual(len(single_item_field_review(joined)["rows"]), 177)
+        bad = deepcopy(receipt)
+        bad.pop("reopened")
+        with self.assertRaises(ValueError):
+            apply_single_item_static_closure(self.result, self.review, bad)

@@ -5934,6 +5934,78 @@
         },
         "limitation": "Publisher heading Salvation; matches 7.2 Redemption price and stat transition. Existing strict identity and source-specific alias uncertainty retained; no unsupported effect change.",
         "current_admission": false
+      },
+      {
+        "entity_id": "item:warmog-s-armor",
+        "source_patch": "6.2h",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2h/",
+        "section": "GAMEPLAY CHANGES / ITEMS / warmog-s-armor",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "no_damage_seconds": 5
+        },
+        "limitation": "Warmog’s Heart trigger delay changed from six to five seconds. Does not specify damage absorbed by shields.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:force-of-nature",
+        "source_patch": "6.2h",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2h/",
+        "section": "GAMEPLAY CHANGES / ITEMS / force-of-nature",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "mr": 60
+        },
+        "limitation": "Historical base MR increased from 55 to 60; later redesign kept separate.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:dead-man-s-plate",
+        "source_patch": "6.2h",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2h/",
+        "section": "GAMEPLAY CHANGES / ITEMS / dead-man-s-plate",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "health": 350,
+          "armor": 70,
+          "crushing_blow_slow_ratio": 0.75
+        },
+        "limitation": "Historical base-stat and slow changes; later passive and stat changes kept separate.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:mortal-reminder",
+        "source_patch": "6.2h",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2h/",
+        "section": "GAMEPLAY CHANGES / ITEMS / mortal-reminder",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3300
+        },
+        "limitation": "Historical price increase, not the later 7.3 price.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:navori-quickblades",
+        "source_patch": "6.2h",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2h/",
+        "section": "GAMEPLAY CHANGES / ITEMS / navori-quickblades",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "impermanence_max_ability_damage_amp_ratio": 0.09
+        },
+        "limitation": "Maximum ability amplification based on crit rate decreased from 12% to 9%; no linear interpolation inferred.",
+        "current_admission": false
       }
     ],
     "source_conflicts": [
@@ -14531,6 +14603,7 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
+            "6.2h",
             "7.3"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
@@ -14863,6 +14936,7 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
+            "6.2h",
             "7.3"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
@@ -15934,6 +16008,7 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
+            "6.2h",
             "7.3"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
@@ -15996,6 +16071,7 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
+            "6.2h",
             "7.3"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
@@ -17113,6 +17189,7 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
+            "6.2h",
             "7.0",
             "7.3b"
           ],

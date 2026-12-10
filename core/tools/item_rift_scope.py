@@ -1351,7 +1351,7 @@ def single_item_depth_catalog(review, candidate_ids):
     for row in data.get("publisher_fields", []):
         entity, patch = row["entity_id"], row["source_patch"]
         if (entity not in candidate_ids or (entity, patch) in fields
-                or patch not in ("2.4","3.1","4.4","4.4a","4.4b","5.0","5.0a","5.2","6.0","6.3","6.3c","7.0","7.0a","7.0d","7.1","7.1e","7.1g","7.2","7.2a","7.2b","7.2c","7.2e","7.3","7.3a","7.3b","7.3d","7.3f","7.3g","7.3h")
+                or patch not in ("2.4","3.1","4.4","4.4a","4.4b","5.0","5.0a","5.2","6.0","6.2h","6.3","6.3c","7.0","7.0a","7.0d","7.1","7.1e","7.1g","7.2","7.2a","7.2b","7.2c","7.2e","7.3","7.3a","7.3b","7.3d","7.3f","7.3g","7.3h")
                 or row["source_locator"] != _single_item_publisher_url(patch)
                 or row["source_id"] != "riot_global"
                 or row["map"] != "summoners_rift" or row["mode"] != "standard_balance"
@@ -1449,24 +1449,26 @@ def single_item_field_review(projection):
         def has(field):
             return inherited.get(field,{}).get("state")=="inherited_reference"
         acquisition=row.get("residual_recipe_reference") or {}
-        price=bool("price" in acquisition or row["price_claims"] or has("gold") or any("price" in v["parameters"] for v in row["publisher_depth"]))
+        final=row.get("final_community_reference") or {}
+        price=bool("price" in final or "price" in acquisition or row["price_claims"] or has("gold") or any("price" in v["parameters"] for v in row["publisher_depth"]))
         stat_keys={"ad","ap","hp","health","armor","mr","ability_haste","attack_speed_ratio","crit_ratio","mana","movement_speed","movement_speed_ratio","adaptive_ad","adaptive_ap","omnivamp_ratio","lifesteal_ratio","physical_vamp_ratio","flat_armor_penetration","flat_magic_pen","armor_penetration_ratio","magic_pen_ratio","heal_shield_ratio","tenacity_ratio","mana_regen_ratio","base_mana_regen_ratio","health_regen_ratio"}
-        stats=bool(acquisition.get("stats") or row["stat_claims"] or has("stats") or row["historical_static_modifiers"] or any(stat_keys.intersection(v["parameters"]) for v in row["publisher_depth"]))
-        recipe=bool(acquisition or row["historical_recipe"] or row.get("community_recipe") or has("recipe") or any(v["parameters"].get("no_recipe") is True for v in row["publisher_depth"]))
-        effect=bool(row["effect_claims"] or row["rule_claim_ids"] or row["community_reference"] or row.get("residual_community_reference") or row.get("integrated_community_reference") or has("effect") or any(set(v["parameters"])-stat_keys-{"price","no_recipe"}-{k for k in v["parameters"] if k.endswith("_removed")} for v in row["publisher_depth"]))
+        stats=bool(final.get("stats") or acquisition.get("stats") or row["stat_claims"] or has("stats") or row["historical_static_modifiers"] or any(stat_keys.intersection(v["parameters"]) for v in row["publisher_depth"]))
+        recipe=bool(final.get("components") or acquisition or row["historical_recipe"] or row.get("community_recipe") or has("recipe") or any(v["parameters"].get("no_recipe") is True for v in row["publisher_depth"]))
+        effect=bool(final.get("effect") or row["effect_claims"] or row["rule_claim_ids"] or row["community_reference"] or row.get("residual_community_reference") or row.get("integrated_community_reference") or has("effect") or any(set(v["parameters"])-stat_keys-{"price","no_recipe"}-{k for k in v["parameters"] if k.endswith("_removed")} for v in row["publisher_depth"]))
         conflict=bool(row["depth_conflicts"] or row.get("same_patch_stat_disagreements") or any(v["status"]=="conflict" for v in row["effect_claims"]+row["price_claims"]+row["stat_claims"]))
         residual=row.get("residual_depth_review") or {}
         parameters={k for v in row["publisher_depth"] for k in v["parameters"]}
         parameters.update((row.get("community_reference") or {}).get("parameters", {}))
         parameters.update((row.get("residual_community_reference") or {}).get("parameters", {}))
         parameters.update((row.get("integrated_community_reference") or {}).get("parameters", {}))
+        parameters.update(final.get("effect", {}))
         effect_fields={v["field"] for v in row["effect_claims"]}
-        timing=any(any(t in k for t in ("cooldown","duration","window","interval","period","stack","threshold","cap","delay","charge")) for k in parameters|effect_fields)
+        timing=any(any(t in k for t in ("cooldown","duration","window","interval","period","stack","threshold","cap","delay","charge","seconds","lockout")) for k in parameters|effect_fields)
         exceptions=any(any(t in k for t in ("melee","ranged","monster","minion","structure","excluded","immunity","exclusivity")) for k in parameters|effect_fields)
-        rule=bool(row["rule_claim_ids"] or (residual.get("field_claim_ids") or {}).get("effect.rule"))
+        rule=bool(row["rule_claim_ids"] or (residual.get("field_claim_ids") or {}).get("effect.rule") or any(x in k for k in final.get("effect", {}) for x in ("trigger", "attack_on", "threshold")))
         fields={"identity_and_availability":"candidate_not_current_shop_verified",
                 "price":"reference_only" if price else "missing_reference",
-                "complete_stat_set":"historical_full_list_reference" if row.get("historical_stat_snapshots") else ("partial_or_inherited_reference" if stats else "missing_reference"),
+                "complete_stat_set":"historical_full_list_reference" if row.get("historical_stat_snapshots") else ("community_display_list_reference" if final.get("stats") else ("partial_or_inherited_reference" if stats else "missing_reference")),
                 "recipe_or_upgrade":acquisition.get("kind","reference_only") if recipe else "missing_or_not_applicable_unresolved",
                 "all_effect_components":"partial_or_inherited_reference" if effect else "missing_or_not_applicable_unresolved",
                 "activation_and_targets":"partial_rule_reference" if rule else "review_required",
@@ -2035,10 +2037,15 @@ def apply_single_item_static_closure(projection, review, closure):
     if (closure["target_patch"], closure["map"], closure["mode"]) != (
             "7.3h", "summoners_rift", "standard_balance"):
         raise ValueError("invalid closure scope")
-    if (closure["static_review_closed"] is not True or closure["empirical_deferred"] is not True
+    if (type(closure["static_review_closed"]) is not bool or closure["empirical_deferred"] is not True
             or any(closure[k] is not False for k in ("all_source_fields_closed",
                     "current_admission", "runtime_activation_allowed", "release_admitted"))):
         raise ValueError("invalid closure admission")
+    reopened = closure.get("reopened")
+    if not closure["static_review_closed"] and (not reopened
+            or reopened["prior_bounded_review_closed"] is not True
+            or reopened["current_admission"] is not False):
+        raise ValueError("reopened documentary work requires prior receipt")
     groups = {}
     for row in review["depth_review"]["integrated_field_pass"]["rows"]:
         groups.setdefault(row["effect_reference_disposition"], []).append(row["entity_id"])
@@ -2077,10 +2084,44 @@ def apply_single_item_static_closure(projection, review, closure):
     rows = []
     for row in projection["rows"]:
         entity = row["entity_id"]
-        rows.append({**row, "static_conflict_dispositions": [v for (e,_),v in conflict_index.items() if e == entity],
+        ref = refs.get(entity)
+        evidence = {key: {**value, "references": list(value["references"])}
+                    for key, value in row["source_field_evidence"].items()}
+        index = [{**v, "references": list(v["references"])} for v in row["deduplicated_source_index"]]
+        if ref:
+            def put(dim, field):
+                pointer = {"reference": "final_community_reference", "source_id": ref["source_id"],
+                           "source_locator": ref["source_locator"], "source_patch": ref["source_patch"], "field": field}
+                if pointer not in evidence[dim]["references"]:
+                    evidence[dim]["references"].append(pointer)
+                if evidence[dim]["state"] == "no_explicit_reference_in_reviewed_corpus":
+                    evidence[dim]["state"] = "source_reference_partial"
+            put("identity_and_availability", "item_card_identity")
+            put("price", "price")
+            put("recipe_or_upgrade", "recipe")
+            for key in ref["stats"]:
+                put("complete_stat_set", key)
+            for key in ref["effect"]:
+                put("all_effect_components", key)
+                if any(x in key for x in ("trigger", "attack_on", "threshold", "damage_scope")):
+                    put("activation_and_targets", key)
+                if any(x in key for x in ("seconds", "stack_cap", "threshold")):
+                    put("timing_and_limits", key)
+                if any(x in key for x in ("target", "champion", "monster", "scope", "lockout")):
+                    put("exceptions_and_variants", key)
+            put("patch_continuity", "site_patch_label_only")
+            group = next((v for v in index if (v["source_id"], v["source_locator"], v["source_patch"]) ==
+                          (ref["source_id"], ref["source_locator"], ref["source_patch"])), None)
+            if group is None:
+                group = {k: ref[k] for k in ("source_id", "source_locator", "source_patch")}
+                group["references"] = []
+                index.append(group)
+            group["references"] = sorted(set(group["references"] + ["final_community_reference"]))
+        rows.append({**row, "source_field_evidence": evidence, "deduplicated_source_index": index,
+                     "static_conflict_dispositions": [v for (e,_),v in conflict_index.items() if e == entity],
                      "final_community_reference": refs.get(entity),
                      "static_review_disposition": row["integrated_field_review"]["effect_reference_disposition"]})
-    return {**projection, "rows": rows, "bounded_static_review_closed": True,
+    return {**projection, "rows": rows, "bounded_static_review_closed": closure["static_review_closed"],
             "all_source_fields_closed": False, "static_review_limitations": closure["remaining_policy"]}
 
 

@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3 rune × spell final static closure",
+    "active_batch": "C3/C4 single-item source depth",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "single_item_bounded_static_review_closed_candidate_native_ci_pending",
-    "evidence": "knowledge/rune_spell_resolution.json",
-    "next": "After exact candidate CI, advance item × item standard Rift research. Retain precise unresolved single-item fields and reopen only for material new evidence or consumer dependency. Exact-current and empirical work deferred.",
+    "status": "single_item_documentary_depth_reopened_candidate_ci_pending",
+    "evidence": "knowledge/item_single_review.json + knowledge/item_single_static_closure.json",
+    "next": "Continue individual source-backed gaps, especially complete stat lists, omitted trigger/timing/recipient/exception fields and source contradictions; classify exact source limitations before closing. No cross-item work yet.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1457,7 +1457,7 @@
     "item_single_review": {
       "baseline": "85a4c6065c4bc3bae2708a345ed6e1538d828cd7",
       "receipt": "knowledge/item_single_review.json",
-      "status": "bounded_static_review_closed_candidate_native_ci_pending",
+      "status": "single_item_documentary_depth_reopened_candidate_ci_pending",
       "catalog_candidates": 177,
       "strict_identities": 175,
       "quantitative_reference_identities": 136,
@@ -1552,7 +1552,7 @@
       ],
       "recipe_dispositions": 177,
       "residual_recipe_dispositions": 20,
-      "publisher_depth_rows": 212,
+      "publisher_depth_rows": 217,
       "empirical_confirmation_required_for_static_work": false,
       "parameter_followup_rows": 50,
       "parameter_followup_identities": 36,
@@ -1732,6 +1732,35 @@
         "conflict_dispositions": 14,
         "added_scoped_references": 6,
         "static_review_closed": true,
+        "all_source_fields_closed": false,
+        "current_admission": false,
+        "empirical_deferred": true,
+        "ci": "success",
+        "verified_commit": "4d675483fda3d6e99e0bd0c3bc56672c554b10c5",
+        "verified_ci": [
+          {
+            "id": 48522353283,
+            "conclusion": "success"
+          },
+          {
+            "id": 48522353261,
+            "conclusion": "success"
+          },
+          {
+            "id": 48522353267,
+            "conclusion": "success"
+          },
+          {
+            "id": 48522353281,
+            "conclusion": "success"
+          }
+        ]
+      },
+      "reopened_depth": {
+        "baseline": "4d675483fda3d6e99e0bd0c3bc56672c554b10c5",
+        "publisher_rows": 5,
+        "community_profiles": 3,
+        "static_review_closed": false,
         "all_source_fields_closed": false,
         "current_admission": false,
         "empirical_deferred": true,

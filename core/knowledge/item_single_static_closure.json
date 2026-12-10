@@ -5,7 +5,7 @@
   "target_patch": "7.3h",
   "map": "summoners_rift",
   "mode": "standard_balance",
-  "scope": "Bounded internal documentary closure by owner direction; not exhaustive external source review.",
+  "scope": "Prior bounded review retained; owner reopened active single-item documentary depth. No exhaustive closure claim.",
   "source_terms": "https://wrstats.app/en/legal/terms",
   "rights": "2026-12-03 terms reviewed: limited individual reference research only, no bulk collection or redistribution clearance. Site page labels differ across cached reads; retain observed per-page scope.",
   "candidate_groups": {
@@ -370,6 +370,137 @@
       },
       "limitation": "HP explicitly displayed; undated omission elsewhere does not establish removal.",
       "current_admission": false
+    },
+    {
+      "entity_id": "item:warmog-s-armor",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/warmogs-armor",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 700,
+        "ability_haste": 20,
+        "health_regen_ratio": 1
+      },
+      "price": 2850,
+      "components": [
+        {
+          "entity_id": "item:giant-s-belt",
+          "gold": 1000
+        },
+        {
+          "entity_id": "item:kindlegem",
+          "gold": 1000
+        }
+      ],
+      "combine_gold": 850,
+      "effect": {
+        "bonus_health_threshold": 1250,
+        "no_damage_seconds": 5,
+        "regen_max_health_per_second": 0.035,
+        "received_heal_shield_amp": 0.3
+      },
+      "limitation": "Warmog activation requires bonus health threshold and no damage during the interval. Blessed applies to healing and shields received by owner. Own Warmog regen interaction and shield-absorbed damage remain unknown.",
+      "remaining_source_questions": [
+        "damage_predicate_for_shield_absorption",
+        "temporary_bonus_health_eligibility",
+        "self_regeneration_amplification",
+        "tick_order_and_partial_ticks"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:sundered-sky",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/sundered-sky",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 350,
+        "ad": 40,
+        "ability_haste": 15
+      },
+      "price": 2900,
+      "components": [
+        {
+          "entity_id": "item:caulfield-s-warhammer",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:jaurim-s-fist",
+          "gold": 1200
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {
+        "crit_multiplier": 1.6,
+        "heal_base_ad_ratio": 1.25,
+        "heal_missing_health_ratio": 0.06,
+        "cooldown_per_target_seconds": 6,
+        "first_attack_on_enemy_champion": true
+      },
+      "limitation": "Single-source full displayed profile, heal recipient owner. Distinguish per-target cooldown from global cooldown. Historical 5.2 recipe differs; do not combine across patches.",
+      "remaining_source_questions": [
+        "blocked_or_dodged_attack_consumption",
+        "critical_modifier_compatibility",
+        "heal_sampling_order"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:spear-of-shojin",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/spear-of-shojin",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 450,
+        "ad": 40
+      },
+      "price": 3100,
+      "components": [
+        {
+          "entity_id": "item:jaurim-s-fist",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:jaurim-s-fist",
+          "gold": 1200
+        }
+      ],
+      "combine_gold": 700,
+      "effect": {
+        "basic_ability_haste": 20,
+        "damage_amp_per_stack": 0.03,
+        "stack_cap": 4,
+        "duration_seconds": 6,
+        "per_cast_lockout_seconds": 1,
+        "ability_damage_enemy_or_monster_trigger": true,
+        "champion_ability_and_passive_damage_scope": true
+      },
+      "limitation": "Per-cast lockout is distinct from shared cooldown; no global lockout inferred. Basic ability haste is effect, not general base haste.",
+      "remaining_source_questions": [
+        "stack_expiry_and_refresh_policy",
+        "first_hit_amplification_order",
+        "multi_target_same_cast_event_identity",
+        "damage_categories_within_passive_scope"
+      ],
+      "current_admission": false
     }
   ],
   "conflict_dispositions": [
@@ -470,11 +601,20 @@
       "note": "Item text 70s; 7.2 history 75s. No later transition inferred."
     }
   ],
-  "static_review_closed": true,
+  "static_review_closed": false,
   "all_source_fields_closed": false,
   "current_admission": false,
   "empirical_deferred": true,
   "runtime_activation_allowed": false,
   "release_admitted": false,
-  "remaining_policy": "Preserve unresolved source fields, unknown eligibility, conflicts, exact-current completeness and external empirical questions. Reopen on material new evidence or decision dependency. No blanket repeat review."
+  "remaining_policy": "Continue unresolved single-item source fields, eligibility, timings and exceptions; classify specific source limitations, preserve conflicts. Do not require empirical work, current admission, or cross-item completion to finish the documentary queue.",
+  "reopened": {
+    "baseline": "4d675483fda3d6e99e0bd0c3bc56672c554b10c5",
+    "owner_direction_date": "2026-12-10",
+    "reason": "Earlier bounded closure did not exhaust actionable document fields.",
+    "prior_bounded_review_closed": true,
+    "added_publisher_rows": 5,
+    "added_community_profiles": 3,
+    "current_admission": false
+  }
 }
