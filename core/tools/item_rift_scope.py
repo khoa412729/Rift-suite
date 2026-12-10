@@ -1691,7 +1691,7 @@ def single_item_source_field_evidence(row, records_by_id):
                 put("activation_and_targets",ref)
             if any(k in field for k in ("duration","cooldown","delay","window","period","cap","stack","threshold","interval","charge")):
                 put("timing_and_limits",ref)
-            if any(k in field for k in ("target","melee","ranged","monster","minion","structure","immunity","exclusivity")):
+            if any(k in field for k in ("target","melee","ranged","monster","minion","structure","immunity","exclusivity","natural_crit_true_damage_branch","crit_cooldown_reduction_replaces_normal")):
                 put("exceptions_and_variants",ref)
     for cid in (row.get("integrated_field_review") or {}).get("claim_ids",[]):
         claim=records_by_id[cid]

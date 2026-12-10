@@ -178,6 +178,22 @@ def single_item_gap_counter(projection, closure, intake):
             for q in direct[e].get("unknowns", []):
                 owner_unknowns += 1
                 issue(row, "owner_unknown", q, route(q, policy["owner_unknown_routes"]))
+    # Bounded, source-specific unresolved questions from publisher review.
+    row_index = {r["entity_id"]: r for r in rows}
+    for q in policy.get("publisher_questions", []):
+        row = row_index.get(q["entity_id"])
+        if (row is None or not q["field"].startswith("publisher_detail_")
+                or not q["reason"].strip() or q["status"] != ACTIVE
+                or q["current_admission"] is not False
+                or not any(p["source_patch"] == q["source_patch"]
+                           and p["source_locator"] == q["source_locator"]
+                           for p in row["publisher_depth"])):
+            raise ValueError("invalid publisher question")
+        key = issue(row, "question", q["field"], ACTIVE)
+        issues[key]["reason"] = q["reason"]
+        issues[key]["source_patch"] = q["source_patch"]
+        issues[key]["source_locator"] = q["source_locator"]
+        explicit_questions += 1
     if used_aliases != set(aliases):
         raise ValueError("stale question conflict alias")
     _decisions(policy["issue_decisions"], issues, issue_evidence)

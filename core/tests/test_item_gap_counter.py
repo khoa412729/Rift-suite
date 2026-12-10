@@ -94,3 +94,18 @@ class ItemGapCounter(unittest.TestCase):
         self.assertTrue(all(r["current_complete_formula"] is None for r in by.values()))
         self.assertTrue(any(i["id"] == "item:zhonya-s-hourglass|conflict|effect.cooldown"
                             and i["status"] == "document_review_required" for i in self.result["named_issues"]))
+
+    def test_publisher_component_questions_remain_open(self):
+        cells = {c["id"]: c for c in self.result["cells"]}
+        self.assertEqual(cells["item:fiendhunter-bolts|activation_and_targets"]["status"], "reference_addressed")
+        self.assertEqual(cells["item:manamune|timing_and_limits"]["status"], "reference_addressed")
+        self.assertEqual(cells["item:muramana|timing_and_limits"]["status"], "document_review_required")
+        q = next(x for x in self.result["named_issues"] if x["id"] == "item:dusk-and-dawn|question|publisher_detail_dusk_and_dawn")
+        self.assertEqual(q["status"], "document_review_required")
+        self.assertEqual(q["source_patch"], "7.3")
+        row = next(r for r in self.projection["rows"] if r["entity_id"] == "item:luden-s-echo")
+        self.assertEqual(next(p["parameters"]["damage_base"] for p in row["publisher_depth"] if p["source_patch"] == "7.3f"), 80)
+        bad = deepcopy(self.closure)
+        bad["gap_counter_policy"]["publisher_questions"][0]["source_locator"] = "invalid"
+        with self.assertRaises(ValueError):
+            single_item_gap_counter(self.projection, bad, self.intake)

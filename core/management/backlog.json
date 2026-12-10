@@ -1813,7 +1813,7 @@
       },
       "gap_counter": {
         "baseline": "0936f410c1213422fdf327dd3d8833a486b57ba4",
-        "status": "source_depth_wave2_candidate_native_ci_pending",
+        "status": "source_depth_wave3_candidate_native_ci_pending",
         "command": "python -m tools.item_rift_scope --item-gap-counter --patch 7.3h --summary-only",
         "details": "omit --summary-only",
         "policy": "knowledge/item_single_static_closure.json#gap_counter_policy",
@@ -1874,6 +1874,24 @@
           "new_publisher_rows": 5,
           "new_conflicts": 6,
           "additional_dimension_decisions": 47,
+          "ci": "core_success",
+          "verified_commit": "63813bbead3c8b73f03473a83e855ca5510d6d7f",
+          "core_ci": 48588844114,
+          "active_document_cells": 676,
+          "named_document_issues": 47,
+          "applicability_pending": 45,
+          "reference_addressed": 672,
+          "source_limited": 36
+        },
+        "wave3": {
+          "baseline": "63813bbead3c8b73f03473a83e855ca5510d6d7f",
+          "baseline_active_cells": 676,
+          "baseline_active_named_issues": 47,
+          "reviewed_publisher_component_items": 12,
+          "new_publisher_rows": 3,
+          "reconciled_publisher_price_delta": 1,
+          "additional_dimension_decisions": 41,
+          "new_named_questions": 12,
           "ci": "pending"
         }
       }

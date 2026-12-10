@@ -2353,7 +2353,9 @@
           "shield_multiple_enemy_amp": 0.8,
           "shield_ranged_multiplier": 0.5,
           "shield_duration_seconds": 3,
-          "shield_cooldown_seconds": 8
+          "shield_cooldown_seconds": 8,
+          "enemy_champion_movement_impairment_trigger": true,
+          "multiple_enemy_champion_min_count": 2
         },
         "limitation": "Movement impairment of an enemy champion; multiple nearby enemy champions threshold is more than one. R2 omission, candidate-only, no shop purchase assertion.",
         "current_admission": false
@@ -2466,7 +2468,11 @@
           "price": 2800,
           "ap": 80,
           "mana": 500,
-          "ability_haste": 20
+          "ability_haste": 20,
+          "damaging_ability_trigger": true,
+          "enemy_champion_ap_stack_target": true,
+          "epic_monster_ap_stack_target": true,
+          "large_monster_ap_stack_target": true
         },
         "limitation": "Full published base-stat list at introduction. Damaging abilities apply per-second magic burn for 3s; separate monster damage branch; AP bonus from enemy champions, epic monsters and large monsters only. No tick/refresh scheduling inferred.",
         "current_admission": false
@@ -2500,7 +2506,13 @@
           "size_ratio": 0.2,
           "bonus_armor_ratio": 0.3,
           "bonus_mr_ratio": 0.3,
-          "temporary_tenacity_ratio": 0.2
+          "temporary_tenacity_ratio": 0.2,
+          "enemy_champion_combat_trigger": true,
+          "price": 3200,
+          "health": 300,
+          "armor": 50,
+          "mr": 50,
+          "max_stack_buff_ends_leaving_combat": true
         },
         "limitation": "Enemy-champion combat, max-stack branch, no stat order inferred.",
         "current_admission": false
@@ -2523,7 +2535,9 @@
           "ap": 60,
           "health": 300,
           "attack_speed_ratio": 0.2,
-          "structure_damage_reduced": true
+          "structure_damage_reduced": true,
+          "ability_then_next_attack_trigger": true,
+          "extra_on_hit_delayed": true
         },
         "limitation": "After ability, empowered hit deals magic damage and heals; second on-hit shortly afterward. Structure damage reduced; exact delay and coefficient unspecified.",
         "current_admission": false
@@ -2808,7 +2822,9 @@
           "mana_per_trigger": 14,
           "mana_cap": 700,
           "window_seconds": 10,
-          "window_max_triggers": 3
+          "window_max_triggers": 3,
+          "basic_attack_mana_charge_trigger": true,
+          "mana_expenditure_mana_charge_trigger": true
         },
         "limitation": "Eligible attacks or mana expenditure supplied; no scheduler.",
         "current_admission": false
@@ -2829,7 +2845,9 @@
           "mana_refund_ratio": 0.15,
           "attack_max_mana_ratio": 0.015,
           "ability_melee_max_mana_ratio": 0.035,
-          "ability_ranged_max_mana_ratio": 0.03
+          "ability_ranged_max_mana_ratio": 0.03,
+          "basic_attack_shock_trigger": true,
+          "ability_shock_trigger": true
         },
         "limitation": "Isolated bonus physical damage; no duplicate event dispatch inferred.",
         "current_admission": false
@@ -3151,7 +3169,10 @@
           "flurry_duration_seconds": 6,
           "flurry_cooldown_seconds": 20,
           "cooldown_reduction_attack_seconds": 1,
-          "cooldown_reduction_crit_seconds": 2
+          "cooldown_reduction_crit_seconds": 2,
+          "basic_attack_permanent_crit_trigger": true,
+          "enemy_champion_attack_flurry_trigger": true,
+          "crit_cooldown_reduction_replaces_normal": true
         },
         "limitation": "Permanent crit from basic attacks; champion attack triggers Flurry; critical-hit reduction replaces ordinary reduction.",
         "current_admission": false
@@ -3260,7 +3281,9 @@
           "opening_crit_damage_multiplier": 0.8,
           "opening_bonus_true_ratio": 0.15,
           "opening_window_seconds": 8,
-          "cooldown_seconds": 45
+          "cooldown_seconds": 45,
+          "ultimate_cast_opening_trigger": true,
+          "natural_crit_true_damage_branch": true
         },
         "limitation": "After ultimate, next three attacks in window; distinguish natural crit branch. No champion base attack speed figures admitted from anomalous publisher paragraph.",
         "current_admission": false
@@ -3494,7 +3517,10 @@
           "on_hit_magic_damage": 30,
           "attack_speed_per_stack": 0.08,
           "stack_cap": 4,
-          "extra_on_hit_period": 3
+          "extra_on_hit_period": 3,
+          "basic_attack_stack_trigger": true,
+          "max_stack_extra_on_hit_trigger": true,
+          "crit_restriction_removed": true
         },
         "limitation": "Maximum stacks, every third basic attack; no recursive dispatch.",
         "current_admission": false
@@ -3770,7 +3796,8 @@
           "ability_haste": 15,
           "on_hit_base": 15,
           "on_hit_bonus_ap_ratio": 0.2,
-          "magic_fang_removed": true
+          "magic_fang_removed": true,
+          "basic_attack_on_hit_trigger": true
         },
         "limitation": "Publisher says bonus AP; preserve basis, do not substitute total AP.",
         "current_admission": false
@@ -3816,7 +3843,9 @@
           "delay_seconds": 2,
           "damage_base": 125,
           "ap_damage_ratio": 0.1,
-          "death_branch_gold": 25
+          "death_branch_gold": 25,
+          "champion_damage_threshold_trigger": true,
+          "target_death_before_squall_branch": true
         },
         "limitation": "Enemy champion damage threshold; death branch AoE; no inferred damage sampling.",
         "current_admission": false
@@ -4224,7 +4253,9 @@
           "max_secondary_targets": 5,
           "missing_target_base": 20,
           "missing_target_ap_ratio": 0.012,
-          "cooldown_seconds": 9
+          "cooldown_seconds": 9,
+          "damaging_ability_trigger": true,
+          "empowered_basic_attack_trigger": true
         },
         "limitation": "Damaging ability or empowered basic attack; main target gains one additional term per missing secondary target. No selection radius or ordering assumption.",
         "current_admission": false
@@ -5323,7 +5354,8 @@
         "parameters": {
           "mana_refund_ratio": 0.2,
           "veteran_health_per_stack": 20,
-          "veteran_mana_per_stack": 40
+          "veteran_mana_per_stack": 40,
+          "price": 2600
         },
         "limitation": "Published deltas; existing ledger is linked rather than used as proof of whole current profile.",
         "current_admission": false
@@ -6246,6 +6278,52 @@
           "health": 300
         },
         "limitation": "Price and health delta; active not restated.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:luden-s-echo",
+        "source_patch": "7.3f",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "section": "Standard item section / luden-s-echo",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "damage_base": 80,
+          "damage_ap_ratio": 0.09,
+          "missing_target_base": 22.5,
+          "missing_target_ap_ratio": 0.014
+        },
+        "limitation": "Publisher balance delta only; no exact-current carry-forward.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:lich-bane",
+        "source_patch": "7.3f",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "section": "Standard item section / lich-bane",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "movement_speed_ratio": 0.06,
+          "spellblade_ap_ratio": 0.5
+        },
+        "limitation": "Publisher balance delta only; no exact-current carry-forward.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:morellonomicon",
+        "source_patch": "7.3f",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "section": "Standard item section / morellonomicon",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2550
+        },
+        "limitation": "Publisher balance delta only; no exact-current carry-forward.",
         "current_admission": false
       }
     ],
@@ -16067,7 +16145,8 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
-            "7.2"
+            "7.2",
+            "7.3f"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
           "current_admission": false
@@ -16179,7 +16258,8 @@
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
             "7.2",
-            "7.3"
+            "7.3",
+            "7.3f"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
           "current_admission": false
@@ -16373,7 +16453,8 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
-            "7.2"
+            "7.2",
+            "7.3f"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
           "current_admission": false
