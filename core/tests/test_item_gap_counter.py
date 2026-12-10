@@ -27,7 +27,7 @@ class ItemGapCounter(unittest.TestCase):
         self.assertEqual(sum(s["named_issue_counts"].values()), s["named_issues"])
         self.assertEqual(len({i["id"] for i in r["named_issues"]}), s["named_issues"])
         self.assertEqual(s["deduplicated_question_conflict_aliases"], 3)
-        self.assertFalse(s["documentary_queue_closed"])
+        self.assertEqual(s["documentary_queue_closed"], not (s["active_document_cells"] or s["active_named_document_issues"] or s["applicability_pending_cells"] or s["owner_unmapped_item_images"]))
         self.assertFalse(s["current_admission"])
         self.assertFalse(s["runtime_activation_allowed"])
         print("ITEM_GAP_COUNTER " + json.dumps(s, sort_keys=True), flush=True)
@@ -109,7 +109,7 @@ class ItemGapCounter(unittest.TestCase):
         self.assertEqual(cells["item:manamune|timing_and_limits"]["status"], "reference_addressed")
         self.assertEqual(cells["item:muramana|timing_and_limits"]["status"], "reference_addressed")
         q = next(x for x in self.result["named_issues"] if x["id"] == "item:dusk-and-dawn|question|publisher_detail_dusk_and_dawn")
-        self.assertEqual(q["status"], "document_review_required")
+        self.assertEqual(q["status"], "source_limited")
         self.assertEqual(q["source_patch"], "7.3")
         row = next(r for r in self.projection["rows"] if r["entity_id"] == "item:luden-s-echo")
         self.assertEqual(next(p["parameters"]["damage_base"] for p in row["publisher_depth"] if p["source_patch"] == "7.3f"), 80)
@@ -155,7 +155,7 @@ class ItemGapCounter(unittest.TestCase):
         self.assertEqual(by["item:rod-of-ages"]["final_community_reference"]["effect"]["stack_interval_seconds"], 35)
         self.assertEqual(by["item:archangel-s-staff"]["final_community_reference"]["source_patch"], "7.3h")
         self.assertEqual(cells["item:lich-bane|timing_and_limits"]["status"], "reference_addressed")
-        self.assertTrue(any(i["field"] == "maw_cooldown_70_vs_publisher_75_lineage" and i["status"] == "document_review_required" for i in self.result["named_issues"]))
+        self.assertTrue(any(i["field"] == "maw_cooldown_70_vs_publisher_75_lineage" and i["status"] == "source_limited" for i in self.result["named_issues"]))
 
     def test_wave7_card_omission_not_passive_absence(self):
         cells = {c["id"]: c for c in self.result["cells"]}
@@ -211,7 +211,7 @@ class ItemGapCounter(unittest.TestCase):
     def test_wave10_named_card_question_scope(self):
         issues = {i["id"]: i for i in self.result["named_issues"]}
         arch = issues["item:archangel-s-staff|question|publisher_detail_archangel_s_staff"]
-        self.assertEqual(arch["status"], "reference_addressed")
+        self.assertEqual(arch["status"], "source_limited")
         self.assertFalse(arch["reviewed_named_card"]["current_admission"])
         mur = issues["item:muramana|question|publisher_detail_muramana"]
         self.assertEqual(mur["status"], "source_limited")
@@ -242,5 +242,50 @@ class ItemGapCounter(unittest.TestCase):
                 d["status"] = "reference_addressed"
             else:
                 d["evidence"][0] = "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+            with self.assertRaises(ValueError):
+                single_item_gap_counter(self.projection, bad, self.intake)
+
+    def test_wave11_named_existing_review_and_scope(self):
+        r = self.result
+        s = r["summary"]
+        self.assertEqual(s["active_named_document_issues"], 0)
+        self.assertEqual(s["active_document_cells"], 0)
+        self.assertEqual(s["named_issue_counts"]["source_limited"], 147)
+        self.assertEqual(s["named_issue_counts"]["reference_addressed"], 7)
+        self.assertTrue(s["documentary_queue_closed"])
+        self.assertFalse(s["current_admission"])
+        self.assertFalse(s["runtime_activation_allowed"])
+        by = {i["id"]: i for i in r["named_issues"]}
+        decisions = [d for d in self.closure["gap_counter_policy"]["issue_decisions"]
+                     if "named_existing_review" in d]
+        self.assertEqual(len(decisions), 121)
+        self.assertTrue(all(by[d["id"]]["status"] == "source_limited"
+                            for d in decisions))
+        self.assertTrue(all(not by[d["id"]]["reviewed_existing_reference"]["current_admission"]
+                            for d in decisions))
+        sheen = by["item:sheen|question|structure_damage_multiplier"]["reviewed_existing_reference"]
+        self.assertTrue(sheen["facts"]["structure_damage_reduced"])
+        self.assertEqual(sheen["supplemental_reference"]["structure_damage_multiplier"], .5)
+        self.assertEqual(sheen["supplemental_reference"]["source_patch"], "unknown")
+        bork = by["item:blade-of-the-ruined-king|owner_unknown|three-hit tracking window and reset"]
+        self.assertEqual(bork["reviewed_existing_reference"]["facts"]["effect.trigger_hits"], 3)
+        cl = deepcopy(self.closure)
+        cl["gap_counter_policy"]["issue_decisions"] = [
+            d for d in cl["gap_counter_policy"]["issue_decisions"]
+            if "named_existing_review" not in d]
+        before = single_item_gap_counter(self.projection, cl, self.intake)
+        self.assertEqual(before["summary"]["active_named_document_issues"], 121)
+        self.assertEqual(before["summary"]["dimension_counts"], s["dimension_counts"])
+        for mutation in ("wrong_field", "wrong_item", "wrong_scope", "current", "hidden_limit"):
+            bad = deepcopy(self.closure)
+            d = next(d for d in bad["gap_counter_policy"]["issue_decisions"]
+                     if d["id"] == "item:sheen|question|structure_damage_multiplier")
+            review = d["named_existing_review"]
+            if mutation == "wrong_field": review["fields"] = ["invented"]
+            elif mutation == "wrong_item":
+                review["supplemental_reference"]["source_locator"] = "https://wiki.leagueoflegends.com/en-us/WR%3ATrinity_Force"
+            elif mutation == "wrong_scope": review["mode"] = "aram"
+            elif mutation == "current": review["current_admission"] = True
+            else: review["remaining"] = ""
             with self.assertRaises(ValueError):
                 single_item_gap_counter(self.projection, bad, self.intake)
