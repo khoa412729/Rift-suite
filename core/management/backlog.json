@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3 remaining non-empirical cross-domain knowledge",
+    "active_batch": "C3 rune × rune static resolution",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "spell_pair_static_ci_pass_external_empirical_deferred",
+    "status": "rune_pair_static_candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Review existing C3 coverage for rune × rune, rune × spell, item × rune and item × spell; advance only missing source-backed or conditional static work, then C4. No champion-specific cross-interactions until champion phase. Do not repeat spell × spell static review or wait for client.",
+    "next": "Verify candidate CI; deepen pair-specific source dispositions for material rune × rune dependencies, then rune × spell, item × rune and item × spell. External empirical work remains deferred.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1188,6 +1188,21 @@
           "conclusion": "success"
         }
       ]
+    },
+    "rune_pair_resolution": {
+      "baseline": "9c057d777ca3949417c6d365676961640a6633eb",
+      "stats": {
+        "catalog": 52,
+        "pairs": 1378,
+        "same_owner_declared_possible": 1203,
+        "same_owner_declared_excluded": 175,
+        "mechanism_or_reference_candidates": 649,
+        "exact_current_admitted": 0
+      },
+      "receipt": "knowledge/consumer_demand.json#rune_pair_resolution",
+      "status": "candidate_native_ci_pending",
+      "rollback": "revert candidate only",
+      "current_admission": false
     }
   }
 }
