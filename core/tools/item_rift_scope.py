@@ -1351,7 +1351,7 @@ def single_item_depth_catalog(review, candidate_ids):
     for row in data.get("publisher_fields", []):
         entity, patch = row["entity_id"], row["source_patch"]
         if (entity not in candidate_ids or (entity, patch) in fields
-                or patch not in ("4.4","4.4a","7.0","7.2","7.2a","7.3","7.3f","7.3g","7.3h")
+                or patch not in ("4.4","4.4a","7.0","7.2","7.2a","7.3","7.3a","7.3b","7.3d","7.3f","7.3g","7.3h")
                 or row["source_locator"] != _single_item_publisher_url(patch)
                 or row["source_id"] != "riot_global"
                 or row["map"] != "summoners_rift" or row["mode"] != "standard_balance"

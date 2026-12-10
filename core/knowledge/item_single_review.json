@@ -3085,6 +3085,943 @@
         },
         "limitation": "Standard item section; no carry-forward of other effect terms.",
         "current_admission": false
+      },
+      {
+        "entity_id": "item:hexoptics-c44",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / hexoptics-c44",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2900,
+          "ad": 55,
+          "crit_ratio": 0.25,
+          "attack_amp_min": 0,
+          "attack_amp_max": 0.1,
+          "amp_max_distance_units": 550,
+          "takedown_credit_seconds": 3,
+          "bonus_attack_range_units": 100,
+          "range_duration_seconds": 8
+        },
+        "limitation": "Distance-based attack amplification curve unspecified; death within damage-credit window grants range.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:yun-tal-wildarrows",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / yun-tal-wildarrows",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3100,
+          "ad": 50,
+          "crit_ratio": 0,
+          "attack_speed_ratio": 0.25,
+          "crit_gain_melee": 0.004,
+          "crit_gain_ranged": 0.002,
+          "crit_cap": 0.25,
+          "flurry_attack_speed": 0.25,
+          "flurry_duration_seconds": 6,
+          "flurry_cooldown_seconds": 20,
+          "cooldown_reduction_attack_seconds": 1,
+          "cooldown_reduction_crit_seconds": 2
+        },
+        "limitation": "Permanent crit from basic attacks; champion attack triggers Flurry; critical-hit reduction replaces ordinary reduction.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:yun-tal-wildarrows",
+        "source_patch": "7.3a",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+        "section": "Standard item section / yun-tal-wildarrows",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "attack_speed_ratio": 0.35,
+          "flurry_attack_speed": 0.35,
+          "flurry_cooldown_seconds": 25
+        },
+        "limitation": "Balance delta only.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:yun-tal-wildarrows",
+        "source_patch": "7.3b",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+        "section": "Standard item section / yun-tal-wildarrows",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3000
+        },
+        "limitation": "Price delta only.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:stormrazor",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / stormrazor",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3000,
+          "ad": 50,
+          "crit_ratio": 0.25,
+          "attack_speed_ratio": 0.2,
+          "energized_magic_damage": 120,
+          "energized_movement_ratio": 0.45,
+          "movement_seconds": 1.5
+        },
+        "limitation": "Moving and attacking charge Energized; proc threshold/cadence not specified here.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:stormrazor",
+        "source_patch": "7.3d",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+        "section": "Standard item section / stormrazor",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "energized_magic_damage": 100,
+          "energized_movement_ratio": 0.35
+        },
+        "limitation": "Bolt change only.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:rapid-firecannon",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / rapid-firecannon",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2650,
+          "crit_ratio": 0.25,
+          "attack_speed_ratio": 0.4,
+          "movement_speed_ratio": 0.04,
+          "energized_magic_damage": 80,
+          "attack_range_ratio": 0.35,
+          "attack_range_cap_units": 150
+        },
+        "limitation": "Energized attack; cap applies to added range.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:fiendhunter-bolts",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / fiendhunter-bolts",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2650,
+          "crit_ratio": 0.25,
+          "attack_speed_ratio": 0.45,
+          "movement_speed_ratio": 0.04,
+          "ultimate_ability_haste": 20,
+          "opening_attack_count": 3,
+          "opening_attack_speed_ratio": 0.5,
+          "opening_crit_damage_multiplier": 0.8,
+          "opening_bonus_true_ratio": 0.15,
+          "opening_window_seconds": 8,
+          "cooldown_seconds": 45
+        },
+        "limitation": "After ultimate, next three attacks in window; distinguish natural crit branch. No champion base attack speed figures admitted from anomalous publisher paragraph.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:fiendhunter-bolts",
+        "source_patch": "7.3d",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+        "section": "Standard item section / fiendhunter-bolts",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "opening_crit_damage_multiplier": 0.85,
+          "opening_bonus_true_ratio": 0.175
+        },
+        "limitation": "Opening Barrage delta only.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:immortal-shieldbow",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / immortal-shieldbow",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3000,
+          "ad": 55,
+          "crit_ratio": 0.25,
+          "lifeline_health_threshold": 0.35,
+          "shield_duration_seconds": 3,
+          "shield_melee_min": 350,
+          "shield_melee_max": 650,
+          "shield_ranged_min": 300,
+          "shield_ranged_max": 550,
+          "cooldown_seconds": 70
+        },
+        "limitation": "Damage crossing threshold; level-dependent range, no level interpolation.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:statikk-shiv",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / statikk-shiv",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3000,
+          "ad": 40,
+          "ap": 40,
+          "attack_speed_ratio": 0.3,
+          "movement_speed_ratio": 0.04,
+          "champion_magic_damage": 60,
+          "minion_monster_magic_damage": 90,
+          "bounce_count_level1": 3,
+          "bounce_count_level5": 4,
+          "bounce_count_level9": 5,
+          "bounce_count_level13": 6,
+          "extra_energized_per_basic_attack": 5
+        },
+        "limitation": "Energized chain includes secondary on-hit; no recursion or bounce target selection assumed.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:statikk-shiv",
+        "source_patch": "7.3b",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+        "section": "Standard item section / statikk-shiv",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2900,
+          "extra_energized_per_basic_attack": 7
+        },
+        "limitation": "Balance delta only.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:bloodthirster",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / bloodthirster",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3200,
+          "ad": 75,
+          "lifesteal_ratio": 0.15,
+          "crit_removed": true,
+          "health_removed": true,
+          "physical_vamp_removed": true,
+          "shield_cap_low": 165,
+          "shield_cap_high": 345
+        },
+        "limitation": "Lifesteal overheal converts to shield; level-dependent cap, no decay rule.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:essence-reaver",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / essence-reaver",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "ad": 50,
+          "spellblade_base_ad_ratio": 1.35,
+          "crit_scaled_flat_min": 0,
+          "crit_scaled_flat_max": 80,
+          "mana_from_damage_ratio": 0.5,
+          "window_seconds": 10,
+          "cooldown_seconds": 1.5
+        },
+        "limitation": "Ability then basic attack; crit-scaling curve and damage sampling not inferred.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:essence-reaver",
+        "source_patch": "7.3d",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+        "section": "Standard item section / essence-reaver",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "ad": 55
+        },
+        "limitation": "Stat delta only.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:the-collector",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / the-collector",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "ad": 50,
+          "execute_initial_health_ratio": 0.05,
+          "execute_increment_ratio": 0.001,
+          "execute_bonus_gold": 25
+        },
+        "limitation": "Damage leaves enemy champion below threshold; threshold cap/order unspecified.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:kraken-slayer",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / kraken-slayer",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2900,
+          "ad": 45,
+          "attack_speed_ratio": 0.35,
+          "movement_speed_ratio": 0.04,
+          "attack_count": 3,
+          "melee_damage_min": 150,
+          "melee_damage_max": 210,
+          "ranged_damage_min": 120,
+          "ranged_damage_max": 168,
+          "missing_health_amp_coefficient": 0.75,
+          "amp_cap": 0.75
+        },
+        "limitation": "Third attack; caller supplies level-dependent base and eligible missing-health fraction; bonus physical.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:blade-of-the-ruined-king",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / blade-of-the-ruined-king",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3100,
+          "attack_speed_ratio": 0.3,
+          "lifesteal_ratio": 0.12,
+          "omnivamp_removed": true,
+          "current_health_ratio_melee": 0.085,
+          "current_health_ratio_ranged": 0.07,
+          "minimum_damage": 15,
+          "monster_cap": 100,
+          "drain_hit_count": 3,
+          "drain_slow_ratio": 0.3,
+          "drain_duration_seconds": 1.5,
+          "drain_cooldown_seconds": 30
+        },
+        "limitation": "On-hit physical; separate same-champion hit counter for Drain.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:blade-of-the-ruined-king",
+        "source_patch": "7.3h",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+        "section": "Standard item section / blade-of-the-ruined-king",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "current_health_ratio_melee": 0.09
+        },
+        "limitation": "Direct melee coefficient delta; earlier 7.3 lineage discontinuity retained.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:guinsoo-s-rageblade",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / guinsoo-s-rageblade",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3000,
+          "ad": 35,
+          "ap": 30,
+          "movement_speed_removed": true,
+          "on_hit_magic_damage": 30,
+          "attack_speed_per_stack": 0.08,
+          "stack_cap": 4,
+          "extra_on_hit_period": 3
+        },
+        "limitation": "Maximum stacks, every third basic attack; no recursive dispatch.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:guinsoo-s-rageblade",
+        "source_patch": "7.3g",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+        "section": "Standard item section / guinsoo-s-rageblade",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "attack_speed_ratio": 0.25
+        },
+        "limitation": "Base stat delta only.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:wit-s-end",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / wit-s-end",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "attack_speed_ratio": 0.5,
+          "tenacity_ratio": 0.2,
+          "on_hit_magic_damage": 40
+        },
+        "limitation": "Basic attack on-hit; base MR not restated.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:terminus",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / terminus",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3000,
+          "ad": 35,
+          "attack_speed_ratio": 0.35,
+          "on_hit_magic_damage": 30,
+          "resistance_per_stack_min": 5,
+          "resistance_per_stack_max": 8,
+          "pen_per_stack_ratio": 0.1,
+          "stack_cap": 3
+        },
+        "limitation": "Light/dark alternating effects; no exact duration or reset implied.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:runaan-s-hurricane",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / runaan-s-hurricane",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2650,
+          "attack_speed_ratio": 0.4,
+          "movement_speed_ratio": 0.04,
+          "secondary_bolts": 2,
+          "bolt_damage_ratio": 0.55,
+          "wind_blade_removed": true
+        },
+        "limitation": "Secondary bolts can crit and apply on-hit; damage basis not expanded.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:imperial-mandate",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / imperial-mandate",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2600,
+          "health": 0,
+          "ap": 60,
+          "base_mana_regen_ratio": 0.5,
+          "cc_ability_haste": 20,
+          "mark_duration_seconds": 4,
+          "mark_damage_amp": 0.07
+        },
+        "limitation": "CC enemy champion marks; ability haste applies to CC abilities.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:harmonic-echo",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / harmonic-echo",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2500,
+          "health": 200,
+          "ap": 40,
+          "ability_haste": 20,
+          "mana_removed": true,
+          "heal_shield_removed": true,
+          "chain_heal_ratio": 0.3,
+          "chain_shield_ratio": 0.35
+        },
+        "limitation": "Extra heal/shield routes to eligible allied champion or original recipient fallback; self excluded, range unspecified.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:harmonic-echo",
+        "source_patch": "7.3g",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+        "section": "Standard item section / harmonic-echo",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "ap": 25
+        },
+        "limitation": "Standard item AP delta.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:zeke-s-convergence",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / zeke-s-convergence",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2400,
+          "health": 300,
+          "armor": 25,
+          "mr": 25,
+          "ability_haste": 10,
+          "mana_removed": true,
+          "ultimate_ability_haste": 10,
+          "storm_total_damage": 150,
+          "slow_ratio": 0.3,
+          "storm_duration_seconds": 5,
+          "max_activation_delay_seconds": 5
+        },
+        "limitation": "Ultimate cast; delayed until enemy champion proximity or maximum delay; tick cadence unspecified.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:yordle-trap",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / yordle-trap",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2400,
+          "health": 200,
+          "armor": 20,
+          "mr": 20,
+          "duration_melee_seconds": 8,
+          "duration_ranged_seconds": 4,
+          "owner_flat_movement": 20,
+          "attack_speed_melee_ratio": 0.3,
+          "attack_speed_ranged_ratio": 0.2,
+          "kill_gold": 20
+        },
+        "limitation": "Slow or immobilize enemy champion; owner and nearby allies empowered, eligible kill earns owner gold.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:mantle-of-the-twelfth-hour",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / mantle-of-the-twelfth-hour",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2550,
+          "health": 600,
+          "armor_removed": true,
+          "mr_removed": true,
+          "ability_haste": 20,
+          "health_threshold": 0.3,
+          "bonus_health_min": 200,
+          "bonus_health_max": 300,
+          "heal_min": 200,
+          "heal_max": 400,
+          "heal_bonus_armor_ratio": 1.2,
+          "heal_bonus_mr_ratio": 1.2,
+          "heal_bonus_health_ratio": 0.15,
+          "duration_seconds": 5,
+          "size_ratio": 0.1,
+          "movement_speed_ratio": 0.1,
+          "tenacity_ratio": 0.2
+        },
+        "limitation": "Threshold crossing; health gain and heal terms separate; level curve and health snapshot unspecified.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:abyssal-mask",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / abyssal-mask",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2400,
+          "health": 350,
+          "mr": 45,
+          "magic_damage_taken_amp": 0.12,
+          "aura_range_meters": 6.5
+        },
+        "limitation": "Enemy champions in aura; no conversion to game units assumed.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:youmuu-s-ghostblade",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / youmuu-s-ghostblade",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "movement_speed_ratio": 0.04,
+          "out_of_combat_delay_seconds": 3,
+          "flat_movement_melee": 30,
+          "flat_movement_ranged": 20,
+          "spectral_haste_removed": true
+        },
+        "limitation": "After leaving enemy-champion combat.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:youmuu-s-ghostblade",
+        "source_patch": "7.3b",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+        "section": "Standard item section / youmuu-s-ghostblade",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2900
+        },
+        "limitation": "Price delta only.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:nashor-s-tooth",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / nashor-s-tooth",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2900,
+          "attack_speed_ratio": 0.5,
+          "ap": 80,
+          "ability_haste": 15,
+          "on_hit_base": 15,
+          "on_hit_bonus_ap_ratio": 0.2,
+          "magic_fang_removed": true
+        },
+        "limitation": "Publisher says bonus AP; preserve basis, do not substitute total AP.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:sunfire-aegis",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / sunfire-aegis",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "immolate_base": 20,
+          "immolate_bonus_health_ratio": 0.015,
+          "period_seconds": 1,
+          "minion_multiplier_low": 1.75,
+          "minion_multiplier_high": 2.5,
+          "monster_multiplier": 1.3,
+          "flametouch_removed": true
+        },
+        "limitation": "In combat; nearby targets; minion scaling interpolation not specified.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:stormsurge",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / stormsurge",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2900,
+          "ap": 90,
+          "flat_magic_pen": 15,
+          "movement_speed_ratio": 0.06,
+          "trigger_max_health_ratio": 0.25,
+          "trigger_window_seconds": 2.5,
+          "movement_buff_ratio": 0.25,
+          "movement_buff_seconds": 2.5,
+          "cooldown_seconds": 25,
+          "delay_seconds": 2,
+          "damage_base": 125,
+          "ap_damage_ratio": 0.1,
+          "death_branch_gold": 25
+        },
+        "limitation": "Enemy champion damage threshold; death branch AoE; no inferred damage sampling.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:void-amethyst",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / void-amethyst",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 1000,
+          "ap": 20,
+          "magic_pen_ratio": 0.1
+        },
+        "limitation": "Static stat set announced.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:void-staff",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / void-staff",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3000,
+          "ap": 95,
+          "magic_pen_ratio": 0.4
+        },
+        "limitation": "Static stat set announced.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:cryptbloom",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / cryptbloom",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3000,
+          "magic_pen_ratio": 0.3,
+          "ability_haste": 20,
+          "takedown_credit_seconds": 3,
+          "heal_base": 100,
+          "heal_ap_ratio": 0.2,
+          "cooldown_seconds": 60
+        },
+        "limitation": "Enemy champion death within credit window; nova heals allies.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:bloodletter-s-curse",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / bloodletter-s-curse",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2900,
+          "ap": 65,
+          "health": 350,
+          "ability_haste": 15,
+          "mr_shred_per_stack": 0.075,
+          "mr_shred_cap": 0.3,
+          "duration_seconds": 6
+        },
+        "limitation": "Magic damage from abilities/passives to champions; no global stacking order.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:banshee-s-veil",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / banshee-s-veil",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3000,
+          "ap": 105,
+          "mr": 40,
+          "annul_count": 1,
+          "cooldown_seconds": 30
+        },
+        "limitation": "Next enemy ability blocked; not every damage instance.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:verdant-barrier",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / verdant-barrier",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 1600,
+          "ap": 40,
+          "mr": 25,
+          "annul_count": 1,
+          "cooldown_seconds": 30
+        },
+        "limitation": "Historical publisher cooldown; compare later community data.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:liandry-s-torment",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / liandry-s-torment",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "ap": 70,
+          "health": 300,
+          "torment_max_health_ratio": 0.02,
+          "madness_per_second": 0.02,
+          "madness_cap": 0.06
+        },
+        "limitation": "Torment ratio and champion-combat ramp; tick count not restated in source.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:liandry-s-torment",
+        "source_patch": "7.3f",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "section": "Standard item section / liandry-s-torment",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "ap": 60
+        },
+        "limitation": "Stat delta only.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:cosmic-drive",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / cosmic-drive",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3000,
+          "ap": 70,
+          "health": 300,
+          "ability_haste": 25,
+          "flat_movement": 30,
+          "duration_seconds": 4
+        },
+        "limitation": "Magic/true damage to champion triggers movement.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:cosmic-drive",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / cosmic-drive",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "movement_speed_ratio": 0.04
+        },
+        "limitation": "Base stat delta.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:whispering-circlet",
+        "source_patch": "7.3a",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+        "section": "Standard item section / whispering-circlet",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "harmony_max_mana_ratio": 0.0025
+        },
+        "limitation": "Standard item section; 7.3g AAA ARAM change excluded.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:diadem-of-songs",
+        "source_patch": "7.3a",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+        "section": "Standard item section / diadem-of-songs",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "harmony_max_mana_ratio": 0.0025
+        },
+        "limitation": "Standard item section.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:whispering-circlet",
+        "source_patch": "7.3d",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+        "section": "Standard item section / whispering-circlet",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "heal_shield_ratio": 0.06
+        },
+        "limitation": "Base stat delta.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:diadem-of-songs",
+        "source_patch": "7.3d",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+        "section": "Standard item section / diadem-of-songs",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "heal_shield_ratio": 0.06
+        },
+        "limitation": "Base stat delta.",
+        "current_admission": false
       }
     ],
     "source_conflicts": [
@@ -3161,6 +4098,21 @@
         "field": "harmony_7_3g",
         "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
         "disposition": "7.3g 0.18% mention is under AAA ARAM; exclude from standard Rift. Do not merge mode-specific adjustment."
+      },
+      {
+        "entity_id": "item:verdant-barrier",
+        "field": "annul_cooldown",
+        "publisher": {
+          "patch": "7.2",
+          "value": 30,
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        },
+        "community": {
+          "patch": "unknown",
+          "value": 65,
+          "source_locator": "https://wrpocket.app/en/items"
+        },
+        "disposition": "Keep historical and undated references separate; unknown later change."
       }
     ],
     "catalog_boundary": {
@@ -3793,6 +4745,12 @@
       "automatic_upgrades": 6,
       "direct_purchase_candidates": 13,
       "component_recipe_candidates": 1
+    },
+    "depth_parameter_followup": {
+      "baseline": "a1e89839cfe7706940720a4750d2b4328fc7d875",
+      "rows_added": 50,
+      "distinct_entities": 36,
+      "policy": "Explicit parameter receipts integrate named effect components, conditions and later standard-mode deltas; no new duplicate evaluators or claim of completeness."
     }
   }
 }

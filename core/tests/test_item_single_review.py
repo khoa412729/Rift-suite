@@ -218,3 +218,17 @@ class SingleItemReview(unittest.TestCase):
         bad["depth_review"]["residual_recipe_review"]["rows"][0]["map"]="howling_abyss"
         with self.assertRaises(ValueError):
             single_item_profiles(self.records,self.demand,bad)
+
+    def test_depth_parameter_followup_and_patch_separation(self):
+        def values(entity, patch):
+            return next(v["parameters"] for v in self.by["item:"+entity]["publisher_depth"] if v["source_patch"]==patch)
+        self.assertEqual(values("yun-tal-wildarrows","7.3a")["flurry_attack_speed"],.35)
+        self.assertEqual(values("yun-tal-wildarrows","7.3b")["price"],3000)
+        self.assertEqual(values("fiendhunter-bolts","7.3d")["opening_bonus_true_ratio"],.175)
+        self.assertEqual(values("statikk-shiv","7.3b")["extra_energized_per_basic_attack"],7)
+        self.assertEqual(values("nashor-s-tooth","7.3")["on_hit_bonus_ap_ratio"],.20)
+        self.assertEqual(values("diadem-of-songs","7.3a")["harmony_max_mana_ratio"],.0025)
+        self.assertNotIn("7.3g",{v["source_patch"] for v in self.by["item:diadem-of-songs"]["publisher_depth"]})
+        self.assertEqual(values("blade-of-the-ruined-king","7.3h")["current_health_ratio_melee"],.09)
+        self.assertEqual(len(self.by["item:verdant-barrier"]["depth_conflicts"]),1)
+        self.assertTrue(all(v["current_admission"] is False for row in self.by.values() for v in row["publisher_depth"]))

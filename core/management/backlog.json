@@ -1457,7 +1457,7 @@
     "item_single_review": {
       "baseline": "85a4c6065c4bc3bae2708a345ed6e1538d828cd7",
       "receipt": "knowledge/item_single_review.json",
-      "status": "single_item_depth_open_residual_recipe_review_ci_pending",
+      "status": "single_item_depth_parameter_followup_ci_pending",
       "catalog_candidates": 177,
       "strict_identities": 175,
       "quantitative_reference_identities": 136,
@@ -1468,26 +1468,16 @@
       "current_complete_formulas_admitted": 0,
       "empirical_deferred": true,
       "rollback": "Revert candidate only.",
-      "previous_candidate": "e766ba5b094111eb972e1de2e5d3fd17d56d0fcb",
+      "previous_candidate": "a1e89839cfe7706940720a4750d2b4328fc7d875",
       "previous_ci": [
         {
-          "name": "Suite Yi Lab QA",
-          "id": 48486065764,
-          "conclusion": "success"
-        },
-        {
           "name": "Suite core QA",
-          "id": 48486065808,
+          "id": 48491440631,
           "conclusion": "success"
         },
         {
-          "name": "Suite laboratory QA",
-          "id": 48486065822,
-          "conclusion": "success"
-        },
-        {
-          "name": "Suite strategy QA",
-          "id": 48486065759,
+          "name": "Suite Yi Lab QA",
+          "id": 48491440630,
           "conclusion": "success"
         }
       ],
@@ -1562,8 +1552,10 @@
       ],
       "recipe_dispositions": 177,
       "residual_recipe_dispositions": 20,
-      "publisher_depth_rows": 52,
-      "empirical_confirmation_required_for_static_work": false
+      "publisher_depth_rows": 102,
+      "empirical_confirmation_required_for_static_work": false,
+      "parameter_followup_rows": 50,
+      "parameter_followup_identities": 36
     }
   }
 }
