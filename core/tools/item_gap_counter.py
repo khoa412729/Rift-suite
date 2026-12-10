@@ -224,6 +224,87 @@ def single_item_gap_counter(projection, closure, intake):
             raise ValueError("invalid named card review")
         issue_evidence[key].update(d["evidence"])
         entry["reviewed_named_card"] = review
+    # Wave 11: explicit question-level review of already recorded evidence.
+    # Resolve the reference in place rather than copying source values or
+    # inferring current mechanics from a card/patch note.
+    wiki_locators = {
+        "item:sheen": "https://wiki.leagueoflegends.com/en-us/WR%3ASheen",
+        "item:trinity-force": "https://wiki.leagueoflegends.com/en-us/WR%3ATrinity_Force",
+        "item:divine-sunderer": "https://wiki.leagueoflegends.com/en-us/WR%3ADivine_Sunderer",
+    }
+    for d in policy["issue_decisions"]:
+        if "named_existing_review" not in d:
+            continue
+        review = d["named_existing_review"]
+        key = d["id"]
+        entry = issues.get(key)
+        e = (entry or {}).get("entity_id")
+        row = row_index.get(e)
+        if (not entry or not row or entry["status"] != ACTIVE
+                or entry["kind"] not in {"question", "owner_unknown"}
+                or "named_card_review" in d
+                or review["current_admission"] is not False
+                or review["gameplay_verified"] is not False
+                or not review["remaining"].strip()
+                or review["map"] != "summoners_rift" or review["mode"] != "standard_balance"
+                or d["status"] != "source_limited"):
+            raise ValueError("invalid named existing review")
+        kind = review["reference_kind"]
+        fields = review["fields"]
+        if not isinstance(fields, list) or len(fields) != len(set(fields)):
+            raise ValueError("invalid named reference fields")
+        if kind == "publisher_depth":
+            matches = [p for p in row["publisher_depth"]
+                       if p["source_patch"] == review["source_patch"]
+                       and p["source_locator"] == review["source_locator"]
+                       and p["source_id"] == "riot_global"
+                       and p["map"] == "summoners_rift"
+                       and p["mode"] == "standard_balance"
+                       and p["current_admission"] is False]
+            if (len(matches) != 1 or entry.get("source_locator") != review["source_locator"]
+                    or entry.get("source_patch") != review["source_patch"]
+                    or not fields or not set(fields) <= set(matches[0]["parameters"])):
+                raise ValueError("invalid named publisher review")
+            facts = {k: matches[0]["parameters"][k] for k in fields}
+        elif kind == "final_community_reference":
+            ref = row.get("final_community_reference") or {}
+            if (entry["kind"] != "question"
+                    or entry["field"] not in ref.get("remaining_source_questions", [])
+                    or ref.get("source_locator") != review["source_locator"]
+                    or ref.get("source_patch") != review["source_patch"]
+                    or ref.get("current_admission") is not False
+                    or not set(fields) <= set(ref.get("effect", {}))
+                    or (not fields and ref.get("effect") != {})):
+                raise ValueError("invalid named community review")
+            facts = {k: ref["effect"][k] for k in fields}
+        elif kind == "owner_direct":
+            ref = direct.get(e) or {}
+            if (entry["kind"] != "owner_unknown"
+                    or entry["field"] not in ref.get("unknowns", [])
+                    or review["source_locator"] != ref.get("sha256")
+                    or review["source_patch"] != ref.get("project_target_patch")
+                    or not fields or not set(fields) <= set(ref.get("facts", {}))):
+                raise ValueError("invalid named owner review")
+            facts = {k: ref["facts"][k] for k in fields}
+        else:
+            raise ValueError("unknown named reference kind")
+        expected_evidence = [review["source_locator"]]
+        extra = review.get("supplemental_reference")
+        if extra:
+            if (extra["current_admission"] is not False
+                    or extra["source_patch"] != "unknown"
+                    or extra["source_locator"] != wiki_locators.get(e)
+                    or extra["source_id"] != "leagueoflegends_wiki"
+                    or entry["field"] not in {"structure_damage_multiplier",
+                                             "divine_sunderer_structure_multiplier"}
+                    or extra["structure_damage_multiplier"] != .5
+                    or not extra["retrieved_at"]):
+                raise ValueError("invalid supplemental structure reference")
+            expected_evidence.append(extra["source_locator"])
+        if d["evidence"] != expected_evidence:
+            raise ValueError("named review evidence mismatch")
+        issue_evidence[key].update(expected_evidence)
+        entry["reviewed_existing_reference"] = {**review, "facts": facts}
     _decisions(policy["issue_decisions"], issues, issue_evidence)
     by_issue = defaultdict(list)
     for i in issues.values():
