@@ -400,7 +400,7 @@ class SingleItemReview(unittest.TestCase):
         self.assertEqual(sum(len(r["static_conflict_dispositions"]) for r in result["rows"]), 23)
         self.assertTrue(all(r["current_complete_formula"] is None and r["current_shop_legal"] is None for r in result["rows"]))
         refs = {r["entity_id"]:r["final_community_reference"] for r in result["rows"] if r["final_community_reference"]}
-        self.assertEqual(len(refs), 50)
+        self.assertEqual(len(refs), 83)
         self.assertEqual(refs["item:edge-of-night"]["effect"]["cooldown_seconds"], 35)
         self.assertEqual(refs["item:serrated-dirk"]["stats"]["flat_armor_penetration"], 8)
         self.assertEqual(refs["item:oblivion-orb"]["stats"]["health"], 125)
@@ -465,3 +465,16 @@ class SingleItemReview(unittest.TestCase):
         self.assertTrue(any(c["field"] == "effect.heal_health_basis" for c in mantle["depth_conflicts"]))
         self.assertEqual(by["item:death-s-dance"]["final_community_reference"]["price"], 3300)
         self.assertEqual(by["item:heartsteel"]["final_community_reference"]["effect"]["own_max_health_damage_ratio"], .035)
+
+    def test_wave7_no_recipe_reference_validation(self):
+        from tools.item_rift_scope import apply_single_item_static_closure
+        receipt = load("knowledge/item_single_static_closure.json")
+        joined = apply_single_item_static_closure(self.result, self.review, receipt)
+        ref = next(r["final_community_reference"] for r in joined["rows"] if r["entity_id"] == "item:forbidden-idol")
+        self.assertEqual(ref["recipe_kind"], "no_recipe")
+        self.assertEqual(ref["components"], [])
+        self.assertEqual(ref["combine_gold"], 0)
+        bad = deepcopy(receipt)
+        next(r for r in bad["additional_references"] if r["entity_id"] == "item:forbidden-idol")["combine_gold"] = 700
+        with self.assertRaises(ValueError):
+            apply_single_item_static_closure(self.result, self.review, bad)

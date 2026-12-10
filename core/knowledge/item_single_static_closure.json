@@ -258,7 +258,8 @@
       "combine_gold": 500,
       "effect": {},
       "limitation": "One displayed penetration stat; no separately additive Sharp value established. Empty effect is not passive-absence proof.",
-      "current_admission": false
+      "current_admission": false,
+      "card_effect_omitted": true
     },
     {
       "entity_id": "item:catalyst-of-aeons",
@@ -2446,6 +2447,1072 @@
         "hexplate_ranged_branch_card_omission_vs_7_0d"
       ],
       "current_admission": false
+    },
+    {
+      "entity_id": "item:fated-ashes",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/fated-ashes",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ap": 30
+      },
+      "price": 800,
+      "components": [
+        {
+          "entity_id": "item:amplifying-tome",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 300,
+      "effect": {
+        "damage_over_duration": 5,
+        "monster_extra_damage": 15,
+        "duration_seconds": 3,
+        "damaging_ability_trigger": true
+      },
+      "limitation": "Standard card. fated_ashes_tick_and_refresh_scope No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "fated_ashes_tick_and_refresh_scope"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:duskblade-of-draktharr",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/duskblade-of-draktharr",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ad": 55,
+        "ability_haste": 10,
+        "flat_armor_penetration": 18
+      },
+      "price": 3000,
+      "components": [
+        {
+          "entity_id": "item:serrated-dirk",
+          "gold": 1000
+        },
+        {
+          "entity_id": "item:caulfield-s-warhammer",
+          "gold": 1200
+        }
+      ],
+      "combine_gold": 800,
+      "effect": {
+        "damage_min": 60,
+        "damage_max": 160,
+        "slow_ratio": 0.99,
+        "slow_duration_seconds": 0.35,
+        "cooldown_seconds": 10,
+        "first_attack_enemy_champion_trigger": true,
+        "champion_takedown_refresh": true
+      },
+      "limitation": "Standard card. duskblade_cooldown_scope_and_level_curve No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "duskblade_cooldown_scope_and_level_curve"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:recurve-bow",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/recurve-bow",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "attack_speed_ratio": 0.2
+      },
+      "price": 900,
+      "components": [
+        {
+          "entity_id": "item:dagger",
+          "gold": 400
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {
+        "on_hit_physical_damage": 15,
+        "attack_on_hit_trigger": true
+      },
+      "limitation": "Standard card. recurve_bow_eligible_targets_and_on_hit_dispatch No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "recurve_bow_eligible_targets_and_on_hit_dispatch"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:boots-of-mana",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/boots-of-mana",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ap": 25,
+        "movement_speed": 45,
+        "flat_magic_penetration": 8,
+        "mana_regen_ratio": 0.75
+      },
+      "price": 1200,
+      "components": [
+        {
+          "entity_id": "item:boots-of-speed",
+          "gold": 400
+        },
+        {
+          "entity_id": "item:amplifying-tome",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 300,
+      "effect": {
+        "manaless_base_health_regen_ratio": 0.5,
+        "minion_bonus_true_damage": 18,
+        "minion_attack_active_ability_trigger": true,
+        "manaless_champion_scope": true
+      },
+      "limitation": "Standard card. boots_mana_multi_hit_cadence No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "boots_mana_multi_hit_cadence"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:ionian-boots-of-lucidity",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/ionian-boots-of-lucidity",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ability_haste": 15,
+        "movement_speed": 45,
+        "mana_regen_ratio": 0.5
+      },
+      "price": 1000,
+      "components": [
+        {
+          "entity_id": "item:boots-of-speed",
+          "gold": 400
+        },
+        {
+          "entity_id": "item:ring-of-revelation",
+          "gold": 300
+        }
+      ],
+      "combine_gold": 300,
+      "effect": {
+        "spell_cooldown_reduction_ratio": 0.15
+      },
+      "limitation": "Standard card. ionian_spell_identity_and_haste_order No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "ionian_spell_identity_and_haste_order"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:lost-chapter",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/lost-chapter",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "mana": 200,
+        "ap": 35,
+        "ability_haste": 10
+      },
+      "price": 1200,
+      "components": [
+        {
+          "entity_id": "item:amplifying-tome",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:ring-of-revelation",
+          "gold": 300
+        }
+      ],
+      "combine_gold": 400,
+      "effect": {
+        "mana_restore_max_ratio": 0.2,
+        "mana_restore_duration_seconds": 3,
+        "level_up_trigger": true
+      },
+      "limitation": "Standard card. lost_chapter_tick_cadence No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "lost_chapter_tick_cadence"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:armorcrusher-boots",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/armorcrusher-boots",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ad": 20,
+        "flat_armor_penetration": 10,
+        "armor_penetration_ratio": 0.06,
+        "movement_speed": 45
+      },
+      "price": 2200,
+      "components": [
+        {
+          "entity_id": "item:boots-of-dynamism",
+          "gold": 1200
+        }
+      ],
+      "combine_gold": 1000,
+      "effect": {
+        "out_of_combat_movement_speed_flat": 20,
+        "out_of_combat_trigger": true
+      },
+      "limitation": "Standard card. armorcrusher_combat_exit_delay No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "armorcrusher_combat_exit_delay"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:aether-wisp",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/aether-wisp",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ap": 35,
+        "movement_speed_ratio": 0.04
+      },
+      "price": 950,
+      "components": [
+        {
+          "entity_id": "item:amplifying-tome",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 450,
+      "effect": {},
+      "limitation": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. Omission is not proof of absence. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:b-f-sword",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/b-f-sword",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ad": 40
+      },
+      "price": 1500,
+      "components": [
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {},
+      "limitation": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. Omission is not proof of absence. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:bandleglass-mirror",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/bandleglass-mirror",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ap": 20,
+        "mana_regen_ratio": 0.5,
+        "ability_haste": 10
+      },
+      "price": 900,
+      "components": [
+        {
+          "entity_id": "item:amplifying-tome",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:ring-of-revelation",
+          "gold": 300
+        }
+      ],
+      "combine_gold": 100,
+      "effect": {},
+      "limitation": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. Omission is not proof of absence. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:blasting-wand",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/blasting-wand",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ap": 40
+      },
+      "price": 800,
+      "components": [
+        {
+          "entity_id": "item:amplifying-tome",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 300,
+      "effect": {},
+      "limitation": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. Omission is not proof of absence. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:caulfield-s-warhammer",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/caulfields-warhammer",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ad": 25,
+        "ability_haste": 10
+      },
+      "price": 1200,
+      "components": [
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 200,
+      "effect": {},
+      "limitation": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. Omission is not proof of absence. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:chain-vest",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/chain-vest",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "armor": 40
+      },
+      "price": 900,
+      "components": [
+        {
+          "entity_id": "item:cloth-armor",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 400,
+      "effect": {},
+      "limitation": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. Omission is not proof of absence. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:fiendish-codex",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/fiendish-codex",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ap": 25,
+        "ability_haste": 10
+      },
+      "price": 900,
+      "components": [
+        {
+          "entity_id": "item:amplifying-tome",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 400,
+      "effect": {},
+      "limitation": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. Omission is not proof of absence. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:giant-s-belt",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/giants-belt",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 300
+      },
+      "price": 1000,
+      "components": [
+        {
+          "entity_id": "item:ruby-crystal",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {},
+      "limitation": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. Omission is not proof of absence. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:glacial-shroud",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/glacial-shroud",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "armor": 20,
+        "mana": 150,
+        "ability_haste": 10
+      },
+      "price": 1000,
+      "components": [
+        {
+          "entity_id": "item:cloth-armor",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {},
+      "limitation": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. Omission is not proof of absence. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:hearthbound-axe",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/hearthbound-axe",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ad": 20,
+        "attack_speed_ratio": 0.15
+      },
+      "price": 1200,
+      "components": [
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:dagger",
+          "gold": 400
+        }
+      ],
+      "combine_gold": 300,
+      "effect": {},
+      "limitation": "Card and strict publisher stat profile do not establish independent effect; inherited effect pointer retained and not interpreted as current. Omission is not proof of absence. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "hearthbound_axe_inherited_effect_lineage"
+      ],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:kindlegem",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/kindlegem",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 175,
+        "ability_haste": 10
+      },
+      "price": 1000,
+      "components": [
+        {
+          "entity_id": "item:ruby-crystal",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {},
+      "limitation": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. Omission is not proof of absence. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:needlessly-large-rod",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/needlessly-large-rod",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ap": 65
+      },
+      "price": 1400,
+      "components": [
+        {
+          "entity_id": "item:amplifying-tome",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 900,
+      "effect": {},
+      "limitation": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. Omission is not proof of absence. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:negatron-cloak",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/negatron-cloak",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "mr": 40
+      },
+      "price": 900,
+      "components": [
+        {
+          "entity_id": "item:null-magic-mantle",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 400,
+      "effect": {},
+      "limitation": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. Omission is not proof of absence. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:noonquiver",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/noonquiver",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ad": 20,
+        "critical_chance_ratio": 0.15
+      },
+      "price": 1300,
+      "components": [
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:brawler-s-gloves",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 300,
+      "effect": {},
+      "limitation": "Card and strict publisher stat profile do not establish independent effect; inherited effect pointer retained and not interpreted as current. Omission is not proof of absence. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "noonquiver_inherited_effect_lineage"
+      ],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:pickaxe",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/pickaxe",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ad": 20
+      },
+      "price": 800,
+      "components": [
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 300,
+      "effect": {},
+      "limitation": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. Omission is not proof of absence. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:boots-of-dynamism",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/boots-of-dynamism",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ad": 15,
+        "flat_armor_penetration": 10,
+        "movement_speed": 45
+      },
+      "price": 1200,
+      "components": [
+        {
+          "entity_id": "item:boots-of-speed",
+          "gold": 400
+        },
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 300,
+      "effect": {},
+      "limitation": "Earlier inherited effect pointer remains; card only lists stats; not equivalent to Armorcrusher passive. Card omission is not absence proof. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "boots_dynamism_legacy_effect_lineage"
+      ],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:mercury-s-treads",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/mercurys-treads",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 150,
+        "mr": 25,
+        "tenacity_ratio": 0.3,
+        "movement_speed": 45
+      },
+      "price": 1200,
+      "components": [
+        {
+          "entity_id": "item:boots-of-speed",
+          "gold": 400
+        },
+        {
+          "entity_id": "item:ruby-crystal",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 300,
+      "effect": {},
+      "limitation": "7.2c publisher tenacity aligns with card; inherited effect pointer remains, no independent proc in card. Card omission is not absence proof. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "mercury_legacy_effect_lineage"
+      ],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:hexdrinker",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/hexdrinker",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ad": 20,
+        "mr": 20
+      },
+      "price": 1200,
+      "components": [
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:null-magic-mantle",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 200,
+      "effect": {},
+      "limitation": "Riot 4.4 explicitly removed Lifeline; card does not list a passive; no current absence proof. Card omission is not absence proof. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:forbidden-idol",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/forbidden-idol",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "mana_regen_ratio": 0.25,
+        "heal_shield_ratio": 0.06
+      },
+      "price": 700,
+      "components": [],
+      "combine_gold": 0,
+      "effect": {},
+      "limitation": "Riot 7.3 and card history explicitly no recipe; listed stats only. Card omission is not absence proof. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "recipe_kind": "no_recipe",
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:jaurim-s-fist",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/jaurims-fist",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 200,
+        "ad": 15
+      },
+      "price": 1200,
+      "components": [
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:ruby-crystal",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 200,
+      "effect": {},
+      "limitation": "Card lists 200 HP/1200 vs 4.4 historical 175/1100; no passive described; inherited placeholder not evidence. Card omission is not absence proof. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "jaurim_historical_stat_lineage"
+      ],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:last-whisper",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/last-whisper",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ad": 15,
+        "armor_penetration_ratio": 0.15
+      },
+      "price": 1200,
+      "components": [
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 700,
+      "effect": {},
+      "limitation": "Static percent penetration aligns with Riot 7.3; historical purchase exclusion retained separately. Card omission is not absence proof. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:void-amethyst",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/void-amethyst",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ap": 20,
+        "magic_penetration_ratio": 0.1
+      },
+      "price": 1000,
+      "components": [
+        {
+          "entity_id": "item:amplifying-tome",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {},
+      "limitation": "Static penetration aligns with Riot 7.2; no independent effect described. Card omission is not absence proof. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:void-staff",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/void-staff",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ap": 95,
+        "magic_penetration_ratio": 0.4
+      },
+      "price": 3000,
+      "components": [
+        {
+          "entity_id": "item:void-amethyst",
+          "gold": 1000
+        },
+        {
+          "entity_id": "item:needlessly-large-rod",
+          "gold": 1400
+        }
+      ],
+      "combine_gold": 600,
+      "effect": {},
+      "limitation": "Riot 7.2 and standard card agree on static penetration; inherited penetration effect pointer retained. Card omission is not absence proof. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:vampiric-scepter",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/vampiric-scepter",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ad": 20,
+        "physical_vamp_ratio": 0.08
+      },
+      "price": 1200,
+      "components": [
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 700,
+      "effect": {},
+      "limitation": "Card label physical vamp conflicts with 7.3 history and publisher lifesteal replacement; no current selection. Card omission is not absence proof. No gameplay or exact-current admission.",
+      "remaining_source_questions": [
+        "vampiric_card_physical_vamp_vs_publisher_lifesteal"
+      ],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:zeal",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/zeal",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "critical_chance_ratio": 0.15,
+        "attack_speed_ratio": 0.15,
+        "movement_speed_ratio": 0.04
+      },
+      "price": 1400,
+      "components": [
+        {
+          "entity_id": "item:brawler-s-gloves",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:dagger",
+          "gold": 400
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {},
+      "limitation": "Listed stats only; Riot 7.3 movement delta. Card omission is not absence proof. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
+    },
+    {
+      "entity_id": "item:winged-moonplate",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/winged-moonplate",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 150,
+        "movement_speed_ratio": 0.04
+      },
+      "price": 900,
+      "components": [
+        {
+          "entity_id": "item:ruby-crystal",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 400,
+      "effect": {},
+      "limitation": "Listed stats only; Riot 7.3 movement delta; inherited placeholder not independent evidence. Card omission is not absence proof. No gameplay or exact-current admission.",
+      "remaining_source_questions": [],
+      "current_admission": false,
+      "card_effect_omitted": true
     }
   ],
   "conflict_dispositions": [
@@ -8925,6 +9992,1254 @@
           "cooldown_seconds",
           "ultimate_cast_trigger"
         ]
+      },
+      {
+        "id": "item:fated-ashes|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Damaging ability activates Inflame; 5/15 card vs publisher 15/45 retained. Scoped documentary reference; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/fated-ashes"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "damage_over_duration",
+          "monster_extra_damage",
+          "duration_seconds",
+          "damaging_ability_trigger"
+        ]
+      },
+      {
+        "id": "item:duskblade-of-draktharr|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Physical bonus and slow. Scoped documentary reference; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/duskblade-of-draktharr"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "damage_min",
+          "damage_max",
+          "slow_ratio",
+          "slow_duration_seconds",
+          "cooldown_seconds",
+          "first_attack_enemy_champion_trigger",
+          "champion_takedown_refresh"
+        ]
+      },
+      {
+        "id": "item:duskblade-of-draktharr|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "First attack against champion. Scoped documentary reference; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/duskblade-of-draktharr"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "damage_min",
+          "damage_max",
+          "slow_ratio",
+          "slow_duration_seconds",
+          "cooldown_seconds",
+          "first_attack_enemy_champion_trigger",
+          "champion_takedown_refresh"
+        ]
+      },
+      {
+        "id": "item:duskblade-of-draktharr|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "0.35s slow, 10s cooldown, takedown refresh. Scoped documentary reference; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/duskblade-of-draktharr"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "damage_min",
+          "damage_max",
+          "slow_ratio",
+          "slow_duration_seconds",
+          "cooldown_seconds",
+          "first_attack_enemy_champion_trigger",
+          "champion_takedown_refresh"
+        ]
+      },
+      {
+        "id": "item:duskblade-of-draktharr|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Champion takedown refresh; former invisibility not carried forward. Scoped documentary reference; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/duskblade-of-draktharr"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "damage_min",
+          "damage_max",
+          "slow_ratio",
+          "slow_duration_seconds",
+          "cooldown_seconds",
+          "first_attack_enemy_champion_trigger",
+          "champion_takedown_refresh"
+        ]
+      },
+      {
+        "id": "item:recurve-bow|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "15 physical on-hit. Scoped documentary reference; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/recurve-bow"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "on_hit_physical_damage",
+          "attack_on_hit_trigger"
+        ]
+      },
+      {
+        "id": "item:recurve-bow|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Attack on-hit. Scoped documentary reference; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/recurve-bow"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "on_hit_physical_damage",
+          "attack_on_hit_trigger"
+        ]
+      },
+      {
+        "id": "item:boots-of-mana|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Equilibrium and Big Bully. Scoped documentary reference; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/boots-of-mana"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "manaless_base_health_regen_ratio",
+          "minion_bonus_true_damage",
+          "minion_attack_active_ability_trigger",
+          "manaless_champion_scope"
+        ]
+      },
+      {
+        "id": "item:boots-of-mana|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Attack or active ability hits minion. Scoped documentary reference; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/boots-of-mana"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "manaless_base_health_regen_ratio",
+          "minion_bonus_true_damage",
+          "minion_attack_active_ability_trigger",
+          "manaless_champion_scope"
+        ]
+      },
+      {
+        "id": "item:boots-of-mana|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Manaless champions receive health regen; minion-specific damage. Scoped documentary reference; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/boots-of-mana"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "manaless_base_health_regen_ratio",
+          "minion_bonus_true_damage",
+          "minion_attack_active_ability_trigger",
+          "manaless_champion_scope"
+        ]
+      },
+      {
+        "id": "item:ionian-boots-of-lucidity|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Spell cooldown reduction. Scoped documentary reference; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/ionian-boots-of-lucidity"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "spell_cooldown_reduction_ratio"
+        ]
+      },
+      {
+        "id": "item:ionian-boots-of-lucidity|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "15% reduction; distinct from general ability haste. Scoped documentary reference; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/ionian-boots-of-lucidity"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "spell_cooldown_reduction_ratio"
+        ]
+      },
+      {
+        "id": "item:lost-chapter|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Max-mana basis; triggered by level-up. Scoped documentary reference; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/lost-chapter"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "mana_restore_max_ratio",
+          "mana_restore_duration_seconds",
+          "level_up_trigger"
+        ]
+      },
+      {
+        "id": "item:armorcrusher-boots|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Out-of-combat movement separate from base movement. Scoped documentary reference; unresolved clauses preserved.",
+        "evidence": [
+          "https://wrstats.app/en/items/armorcrusher-boots"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "out_of_combat_movement_speed_flat",
+          "out_of_combat_trigger"
+        ]
+      },
+      {
+        "id": "item:aether-wisp|all_effect_components",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent effect documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/aether-wisp"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:aether-wisp|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent activation or recipient documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/aether-wisp"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:aether-wisp|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent timer or limit documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/aether-wisp"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:aether-wisp|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent exception or variant documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/aether-wisp"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:b-f-sword|all_effect_components",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent effect documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/b-f-sword"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:b-f-sword|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent activation or recipient documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/b-f-sword"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:b-f-sword|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent timer or limit documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/b-f-sword"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:b-f-sword|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent exception or variant documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/b-f-sword"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:bandleglass-mirror|all_effect_components",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent effect documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/bandleglass-mirror"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:bandleglass-mirror|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent activation or recipient documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/bandleglass-mirror"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:bandleglass-mirror|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent timer or limit documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/bandleglass-mirror"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:bandleglass-mirror|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent exception or variant documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/bandleglass-mirror"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:blasting-wand|all_effect_components",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent effect documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/blasting-wand"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:blasting-wand|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent activation or recipient documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/blasting-wand"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:blasting-wand|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent timer or limit documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/blasting-wand"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:blasting-wand|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent exception or variant documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/blasting-wand"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:caulfield-s-warhammer|all_effect_components",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent effect documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/caulfields-warhammer"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:caulfield-s-warhammer|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent activation or recipient documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/caulfields-warhammer"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:caulfield-s-warhammer|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent timer or limit documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/caulfields-warhammer"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:caulfield-s-warhammer|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent exception or variant documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/caulfields-warhammer"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:chain-vest|all_effect_components",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent effect documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/chain-vest"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:chain-vest|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent activation or recipient documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/chain-vest"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:chain-vest|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent timer or limit documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/chain-vest"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:chain-vest|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent exception or variant documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/chain-vest"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:fiendish-codex|all_effect_components",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent effect documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/fiendish-codex"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:fiendish-codex|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent activation or recipient documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/fiendish-codex"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:fiendish-codex|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent timer or limit documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/fiendish-codex"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:fiendish-codex|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent exception or variant documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/fiendish-codex"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:giant-s-belt|all_effect_components",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent effect documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/giants-belt"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:giant-s-belt|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent activation or recipient documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/giants-belt"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:giant-s-belt|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent timer or limit documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/giants-belt"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:giant-s-belt|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent exception or variant documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/giants-belt"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:glacial-shroud|all_effect_components",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent effect documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/glacial-shroud"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:glacial-shroud|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent activation or recipient documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/glacial-shroud"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:glacial-shroud|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent timer or limit documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/glacial-shroud"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:glacial-shroud|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent exception or variant documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/glacial-shroud"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:hearthbound-axe|all_effect_components",
+        "status": "source_limited",
+        "reason": "Card and strict publisher stat profile do not establish independent effect; inherited effect pointer retained and not interpreted as current. No independent effect documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/hearthbound-axe"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:hearthbound-axe|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Card and strict publisher stat profile do not establish independent effect; inherited effect pointer retained and not interpreted as current. No independent activation or recipient documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/hearthbound-axe"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:hearthbound-axe|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Card and strict publisher stat profile do not establish independent effect; inherited effect pointer retained and not interpreted as current. No independent timer or limit documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/hearthbound-axe"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:hearthbound-axe|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Card and strict publisher stat profile do not establish independent effect; inherited effect pointer retained and not interpreted as current. No independent exception or variant documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/hearthbound-axe"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:kindlegem|all_effect_components",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent effect documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/kindlegem"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:kindlegem|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent activation or recipient documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/kindlegem"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:kindlegem|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent timer or limit documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/kindlegem"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:kindlegem|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent exception or variant documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/kindlegem"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:needlessly-large-rod|all_effect_components",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent effect documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/needlessly-large-rod"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:needlessly-large-rod|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent activation or recipient documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/needlessly-large-rod"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:needlessly-large-rod|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent timer or limit documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/needlessly-large-rod"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:needlessly-large-rod|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent exception or variant documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/needlessly-large-rod"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:negatron-cloak|all_effect_components",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent effect documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/negatron-cloak"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:negatron-cloak|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent activation or recipient documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/negatron-cloak"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:negatron-cloak|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent timer or limit documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/negatron-cloak"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:negatron-cloak|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent exception or variant documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/negatron-cloak"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:noonquiver|all_effect_components",
+        "status": "source_limited",
+        "reason": "Card and strict publisher stat profile do not establish independent effect; inherited effect pointer retained and not interpreted as current. No independent effect documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/noonquiver"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:noonquiver|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Card and strict publisher stat profile do not establish independent effect; inherited effect pointer retained and not interpreted as current. No independent activation or recipient documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/noonquiver"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:noonquiver|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Card and strict publisher stat profile do not establish independent effect; inherited effect pointer retained and not interpreted as current. No independent timer or limit documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/noonquiver"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:noonquiver|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Card and strict publisher stat profile do not establish independent effect; inherited effect pointer retained and not interpreted as current. No independent exception or variant documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/noonquiver"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:pickaxe|all_effect_components",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent effect documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/pickaxe"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:pickaxe|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent activation or recipient documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/pickaxe"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:pickaxe|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent timer or limit documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/pickaxe"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:pickaxe|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Only listed stats and acquisition shown; prior strict stat-only review has no inherited effect pointer. No independent exception or variant documented; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/pickaxe"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:boots-of-dynamism|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Earlier inherited effect pointer remains; card only lists stats; not equivalent to Armorcrusher passive. No independent activation or recipient established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/boots-of-dynamism"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:boots-of-dynamism|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Earlier inherited effect pointer remains; card only lists stats; not equivalent to Armorcrusher passive. No independent timer or limit established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/boots-of-dynamism"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:boots-of-dynamism|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Earlier inherited effect pointer remains; card only lists stats; not equivalent to Armorcrusher passive. No independent exception or variant established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/boots-of-dynamism"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:mercury-s-treads|activation_and_targets",
+        "status": "source_limited",
+        "reason": "7.2c publisher tenacity aligns with card; inherited effect pointer remains, no independent proc in card. No independent activation or recipient established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/mercurys-treads"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:mercury-s-treads|timing_and_limits",
+        "status": "source_limited",
+        "reason": "7.2c publisher tenacity aligns with card; inherited effect pointer remains, no independent proc in card. No independent timer or limit established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/mercurys-treads"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:mercury-s-treads|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "7.2c publisher tenacity aligns with card; inherited effect pointer remains, no independent proc in card. No independent exception or variant established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/mercurys-treads"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:hexdrinker|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Riot 4.4 explicitly removed Lifeline; card does not list a passive; no current absence proof. No independent activation or recipient established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/hexdrinker"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:hexdrinker|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Riot 4.4 explicitly removed Lifeline; card does not list a passive; no current absence proof. No independent timer or limit established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/hexdrinker"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:forbidden-idol|all_effect_components",
+        "status": "source_limited",
+        "reason": "Riot 7.3 and card history explicitly no recipe; listed stats only. No independent effect established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/forbidden-idol"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:forbidden-idol|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Riot 7.3 and card history explicitly no recipe; listed stats only. No independent activation or recipient established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/forbidden-idol"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:forbidden-idol|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Riot 7.3 and card history explicitly no recipe; listed stats only. No independent timer or limit established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/forbidden-idol"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:forbidden-idol|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Riot 7.3 and card history explicitly no recipe; listed stats only. No independent exception or variant established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/forbidden-idol"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:jaurim-s-fist|all_effect_components",
+        "status": "source_limited",
+        "reason": "Card lists 200 HP/1200 vs 4.4 historical 175/1100; no passive described; inherited placeholder not evidence. No independent effect established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/jaurims-fist"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:jaurim-s-fist|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Card lists 200 HP/1200 vs 4.4 historical 175/1100; no passive described; inherited placeholder not evidence. No independent activation or recipient established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/jaurims-fist"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:jaurim-s-fist|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Card lists 200 HP/1200 vs 4.4 historical 175/1100; no passive described; inherited placeholder not evidence. No independent timer or limit established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/jaurims-fist"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:jaurim-s-fist|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Card lists 200 HP/1200 vs 4.4 historical 175/1100; no passive described; inherited placeholder not evidence. No independent exception or variant established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/jaurims-fist"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:last-whisper|all_effect_components",
+        "status": "source_limited",
+        "reason": "Static percent penetration aligns with Riot 7.3; historical purchase exclusion retained separately. No independent effect established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/last-whisper"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:last-whisper|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Static percent penetration aligns with Riot 7.3; historical purchase exclusion retained separately. No independent activation or recipient established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/last-whisper"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:last-whisper|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Static percent penetration aligns with Riot 7.3; historical purchase exclusion retained separately. No independent timer or limit established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/last-whisper"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:last-whisper|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Historical 7.0 single-item purchase exclusivity reference; no cross-item combat behavior inferred.",
+        "evidence": [
+          "itemdepth2-7.0-item-last-whisper-effect-purchase-exclusivity-20261209"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:void-amethyst|all_effect_components",
+        "status": "source_limited",
+        "reason": "Static penetration aligns with Riot 7.2; no independent effect described. No independent effect established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/void-amethyst"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:void-amethyst|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Static penetration aligns with Riot 7.2; no independent effect described. No independent activation or recipient established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/void-amethyst"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:void-amethyst|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Static penetration aligns with Riot 7.2; no independent effect described. No independent timer or limit established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/void-amethyst"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:void-amethyst|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Static penetration aligns with Riot 7.2; no independent effect described. No independent exception or variant established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/void-amethyst"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:void-staff|all_effect_components",
+        "status": "source_limited",
+        "reason": "Riot 7.2 and standard card agree on static penetration; inherited penetration effect pointer retained. No independent effect established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/void-staff"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:void-staff|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Riot 7.2 and standard card agree on static penetration; inherited penetration effect pointer retained. No independent activation or recipient established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/void-staff"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:void-staff|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Riot 7.2 and standard card agree on static penetration; inherited penetration effect pointer retained. No independent timer or limit established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/void-staff"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:void-staff|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Riot 7.2 and standard card agree on static penetration; inherited penetration effect pointer retained. No independent exception or variant established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/void-staff"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:vampiric-scepter|all_effect_components",
+        "status": "source_limited",
+        "reason": "Card label physical vamp conflicts with 7.3 history and publisher lifesteal replacement; no current selection. No independent effect established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/vampiric-scepter"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:vampiric-scepter|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Card label physical vamp conflicts with 7.3 history and publisher lifesteal replacement; no current selection. No independent activation or recipient established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/vampiric-scepter"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:vampiric-scepter|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Card label physical vamp conflicts with 7.3 history and publisher lifesteal replacement; no current selection. No independent timer or limit established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/vampiric-scepter"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:vampiric-scepter|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Card label physical vamp conflicts with 7.3 history and publisher lifesteal replacement; no current selection. No independent exception or variant established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/vampiric-scepter"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:zeal|all_effect_components",
+        "status": "source_limited",
+        "reason": "Listed stats only; Riot 7.3 movement delta. No independent effect established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/zeal"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:zeal|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Listed stats only; Riot 7.3 movement delta. No independent activation or recipient established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/zeal"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:zeal|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Listed stats only; Riot 7.3 movement delta. No independent timer or limit established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/zeal"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:zeal|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Listed stats only; Riot 7.3 movement delta. No independent exception or variant established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/zeal"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:winged-moonplate|all_effect_components",
+        "status": "source_limited",
+        "reason": "Listed stats only; Riot 7.3 movement delta; inherited placeholder not independent evidence. No independent effect established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/winged-moonplate"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:winged-moonplate|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Listed stats only; Riot 7.3 movement delta; inherited placeholder not independent evidence. No independent activation or recipient established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/winged-moonplate"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:winged-moonplate|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Listed stats only; Riot 7.3 movement delta; inherited placeholder not independent evidence. No independent timer or limit established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/winged-moonplate"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:winged-moonplate|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Listed stats only; Riot 7.3 movement delta; inherited placeholder not independent evidence. No independent exception or variant established; source-limited, reopen on new evidence.",
+        "evidence": [
+          "https://wrstats.app/en/items/winged-moonplate"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:serrated-dirk|all_effect_components",
+        "status": "source_limited",
+        "reason": "Previously reviewed card displays one penetration stat. No independent effect documented; no inference of passive absence or double counting.",
+        "evidence": [
+          "https://wrstats.app/en/items/serrated-dirk"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:serrated-dirk|activation_and_targets",
+        "status": "source_limited",
+        "reason": "Previously reviewed card displays one penetration stat. No independent activation documented; no inference of passive absence or double counting.",
+        "evidence": [
+          "https://wrstats.app/en/items/serrated-dirk"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:serrated-dirk|timing_and_limits",
+        "status": "source_limited",
+        "reason": "Previously reviewed card displays one penetration stat. No independent timer documented; no inference of passive absence or double counting.",
+        "evidence": [
+          "https://wrstats.app/en/items/serrated-dirk"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
+      },
+      {
+        "id": "item:serrated-dirk|exceptions_and_variants",
+        "status": "source_limited",
+        "reason": "Previously reviewed card displays one penetration stat. No independent exception documented; no inference of passive absence or double counting.",
+        "evidence": [
+          "https://wrstats.app/en/items/serrated-dirk"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_omission": true
       }
     ],
     "issue_decisions": [

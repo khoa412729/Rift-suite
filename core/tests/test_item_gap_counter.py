@@ -59,8 +59,14 @@ class ItemGapCounter(unittest.TestCase):
 
     def test_no_implicit_passive_absence(self):
         by = {c["id"]: c for c in self.result["cells"]}
-        self.assertEqual(by["item:b-f-sword|all_effect_components"]["status"], "document_review_required")
-        self.assertEqual(by["item:b-f-sword|timing_and_limits"]["status"], "applicability_pending")
+        self.assertEqual(by["item:b-f-sword|all_effect_components"]["status"], "source_limited")
+        self.assertEqual(by["item:b-f-sword|timing_and_limits"]["status"], "source_limited")
+        self.assertFalse(by["item:b-f-sword|all_effect_components"]["reviewed_card_omission"]["passive_absence_confirmed"])
+        cl = deepcopy(self.closure)
+        cl["gap_counter_policy"]["dimension_decisions"] = [d for d in cl["gap_counter_policy"]["dimension_decisions"] if not d["id"].startswith("item:b-f-sword|")]
+        old = {c["id"]: c for c in single_item_gap_counter(self.projection, cl, self.intake)["cells"]}
+        self.assertEqual(old["item:b-f-sword|all_effect_components"]["status"], "document_review_required")
+        self.assertEqual(old["item:b-f-sword|timing_and_limits"]["status"], "applicability_pending")
         self.assertEqual(by["item:warmog-s-armor|patch_continuity"]["status"], "exact_current_deferred")
         self.assertTrue(all(not c["current_admission"] for c in self.result["cells"]))
         self.assertTrue(any(i["status"] == "empirical_detail_deferred" for i in self.result["named_issues"]))
@@ -150,3 +156,14 @@ class ItemGapCounter(unittest.TestCase):
         self.assertEqual(by["item:archangel-s-staff"]["final_community_reference"]["source_patch"], "7.3h")
         self.assertEqual(cells["item:lich-bane|timing_and_limits"]["status"], "reference_addressed")
         self.assertTrue(any(i["field"] == "maw_cooldown_70_vs_publisher_75_lineage" and i["status"] == "document_review_required" for i in self.result["named_issues"]))
+
+    def test_wave7_card_omission_not_passive_absence(self):
+        cells = {c["id"]: c for c in self.result["cells"]}
+        self.assertEqual(cells["item:recurve-bow|all_effect_components"]["status"], "reference_addressed")
+        self.assertEqual(cells["item:forbidden-idol|all_effect_components"]["status"], "source_limited")
+        self.assertEqual(self.result["summary"]["applicability_pending_cells"], 0)
+        cl = deepcopy(self.closure)
+        d = next(x for x in cl["gap_counter_policy"]["dimension_decisions"] if x["id"] == "item:b-f-sword|all_effect_components")
+        d["status"] = "reference_addressed"
+        with self.assertRaises(ValueError):
+            single_item_gap_counter(self.projection, cl, self.intake)

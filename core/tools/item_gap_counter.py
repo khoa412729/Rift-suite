@@ -292,6 +292,25 @@ def single_item_gap_counter(projection, closure, intake):
                 "source_locator": ref["source_locator"],
                 "source_patch": ref["source_patch"], "fields": fields,
                 "current_admission": False}
+    # A reviewed card omission is only source-limited; never passive absence.
+    for d in policy["dimension_decisions"]:
+        if "community_omission" not in d:
+            continue
+        key = d["id"]
+        if (key not in cells or cells[key]["dimension"] not in DIMENSIONS[4:8]
+                or d["community_omission"] is not True
+                or d["status"] != "source_limited"
+                or any(k in d for k in ("reviewed_rule_claim", "community_fields", "publisher_patch"))):
+            raise ValueError("invalid card omission disposition")
+        ref = row_index[cells[key]["entity_id"]].get("final_community_reference") or {}
+        if (ref.get("card_effect_omitted") is not True or ref.get("effect") != {}
+                or not ref.get("stats") or ref.get("current_admission") is not False
+                or d["evidence"] != [ref.get("source_locator")]):
+            raise ValueError("invalid card omission evidence")
+        cell_evidence[key].add(ref["source_locator"])
+        cells[key]["reviewed_card_omission"] = {
+            "source_locator": ref["source_locator"], "source_patch": ref["source_patch"],
+            "passive_absence_confirmed": False, "current_admission": False}
     _decisions(policy["dimension_decisions"], cells, cell_evidence)
     counts = Counter(c["status"] for c in cells.values())
     ic = Counter(i["status"] for i in issues.values())

@@ -2099,7 +2099,15 @@ def apply_single_item_static_closure(projection, review, closure):
                 or ref["map"] != "summoners_rift" or ref["mode"] != "standard_balance"
                 or ref["upstream_independence"] != "unresolved" or ref["current_admission"] is not False):
             raise ValueError("invalid scoped closure reference")
-        if (not ref["components"] or type(ref["price"]) is not int or type(ref["combine_gold"]) is not int
+        no_recipe = ref.get("recipe_kind") == "no_recipe"
+        if no_recipe:
+            publisher = next(r for r in projection["rows"] if r["entity_id"] == e)["publisher_depth"]
+            if (ref["components"] != [] or type(ref["price"]) is not int
+                    or ref["price"] <= 0 or type(ref["combine_gold"]) is not int
+                    or ref["combine_gold"] != 0
+                    or not any(p["parameters"].get("no_recipe") is True for p in publisher)):
+                raise ValueError("invalid closure no-recipe reference")
+        elif (not ref["components"] or type(ref["price"]) is not int or type(ref["combine_gold"]) is not int
                 or ref["combine_gold"] < 0 or any(c["entity_id"] not in ids or type(c["gold"]) is not int
                     or c["gold"] <= 0 for c in ref["components"])
                 or sum(c["gold"] for c in ref["components"]) + ref["combine_gold"] != ref["price"]):
@@ -2126,7 +2134,7 @@ def apply_single_item_static_closure(projection, review, closure):
                     evidence[dim]["state"] = "source_reference_partial"
             put("identity_and_availability", "item_card_identity")
             put("price", "price")
-            put("recipe_or_upgrade", "recipe")
+            put("recipe_or_upgrade", "no_recipe" if ref.get("recipe_kind") == "no_recipe" else "recipe")
             for key in ref["stats"]:
                 put("complete_stat_set", key)
             for key in ref["effect"]:
