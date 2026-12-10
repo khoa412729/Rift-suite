@@ -104,10 +104,14 @@
           "commit": "ecc6be0ffd885d20f9621c38809e66f46e4a4612",
           "run_id": 48218384347,
           "check": "Core 133 tests and reference artifact verified; scoped C0 accepted; C1/C2 partial, no canonical release."
+        },
+        {
+          "file": "tools/research_lookup.py",
+          "check": "Cross-domain matched batch candidate, native CI pending; previous strict item batch all four CI passed."
         }
       ],
       "blocker": "No internal access blocker; comprehensive audit and field provenance mapping still in progress.",
-      "next_action": "C0: refresh existing inventory and join read-in-place R2 to consumer factual dependencies, applicability denominators and unique gaps."
+      "next_action": "C0/C4: use batch exact-scope reference navigation and existing demand projections to identify explicit gaps across domains; distinguish unknown/other-scope from missing coverage."
     },
     {
       "id": "RC-005",
@@ -498,7 +502,7 @@
           "check": "item_rift_scope: 183 section-reviewed claims, 769 pending; native CI pending."
         }
       ],
-      "next_action": "C3 standard Summoner's Rift only: review remaining main gameplay sections, classify historical/shop availability and variants, close numeric/trigger/interaction gaps; never import AAA/ARAM/Adventure-only items or values; no patch carry-forward."
+      "next_action": "Continue C3/C4 knowledge delivery and five outstanding equipment effect leads using strict item batch, cross-domain reference batches and exact source review. No implicit patch or mode carry-forward."
     },
     {
       "id": "RC-009",
@@ -861,6 +865,104 @@
     "evidence": "knowledge/consumer_demand.json",
     "next": "Resolve five locator-only effects through publisher or owner UI, verify current shop and coefficients; qualify stacking and damage order with evidence.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
-    "core_ci": 48457785725
+    "core_ci": 48457785725,
+    "acceleration": {
+      "owner_direction": "Parallel with C1-C4 knowledge delivery; no competing roadmap or runtime",
+      "fundamentals_ref": "1755347e639db23b6992c593aaf749a7343564b6",
+      "method_refs": [
+        "agent-harness/resource/acceptance-v1.2.0.json",
+        "agent-harness/orchestration/README.md",
+        "automation/unified-runtime/README.md"
+      ],
+      "a1_a2": {
+        "state": "candidate_native_ci_pending",
+        "previous": {
+          "commit": "7d78f19c5c6d10abea8b98f76cea9e9a4d586881",
+          "ci": [
+            {
+              "name": "Suite core QA",
+              "workflow_id": 444112445,
+              "run_id": 48456723221,
+              "conclusion": "success"
+            },
+            {
+              "name": "Suite laboratory QA",
+              "workflow_id": 444112446,
+              "run_id": 48456723215,
+              "conclusion": "success"
+            },
+            {
+              "name": "Suite strategy QA",
+              "workflow_id": 444112448,
+              "run_id": 48456722957,
+              "conclusion": "success"
+            },
+            {
+              "name": "Suite Yi Lab QA",
+              "workflow_id": 444998482,
+              "run_id": 48456723209,
+              "conclusion": "success"
+            }
+          ],
+          "core_tests": 188,
+          "item_batch": {
+            "queries": 175,
+            "baseline_visits": 522025,
+            "batch_visits": 2986
+          }
+        },
+        "next": "Verify cross-domain batch parity and native QA; apply batch outputs to remaining research queues; keep strict item lookup."
+      },
+      "a3": {
+        "state": "host_protocol_adapted",
+        "knowledge_queue": "active_development existing C4; preserve next and evidence",
+        "acceleration_queue": "RC-004/008 alongside C4",
+        "recovery": "Read live HEAD and CI; if HEAD moved, rebase scope through a fresh read, not a blind retry; expected-head fast-forward only. No second registry or background runtime."
+      },
+      "a4": {
+        "state": "host_read_only_four_workflow_observed_ACC_production_unchanged",
+        "observation": {
+          "commit": "4bf1fc4694d81a93d47afbbc804af01ea955d6a8",
+          "event": "pull_request",
+          "source": "GitHub connector exact commit workflow runs",
+          "runs": [
+            {
+              "name": "Suite core QA",
+              "workflow_id": 444112445,
+              "run_id": 48458327884,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Suite laboratory QA",
+              "workflow_id": 444112446,
+              "run_id": 48458327931,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Suite strategy QA",
+              "workflow_id": 444112448,
+              "run_id": 48458327908,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Suite Yi Lab QA",
+              "workflow_id": 444998482,
+              "run_id": 48458328035,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "release_admitted": false
+        },
+        "blockers": [
+          "ACC currently monitors one selected Suite workflow; target set and production permission/acceptance need separate validation",
+          "No autonomous research, dispatch, or background Chat activation"
+        ]
+      },
+      "rollback": "Revert candidate commit only; preserve later knowledge changes and all evidence. Do not reset branch."
+    }
   }
 }
