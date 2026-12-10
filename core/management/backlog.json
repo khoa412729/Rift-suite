@@ -805,7 +805,7 @@
         }
       ],
       "blocker": "No authorized in-game observations or raw capture available.",
-      "next_action": "Deferred: no client; retain protocol/conflicts; no invented observations."
+      "next_action": "Deferred by owner 2026-12-10: retain existing protocol/conflicts; do not collect client evidence or request routine manual observations during internal development. Acceptance unchanged."
     },
     {
       "id": "RC-019",
@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3 spell × spell static completion",
-    "client_observations": "deferred_for_internal_development_only",
+    "active_batch": "C3 remaining non-empirical cross-domain knowledge",
+    "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "candidate_native_ci_pending",
+    "status": "spell_pair_static_ci_pass_external_empirical_deferred",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Spell × spell static review complete; defer exact current component observations to RC-018 when client evidence exists. Return to remaining C3 work without repeating this static review.",
+    "next": "Review existing C3 coverage for rune × rune, rune × spell, item × rune and item × spell; advance only missing source-backed or conditional static work, then C4. No champion-specific cross-interactions until champion phase. Do not repeat spell × spell static review or wait for client.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1069,7 +1069,7 @@
           "conclusion": "success"
         }
       ],
-      "status": "static_review_complete_candidate_ci_pending_empirical_deferred",
+      "status": "static_review_ci_pass_empirical_deferred",
       "prior_queue": "C3/C4 equipment and combat resolution retained; champion-specific interaction deferred.",
       "followup": {
         "core": 48465043589,
@@ -1115,8 +1115,79 @@
         "findings": 10,
         "conditional_scenarios": 19,
         "empirical_deferred": true,
-        "release_admitted": false
+        "release_admitted": false,
+        "tested_commit": "5f75b16f0fc9821b02f50f5075aea2acea949f48",
+        "ci": [
+          {
+            "name": "Suite core QA",
+            "id": 48470312976,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48470312791,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48470312973,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48470312763,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
       }
+    },
+    "empirical_deferral": {
+      "owner_direction_date": "2026-12-10",
+      "scope": [
+        "new_game_client_observation",
+        "practice_tool",
+        "new_manual_capture_or_replay",
+        "actual_match_outcome",
+        "physical_device_owner_usage",
+        "external_independent_gameplay_validation"
+      ],
+      "state": "deferred_not_waived",
+      "applies_to": "all internal development domains",
+      "reopen": "new relevant evidence becomes available or explicit owner direction",
+      "existing_protocols": "preserved",
+      "existing_release_gates": "unchanged",
+      "automated_technical_qa": "required",
+      "spell_pair_tested_commit": "5f75b16f0fc9821b02f50f5075aea2acea949f48",
+      "spell_pair_ci": [
+        {
+          "name": "Suite core QA",
+          "id": 48470312976,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48470312791,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48470312973,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48470312763,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
     }
   }
 }
