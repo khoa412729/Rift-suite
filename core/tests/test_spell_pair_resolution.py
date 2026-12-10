@@ -75,8 +75,8 @@ class SpellPairResolutionTests(unittest.TestCase):
 
     def test_parameter_receipts_and_scope(self):
         r=self.d["spell_pair_resolution"]
-        self.assertEqual(len(r["parameter_references"]),18)
-        self.assertEqual(len({x["id"] for x in r["parameter_references"]}),18)
+        self.assertEqual(len(r["parameter_references"]),34)
+        self.assertEqual(len({x["id"] for x in r["parameter_references"]}),34)
         self.assertEqual(r["stats"]["exact_target_parameter_references"],1)
         for p in r["pairs"]:
             a,b=p["entities"]
@@ -123,3 +123,37 @@ class SpellPairResolutionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             spell_pair_scenario("smite_tier_candidate",consumed_stacks=7.5,first_threshold=8,
                 second_threshold=20,base_damage=600,first_damage=1000,second_damage=1400)
+
+    def test_new_parameter_lineage(self):
+        q=spell_pair_reference(self.d,self.rows,"spell:exhaust","spell:smite")
+        params={x["id"]:x for x in q["parameter_references"]}
+        self.assertEqual(params["smite_champion_damage_7_1g"]["value"],40)
+        self.assertEqual(params["smite_burn_7_3f"]["value"],[18,158])
+        self.assertFalse(q["current_admission"])
+        q=spell_pair_reference(self.d,self.rows,"spell:barrier","spell:teleport")
+        self.assertIn("barrier_duration",q["parameter_reference_ids"])
+        self.assertIn("teleport_cooldown_current",q["parameter_reference_ids"])
+
+    def test_exhaust_distinct_damage_channels(self):
+        r=spell_pair_scenario("exhaust_component_comparison",champion_cast_damage=40,
+            monster_cast_damage=1400,jungle_burn_damage=100,reduction=.4,
+            champion_cast_eligible=True,monster_cast_eligible=False,jungle_burn_eligible=True)
+        for k,v in (("champion_cast",24),("monster_cast",1400),("jungle_burn",60)):
+            self.assertAlmostEqual(r["result"][k],v)
+        self.assertIsNone(r["result"]["actual_eligibility"])
+        self.assertFalse(r["current_interaction_admitted"])
+
+    def test_shield_expiry_order_candidates(self):
+        for t,expected in ((2.49,(30,30)),(2.5,(30,100)),(2.51,(100,100))):
+            r=spell_pair_scenario("shield_expiry_comparison",eligible_damage=100,
+                shield=70,tick_time=t,expiry_time=2.5)["result"]
+            self.assertEqual((r["tick_first_health_damage"],r["expiry_first_health_damage"]),expected)
+            self.assertIsNone(r["actual_equal_timestamp_priority"])
+
+    def test_repeat_debuff_policy_candidates(self):
+        r=spell_pair_scenario("repeat_debuff_comparison",first_ratio=.4,second_ratio=.4,
+            first_remaining=1,second_duration=2.5)["result"]
+        self.assertAlmostEqual(r["strongest_only"],.4)
+        self.assertAlmostEqual(r["multiplicative"],.64)
+        self.assertAlmostEqual(r["additive_capped"],.8)
+        self.assertIsNone(r["actual_overlap_policy"])

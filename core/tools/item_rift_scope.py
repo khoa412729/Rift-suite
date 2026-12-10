@@ -1008,6 +1008,32 @@ def spell_pair_scenario(key, **inputs):
         result = {"conditional_tier":tier,
                   "conditional_monster_damage":inputs[("base_damage","first_damage","second_damage")[tier]],
                   "actual_cast_charges":None,"actual_champion_damage":None}
+    elif key == "exhaust_component_comparison":
+        _check_reference_inputs({"champion_cast_damage":"number","monster_cast_damage":"number",
+                                 "jungle_burn_damage":"number","reduction":"ratio",
+                                 "champion_cast_eligible":"bool","monster_cast_eligible":"bool",
+                                 "jungle_burn_eligible":"bool"}, inputs)
+        result = {k: inputs[k+"_damage"] * (1-inputs["reduction"] if inputs[k+"_eligible"] else 1)
+                  for k in ("champion_cast","monster_cast","jungle_burn")}
+        result["actual_eligibility"] = None
+    elif key == "shield_expiry_comparison":
+        _check_reference_inputs({"eligible_damage":"number","shield":"number",
+                                 "tick_time":"number","expiry_time":"number"}, inputs)
+        damage, shield = inputs["eligible_damage"], inputs["shield"]
+        t, e = inputs["tick_time"], inputs["expiry_time"]
+        before = min(damage, shield) if t <= e else 0
+        after = min(damage, shield) if t < e else 0
+        result = {"tick_first_health_damage":damage-before,
+                  "expiry_first_health_damage":damage-after,
+                  "actual_equal_timestamp_priority":None}
+    elif key == "repeat_debuff_comparison":
+        _check_reference_inputs({"first_ratio":"ratio","second_ratio":"ratio",
+                                 "first_remaining":"number","second_duration":"number"}, inputs)
+        a = inputs["first_ratio"] if inputs["first_remaining"] > 0 else 0
+        b = inputs["second_ratio"] if inputs["second_duration"] > 0 else 0
+        result = {"strongest_only":max(a,b),"multiplicative":1-(1-a)*(1-b),
+                  "additive_capped":min(1,a+b),"actual_overlap_policy":None,
+                  "actual_refresh_duration":None}
     else:
         raise ValueError("unknown spell pair scenario")
     return {"scenario":key,"result":result,"status":"conditional_arithmetic_only",

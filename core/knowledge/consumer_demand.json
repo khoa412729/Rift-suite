@@ -56552,7 +56552,8 @@
           "heal_repeat_factor",
           "heal_repeat_base",
           "heal_speed",
-          "heal_speed_duration"
+          "heal_speed_duration",
+          "heal_base_6_0"
         ]
       },
       {
@@ -56580,7 +56581,8 @@
         "current_admission": false,
         "parameter_reference_ids": [
           "ignite_wounds_history",
-          "heal_repeat_factor"
+          "heal_repeat_factor",
+          "ignite_total_damage"
         ]
       },
       {
@@ -56610,7 +56612,9 @@
         ],
         "current_admission": false,
         "parameter_reference_ids": [
-          "cleanse_immunity"
+          "cleanse_immunity",
+          "exhaust_slow",
+          "exhaust_range"
         ]
       },
       {
@@ -56633,7 +56637,12 @@
           "tick_schedule",
           "expiry_priority"
         ],
-        "current_admission": false
+        "current_admission": false,
+        "parameter_reference_ids": [
+          "barrier_strength",
+          "barrier_duration",
+          "ignite_total_damage"
+        ]
       },
       {
         "id": "exhaust_damage",
@@ -56651,16 +56660,27 @@
           "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
           "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
           "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
-          "https://support.riotgames.com/en-us/wild-rift/gameplay/spells/"
+          "https://support.riotgames.com/en-us/wild-rift/gameplay/spells/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1g/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/"
         ],
-        "relation": "Riot support describes outgoing damage reduction; 7.2 true damage modifier statement names items/runes only. No spell damage reduction result follows.",
+        "relation": "Riot support describes outgoing damage reduction; 7.2 true damage modifier statement names items/runes only. No spell damage reduction result follows. Separate champion cast, monster cast, and jungle burn; no Exhaust eligibility inferred from damage type.",
         "unknown": [
           "ignite_true_damage",
           "smite_monster_cast",
           "smite_jungle_burn",
           "already_applied_dot"
         ],
-        "current_admission": false
+        "current_admission": false,
+        "parameter_reference_ids": [
+          "exhaust_slow",
+          "exhaust_range",
+          "ignite_total_damage",
+          "smite_champion_damage_7_1g",
+          "smite_burn_7_3f",
+          "smite_burn_followup_ticks",
+          "smite_burn_bonus_health_7_3"
+        ]
       },
       {
         "id": "ghost_takedown",
@@ -56682,7 +56702,12 @@
           "smite_champion_target",
           "current_extension"
         ],
-        "current_admission": false
+        "current_admission": false,
+        "parameter_reference_ids": [
+          "ghost_duration",
+          "ghost_extension",
+          "smite_champion_damage_7_1g"
+        ]
       },
       {
         "id": "movement",
@@ -56713,7 +56738,14 @@
           "flash_while_slowed",
           "buff_persistence"
         ],
-        "current_admission": false
+        "current_admission": false,
+        "parameter_reference_ids": [
+          "exhaust_slow",
+          "ghost_duration",
+          "ghost_extension",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
+        ]
       },
       {
         "id": "teleport_channel",
@@ -56754,9 +56786,10 @@
           "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
           "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
           "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
-          "https://support.riotgames.com/en-us/wild-rift/gameplay/spells/"
+          "https://support.riotgames.com/en-us/wild-rift/gameplay/spells/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1g/"
         ],
-        "relation": "3.5 explicitly removed Challenger/Challenging Smite; 2024 support retains obsolete variant text. 7.3 introduces two consumed-stack upgrade thresholds and removes cast heal. 3.5 champion-target numbers historical only.",
+        "relation": "3.5 explicitly removed Challenger/Challenging Smite; 2024 support retains obsolete variant text. 7.3 introduces two consumed-stack upgrade thresholds and removes cast heal. 3.5 champion-target numbers historical only. 7.1g supersedes the old champion damage with 40 true damage at all levels. 7.3f specifies jungle burn base 18–158 and armor/MR ratios .20, not champion cast values. Current upgraded champion cast eligibility remains unresolved.",
         "unknown": [
           "champion_target_eligibility",
           "charge_recharge",
@@ -56771,7 +56804,15 @@
           "smite_champion_steal_duration",
           "smite_tiers",
           "smite_consumed_stacks",
-          "smite_cast_heal_removed"
+          "smite_cast_heal_removed",
+          "smite_champion_damage_7_1g",
+          "smite_burn_7_3f",
+          "smite_burn_armor_7_3f",
+          "smite_burn_mr_7_3f",
+          "smite_burn_bonus_health_7_3",
+          "smite_burn_followup_ticks",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
         ]
       },
       {
@@ -56802,7 +56843,8 @@
           "smite_cast_heal_removed",
           "smite_large_monster_heal",
           "smite_jungle_heal",
-          "heal_repeat_factor"
+          "heal_repeat_factor",
+          "heal_base_6_0"
         ]
       },
       {
@@ -56867,7 +56909,11 @@
           "cast_or_effect_order",
           "current_scope_evidence"
         ],
-        "parameter_reference_ids": []
+        "parameter_reference_ids": [
+          "barrier_strength",
+          "barrier_duration",
+          "ignite_total_damage"
+        ]
       },
       {
         "entities": [
@@ -56907,7 +56953,12 @@
           "current_scope_evidence"
         ],
         "parameter_reference_ids": [
-          "cleanse_immunity"
+          "cleanse_immunity",
+          "barrier_strength",
+          "barrier_duration",
+          "ignite_total_damage",
+          "exhaust_slow",
+          "exhaust_range"
         ]
       },
       {
@@ -56946,7 +56997,17 @@
           "cast_or_effect_order",
           "current_scope_evidence"
         ],
-        "parameter_reference_ids": []
+        "parameter_reference_ids": [
+          "barrier_strength",
+          "barrier_duration",
+          "ignite_total_damage",
+          "exhaust_slow",
+          "exhaust_range",
+          "smite_champion_damage_7_1g",
+          "smite_burn_7_3f",
+          "smite_burn_followup_ticks",
+          "smite_burn_bonus_health_7_3"
+        ]
       },
       {
         "entities": [
@@ -56983,7 +57044,16 @@
           "cast_or_effect_order",
           "current_scope_evidence"
         ],
-        "parameter_reference_ids": []
+        "parameter_reference_ids": [
+          "barrier_strength",
+          "barrier_duration",
+          "ignite_total_damage",
+          "exhaust_slow",
+          "ghost_duration",
+          "ghost_extension",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
+        ]
       },
       {
         "entities": [
@@ -57022,7 +57092,16 @@
           "cast_or_effect_order",
           "current_scope_evidence"
         ],
-        "parameter_reference_ids": []
+        "parameter_reference_ids": [
+          "barrier_strength",
+          "barrier_duration",
+          "ignite_total_damage",
+          "exhaust_slow",
+          "ghost_duration",
+          "ghost_extension",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
+        ]
       },
       {
         "entities": [
@@ -57067,7 +57146,11 @@
           "heal_repeat_factor",
           "heal_repeat_base",
           "heal_speed",
-          "heal_speed_duration"
+          "heal_speed_duration",
+          "barrier_strength",
+          "barrier_duration",
+          "ignite_total_damage",
+          "heal_base_6_0"
         ]
       },
       {
@@ -57109,7 +57192,10 @@
         ],
         "parameter_reference_ids": [
           "ignite_wounds_history",
-          "heal_repeat_factor"
+          "heal_repeat_factor",
+          "barrier_strength",
+          "barrier_duration",
+          "ignite_total_damage"
         ]
       },
       {
@@ -57160,7 +57246,18 @@
           "smite_champion_steal_duration",
           "smite_tiers",
           "smite_consumed_stacks",
-          "smite_cast_heal_removed"
+          "smite_cast_heal_removed",
+          "barrier_strength",
+          "barrier_duration",
+          "ignite_total_damage",
+          "smite_champion_damage_7_1g",
+          "smite_burn_7_3f",
+          "smite_burn_armor_7_3f",
+          "smite_burn_mr_7_3f",
+          "smite_burn_bonus_health_7_3",
+          "smite_burn_followup_ticks",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
         ]
       },
       {
@@ -57171,7 +57268,8 @@
         "family": "channel",
         "question": "shield persistence and cast interruption",
         "reference_ids": [
-          "teleport_channel"
+          "teleport_channel",
+          "barrier_pool"
         ],
         "same_player_loadout_legal": null,
         "contexts": {
@@ -57202,7 +57300,10 @@
         "parameter_reference_ids": [
           "teleport_cooldown_current",
           "teleport_channel",
-          "teleport_early_limit"
+          "teleport_early_limit",
+          "barrier_strength",
+          "barrier_duration",
+          "ignite_total_damage"
         ]
       },
       {
@@ -57244,7 +57345,9 @@
           "current_scope_evidence"
         ],
         "parameter_reference_ids": [
-          "cleanse_immunity"
+          "cleanse_immunity",
+          "exhaust_slow",
+          "exhaust_range"
         ]
       },
       {
@@ -57285,7 +57388,14 @@
           "reapply_during_immunity"
         ],
         "parameter_reference_ids": [
-          "cleanse_immunity"
+          "cleanse_immunity",
+          "exhaust_slow",
+          "exhaust_range",
+          "ignite_total_damage",
+          "smite_champion_damage_7_1g",
+          "smite_burn_7_3f",
+          "smite_burn_followup_ticks",
+          "smite_burn_bonus_health_7_3"
         ]
       },
       {
@@ -57326,7 +57436,13 @@
           "current_scope_evidence"
         ],
         "parameter_reference_ids": [
-          "cleanse_immunity"
+          "cleanse_immunity",
+          "exhaust_slow",
+          "exhaust_range",
+          "ghost_duration",
+          "ghost_extension",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
         ]
       },
       {
@@ -57369,7 +57485,13 @@
           "current_scope_evidence"
         ],
         "parameter_reference_ids": [
-          "cleanse_immunity"
+          "cleanse_immunity",
+          "exhaust_slow",
+          "exhaust_range",
+          "ghost_duration",
+          "ghost_extension",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
         ]
       },
       {
@@ -57381,7 +57503,8 @@
         "question": "whether removal changes wounds/Heal eligibility; same-event order",
         "reference_ids": [
           "cleanse_debuff",
-          "ignite_wounds"
+          "ignite_wounds",
+          "repeat_heal"
         ],
         "same_player_loadout_legal": null,
         "contexts": {
@@ -57416,7 +57539,14 @@
         "parameter_reference_ids": [
           "cleanse_immunity",
           "ignite_wounds_history",
-          "heal_repeat_factor"
+          "heal_repeat_factor",
+          "exhaust_slow",
+          "exhaust_range",
+          "ignite_total_damage",
+          "heal_repeat_base",
+          "heal_speed",
+          "heal_speed_duration",
+          "heal_base_6_0"
         ]
       },
       {
@@ -57461,7 +57591,10 @@
         "parameter_reference_ids": [
           "cleanse_immunity",
           "ignite_wounds_history",
-          "heal_repeat_factor"
+          "heal_repeat_factor",
+          "exhaust_slow",
+          "exhaust_range",
+          "ignite_total_damage"
         ]
       },
       {
@@ -57515,7 +57648,17 @@
           "smite_champion_steal_duration",
           "smite_tiers",
           "smite_consumed_stacks",
-          "smite_cast_heal_removed"
+          "smite_cast_heal_removed",
+          "exhaust_slow",
+          "exhaust_range",
+          "smite_champion_damage_7_1g",
+          "smite_burn_7_3f",
+          "smite_burn_armor_7_3f",
+          "smite_burn_mr_7_3f",
+          "smite_burn_bonus_health_7_3",
+          "smite_burn_followup_ticks",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
         ]
       },
       {
@@ -57526,7 +57669,8 @@
         "family": "channel",
         "question": "cast during channel, cancellation and immunity",
         "reference_ids": [
-          "teleport_channel"
+          "teleport_channel",
+          "cleanse_debuff"
         ],
         "same_player_loadout_legal": null,
         "contexts": {
@@ -57559,7 +57703,10 @@
         "parameter_reference_ids": [
           "teleport_cooldown_current",
           "teleport_channel",
-          "teleport_early_limit"
+          "teleport_early_limit",
+          "cleanse_immunity",
+          "exhaust_slow",
+          "exhaust_range"
         ]
       },
       {
@@ -57570,7 +57717,8 @@
         "family": "repeat_debuff",
         "question": "strongest-only, refresh or stacking; independent targets",
         "reference_ids": [
-          "cleanse_debuff"
+          "cleanse_debuff",
+          "exhaust_damage"
         ],
         "same_player_loadout_legal": null,
         "contexts": {
@@ -57599,7 +57747,14 @@
           "refresh_vs_stack"
         ],
         "parameter_reference_ids": [
-          "cleanse_immunity"
+          "cleanse_immunity",
+          "exhaust_slow",
+          "exhaust_range",
+          "ignite_total_damage",
+          "smite_champion_damage_7_1g",
+          "smite_burn_7_3f",
+          "smite_burn_followup_ticks",
+          "smite_burn_bonus_health_7_3"
         ]
       },
       {
@@ -57637,7 +57792,13 @@
           "cast_or_effect_order",
           "current_scope_evidence"
         ],
-        "parameter_reference_ids": []
+        "parameter_reference_ids": [
+          "exhaust_slow",
+          "ghost_duration",
+          "ghost_extension",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
+        ]
       },
       {
         "entities": [
@@ -57676,7 +57837,13 @@
           "cast_or_effect_order",
           "current_scope_evidence"
         ],
-        "parameter_reference_ids": []
+        "parameter_reference_ids": [
+          "exhaust_slow",
+          "ghost_duration",
+          "ghost_extension",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
+        ]
       },
       {
         "entities": [
@@ -57686,7 +57853,9 @@
         "family": "movement",
         "question": "slow and Heal speed boost; healing independent of damage reduction",
         "reference_ids": [
-          "movement"
+          "movement",
+          "repeat_heal",
+          "exhaust_damage"
         ],
         "same_player_loadout_legal": null,
         "contexts": {
@@ -57717,7 +57886,24 @@
           "cast_or_effect_order",
           "current_scope_evidence"
         ],
-        "parameter_reference_ids": []
+        "parameter_reference_ids": [
+          "exhaust_slow",
+          "ghost_duration",
+          "ghost_extension",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc",
+          "heal_repeat_factor",
+          "heal_repeat_base",
+          "heal_speed",
+          "heal_speed_duration",
+          "heal_base_6_0",
+          "exhaust_range",
+          "ignite_total_damage",
+          "smite_champion_damage_7_1g",
+          "smite_burn_7_3f",
+          "smite_burn_followup_ticks",
+          "smite_burn_bonus_health_7_3"
+        ]
       },
       {
         "entities": [
@@ -57756,7 +57942,15 @@
           "true_damage_eligibility",
           "expiry_mid_dot"
         ],
-        "parameter_reference_ids": []
+        "parameter_reference_ids": [
+          "exhaust_slow",
+          "exhaust_range",
+          "ignite_total_damage",
+          "smite_champion_damage_7_1g",
+          "smite_burn_7_3f",
+          "smite_burn_followup_ticks",
+          "smite_burn_bonus_health_7_3"
+        ]
       },
       {
         "entities": [
@@ -57799,7 +57993,15 @@
           "jungle_burn_eligibility",
           "true_damage_modifier"
         ],
-        "parameter_reference_ids": []
+        "parameter_reference_ids": [
+          "exhaust_slow",
+          "exhaust_range",
+          "ignite_total_damage",
+          "smite_champion_damage_7_1g",
+          "smite_burn_7_3f",
+          "smite_burn_followup_ticks",
+          "smite_burn_bonus_health_7_3"
+        ]
       },
       {
         "entities": [
@@ -57809,7 +58011,8 @@
         "family": "channel",
         "question": "slow/damage modifier vs interruption",
         "reference_ids": [
-          "teleport_channel"
+          "teleport_channel",
+          "exhaust_damage"
         ],
         "same_player_loadout_legal": null,
         "contexts": {
@@ -57841,7 +58044,14 @@
         "parameter_reference_ids": [
           "teleport_cooldown_current",
           "teleport_channel",
-          "teleport_early_limit"
+          "teleport_early_limit",
+          "exhaust_slow",
+          "exhaust_range",
+          "ignite_total_damage",
+          "smite_champion_damage_7_1g",
+          "smite_burn_7_3f",
+          "smite_burn_followup_ticks",
+          "smite_burn_bonus_health_7_3"
         ]
       },
       {
@@ -57878,7 +58088,13 @@
           "cast_or_effect_order",
           "current_scope_evidence"
         ],
-        "parameter_reference_ids": []
+        "parameter_reference_ids": [
+          "exhaust_slow",
+          "ghost_duration",
+          "ghost_extension",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
+        ]
       },
       {
         "entities": [
@@ -57916,7 +58132,13 @@
           "cast_or_effect_order",
           "current_scope_evidence"
         ],
-        "parameter_reference_ids": []
+        "parameter_reference_ids": [
+          "exhaust_slow",
+          "ghost_duration",
+          "ghost_extension",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
+        ]
       },
       {
         "entities": [
@@ -57956,7 +58178,13 @@
           "cast_or_effect_order",
           "current_scope_evidence"
         ],
-        "parameter_reference_ids": []
+        "parameter_reference_ids": [
+          "exhaust_slow",
+          "ghost_duration",
+          "ghost_extension",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
+        ]
       },
       {
         "entities": [
@@ -57994,7 +58222,13 @@
           "cast_or_effect_order",
           "current_scope_evidence"
         ],
-        "parameter_reference_ids": []
+        "parameter_reference_ids": [
+          "exhaust_slow",
+          "ghost_duration",
+          "ghost_extension",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
+        ]
       },
       {
         "entities": [
@@ -58045,7 +58279,18 @@
           "smite_champion_steal_duration",
           "smite_tiers",
           "smite_consumed_stacks",
-          "smite_cast_heal_removed"
+          "smite_cast_heal_removed",
+          "exhaust_slow",
+          "ghost_duration",
+          "ghost_extension",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc",
+          "smite_champion_damage_7_1g",
+          "smite_burn_7_3f",
+          "smite_burn_armor_7_3f",
+          "smite_burn_mr_7_3f",
+          "smite_burn_bonus_health_7_3",
+          "smite_burn_followup_ticks"
         ]
       },
       {
@@ -58128,7 +58373,13 @@
           "cast_or_effect_order",
           "current_scope_evidence"
         ],
-        "parameter_reference_ids": []
+        "parameter_reference_ids": [
+          "exhaust_slow",
+          "ghost_duration",
+          "ghost_extension",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
+        ]
       },
       {
         "entities": [
@@ -58170,7 +58421,13 @@
           "cast_or_effect_order",
           "current_scope_evidence"
         ],
-        "parameter_reference_ids": []
+        "parameter_reference_ids": [
+          "exhaust_slow",
+          "ghost_duration",
+          "ghost_extension",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
+        ]
       },
       {
         "entities": [
@@ -58210,7 +58467,11 @@
           "cast_or_effect_order",
           "current_scope_evidence"
         ],
-        "parameter_reference_ids": []
+        "parameter_reference_ids": [
+          "ghost_duration",
+          "ghost_extension",
+          "smite_champion_damage_7_1g"
+        ]
       },
       {
         "entities": [
@@ -58264,7 +58525,18 @@
           "smite_champion_steal_duration",
           "smite_tiers",
           "smite_consumed_stacks",
-          "smite_cast_heal_removed"
+          "smite_cast_heal_removed",
+          "ghost_duration",
+          "ghost_extension",
+          "smite_champion_damage_7_1g",
+          "smite_burn_7_3f",
+          "smite_burn_armor_7_3f",
+          "smite_burn_mr_7_3f",
+          "smite_burn_bonus_health_7_3",
+          "smite_burn_followup_ticks",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc",
+          "exhaust_slow"
         ]
       },
       {
@@ -58275,7 +58547,8 @@
         "family": "channel",
         "question": "speed persistence and cast during channel",
         "reference_ids": [
-          "teleport_channel"
+          "teleport_channel",
+          "movement"
         ],
         "same_player_loadout_legal": null,
         "contexts": {
@@ -58308,7 +58581,12 @@
         "parameter_reference_ids": [
           "teleport_cooldown_current",
           "teleport_channel",
-          "teleport_early_limit"
+          "teleport_early_limit",
+          "exhaust_slow",
+          "ghost_duration",
+          "ghost_extension",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
         ]
       },
       {
@@ -58357,7 +58635,8 @@
           "heal_repeat_factor",
           "heal_repeat_base",
           "heal_speed",
-          "heal_speed_duration"
+          "heal_speed_duration",
+          "heal_base_6_0"
         ]
       },
       {
@@ -58406,7 +58685,9 @@
           "heal_repeat_base",
           "heal_speed",
           "heal_speed_duration",
-          "ignite_wounds_history"
+          "ignite_wounds_history",
+          "heal_base_6_0",
+          "ignite_total_damage"
         ]
       },
       {
@@ -58458,7 +58739,8 @@
           "smite_cast_heal_removed",
           "smite_large_monster_heal",
           "smite_jungle_heal",
-          "heal_repeat_factor"
+          "heal_repeat_factor",
+          "heal_base_6_0"
         ]
       },
       {
@@ -58469,7 +58751,8 @@
         "family": "channel",
         "question": "ally selection/range and cast during channel",
         "reference_ids": [
-          "teleport_channel"
+          "teleport_channel",
+          "repeat_heal"
         ],
         "same_player_loadout_legal": null,
         "contexts": {
@@ -58504,7 +58787,12 @@
         "parameter_reference_ids": [
           "teleport_cooldown_current",
           "teleport_channel",
-          "teleport_early_limit"
+          "teleport_early_limit",
+          "heal_repeat_factor",
+          "heal_repeat_base",
+          "heal_speed",
+          "heal_speed_duration",
+          "heal_base_6_0"
         ]
       },
       {
@@ -58548,7 +58836,8 @@
         ],
         "parameter_reference_ids": [
           "ignite_wounds_history",
-          "heal_repeat_factor"
+          "heal_repeat_factor",
+          "ignite_total_damage"
         ]
       },
       {
@@ -58604,7 +58893,16 @@
           "smite_consumed_stacks",
           "smite_cast_heal_removed",
           "ignite_wounds_history",
-          "heal_repeat_factor"
+          "heal_repeat_factor",
+          "smite_champion_damage_7_1g",
+          "smite_burn_7_3f",
+          "smite_burn_armor_7_3f",
+          "smite_burn_mr_7_3f",
+          "smite_burn_bonus_health_7_3",
+          "smite_burn_followup_ticks",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc",
+          "ignite_total_damage"
         ]
       },
       {
@@ -58615,7 +58913,8 @@
         "family": "channel",
         "question": "periodic damage interruption and target death",
         "reference_ids": [
-          "teleport_channel"
+          "teleport_channel",
+          "ignite_wounds"
         ],
         "same_player_loadout_legal": null,
         "contexts": {
@@ -58648,7 +58947,10 @@
         "parameter_reference_ids": [
           "teleport_cooldown_current",
           "teleport_channel",
-          "teleport_early_limit"
+          "teleport_early_limit",
+          "ignite_wounds_history",
+          "heal_repeat_factor",
+          "ignite_total_damage"
         ]
       },
       {
@@ -58707,7 +59009,15 @@
           "smite_champion_steal_duration",
           "smite_tiers",
           "smite_consumed_stacks",
-          "smite_cast_heal_removed"
+          "smite_cast_heal_removed",
+          "smite_champion_damage_7_1g",
+          "smite_burn_7_3f",
+          "smite_burn_armor_7_3f",
+          "smite_burn_mr_7_3f",
+          "smite_burn_bonus_health_7_3",
+          "smite_burn_followup_ticks",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
         ]
       },
       {
@@ -58764,7 +59074,15 @@
           "smite_champion_steal_duration",
           "smite_tiers",
           "smite_consumed_stacks",
-          "smite_cast_heal_removed"
+          "smite_cast_heal_removed",
+          "smite_champion_damage_7_1g",
+          "smite_burn_7_3f",
+          "smite_burn_armor_7_3f",
+          "smite_burn_mr_7_3f",
+          "smite_burn_bonus_health_7_3",
+          "smite_burn_followup_ticks",
+          "smite_jungle_speed",
+          "smite_jungle_speed_ooc"
         ]
       },
       {
@@ -58819,7 +59137,7 @@
       "total_pairs": 45,
       "publisher_general_relation_pairs": 2,
       "current_admitted": 0,
-      "parameter_references": 18,
+      "parameter_references": 34,
       "exact_target_parameter_references": 1,
       "component_mapped_pairs": 45,
       "component_question_groups": 178
@@ -59110,6 +59428,256 @@
         ],
         "status": "historical_publisher_reference",
         "current_interaction_admitted": false
+      },
+      {
+        "id": "barrier_strength",
+        "entity_id": "spell:barrier",
+        "source_patch": "6.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+        "section": "Summoner Spells / barrier",
+        "parameter": "shield_range",
+        "value": [
+          120,
+          560
+        ],
+        "boundary": "Capacity, not damage-type eligibility",
+        "claim_ids": [
+          "breadth-6.0-spell-barrier-shield-amount-range-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "barrier_duration",
+        "entity_id": "spell:barrier",
+        "source_patch": "6.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+        "section": "Summoner Spells / barrier",
+        "parameter": "duration_seconds",
+        "value": 2.5,
+        "boundary": "Tick/expiry priority unknown",
+        "claim_ids": [
+          "breadth-6.0-spell-barrier-effect-duration-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "heal_base_6_0",
+        "entity_id": "spell:heal",
+        "source_patch": "6.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+        "section": "Summoner Spells / heal",
+        "parameter": "heal_range",
+        "value": [
+          110,
+          400
+        ],
+        "boundary": "Supersedes 4.4 base range",
+        "claim_ids": [
+          "breadth-6.0-spell-heal-heal-amount-range-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "exhaust_slow",
+        "entity_id": "spell:exhaust",
+        "source_patch": "6.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+        "section": "Summoner Spells / exhaust",
+        "parameter": "initial_slow_ratio",
+        "value": 0.35,
+        "boundary": "Decay and overlap not established",
+        "claim_ids": [
+          "breadth-6.0-spell-exhaust-effect-slow-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "exhaust_range",
+        "entity_id": "spell:exhaust",
+        "source_patch": "6.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+        "section": "Summoner Spells / exhaust",
+        "parameter": "cast_range_publisher_units",
+        "value": 600,
+        "boundary": "Not movement distance",
+        "claim_ids": [
+          "spells1-6.0-exhaust-effect-cast-range-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "ignite_total_damage",
+        "entity_id": "spell:ignite",
+        "source_patch": "3.1",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/",
+        "section": "Summoner Spells / ignite",
+        "parameter": "true_damage_range",
+        "value": [
+          72,
+          380
+        ],
+        "boundary": "Total only; no tick interval",
+        "claim_ids": [
+          "spells1-3.1-ignite-damage-true-range-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "ghost_duration",
+        "entity_id": "spell:ghost",
+        "source_patch": "2.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-2/",
+        "section": "Summoner Spells / ghost",
+        "parameter": "initial_duration_seconds",
+        "value": 8,
+        "boundary": "Historical only",
+        "claim_ids": [
+          "spells1-2.2-ghost-effect-duration-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "ghost_extension",
+        "entity_id": "spell:ghost",
+        "source_patch": "2.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-2/",
+        "section": "Summoner Spells / ghost",
+        "parameter": "takedown_extension_seconds",
+        "value": 6,
+        "boundary": "Qualifying takedown; spell kill credit unknown",
+        "claim_ids": [
+          "spells1-2.2-ghost-effect-takedown-extension-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "smite_champion_damage_7_1g",
+        "entity_id": "spell:smite",
+        "source_patch": "7.1g",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1g/",
+        "section": "SPELLS / Chilling Smite",
+        "parameter": "champion_true_damage",
+        "value": 40,
+        "boundary": "Supersedes 3.5 damage; 7.3 upgrade eligibility not confirmed",
+        "claim_ids": [],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "smite_burn_7_3f",
+        "entity_id": "spell:smite",
+        "source_patch": "7.3f",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "section": "SYSTEMS / Smite",
+        "parameter": "burn_base_range",
+        "value": [
+          18,
+          158
+        ],
+        "boundary": "Jungle burn, not champion cast",
+        "claim_ids": [
+          "7.3f-smite-burn"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "smite_burn_armor_7_3f",
+        "entity_id": "spell:smite",
+        "source_patch": "7.3f",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "section": "SYSTEMS / Smite",
+        "parameter": "burn_bonus_armor_ratio",
+        "value": 0.2,
+        "boundary": "Jungle burn only",
+        "claim_ids": [
+          "7.3f-smite-armor"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "smite_burn_mr_7_3f",
+        "entity_id": "spell:smite",
+        "source_patch": "7.3f",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "section": "SYSTEMS / Smite",
+        "parameter": "burn_bonus_mr_ratio",
+        "value": 0.2,
+        "boundary": "Jungle burn only",
+        "claim_ids": [
+          "7.3f-smite-mr"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "smite_burn_bonus_health_7_3",
+        "entity_id": "spell:smite",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "SYSTEMS / Smite Adjustments",
+        "parameter": "burn_bonus_health_ratio",
+        "value": 0.03,
+        "boundary": "Publisher .03 vs unadmitted community .04",
+        "claim_ids": [
+          "spells1-7.3-smite-burn-bonus-health-ratio-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "smite_burn_followup_ticks",
+        "entity_id": "spell:smite",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "SYSTEMS / Smite Adjustments",
+        "parameter": "max_followup_ticks",
+        "value": 2,
+        "boundary": "After attack stops; no alignment or Exhaust eligibility",
+        "claim_ids": [
+          "spells1-7.3-smite-burn-additional-ticks-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "smite_jungle_speed",
+        "entity_id": "spell:smite",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "SYSTEMS / Smite Upgrade Rules",
+        "parameter": "jungle_river_speed_in_combat",
+        "value": 0.05,
+        "boundary": "Fully upgraded; jungle/river only",
+        "claim_ids": [
+          "spells1-7.3-smite-effect-jungle-river-movement-speed-ratio-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
+      },
+      {
+        "id": "smite_jungle_speed_ooc",
+        "entity_id": "spell:smite",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "SYSTEMS / Smite Upgrade Rules",
+        "parameter": "jungle_river_speed_out_of_combat",
+        "value": 0.1,
+        "boundary": "Fully upgraded; jungle/river only",
+        "claim_ids": [
+          "spells1-7.3-smite-effect-jungle-river-ooc-movement-speed-ratio-20261209"
+        ],
+        "status": "historical_publisher_reference",
+        "current_interaction_admitted": false
       }
     ],
     "followup": {
@@ -59171,9 +59739,34 @@
           "sources": [
             "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/"
           ]
+        },
+        {
+          "subject": "smite_champion_damage_lineage",
+          "resolution": "7.1g publisher changes 38–183.6 to 40; 7.3g community tooltip corroborates but does not verify 7.3h eligibility.",
+          "sources": [
+            "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1g/",
+            "https://wrstats.app/en/spells/smite"
+          ],
+          "status": "historical_publisher_reference"
+        },
+        {
+          "subject": "smite_burn_health_ratio",
+          "resolution": "7.3 publisher .03 vs 7.3g community .04; no current coefficient selected.",
+          "sources": [
+            "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "https://wrstats.app/en/spells/smite"
+          ],
+          "status": "discovery_only"
         }
       ],
-      "limitations": "Exact target parameter is not a full current pair admission. No client."
+      "limitations": "Exact target parameter is not a full current pair admission. No client.",
+      "latest_batch": {
+        "baseline": "5aaf009e4d68dcb37fbf8d1455b1d78d6bead5ed",
+        "source_review_date": "2026-12-10",
+        "added_parameter_references": 16,
+        "corrected_pair_reference_links": 9,
+        "scope": "historical reference only"
+      }
     }
   }
 }

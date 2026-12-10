@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3 spell pair parameter and component followup",
+    "active_batch": "C3 spell pair damage channels and source lineage",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Resolve recent Heal mark duration, Ignite/Exhaust component removal by Cleanse, true damage eligibility, repeated debuffs, channel cancellation, upgraded Smite champion cast. Spell-only scope; preserve unknowns.",
+    "next": "Resolve repeat-Heal mark duration, Cleanse component removal, Exhaust true-damage eligibility, repeated-debuff stacking and Teleport interrupt/refund; preserve unknowns.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1030,7 +1030,7 @@
       ]
     },
     "spell_pair_resolution": {
-      "baseline": "932205470443d0e259d0ac5f6ac0449f685b9d60",
+      "baseline": "5aaf009e4d68dcb37fbf8d1455b1d78d6bead5ed",
       "evidence": "knowledge/consumer_demand.json#spell_pair_resolution",
       "stats": {
         "identities": 9,
@@ -1039,7 +1039,7 @@
         "total_pairs": 45,
         "publisher_general_relation_pairs": 2,
         "current_admitted": 0,
-        "parameter_references": 18,
+        "parameter_references": 34,
         "exact_target_parameter_references": 1,
         "component_mapped_pairs": 45,
         "component_question_groups": 178
@@ -1074,6 +1074,13 @@
         "laboratory": 48465043653,
         "strategy": 48465043590,
         "conclusion": "success"
+      },
+      "latest_batch": {
+        "baseline": "5aaf009e4d68dcb37fbf8d1455b1d78d6bead5ed",
+        "source_review_date": "2026-12-10",
+        "added_parameter_references": 16,
+        "corrected_pair_reference_links": 9,
+        "scope": "historical reference only"
       }
     }
   }
