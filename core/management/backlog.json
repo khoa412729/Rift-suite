@@ -108,6 +108,10 @@
         {
           "file": "tools/research_lookup.py",
           "check": "Cross-domain matched batch candidate, native CI pending; previous strict item batch all four CI passed."
+        },
+        {
+          "file": "tools/refresh_research.py",
+          "check": "Integrated shared snapshot and indexed consumer joins candidate; native QA pending."
         }
       ],
       "blocker": "No internal access blocker; comprehensive audit and field provenance mapping still in progress.",
@@ -911,7 +915,19 @@
             "batch_visits": 2986
           }
         },
-        "next": "Verify cross-domain batch parity and native QA; apply batch outputs to remaining research queues; keep strict item lookup."
+        "next": "Verify integrated refresh and native QA; use the same existing entrypoint for subsequent C1-C4 knowledge batches.",
+        "integration": {
+          "state": "candidate_native_ci_pending",
+          "entrypoint": "python -m tools.refresh_research --write",
+          "baseline": "aed2bdb4b9bba5f1636d9daadd0e525bbee158e4",
+          "changes": [
+            "Invocation-local shared inputs across existing reports and component/consumer projections",
+            "Reuse exact identity index in Laboratory/Yi model reference joins and one-pass Strategist rule presence set",
+            "Count actual JSON loader calls and verified R2 pair reads in existing native unittest"
+          ],
+          "acceptance": "Existing report and demand bytes unchanged in check mode, all consumer projection results identical, one load per nine named JSON inputs and one verified R2 pair; full native QA unchanged.",
+          "limitations": "No provider usage, wall time or actual AI intake throughput savings claimed; no new knowledge rows in this candidate."
+        }
       },
       "a3": {
         "state": "host_protocol_adapted",

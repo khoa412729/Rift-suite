@@ -104,23 +104,26 @@ def classify(source,coverage,ledger,fields):
         mechanism_questions=sum(len(x["mechanism_questions"]) for x in slots),admitted_components=0,admitted_slots=0)
     return dict(summary=summary,slots=slots,components=components)
 
-def current():
+def current(*,ledger=None,fields=None,record=None):
     root=ROOT.parent
-    rec=load("knowledge/consumer_demand.json")["component_demand"]
+    rec=(load("knowledge/consumer_demand.json") if record is None else record)["component_demand"]
     source=(root/rec["source"]["path"]).read_bytes()
     coverage=(root/rec["source"]["coverage_path"]).read_bytes()
     if blob_sha(source)!=rec["source"]["blob"] or blob_sha(coverage)!=rec["source"]["coverage_blob"]:
         raise ValueError("model declaration source drift; re-review classification")
-    return classify(source.decode(),json.loads(coverage),load("knowledge/research.json")["records"],
-                    load("knowledge/fields.json")["domains"]["ability"])
+    ledger=load("knowledge/research.json")["records"] if ledger is None else ledger
+    fields=load("knowledge/fields.json") if fields is None else fields
+    return classify(source.decode(),json.loads(coverage),ledger,fields["domains"]["ability"])
 
-def refresh(write=False):
+def refresh(write=False,*,ledger=None,fields=None):
     # Only derived component projection; preserve source provenance and acceptance history.
     path=ROOT/"knowledge/consumer_demand.json"
     record=load("knowledge/consumer_demand.json")
     from tools.consumer_demand import live_demand_updates
-    result=current()
-    live=live_demand_updates()
+    ledger=load("knowledge/research.json")["records"] if ledger is None else ledger
+    fields=load("knowledge/fields.json") if fields is None else fields
+    result=current(ledger=ledger,fields=fields,record=record)
+    live=live_demand_updates(ledger=ledger,record=record)
     changed=(any(record["component_demand"][key]!=value for key,value in result.items()) or
              any(record[key]!=value for key,value in live.items()))
     if changed and write:

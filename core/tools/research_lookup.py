@@ -12,18 +12,23 @@ def lookup(records, entity, field, patch, region, mode):
     return {"state":state, "exact":groups,
             "historical_or_other_scope_ids":sorted(r["id"] for r in other), "canonical_value":None}
 
+def index_by_entity_field(records):
+    """Ephemeral exact identity index; no scope filtering or evidence promotion."""
+    from collections import defaultdict
+    index=defaultdict(list)
+    for row in records:
+        index[(row["entity_id"],row["field"])].append(row)
+    return index
+
+
 def lookup_many(records, queries):
     """Batch exact lookups with one ephemeral index, retaining existing semantics.
 
     Generic ledger navigation only: strict standard-Rift item section review
     remains the responsibility of item_rift_scope, never this index.
     """
-    from collections import defaultdict
-    index=defaultdict(list)
-    visits=0
-    for row in records:
-        visits+=1
-        index[(row["entity_id"],row["field"])].append(row)
+    index=index_by_entity_field(records)
+    visits=sum(len(rows) for rows in index.values())
     results=[]
     candidate_visits=0
     for query in queries:

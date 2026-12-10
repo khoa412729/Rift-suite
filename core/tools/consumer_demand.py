@@ -4,6 +4,7 @@ from collections import defaultdict, Counter
 from pathlib import Path
 from tools.check_research_batch import load
 from tools.r2_local_reader import read_originals
+from tools.research_lookup import index_by_entity_field
 import json
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -49,28 +50,30 @@ def project(k,claims,me,ledger,aliases):
                     nominal_slots_exact_ranked_global=len({r["entity_id"] for r in a if r["entity_id"] in identities and (r["patch"],r["region"],r["mode"])==("7.3g","global","ranked") and r["value"] is not None}),
                     distinct_subability_ids=sorted({r["entity_id"] for r in a if r["entity_id"] in subids}),
                     unresolved_ability_ids=sorted({r["entity_id"] for r in a if r["entity_id"] not in identities and r["entity_id"] not in subids}))
+    rule_entities={r["entity_id"] for r in ledger if r["field"]=="effect.rule" and r["value"] is not None}
     queue=[dict(entity_id=i,roles=sorted(demands[i]),scope="reference_rule_missing",consumer="strategist_existing_mechanism_index")
-           for i in sorted(demands) if not any(r["entity_id"]==i and r["field"]=="effect.rule" and r["value"] is not None for r in ledger)]
+           for i in sorted(demands) if i not in rule_entities]
     return dict(roster=len(champions),nominal_slots=len(identities),role_counts=[sum(r in me["roles"][n] for n in champions) for r in range(5)],
                 strategy_capability_rows=sum(mapped.values())+len(unresolved),exact_name=mapped["exact_name"],
                 explicit_name_alias=mapped["explicit_name_alias"],unresolved_rows=len(unresolved),distinct_resolved_slots=len(demands),coverage=coverage(ledger),
                 unresolved_capability_rows=unresolved,ready_mechanism_rule_queue=queue)
 
-def current():
+def current(*,ledger=None,record=None,originals=None):
     root=ROOT.parent
-    k,_=read_originals(root/"laboratory",load("baseline/r2_manifest.json"))
+    k,_=read_originals(root/"laboratory",load("baseline/r2_manifest.json")) if originals is None else originals
     claims=json.loads((root/"strategy/v1c/research/claims.json").read_text())["claims"]
     rules=json.loads((root/"strategy/v1c/research/interaction_rules.json").read_text())["mechanismEngine"]
-    rec=load("knowledge/consumer_demand.json")
-    ledger=load("knowledge/research.json")["records"]
+    rec=load("knowledge/consumer_demand.json") if record is None else record
+    ledger=load("knowledge/research.json")["records"] if ledger is None else ledger
     return k,claims,rules,ledger,rec
 
 
 def model_projection(k,p,lab,metadata,research,tags,ledger,strategy_queue):
     """Join existing consumer inventories to factual reference IDs. No simulation."""
     def eid(n,s):return "ability:"+slug(n)+"-"+s.lower()
+    index=index_by_entity_field(ledger)
     def refs(entity,field):
-        return sorted(r["id"] for r in ledger if r["entity_id"]==entity and r["field"]==field and r["value"] is not None)
+        return sorted(r["id"] for r in index.get((entity,field),()) if r["value"] is not None)
     slots={eid(c["name"],a["slot"]):a for c in k["champions"] for a in c["abilities"]}
     local=sorted(eid(c["name"],s) for c in lab["roster"]["details"] for s in c["localSlots"] if s not in c["coreSlots"])
     all_lab={eid(c["name"],s) for c in lab["roster"]["details"] for s in set(c["coreSlots"]+c["localSlots"])}
@@ -105,13 +108,14 @@ def model_projection(k,p,lab,metadata,research,tags,ledger,strategy_queue):
                         name_mismatches=mismatch,research_seeds=len(seeds),source_question_count=sum(x["question_count"] for x in seeds),
                         seed_rule_refs=sum(bool(x["core_rule_refs"]) for x in seeds),seeds=seeds,shared_strategy_yi_missing_rule=shared))
 
-def current_models(strategy_queue=None):
+def current_models(strategy_queue=None,*,ledger=None,record=None,originals=None):
     root=ROOT.parent
-    k,p=read_originals(root/"laboratory",load("baseline/r2_manifest.json"))
+    k,p=read_originals(root/"laboratory",load("baseline/r2_manifest.json")) if originals is None else originals
     def read(relative):return json.loads((root/relative).read_text())
-    rec=load("knowledge/consumer_demand.json")
+    rec=load("knowledge/consumer_demand.json") if record is None else record
+    ledger=load("knowledge/research.json")["records"] if ledger is None else ledger
     return model_projection(k,p,read("laboratory/quality/coverage.json"),read("yi-lab/data/champion_metadata.json"),
-         read("yi-lab/data/champion_research.json"),read("yi-lab/data/mechanism_map.json"),load("knowledge/research.json")["records"],
+         read("yi-lab/data/champion_research.json"),read("yi-lab/data/mechanism_map.json"),ledger,
          rec["ready_mechanism_rule_queue"] if strategy_queue is None else strategy_queue)
 
 
@@ -126,9 +130,10 @@ def scoped_reference_projection(entities,ledger):
                          for scope,rows in sorted(by_entity[entity].items())])
             for entity in entities]
 
-def live_demand_updates():
-    """Refresh only derived current coverage and queues; identity review stays explicit."""
-    k,c,m,l,rec=current()
+def live_demand_updates(*,ledger=None,record=None):
+    """Refresh derived queues from one invocation-local snapshot; no persistent cache."""
+    originals=read_originals(ROOT.parent/"laboratory",load("baseline/r2_manifest.json"))
+    k,c,m,l,rec=current(ledger=ledger,record=record,originals=originals)
     actual=project(k,c,m,l,rec["identity_aliases"])
     for key in ("roster","nominal_slots","role_counts","strategy_capability_rows","exact_name",
                 "explicit_name_alias","unresolved_rows","distinct_resolved_slots"):
@@ -138,7 +143,7 @@ def live_demand_updates():
         raise ValueError("capability identity review required")
     queue=actual["ready_mechanism_rule_queue"]
     return dict(inventory=dict(rec["inventory"],after=actual["coverage"]),
-                ready_mechanism_rule_queue=queue,model_demand=dict(rec["model_demand"],**current_models(queue)))
+                ready_mechanism_rule_queue=queue,model_demand=dict(rec["model_demand"],**current_models(queue,ledger=l,record=rec,originals=originals)))
 
 def main():
     k,c,m,l,rec=current()
