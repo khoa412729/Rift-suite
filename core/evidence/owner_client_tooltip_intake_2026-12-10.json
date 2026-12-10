@@ -13,8 +13,8 @@
   "policy": "Internal documentary review only. File inventory is not claim coverage. Sample facts are literal visible UI observations, not independent gameplay observations, canonical admission, exact patch or legal-mode proof. Preserve conflicts. Map-specific records require explicit scope; do not import ARAM variants. Existing rights and release gates remain. No raw images in repository. Owner confirms supplied batch is the current patch as of 2026-12-10; prioritize owner evidence for visible compatible fields. Numeric patch label and independent gameplay verification remain separate.",
   "counts": {
     "files": 165,
-    "visually_reviewed": 93,
-    "pending": 72,
+    "visually_reviewed": 125,
+    "pending": 40,
     "gameplay_tests": 0,
     "canonical_admissions": 0,
     "direct_owner_attachments": 1
@@ -2780,224 +2780,658 @@
           "name": "Screenshot_2026-12-10-21-58-37-633_com.riotgames.league.wildriftvn.jpg",
           "bytes": 991160,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "c9b7884af7746672c656078054dd496ddeb222a54632b8911be51f1e6571d69c",
+            "entity_candidate": "Sói Hai Đầu",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "first_spawn_s": 20,
+              "respawn_s": 110,
+              "rewards": [
+                "experience",
+                "gold"
+              ]
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1iFP-RhPDO2cRqAjV38OQznyW1GYOfJik",
           "name": "Screenshot_2026-12-10-21-58-49-500_com.riotgames.league.wildriftvn.jpg",
           "bytes": 966363,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "deeef6051d9ccadbea73ed8e6af8ed94e63d80c5677806e3fb8135907f48757a",
+            "entity_candidate": "Khổng Lồ Đá Xanh",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "active_until_minute": 6,
+              "first_spawn_s": 20,
+              "respawn_s": 150,
+              "buff_duration_s": 90,
+              "buff_granted_by": [
+                "kill",
+                "collect dropped buff"
+              ]
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1olu4wLaWTQjqk4zyrM_XChvF7YCkixhR",
           "name": "Screenshot_2026-12-10-21-58-51-823_com.riotgames.league.wildriftvn.jpg",
           "bytes": 945276,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "94869a9cd8aca01d4f099688c6dfebf8f41af096363bccaae8ba85c0a6735084",
+            "entity_candidate": "Khổng Lồ Đá Xanh",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "buff_duration_s": 90,
+              "ability_haste": 15,
+              "restores_mana_or_energy_per_second": true,
+              "transfers_to_enemy_champion_killer": true
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1qe9XRv7_IOESacj3k_A101UdtTtEE0jr",
           "name": "Screenshot_2026-12-10-21-58-53-932_com.riotgames.league.wildriftvn.jpg",
           "bytes": 975943,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "95e569d4dd038b530c5658ac07a6e8b706ce4e0a56acd7795811dc885273ec66",
+            "entity_candidate": "Khổng Lồ Đá Xanh Cường Hóa",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "active_minutes": [
+                6,
+                11
+              ],
+              "evolution_minute": 6,
+              "respawn_s": 150,
+              "buff_duration_s": 90
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1T3iELyT-wzBO2mZtvXeTi5KYmEYrE88h",
           "name": "Screenshot_2026-12-10-21-59-00-760_com.riotgames.league.wildriftvn.jpg",
           "bytes": 990418,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "5ee115d700cc1ef30cd8490482df4f42568e328b357f2608f54f575fe264b1b8",
+            "entity_candidate": "Khổng Lồ Đá Xanh Cường Hóa",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "ability_haste": 15,
+              "restores_mana_or_energy_per_second": true,
+              "transfers_to_enemy_champion_killer": true,
+              "jungler_kill_drops_ally_collectible_buff": true,
+              "dropped_buff_lifetime_s": 45,
+              "collection_method": "stand on drop briefly"
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1CLNOGZhXJ3gDlCLJ5wBb877vmG_G4xZC",
           "name": "Screenshot_2026-12-10-21-59-08-139_com.riotgames.league.wildriftvn.jpg",
           "bytes": 997203,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "d57d381f8449955412b250629891b37a64e4575714475fe77a87a7b6f463a174",
+            "entity_candidate": "Khổng Lồ Đá Xanh Tiến Hóa",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "active_from_minute": 11,
+              "evolution_minute": 11,
+              "respawn_s": 150,
+              "buff_duration_s": 90,
+              "recipient": "killer and living teammates"
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1ZDCRU59RQ-OqkByY0pqUXFoe42nMxqay",
           "name": "Screenshot_2026-12-10-21-59-10-305_com.riotgames.league.wildriftvn.jpg",
           "bytes": 969984,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "95280779f5ad1becc5875be5243684adade68b55a3f5dbb1c3aa82ee2f652c84",
+            "entity_candidate": "Khổng Lồ Đá Xanh Tiến Hóa",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "buff_duration_s": 90,
+              "recipient": "killer and living teammates",
+              "ability_haste": 15,
+              "restores_mana_or_energy_per_second": true,
+              "transfers_to_enemy_champion_killer": true
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "10zuItHa8NS3ZEkT0I6gFx3wODquTECrW",
           "name": "Screenshot_2026-12-10-21-59-15-086_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1114094,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "c2faf499c42a886410d607814092d6e341b5b8f062b7f53806f6694f3972847f",
+            "entity_candidate": "Baron Nashor",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "buff_duration_s": 120,
+              "grants": [
+                "attack damage",
+                "ability power",
+                "armor",
+                "magic resistance"
+              ],
+              "recall_channel_s": 3,
+              "empowers_minions_near_allied_champion": true
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1ijD-DbrwXXYP3-31Gz8pEZXV8jHUzO8s",
           "name": "Screenshot_2026-12-10-21-59-22-030_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1050185,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "568d62471b98b4d5cd36227d7486cec64410bb79d580d026411420c048ec96de",
+            "entity_candidate": "Sứ Giả Khe Nứt",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "spawn_s": 360,
+              "respawns": false,
+              "despawn_displayed_s": 690,
+              "despawn_delayed_if_in_combat": true,
+              "back_eye_opens_periodically": true
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1a_Wb3_M3HnkW72tavunzrxbugQ5bUrbF",
           "name": "Screenshot_2026-12-10-21-59-24-944_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1056039,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "2bdbc83632286db9755d4e5cdffbc4e8cecff321c49399eb3de71c9a4d5cede0",
+            "entity_candidate": "Sứ Giả Khe Nứt",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "back_eye_hit_true_damage_ratio_of_herald_max_health": 0.05,
+              "killer_rewards": [
+                "experience",
+                "gold",
+                "summon ability"
+              ],
+              "buff_reduces_recall_time": true,
+              "killing_summoned_herald_rewards_xp_gold": true
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "193ixCaTbCBpfl4XV2jj4Gw9k_YpfpueQ",
           "name": "Screenshot_2026-12-10-21-59-30-057_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1039307,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "1718a452e0a0d48d3d8d7e80e09c1a8b82defe85cd32cbcac190698a8741853b",
+            "entity_candidate": "Sứ Giả Khe Nứt",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "killing_summoned_herald_rewards_xp_gold": true,
+              "summoned_herald_moves_and_charges_nearest_enemy_turret": true,
+              "buff_reduces_recall_time": true
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1-1Y-rlZ_OMW207g_3ar22bx1Rsyncpke",
           "name": "Screenshot_2026-12-10-21-59-37-450_com.riotgames.league.wildriftvn.jpg",
           "bytes": 820875,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "3db5e523124a3b48afc89161e29e053e07b27aacc16656d3b8ba0d85b8f9672f",
+            "entity_candidate": "Bụi Cỏ",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "hides_from_enemy_vision": true,
+              "revealed_if_enemy_has_vision_inside": true
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1nMm1WoSi2h_ZBCCn5pxCkixCbrtz6B-z",
           "name": "Screenshot_2026-12-10-21-59-42-427_com.riotgames.league.wildriftvn.jpg",
           "bytes": 907180,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "01a6718434e18818340acbb94fb77cdaa28f979e0a63c4591200fd6166278314",
+            "entity_candidate": "Phong Vực",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "active_minutes": [
+                2,
+                6
+              ],
+              "locations": "paths to left and right of mid-lane turret",
+              "movement_speed_bonus_when_moving_with_wind": true
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "19JoaoVp1G3q2Uw_gsDnPyze65GWXR9vT",
           "name": "Screenshot_2026-12-10-21-59-46-083_com.riotgames.league.wildriftvn.jpg",
           "bytes": 906012,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "f51b6f9295b5f3bc4314df0a9796df77e1917c663262166d5fbb4bc690641f20",
+            "entity_candidate": "Mắt Xanh / Máy Quét Oracle / Mắt Kiểm Soát",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "green_ward_visible_to_allies_only": true,
+              "green_ward_grants_area_vision": true,
+              "oracle_reveals_enemy_wards_traps_and_enemies_in_fog": true,
+              "control_ward_visible_to_both_teams": true,
+              "control_ward_disables_and_reveals_enemy_green_wards_and_traps": true,
+              "control_ward_reveals_nearby_camouflaged_champions": true
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1n-e-pxo7rar2XhxmjgmZqB7vPrQPrr5t",
           "name": "Screenshot_2026-12-10-21-59-48-960_com.riotgames.league.wildriftvn.jpg",
           "bytes": 881830,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "a3143a737f3ebae6710f34320a9ba9fec57389adfd31336786cd4f6fccca959a",
+            "entity_candidate": "Mắt Xanh / Máy Quét Oracle / Mắt Kiểm Soát",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "control_ward_disables_and_reveals_enemy_green_wards_and_traps": true,
+              "control_ward_reveals_nearby_camouflaged_champions": true,
+              "placed_control_ward_disappears_if_owner_uses_green_ward_or_oracle_after_placement": true
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1o4stIgSZ7TXBzC4Rh2EQ87dDHVTykE_X",
           "name": "Screenshot_2026-12-10-21-59-51-230_com.riotgames.league.wildriftvn.jpg",
           "bytes": 968752,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "f814d31b5034bf673107922f64fa0729e378d326860c0f0a25f5ead7b7b74d72",
+            "entity_candidate": "Chim Biến Dị Đầu Đàn",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "first_spawn_s": 20,
+              "respawn_s": 110,
+              "pack_damage_significant": true
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1Jjl0tPdAf3bvTuO6FHH5v8hh1mK70DAh",
           "name": "Screenshot_2026-12-10-21-59-53-813_com.riotgames.league.wildriftvn.jpg",
           "bytes": 952921,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "7a0546c1c07495ab64328ef692dc5d0043ec4a0a968c903d56c4691df880ff5a",
+            "entity_candidate": "Chim Biến Dị Đầu Đàn",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "respawn_s": 110,
+              "rewards": [
+                "experience",
+                "gold"
+              ]
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1Yhz2W6PrWAg4EY6N1uRmsdMoGUKDaXpv",
           "name": "Screenshot_2026-12-10-21-59-57-183_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1084732,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "95a01b838d768c2e65a2b98efd2b1cb336501a528998d4cdaa27d984e11e5be2",
+            "entity_candidate": "Yêu Quái Gai Đỏ",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "active_until_minute": 6,
+              "first_spawn_s": 20,
+              "respawn_s": 150,
+              "buff_duration_s": 90
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1FjHNzmeZJZKOxHGXO4vTT6j3Eh4TCsc4",
           "name": "Screenshot_2026-12-10-22-00-00-379_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1106716,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "50bd19739be3ef065ea69304bea194d8029b0ef6ce1740645cb12973a61b0e70",
+            "entity_candidate": "Yêu Quái Gai Đỏ",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "buff_duration_s": 90,
+              "trigger": "basic attack",
+              "melee_slow": 0.2,
+              "ranged_slow": 0.06,
+              "slow_duration_s": 3,
+              "true_damage_per_second": true,
+              "transfers_to_enemy_champion_killer": true
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1OJRe_f25Zb2CYpObI3IDdGR72Che4b7Y",
           "name": "Screenshot_2026-12-10-22-00-03-386_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1096311,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "0493645f7f4763064f6b39310dac8324b8ec936df631e9c4d76665d4d830ccb8",
+            "entity_candidate": "Yêu Quái Gai Đỏ Cường Hóa",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "active_minutes": [
+                6,
+                11
+              ],
+              "evolution_minute": 6,
+              "respawn_s": 150,
+              "buff_duration_s": 90
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1roG8PhJGhP-EiC5FsjE_wxHeYJ1mxtKt",
           "name": "Screenshot_2026-12-10-22-00-06-131_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1122231,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "4f5560ca860245c28f689d708fbb0daf89b97f75b60031920f1b3c4eb3d98e5c",
+            "entity_candidate": "Yêu Quái Gai Đỏ Cường Hóa",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "buff_duration_s": 90,
+              "trigger": "basic attack",
+              "melee_slow": 0.2,
+              "ranged_slow": 0.06,
+              "slow_duration_s": 3,
+              "true_damage_per_second": true,
+              "transfers_to_enemy_champion_killer": true
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "18mzcaZlvHuhGgsuxIiox505ZvjHBXoPj",
           "name": "Screenshot_2026-12-10-22-00-08-231_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1093670,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "824b12a6bcfa9f2e2a4e555837e328b1f30439a4292027e59269885c1e88fdc1",
+            "entity_candidate": "Yêu Quái Gai Đỏ Cường Hóa",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "jungler_kill_drops_ally_collectible_buff": true,
+              "dropped_buff_lifetime_s": 45,
+              "collection_method": "stand on drop briefly",
+              "transfers_to_enemy_champion_killer": true
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1tc6OU6FAgFjw1ylxt_9J4uf_bbo7UvsI",
           "name": "Screenshot_2026-12-10-22-00-12-652_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1120925,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "cfc0f98ba546199ab4bb0ea5aeabb1cff44f61291e4c8d95036546d40a8e20e9",
+            "entity_candidate": "Yêu Quái Gai Đỏ Tiến Hóa",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "active_from_minute": 11,
+              "evolution_minute": 11,
+              "respawn_s": 150,
+              "buff_duration_s": 90,
+              "recipient": "killer and living teammates"
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1xubm-UawhrX_1pL53IDAYcCbZ9o6CszK",
           "name": "Screenshot_2026-12-10-22-00-16-072_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1140146,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "d029d5de8fa55594c01e66aee67f62291a005d881fc6189871d56621bd3bed97",
+            "entity_candidate": "Yêu Quái Gai Đỏ Tiến Hóa",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "buff_duration_s": 90,
+              "recipient": "killer and living teammates",
+              "trigger": "basic attack",
+              "melee_slow": 0.2,
+              "ranged_slow": 0.06,
+              "slow_duration_s": 3,
+              "true_damage_per_second": true,
+              "transfers_to_enemy_champion_killer": true
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1KiUNs1tjq5PvaSDBelx9hnP70hvS4A5i",
           "name": "Screenshot_2026-12-10-22-00-21-543_com.riotgames.league.wildriftvn.jpg",
           "bytes": 979864,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "ed73bb63eab7ac0cda6e89e5d420be44de94e20ba326fe424d37dc6d4847c24e",
+            "entity_candidate": "Cổng",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "first_spawn_s": 450,
+              "relocates_periodically": true,
+              "initial_uses": 2,
+              "max_simultaneous_players": 2,
+              "use_recharge_s": 10,
+              "remaining_uses_lost_on_relocation": true,
+              "pair_disabled_after_use_s": 10
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1VflDdU3nVND3PL1o7np3suCjiA6BGExL",
           "name": "Screenshot_2026-12-10-22-00-23-530_com.riotgames.league.wildriftvn.jpg",
           "bytes": 939180,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "7692cb5b18bfd84044adbba1dec7b99cf76b136674ce4df4022f2048dfb9de6c",
+            "entity_candidate": "Cổng",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "use_recharge_s": 10,
+              "remaining_uses_lost_on_relocation": true,
+              "pair_disabled_after_use_s": 10,
+              "activation": "press turret button near portal; short channel to paired portal"
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1SXGf5ENbVf2oU62okWfaYifLLVI3YR73",
           "name": "Screenshot_2026-12-10-22-00-28-881_com.riotgames.league.wildriftvn.jpg",
           "bytes": 974209,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "b169b8126023b5de388937e523abe1a1d32a02143f50303997d59a58c7772e7a",
+            "entity_candidate": "Hạt Thông Nổ",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "sprout_respawn_s": 240,
+              "maturation_s": 20,
+              "immature_sprout_cannot_activate": true,
+              "destroyed_by_one_attack": true,
+              "knocks_units_away": true
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1weoIh1X3Ry5gpTT3zEb_yZ_o-yy8iRPH",
           "name": "Screenshot_2026-12-10-22-00-33-295_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1001516,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "bfcdd171330f5513150086510ced4c5051f2fa333acd4d63d9587b734e2a2c13",
+            "entity_candidate": "Hạt Thông Nổ",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "destroyed_by_one_basic_attack": true,
+              "knockback_targets": [
+                "champions",
+                "summoned monsters",
+                "monsters"
+              ],
+              "traps_unaffected": true,
+              "sprout_respawn_s": 240,
+              "maturation_s": 20
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1I6yZpjU56VBzc9StLZCNC0RIclF0WZox",
           "name": "Screenshot_2026-12-10-22-00-40-370_com.riotgames.league.wildriftvn.jpg",
           "bytes": 978249,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "9e7262edb65647c7fc3e201951448ea7739816d73c0c1f8818994693abb6eaaa",
+            "entity_candidate": "Quái Đá Cổ Đại",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "first_spawn_s": 20,
+              "respawn_s": 110,
+              "splits_into_two_smaller_units_on_death_until_minimum_size": true
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1j3PolE7ybzmbomqO7FIkQD8iK2Q_p074",
           "name": "Screenshot_2026-12-10-22-00-42-210_com.riotgames.league.wildriftvn.jpg",
           "bytes": 952196,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "13ac10e49fe178f1e9fde117426e9429c1cf153500402423776c1c0072a81671",
+            "entity_candidate": "Quái Đá Cổ Đại",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "splits_into_two_smaller_units_on_death_until_minimum_size": true,
+              "rewards": [
+                "experience",
+                "gold"
+              ]
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1HssSKORfTZswgg_5j0Dn3Y1Tt_F_8LQD",
           "name": "Screenshot_2026-12-10-22-01-02-941_com.riotgames.league.wildriftvn.jpg",
           "bytes": 969378,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "7493ac54ad1910c2f3ead4195a7f35e898069a75bd6b0e43d5134855ec6b505d",
+            "entity_candidate": "Rồng Lửa",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "first_spawn_s": 360,
+              "respawn_s": 255,
+              "despawn_time": "18:30",
+              "dragon_slayer_ad_ap_ratio": 0.04,
+              "soul_trigger": "attack or ability hits enemy champion",
+              "soul_effect": "additional damage explosion around target"
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1mcUGufIgLsBBWVD_YlKRvIn-ZJ0O7MtA",
           "name": "Screenshot_2026-12-10-22-01-06-534_com.riotgames.league.wildriftvn.jpg",
           "bytes": 961578,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "832059fe439a90847e3b7b195eeead02637a31e7517b24b83853aefaad6d5a44",
+            "entity_candidate": "Rồng Lửa",
+            "locator": "Wild Rift map guide, title and left scrollable text",
+            "facts": {
+              "first_spawn_s": 360,
+              "elemental_dragon_types": 3,
+              "next_dragon_spawn_after_kill_s": 255,
+              "terrain_changes_after_first_dragon_kill_to_next_dragon_element": true,
+              "subsequent_dragon_selection_random_without_repetition": true,
+              "max_dragons_displayed": 3
+            },
+            "scope_limit": "Owner-confirmed current client. Only visible clauses; no unshown numbers, timer interpretation, stacking, level scaling or exact effect ordering inferred."
+          }
         },
         {
           "id": "1zTGWnXT_18YKBscaqqvxBBOkef0q01Wd",
@@ -3299,7 +3733,7 @@
   "validation": {
     "unique_file_ids": true,
     "all_jpeg": true,
-    "raw_sha256_for_sample_count": 93,
+    "raw_sha256_for_sample_count": 125,
     "independent_review": false,
     "ci": "pending",
     "direct_attachment_hash_count": 1
@@ -3479,10 +3913,10 @@
   },
   "map_folder_review": {
     "state": "partial_visual_extract",
-    "reviewed": 36,
+    "reviewed": 68,
     "total": 108,
     "scope": "Wild Rift map tab, explicit other modes kept separate. Scroll continuations joined by title and overlapping text.",
-    "last_capture": "21-58-31-609",
-    "next": "Continue from 21-58-37-633."
+    "last_capture": "22-01-06-534",
+    "next": "Continue from 22-01-11-328."
   }
 }

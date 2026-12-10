@@ -1853,29 +1853,29 @@
       "baseline": "966f6f1fcfb49b6749b5b30f819bbc08a6a58bc7",
       "counts": {
         "files": 165,
-        "visually_reviewed": 93,
-        "pending": 72,
+        "visually_reviewed": 125,
+        "pending": 40,
         "gameplay_tests": 0,
         "canonical_admissions": 0,
         "direct_owner_attachments": 1
       },
-      "next": "Continue remaining 72 Map Elements images from 21-58-37-633 in capture order.",
+      "next": "Continue remaining 40 Map Elements images from 22-01-11-328 in capture order.",
       "prior_ci": [
         {
-          "id": 48579296369,
+          "id": 48583515617,
           "conclusion": "success"
         },
         {
-          "id": 48579296319,
+          "id": 48583515481,
           "conclusion": "success"
         },
         {
-          "id": 48579296305,
-          "status": "in_progress"
+          "id": 48583515512,
+          "conclusion": "success"
         },
         {
-          "id": 48579296287,
-          "status": "in_progress"
+          "id": 48583515498,
+          "conclusion": "success"
         }
       ],
       "ci": "pending",
@@ -1884,7 +1884,7 @@
       "item_folder_review": "22/22 selected tooltip images reviewed; not complete item catalog",
       "spell_folder_review": "13/13 screenshots; 8 standard spell candidates and Arena Teleport exclusion",
       "rune_folder_review": "22/22 images; 52 distinct visible rune labels",
-      "map_folder_review": "36/108 images; all three turret types, Nexus, Fountain, Honeyfruit, Gromp"
+      "map_folder_review": "68/108: jungle camps, buff evolutions, Herald, Baron, vision, portals, plants, Infernal Dragon first scrolls"
     }
   }
 }
