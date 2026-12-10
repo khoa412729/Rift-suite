@@ -207,3 +207,40 @@ class ItemGapCounter(unittest.TestCase):
             else: r["stats"]["stats.unknown"] = 1
             with self.assertRaises(ValueError):
                 single_item_gap_counter(self.projection, bad, self.intake)
+
+    def test_wave10_named_card_question_scope(self):
+        issues = {i["id"]: i for i in self.result["named_issues"]}
+        arch = issues["item:archangel-s-staff|question|publisher_detail_archangel_s_staff"]
+        self.assertEqual(arch["status"], "reference_addressed")
+        self.assertFalse(arch["reviewed_named_card"]["current_admission"])
+        mur = issues["item:muramana|question|publisher_detail_muramana"]
+        self.assertEqual(mur["status"], "source_limited")
+        self.assertIn("distinct-target", mur["reviewed_named_card"]["remaining"])
+        self.assertFalse(mur["reviewed_named_card"]["gameplay_verified"])
+        self.assertEqual(self.result["summary"]["active_document_cells"], 0)
+        cl = deepcopy(self.closure)
+        cl["gap_counter_policy"]["issue_decisions"] = [
+            d for d in cl["gap_counter_policy"]["issue_decisions"]
+            if "named_card_review" not in d]
+        before = single_item_gap_counter(self.projection, cl, self.intake)
+        count = sum("named_card_review" in d for d in self.closure["gap_counter_policy"]["issue_decisions"])
+        self.assertEqual(before["summary"]["active_named_document_issues"] -
+                         self.result["summary"]["active_named_document_issues"], count)
+        self.assertEqual(before["summary"]["dimension_counts"], self.result["summary"]["dimension_counts"])
+        for mutation in ("wrong_item", "wrong_mode", "current", "hidden_limit", "wrong_publisher"):
+            bad = deepcopy(self.closure)
+            d = next(d for d in bad["gap_counter_policy"]["issue_decisions"] if d["id"] == mur["id"])
+            review = d["named_card_review"]
+            if mutation == "wrong_item":
+                review["source_locator"] = "https://wrstats.app/en/items/manamune"
+                d["evidence"][1] = review["source_locator"]
+            elif mutation == "wrong_mode":
+                review["mode"] = "aram"
+            elif mutation == "current":
+                review["current_admission"] = True
+            elif mutation == "hidden_limit":
+                d["status"] = "reference_addressed"
+            else:
+                d["evidence"][0] = "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+            with self.assertRaises(ValueError):
+                single_item_gap_counter(self.projection, bad, self.intake)
