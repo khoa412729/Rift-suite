@@ -1,0 +1,45 @@
+import unittest
+from tools.owner_documentary import current, transform
+
+class OwnerDocumentaryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.result = current()
+        cls.rows = {(r["entity_id"], r["field"]): r for r in cls.result["rows"]}
+    def test_all_captures_and_no_admission(self):
+        s = self.result["summary"]
+        self.assertEqual(s["drive_images"], 165)
+        self.assertEqual(s["direct_attachments"], 1)
+        self.assertGreater(s["input_field_observations"], 500)
+        self.assertFalse(self.result["canonical_admission"])
+        self.assertFalse(self.result["runtime_activation_allowed"])
+        self.assertTrue(all(r["canonical_value"] is None for r in self.result["rows"]))
+    def test_bork_history_and_owner_preference(self):
+        row = self.rows["item:blade-of-the-ruined-king", "effect.target_current_health_ratio_melee"]
+        self.assertEqual(row["preferred_documentary_value"], .09)
+        self.assertIn("7.3h-bork-melee", row["matching_historical_claim_ids"])
+        self.assertIn("7.3-bork-melee", row["different_historical_claim_ids"])
+    def test_mode_and_ambiguity(self):
+        teleport = [r for r in self.result["rows"] if r["entity_id"] == "spell:teleport"]
+        self.assertTrue(teleport)
+        self.assertTrue(all(r["state"] == "mode_excluded" and r["preferred_documentary_value"] is None for r in teleport))
+        self.assertNotIn(("rune:grasp-of-the-undying", "damage.max_health_ratio"), self.rows)
+        self.assertNotIn(("spell:smite", "cooldown"), self.rows)
+        self.assertEqual(self.rows["spell:smite", "owner.cooldown_s"]["preferred_documentary_value"], 10)
+        self.assertEqual(self.rows["spell:smite", "owner.spell_charge_interval_s"]["preferred_documentary_value"], 45)
+    def test_conversions_and_source_conflicts(self):
+        self.assertEqual(transform(.0033, "times100"), .33)
+        self.assertEqual(transform(6, "minutes"), 360)
+        self.assertEqual(transform([8,20], "second"), 20)
+        self.assertEqual(self.rows["rune:lethal-tempo", "damage.bonus_as_scaling_melee"]["preferred_documentary_value"], .5)
+        for field in ("owner.slayer_missing_health_heal_ratio_intro", "owner.slayer_missing_health_heal_ratio_detail"):
+            r = self.rows["objective:ocean-dragon", field]
+            self.assertIsNone(r["preferred_documentary_value"])
+            self.assertTrue(r["source_conflict_review_required"])
+    def test_all_observations_accounted(self):
+        from tools.check_research_batch import load
+        j = load("evidence/owner_client_tooltip_intake_2026-12-10.json")
+        count = sum(len(e["facts"]) for f in j["folders"] for x in f["files"]
+                    for e in x["sample"].get("entities", [x["sample"]]))
+        count += sum(len(x["facts"]) for x in j["direct_owner_attachments"])
+        self.assertEqual(self.result["summary"]["input_field_observations"], count)

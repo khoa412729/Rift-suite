@@ -4553,5 +4553,1432 @@
     "direct_owner_attachments": 1,
     "scope": "Provided screenshots only; not full game coverage, no canonical or gameplay admission.",
     "next": "Reconcile preferred current documentary fields with existing strict item/rune/spell/system knowledge and conflict dispositions using field-level identity and compatible scope; no automatic runtime."
+  },
+  "reconciliation": {
+    "schema": 1,
+    "baseline": "e03be2ad77d7d4875ee288e8d4a95842fc6e7819",
+    "owner_priority_as_of": "2026-12-10",
+    "identity_aliases": {
+      "Găng Tay Gai / Brawler's Gloves": {
+        "entity_id": "item:brawler-s-gloves",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Long Sword / Kiếm Dài": {
+        "entity_id": "item:long-sword",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Dao Găm / Dagger": {
+        "entity_id": "item:dagger",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Nước Mắt Nữ Thần / Tear of the Goddess": {
+        "entity_id": "item:tear-of-the-goddess",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Sách Cũ / Amplifying Tome": {
+        "entity_id": "item:amplifying-tome",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Hồng Ngọc / Ruby Crystal": {
+        "entity_id": "item:ruby-crystal",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Nhẫn Thiên Khải": {
+        "entity_id": "item:ring-of-revelation",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Áo Vải / Null-Magic Mantle": {
+        "entity_id": "item:null-magic-mantle",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Giáp Lụa / Cloth Armor": {
+        "entity_id": "item:cloth-armor",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Khiên Cổ Vật / Relic Shield": {
+        "entity_id": "item:relic-shield",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Pháo Đài Sơn Thạch": {
+        "entity_id": "item:bulwark-of-the-mountain",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Pháo Đài Sơn Thạch (continuation candidate)": {
+        "entity_id": "item:bulwark-of-the-mountain",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Spectral Sickle / Liềm Ma": {
+        "entity_id": "item:spectral-sickle",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Liềm Ma / Spectral Sickle": {
+        "entity_id": "item:spectral-sickle",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Lưỡi Hái Sương Đen": {
+        "entity_id": "item:black-mist-scythe",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Giày Thường / Boots of Speed": {
+        "entity_id": "item:boots-of-speed",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Tốc Hành / Ghost": {
+        "entity_id": "spell:ghost",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Hồi Máu / Heal": {
+        "entity_id": "spell:heal",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Lá Chắn / Barrier": {
+        "entity_id": "spell:barrier",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Exhaust / Kiệt Sức": {
+        "entity_id": "spell:exhaust",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Thanh Tẩy / Cleanse": {
+        "entity_id": "spell:cleanse",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Tốc Biến / Flash": {
+        "entity_id": "spell:flash",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Thiêu Đốt / Ignite": {
+        "entity_id": "spell:ignite",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Trừng Phạt / Smite": {
+        "entity_id": "spell:smite",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Dịch Chuyển / Teleport": {
+        "entity_id": "spell:teleport",
+        "identity": "existing_ledger_identity",
+        "scope": "arena_excluded"
+      },
+      "Sốc Điện / Electrocute": {
+        "entity_id": "rune:electrocute",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Thu Thập Hắc Ám / Dark Harvest": {
+        "entity_id": "rune:dark-harvest",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Cường Lực / Press the Attack": {
+        "entity_id": "rune:empowerment",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Nhịp Độ Chết Người / Lethal Tempo": {
+        "entity_id": "rune:lethal-tempo",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Bước Chân Thần Tốc / Fleet Footwork": {
+        "entity_id": "rune:fleet-footwork",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Chinh Phục / Conqueror": {
+        "entity_id": "rune:conqueror",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Grasp of the Undying / Quyền Năng Bất Diệt": {
+        "entity_id": "rune:grasp-of-the-undying",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Guardian / Người Bảo Hộ": {
+        "entity_id": "rune:guardian",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Aery": {
+        "entity_id": "rune:aery",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Thiên Thạch Bí Ẩn / Arcane Comet": {
+        "entity_id": "rune:arcane-comet",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Tăng Tốc Pha / Phase Rush": {
+        "entity_id": "rune:phase-rush",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Đòn Phủ Đầu / First Strike": {
+        "entity_id": "rune:first-strike",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Bá Chủ Vùng Băng": {
+        "entity_id": "rune:ice-overlord",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Phát Bắn Đơn Giản / Cheap Shot": {
+        "entity_id": "rune:cheap-shot",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Tác Động Bất Chợt / Sudden Impact": {
+        "entity_id": "rune:sudden-impact",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Đòn Đánh Cường Hóa": {
+        "entity_id": "rune:empowered-attack",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Liên Kích": {
+        "entity_id": "rune:chain-assault",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Bạo Chúa": {
+        "entity_id": "rune:tyrant",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Nguyệt Quế Cao Ngạo": {
+        "entity_id": "rune:hubris",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Thu Thập Nhãn Cầu / Eyeball Collection": {
+        "entity_id": "rune:eyeball-collector",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Thợ Săn Tàn Nhẫn / Relentless Hunter": {
+        "entity_id": "rune:relentless-hunter",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Mắt Thây Ma / Zombie Ward": {
+        "entity_id": "rune:zombie-ward",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Tàn Bạo / Brutal": {
+        "entity_id": "rune:brutal",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Đắc Thắng / Triumph": {
+        "entity_id": "rune:triumph",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Sĩ Khí": {
+        "entity_id": "rune:battle-zeal",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Chốt Chặn Cuối Cùng / Last Stand": {
+        "entity_id": "rune:last-stand",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Đốn Hạ / Cut Down": {
+        "entity_id": "rune:cut-down",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Nhát Chém Ân Huệ / Coup de Grace": {
+        "entity_id": "rune:coup-de-grace",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Huyền Thoại: Tốc Độ Đánh / Legend: Alacrity": {
+        "entity_id": "rune:legend-alacrity",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Huyền Thoại: Gia Tốc / Legend: Haste": {
+        "entity_id": "rune:legend-haste",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Huyền Thoại: Hút Máu / Legend: Bloodline": {
+        "entity_id": "rune:legend-bloodline",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Tàn Phá Hủy Diệt / Demolish": {
+        "entity_id": "rune:demolish",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Suối Nguồn Sinh Mệnh / Font of Life": {
+        "entity_id": "rune:font-of-life",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Khổng Lồ Can Đảm / Courage of the Colossus": {
+        "entity_id": "rune:courage-of-the-colossus",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Vững Vàng": {
+        "entity_id": "rune:unshakeable",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Ngọn Gió Thứ Hai / Second Wind": {
+        "entity_id": "rune:second-wind",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Quả Cầu Hư Không / Nullifying Orb": {
+        "entity_id": "rune:nullifying-orb",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Giáp Cốt / Bone Plating": {
+        "entity_id": "rune:bone-plating",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Lan Tràn / Overgrowth": {
+        "entity_id": "rune:overgrowth",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Tiếp Sức / Revitalize": {
+        "entity_id": "rune:revitalize",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Bền Bỉ": {
+        "entity_id": "rune:perseverance",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Bậc Thầy Nguyên Tố": {
+        "entity_id": "rune:axiom-arcanist",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Dải Băng Năng Lượng / Manaflow Band": {
+        "entity_id": "rune:manaflow-band",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Nhà Thực Vật Học / Botanist": {
+        "entity_id": "rune:botanist",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Tốc Biến Ma Thuật / Hexflash": {
+        "entity_id": "rune:hextech-flashtraption",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Thăng Tiến Sức Mạnh / Transcendence": {
+        "entity_id": "rune:transcendence",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Mau Lẹ / Celerity": {
+        "entity_id": "rune:celerity",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Tập Trung Tuyệt Đối / Absolute Focus": {
+        "entity_id": "rune:absolute-focus",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Thiêu Rụi / Scorch": {
+        "entity_id": "rune:scorch",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Áo Choàng Mây / Nimbus Cloak": {
+        "entity_id": "rune:nimbus-cloak",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Cuồng Phong Tích Tụ / Gathering Storm": {
+        "entity_id": "rune:gathering-storm",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Lọ Đựng Hạt Ixtal / Ixtali Seedjar": {
+        "entity_id": "rune:ixtali-seedjar",
+        "identity": "existing_ledger_identity",
+        "scope": "standard_build_editor_candidate"
+      },
+      "Bệ Đá Cổ / Fountain": {
+        "entity_id": "map:fountain",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Nhà Chính / Nexus": {
+        "entity_id": "map:nexus",
+        "identity": "existing_ledger_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Nexus / Nhà Chính": {
+        "entity_id": "map:nexus",
+        "identity": "existing_ledger_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Trụ Nhà Lính / Inhibitor turret": {
+        "entity_id": "map:inhibitor-turret",
+        "identity": "existing_ledger_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Trụ Trong / Inner turret": {
+        "entity_id": "map:inner-turret",
+        "identity": "existing_ledger_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Trụ Ngoài / Outer turret": {
+        "entity_id": "map:outer-turret",
+        "identity": "existing_ledger_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Quả Hồi Phục / Honeyfruit": {
+        "entity_id": "map:honeyfruit",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Cóc Thành Tinh / Gromp": {
+        "entity_id": "objective:gromp",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Sói Hai Đầu": {
+        "entity_id": "objective:greater-murk-wolf",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Khổng Lồ Đá Xanh": {
+        "entity_id": "objective:blue-sentinel",
+        "identity": "existing_ledger_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Khổng Lồ Đá Xanh Cường Hóa": {
+        "entity_id": "objective:enhanced-blue-sentinel",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Khổng Lồ Đá Xanh Tiến Hóa": {
+        "entity_id": "objective:evolved-blue-sentinel",
+        "identity": "existing_ledger_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Baron Nashor": {
+        "entity_id": "objective:baron-nashor",
+        "identity": "existing_ledger_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Sứ Giả Khe Nứt": {
+        "entity_id": "objective:rift-herald",
+        "identity": "existing_ledger_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Bụi Cỏ": {
+        "entity_id": "map:brush",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Phong Vực": {
+        "entity_id": "map:wind-zone",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Mắt Xanh / Máy Quét Oracle / Mắt Kiểm Soát": {
+        "entity_id": "map:vision-trinkets",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Chim Biến Dị Đầu Đàn": {
+        "entity_id": "objective:crimson-raptor",
+        "identity": "existing_ledger_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Yêu Quái Gai Đỏ": {
+        "entity_id": "objective:red-brambleback",
+        "identity": "existing_ledger_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Yêu Quái Gai Đỏ Cường Hóa": {
+        "entity_id": "objective:enhanced-red-brambleback",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Yêu Quái Gai Đỏ Tiến Hóa": {
+        "entity_id": "objective:evolved-red-brambleback",
+        "identity": "existing_ledger_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Cổng": {
+        "entity_id": "map:portal",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Hạt Thông Nổ": {
+        "entity_id": "map:blast-cone",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Quái Đá Cổ Đại": {
+        "entity_id": "objective:ancient-krug",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Rồng Lửa": {
+        "entity_id": "objective:infernal-dragon",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Rồng Đất": {
+        "entity_id": "objective:mountain-dragon",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Rồng Nước": {
+        "entity_id": "objective:ocean-dragon",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Rồng Ngàn Tuổi": {
+        "entity_id": "objective:elder-dragon",
+        "identity": "existing_ledger_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Cua Kỳ Cục": {
+        "entity_id": "objective:rift-scuttler",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Hoa Soi Sáng": {
+        "entity_id": "map:scryers-bloom",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Lính Cận Chiến": {
+        "entity_id": "mechanic:melee-minion",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Lính Phù Thủy": {
+        "entity_id": "mechanic:caster-minion",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Lính Bắn Pháo": {
+        "entity_id": "mechanic:cannon-minion",
+        "identity": "existing_ledger_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Lính Siêu Cấp": {
+        "entity_id": "mechanic:super-minion",
+        "identity": "existing_ledger_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Xe Pháo": {
+        "entity_id": "mechanic:siege-vehicle",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Địa hình Rồng Lửa": {
+        "entity_id": "map:infernal-terrain",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Địa hình Rồng Đất": {
+        "entity_id": "map:mountain-terrain",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Địa hình Rồng Nước": {
+        "entity_id": "map:ocean-terrain",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Dẫn Nhịp Trận Đấu — đầu trận": {
+        "entity_id": "game_rule:match-timeline",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Dẫn Nhịp Trận Đấu — giữa trận": {
+        "entity_id": "game_rule:match-timeline",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Dẫn Nhịp Trận Đấu — cuối trận": {
+        "entity_id": "game_rule:match-timeline",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      },
+      "Dẫn Nhịp Trận Đấu — giai đoạn cuối trận": {
+        "entity_id": "game_rule:match-timeline",
+        "identity": "new_documentary_identity",
+        "scope": "wild_rift_map_guide"
+      }
+    },
+    "field_aliases": {
+      "spell:ghost": {
+        "cooldown_s": {
+          "field": "cooldown"
+        },
+        "duration_s": {
+          "field": "effect.duration"
+        },
+        "takedown_extension_s": {
+          "field": "effect.takedown_extension"
+        }
+      },
+      "spell:heal": {
+        "cooldown_s": {
+          "field": "cooldown"
+        },
+        "heal_health_endpoints": {
+          "field": "heal.amount_range"
+        },
+        "movement_speed_bonus": {
+          "field": "effect.movement_speed_ratio"
+        },
+        "movement_speed_duration_s": {
+          "field": "effect.duration"
+        }
+      },
+      "spell:barrier": {
+        "cooldown_s": {
+          "field": "cooldown"
+        },
+        "shield_endpoints": {
+          "field": "shield.amount_range"
+        },
+        "shield_duration_s": {
+          "field": "effect.duration"
+        }
+      },
+      "spell:exhaust": {
+        "cooldown_s": {
+          "field": "cooldown"
+        },
+        "initial_slow_fraction": {
+          "field": "effect.slow"
+        },
+        "damage_dealt_reduction_fraction": {
+          "field": "effect.damage_reduction"
+        }
+      },
+      "spell:cleanse": {
+        "cooldown_s": {
+          "field": "cooldown"
+        },
+        "crowd_control_immunity_duration_s": {
+          "field": "effect.cc_immunity_duration"
+        }
+      },
+      "spell:flash": {
+        "cooldown_s": {
+          "field": "cooldown"
+        }
+      },
+      "spell:ignite": {
+        "cooldown_s": {
+          "field": "cooldown"
+        },
+        "true_damage_endpoints": {
+          "field": "damage.true_range"
+        },
+        "grievous_wounds_heal_reduction": {
+          "field": "effect.healing_reduction"
+        }
+      },
+      "spell:smite": {
+        "base_true_damage": {
+          "field": "smite.initial_damage"
+        },
+        "area_damage_bonus_ad_ratio": {
+          "field": "burn.bonus_ad_ratio"
+        },
+        "area_damage_bonus_ap_ratio": {
+          "field": "burn.ap_ratio"
+        },
+        "area_damage_bonus_armor_ratio": {
+          "field": "burn.bonus_armor_ratio"
+        },
+        "area_damage_bonus_mr_ratio": {
+          "field": "burn.bonus_magic_resistance_ratio"
+        },
+        "area_damage_bonus_health_ratio": {
+          "field": "burn.bonus_health_ratio"
+        },
+        "hunter_resource_gold_per_consumed_stack": {
+          "field": "conservation.gold_per_stack"
+        },
+        "monster_attack_heal_per_second_endpoints": {
+          "field": "heal.per_second_range"
+        },
+        "ordinary_monster_damage_received_multiplier": {
+          "field": "effect.non_epic_monster_damage_multiplier"
+        },
+        "max_upgrade_jungle_river_out_of_combat_movement_speed": {
+          "field": "effect.jungle_river_ooc_movement_speed_ratio"
+        },
+        "max_upgrade_jungle_river_in_combat_movement_speed": {
+          "field": "effect.jungle_river_movement_speed_ratio"
+        },
+        "spell_charge_max": {
+          "field": "charges"
+        },
+        "hunter_stack_upgrade_thresholds": [
+          {
+            "field": "smite.first_upgrade_stacks",
+            "operation": "first"
+          },
+          {
+            "field": "smite.second_upgrade_stacks",
+            "operation": "second"
+          }
+        ],
+        "upgraded_true_damage": [
+          {
+            "field": "smite.first_upgrade_damage",
+            "operation": "first"
+          },
+          {
+            "field": "smite.second_upgrade_damage",
+            "operation": "second"
+          }
+        ]
+      },
+      "rune:electrocute": {
+        "adaptive_damage_base_endpoints": {
+          "field": "damage.base_range"
+        },
+        "bonus_ad_ratio": {
+          "field": "damage.bonus_ad_ratio"
+        },
+        "ap_ratio": {
+          "field": "damage.ap_ratio"
+        },
+        "cooldown_s_endpoints": {
+          "field": "cooldown.range"
+        }
+      },
+      "rune:dark-harvest": {
+        "enemy_champion_health_below_ratio": {
+          "field": "trigger.health_threshold"
+        },
+        "base_damage": {
+          "field": "damage.base"
+        },
+        "damage_per_soul": {
+          "field": "damage.per_soul"
+        },
+        "bonus_ad_ratio": {
+          "field": "damage.bonus_ad_ratio"
+        },
+        "ap_ratio": {
+          "field": "damage.ap_ratio"
+        },
+        "cooldown_s": {
+          "field": "cooldown"
+        },
+        "takedown_resets_cooldown_to_s": {
+          "field": "cooldown.on_takedown"
+        },
+        "permanent_damage_gain_per_soul": {
+          "field": "damage.per_soul"
+        }
+      },
+      "rune:empowerment": {
+        "consecutive_basic_attacks": {
+          "field": "effect.trigger_hits"
+        },
+        "adaptive_damage_endpoints": {
+          "field": "damage.base_range"
+        },
+        "damage_amplification": {
+          "field": "effect.damage_amp"
+        }
+      },
+      "rune:lethal-tempo": {
+        "max_stacks": {
+          "field": "effect.max_stacks"
+        },
+        "stack_duration_s": {
+          "field": "effect.stack_duration"
+        },
+        "melee_as_per_stack": {
+          "field": "effect.attack_speed_per_stack_melee"
+        },
+        "ranged_as_per_stack": {
+          "field": "effect.attack_speed_per_stack_ranged"
+        },
+        "melee_adaptive_damage_endpoints": {
+          "field": "damage.melee_range"
+        },
+        "ranged_adaptive_damage_endpoints": {
+          "field": "damage.ranged_range"
+        },
+        "melee_damage_increase_per_one_percent_bonus_as": {
+          "field": "damage.bonus_as_scaling_melee",
+          "operation": "times100"
+        },
+        "ranged_damage_increase_per_one_percent_bonus_as": {
+          "field": "damage.bonus_as_scaling_ranged",
+          "operation": "times100"
+        }
+      },
+      "rune:fleet-footwork": {
+        "bonus_attack_speed": {
+          "field": "stats.bonus_attack_speed_ratio"
+        },
+        "heal_base_endpoints": {
+          "field": "healing.base_range"
+        },
+        "heal_bonus_ad_ratio": {
+          "field": "healing.bonus_ad_ratio"
+        },
+        "heal_ap_ratio": {
+          "field": "healing.ap_ratio"
+        }
+      },
+      "rune:conqueror": {
+        "max_stacks": {
+          "field": "effect.max_stacks"
+        },
+        "stack_duration_s": {
+          "field": "effect.stack_duration"
+        },
+        "bonus_ad_per_stack_endpoints": {
+          "field": "stats.bonus_ad_per_stack_range"
+        },
+        "ap_per_stack_endpoints": {
+          "field": "stats.ap_per_stack_range"
+        },
+        "max_stack_melee_omnivamp": {
+          "field": "effect.full_stack_omnivamp_melee"
+        },
+        "max_stack_ranged_omnivamp": {
+          "field": "effect.full_stack_omnivamp_ranged"
+        }
+      },
+      "rune:grasp-of-the-undying": {
+        "permanent_health": {
+          "field": "stack.health_gain"
+        }
+      },
+      "rune:guardian": {
+        "ally_radius": {
+          "field": "trigger.guard_radius"
+        },
+        "ability_target_protection_s": {
+          "field": "effect.guard_window"
+        },
+        "shield_duration_s": {
+          "field": "shield.duration"
+        },
+        "shield_base_endpoints": {
+          "field": "shield.base_range"
+        },
+        "bonus_health_coefficient": {
+          "field": "shield.bonus_health_ratio"
+        },
+        "ability_power_icon_coefficient": {
+          "field": "shield.ap_ratio"
+        },
+        "cooldown_s_endpoints": {
+          "field": "cooldown.range"
+        }
+      },
+      "rune:aery": {
+        "enemy_damage_base_endpoints": {
+          "field": "damage.base_range"
+        },
+        "ally_shield_base_endpoints": {
+          "field": "shield.base_range"
+        },
+        "damage_bonus_ad_ratio": {
+          "field": "damage.bonus_ad_ratio"
+        },
+        "damage_ap_ratio": {
+          "field": "damage.ap_ratio"
+        },
+        "shield_bonus_ad_ratio": {
+          "field": "shield.bonus_ad_ratio"
+        },
+        "shield_ap_ratio": {
+          "field": "shield.ap_ratio"
+        }
+      },
+      "rune:arcane-comet": {
+        "damage_base_endpoints": {
+          "field": "damage.base_range"
+        },
+        "bonus_ad_ratio": {
+          "field": "damage.bonus_ad_ratio"
+        },
+        "ap_ratio": {
+          "field": "damage.ap_ratio"
+        },
+        "damage_gain_per_total_enemy_champion_hit": {
+          "field": "damage.per_prior_hit"
+        }
+      },
+      "rune:phase-rush": {
+        "enemy_champion_hits": {
+          "field": "effect.trigger_hits"
+        },
+        "hit_window_s": {
+          "field": "trigger.combat_entry_window"
+        },
+        "duration_s": {
+          "field": "effect.duration"
+        },
+        "melee_movement_speed_endpoints": {
+          "field": "stats.melee_movement_speed_ratio_range"
+        },
+        "ranged_movement_speed_endpoints": {
+          "field": "stats.ranged_movement_speed_ratio_range"
+        },
+        "basic_ability_haste": {
+          "field": "stats.ability_haste"
+        },
+        "basic_ability_remaining_cooldown_reduction": {
+          "field": "effect.basic_cooldown_remaining_refund"
+        },
+        "cooldown_s_endpoints": {
+          "field": "cooldown.range"
+        }
+      },
+      "rune:first-strike": {
+        "combat_initiation_window_s": {
+          "field": "trigger.combat_entry_window"
+        },
+        "initial_gold": {
+          "field": "effect.initial_gold"
+        },
+        "duration_s": {
+          "field": "effect.duration"
+        },
+        "bonus_true_damage_ratio": {
+          "field": "effect.bonus_true_damage_ratio"
+        },
+        "gold_from_bonus_damage_melee": {
+          "field": "effect.gold_conversion_melee"
+        },
+        "gold_from_bonus_damage_ranged": {
+          "field": "effect.gold_conversion_ranged"
+        },
+        "cooldown_s_endpoints": {
+          "field": "cooldown.range"
+        }
+      },
+      "rune:ice-overlord": {
+        "ice_zone_duration_s": {
+          "field": "effect.ice_zone_duration"
+        },
+        "slow_persists_after_leaving_s": {
+          "field": "effect.slow_linger"
+        },
+        "explosion_magic_damage_base_endpoints": {
+          "field": "damage.base_range"
+        },
+        "explosion_bonus_health_ratio": {
+          "field": "damage.bonus_health_ratio"
+        }
+      },
+      "rune:cheap-shot": {
+        "true_damage_endpoints": {
+          "field": "damage.base_range"
+        },
+        "cooldown_s": {
+          "field": "cooldown"
+        }
+      },
+      "rune:sudden-impact": {
+        "bonus_true_damage_endpoints": {
+          "field": "damage.base_range"
+        },
+        "cooldown_s": {
+          "field": "cooldown"
+        },
+        "next_attack_or_ability_champion_window_s": {
+          "field": "trigger.damage_window"
+        },
+        "level_5_extra_true_damage": {
+          "field": "damage.level5_extra"
+        },
+        "level_9_extra_true_damage": {
+          "field": "damage.level9_extra"
+        }
+      },
+      "rune:empowered-attack": {
+        "adaptive_damage_endpoints": {
+          "field": "damage.base_range"
+        },
+        "interval_s": {
+          "field": "cooldown"
+        }
+      },
+      "rune:chain-assault": {
+        "next_hits": {
+          "field": "effect.mark_followup_hits"
+        },
+        "adaptive_damage_base_endpoints": {
+          "field": "damage.base_range"
+        },
+        "bonus_ad_ratio": {
+          "field": "damage.bonus_ad_ratio"
+        },
+        "ap_ratio": {
+          "field": "damage.ap_ratio"
+        },
+        "cooldown_s": {
+          "field": "cooldown"
+        }
+      },
+      "rune:tyrant": {
+        "enemy_champion_health_below_ratio": {
+          "field": "trigger.health_threshold"
+        },
+        "adaptive_damage_base_endpoints": {
+          "field": "damage.base_range"
+        },
+        "bonus_ad_ratio": {
+          "field": "damage.bonus_ad_ratio"
+        },
+        "ap_ratio": {
+          "field": "damage.ap_ratio"
+        },
+        "cooldown_s": {
+          "field": "cooldown"
+        }
+      },
+      "rune:hubris": {
+        "adaptive_force_base": {
+          "field": "stats.adaptive_force_base"
+        },
+        "adaptive_force_per_champion_takedown": {
+          "field": "stats.adaptive_force_per_kill"
+        },
+        "duration_s": {
+          "field": "effect.duration"
+        }
+      },
+      "rune:eyeball-collector": {
+        "ad_per_stack": {
+          "field": "stats.bonus_ad_per_stack"
+        },
+        "ap_per_stack": {
+          "field": "stats.ap_per_stack"
+        },
+        "max_stacks": {
+          "field": "effect.max_stacks"
+        }
+      },
+      "rune:relentless-hunter": {
+        "out_of_combat_flat_movement_speed_base": {
+          "field": "stats.out_of_combat_movement_speed_base"
+        },
+        "flat_movement_speed_per_champion_or_epic_monster_kill": {
+          "field": "stats.out_of_combat_movement_speed_per_stack"
+        },
+        "max_stacks": {
+          "field": "effect.max_stacks"
+        }
+      },
+      "rune:zombie-ward": {
+        "ward_duration_s": {
+          "field": "effect.vision_duration"
+        },
+        "ad_per_stack": {
+          "field": "stats.bonus_ad_per_stack"
+        },
+        "ap_per_stack": {
+          "field": "stats.ap_per_stack"
+        },
+        "max_stacks": {
+          "field": "effect.max_stacks"
+        }
+      },
+      "rune:brutal": {
+        "adaptive_on_hit_base": {
+          "field": "damage.base"
+        },
+        "bonus_ad_ratio": {
+          "field": "damage.bonus_ad_ratio"
+        },
+        "ap_ratio": {
+          "field": "damage.ap_ratio"
+        }
+      },
+      "rune:triumph": {
+        "missing_health_restore_ratio": {
+          "field": "healing.missing_health_ratio"
+        },
+        "max_mana_or_energy_restore_ratio": {
+          "field": "effect.max_mana_energy_restore_ratio"
+        },
+        "flat_movement_speed": {
+          "field": "stats.bonus_movement_speed_flat"
+        },
+        "duration_s": {
+          "field": "effect.duration"
+        }
+      },
+      "rune:battle-zeal": {
+        "basic_ability_damage_amplification_per_stack": {
+          "field": "effect.basic_ability_damage_amp_per_step"
+        },
+        "stack_interval_s": {
+          "field": "effect.step_interval"
+        }
+      },
+      "rune:last-stand": {
+        "self_health_below_ratio": {
+          "field": "trigger.health_threshold"
+        },
+        "maximum_below_self_health_ratio": {
+          "field": "effect.low_health_max_amp_threshold"
+        },
+        "attack_damage_amplification_endpoints": {
+          "field": "effect.damage_amp_range"
+        }
+      },
+      "rune:cut-down": {
+        "enemy_health_above_ratio": {
+          "field": "trigger.health_threshold"
+        },
+        "attack_damage_amplification": {
+          "field": "effect.damage_amp"
+        }
+      },
+      "rune:coup-de-grace": {
+        "enemy_health_below_ratio": {
+          "field": "trigger.health_threshold"
+        },
+        "damage_amplification": {
+          "field": "effect.damage_amp"
+        }
+      },
+      "rune:legend-alacrity": {
+        "base_attack_speed": {
+          "field": "stats.attack_speed_initial"
+        }
+      },
+      "rune:legend-bloodline": {
+        "base_omnivamp": {
+          "field": "stats.omnivamp_initial"
+        }
+      },
+      "rune:demolish": {
+        "melee_base": {
+          "field": "damage.melee_base"
+        },
+        "melee_max_health_ratio": {
+          "field": "damage.melee_max_health_ratio"
+        },
+        "ranged_base": {
+          "field": "damage.ranged_base"
+        },
+        "ranged_max_health_ratio": {
+          "field": "damage.ranged_max_health_ratio"
+        },
+        "cooldown_s": {
+          "field": "cooldown"
+        }
+      },
+      "rune:font-of-life": {
+        "ally_heal_own_max_health_ratio": {
+          "field": "healing.ally_owner_max_health_ratio"
+        },
+        "ally_heal_own_ap_ratio": {
+          "field": "healing.ally_owner_ap_ratio"
+        },
+        "self_heal_max_health_ratio": {
+          "field": "healing.self_max_health_ratio"
+        },
+        "self_heal_ap_ratio": {
+          "field": "healing.self_ap_ratio"
+        },
+        "cooldown_s": {
+          "field": "cooldown"
+        },
+        "melee_heal_multiplier": {
+          "field": "effect.melee_multiplier"
+        }
+      },
+      "rune:courage-of-the-colossus": {
+        "shield_base_endpoints": {
+          "field": "shield.base_range"
+        },
+        "max_health_ratio": {
+          "field": "shield.max_health_ratio"
+        },
+        "duration_s": {
+          "field": "shield.duration"
+        },
+        "cooldown_s": {
+          "field": "cooldown"
+        }
+      },
+      "rune:unshakeable": {
+        "armor_and_mr_base_ratio": {
+          "field": "stats.armor_mr_bonus_base_ratio"
+        },
+        "armor_and_mr_per_nearby_enemy_champion_ratio": {
+          "field": "stats.armor_mr_bonus_per_enemy_ratio"
+        },
+        "max_nearby_enemy_champions": {
+          "field": "effect.max_stacks"
+        },
+        "max_stack_slow_resistance": {
+          "field": "stats.slow_resistance"
+        }
+      },
+      "rune:second-wind": {
+        "heal_base": {
+          "field": "healing.base"
+        },
+        "heal_missing_health_ratio": {
+          "field": "healing.missing_health_ratio"
+        }
+      },
+      "rune:nullifying-orb": {
+        "shield_endpoints": {
+          "field": "shield.base_range"
+        },
+        "cooldown_s": {
+          "field": "cooldown"
+        }
+      },
+      "rune:bone-plating": {
+        "cooldown_s": {
+          "field": "cooldown"
+        },
+        "next_ability_or_attack_count": {
+          "field": "effect.trigger_hits"
+        }
+      },
+      "rune:overgrowth": {
+        "max_health_per_stack": {
+          "field": "stack.health_gain"
+        },
+        "additional_max_health_ratio_at_30_stacks": {
+          "field": "effect.max_health_bonus_ratio"
+        }
+      },
+      "rune:revitalize": {
+        "heal_shield_power": {
+          "field": "effect.heal_shield_amp"
+        },
+        "target_health_below_ratio": {
+          "field": "trigger.health_threshold"
+        },
+        "additional_effect_ratio": {
+          "field": "effect.low_health_heal_shield_extra_amp"
+        }
+      },
+      "rune:perseverance": {
+        "tenacity": {
+          "field": "stats.tenacity_ratio"
+        },
+        "immobilized_armor_mr_endpoints": {
+          "field": "stats.armor_mr_bonus_range"
+        },
+        "duration_s": {
+          "field": "effect.duration"
+        }
+      },
+      "rune:axiom-arcanist": {
+        "ultimate_damage_heal_shield_increase": {
+          "field": "effect.ultimate_damage_heal_shield_amp"
+        },
+        "ultimate_aoe_damage_increase": {
+          "field": "effect.ultimate_aoe_damage_amp"
+        },
+        "takedown_remaining_ultimate_cooldown_reduction": {
+          "field": "effect.ultimate_remaining_cooldown_refund"
+        }
+      },
+      "rune:botanist": {
+        "plant_destroy_gold": {
+          "field": "effect.plant_gold"
+        }
+      },
+      "rune:hextech-flashtraption": {
+        "max_channel_s": {
+          "field": "effect.channel_duration"
+        },
+        "cooldown_s": {
+          "field": "cooldown"
+        },
+        "champion_combat_entry_cooldown_s": {
+          "field": "cooldown.on_combat_entry"
+        }
+      },
+      "rune:transcendence": {
+        "level_1_ability_haste": {
+          "field": "stats.haste_at_level1"
+        },
+        "level_5_additional_ability_haste": {
+          "field": "stats.haste_at_level5"
+        },
+        "level_9_basic_ability_hit_remaining_cooldown_reduction": {
+          "field": "effect.on_hit_cooldown_refund"
+        },
+        "level_9_effect_cooldown_s": {
+          "field": "cooldown"
+        }
+      },
+      "rune:celerity": {
+        "movement_speed_increase": {
+          "field": "stats.bonus_movement_speed_ratio"
+        },
+        "all_movement_speed_bonuses_increase": {
+          "field": "effect.bonus_movement_speed_amp"
+        }
+      },
+      "rune:absolute-focus": {
+        "self_health_above_ratio": {
+          "field": "trigger.health_threshold"
+        },
+        "adaptive_ad_endpoints": {
+          "field": "stats.bonus_ad_range"
+        },
+        "adaptive_ap_endpoints": {
+          "field": "stats.ap_range"
+        }
+      },
+      "rune:scorch": {
+        "magic_damage_endpoints": {
+          "field": "damage.base_range"
+        },
+        "cooldown_s": {
+          "field": "cooldown"
+        }
+      },
+      "rune:nimbus-cloak": {
+        "movement_speed_bonus_endpoints": {
+          "field": "stats.bonus_movement_speed_ratio_range"
+        },
+        "duration_s": {
+          "field": "effect.duration"
+        }
+      },
+      "rune:gathering-storm": {
+        "start_minute": {
+          "field": "time.first_growth",
+          "operation": "minutes"
+        },
+        "interval_minutes": {
+          "field": "time.growth_interval",
+          "operation": "minutes"
+        }
+      },
+      "rune:ixtali-seedjar": {
+        "seed_replaces_trinket_duration_s": {
+          "field": "effect.trinket_replacement_duration"
+        },
+        "earliest_seed_collection_minute": {
+          "field": "time.first_eligible",
+          "operation": "minutes"
+        },
+        "per_plant_cooldown_s": {
+          "field": "cooldown"
+        }
+      },
+      "map:outer-turret": {
+        "plate_reward_gold": {
+          "field": "structure.plate_gold"
+        }
+      },
+      "map:inner-turret": {
+        "plate_reward_gold": {
+          "field": "structure.plate_gold"
+        }
+      },
+      "map:inhibitor-turret": {
+        "plate_reward_gold": {
+          "field": "structure.plate_gold"
+        }
+      },
+      "objective:rift-herald": {
+        "spawn_s": {
+          "field": "spawn_time"
+        }
+      }
+    },
+    "item_field_aliases": {
+      "price_gold": "price",
+      "gold": "price",
+      "displayed_price_gold": "price",
+      "max_health": "stats.health",
+      "health": "stats.health",
+      "max_mana": "stats.mana",
+      "attack_damage": "stats.attack_damage",
+      "ability_power": "stats.ability_power",
+      "attack_speed_bonus": "stats.attack_speed_bonus",
+      "critical_strike_chance": "stats.critical_chance",
+      "armor": "stats.armor",
+      "magic_resistance": "stats.magic_resistance",
+      "ability_haste": "stats.ability_haste",
+      "movement_speed": "stats.movement_speed_flat",
+      "adaptive_ad": "stats.adaptive_attack_damage",
+      "adaptive_ap": "stats.adaptive_ability_power"
+    },
+    "policy": "Generated on demand from this receipt and historical ledger, not a copied data catalog. Matching is explicit, field semantics and transforms bounded. New fields remain owner documentary only; historical records remain intact. Build editor is standard candidate, not explicit ranked legality. Arena excluded. Same-owner disagreements cannot select a preferred value. No runtime/canonical admission.",
+    "special_boundaries": [
+      "Smite 10s cast lockout versus 45s charge recharge; historical cooldown=45 is not compared to 10s.",
+      "Grasp health-icon base is ambiguous; no max-health ratio alias.",
+      "Legend additional versus total caps kept separate.",
+      "Minion wave speed starting time and per-type facts retained; do not automatically apply to all waves.",
+      "Guide advice and terrain scope separate from mechanical values."
+    ],
+    "state": "field_projection_implemented_pending_native_ci",
+    "inventory": {
+      "observations": 1059,
+      "source_labels": 119,
+      "entities": 114,
+      "explicit_field_aliases": 215,
+      "derived_projection": "python -m tools.owner_documentary --summary-only",
+      "native_ci": "pending"
+    }
   }
 }

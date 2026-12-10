@@ -1897,7 +1897,7 @@
       }
     },
     "client_tooltip_intake": {
-      "state": "all_supplied_drive_images_extracted_pending_field_reconciliation",
+      "state": "owner_documentary_projection_implemented_pending_ci",
       "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
       "baseline": "966f6f1fcfb49b6749b5b30f819bbc08a6a58bc7",
       "counts": {
@@ -1908,7 +1908,7 @@
         "canonical_admissions": 0,
         "direct_owner_attachments": 1
       },
-      "next": "Reconcile preferred current documentary fields with existing strict item/rune/spell/system knowledge and conflict dispositions using field-level identity and compatible scope; no automatic runtime.",
+      "next": "Verify native QA and refine unresolved same-client conflicts and remaining field semantics; consult projection for documentary priority before historical references. No runtime changes.",
       "prior_ci": [
         {
           "id": 48583515617,
@@ -1933,7 +1933,15 @@
       "item_folder_review": "22/22 selected tooltip images reviewed; not complete item catalog",
       "spell_folder_review": "13/13 screenshots; 8 standard spell candidates and Arena Teleport exclusion",
       "rune_folder_review": "22/22 images; 52 distinct visible rune labels",
-      "map_folder_review": "108/108 images; all supplied folders extracted"
+      "map_folder_review": "108/108 images; all supplied folders extracted",
+      "reconciliation": {
+        "observations": 1059,
+        "source_labels": 119,
+        "entities": 114,
+        "explicit_field_aliases": 215,
+        "derived_projection": "python -m tools.owner_documentary --summary-only",
+        "native_ci": "pending"
+      }
     }
   }
 }
