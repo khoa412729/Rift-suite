@@ -2132,6 +2132,8 @@ def main():
     choice.add_argument("--all-catalog", action="store_true",
                         help="Batch exact-scope reference pointers for the receipt catalog")
     choice.add_argument("--single-item-profiles", action="store_true", help="Single-item evidence and remaining-gap projection")
+    choice.add_argument("--item-gap-counter", action="store_true", help="Count documentary review cells and named issues")
+    parser.add_argument("--summary-only", action="store_true", help="Gap counter totals only")
     parser.add_argument("--patch", required=True)
     parser.add_argument("--field")
     parser.add_argument("--source-root", help="Optional original R2 checkout for pointer-only single-item profiles")
@@ -2141,15 +2143,26 @@ def main():
     records = load("knowledge/research.json")["records"]
     demand = load("knowledge/consumer_demand.json")
     receipt = current_receipt(demand)
-    if a.source_root and not a.single_item_profiles:
-        parser.error("--source-root is only valid for single-item profiles")
-    if a.single_item_profiles:
+    if a.source_root and not (a.single_item_profiles or a.item_gap_counter):
+        parser.error("--source-root requires single-item profiles or gap counter")
+    if a.summary_only and not a.item_gap_counter:
+        parser.error("--summary-only requires --item-gap-counter")
+    if a.single_item_profiles or a.item_gap_counter:
         if a.patch != "7.3h" or a.map != "summoners_rift" or a.mode != "standard_balance" or a.field:
             parser.error("single-item profiles require standard Summoner's Rift 7.3h and no field filter")
         review = load("knowledge/item_single_review.json")
         result = single_item_profiles(records, demand, review)
-        result = apply_single_item_static_closure(result, review, load("knowledge/item_single_static_closure.json"))
-        if a.source_root:
+        closure = load("knowledge/item_single_static_closure.json")
+        result = apply_single_item_static_closure(result, review, closure)
+        if a.item_gap_counter:
+            from pathlib import Path
+            from tools.item_gap_counter import single_item_gap_counter
+            root = a.source_root or Path(__file__).resolve().parents[2] / "laboratory"
+            result = single_item_inherited_profiles(result, root)
+            result = single_item_gap_counter(result, closure, load("evidence/owner_client_tooltip_intake_2026-12-10.json"))
+            if a.summary_only:
+                result = result["summary"]
+        elif a.source_root:
             result = single_item_inherited_profiles(result, a.source_root)
     elif a.all_catalog:
         if a.map != "summoners_rift" or a.mode != "standard_balance":

@@ -1,0 +1,252 @@
+"""Count finite documentary review cells and deduplicated named issues.
+Read existing strict item projection, closure and owner extracts; no new data catalog.
+"""
+from collections import Counter, defaultdict
+import re
+
+DIMENSIONS = ("identity_and_availability", "price", "complete_stat_set",
+              "recipe_or_upgrade", "all_effect_components", "activation_and_targets",
+              "timing_and_limits", "exceptions_and_variants", "patch_continuity")
+ACTIVE = "document_review_required"
+ADDRESSED = "reference_addressed"
+HISTORICAL = {"historical_publisher_scope_resolved", "historical_lineage_resolved",
+              "alternate_mode_excluded", "scoped_positive_health_reference_omission_not_removal",
+              "single_displayed_stat_no_double_count"}
+
+
+def _slug(s):
+    return "item:" + re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def _field(s):
+    if s in {"price", "gold", "price_gold", "displayed_price_gold"}:
+        return "price"
+    if s.startswith(("stats.", "effect.")):
+        return s
+    stats = {"max_health": "health", "health": "health", "max_mana": "mana",
+             "attack_damage": "attack_damage", "ability_power": "ability_power",
+             "attack_speed_bonus": "attack_speed_bonus", "critical_strike_chance": "critical_chance",
+             "armor": "armor", "magic_resistance": "magic_resistance", "ability_haste": "ability_haste",
+             "movement_speed": "movement_speed_flat", "adaptive_ad": "adaptive_attack_damage",
+             "adaptive_ap": "adaptive_ability_power"}
+    return "stats." + stats[s] if s in stats else "effect." + s
+
+
+def _tokens(obj):
+    if isinstance(obj, dict):
+        out = {v for k, v in obj.items() if k in
+               {"claim_id", "source_locator", "source_blob", "sha256", "capture_id"}
+               and isinstance(v, str)}
+        for v in obj.values():
+            out.update(_tokens(v))
+        return out
+    if isinstance(obj, list):
+        out = set()
+        for v in obj:
+            out.update(_tokens(v))
+        return out
+    return set()
+
+
+def _decisions(rows, entries, evidence):
+    seen = set()
+    for d in rows:
+        key = d["id"]
+        if (key not in entries or key in seen or d["status"] not in
+                {ACTIVE, ADDRESSED, "source_limited"} or
+                not d.get("reason", "").strip() or not d.get("reviewed_at") or
+                not d.get("evidence") or not set(d["evidence"]) <= evidence[key]):
+            raise ValueError("invalid gap decision: " + key)
+        entries[key]["status"] = d["status"]
+        entries[key]["decision"] = d
+        seen.add(key)
+
+
+def _owner_index(intake, ids, policy):
+    pr = intake["owner_source_priority"]
+    if (pr["project_target_patch"] != "7.3h" or not pr["owner_confirmed_latest_as_of"]
+            or pr["canonical_admission"] is not False):
+        raise ValueError("owner evidence scope mismatch")
+    mapped = defaultdict(lambda: defaultdict(list))
+    direct, unmapped, mapped_images = {}, [], []
+    aliases = policy["owner_name_aliases"]
+    for folder in intake["folders"]:
+        if folder["name"] != "Items":
+            continue
+        for img in folder["files"]:
+            sample = img.get("sample")
+            if not sample:
+                continue
+            name = sample["entity_candidate"]
+            parts = [s.strip() for s in name.split("/")]
+            candidates = {aliases[p] for p in parts if p in aliases}
+            candidates.update(_slug(p) for p in parts if _slug(p) in ids)
+            if len(candidates) != 1:
+                unmapped.append({"capture_id": img["id"], "entity_candidate": name})
+                continue
+            entity = candidates.pop()
+            if entity not in ids:
+                raise ValueError("invalid owner alias")
+            mapped_images.append(img["id"])
+            for field in sample["facts"]:
+                mapped[entity][_field(field)].append({"capture_id": img["id"],
+                    "sha256": sample["sha256"], "field": field})
+    for row in intake.get("direct_owner_attachments", []):
+        entity = row["entity_id"]
+        if entity not in ids:
+            unmapped.append({"capture_id": row["sha256"], "entity_candidate": entity})
+            continue
+        if (entity in direct or row["project_target_patch"] != "7.3h"
+                or row["canonical_admission"] is not False or row["gameplay_verified"] is not False):
+            raise ValueError("direct owner evidence requires compatible scope and reconciliation")
+        direct[entity] = row
+        for field in row["facts"]:
+            mapped[entity][_field(field)].append({"capture_id": row["sha256"],
+                "sha256": row["sha256"], "field": field})
+    return mapped, direct, unmapped, mapped_images
+
+
+def single_item_gap_counter(projection, closure, intake):
+    if ((projection["target_patch"], projection["map"], projection["mode"]) !=
+            ("7.3h", "summoners_rift", "standard_balance") or
+            projection.get("inherited_values_exported") is not False):
+        raise ValueError("verified standard Rift inherited projection required")
+    policy = closure["gap_counter_policy"]
+    if policy["schema"] != 1:
+        raise ValueError("invalid gap policy")
+    rows = projection["rows"]
+    ids = {r["entity_id"] for r in rows}
+    if len(ids) != len(rows):
+        raise ValueError("duplicate item")
+    owner, direct, unmapped, mapped_images = _owner_index(intake, ids, policy)
+    issues, issue_evidence, conflicts, cells, cell_evidence = {}, {}, {}, {}, {}
+    aliases = {(e, q): f for e, q, f in policy["question_conflict_aliases"]}
+    if len(aliases) != len(policy["question_conflict_aliases"]):
+        raise ValueError("duplicate question alias")
+    used_aliases = set()
+    explicit_questions = owner_unknowns = 0
+
+    def issue(row, kind, field, status, suffix=""):
+        e = row["entity_id"]
+        key = e + "|" + kind + "|" + field + suffix
+        if key in issues:
+            raise ValueError("duplicate issue")
+        issues[key] = {"id": key, "entity_id": e, "kind": kind, "field": field,
+                       "status": status, "aliases": []}
+        issue_evidence[key] = (_tokens(row["source_field_evidence"]) |
+                               _tokens(row.get("depth_conflicts", [])) |
+                               _tokens(row.get("final_community_reference") or {}) |
+                               _tokens(list(owner.get(e, {}).values())))
+        return key
+
+    def route(q, lookup):
+        state = lookup.get(q, ACTIVE)
+        if state not in {ACTIVE, "empirical_detail_deferred", "cross_item_deferred"}:
+            raise ValueError("invalid issue route")
+        return state
+
+    for row in rows:
+        e = row["entity_id"]
+        for c in row["static_conflict_dispositions"]:
+            field = c["field"]
+            state = "historical_resolved" if c["disposition"] in HISTORICAL else ACTIVE
+            if (e == "item:blade-of-the-ruined-king" and field == "effect.target_current_health_ratio_melee"
+                    and e in direct and field in direct[e]["facts"]
+                    and direct[e].get("field_selection") == "preferred_current_documentary_reference"):
+                state = "owner_visible_field_preferred"
+            key = issue(row, "conflict", field, state)
+            issues[key]["source_disposition"] = c["disposition"]
+            conflicts[(e, field)] = key
+        for ref in row.get("same_patch_stat_disagreements", []):
+            if (e, ref["field"]) in conflicts:
+                issues[conflicts[(e, ref["field"])]]["aliases"].append("same_patch:" + ref["source_patch"])
+            else:
+                issue(row, "same_patch_stat", ref["field"], ACTIVE, "|" + ref["source_patch"])
+    for row in rows:
+        e = row["entity_id"]
+        for q in (row.get("final_community_reference") or {}).get("remaining_source_questions", []):
+            explicit_questions += 1
+            if (e, q) in aliases:
+                key = conflicts.get((e, aliases[(e, q)]))
+                if not key or (e, q) in used_aliases:
+                    raise ValueError("invalid question conflict alias")
+                issues[key]["aliases"].append(q)
+                used_aliases.add((e, q))
+            else:
+                issue(row, "question", q, route(q, policy["question_routes"]))
+        if e in direct:
+            for q in direct[e].get("unknowns", []):
+                owner_unknowns += 1
+                issue(row, "owner_unknown", q, route(q, policy["owner_unknown_routes"]))
+    if used_aliases != set(aliases):
+        raise ValueError("stale question conflict alias")
+    _decisions(policy["issue_decisions"], issues, issue_evidence)
+    by_issue = defaultdict(list)
+    for i in issues.values():
+        by_issue[i["entity_id"]].append(i)
+    for row in rows:
+        e = row["entity_id"]
+        evidence = row["source_field_evidence"]
+        if set(evidence) != set(DIMENSIONS):
+            raise ValueError("invalid dimension set")
+        ow = owner.get(e, {})
+        final = row.get("final_community_reference") or {}
+        stat_only = row["static_review_disposition"] == "stat_only_candidate_not_absence_proof"
+        # Addressed means a bounded reference, not exact-current facts.
+        # Inherited recipe pointers alone may omit full component costs.
+        acq = any(row.get(k) for k in ("historical_recipe", "community_recipe",
+                                     "residual_recipe_reference")) or bool(final.get("components"))
+        has_conflict = any(i["status"] == ACTIVE and i["kind"] in {"conflict", "same_patch_stat"}
+                           for i in by_issue[e])
+        defaults = {
+            "identity_and_availability": ADDRESSED if row["strict_identity"] else ACTIVE,
+            "price": ADDRESSED if evidence["price"]["references"] or "price" in ow else ACTIVE,
+            "complete_stat_set": ADDRESSED if row["historical_stat_snapshots"] or final.get("stats") else ACTIVE,
+            "recipe_or_upgrade": ADDRESSED if acq else ACTIVE,
+            "all_effect_components": ACTIVE,
+            "activation_and_targets": "applicability_pending" if stat_only else ACTIVE,
+            "timing_and_limits": "applicability_pending" if stat_only else ACTIVE,
+            "exceptions_and_variants": "applicability_pending" if stat_only else ACTIVE,
+            "patch_continuity": ACTIVE if has_conflict else "exact_current_deferred",
+        }
+        for dim in DIMENSIONS:
+            key = e + "|" + dim
+            cells[key] = {"id": key, "entity_id": e, "dimension": dim,
+                          "status": defaults[dim], "evidence_state": evidence[dim]["state"],
+                          "reference_count": len(evidence[dim]["references"]), "current_admission": False}
+            cell_evidence[key] = _tokens(evidence[dim]["references"]) | _tokens(list(ow.values()))
+    _decisions(policy["dimension_decisions"], cells, cell_evidence)
+    counts = Counter(c["status"] for c in cells.values())
+    ic = Counter(i["status"] for i in issues.values())
+    active_items = {c["entity_id"] for c in cells.values() if c["status"] == ACTIVE}
+    active_items.update(i["entity_id"] for i in issues.values() if i["status"] == ACTIVE)
+    per_item = defaultdict(Counter)
+    for c in cells.values():
+        per_item[c["entity_id"]][c["status"]] += 1
+    summary = {"catalog_candidates": len(ids), "dimension_cells": len(cells),
+               "dimension_counts": dict(counts), "active_document_cells": counts[ACTIVE],
+               "by_dimension": {d: dict(Counter(c["status"] for c in cells.values() if c["dimension"] == d))
+                                for d in DIMENSIONS},
+               "applicability_pending_cells": counts["applicability_pending"],
+               "items_with_active_document_work": len(active_items),
+               "named_issues": len(issues), "named_issue_counts": dict(ic),
+               "active_named_document_issues": ic[ACTIVE],
+               "explicit_source_questions": explicit_questions, "owner_unknowns": owner_unknowns,
+               "recorded_conflicts": len(conflicts), "deduplicated_question_conflict_aliases": len(used_aliases),
+               "owner_mapped_items": len(owner), "owner_mapped_item_images": len(mapped_images),
+               "owner_direct_item_attachments": len(direct),
+               "owner_unique_visible_fields": sum(len(v) for v in owner.values()),
+               "owner_unmapped_item_images": len(unmapped),
+               "documentary_queue_closed": not active_items and not counts["applicability_pending"] and not unmapped,
+               "current_admission": False, "runtime_activation_allowed": False}
+    return {"summary": summary, "cells": sorted(cells.values(), key=lambda x: x["id"]),
+            "named_issues": sorted(issues.values(), key=lambda x: x["id"]),
+            "item_counts": [{"entity_id": e, "counts": dict(c),
+                             "active_named_issues": sum(i["status"] == ACTIVE for i in by_issue[e])}
+                            for e, c in sorted(per_item.items())],
+            "owner_visible_field_index": {k: dict(v) for k, v in sorted(owner.items())},
+            "owner_unmapped": unmapped,
+            "limitations": ["Cells and named issues overlap; never sum them.",
+                            "Addressed = scoped documentary reference, not complete current mechanics.",
+                            "Partial and absent evidence require review; deferred routes can reopen on new documents.",
+                            "Owner visible fields do not establish complete shop, mode legality or passive absence."]}

@@ -1457,7 +1457,7 @@
     "item_single_review": {
       "baseline": "85a4c6065c4bc3bae2708a345ed6e1538d828cd7",
       "receipt": "knowledge/item_single_review.json",
-      "status": "single_item_documentary_depth_reopened_candidate_ci_pending",
+      "status": "single_item_gap_counter_candidate_native_ci_pending",
       "catalog_candidates": 177,
       "strict_identities": 175,
       "quantitative_reference_identities": 136,
@@ -1810,6 +1810,41 @@
           "all_source_fields_closed": false,
           "ci": "pending"
         }
+      },
+      "gap_counter": {
+        "baseline": "0936f410c1213422fdf327dd3d8833a486b57ba4",
+        "status": "candidate_native_ci_pending",
+        "command": "python -m tools.item_rift_scope --item-gap-counter --patch 7.3h --summary-only",
+        "details": "omit --summary-only",
+        "policy": "knowledge/item_single_static_closure.json#gap_counter_policy",
+        "prior_ci": [
+          [
+            "Suite Yi Lab QA",
+            "completed",
+            "success",
+            48582761410
+          ],
+          [
+            "Suite laboratory QA",
+            "in_progress",
+            null,
+            48582761640
+          ],
+          [
+            "Suite strategy QA",
+            "in_progress",
+            null,
+            48582761437
+          ],
+          [
+            "Suite core QA",
+            "completed",
+            "success",
+            48582761372
+          ]
+        ],
+        "acceptance": "Conservation, deduplication, owner scope, evidence-backed dispositions; native test emits measured ITEM_GAP_COUNTER summary.",
+        "ci": "pending"
       }
     },
     "client_tooltip_intake": {

@@ -1,0 +1,62 @@
+import json
+import unittest
+from copy import deepcopy
+from pathlib import Path
+from tools.check_research_batch import load
+from tools.item_rift_scope import single_item_profiles, apply_single_item_static_closure, single_item_inherited_profiles
+from tools.item_gap_counter import single_item_gap_counter, DIMENSIONS
+
+
+class ItemGapCounter(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.closure = load("knowledge/item_single_static_closure.json")
+        cls.intake = load("evidence/owner_client_tooltip_intake_2026-12-10.json")
+        review = load("knowledge/item_single_review.json")
+        p = single_item_profiles(load("knowledge/research.json")["records"],
+                                 load("knowledge/consumer_demand.json"), review)
+        p = apply_single_item_static_closure(p, review, cls.closure)
+        cls.projection = single_item_inherited_profiles(p, Path(__file__).resolve().parents[2] / "laboratory")
+        cls.result = single_item_gap_counter(cls.projection, cls.closure, cls.intake)
+
+    def test_conservation_and_measured_baseline(self):
+        r, s = self.result, self.result["summary"]
+        self.assertEqual(s["dimension_cells"], s["catalog_candidates"] * len(DIMENSIONS))
+        self.assertEqual(len({c["id"] for c in r["cells"]}), s["dimension_cells"])
+        self.assertEqual(sum(s["dimension_counts"].values()), s["dimension_cells"])
+        self.assertEqual(sum(s["named_issue_counts"].values()), s["named_issues"])
+        self.assertEqual(len({i["id"] for i in r["named_issues"]}), s["named_issues"])
+        self.assertEqual(s["deduplicated_question_conflict_aliases"], 3)
+        self.assertFalse(s["documentary_queue_closed"])
+        self.assertFalse(s["current_admission"])
+        self.assertFalse(s["runtime_activation_allowed"])
+        print("ITEM_GAP_COUNTER " + json.dumps(s, sort_keys=True), flush=True)
+
+    def test_owner_and_alias_scope(self):
+        r = self.result
+        self.assertIn("effect.target_current_health_ratio_melee", r["owner_visible_field_index"]["item:blade-of-the-ruined-king"])
+        self.assertEqual(len(r["owner_visible_field_index"]["item:relic-shield"]["effect.tribute_charge_cap"]), 2)
+        self.assertTrue(any(x["entity_candidate"] == "Nhẫn Thiên Khải" for x in r["owner_unmapped"]))
+        i = next(x for x in r["named_issues"] if x["id"] == "item:blade-of-the-ruined-king|conflict|effect.target_current_health_ratio_melee")
+        self.assertEqual(i["status"], "owner_visible_field_preferred")
+        self.assertFalse(any(x["id"] == "item:sterak-s-gage|question|lifeline_cooldown_lineage" for x in r["named_issues"]))
+
+    def test_disposition_requires_evidence(self):
+        cl = deepcopy(self.closure)
+        d = {"id": "item:warmog-s-armor|all_effect_components", "status": "source_limited",
+             "reason": "Synthetic source-boundary test", "reviewed_at": "2026-12-10", "evidence": ["invalid"]}
+        cl["gap_counter_policy"]["dimension_decisions"].append(d)
+        with self.assertRaises(ValueError):
+            single_item_gap_counter(self.projection, cl, self.intake)
+        d["evidence"] = ["https://wrstats.app/en/items/warmogs-armor"]
+        r = single_item_gap_counter(self.projection, cl, self.intake)
+        self.assertEqual(r["summary"]["active_document_cells"], self.result["summary"]["active_document_cells"] - 1)
+        self.assertFalse(r["summary"]["documentary_queue_closed"])
+
+    def test_no_implicit_passive_absence(self):
+        by = {c["id"]: c for c in self.result["cells"]}
+        self.assertEqual(by["item:b-f-sword|all_effect_components"]["status"], "document_review_required")
+        self.assertEqual(by["item:b-f-sword|timing_and_limits"]["status"], "applicability_pending")
+        self.assertEqual(by["item:warmog-s-armor|patch_continuity"]["status"], "exact_current_deferred")
+        self.assertTrue(all(not c["current_admission"] for c in self.result["cells"]))
+        self.assertTrue(any(i["status"] == "empirical_detail_deferred" for i in self.result["named_issues"]))
