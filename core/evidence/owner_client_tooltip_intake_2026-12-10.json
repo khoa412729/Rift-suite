@@ -254,7 +254,11 @@
               "tribute_condition_visible_gems": 3,
               "ward_bonus_damage": 1,
               "minion_gold_received_fraction": 0.5,
-              "monster_gold_reduction_fraction": 0.5
+              "monster_gold_reduction_fraction": 0.5,
+              "nearby_minion_death_trigger_when_charges": 3,
+              "tribute_stack_recipient": "nearest ally",
+              "revealed_ward_bonus_damage": 1,
+              "ward_bonus_damage_target": "revealed enemy green ward"
             },
             "scope_limit": "Identified by highlighted shield icon and adjacent titled capture 1Vaf48VAmkmrRR5gT9Z4yGyvP-J-A6fwr; preserve partial-scroll limitations."
           }
@@ -280,7 +284,8 @@
               "monster_gold_reduction_fraction": 0.5,
               "quest_gold": 750,
               "upgrade_name_vi": "Pháo Đài Sơn Thạch",
-              "partner_selection": "ally with most Tribute stacks"
+              "partner_selection": "ally with most Tribute stacks",
+              "upgrade_trigger": "earn displayed quest gold with item"
             },
             "scope_limit": "Owner-confirmed latest patch build editor; Selected shield icon and adjacent scroll establish association."
           }
@@ -307,7 +312,8 @@
               "adaptive_ad_cap": 20,
               "adaptive_ap_cap": 40,
               "upgrade_only": true,
-              "build_editor_addable": false
+              "build_editor_addable": false,
+              "growth_ad_ap_mutually_exclusive_adaptive": true
             },
             "scope_limit": "Name visible; English entity mapping and upgrade prerequisite not established. Gold cap not stated."
           }
@@ -333,7 +339,9 @@
               "distance_threshold": 2500,
               "move_speed_beyond_threshold": 0.3,
               "upgrade_only": true,
-              "build_editor_addable": false
+              "build_editor_addable": false,
+              "ward_bonus_damage_target": "revealed enemy green ward",
+              "partner_speed_requires_moving_toward_partner": true
             },
             "scope_limit": "Name scrolled off; same visible cap text and consecutive captures support association but exact identity not independently displayed."
           }
@@ -414,7 +422,8 @@
                 "scryer bloom"
               ],
               "minion_gold_received_fraction": 0.5,
-              "minion_kill_gold_recipient": "nearest ally"
+              "minion_kill_gold_recipient": "nearest ally",
+              "ward_bonus_damage_target": "revealed enemy green ward"
             },
             "scope_limit": "Owner-confirmed latest patch build editor; Monster gold reduction text continues in next image."
           }
@@ -435,7 +444,8 @@
               "monster_gold_reduction_fraction": 0.5,
               "quest_gold": 750,
               "upgrade_name_vi": "Lưỡi Hái Sương Đen",
-              "partner_selection": "ally with most Tribute stacks"
+              "partner_selection": "ally with most Tribute stacks",
+              "upgrade_trigger": "earn displayed quest gold with item"
             },
             "scope_limit": "Owner-confirmed latest patch build editor; Upgrade name shown."
           }
@@ -461,7 +471,8 @@
               "adaptive_ap_per_interval": 4,
               "health_stack_cap": 250,
               "upgrade_only": true,
-              "build_editor_addable": false
+              "build_editor_addable": false,
+              "growth_ad_ap_mutually_exclusive_adaptive": true
             },
             "scope_limit": "Owner-confirmed latest patch build editor; Adaptive cap continues in next image. No direct purchase price shown."
           }
@@ -492,7 +503,9 @@
               "distance_threshold": 2500,
               "move_speed_beyond_threshold": 0.3,
               "upgrade_only": true,
-              "build_editor_addable": false
+              "build_editor_addable": false,
+              "ward_bonus_damage_target": "revealed enemy green ward",
+              "partner_speed_requires_moving_toward_partner": true
             },
             "scope_limit": "Owner-confirmed latest patch build editor; Continued tooltip with overlapping values; speed requires out of combat and moving toward partner."
           }
@@ -729,7 +742,8 @@
               "area_damage_bonus_armor_ratio": 0.2,
               "area_damage_bonus_mr_ratio": 0.2,
               "area_damage_bonus_health_ratio": 0.04,
-              "extra_monster_damage_ratio": 0.1
+              "extra_monster_damage_ratio": 0.1,
+              "area_damage_ap_basis": "bonus AP explicitly written"
             },
             "scope_limit": "Owner-confirmed current capture. Overlapping scroll; multiplication ordering not shown."
           }
@@ -866,7 +880,9 @@
                   "cooldown_s_endpoints": [
                     20,
                     13
-                  ]
+                  ],
+                  "selection_screen": "keystone",
+                  "selection_screen_instruction": "choose one keystone"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -881,7 +897,9 @@
                   "ap_ratio": 0.05,
                   "cooldown_s": 20,
                   "takedown_resets_cooldown_to_s": 1,
-                  "permanent_damage_gain_per_soul": 11
+                  "permanent_damage_gain_per_soul": 11,
+                  "selection_screen": "keystone",
+                  "selection_screen_instruction": "choose one keystone"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -911,7 +929,9 @@
                   "damage_amplification": 0.08,
                   "amplification_targets": "champions only",
                   "amplification_end": "leave combat with champions",
-                  "cooldown_s": 4
+                  "cooldown_s": 4,
+                  "selection_screen": "keystone",
+                  "selection_screen_instruction": "choose one keystone"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -933,7 +953,9 @@
                     20
                   ],
                   "melee_damage_increase_per_one_percent_bonus_as": 0.005,
-                  "ranged_damage_increase_per_one_percent_bonus_as": 0.0033
+                  "ranged_damage_increase_per_one_percent_bonus_as": 0.0033,
+                  "selection_screen": "keystone",
+                  "selection_screen_instruction": "choose one keystone"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -971,7 +993,9 @@
                   "movement_speed_duration_s": 1,
                   "champion_hit_missing_mana_or_energy_restore_ratio": 0.08,
                   "melee_minion_monster_heal_multiplier": 0.35,
-                  "ranged_minion_monster_heal_multiplier": 0.15
+                  "ranged_minion_monster_heal_multiplier": 0.15,
+                  "selection_screen": "keystone",
+                  "selection_screen_instruction": "choose one keystone"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -990,7 +1014,9 @@
                     8
                   ],
                   "max_stack_melee_omnivamp": 0.09,
-                  "max_stack_ranged_omnivamp": 0.05
+                  "max_stack_ranged_omnivamp": 0.05,
+                  "selection_screen": "keystone",
+                  "selection_screen_instruction": "choose one keystone"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1015,7 +1041,11 @@
                   "damage_health_icon_coefficient": 0.03,
                   "heal_health_icon_coefficient": 0.013,
                   "permanent_health": 8,
-                  "ranged_effect_reduction": 0.6
+                  "ranged_effect_reduction": 0.6,
+                  "trigger": "next basic attack against a champion after displayed combat interval",
+                  "damage_type": "magic",
+                  "selection_screen": "keystone",
+                  "selection_screen_instruction": "choose one keystone"
                 },
                 "scope_limit": "Health icon base not textually defined; do not infer max or bonus health."
               },
@@ -1038,7 +1068,14 @@
                   "damage_threshold_endpoints": [
                     70,
                     240
-                  ]
+                  ],
+                  "shield_recipients": [
+                    "self",
+                    "protected ally"
+                  ],
+                  "trigger": "either protected champion takes damage above displayed threshold",
+                  "selection_screen": "keystone",
+                  "selection_screen_instruction": "choose one keystone"
                 },
                 "scope_limit": "Level progression endpoints shown, no interpolation inferred."
               }
@@ -1072,7 +1109,9 @@
                   "damage_ap_ratio": 0.05,
                   "shield_bonus_ad_ratio": 0.1,
                   "shield_ap_ratio": 0.05,
-                  "available_again": "after Aery returns"
+                  "available_again": "after Aery returns",
+                  "selection_screen": "keystone",
+                  "selection_screen_instruction": "choose one keystone"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1090,7 +1129,9 @@
                   "cooldown_s_endpoints": [
                     16,
                     8
-                  ]
+                  ],
+                  "selection_screen": "keystone",
+                  "selection_screen_instruction": "choose one keystone"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1131,7 +1172,9 @@
                   "cooldown_s_endpoints": [
                     21,
                     7
-                  ]
+                  ],
+                  "selection_screen": "keystone",
+                  "selection_screen_instruction": "choose one keystone"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1143,7 +1186,9 @@
                   "duration_s": 3,
                   "bonus_true_damage_ratio": 0.07,
                   "gold_awarded_after_effect": true,
-                  "failed_damage_window_cooldown_s": 10
+                  "failed_damage_window_cooldown_s": 10,
+                  "selection_screen": "keystone",
+                  "selection_screen_instruction": "choose one keystone"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1171,7 +1216,9 @@
                     13
                   ],
                   "failed_damage_window_s": 0.25,
-                  "failed_damage_window_cooldown_s": 10
+                  "failed_damage_window_cooldown_s": 10,
+                  "selection_screen": "keystone",
+                  "selection_screen_instruction": "choose one keystone"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1191,7 +1238,9 @@
                   ],
                   "explosion_bonus_health_ratio": 0.05,
                   "cooldown_s": 20,
-                  "explosion_trigger": "after short unspecified delay"
+                  "explosion_trigger": "after short unspecified delay",
+                  "selection_screen": "keystone",
+                  "selection_screen_instruction": "choose one keystone"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1217,7 +1266,9 @@
                     10,
                     45
                   ],
-                  "cooldown_s": 5
+                  "cooldown_s": 5,
+                  "selection_screen": "domination",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1239,7 +1290,9 @@
                   "level_5_extra_true_damage": 5,
                   "level_9_extra_true_damage": 5,
                   "level_9_movement_speed_bonus": 0.1,
-                  "level_9_movement_speed_duration_s": 1.5
+                  "level_9_movement_speed_duration_s": 1.5,
+                  "selection_screen": "domination",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1252,7 +1305,9 @@
                     20,
                     60
                   ],
-                  "ranged_multiplier": 0.8
+                  "ranged_multiplier": 0.8,
+                  "selection_screen": "domination",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1286,7 +1341,9 @@
                   ],
                   "bonus_ad_ratio": 0.03,
                   "ap_ratio": 0.015,
-                  "cooldown_s": 15
+                  "cooldown_s": 15,
+                  "selection_screen": "domination",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1300,7 +1357,9 @@
                   ],
                   "bonus_ad_ratio": 0.06,
                   "ap_ratio": 0.03,
-                  "cooldown_s": 10
+                  "cooldown_s": 10,
+                  "selection_screen": "domination",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1310,7 +1369,9 @@
                   "trigger": "enemy champion takedown participation within 3s of dealing damage to them",
                   "adaptive_force_base": 5,
                   "adaptive_force_per_champion_takedown": 1,
-                  "duration_s": 30
+                  "duration_s": 30,
+                  "selection_screen": "domination",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1334,7 +1395,9 @@
                   "trigger": "champion or epic monster takedown participation",
                   "ad_per_stack": 1.5,
                   "ap_per_stack": 3,
-                  "max_stacks": 8
+                  "max_stacks": 8,
+                  "selection_screen": "domination",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1343,7 +1406,9 @@
                 "facts": {
                   "out_of_combat_flat_movement_speed_base": 10,
                   "flat_movement_speed_per_champion_or_epic_monster_kill": 2,
-                  "max_stacks": 5
+                  "max_stacks": 5,
+                  "selection_screen": "domination",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1355,7 +1420,9 @@
                   "ad_per_stack": 3,
                   "ap_per_stack": 6,
                   "max_stacks": 5,
-                  "ward_assist_eligible": true
+                  "ward_assist_eligible": true,
+                  "selection_screen": "domination",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1379,7 +1446,9 @@
                   "trigger": "basic attacks against enemy champions",
                   "adaptive_on_hit_base": 5,
                   "bonus_ad_ratio": 0.06,
-                  "ap_ratio": 0.03
+                  "ap_ratio": 0.03,
+                  "selection_screen": "precision",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1390,7 +1459,9 @@
                   "missing_health_restore_ratio": 0.1,
                   "max_mana_or_energy_restore_ratio": 0.1,
                   "flat_movement_speed": 35,
-                  "duration_s": 2
+                  "duration_s": 2,
+                  "selection_screen": "precision",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1401,7 +1472,9 @@
                   "stack_interval_s": 1,
                   "max_stacks": 3,
                   "condition": "in combat with champions",
-                  "target": "enemy champion only"
+                  "target": "enemy champion only",
+                  "selection_screen": "precision",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1428,7 +1501,9 @@
                     0.11
                   ],
                   "maximum_below_self_health_ratio": 0.3,
-                  "target": "enemy champion"
+                  "target": "enemy champion",
+                  "selection_screen": "precision",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1437,7 +1512,9 @@
                 "facts": {
                   "enemy_health_above_ratio": 0.6,
                   "attack_damage_amplification": 0.065,
-                  "target": "enemy champion"
+                  "target": "enemy champion",
+                  "selection_screen": "precision",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1446,7 +1523,9 @@
                 "facts": {
                   "enemy_health_below_ratio": 0.4,
                   "damage_amplification": 0.08,
-                  "target": "enemy champion"
+                  "target": "enemy champion",
+                  "selection_screen": "precision",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1473,7 +1552,9 @@
                     "monsters",
                     "enemy champions",
                     "minions"
-                  ]
+                  ],
+                  "selection_screen": "precision",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1486,7 +1567,9 @@
                     "monsters",
                     "enemy champions",
                     "minions"
-                  ]
+                  ],
+                  "selection_screen": "precision",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1499,7 +1582,9 @@
                     "monsters",
                     "enemy champions",
                     "minions"
-                  ]
+                  ],
+                  "selection_screen": "precision",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1526,7 +1611,10 @@
                   "melee_max_health_ratio": 0.28,
                   "ranged_base": 50,
                   "ranged_max_health_ratio": 0.2,
-                  "cooldown_s": 30
+                  "cooldown_s": 30,
+                  "turret_attack_trigger_count": 3,
+                  "selection_screen": "resolve",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1547,7 +1635,9 @@
                   "does_not_trigger": [
                     "self or nearby ally at full health",
                     "no nearby ally"
-                  ]
+                  ],
+                  "selection_screen": "resolve",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1577,7 +1667,9 @@
                   "does_not_trigger": [
                     "self or nearby ally at full health",
                     "no nearby ally"
-                  ]
+                  ],
+                  "selection_screen": "resolve",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1591,7 +1683,9 @@
                   ],
                   "max_health_ratio": 0.01,
                   "duration_s": 3,
-                  "cooldown_s": 18
+                  "cooldown_s": 18,
+                  "selection_screen": "resolve",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1601,7 +1695,9 @@
                   "armor_and_mr_base_ratio": 0.03,
                   "armor_and_mr_per_nearby_enemy_champion_ratio": 0.02,
                   "max_nearby_enemy_champions": 3,
-                  "max_stack_slow_resistance": 0.2
+                  "max_stack_slow_resistance": 0.2,
+                  "selection_screen": "resolve",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1628,7 +1724,9 @@
                   "heal_base": 3,
                   "heal_missing_health_ratio": 0.015,
                   "heal_duration_s": 5,
-                  "melee_effect_multiplier": 2
+                  "melee_effect_multiplier": 2,
+                  "selection_screen": "resolve",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1641,7 +1739,10 @@
                     180
                   ],
                   "duration_s": 4,
-                  "cooldown_s": 60
+                  "cooldown_s": 60,
+                  "trigger_health_below_ratio": 0.35,
+                  "selection_screen": "resolve",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1656,7 +1757,9 @@
                     30,
                     60
                   ],
-                  "cooldown_s": 40
+                  "cooldown_s": 40,
+                  "selection_screen": "resolve",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1680,7 +1783,9 @@
                   "nearby_minion_or_monster_kills_per_stack": 3,
                   "max_health_per_stack": 3,
                   "stack_limit": "none stated; tooltip says unlimited",
-                  "additional_max_health_ratio_at_30_stacks": 0.03
+                  "additional_max_health_ratio_at_30_stacks": 0.03,
+                  "selection_screen": "resolve",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1689,7 +1794,9 @@
                 "facts": {
                   "heal_shield_power": 0.05,
                   "target_health_below_ratio": 0.4,
-                  "additional_effect_ratio": 0.1
+                  "additional_effect_ratio": 0.1,
+                  "selection_screen": "resolve",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1702,7 +1809,9 @@
                     15
                   ],
                   "duration_s": 1.5,
-                  "refresh_on_repeated_immobilize": true
+                  "refresh_on_repeated_immobilize": true,
+                  "selection_screen": "resolve",
+                  "selection_screen_instruction": "choose one rune based on selected branch"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1725,7 +1834,9 @@
                 "facts": {
                   "ultimate_damage_heal_shield_increase": 0.1,
                   "ultimate_aoe_damage_increase": 0.05,
-                  "takedown_remaining_ultimate_cooldown_reduction": 0.07
+                  "takedown_remaining_ultimate_cooldown_reduction": 0.07,
+                  "selection_screen": "generic_minor_selection",
+                  "selection_screen_instruction": "tap to choose a minor rune"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1734,7 +1845,9 @@
                 "facts": {
                   "trigger": "ability or empowered attack hits enemy champion",
                   "permanent_max_mana_per_hit": 30,
-                  "max_mana_gain": 300
+                  "max_mana_gain": 300,
+                  "selection_screen": "generic_minor_selection",
+                  "selection_screen_instruction": "tap to choose a minor rune"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1745,7 +1858,9 @@
                   "honeyfruit_healing_increase": 0.2,
                   "scryer_bloom_vision_duration_increase": 0.2,
                   "blast_cone_movement_speed_bonus": 0.4,
-                  "blast_cone_movement_speed_duration_s": 2.5
+                  "blast_cone_movement_speed_duration_s": 2.5,
+                  "selection_screen": "generic_minor_selection",
+                  "selection_screen_instruction": "tap to choose a minor rune"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1768,7 +1883,9 @@
                 "facts": {
                   "trigger": "ability or empowered attack hits enemy champion",
                   "permanent_max_mana_per_hit": 30,
-                  "max_mana_gain": 300
+                  "max_mana_gain": 300,
+                  "selection_screen": "generic_minor_selection",
+                  "selection_screen_instruction": "tap to choose a minor rune"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1779,7 +1896,9 @@
                   "honeyfruit_healing_increase": 0.2,
                   "scryer_bloom_vision_duration_increase": 0.2,
                   "blast_cone_movement_speed_bonus": 0.4,
-                  "blast_cone_movement_speed_duration_s": 2.5
+                  "blast_cone_movement_speed_duration_s": 2.5,
+                  "selection_screen": "generic_minor_selection",
+                  "selection_screen_instruction": "tap to choose a minor rune"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1790,7 +1909,9 @@
                   "max_channel_s": 2,
                   "range_depends_on_channel": true,
                   "cooldown_s": 18,
-                  "champion_combat_entry_cooldown_s": 6
+                  "champion_combat_entry_cooldown_s": 6,
+                  "selection_screen": "generic_minor_selection",
+                  "selection_screen_instruction": "tap to choose a minor rune"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1814,7 +1935,9 @@
                   "level_1_ability_haste": 5,
                   "level_5_additional_ability_haste": 5,
                   "level_9_basic_ability_hit_remaining_cooldown_reduction": 0.08,
-                  "level_9_effect_cooldown_s": 8
+                  "level_9_effect_cooldown_s": 8,
+                  "selection_screen": "generic_minor_selection",
+                  "selection_screen_instruction": "tap to choose a minor rune"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1822,7 +1945,9 @@
                 "entity_candidate": "Mau Lẹ / Celerity",
                 "facts": {
                   "movement_speed_increase": 0.02,
-                  "all_movement_speed_bonuses_increase": 0.07
+                  "all_movement_speed_bonuses_increase": 0.07,
+                  "selection_screen": "generic_minor_selection",
+                  "selection_screen_instruction": "tap to choose a minor rune"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1837,7 +1962,9 @@
                   "adaptive_ap_endpoints": [
                     3.3,
                     30
-                  ]
+                  ],
+                  "selection_screen": "generic_minor_selection",
+                  "selection_screen_instruction": "tap to choose a minor rune"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1864,7 +1991,9 @@
                     49
                   ],
                   "delay_s": 1,
-                  "cooldown_s": 8
+                  "cooldown_s": 8,
+                  "selection_screen": "generic_minor_selection",
+                  "selection_screen_instruction": "tap to choose a minor rune"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1877,7 +2006,9 @@
                     0.4
                   ],
                   "duration_s": 3,
-                  "bonus_depends_on_spell_cooldown": true
+                  "bonus_depends_on_spell_cooldown": true,
+                  "selection_screen": "generic_minor_selection",
+                  "selection_screen_instruction": "tap to choose a minor rune"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1897,7 +2028,9 @@
                     10,
                     18,
                     28
-                  ]
+                  ],
+                  "selection_screen": "generic_minor_selection",
+                  "selection_screen_instruction": "tap to choose a minor rune"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -1924,7 +2057,9 @@
                     0.4
                   ],
                   "duration_s": 3,
-                  "bonus_depends_on_spell_cooldown": true
+                  "bonus_depends_on_spell_cooldown": true,
+                  "selection_screen": "generic_minor_selection",
+                  "selection_screen_instruction": "tap to choose a minor rune"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1944,7 +2079,9 @@
                     10,
                     18,
                     28
-                  ]
+                  ],
+                  "selection_screen": "generic_minor_selection",
+                  "selection_screen_instruction": "tap to choose a minor rune"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               },
@@ -1957,7 +2094,9 @@
                   "earliest_seed_collection_minute": 2,
                   "per_plant_cooldown_s": 30,
                   "seed_placed_grows_and_self_destroys_immediately": true,
-                  "placed_blast_cone_knockback_increased": true
+                  "placed_blast_cone_knockback_increased": true,
+                  "selection_screen": "generic_minor_selection",
+                  "selection_screen_instruction": "tap to choose a minor rune"
                 },
                 "scope_limit": "Only visible tooltip fields. Endpoints not interpolated, unspecified conditions, formulas and exceptions not inferred."
               }
@@ -5331,6 +5470,9 @@
         },
         "damage_amplification": {
           "field": "effect.damage_amp"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:lethal-tempo": {
@@ -5421,6 +5563,9 @@
         },
         "cooldown_s_endpoints": {
           "field": "cooldown.range"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:aery": {
@@ -5441,6 +5586,9 @@
         },
         "shield_ap_ratio": {
           "field": "shield.ap_ratio"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:arcane-comet": {
@@ -5501,6 +5649,9 @@
         },
         "cooldown_s_endpoints": {
           "field": "cooldown.range"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:ice-overlord": {
@@ -5515,6 +5666,9 @@
         },
         "explosion_bonus_health_ratio": {
           "field": "damage.bonus_health_ratio"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:cheap-shot": {
@@ -5523,6 +5677,9 @@
         },
         "cooldown_s": {
           "field": "cooldown"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:sudden-impact": {
@@ -5540,6 +5697,9 @@
         },
         "level_9_extra_true_damage": {
           "field": "damage.level9_extra"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:empowered-attack": {
@@ -5548,6 +5708,9 @@
         },
         "interval_s": {
           "field": "cooldown"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:chain-assault": {
@@ -5565,6 +5728,9 @@
         },
         "cooldown_s": {
           "field": "cooldown"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:tyrant": {
@@ -5582,6 +5748,9 @@
         },
         "cooldown_s": {
           "field": "cooldown"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:hubris": {
@@ -5593,6 +5762,9 @@
         },
         "duration_s": {
           "field": "effect.duration"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:eyeball-collector": {
@@ -5604,6 +5776,9 @@
         },
         "max_stacks": {
           "field": "effect.max_stacks"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:relentless-hunter": {
@@ -5615,6 +5790,9 @@
         },
         "max_stacks": {
           "field": "effect.max_stacks"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:zombie-ward": {
@@ -5629,6 +5807,9 @@
         },
         "max_stacks": {
           "field": "effect.max_stacks"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:brutal": {
@@ -5640,6 +5821,9 @@
         },
         "ap_ratio": {
           "field": "damage.ap_ratio"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:triumph": {
@@ -5654,6 +5838,9 @@
         },
         "duration_s": {
           "field": "effect.duration"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:battle-zeal": {
@@ -5662,6 +5849,9 @@
         },
         "stack_interval_s": {
           "field": "effect.step_interval"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:last-stand": {
@@ -5681,6 +5871,9 @@
         },
         "attack_damage_amplification": {
           "field": "effect.damage_amp"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:coup-de-grace": {
@@ -5694,6 +5887,9 @@
       "rune:legend-alacrity": {
         "base_attack_speed": {
           "field": "stats.attack_speed_initial"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:legend-bloodline": {
@@ -5716,6 +5912,12 @@
         },
         "cooldown_s": {
           "field": "cooldown"
+        },
+        "turret_attack_trigger_count": {
+          "field": "effect.trigger_hits"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:font-of-life": {
@@ -5736,6 +5938,9 @@
         },
         "melee_heal_multiplier": {
           "field": "effect.melee_multiplier"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:courage-of-the-colossus": {
@@ -5750,6 +5955,9 @@
         },
         "cooldown_s": {
           "field": "cooldown"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:unshakeable": {
@@ -5764,6 +5972,9 @@
         },
         "max_stack_slow_resistance": {
           "field": "stats.slow_resistance"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:second-wind": {
@@ -5772,6 +5983,9 @@
         },
         "heal_missing_health_ratio": {
           "field": "healing.missing_health_ratio"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:nullifying-orb": {
@@ -5780,11 +5994,20 @@
         },
         "cooldown_s": {
           "field": "cooldown"
+        },
+        "trigger_health_below_ratio": {
+          "field": "trigger.health_threshold"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:bone-plating": {
         "cooldown_s": {
           "field": "cooldown"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:overgrowth": {
@@ -5793,6 +6016,9 @@
         },
         "additional_max_health_ratio_at_30_stacks": {
           "field": "effect.max_health_bonus_ratio"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:revitalize": {
@@ -5815,6 +6041,9 @@
         },
         "duration_s": {
           "field": "effect.duration"
+        },
+        "selection_screen": {
+          "field": "selection.path"
         }
       },
       "rune:axiom-arcanist": {
@@ -6020,30 +6249,65 @@
       "Minion wave speed starting time and per-type facts retained; do not automatically apply to all waves.",
       "Guide advice and terrain scope separate from mechanical values."
     ],
-    "state": "supplied_source_utilization_implemented_pending_native_ci",
+    "state": "source_bounded_processing_complete_pending_native_ci",
     "inventory": {
-      "observations": 1059,
+      "observations": 1195,
       "source_labels": 119,
       "entities": 117,
-      "explicit_field_aliases": 227,
-      "unique_entity_scope_fields": 932,
+      "explicit_field_aliases": 257,
+      "unique_entity_scope_fields": 1056,
       "states": {
-        "preferred_documentary_with_history": 248,
-        "owner_documentary_only": 667,
+        "preferred_documentary_with_history": 278,
+        "owner_documentary_only": 761,
         "mode_excluded": 6,
         "source_conflict_review_required": 11
       },
-      "historical_claim_links": 346,
-      "matching_historical_claim_links": 240,
+      "historical_claim_links": 383,
+      "matching_historical_claim_links": 277,
       "different_historical_claim_links": 106,
-      "repeated_equal_observations": 127,
+      "repeated_equal_observations": 139,
       "mixed_historical_unit_groups": 0,
-      "conditional_formula_recipes": 24,
+      "conditional_formula_recipes": 56,
       "rune_spell_components_with_owner_fields": 60,
       "rune_spell_pairs_with_both_components": 416,
       "derived_projection": "python -m tools.owner_documentary --summary-only",
       "native_ci": "pending",
-      "measurement": "Independent JS projection; native tests compare snapshot. Historical link counts may vary on subsequent ledger expansion."
+      "measurement": "Independent JS projection; native tests compare snapshot. Historical link counts may vary on subsequent ledger expansion.",
+      "rune_selection_contexts": 52,
+      "by_domain": {
+        "item": {
+          "preferred_documentary_with_history": 41,
+          "owner_documentary_only": 91
+        },
+        "spell": {
+          "owner_documentary_only": 36,
+          "preferred_documentary_with_history": 30,
+          "mode_excluded": 6
+        },
+        "rune": {
+          "owner_documentary_only": 189,
+          "preferred_documentary_with_history": 203
+        },
+        "map": {
+          "owner_documentary_only": 213,
+          "preferred_documentary_with_history": 3,
+          "source_conflict_review_required": 2
+        },
+        "objective": {
+          "owner_documentary_only": 156,
+          "preferred_documentary_with_history": 1,
+          "source_conflict_review_required": 6
+        },
+        "mechanic": {
+          "owner_documentary_only": 52,
+          "source_conflict_review_required": 2
+        },
+        "game_rule": {
+          "owner_documentary_only": 24,
+          "source_conflict_review_required": 1
+        }
+      },
+      "ledger_records_at_measurement": 2983
     },
     "conflict_holds": {
       "objective:ocean-dragon": [
@@ -6113,12 +6377,50 @@
         "22-02-46-783",
         "22-02-49-160",
         "22-03-06-498",
-        "22-03-08-731"
+        "22-03-08-731",
+        "21-44-49-603",
+        "21-45-27-776",
+        "21-45-40-589",
+        "21-45-44-867",
+        "21-45-50-044",
+        "21-45-57-480",
+        "21-46-05-969",
+        "21-46-23-804",
+        "21-46-26-667",
+        "21-46-31-650",
+        "21-46-39-494",
+        "21-46-41-576",
+        "21-46-43-734",
+        "21-46-50-210",
+        "21-46-55-010",
+        "21-46-57-954",
+        "21-46-59-938",
+        "21-47-06-245",
+        "21-47-08-564",
+        "21-47-11-949",
+        "21-47-14-430",
+        "21-47-16-201",
+        "21-48-04-836",
+        "21-48-27-982",
+        "21-48-37-950",
+        "21-48-42-096",
+        "21-48-45-895",
+        "21-48-57-784",
+        "21-49-02-510",
+        "21-49-09-569",
+        "21-49-13-857",
+        "21-49-17-495",
+        "21-49-20-601",
+        "21-49-25-791",
+        "21-43-40-032",
+        "21-43-46-896"
       ],
       "dispositions": [
         "Honeyfruit introduction/detail predicate refined to basic attack; Ocean soul predicate refined to common trigger, preserving result as separate fact.",
         "Ocean Slayer 2.8% versus 2%, Elder 1130 versus 1140, Scryer's ward/trap reveal, caster qualitative range: source-limited, no guessed value.",
-        "Cannon vs siege vehicle distinct identities, not conflict."
+        "Cannon vs siege vehicle distinct identities, not conflict.",
+        "All 22 rune screenshots reread for visible selection context. Named keystone/Domination/Precision/Resolve screens linked to matching historical fields. Generic auxiliary selection is not a named-path proof.",
+        "Smite source explicitly says bonus AP; preserve distinct basis from historical AP field. Legend Alacrity and Bloodline displayed additional amounts distinct from starting values."
       ],
       "source_limited_is_not_gameplay_validation": true
     },
@@ -6386,10 +6688,364 @@
         "operation": "linear",
         "expression": "Herald_max_HP * ratio",
         "conditions": "Qualifying exposed-eye hit."
+      },
+      {
+        "id": "electrocute_range",
+        "entity_id": "rune:electrocute",
+        "fields": [
+          "damage.base_range",
+          "damage.bonus_ad_ratio",
+          "damage.ap_ratio"
+        ],
+        "operation": "range_affine",
+        "expression": "base endpoints + bonus AD * coefficient + AP * coefficient",
+        "conditions": "Eligible proc and supplied stat values. Returns displayed base-endpoint bounds; no level interpolation, damage mitigation or order inference."
+      },
+      {
+        "id": "aery_damage_range",
+        "entity_id": "rune:aery",
+        "fields": [
+          "damage.base_range",
+          "damage.bonus_ad_ratio",
+          "damage.ap_ratio"
+        ],
+        "operation": "range_affine",
+        "expression": "base endpoints + bonus AD * coefficient + AP * coefficient",
+        "conditions": "Eligible proc and supplied stat values. Returns displayed base-endpoint bounds; no level interpolation, damage mitigation or order inference."
+      },
+      {
+        "id": "aery_shield_range",
+        "entity_id": "rune:aery",
+        "fields": [
+          "shield.base_range",
+          "shield.bonus_ad_ratio",
+          "shield.ap_ratio"
+        ],
+        "operation": "range_affine",
+        "expression": "base endpoints + bonus AD * coefficient + AP * coefficient",
+        "conditions": "Eligible proc and supplied stat values. Returns displayed base-endpoint bounds; no level interpolation, damage mitigation or order inference."
+      },
+      {
+        "id": "guardian_shield_range",
+        "entity_id": "rune:guardian",
+        "fields": [
+          "shield.base_range",
+          "shield.bonus_health_ratio",
+          "shield.ap_ratio"
+        ],
+        "operation": "range_affine",
+        "expression": "base endpoints + bonus HP * coefficient + AP * coefficient",
+        "conditions": "Eligible proc and supplied stat values. Returns displayed base-endpoint bounds; no level interpolation, damage mitigation or order inference."
+      },
+      {
+        "id": "comet_damage_range",
+        "entity_id": "rune:arcane-comet",
+        "fields": [
+          "damage.base_range",
+          "damage.per_prior_hit",
+          "damage.bonus_ad_ratio",
+          "damage.ap_ratio"
+        ],
+        "operation": "range_affine",
+        "expression": "base endpoints + prior champion hits * growth + bonus AD * coefficient + AP * coefficient",
+        "conditions": "Eligible proc and supplied stat values. Returns displayed base-endpoint bounds; no level interpolation, damage mitigation or order inference."
+      },
+      {
+        "id": "fleet_heal_range",
+        "entity_id": "rune:fleet-footwork",
+        "fields": [
+          "healing.base_range",
+          "healing.bonus_ad_ratio",
+          "healing.ap_ratio"
+        ],
+        "operation": "range_affine",
+        "expression": "base endpoints + bonus AD * coefficient + AP * coefficient",
+        "conditions": "Eligible proc and supplied stat values. Returns displayed base-endpoint bounds; no level interpolation, damage mitigation or order inference."
+      },
+      {
+        "id": "chain_assault_damage_range",
+        "entity_id": "rune:chain-assault",
+        "fields": [
+          "damage.base_range",
+          "damage.bonus_ad_ratio",
+          "damage.ap_ratio"
+        ],
+        "operation": "range_affine",
+        "expression": "base endpoints + bonus AD * coefficient + AP * coefficient",
+        "conditions": "Eligible proc and supplied stat values. Returns displayed base-endpoint bounds; no level interpolation, damage mitigation or order inference."
+      },
+      {
+        "id": "tyrant_damage_range",
+        "entity_id": "rune:tyrant",
+        "fields": [
+          "damage.base_range",
+          "damage.bonus_ad_ratio",
+          "damage.ap_ratio"
+        ],
+        "operation": "range_affine",
+        "expression": "base endpoints + bonus AD * coefficient + AP * coefficient",
+        "conditions": "Eligible proc and supplied stat values. Returns displayed base-endpoint bounds; no level interpolation, damage mitigation or order inference."
+      },
+      {
+        "id": "colossus_shield_range",
+        "entity_id": "rune:courage-of-the-colossus",
+        "fields": [
+          "shield.base_range",
+          "shield.max_health_ratio"
+        ],
+        "operation": "range_affine",
+        "expression": "base endpoints + max HP * coefficient",
+        "conditions": "Eligible proc and supplied stat values. Returns displayed base-endpoint bounds; no level interpolation, damage mitigation or order inference."
+      },
+      {
+        "id": "ice_overlord_explosion_range",
+        "entity_id": "rune:ice-overlord",
+        "fields": [
+          "damage.base_range",
+          "damage.bonus_health_ratio"
+        ],
+        "operation": "range_affine",
+        "expression": "base endpoints + bonus HP * coefficient",
+        "conditions": "Eligible proc and supplied stat values. Returns displayed base-endpoint bounds; no level interpolation, damage mitigation or order inference."
+      },
+      {
+        "id": "brutal_raw",
+        "entity_id": "rune:brutal",
+        "fields": [
+          "damage.base",
+          "damage.bonus_ad_ratio",
+          "damage.ap_ratio"
+        ],
+        "operation": "affine",
+        "expression": "base + bonus AD * ratio + AP * ratio",
+        "conditions": "Qualifying champion on-hit only."
+      },
+      {
+        "id": "font_self_heal",
+        "entity_id": "rune:font-of-life",
+        "fields": [
+          "healing.self_max_health_ratio",
+          "healing.self_ap_ratio"
+        ],
+        "operation": "dot",
+        "expression": "owner max HP * ratio + owner AP * ratio",
+        "conditions": "Base effect before melee multiplier and other modifiers."
+      },
+      {
+        "id": "font_ally_heal",
+        "entity_id": "rune:font-of-life",
+        "fields": [
+          "healing.ally_owner_max_health_ratio",
+          "healing.ally_owner_ap_ratio"
+        ],
+        "operation": "dot",
+        "expression": "owner max HP * ratio + owner AP * ratio",
+        "conditions": "Eligible nearby ally; before melee multiplier."
+      },
+      {
+        "id": "second_wind_heal",
+        "entity_id": "rune:second-wind",
+        "fields": [
+          "healing.base",
+          "healing.missing_health_ratio"
+        ],
+        "operation": "affine",
+        "expression": "base + missing HP * ratio",
+        "conditions": "Raw conditional recovery before melee branch and other modifiers."
+      },
+      {
+        "id": "legend_alacrity_total",
+        "entity_id": "rune:legend-alacrity",
+        "fields": [
+          "stats.attack_speed_initial",
+          "owner.max_additional_attack_speed"
+        ],
+        "operation": "sum",
+        "expression": "initial + additional",
+        "conditions": "Tooltip arithmetic only at stated attained cap/level; no per-stack progression inferred."
+      },
+      {
+        "id": "legend_bloodline_total",
+        "entity_id": "rune:legend-bloodline",
+        "fields": [
+          "stats.omnivamp_initial",
+          "owner.max_additional_omnivamp"
+        ],
+        "operation": "sum",
+        "expression": "initial + additional",
+        "conditions": "Tooltip arithmetic only at stated attained cap/level; no per-stack progression inferred."
+      },
+      {
+        "id": "transcendence_level5_total",
+        "entity_id": "rune:transcendence",
+        "fields": [
+          "stats.haste_at_level1",
+          "stats.haste_at_level5"
+        ],
+        "operation": "sum",
+        "expression": "initial + additional",
+        "conditions": "Tooltip arithmetic only at stated attained cap/level; no per-stack progression inferred."
+      },
+      {
+        "id": "lethal_tempo_melee_as",
+        "entity_id": "rune:lethal-tempo",
+        "fields": [
+          "effect.attack_speed_per_stack_melee",
+          "effect.max_stacks"
+        ],
+        "operation": "capped_stacks",
+        "expression": "per_stack * min(stacks, max_stacks)",
+        "conditions": "Caller supplies eligible attained stacks; adaptive AD/AP are alternatives; no stack generation or decay inferred."
+      },
+      {
+        "id": "lethal_tempo_ranged_as",
+        "entity_id": "rune:lethal-tempo",
+        "fields": [
+          "effect.attack_speed_per_stack_ranged",
+          "effect.max_stacks"
+        ],
+        "operation": "capped_stacks",
+        "expression": "per_stack * min(stacks, max_stacks)",
+        "conditions": "Caller supplies eligible attained stacks; adaptive AD/AP are alternatives; no stack generation or decay inferred."
+      },
+      {
+        "id": "battle_zeal_amp",
+        "entity_id": "rune:battle-zeal",
+        "fields": [
+          "effect.basic_ability_damage_amp_per_step",
+          "owner.max_stacks"
+        ],
+        "operation": "capped_stacks",
+        "expression": "per_stack * min(stacks, max_stacks)",
+        "conditions": "Caller supplies eligible attained stacks; adaptive AD/AP are alternatives; no stack generation or decay inferred."
+      },
+      {
+        "id": "eyeball_ad",
+        "entity_id": "rune:eyeball-collector",
+        "fields": [
+          "stats.bonus_ad_per_stack",
+          "effect.max_stacks"
+        ],
+        "operation": "capped_stacks",
+        "expression": "per_stack * min(stacks, max_stacks)",
+        "conditions": "Caller supplies eligible attained stacks; adaptive AD/AP are alternatives; no stack generation or decay inferred."
+      },
+      {
+        "id": "eyeball_ap",
+        "entity_id": "rune:eyeball-collector",
+        "fields": [
+          "stats.ap_per_stack",
+          "effect.max_stacks"
+        ],
+        "operation": "capped_stacks",
+        "expression": "per_stack * min(stacks, max_stacks)",
+        "conditions": "Caller supplies eligible attained stacks; adaptive AD/AP are alternatives; no stack generation or decay inferred."
+      },
+      {
+        "id": "zombie_ward_ad",
+        "entity_id": "rune:zombie-ward",
+        "fields": [
+          "stats.bonus_ad_per_stack",
+          "effect.max_stacks"
+        ],
+        "operation": "capped_stacks",
+        "expression": "per_stack * min(stacks, max_stacks)",
+        "conditions": "Caller supplies eligible attained stacks; adaptive AD/AP are alternatives; no stack generation or decay inferred."
+      },
+      {
+        "id": "zombie_ward_ap",
+        "entity_id": "rune:zombie-ward",
+        "fields": [
+          "stats.ap_per_stack",
+          "effect.max_stacks"
+        ],
+        "operation": "capped_stacks",
+        "expression": "per_stack * min(stacks, max_stacks)",
+        "conditions": "Caller supplies eligible attained stacks; adaptive AD/AP are alternatives; no stack generation or decay inferred."
+      },
+      {
+        "id": "smite_bonus_ap_delta",
+        "entity_id": "spell:smite",
+        "fields": [
+          "owner.area_damage_bonus_ap_ratio"
+        ],
+        "operation": "linear",
+        "expression": "eligible bonus AP delta * ratio",
+        "conditions": "Original screenshot explicitly says bonus AP; not total AP, not cast damage."
+      },
+      {
+        "id": "triumph_heal",
+        "entity_id": "rune:triumph",
+        "fields": [
+          "healing.missing_health_ratio"
+        ],
+        "operation": "linear",
+        "expression": "eligible missing HP * ratio",
+        "conditions": "Qualifying champion takedown; no modifier order."
+      },
+      {
+        "id": "phase_rush_refund",
+        "entity_id": "rune:phase-rush",
+        "fields": [
+          "effect.basic_cooldown_remaining_refund"
+        ],
+        "operation": "linear",
+        "expression": "eligible remaining basic cooldown * ratio",
+        "conditions": "Reduction amount only; no timing order."
+      },
+      {
+        "id": "transcendence_refund",
+        "entity_id": "rune:transcendence",
+        "fields": [
+          "effect.on_hit_cooldown_refund"
+        ],
+        "operation": "linear",
+        "expression": "eligible remaining basic cooldown * ratio",
+        "conditions": "Qualifying level-9 hit and lockout."
+      },
+      {
+        "id": "axiom_ultimate_refund",
+        "entity_id": "rune:axiom-arcanist",
+        "fields": [
+          "effect.ultimate_remaining_cooldown_refund"
+        ],
+        "operation": "linear",
+        "expression": "eligible remaining ultimate cooldown * ratio",
+        "conditions": "Qualifying takedown; no ordering."
+      },
+      {
+        "id": "overgrowth_flat_hp",
+        "entity_id": "rune:overgrowth",
+        "fields": [
+          "stack.health_gain"
+        ],
+        "operation": "linear",
+        "expression": "attained stacks * flat HP per stack",
+        "conditions": "Flat gain only; additional 3% excluded to avoid unknown stat ordering."
+      },
+      {
+        "id": "support_tribute_gold_relic",
+        "entity_id": "item:relic-shield",
+        "fields": [
+          "effect.gold_per_trigger"
+        ],
+        "operation": "linear",
+        "expression": "qualifying procs * gold per proc",
+        "conditions": "Raw gold, no charge generation or kill reward accounting."
+      },
+      {
+        "id": "support_tribute_gold_sickle",
+        "entity_id": "item:spectral-sickle",
+        "fields": [
+          "effect.gold_per_trigger"
+        ],
+        "operation": "linear",
+        "expression": "qualifying procs * gold per proc",
+        "conditions": "Raw gold, no charge generation or kill reward accounting."
       }
     ],
     "utilization_policy": {
-      "state": "all_extracted_observations_routed",
+      "state": "source_bounded_processing_complete_pending_qa",
       "owner_only": "New documentary fields are valid first-class source fields under owner.*; no fictitious historical counterpart. Scalar, endpoint, collection, predicate and rule shapes retained; unknown numeric units never guessed.",
       "scope_limits": "Arena Teleport excluded; no canonical admission, runtime, cross-pair outcome or legality inferred.",
       "unresolved": "Source-limited disagreements retained; do not require new client tests to close supplied-source processing.",
@@ -6398,6 +7054,13 @@
         "existing research_lookup",
         "rune_spell_resolution components and rule links",
         "map/objective timeline and formula references"
+      ],
+      "remaining_external_source_limited": [
+        "Ocean Slayer ratio",
+        "Elder first spawn",
+        "Scryer's trap/ward reveal",
+        "Caster minion qualitative range",
+        "Missing invisible values and actual gameplay interactions; no new tests required for supplied-source closure."
       ]
     }
   }

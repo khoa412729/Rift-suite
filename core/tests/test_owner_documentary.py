@@ -84,3 +84,19 @@ class OwnerDocumentaryTests(unittest.TestCase):
         self.assertFalse(r["canonical_admission"])
         with self.assertRaises(ValueError):
             calculate(fs["tear_mana_growth"], [1.5])
+
+    def test_selection_and_extended_formula_bounds(self):
+        from tools.owner_utilization import build, calculate
+        from tools.check_research_batch import load
+        j = load("evidence/owner_client_tooltip_intake_2026-12-10.json")
+        self.assertEqual(j["reconciliation"]["inventory"]["rune_selection_contexts"], 52)
+        self.assertEqual(self.rows["rune:electrocute", "owner.selection_screen"]["preferred_documentary_value"] if ("rune:electrocute", "owner.selection_screen") in self.rows else self.rows["rune:electrocute", "selection.path"]["preferred_documentary_value"], "keystone")
+        self.assertEqual(self.rows["rune:nimbus-cloak", "owner.selection_screen"]["preferred_documentary_value"], "generic_minor_selection")
+        self.assertEqual(self.rows["item:relic-shield", "owner.nearby_minion_death_trigger_when_charges"]["preferred_documentary_value"], 3)
+        fs = {f["id"]: f for f in build(self.result,j,load("knowledge/rune_spell_resolution.json"))["formula_recipes"]}
+        self.assertAlmostEqual(calculate(fs["legend_alacrity_total"], []), .21)
+        self.assertAlmostEqual(calculate(fs["legend_bloodline_total"], []), .08)
+        self.assertAlmostEqual(calculate(fs["smite_bonus_ap_delta"], [100]), 12)
+        self.assertEqual(calculate(fs["electrocute_range"], [100,200]), [80,230])
+        self.assertAlmostEqual(calculate(fs["lethal_tempo_melee_as"], [7]), .36)
+        self.assertEqual(calculate(fs["support_tribute_gold_relic"], [3]), 195)

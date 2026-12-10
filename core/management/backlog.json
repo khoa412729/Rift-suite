@@ -1897,7 +1897,7 @@
       }
     },
     "client_tooltip_intake": {
-      "state": "supplied_source_utilization_implemented_pending_native_ci",
+      "state": "source_bounded_processing_complete_pending_native_ci",
       "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
       "baseline": "966f6f1fcfb49b6749b5b30f819bbc08a6a58bc7",
       "counts": {
@@ -1908,7 +1908,7 @@
         "canonical_admissions": 0,
         "direct_owner_attachments": 1
       },
-      "next": "Verify native CI and retain source-limited issues without blocking independent single-item documentary research. Reopen only when new material owner evidence arrives.",
+      "next": "Confirm native CI on final source utilization checkpoint. No more executable review of supplied extracts required without materially new source evidence. Continue independent single-item research.",
       "prior_ci": [
         {
           "id": 48583515617,
@@ -1935,28 +1935,63 @@
       "rune_folder_review": "22/22 images; 52 distinct visible rune labels",
       "map_folder_review": "108/108 images; all supplied folders extracted",
       "reconciliation": {
-        "observations": 1059,
+        "observations": 1195,
         "source_labels": 119,
         "entities": 117,
-        "explicit_field_aliases": 227,
-        "unique_entity_scope_fields": 932,
+        "explicit_field_aliases": 257,
+        "unique_entity_scope_fields": 1056,
         "states": {
-          "preferred_documentary_with_history": 248,
-          "owner_documentary_only": 667,
+          "preferred_documentary_with_history": 278,
+          "owner_documentary_only": 761,
           "mode_excluded": 6,
           "source_conflict_review_required": 11
         },
-        "historical_claim_links": 346,
-        "matching_historical_claim_links": 240,
+        "historical_claim_links": 383,
+        "matching_historical_claim_links": 277,
         "different_historical_claim_links": 106,
-        "repeated_equal_observations": 127,
+        "repeated_equal_observations": 139,
         "mixed_historical_unit_groups": 0,
-        "conditional_formula_recipes": 24,
+        "conditional_formula_recipes": 56,
         "rune_spell_components_with_owner_fields": 60,
         "rune_spell_pairs_with_both_components": 416,
         "derived_projection": "python -m tools.owner_documentary --summary-only",
         "native_ci": "pending",
-        "measurement": "Independent JS projection; native tests compare snapshot. Historical link counts may vary on subsequent ledger expansion."
+        "measurement": "Independent JS projection; native tests compare snapshot. Historical link counts may vary on subsequent ledger expansion.",
+        "rune_selection_contexts": 52,
+        "by_domain": {
+          "item": {
+            "preferred_documentary_with_history": 41,
+            "owner_documentary_only": 91
+          },
+          "spell": {
+            "owner_documentary_only": 36,
+            "preferred_documentary_with_history": 30,
+            "mode_excluded": 6
+          },
+          "rune": {
+            "owner_documentary_only": 189,
+            "preferred_documentary_with_history": 203
+          },
+          "map": {
+            "owner_documentary_only": 213,
+            "preferred_documentary_with_history": 3,
+            "source_conflict_review_required": 2
+          },
+          "objective": {
+            "owner_documentary_only": 156,
+            "preferred_documentary_with_history": 1,
+            "source_conflict_review_required": 6
+          },
+          "mechanic": {
+            "owner_documentary_only": 52,
+            "source_conflict_review_required": 2
+          },
+          "game_rule": {
+            "owner_documentary_only": 24,
+            "source_conflict_review_required": 1
+          }
+        },
+        "ledger_records_at_measurement": 2983
       }
     }
   }

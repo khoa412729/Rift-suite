@@ -14,8 +14,13 @@ def build(projection, receipt, pair_review):
     formulas = []
     for f in receipt["reconciliation"]["conditional_formula_recipes"]:
         refs = [values[f["entity_id"], k] for k in f["fields"]]
-        if not all(type(r["preferred_documentary_value"]) in (int, float) for r in refs):
-            raise ValueError("non-numeric formula field")
+        for i, r in enumerate(refs):
+            v = r["preferred_documentary_value"]
+            if i == 0 and f["operation"] == "range_affine":
+                if not isinstance(v, list) or len(v) != 2 or not all(type(x) in (int, float) for x in v):
+                    raise ValueError("numeric endpoints required")
+            elif type(v) not in (int, float):
+                raise ValueError("non-numeric formula field")
         formulas.append(dict(f, parameters=[{"field": r["field"],
                           "value": r["preferred_documentary_value"],
                           "capture_ids": sorted({x["capture_id"] for x in r["observations"]})}
@@ -39,9 +44,20 @@ def calculate(formula, inputs, monster=False):
     if not all(type(x) in (int, float) and isfinite(x) and x >= 0 for x in inputs):
         raise ValueError("nonnegative finite numeric inputs required")
     op = formula["operation"]
-    expected = len(p)-1 if op == "affine" else 1
+    expected = len(p)-1 if op in ("affine", "range_affine") else len(p) if op == "dot" else 0 if op == "sum" else 1
     if len(inputs) != expected:
         raise ValueError("wrong input count")
+    if op == "sum":
+        return sum(p)
+    if op == "dot":
+        return sum(x*y for x,y in zip(inputs,p))
+    if op == "range_affine":
+        delta = sum(x*y for x,y in zip(inputs,p[1:]))
+        return [x+delta for x in sorted(p[0])]
+    if op == "capped_stacks":
+        if inputs[0] != int(inputs[0]):
+            raise ValueError("eligible stack count must be integer")
+        return p[0]*min(inputs[0],p[1])
     if op == "capped_growth":
         if inputs[0] != int(inputs[0]):
             raise ValueError("eligible completed trigger count must be integer")
