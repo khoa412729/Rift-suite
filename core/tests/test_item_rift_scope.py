@@ -188,7 +188,7 @@ class ItemRiftScopeTests(unittest.TestCase):
         self.assertEqual(len(c["catalog"]["rows"]),177)
         self.assertTrue(all(r["current_shop_legal"] is None for r in c["catalog"]["rows"]))
         self.assertEqual(len(c["additional_publisher_references"]),5)
-        self.assertEqual(len(c["formula_references"]),8)
+        self.assertEqual(len(c["formula_references"]),12)
         rows = latest_field_candidates(load("knowledge/research.json")["records"],current_receipt(d))
         counts = Counter(r["status"] for r in rows)
         self.assertEqual(len(rows),c["field_projection"]["groups"])
@@ -201,3 +201,19 @@ class ItemRiftScopeTests(unittest.TestCase):
         self.assertEqual(historical_purchase_conflicts(d,["item:manamune","item:muramana"],"7.0")["conflicts"],[])
         self.assertEqual(c["current_complete_formulas_admitted"],0)
         self.assertFalse(c["runtime_activation_allowed"])
+
+    def test_completion_delta_chain_and_semantic_aliases(self):
+        from tools.item_rift_scope import _comparison_value, evaluate_reference as ev
+        d = load("knowledge/consumer_demand.json")["item_rift_scope_followup"]["completion_7_3h"]
+        rows = d["patch_delta_receipt"]["records"]
+        self.assertEqual(len(rows),52)
+        self.assertTrue(all(r["map"] == "summoners_rift" and not r["current_admission"] for r in rows))
+        self.assertEqual(set(r["patch"] for r in rows),{"7.3a","7.3b","7.3d","7.3f","7.3g","7.3h"})
+        self.assertEqual(_comparison_value({"variable":"ap"}),{"variable":"ability_power"})
+        self.assertNotEqual(_comparison_value({"variable":"bonus_ap"}),{"variable":"ability_power"})
+        self.assertFalse(ev("collector",previous_executions=0,target_remaining_ratio=.05)["result"]["below_threshold"])
+        self.assertTrue(ev("collector",previous_executions=10,target_remaining_ratio=.055)["result"]["below_threshold"])
+        self.assertAlmostEqual(ev("kraken",level_base=150,target_missing_health_ratio=.5,ranged=False)["result"]["raw_physical"],206.25)
+        self.assertEqual(ev("mejai",stacks=30)["result"]["stack_ap"],150)
+        self.assertEqual(ev("experimental_hexplate",ranged=True)["result"]["overdrive_as"],.2)
+        self.assertTrue(d["interaction_policy"]["event_reference"]["no_simulated_proc_counts_admitted"])

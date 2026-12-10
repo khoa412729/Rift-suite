@@ -47,6 +47,15 @@ def patch_order(patch):
     return int(m[1])*10000 + int(m[2])*100 + (ord(m[3])-96 if m[3] else 0)
 
 
+def _comparison_value(value):
+    # Only the exact unqualified AP variable token is normalized. Never conflate bonus AP with AP.
+    if isinstance(value, dict):
+        return {k: ("ability_power" if k == "variable" and v == "ap" else _comparison_value(v)) for k,v in value.items()}
+    if isinstance(value, list):
+        return [_comparison_value(v) for v in value]
+    return value
+
+
 def latest_field_candidates(records, receipt, target="7.3h"):
     """Read-only evidence navigation; never claim historical data is current."""
     groups = {}
@@ -69,7 +78,7 @@ def latest_field_candidates(records, receipt, target="7.3h"):
     for (entity, field, variant), history in sorted(groups.items(), key=lambda x: repr(x[0])):
         latest = max(patch_order(r["patch"]) for r in history)
         top = [r for r in history if patch_order(r["patch"]) == latest]
-        conflict = len({json.dumps([r["value"],r["unit"]],sort_keys=True) for r in top}) > 1
+        conflict = len({json.dumps([_comparison_value(r["value"]),r["unit"]],sort_keys=True) for r in top}) > 1
         out.append({"entity_id":entity,"field":field,"variant":variant,
                     "source_patch":top[0]["patch"],
                     "status":"conflict" if conflict else ("exact_patch_reference" if top[0]["patch"] == target else "historical_candidate"),
@@ -90,6 +99,10 @@ def evaluate_reference(key, **inputs):
         "guinsoo": ("stacks",),
         "bloodletter": ("stacks",),
         "unending_despair": ("max_health","damage_dealt"),
+        "collector": ("previous_executions","target_remaining_ratio"),
+        "kraken": ("level_base","target_missing_health_ratio","ranged"),
+        "mejai": ("stacks",),
+        "experimental_hexplate": ("ranged",),
     }
     if key not in specs or set(inputs) != set(specs[key]):
         raise ValueError("unknown formula or incorrect input set")
@@ -120,6 +133,25 @@ def evaluate_reference(key, **inputs):
         if type(n) is not int or not 0 <= n <= 4:
             raise ValueError("stack count 0..4")
         result = {"item_attack_speed_ratio":.25+.08*n,"raw_magic_on_hit":30} if key == "guinsoo" else {"target_mr_reduction_ratio":.075*n}
+    elif key == "collector":
+        n = x["previous_executions"]
+        ratio = x["target_remaining_ratio"]
+        if type(n) is not int or not 0 <= ratio <= 1:
+            raise ValueError("integer executions and health ratio 0..1 required")
+        threshold = .05+.001*n
+        result = {"threshold":threshold,"below_threshold":ratio < threshold}
+    elif key == "kraken":
+        low, high = (120,168) if x["ranged"] else (150,210)
+        if not low <= x["level_base"] <= high or not 0 <= x["target_missing_health_ratio"] <= 1:
+            raise ValueError("published level base bounds and health ratio 0..1 required")
+        result = {"raw_physical":x["level_base"]*(1+.75*x["target_missing_health_ratio"])}
+    elif key == "mejai":
+        n = x["stacks"]
+        if type(n) is not int or not 0 <= n <= 30:
+            raise ValueError("Glory stacks 0..30")
+        result = {"stack_ap":5*n,"movement_speed_ratio":.1 if n >= 10 else 0}
+    elif key == "experimental_hexplate":
+        result = {"overdrive_as":.2 if x["ranged"] else .4,"overdrive_ms":.1 if x["ranged"] else .2}
     else:
         result = {"raw_magic":.03*x["max_health"],"raw_heal":2.5*x["damage_dealt"]}
     return {"reference_key":key,"result":result,"current_gameplay_verified":False,"runtime_activation_allowed":False}

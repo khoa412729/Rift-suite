@@ -854,13 +854,13 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C4 bounded item formula arithmetic and patch-chain reference navigation",
+    "active_batch": "C4 source delta chain, semantic normalization and bounded arithmetic",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Resolve current shop manifest and exact interaction order; integrate staged source facts through native refresh before ledger admission.",
-    "tested_commit": "e725e360ed2c0619fcca73c1e57ceb68664dd0c9",
-    "core_ci": 48353606458
+    "next": "Current shop manifest and in-game interactions unverified; integrate staged references after source/schema review; no runtime or release activation.",
+    "tested_commit": "5da5f2349a12a89ccc1028ca2a8a55709da00a99",
+    "core_ci": 48447640937
   }
 }
