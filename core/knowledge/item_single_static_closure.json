@@ -1,0 +1,480 @@
+{
+  "schema": 1,
+  "baseline": "3d9f99004ca9b0efeb216aeed9a1081d37e26dee",
+  "reviewed_at": "2026-12-10",
+  "target_patch": "7.3h",
+  "map": "summoners_rift",
+  "mode": "standard_balance",
+  "scope": "Bounded internal documentary closure by owner direction; not exhaustive external source review.",
+  "source_terms": "https://wrstats.app/en/legal/terms",
+  "rights": "2026-12-03 terms reviewed: limited individual reference research only, no bulk collection or redistribution clearance. Site page labels differ across cached reads; retain observed per-page scope.",
+  "candidate_groups": {
+    "source_terms_available_not_complete": [
+      "item:abyssal-mask",
+      "item:amaranth-s-twinguard",
+      "item:archangel-s-staff",
+      "item:ardent-censer",
+      "item:armorcrusher-boots",
+      "item:armored-advance",
+      "item:bami-s-cinder",
+      "item:banshee-s-veil",
+      "item:berserker-s-greaves",
+      "item:black-cleaver",
+      "item:black-mist-scythe",
+      "item:blackfire-torch",
+      "item:blade-of-the-ruined-king",
+      "item:bloodletter-s-curse",
+      "item:bloodthirster",
+      "item:boots-of-dynamism",
+      "item:boots-of-mana",
+      "item:bramble-vest",
+      "item:bulwark-of-the-mountain",
+      "item:chainlaced-crushers",
+      "item:chempunk-chainsword",
+      "item:cosmic-drive",
+      "item:crimson-lucidity",
+      "item:cryptbloom",
+      "item:dawnshroud",
+      "item:dead-man-s-plate",
+      "item:death-s-dance",
+      "item:diadem-of-songs",
+      "item:divine-sunderer",
+      "item:dusk-and-dawn",
+      "item:duskblade-of-draktharr",
+      "item:echoes-of-helia",
+      "item:eclipse",
+      "item:essence-reaver",
+      "item:executioner-s-calling",
+      "item:experimental-hexplate",
+      "item:fated-ashes",
+      "item:fiendhunter-bolts",
+      "item:fimbulwinter",
+      "item:forbidden-idol",
+      "item:force-of-nature",
+      "item:frozen-heart",
+      "item:galeforce",
+      "item:gargoyle-stoneplate",
+      "item:gluttonous-greaves",
+      "item:goredrinker",
+      "item:guardian-angel",
+      "item:guinsoo-s-rageblade",
+      "item:gunmetal-greaves",
+      "item:harmonic-echo",
+      "item:haunting-guise",
+      "item:heartsteel",
+      "item:hexdrinker",
+      "item:hexoptics-c44",
+      "item:hextech-alternator",
+      "item:hextech-rocketbelt",
+      "item:hollow-radiance",
+      "item:horizon-focus",
+      "item:hullbreaker",
+      "item:iceborn-gauntlet",
+      "item:immortal-shieldbow",
+      "item:immortal-treads",
+      "item:imperial-mandate",
+      "item:infinity-edge",
+      "item:infinity-orb",
+      "item:ionian-boots-of-lucidity",
+      "item:jaurim-s-fist",
+      "item:kaenic-rookern",
+      "item:kircheis-shard",
+      "item:knight-s-vow",
+      "item:kraken-slayer",
+      "item:last-whisper",
+      "item:liandry-s-torment",
+      "item:lich-bane",
+      "item:locket-of-the-iron-solari",
+      "item:lord-dominik-s-regard",
+      "item:lost-chapter",
+      "item:luden-s-echo",
+      "item:malignance",
+      "item:manamune",
+      "item:mantle-of-the-twelfth-hour",
+      "item:maw-of-malmortius",
+      "item:mejai-s-soulstealer",
+      "item:mercurial-scimitar",
+      "item:mercury-s-treads",
+      "item:mikael-s-blessing",
+      "item:morellonomicon",
+      "item:mortal-reminder",
+      "item:muramana",
+      "item:nashor-s-tooth",
+      "item:navori-quickblades",
+      "item:oblivion-orb",
+      "item:oceanid-s-trident",
+      "item:overlord-s-bloodmail",
+      "item:phage",
+      "item:phantom-dancer",
+      "item:plated-steelcaps",
+      "item:quicksilver-sash",
+      "item:rabadon-s-deathcap",
+      "item:radiant-virtue",
+      "item:randuin-s-omen",
+      "item:rapid-firecannon",
+      "item:recurve-bow",
+      "item:redemption",
+      "item:relic-shield",
+      "item:riftmaker",
+      "item:rod-of-ages",
+      "item:runaan-s-hurricane",
+      "item:rylai-s-crystal-scepter",
+      "item:seeker-s-armguard",
+      "item:seraph-s-embrace",
+      "item:serpent-s-fang",
+      "item:serylda-s-grudge",
+      "item:sheen",
+      "item:shurelya-s-battlesong",
+      "item:spear-of-shojin",
+      "item:spectral-sickle",
+      "item:spellslinger-s-shoes",
+      "item:staff-of-flowing-water",
+      "item:statikk-shiv",
+      "item:sterak-s-gage",
+      "item:stormrazor",
+      "item:stormsurge",
+      "item:stridebreaker",
+      "item:sundered-sky",
+      "item:sunfire-aegis",
+      "item:tear-of-the-goddess",
+      "item:terminus",
+      "item:the-collector",
+      "item:thornmail",
+      "item:titanic-hydra",
+      "item:trinity-force",
+      "item:unending-despair",
+      "item:vampiric-scepter",
+      "item:verdant-barrier",
+      "item:void-amethyst",
+      "item:void-staff",
+      "item:warmog-s-armor",
+      "item:whispering-circlet",
+      "item:winged-moonplate",
+      "item:winter-s-approach",
+      "item:wit-s-end",
+      "item:yordle-trap",
+      "item:youmuu-s-ghostblade",
+      "item:yun-tal-wildarrows",
+      "item:zeal",
+      "item:zeke-s-convergence",
+      "item:zhonya-s-hourglass"
+    ],
+    "stat_only_candidate_not_absence_proof": [
+      "item:aether-wisp",
+      "item:amplifying-tome",
+      "item:b-f-sword",
+      "item:bandleglass-mirror",
+      "item:blasting-wand",
+      "item:boots-of-speed",
+      "item:brawler-s-gloves",
+      "item:caulfield-s-warhammer",
+      "item:chain-vest",
+      "item:cloth-armor",
+      "item:dagger",
+      "item:fiendish-codex",
+      "item:giant-s-belt",
+      "item:glacial-shroud",
+      "item:hearthbound-axe",
+      "item:kindlegem",
+      "item:long-sword",
+      "item:needlessly-large-rod",
+      "item:negatron-cloak",
+      "item:noonquiver",
+      "item:null-magic-mantle",
+      "item:pickaxe",
+      "item:ring-of-revelation",
+      "item:ruby-crystal"
+    ],
+    "source_limited_effect_semantics": [
+      "item:catalyst-of-aeons",
+      "item:edge-of-night",
+      "item:serrated-dirk",
+      "item:spectre-s-cowl",
+      "item:warden-s-mail"
+    ]
+  },
+  "additional_references": [
+    {
+      "entity_id": "item:edge-of-night",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/edge-of-night",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 250,
+        "ad": 50,
+        "flat_armor_penetration": 12
+      },
+      "price": 3000,
+      "components": [
+        {
+          "entity_id": "item:jaurim-s-fist",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:serrated-dirk",
+          "gold": 1000
+        }
+      ],
+      "combine_gold": 300,
+      "effect": {
+        "blocks_next_hostile_ability": true,
+        "cooldown_seconds": 35
+      },
+      "limitation": "Spell shield only; exceptions, event order, cooldown reset condition unresolved.",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:serrated-dirk",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/serrated-dirk",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ad": 20,
+        "flat_armor_penetration": 8
+      },
+      "price": 1000,
+      "components": [
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {},
+      "limitation": "One displayed penetration stat; no separately additive Sharp value established. Empty effect is not passive-absence proof.",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:catalyst-of-aeons",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/catalyst-of-aeons",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 200,
+        "mana": 300
+      },
+      "price": 1100,
+      "components": [
+        {
+          "entity_id": "item:ruby-crystal",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 600,
+      "effect": {},
+      "limitation": "Reuse existing Eternity community terms; toggle/cap sampling remains unresolved.",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:warden-s-mail",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/wardens-mail",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "armor": 35
+      },
+      "price": 1050,
+      "components": [
+        {
+          "entity_id": "item:cloth-armor",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 550,
+      "effect": {},
+      "limitation": "Reuse existing Cold Steel reference; exact broader attack predicate and stacking unresolved.",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:spectre-s-cowl",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/spectres-cowl",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 175,
+        "mr": 20
+      },
+      "price": 1100,
+      "components": [
+        {
+          "entity_id": "item:null-magic-mantle",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 600,
+      "effect": {},
+      "limitation": "Reuse existing Spectral Visit reference; regen basis and refresh cadence unresolved.",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:oblivion-orb",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/oblivion-orb",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 125,
+        "ap": 35
+      },
+      "price": 900,
+      "components": [
+        {
+          "entity_id": "item:amplifying-tome",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 400,
+      "effect": {
+        "wounds_ratio": 0.4,
+        "duration_seconds": 3,
+        "enemy_champion_magic_damage": true
+      },
+      "limitation": "HP explicitly displayed; undated omission elsewhere does not establish removal.",
+      "current_admission": false
+    }
+  ],
+  "conflict_dispositions": [
+    {
+      "entity_id": "item:fated-ashes",
+      "field": "effect.damage",
+      "disposition": "unresolved_conflict_no_tick_conversion",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:sterak-s-gage",
+      "field": "effect.tenacity",
+      "disposition": "historical_publisher_scope_resolved",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:spectral-sickle",
+      "field": "quest_gold",
+      "disposition": "historical_lineage_resolved",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:relic-shield",
+      "field": "quest_gold",
+      "disposition": "historical_lineage_resolved",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:diadem-of-songs",
+      "field": "harmony_7_3g",
+      "disposition": "alternate_mode_excluded",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:verdant-barrier",
+      "field": "annul_cooldown",
+      "disposition": "historical_lineage_partial",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:redemption",
+      "field": "effect.form",
+      "disposition": "alternate_mode_excluded",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:rod-of-ages",
+      "field": "effect.veteran_stack_cap",
+      "disposition": "scoped_community_cap_reference_historical_totals_disputed",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:blade-of-the-ruined-king",
+      "field": "effect.target_current_health_ratio_melee",
+      "disposition": "unresolved_historical_and_community_disagreement",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:hollow-radiance",
+      "field": "effect.immolate_target_multipliers",
+      "disposition": "publisher_and_scoped_community_agree_other_source_disputed",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:radiant-virtue",
+      "field": "effect.heal_basis",
+      "disposition": "scoped_owner_health_reference_alternative_disputed",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:oblivion-orb",
+      "field": "stats.health",
+      "disposition": "scoped_positive_health_reference_omission_not_removal",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:serrated-dirk",
+      "field": "stats.flat_armor_penetration",
+      "disposition": "single_displayed_stat_no_double_count",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:maw-of-malmortius",
+      "field": "effect.cooldown",
+      "disposition": "unresolved_conflict_same_page_history_differs",
+      "current_admission": false
+    }
+  ],
+  "source_notes": [
+    {
+      "entity_id": "item:fated-ashes",
+      "source_locator": "https://wrstats.app/en/items/fated-ashes",
+      "note": "Item text reports 5/15; same page 7.2 history reports 15/45. No tick conversion."
+    },
+    {
+      "entity_id": "item:maw-of-malmortius",
+      "source_locator": "https://wrstats.app/en/items/maw-of-malmortius",
+      "note": "Item text 70s; 7.2 history 75s. No later transition inferred."
+    }
+  ],
+  "static_review_closed": true,
+  "all_source_fields_closed": false,
+  "current_admission": false,
+  "empirical_deferred": true,
+  "runtime_activation_allowed": false,
+  "release_admitted": false,
+  "remaining_policy": "Preserve unresolved source fields, unknown eligibility, conflicts, exact-current completeness and external empirical questions. Reopen on material new evidence or decision dependency. No blanket repeat review."
+}

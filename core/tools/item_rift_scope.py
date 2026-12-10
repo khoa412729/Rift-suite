@@ -2029,6 +2029,61 @@ def inherited_trinity_spellblade_reference(source_root, *, base_ad, eligible_hit
             "current_gameplay_verified":False, "runtime_activation_allowed":False}
 
 
+
+def apply_single_item_static_closure(projection, review, closure):
+    """Join the bounded documentary disposition without promoting current facts."""
+    if (closure["target_patch"], closure["map"], closure["mode"]) != (
+            "7.3h", "summoners_rift", "standard_balance"):
+        raise ValueError("invalid closure scope")
+    if (closure["static_review_closed"] is not True or closure["empirical_deferred"] is not True
+            or any(closure[k] is not False for k in ("all_source_fields_closed",
+                    "current_admission", "runtime_activation_allowed", "release_admitted"))):
+        raise ValueError("invalid closure admission")
+    groups = {}
+    for row in review["depth_review"]["integrated_field_pass"]["rows"]:
+        groups.setdefault(row["effect_reference_disposition"], []).append(row["entity_id"])
+    if {k: sorted(v) for k,v in closure["candidate_groups"].items()} != {
+            k: sorted(v) for k,v in groups.items()}:
+        raise ValueError("closure candidate mismatch")
+    expected = {(r["entity_id"], r["field"]) for r in review["depth_review"]["source_conflicts"]}
+    conflict_index = {}
+    for row in closure["conflict_dispositions"]:
+        key = (row["entity_id"], row["field"])
+        if key not in expected or key in conflict_index or row["current_admission"] is not False or not row["disposition"]:
+            raise ValueError("invalid closure conflict")
+        conflict_index[key] = row
+    if set(conflict_index) != expected:
+        raise ValueError("incomplete closure conflict disposition")
+    ids = {r["entity_id"] for r in projection["rows"]}
+    refs = {}
+    for ref in closure["additional_references"]:
+        e = ref["entity_id"]
+        if (e not in ids or e in refs or ref["source_id"] != "wrstats"
+                or not ref["source_locator"].startswith("https://wrstats.app/en/items/")
+                or ref["source_patch"] not in ("7.3g","7.3h")
+                or ref["map"] != "summoners_rift" or ref["mode"] != "standard_balance"
+                or ref["upstream_independence"] != "unresolved" or ref["current_admission"] is not False):
+            raise ValueError("invalid scoped closure reference")
+        if (not ref["components"] or type(ref["price"]) is not int or type(ref["combine_gold"]) is not int
+                or ref["combine_gold"] < 0 or any(c["entity_id"] not in ids or type(c["gold"]) is not int
+                    or c["gold"] <= 0 for c in ref["components"])
+                or sum(c["gold"] for c in ref["components"]) + ref["combine_gold"] != ref["price"]):
+            raise ValueError("invalid closure acquisition arithmetic")
+        for key in ("stats","effect"):
+            for value in ref[key].values():
+                if type(value) is not bool:
+                    _number(value)
+        refs[e] = ref
+    rows = []
+    for row in projection["rows"]:
+        entity = row["entity_id"]
+        rows.append({**row, "static_conflict_dispositions": [v for (e,_),v in conflict_index.items() if e == entity],
+                     "final_community_reference": refs.get(entity),
+                     "static_review_disposition": row["integrated_field_review"]["effect_reference_disposition"]})
+    return {**projection, "rows": rows, "bounded_static_review_closed": True,
+            "all_source_fields_closed": False, "static_review_limitations": closure["remaining_policy"]}
+
+
 def main():
     parser = argparse.ArgumentParser()
     choice = parser.add_mutually_exclusive_group(required=True)
@@ -2050,7 +2105,9 @@ def main():
     if a.single_item_profiles:
         if a.patch != "7.3h" or a.map != "summoners_rift" or a.mode != "standard_balance" or a.field:
             parser.error("single-item profiles require standard Summoner's Rift 7.3h and no field filter")
-        result = single_item_profiles(records, demand, load("knowledge/item_single_review.json"))
+        review = load("knowledge/item_single_review.json")
+        result = single_item_profiles(records, demand, review)
+        result = apply_single_item_static_closure(result, review, load("knowledge/item_single_static_closure.json"))
         if a.source_root:
             result = single_item_inherited_profiles(result, a.source_root)
     elif a.all_catalog:

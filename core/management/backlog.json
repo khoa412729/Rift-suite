@@ -865,9 +865,9 @@
     "active_batch": "C3 rune × spell final static closure",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "final_static_review_closed_candidate_native_ci_pending_empirical_deferred",
+    "status": "single_item_bounded_static_review_closed_candidate_native_ci_pending",
     "evidence": "knowledge/rune_spell_resolution.json",
-    "next": "Continue concrete single-item source gaps; six conflict crosschecks integrated, no source exhaustion assertion. Close internal single-item research only once executable gaps are addressed or individually source-limited.",
+    "next": "After exact candidate CI, advance item × item standard Rift research. Retain precise unresolved single-item fields and reopen only for material new evidence or consumer dependency. Exact-current and empirical work deferred.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1457,7 +1457,7 @@
     "item_single_review": {
       "baseline": "85a4c6065c4bc3bae2708a345ed6e1538d828cd7",
       "receipt": "knowledge/item_single_review.json",
-      "status": "single_item_targeted_conflict_crosscheck_candidate_ci_pending",
+      "status": "bounded_static_review_closed_candidate_native_ci_pending",
       "catalog_candidates": 177,
       "strict_identities": 175,
       "quantitative_reference_identities": 136,
@@ -1698,6 +1698,44 @@
         "source_research_closed": false,
         "current_admission": false,
         "remaining": "148 partial effect profiles, 24 stat-only candidates not absence proof, five source-limited effect classifications in prior all-item inventory; review concrete unaddressed terms rather than count targets. No empirical prerequisite."
+      },
+      "final_static_closure": {
+        "receipt": "knowledge/item_single_static_closure.json",
+        "baseline": "3d9f99004ca9b0efeb216aeed9a1081d37e26dee",
+        "baseline_ci": [
+          {
+            "name": "Suite laboratory QA",
+            "id": 48521906503,
+            "conclusion": null,
+            "status": "in_progress"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48521906749,
+            "conclusion": null,
+            "status": "in_progress"
+          },
+          {
+            "name": "Suite core QA",
+            "id": 48521906560,
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48521906649,
+            "conclusion": "success",
+            "status": "completed"
+          }
+        ],
+        "reviewed_candidates": 177,
+        "conflict_dispositions": 14,
+        "added_scoped_references": 6,
+        "static_review_closed": true,
+        "all_source_fields_closed": false,
+        "current_admission": false,
+        "empirical_deferred": true,
+        "ci": "pending"
       }
     }
   }

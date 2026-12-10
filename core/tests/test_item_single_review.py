@@ -389,3 +389,27 @@ class SingleItemReview(unittest.TestCase):
             c["community_crosscheck"][mutation] = value
             with self.assertRaises(ValueError):
                 single_item_profiles(self.records, self.demand, bad)
+
+    def test_bounded_static_closure_and_acquisition_references(self):
+        from tools.item_rift_scope import apply_single_item_static_closure
+        receipt = load("knowledge/item_single_static_closure.json")
+        result = apply_single_item_static_closure(self.result, self.review, receipt)
+        self.assertEqual(len(result["rows"]), 177)
+        self.assertTrue(result["bounded_static_review_closed"])
+        self.assertFalse(result["all_source_fields_closed"])
+        self.assertEqual(sum(len(r["static_conflict_dispositions"]) for r in result["rows"]), 14)
+        self.assertTrue(all(r["current_complete_formula"] is None and r["current_shop_legal"] is None for r in result["rows"]))
+        refs = {r["entity_id"]:r["final_community_reference"] for r in result["rows"] if r["final_community_reference"]}
+        self.assertEqual(len(refs), 6)
+        self.assertEqual(refs["item:edge-of-night"]["effect"]["cooldown_seconds"], 35)
+        self.assertEqual(refs["item:serrated-dirk"]["stats"]["flat_armor_penetration"], 8)
+        self.assertEqual(refs["item:oblivion-orb"]["stats"]["health"], 125)
+        for mutation in ("admission", "coverage", "conflict", "scope", "recipe"):
+            bad = deepcopy(receipt)
+            if mutation == "admission": bad["current_admission"] = True
+            elif mutation == "coverage": next(iter(bad["candidate_groups"].values())).pop()
+            elif mutation == "conflict": bad["conflict_dispositions"].pop()
+            elif mutation == "scope": bad["map"] = "howling_abyss"
+            else: bad["additional_references"][0]["combine_gold"] += 1
+            with self.assertRaises(ValueError):
+                apply_single_item_static_closure(self.result, self.review, bad)
