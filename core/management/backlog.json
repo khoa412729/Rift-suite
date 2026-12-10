@@ -1457,12 +1457,12 @@
     "item_single_review": {
       "baseline": "85a4c6065c4bc3bae2708a345ed6e1538d828cd7",
       "receipt": "knowledge/item_single_review.json",
-      "status": "single_item_depth_open_candidate_native_ci_pending",
+      "status": "single_item_depth_open_recipe_followup_ci_pending",
       "catalog_candidates": 177,
       "strict_identities": 175,
       "quantitative_reference_identities": 136,
       "source_limited_effect_identities": 5,
-      "recipe_references": 75,
+      "recipe_references": 90,
       "static_modifier_references": 5,
       "target_patch_fields": 3,
       "current_complete_formulas_admitted": 0,
@@ -1533,7 +1533,10 @@
       "additional_arithmetic_keys": 17,
       "field_review_dimensions": 9,
       "complete_current_items": 0,
-      "cross_item_work_deferred": true
+      "cross_item_work_deferred": true,
+      "community_recipe_references": 11,
+      "recipe_reference_union_expected": 157,
+      "recipe_missing_or_not_applicable_candidates": 20
     }
   }
 }

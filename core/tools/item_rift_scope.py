@@ -1351,7 +1351,7 @@ def single_item_depth_catalog(review, candidate_ids):
     for row in data.get("publisher_fields", []):
         entity, patch = row["entity_id"], row["source_patch"]
         if (entity not in candidate_ids or (entity, patch) in fields
-                or patch not in ("4.4","4.4a","7.2","7.3","7.3h")
+                or patch not in ("4.4","4.4a","7.2","7.3","7.3g","7.3h")
                 or row["source_locator"] != _single_item_publisher_url(patch)
                 or row["source_id"] != "riot_global"
                 or row["map"] != "summoners_rift" or row["mode"] != "standard_balance"
@@ -1410,9 +1410,10 @@ def single_item_field_review(projection):
         def has(field):
             return inherited.get(field,{}).get("state")=="inherited_reference"
         price=bool(row["price_claims"] or has("gold") or any("price" in v["parameters"] for v in row["publisher_depth"]))
-        stats=bool(row["stat_claims"] or has("stats") or row["historical_static_modifiers"])
-        recipe=bool(row["historical_recipe"] or has("recipe") or any(v["parameters"].get("no_recipe") is True for v in row["publisher_depth"]))
-        effect=bool(row["effect_claims"] or row["rule_claim_ids"] or row["community_reference"] or has("effect") or row["publisher_depth"])
+        stat_keys={"ad","ap","hp","health","armor","mr","ability_haste","attack_speed_ratio","crit_ratio","mana","movement_speed","adaptive_ad","adaptive_ap","omnivamp_ratio"}
+        stats=bool(row["stat_claims"] or has("stats") or row["historical_static_modifiers"] or any(stat_keys.intersection(v["parameters"]) for v in row["publisher_depth"]))
+        recipe=bool(row["historical_recipe"] or row.get("community_recipe") or has("recipe") or any(v["parameters"].get("no_recipe") is True for v in row["publisher_depth"]))
+        effect=bool(row["effect_claims"] or row["rule_claim_ids"] or row["community_reference"] or has("effect") or any(set(v["parameters"])-stat_keys-{"price","no_recipe"}-{k for k in v["parameters"] if k.endswith("_removed")} for v in row["publisher_depth"]))
         conflict=bool(row["depth_conflicts"] or any(v["status"]=="conflict" for v in row["effect_claims"]+row["price_claims"]+row["stat_claims"]))
         fields={"identity_and_availability":"candidate_not_current_shop_verified",
                 "price":"reference_only" if price else "missing_reference",
@@ -1463,6 +1464,17 @@ def single_item_profiles(records, demand, review):
             or sum(c["gold"] for c in row["components"]) + row["combine_gold"] != row["total_gold"]):
             raise ValueError("invalid historical recipe")
         recipes[entity] = row
+    community_recipes = {}
+    for row in review.get("depth_review", {}).get("community_recipe_rows", []):
+        entity = row["entity_id"]
+        if (entity not in strict or entity in community_recipes or row["source_patch"] != "7.3g"
+            or row["source_id"] != "wrstats" or not row["source_locator"].startswith("https://wrstats.app/en/items/")
+            or row["map"] != "summoners_rift" or row["mode"] != "standard_balance" or row["current_admission"] is not False
+            or not row["components"] or any(c["entity_id"] not in strict or type(c["gold"]) is not int or c["gold"] <= 0 for c in row["components"])
+            or type(row["combine_gold"]) is not int or row["combine_gold"] < 0
+            or sum(c["gold"] for c in row["components"]) + row["combine_gold"] != row["total_gold"]):
+            raise ValueError("invalid scoped community recipe")
+        community_recipes[entity] = row
     modifiers = {}
     for row in review["static_modifiers"]:
         if (row["entity_id"] not in strict or row["source_patch"] != "7.3"
@@ -1500,6 +1512,7 @@ def single_item_profiles(records, demand, review):
             "staged_reference_locators": sorted({r["source_locator"] for r in item["staged_references"]}),
             "delta_references": deltas.get(entity, []),
             "historical_recipe": recipes.get(entity),
+            "community_recipe": community_recipes.get(entity),
             "historical_static_modifiers": modifiers.get(entity, []),
             "unresolved_effect": residual.get(entity),
             "community_reference": community.get(entity),

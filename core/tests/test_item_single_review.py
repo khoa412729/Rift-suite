@@ -27,7 +27,7 @@ class SingleItemReview(unittest.TestCase):
         self.assertFalse(self.result["runtime_activation_allowed"])
 
     def test_recipes_and_modifier_references(self):
-        self.assertEqual(sum(r["historical_recipe"] is not None for r in self.by.values()), 75)
+        self.assertEqual(sum(r["historical_recipe"] is not None for r in self.by.values()), 90)
         trinity = self.by["item:trinity-force"]["historical_recipe"]
         self.assertEqual(trinity["total_gold"], 3333)
         self.assertEqual(trinity["source_patch"], "7.3")
@@ -173,5 +173,16 @@ class SingleItemReview(unittest.TestCase):
             ev(self.review,set(self.by),"mejai_ap_4_4",stacks=31)
         bad=deepcopy(self.review)
         bad["depth_review"]["publisher_fields"][0]["map"]="howling_abyss"
+        with self.assertRaises(ValueError):
+            single_item_profiles(self.records,self.demand,bad)
+
+    def test_boot_and_community_recipe_references(self):
+        by={r["entity_id"]:r for r in single_item_profiles(self.records,self.demand,self.review)["rows"]}
+        self.assertEqual(by["item:boots-of-mana"]["historical_recipe"]["total_gold"],1200)
+        self.assertEqual(by["item:spellslinger-s-shoes"]["historical_recipe"]["total_gold"],2200)
+        self.assertEqual(by["item:black-cleaver"]["community_recipe"]["total_gold"],3000)
+        self.assertFalse(by["item:black-cleaver"]["community_recipe"]["current_admission"])
+        bad=deepcopy(self.review)
+        bad["depth_review"]["community_recipe_rows"][0]["total_gold"]+=1
         with self.assertRaises(ValueError):
             single_item_profiles(self.records,self.demand,bad)

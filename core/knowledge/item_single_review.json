@@ -1532,6 +1532,293 @@
       "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
       "section": "Standard item adjustments / morellonomicon / Build Path",
       "current_admission": false
+    },
+    {
+      "entity_id": "item:boots-of-mana",
+      "source_patch": "7.2",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "components": [
+        {
+          "entity_id": "item:boots-of-speed",
+          "gold": 400
+        },
+        {
+          "entity_id": "item:amplifying-tome",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 300,
+      "total_gold": 1200,
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:spellslinger-s-shoes",
+      "source_patch": "7.2",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "components": [
+        {
+          "entity_id": "item:boots-of-mana",
+          "gold": 1200
+        }
+      ],
+      "combine_gold": 1000,
+      "total_gold": 2200,
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:mercury-s-treads",
+      "source_patch": "7.2",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "components": [
+        {
+          "entity_id": "item:boots-of-speed",
+          "gold": 400
+        },
+        {
+          "entity_id": "item:ruby-crystal",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 300,
+      "total_gold": 1200,
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:chainlaced-crushers",
+      "source_patch": "7.2",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "components": [
+        {
+          "entity_id": "item:mercury-s-treads",
+          "gold": 1200
+        }
+      ],
+      "combine_gold": 1000,
+      "total_gold": 2200,
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:berserker-s-greaves",
+      "source_patch": "7.2",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "components": [
+        {
+          "entity_id": "item:boots-of-speed",
+          "gold": 400
+        },
+        {
+          "entity_id": "item:dagger",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 300,
+      "total_gold": 1200,
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:gunmetal-greaves",
+      "source_patch": "7.2",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "components": [
+        {
+          "entity_id": "item:berserker-s-greaves",
+          "gold": 1200
+        }
+      ],
+      "combine_gold": 1000,
+      "total_gold": 2200,
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:plated-steelcaps",
+      "source_patch": "7.2",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "components": [
+        {
+          "entity_id": "item:boots-of-speed",
+          "gold": 400
+        },
+        {
+          "entity_id": "item:ruby-crystal",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 300,
+      "total_gold": 1200,
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:armored-advance",
+      "source_patch": "7.2",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "components": [
+        {
+          "entity_id": "item:plated-steelcaps",
+          "gold": 1200
+        }
+      ],
+      "combine_gold": 1000,
+      "total_gold": 2200,
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:gluttonous-greaves",
+      "source_patch": "7.2",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "components": [
+        {
+          "entity_id": "item:boots-of-speed",
+          "gold": 400
+        }
+      ],
+      "combine_gold": 600,
+      "total_gold": 1000,
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:immortal-treads",
+      "source_patch": "7.2",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "components": [
+        {
+          "entity_id": "item:gluttonous-greaves",
+          "gold": 1000
+        }
+      ],
+      "combine_gold": 1000,
+      "total_gold": 2000,
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:boots-of-dynamism",
+      "source_patch": "7.2",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "components": [
+        {
+          "entity_id": "item:boots-of-speed",
+          "gold": 400
+        },
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 300,
+      "total_gold": 1200,
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:armorcrusher-boots",
+      "source_patch": "7.2",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "components": [
+        {
+          "entity_id": "item:boots-of-dynamism",
+          "gold": 1200
+        }
+      ],
+      "combine_gold": 1000,
+      "total_gold": 2200,
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:ionian-boots-of-lucidity",
+      "source_patch": "7.2",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "components": [
+        {
+          "entity_id": "item:boots-of-speed",
+          "gold": 400
+        },
+        {
+          "entity_id": "item:ring-of-revelation",
+          "gold": 300
+        }
+      ],
+      "combine_gold": 300,
+      "total_gold": 1000,
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:crimson-lucidity",
+      "source_patch": "7.2",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "components": [
+        {
+          "entity_id": "item:ionian-boots-of-lucidity",
+          "gold": 1000
+        }
+      ],
+      "combine_gold": 1000,
+      "total_gold": 2000,
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:guinsoo-s-rageblade",
+      "source_patch": "7.3",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "components": [
+        {
+          "entity_id": "item:amplifying-tome",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:recurve-bow",
+          "gold": 900
+        },
+        {
+          "entity_id": "item:pickaxe",
+          "gold": 800
+        }
+      ],
+      "combine_gold": 800,
+      "total_gold": 3000,
+      "current_admission": false
     }
   ],
   "static_modifiers": [
@@ -2264,6 +2551,187 @@
         },
         "limitation": "Enemy champion magic damage grants stack; dealing damage to enemy champion refreshes duration.",
         "current_admission": false
+      },
+      {
+        "entity_id": "item:spellslinger-s-shoes",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / spellslinger-s-shoes",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "minion_true_damage": 22
+        },
+        "limitation": "Attacks and active ability hits on minions.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:chainlaced-crushers",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / chainlaced-crushers",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "shield_min": 20,
+          "shield_max": 140,
+          "shield_max_health_ratio": 0.05,
+          "cooldown_seconds": 12
+        },
+        "limitation": "Champion magic damage; level-dependent shield; level curve not inferred.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:armored-advance",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / armored-advance",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "champion_attack_block_ratio": 0.1,
+          "shield_min": 20,
+          "shield_max": 140,
+          "shield_max_health_ratio": 0.05,
+          "cooldown_seconds": 12
+        },
+        "limitation": "Champion physical damage shield; level curve not inferred.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:gunmetal-greaves",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / gunmetal-greaves",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "on_hit_heal": 12,
+          "movement_ratio": 0.15,
+          "ranged_movement_ratio": 0.1,
+          "movement_seconds": 2
+        },
+        "limitation": "7.2 reference; later heal change separate.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:gunmetal-greaves",
+        "source_patch": "7.3g",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+        "section": "Standard item section / gunmetal-greaves",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "on_hit_heal": 5,
+          "attack_speed_ratio": 0.45
+        },
+        "limitation": "Historical balance change only.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:berserker-s-greaves",
+        "source_patch": "7.3g",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+        "section": "Standard item section / berserker-s-greaves",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "on_hit_heal": 5,
+          "attack_speed_ratio": 0.3
+        },
+        "limitation": "Historical balance change only.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:immortal-treads",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / immortal-treads",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "adaptive_ad": 12,
+          "adaptive_ap": 20,
+          "omnivamp_ratio": 0.05,
+          "takedown_omnivamp_increment": 0.005,
+          "omnivamp_cap": 0.1,
+          "health_threshold": 0.5,
+          "damage_amp": 0.05,
+          "heal_shield_amp": 0.12
+        },
+        "limitation": "Above/below threshold, equality not inferred.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:gluttonous-greaves",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / gluttonous-greaves",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "adaptive_ad": 12,
+          "adaptive_ap": 20,
+          "omnivamp_ratio": 0.05,
+          "takedown_omnivamp_increment": 0.005,
+          "omnivamp_cap": 0.1
+        },
+        "limitation": "Historical stacking reference.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:armorcrusher-boots",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / armorcrusher-boots",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "out_of_combat_movement": 20
+        },
+        "limitation": "Flat movement reference.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:crimson-lucidity",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / crimson-lucidity",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "summoner_spell_haste_ratio": 0.2,
+          "movement_ratio": 0.1,
+          "ranged_movement_ratio": 0.08,
+          "movement_seconds": 4,
+          "per_ability_interval_seconds": 4
+        },
+        "limitation": "Do not convert haste to cooldown without formula.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:plated-steelcaps",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / plated-steelcaps",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "champion_attack_block_ratio": 0.06
+        },
+        "limitation": "Historical champion attack reduction.",
+        "current_admission": false
       }
     ],
     "source_conflicts": [
@@ -2367,6 +2835,244 @@
       "exceptions_and_variants",
       "patch_continuity"
     ],
-    "complete_current_items": 0
+    "complete_current_items": 0,
+    "community_recipe_rows": [
+      {
+        "entity_id": "item:black-cleaver",
+        "source_patch": "7.3g",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/black-cleaver",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "components": [
+          {
+            "entity_id": "item:kindlegem",
+            "gold": 1000
+          },
+          {
+            "entity_id": "item:long-sword",
+            "gold": 500
+          },
+          {
+            "entity_id": "item:phage",
+            "gold": 1000
+          }
+        ],
+        "combine_gold": 500,
+        "total_gold": 3000,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:eclipse",
+        "source_patch": "7.3g",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/eclipse",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "components": [
+          {
+            "entity_id": "item:caulfield-s-warhammer",
+            "gold": 1200
+          },
+          {
+            "entity_id": "item:caulfield-s-warhammer",
+            "gold": 1200
+          }
+        ],
+        "combine_gold": 500,
+        "total_gold": 2900,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:heartsteel",
+        "source_patch": "7.3g",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/heartsteel",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "components": [
+          {
+            "entity_id": "item:giant-s-belt",
+            "gold": 1000
+          },
+          {
+            "entity_id": "item:kindlegem",
+            "gold": 1000
+          },
+          {
+            "entity_id": "item:ruby-crystal",
+            "gold": 500
+          }
+        ],
+        "combine_gold": 300,
+        "total_gold": 2800,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:rabadon-s-deathcap",
+        "source_patch": "7.3g",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/rabadons-deathcap",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "components": [
+          {
+            "entity_id": "item:needlessly-large-rod",
+            "gold": 1400
+          },
+          {
+            "entity_id": "item:needlessly-large-rod",
+            "gold": 1400
+          }
+        ],
+        "combine_gold": 600,
+        "total_gold": 3400,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:sunfire-aegis",
+        "source_patch": "7.3g",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/sunfire-aegis",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "components": [
+          {
+            "entity_id": "item:bami-s-cinder",
+            "gold": 1200
+          },
+          {
+            "entity_id": "item:chain-vest",
+            "gold": 900
+          }
+        ],
+        "combine_gold": 800,
+        "total_gold": 2900,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:thornmail",
+        "source_patch": "7.3g",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/thornmail",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "components": [
+          {
+            "entity_id": "item:bramble-vest",
+            "gold": 1000
+          },
+          {
+            "entity_id": "item:chain-vest",
+            "gold": 900
+          }
+        ],
+        "combine_gold": 950,
+        "total_gold": 2850,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:bramble-vest",
+        "source_patch": "7.3g",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/bramble-vest",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "components": [
+          {
+            "entity_id": "item:cloth-armor",
+            "gold": 500
+          }
+        ],
+        "combine_gold": 500,
+        "total_gold": 1000,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:kindlegem",
+        "source_patch": "7.3g",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/kindlegem",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "components": [
+          {
+            "entity_id": "item:ruby-crystal",
+            "gold": 500
+          }
+        ],
+        "combine_gold": 500,
+        "total_gold": 1000,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:chain-vest",
+        "source_patch": "7.3g",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/chain-vest",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "components": [
+          {
+            "entity_id": "item:cloth-armor",
+            "gold": 500
+          }
+        ],
+        "combine_gold": 400,
+        "total_gold": 900,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:giant-s-belt",
+        "source_patch": "7.3g",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/giants-belt",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "components": [
+          {
+            "entity_id": "item:ruby-crystal",
+            "gold": 500
+          }
+        ],
+        "combine_gold": 500,
+        "total_gold": 1000,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:negatron-cloak",
+        "source_patch": "7.3g",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/negatron-cloak",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "components": [
+          {
+            "entity_id": "item:null-magic-mantle",
+            "gold": 500
+          }
+        ],
+        "combine_gold": 400,
+        "total_gold": 900,
+        "current_admission": false
+      }
+    ],
+    "community_recipe_scope": "Community site 7.3g label; historical reference only, not patch continuity or redistribution permission.",
+    "boot_upgrade_reference": {
+      "source_patch": "7.2",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+      "minimum_elapsed_seconds": 600,
+      "entity_ids": [
+        "item:spellslinger-s-shoes",
+        "item:chainlaced-crushers",
+        "item:gunmetal-greaves",
+        "item:armored-advance",
+        "item:immortal-treads",
+        "item:armorcrusher-boots",
+        "item:crimson-lucidity"
+      ],
+      "current_admission": false
+    }
   }
 }
