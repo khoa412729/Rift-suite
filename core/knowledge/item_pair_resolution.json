@@ -1,0 +1,896 @@
+{
+  "schema": 1,
+  "baseline": "5b5d8cfe919ccd3ac97200cd61ab46212b74c74e",
+  "scope": {
+    "game": "wild_rift",
+    "map": "summoners_rift",
+    "mode": "standard_balance",
+    "region": "global",
+    "target_patch": "7.3h"
+  },
+  "policy": "Research-only. Historical publisher purchase group is not current shop admission; pair relations are conditional and not measured gameplay. No implication for unreviewed pairs or same-item copies. Group membership links to existing purchase_groups combat rule; component pairs link to exact existing ledger IDs. Mixed patch references do not establish coexistence.",
+  "catalog_ref": "knowledge/consumer_demand.json#item_rift_scope.catalog_ids",
+  "purchase_source": {
+    "source_id": "riot_global",
+    "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+    "section": "Equipment Mutual Exclusivity Changes",
+    "source_patch": "7.0",
+    "retrieved_at": "2026-12-11"
+  },
+  "additional_source_review": {
+    "source_id": "riot_global",
+    "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+    "section": "Item Adjustments / Marksman Item Adjustments",
+    "source_patch": "7.3",
+    "retrieved_at": "2026-12-11",
+    "finding": "Historical removal of Rageblade crit restriction and extra on-hit/secondary delivery distinctions; Statikk bonus charge is noted but cross-item shared charge consumption not established. Avoid ARAM/Arena sections."
+  },
+  "purchase_groups": [
+    {
+      "id": "mana_stack",
+      "members": [
+        "item:tear-of-the-goddess",
+        "item:manamune",
+        "item:muramana",
+        "item:archangel-s-staff",
+        "item:seraph-s-embrace",
+        "item:winter-s-approach",
+        "item:fimbulwinter"
+      ],
+      "unmapped_source_names": [
+        "Sapphire Crystal (not in pinned catalog)"
+      ],
+      "rule_ref": "purchase_groups",
+      "source_patch": "7.0",
+      "disposition": "historical_same_owner_purchase_exclusion",
+      "current_shop_legal": null,
+      "limitations": "Does not establish current membership, simultaneous ownership after upgrades, opponent/ally effects, or stacking outside the purchase restriction."
+    },
+    {
+      "id": "spellblade",
+      "members": [
+        "item:sheen",
+        "item:trinity-force",
+        "item:lich-bane",
+        "item:divine-sunderer",
+        "item:essence-reaver",
+        "item:iceborn-gauntlet"
+      ],
+      "unmapped_source_names": [],
+      "rule_ref": "purchase_groups",
+      "source_patch": "7.0",
+      "disposition": "historical_same_owner_purchase_exclusion",
+      "current_shop_legal": null,
+      "limitations": "Does not establish current membership, simultaneous ownership after upgrades, opponent/ally effects, or stacking outside the purchase restriction."
+    },
+    {
+      "id": "lifeline",
+      "members": [
+        "item:sterak-s-gage",
+        "item:mantle-of-the-twelfth-hour",
+        "item:maw-of-malmortius"
+      ],
+      "unmapped_source_names": [],
+      "rule_ref": "purchase_groups",
+      "source_patch": "7.0",
+      "disposition": "historical_same_owner_purchase_exclusion",
+      "current_shop_legal": null,
+      "limitations": "Does not establish current membership, simultaneous ownership after upgrades, opponent/ally effects, or stacking outside the purchase restriction."
+    },
+    {
+      "id": "immolate",
+      "members": [
+        "item:sunfire-aegis",
+        "item:hollow-radiance"
+      ],
+      "unmapped_source_names": [],
+      "rule_ref": "purchase_groups",
+      "source_patch": "7.0",
+      "disposition": "historical_same_owner_purchase_exclusion",
+      "current_shop_legal": null,
+      "limitations": "Does not establish current membership, simultaneous ownership after upgrades, opponent/ally effects, or stacking outside the purchase restriction."
+    },
+    {
+      "id": "eternity",
+      "members": [
+        "item:catalyst-of-aeons",
+        "item:rod-of-ages",
+        "item:redemption"
+      ],
+      "unmapped_source_names": [],
+      "rule_ref": "purchase_groups",
+      "source_patch": "7.0",
+      "disposition": "historical_same_owner_purchase_exclusion",
+      "current_shop_legal": null,
+      "limitations": "Does not establish current membership, simultaneous ownership after upgrades, opponent/ally effects, or stacking outside the purchase restriction."
+    },
+    {
+      "id": "momentum",
+      "members": [
+        "item:youmuu-s-ghostblade",
+        "item:dead-man-s-plate"
+      ],
+      "unmapped_source_names": [],
+      "rule_ref": "purchase_groups",
+      "source_patch": "7.0",
+      "disposition": "historical_same_owner_purchase_exclusion",
+      "current_shop_legal": null,
+      "limitations": "Does not establish current membership, simultaneous ownership after upgrades, opponent/ally effects, or stacking outside the purchase restriction."
+    },
+    {
+      "id": "thorns",
+      "members": [
+        "item:bramble-vest",
+        "item:thornmail"
+      ],
+      "unmapped_source_names": [],
+      "rule_ref": "purchase_groups",
+      "source_patch": "7.0",
+      "disposition": "historical_same_owner_purchase_exclusion",
+      "current_shop_legal": null,
+      "limitations": "Does not establish current membership, simultaneous ownership after upgrades, opponent/ally effects, or stacking outside the purchase restriction."
+    },
+    {
+      "id": "armor_pen_or_shred",
+      "members": [
+        "item:last-whisper",
+        "item:mortal-reminder",
+        "item:serylda-s-grudge",
+        "item:black-cleaver",
+        "item:terminus"
+      ],
+      "unmapped_source_names": [],
+      "rule_ref": "purchase_groups",
+      "source_patch": "7.0",
+      "disposition": "historical_same_owner_purchase_exclusion",
+      "current_shop_legal": null,
+      "limitations": "Does not establish current membership, simultaneous ownership after upgrades, opponent/ally effects, or stacking outside the purchase restriction."
+    }
+  ],
+  "relations": [
+    {
+      "id": "on_hit|guinsoo-s-rageblade|blade-of-the-ruined-king",
+      "family": "on_hit",
+      "producer": "item:guinsoo-s-rageblade",
+      "consumer": "item:blade-of-the-ruined-king",
+      "context": "same_owner",
+      "claim_ids": [
+        "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+        "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209"
+      ],
+      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "on_hit|guinsoo-s-rageblade|wit-s-end",
+      "family": "on_hit",
+      "producer": "item:guinsoo-s-rageblade",
+      "consumer": "item:wit-s-end",
+      "context": "same_owner",
+      "claim_ids": [
+        "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+        "accel-7.3-item-wit-s-end-effect-rule-20261209"
+      ],
+      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "on_hit|guinsoo-s-rageblade|nashor-s-tooth",
+      "family": "on_hit",
+      "producer": "item:guinsoo-s-rageblade",
+      "consumer": "item:nashor-s-tooth",
+      "context": "same_owner",
+      "claim_ids": [
+        "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+        "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209"
+      ],
+      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "on_hit|guinsoo-s-rageblade|terminus",
+      "family": "on_hit",
+      "producer": "item:guinsoo-s-rageblade",
+      "consumer": "item:terminus",
+      "context": "same_owner",
+      "claim_ids": [
+        "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+        "accel-7.3-item-terminus-effect-rule-20261209"
+      ],
+      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "attack_counter|guinsoo-s-rageblade|kraken-slayer",
+      "family": "attack_counter",
+      "producer": "item:guinsoo-s-rageblade",
+      "consumer": "item:kraken-slayer",
+      "context": "same_owner",
+      "claim_ids": [
+        "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+        "accel-7.3-item-kraken-slayer-effect-rule-20261209"
+      ],
+      "relation": "Producer has extra or secondary on-hit delivery; Kraken has an attack-count trigger.",
+      "remaining": "Extra on-hit is not established as a separate eligible attack; counter credit and per-target limits unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "attack_counter|guinsoo-s-rageblade|phantom-dancer",
+      "family": "attack_counter",
+      "producer": "item:guinsoo-s-rageblade",
+      "consumer": "item:phantom-dancer",
+      "context": "same_owner",
+      "claim_ids": [
+        "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+        "accel-7.3-item-phantom-dancer-effect-rule-20261209"
+      ],
+      "relation": "Extra or secondary on-hit delivery and champion basic-attack stack predicate are distinct.",
+      "remaining": "Do not credit extra stacks without evidence of eligible basic-attack event.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "on_hit|dusk-and-dawn|blade-of-the-ruined-king",
+      "family": "on_hit",
+      "producer": "item:dusk-and-dawn",
+      "consumer": "item:blade-of-the-ruined-king",
+      "context": "same_owner",
+      "claim_ids": [
+        "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+        "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209"
+      ],
+      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "on_hit|dusk-and-dawn|wit-s-end",
+      "family": "on_hit",
+      "producer": "item:dusk-and-dawn",
+      "consumer": "item:wit-s-end",
+      "context": "same_owner",
+      "claim_ids": [
+        "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+        "accel-7.3-item-wit-s-end-effect-rule-20261209"
+      ],
+      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "on_hit|dusk-and-dawn|nashor-s-tooth",
+      "family": "on_hit",
+      "producer": "item:dusk-and-dawn",
+      "consumer": "item:nashor-s-tooth",
+      "context": "same_owner",
+      "claim_ids": [
+        "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+        "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209"
+      ],
+      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "on_hit|dusk-and-dawn|terminus",
+      "family": "on_hit",
+      "producer": "item:dusk-and-dawn",
+      "consumer": "item:terminus",
+      "context": "same_owner",
+      "claim_ids": [
+        "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+        "accel-7.3-item-terminus-effect-rule-20261209"
+      ],
+      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "attack_counter|dusk-and-dawn|kraken-slayer",
+      "family": "attack_counter",
+      "producer": "item:dusk-and-dawn",
+      "consumer": "item:kraken-slayer",
+      "context": "same_owner",
+      "claim_ids": [
+        "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+        "accel-7.3-item-kraken-slayer-effect-rule-20261209"
+      ],
+      "relation": "Producer has extra or secondary on-hit delivery; Kraken has an attack-count trigger.",
+      "remaining": "Extra on-hit is not established as a separate eligible attack; counter credit and per-target limits unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "attack_counter|dusk-and-dawn|phantom-dancer",
+      "family": "attack_counter",
+      "producer": "item:dusk-and-dawn",
+      "consumer": "item:phantom-dancer",
+      "context": "same_owner",
+      "claim_ids": [
+        "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+        "accel-7.3-item-phantom-dancer-effect-rule-20261209"
+      ],
+      "relation": "Extra or secondary on-hit delivery and champion basic-attack stack predicate are distinct.",
+      "remaining": "Do not credit extra stacks without evidence of eligible basic-attack event.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "on_hit|runaan-s-hurricane|blade-of-the-ruined-king",
+      "family": "on_hit",
+      "producer": "item:runaan-s-hurricane",
+      "consumer": "item:blade-of-the-ruined-king",
+      "context": "same_owner",
+      "claim_ids": [
+        "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
+        "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209"
+      ],
+      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "on_hit|runaan-s-hurricane|wit-s-end",
+      "family": "on_hit",
+      "producer": "item:runaan-s-hurricane",
+      "consumer": "item:wit-s-end",
+      "context": "same_owner",
+      "claim_ids": [
+        "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
+        "accel-7.3-item-wit-s-end-effect-rule-20261209"
+      ],
+      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "on_hit|runaan-s-hurricane|nashor-s-tooth",
+      "family": "on_hit",
+      "producer": "item:runaan-s-hurricane",
+      "consumer": "item:nashor-s-tooth",
+      "context": "same_owner",
+      "claim_ids": [
+        "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
+        "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209"
+      ],
+      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "on_hit|runaan-s-hurricane|terminus",
+      "family": "on_hit",
+      "producer": "item:runaan-s-hurricane",
+      "consumer": "item:terminus",
+      "context": "same_owner",
+      "claim_ids": [
+        "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
+        "accel-7.3-item-terminus-effect-rule-20261209"
+      ],
+      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "attack_counter|runaan-s-hurricane|kraken-slayer",
+      "family": "attack_counter",
+      "producer": "item:runaan-s-hurricane",
+      "consumer": "item:kraken-slayer",
+      "context": "same_owner",
+      "claim_ids": [
+        "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
+        "accel-7.3-item-kraken-slayer-effect-rule-20261209"
+      ],
+      "relation": "Producer has extra or secondary on-hit delivery; Kraken has an attack-count trigger.",
+      "remaining": "Extra on-hit is not established as a separate eligible attack; counter credit and per-target limits unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "attack_counter|runaan-s-hurricane|phantom-dancer",
+      "family": "attack_counter",
+      "producer": "item:runaan-s-hurricane",
+      "consumer": "item:phantom-dancer",
+      "context": "same_owner",
+      "claim_ids": [
+        "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
+        "accel-7.3-item-phantom-dancer-effect-rule-20261209"
+      ],
+      "relation": "Extra or secondary on-hit delivery and champion basic-attack stack predicate are distinct.",
+      "remaining": "Do not credit extra stacks without evidence of eligible basic-attack event.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "on_hit|statikk-shiv|blade-of-the-ruined-king",
+      "family": "on_hit",
+      "producer": "item:statikk-shiv",
+      "consumer": "item:blade-of-the-ruined-king",
+      "context": "same_owner",
+      "claim_ids": [
+        "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+        "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209"
+      ],
+      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "on_hit|statikk-shiv|wit-s-end",
+      "family": "on_hit",
+      "producer": "item:statikk-shiv",
+      "consumer": "item:wit-s-end",
+      "context": "same_owner",
+      "claim_ids": [
+        "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+        "accel-7.3-item-wit-s-end-effect-rule-20261209"
+      ],
+      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "on_hit|statikk-shiv|nashor-s-tooth",
+      "family": "on_hit",
+      "producer": "item:statikk-shiv",
+      "consumer": "item:nashor-s-tooth",
+      "context": "same_owner",
+      "claim_ids": [
+        "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+        "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209"
+      ],
+      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "on_hit|statikk-shiv|terminus",
+      "family": "on_hit",
+      "producer": "item:statikk-shiv",
+      "consumer": "item:terminus",
+      "context": "same_owner",
+      "claim_ids": [
+        "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+        "accel-7.3-item-terminus-effect-rule-20261209"
+      ],
+      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "attack_counter|statikk-shiv|kraken-slayer",
+      "family": "attack_counter",
+      "producer": "item:statikk-shiv",
+      "consumer": "item:kraken-slayer",
+      "context": "same_owner",
+      "claim_ids": [
+        "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+        "accel-7.3-item-kraken-slayer-effect-rule-20261209"
+      ],
+      "relation": "Producer has extra or secondary on-hit delivery; Kraken has an attack-count trigger.",
+      "remaining": "Extra on-hit is not established as a separate eligible attack; counter credit and per-target limits unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "attack_counter|statikk-shiv|phantom-dancer",
+      "family": "attack_counter",
+      "producer": "item:statikk-shiv",
+      "consumer": "item:phantom-dancer",
+      "context": "same_owner",
+      "claim_ids": [
+        "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+        "accel-7.3-item-phantom-dancer-effect-rule-20261209"
+      ],
+      "relation": "Extra or secondary on-hit delivery and champion basic-attack stack predicate are distinct.",
+      "remaining": "Do not credit extra stacks without evidence of eligible basic-attack event.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "energized|statikk-shiv|stormrazor",
+      "family": "energized",
+      "producer": "item:statikk-shiv",
+      "consumer": "item:stormrazor",
+      "context": "same_owner",
+      "claim_ids": [
+        "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+        "accel-7.3-item-stormrazor-effect-rule-20261209"
+      ],
+      "relation": "Both use Energized attack predicates; Shiv also has a documented extra charge component.",
+      "remaining": "Shared-charge implementation, consumption, simultaneous damage and movement bonus timing unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "energized|statikk-shiv|rapid-firecannon",
+      "family": "energized",
+      "producer": "item:statikk-shiv",
+      "consumer": "item:rapid-firecannon",
+      "context": "same_owner",
+      "claim_ids": [
+        "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+        "accel-7.3-item-rapid-firecannon-effect-rule-20261209"
+      ],
+      "relation": "Both use Energized predicates; range and secondary lightning are distinct outputs.",
+      "remaining": "Shared-charge and range sampling, simultaneous trigger and secondary behavior unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "energized|stormrazor|rapid-firecannon",
+      "family": "energized",
+      "producer": "item:stormrazor",
+      "consumer": "item:rapid-firecannon",
+      "context": "same_owner",
+      "claim_ids": [
+        "accel-7.3-item-stormrazor-effect-rule-20261209",
+        "accel-7.3-item-rapid-firecannon-effect-rule-20261209"
+      ],
+      "relation": "Common Energized predicate with different range/movement/damage effects.",
+      "remaining": "Actual stacking and consumption unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "ally_heal_chain|echoes-of-helia|ardent-censer",
+      "family": "ally_heal_chain",
+      "producer": "item:echoes-of-helia",
+      "consumer": "item:ardent-censer",
+      "context": "same_owner",
+      "claim_ids": [
+        "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209",
+        "riftitem-7.3-item-ardent-censer-effect-rule-20261209"
+      ],
+      "relation": "Both components depend on eligible ally healing or shielding; Helia additionally requires stored damage.",
+      "remaining": "Whether generated healing re-triggers another item, recursion guard, order and target eligibility unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "ally_heal_chain|echoes-of-helia|staff-of-flowing-water",
+      "family": "ally_heal_chain",
+      "producer": "item:echoes-of-helia",
+      "consumer": "item:staff-of-flowing-water",
+      "context": "same_owner",
+      "claim_ids": [
+        "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209",
+        "riftitem-7.3-item-staff-of-flowing-water-effect-rule-20261209"
+      ],
+      "relation": "Both components depend on eligible ally healing or shielding; Helia additionally requires stored damage.",
+      "remaining": "Whether generated healing re-triggers another item, recursion guard, order and target eligibility unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "ally_heal_chain|echoes-of-helia|harmonic-echo",
+      "family": "ally_heal_chain",
+      "producer": "item:echoes-of-helia",
+      "consumer": "item:harmonic-echo",
+      "context": "same_owner",
+      "claim_ids": [
+        "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209",
+        "assetdepth-7.3-item-harmonic-echo-effect-rule-20261209"
+      ],
+      "relation": "Both components depend on eligible ally healing or shielding; Helia additionally requires stored damage.",
+      "remaining": "Whether generated healing re-triggers another item, recursion guard, order and target eligibility unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "ally_heal_chain|ardent-censer|staff-of-flowing-water",
+      "family": "ally_heal_chain",
+      "producer": "item:ardent-censer",
+      "consumer": "item:staff-of-flowing-water",
+      "context": "same_owner",
+      "claim_ids": [
+        "riftitem-7.3-item-ardent-censer-effect-rule-20261209",
+        "riftitem-7.3-item-staff-of-flowing-water-effect-rule-20261209"
+      ],
+      "relation": "Both have a documented other-ally heal/shield predicate and distinct buff outputs.",
+      "remaining": "Shared eligible source, order, refresh and whether both can proc from same event unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "ally_heal_chain|cryptbloom|ardent-censer",
+      "family": "ally_heal_chain",
+      "producer": "item:cryptbloom",
+      "consumer": "item:ardent-censer",
+      "context": "same_owner",
+      "claim_ids": [
+        "itembreadth-7.2-item-cryptbloom-effect-rule-20261209",
+        "riftitem-7.3-item-ardent-censer-effect-rule-20261209"
+      ],
+      "relation": "Death-triggered healing is a candidate input to ally-heal item predicate.",
+      "remaining": "Whether item-origin heal qualifies, recipient exclusion and timing unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "ally_heal_chain|cryptbloom|staff-of-flowing-water",
+      "family": "ally_heal_chain",
+      "producer": "item:cryptbloom",
+      "consumer": "item:staff-of-flowing-water",
+      "context": "same_owner",
+      "claim_ids": [
+        "itembreadth-7.2-item-cryptbloom-effect-rule-20261209",
+        "riftitem-7.3-item-staff-of-flowing-water-effect-rule-20261209"
+      ],
+      "relation": "Death-triggered healing is a candidate input to ally-heal item predicate.",
+      "remaining": "Item-origin heal qualification, timing, range and patch continuity unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "lifesteal|blade-of-the-ruined-king|bloodthirster",
+      "family": "lifesteal",
+      "producer": "item:blade-of-the-ruined-king",
+      "consumer": "item:bloodthirster",
+      "context": "same_owner",
+      "claim_ids": [
+        "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209",
+        "accel-7.3-item-bloodthirster-effect-rule-20261209"
+      ],
+      "relation": "Physical on-hit damage is a candidate lifesteal basis; Bloodthirster converts eligible surplus lifesteal into shield.",
+      "remaining": "Use existing lifesteal rule for eligible damage only; actual shielded damage/overkill/overheal basis unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "shield_defer|death-s-dance|immortal-shieldbow",
+      "family": "shield_defer",
+      "producer": "item:death-s-dance",
+      "consumer": "item:immortal-shieldbow",
+      "context": "same_owner",
+      "claim_ids": [
+        "core-c2c3-7.3-death-s-dance-rule-20261209",
+        "core-c2c3-7.3g-immortal-shieldbow-rule-20261209"
+      ],
+      "relation": "Damage deferral and low-health shield components may intercept the same damage event.",
+      "remaining": "Storage basis, shield order and threshold sampling unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "shield_defer|death-s-dance|gargoyle-stoneplate",
+      "family": "shield_defer",
+      "producer": "item:death-s-dance",
+      "consumer": "item:gargoyle-stoneplate",
+      "context": "same_owner",
+      "claim_ids": [
+        "core-c2c3-7.3-death-s-dance-rule-20261209",
+        "assetdepth-7.2-item-gargoyle-stoneplate-effect-rule-20261209"
+      ],
+      "relation": "Damage deferral and a finite shield are distinct event handlers.",
+      "remaining": "Absorption/defer order, typed eligibility and decay unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "resistance|bloodletter-s-curse|terminus",
+      "family": "resistance",
+      "producer": "item:bloodletter-s-curse",
+      "consumer": "item:terminus",
+      "context": "same_owner",
+      "claim_ids": [
+        "family-7.2-item-bloodletter-s-curse-effect-rule-20261209",
+        "accel-7.3-item-terminus-effect-rule-20261209"
+      ],
+      "relation": "Target MR reduction and owner magic penetration are distinct modifiers.",
+      "remaining": "Order, first-hit benefit and exact current coexistence unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "damage_amplification|abyssal-mask|riftmaker",
+      "family": "damage_amplification",
+      "producer": "item:abyssal-mask",
+      "consumer": "item:riftmaker",
+      "context": "same_owner",
+      "claim_ids": [
+        "itembreadth-7.3-item-abyssal-mask-effect-rule-20261209",
+        "family-7.2-item-riftmaker-effect-rule-20261209"
+      ],
+      "relation": "Target magic-damage received modifier and owner damage modifier have different scopes.",
+      "remaining": "Additive/multiplicative rule, true-damage eligibility and current coefficients unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "damage_amplification|liandry-s-torment|riftmaker",
+      "family": "damage_amplification",
+      "producer": "item:liandry-s-torment",
+      "consumer": "item:riftmaker",
+      "context": "same_owner",
+      "claim_ids": [
+        "family-7.2-item-liandry-s-torment-effect-rule-20261209",
+        "family-7.2-item-riftmaker-effect-rule-20261209"
+      ],
+      "relation": "Two combat-dependent damage amplifiers documented historically.",
+      "remaining": "Purchase restriction, same-name passives, stack eligibility and composition unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "stat_scaling|rabadon-s-deathcap|riftmaker",
+      "family": "stat_scaling",
+      "producer": "item:rabadon-s-deathcap",
+      "consumer": "item:riftmaker",
+      "context": "same_owner",
+      "claim_ids": [
+        "family-7.2-item-rabadon-s-deathcap-effect-rule-20261209",
+        "family-7.2-item-riftmaker-effect-rule-20261209"
+      ],
+      "relation": "AP amplification and bonus-health-to-AP conversion are distinct operations.",
+      "remaining": "Whether converted AP enters amplification and sampling order unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "stat_scaling|rabadon-s-deathcap|nashor-s-tooth",
+      "family": "stat_scaling",
+      "producer": "item:rabadon-s-deathcap",
+      "consumer": "item:nashor-s-tooth",
+      "context": "same_owner",
+      "claim_ids": [
+        "family-7.2-item-rabadon-s-deathcap-effect-rule-20261209",
+        "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209"
+      ],
+      "relation": "AP amplifier and AP-scaled on-hit component are distinct operations.",
+      "remaining": "Bonus AP definition and exact current sampling unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "stat_scaling|muramana|diadem-of-songs",
+      "family": "stat_scaling",
+      "producer": "item:muramana",
+      "consumer": "item:diadem-of-songs",
+      "context": "same_owner",
+      "claim_ids": [
+        "itembreadth-7.3-item-muramana-effect-rule-20261209",
+        "riftitem-7.3-item-diadem-of-songs-effect-rule-20261209"
+      ],
+      "relation": "Both reference maximum mana in separate damage/healing effects.",
+      "remaining": "Current purchase compatibility, mana source, timing and recipient eligibility unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "crit|infinity-edge|runaan-s-hurricane",
+      "family": "crit",
+      "producer": "item:infinity-edge",
+      "consumer": "item:runaan-s-hurricane",
+      "context": "same_owner",
+      "claim_ids": [
+        "accel-7.3-item-infinity-edge-effect-rule-20261209",
+        "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209"
+      ],
+      "relation": "Bolt is crit-eligible; Infinity Edge modifies ordinary crit multiplier.",
+      "remaining": "Secondary critical roll and eligible component coefficient unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "crit|infinity-edge|fiendhunter-bolts",
+      "family": "crit",
+      "producer": "item:infinity-edge",
+      "consumer": "item:fiendhunter-bolts",
+      "context": "same_owner",
+      "claim_ids": [
+        "accel-7.3-item-infinity-edge-effect-rule-20261209",
+        "riftitem-7.3-item-fiendhunter-bolts-effect-rule-20261209"
+      ],
+      "relation": "Ordinary critical multiplier and special forced-crit/true-damage branch are separate.",
+      "remaining": "Whether modified ordinary crit value feeds special scaling and order of branch selection unknown.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    },
+    {
+      "id": "crit|guinsoo-s-rageblade|infinity-edge",
+      "family": "crit",
+      "producer": "item:guinsoo-s-rageblade",
+      "consumer": "item:infinity-edge",
+      "context": "same_owner",
+      "claim_ids": [
+        "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+        "accel-7.3-item-infinity-edge-effect-rule-20261209"
+      ],
+      "relation": "Publisher removes historical crit restriction on Rageblade; Infinity Edge modifies ordinary crit.",
+      "remaining": "No inferred current shop legality, crit behavior of extra on-hit or exact build output.",
+      "status": "conditional_component_relation",
+      "actual_result": null,
+      "current_admission": false
+    }
+  ],
+  "stats": {
+    "catalog_identities": 175,
+    "distinct_pair_universe": 15225,
+    "purchase_groups": 8,
+    "historical_exclusion_pairs": 55,
+    "directional_component_relations": 45,
+    "distinct_component_pairs": 45,
+    "current_pair_admissions": 0
+  },
+  "measurement": {
+    "distinct_external_pages_reviewed": 2,
+    "actual_source_read_attempts": null,
+    "unique_new_verified_current_fields": null,
+    "provider_tokens": null,
+    "knowledge_gain": "historical purchase membership mapping and conditional cross-component links; no new canonical facts",
+    "internal_reuse": [
+      "knowledge/research.json",
+      "knowledge/consumer_demand.json#combat_resolution"
+    ],
+    "no_claim_of_speedup": true
+  },
+  "empirical_deferred": true,
+  "runtime_activation_allowed": false,
+  "release_admitted": false
+}

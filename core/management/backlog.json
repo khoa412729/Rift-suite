@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3/C4 single-item source depth",
+    "active_batch": "C3/C4 item x item documentary mechanism families",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "single_item_wave11_bounded_documentary_candidate_native_ci_pending",
+    "status": "item_pair_first_candidate_native_ci_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact Wave11 native QA; projected zero active existing documentary questions, source limitations retained. Reopen on new concrete evidence; only then advance item × rune documentary work.",
+    "next": "Verify native QA; continue same-owner and opposing item interactions by mechanism family: wounds, anti-shield, typed shield, attack denial, crit, stat feedback, actives and recipient effects. Retain unreviewed pairs and purchase scope uncertainties.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -981,7 +981,7 @@
       "rollback": "Revert candidate commit only; preserve later knowledge changes and all evidence. Do not reset branch.",
       "operational_optimization": {
         "version": "1.0",
-        "state": "candidate_native_ci_pending",
+        "state": "technical_ci_pass_limited_scope",
         "baseline": "3f61a18e224bb3ef9e5f31a3e5acffa946d4175e",
         "baseline_ci": [
           {
@@ -1018,7 +1018,30 @@
           "net_new_verified_fields": null
         },
         "next": "Verify exact candidate CI; then use source-cluster protocol and matched evidence receipts in item x rune research once existing bounded item closure verified. Measure actual source attempts and useful scoped field gains; retain source limitations and empirical deferral.",
-        "rollback": "Revert optimization candidate only; preserve all knowledge and Wave 11 evidence."
+        "rollback": "Revert optimization candidate only; preserve all knowledge and Wave 11 evidence.",
+        "verified_commit": "5b5d8cfe919ccd3ac97200cd61ab46212b74c74e",
+        "verified_ci": [
+          {
+            "name": "Suite core QA",
+            "id": 48614636412,
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48614636392,
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48614636365,
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48614636510,
+            "conclusion": "success"
+          }
+        ]
       }
     },
     "combat_resolution": {
@@ -2034,6 +2057,22 @@
         },
         "ledger_records_at_measurement": 2983
       }
+    },
+    "item_pair_resolution": {
+      "baseline": "5b5d8cfe919ccd3ac97200cd61ab46212b74c74e",
+      "receipt": "knowledge/item_pair_resolution.json",
+      "stats": {
+        "catalog_identities": 175,
+        "distinct_pair_universe": 15225,
+        "purchase_groups": 8,
+        "historical_exclusion_pairs": 55,
+        "directional_component_relations": 45,
+        "distinct_component_pairs": 45,
+        "current_pair_admissions": 0
+      },
+      "state": "candidate_native_ci_pending",
+      "owner_direction": "2026-12-11 item x item before item x rune",
+      "rollback": "Revert this candidate only; no protected values or runtime changes."
     }
   }
 }
