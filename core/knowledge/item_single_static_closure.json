@@ -5457,6 +5457,1613 @@
           "63ed7bf9ccc55b9a17589a0c9d366257f418237d77f5cdcfa464fed60343dd1b"
         ],
         "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:edge-of-night|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Spell shield blocks next hostile ability Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/edge-of-night"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "blocks_next_hostile_ability",
+          "cooldown_seconds"
+        ]
+      },
+      {
+        "id": "item:edge-of-night|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Next hostile ability when shield available Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/edge-of-night"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "blocks_next_hostile_ability",
+          "cooldown_seconds"
+        ]
+      },
+      {
+        "id": "item:edge-of-night|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "35s card cooldown; reset unknown Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/edge-of-night"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "blocks_next_hostile_ability",
+          "cooldown_seconds"
+        ]
+      },
+      {
+        "id": "item:catalyst-of-aeons|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Separate damage-mana and mana-spend heal; per-cast cap, toggle aggregation unknown Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/catalyst-of-aeons"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "mana_from_champion_damage_ratio",
+          "heal_mana_spent_ratio",
+          "heal_cap_per_cast",
+          "enemy_champion_damage_trigger",
+          "mana_spent_trigger"
+        ]
+      },
+      {
+        "id": "item:oblivion-orb|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Healing reduction Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/oblivion-orb"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "wounds_ratio",
+          "duration_seconds",
+          "enemy_champion_magic_damage"
+        ]
+      },
+      {
+        "id": "item:oblivion-orb|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Enemy champion magic damage Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/oblivion-orb"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "wounds_ratio",
+          "duration_seconds",
+          "enemy_champion_magic_damage"
+        ]
+      },
+      {
+        "id": "item:oblivion-orb|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s wounds Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/oblivion-orb"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "wounds_ratio",
+          "duration_seconds",
+          "enemy_champion_magic_damage"
+        ]
+      },
+      {
+        "id": "item:oblivion-orb|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Champion magic damage predicate Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/oblivion-orb"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "wounds_ratio",
+          "duration_seconds",
+          "enemy_champion_magic_damage"
+        ]
+      },
+      {
+        "id": "item:warmog-s-armor|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Threshold-gated max-health regeneration plus received heal/shield amplification Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/warmogs-armor"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "bonus_health_threshold",
+          "no_damage_seconds",
+          "regen_max_health_per_second",
+          "received_heal_shield_amp"
+        ]
+      },
+      {
+        "id": "item:warmog-s-armor|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "1250 bonus health and 5s without damage Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/warmogs-armor"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "bonus_health_threshold",
+          "no_damage_seconds",
+          "regen_max_health_per_second",
+          "received_heal_shield_amp"
+        ]
+      },
+      {
+        "id": "item:warmog-s-armor|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "5s delay; max-health recovery per second Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/warmogs-armor"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "bonus_health_threshold",
+          "no_damage_seconds",
+          "regen_max_health_per_second",
+          "received_heal_shield_amp"
+        ]
+      },
+      {
+        "id": "item:warmog-s-armor|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Received heal/shield amplification; own regeneration interaction unresolved Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/warmogs-armor"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "bonus_health_threshold",
+          "no_damage_seconds",
+          "regen_max_health_per_second",
+          "received_heal_shield_amp"
+        ]
+      },
+      {
+        "id": "item:sundered-sky|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Forced crit and base-AD/missing-HP heal Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/sundered-sky"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "crit_multiplier",
+          "heal_base_ad_ratio",
+          "heal_missing_health_ratio",
+          "cooldown_per_target_seconds",
+          "first_attack_on_enemy_champion"
+        ]
+      },
+      {
+        "id": "item:sundered-sky|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "First attack on enemy champion Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/sundered-sky"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "crit_multiplier",
+          "heal_base_ad_ratio",
+          "heal_missing_health_ratio",
+          "cooldown_per_target_seconds",
+          "first_attack_on_enemy_champion"
+        ]
+      },
+      {
+        "id": "item:sundered-sky|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "6s cooldown per target Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/sundered-sky"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "crit_multiplier",
+          "heal_base_ad_ratio",
+          "heal_missing_health_ratio",
+          "cooldown_per_target_seconds",
+          "first_attack_on_enemy_champion"
+        ]
+      },
+      {
+        "id": "item:sundered-sky|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Individual target cooldown, not global; blocked/dodged attack open Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/sundered-sky"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "crit_multiplier",
+          "heal_base_ad_ratio",
+          "heal_missing_health_ratio",
+          "cooldown_per_target_seconds",
+          "first_attack_on_enemy_champion"
+        ]
+      },
+      {
+        "id": "item:spear-of-shojin|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Basic ability haste and damage amp stacks Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/spear-of-shojin"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "basic_ability_haste",
+          "damage_amp_per_stack",
+          "stack_cap",
+          "duration_seconds",
+          "per_cast_lockout_seconds",
+          "ability_damage_enemy_or_monster_trigger",
+          "champion_ability_and_passive_damage_scope"
+        ]
+      },
+      {
+        "id": "item:spear-of-shojin|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Ability damage to enemy or monster Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/spear-of-shojin"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "basic_ability_haste",
+          "damage_amp_per_stack",
+          "stack_cap",
+          "duration_seconds",
+          "per_cast_lockout_seconds",
+          "ability_damage_enemy_or_monster_trigger",
+          "champion_ability_and_passive_damage_scope"
+        ]
+      },
+      {
+        "id": "item:spear-of-shojin|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Four stacks, 6s duration, 1s per-cast lockout Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/spear-of-shojin"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "basic_ability_haste",
+          "damage_amp_per_stack",
+          "stack_cap",
+          "duration_seconds",
+          "per_cast_lockout_seconds",
+          "ability_damage_enemy_or_monster_trigger",
+          "champion_ability_and_passive_damage_scope"
+        ]
+      },
+      {
+        "id": "item:spear-of-shojin|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Per-cast lockout and ability/passive damage scope Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/spear-of-shojin"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "basic_ability_haste",
+          "damage_amp_per_stack",
+          "stack_cap",
+          "duration_seconds",
+          "per_cast_lockout_seconds",
+          "ability_damage_enemy_or_monster_trigger",
+          "champion_ability_and_passive_damage_scope"
+        ]
+      },
+      {
+        "id": "item:heartsteel|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Charged physical bonus and permanent health gain Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/heartsteel"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "charge_range_units",
+          "charge_seconds",
+          "damage_base",
+          "own_max_health_damage_ratio",
+          "health_gain_damage_dealt_ratio",
+          "cooldown_per_target_seconds",
+          "charged_attack_enemy_champion"
+        ]
+      },
+      {
+        "id": "item:heartsteel|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Charged attack on enemy champion within 700 Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/heartsteel"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "charge_range_units",
+          "charge_seconds",
+          "damage_base",
+          "own_max_health_damage_ratio",
+          "health_gain_damage_dealt_ratio",
+          "cooldown_per_target_seconds",
+          "charged_attack_enemy_champion"
+        ]
+      },
+      {
+        "id": "item:heartsteel|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "2.5s charge, 20s per target Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/heartsteel"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "charge_range_units",
+          "charge_seconds",
+          "damage_base",
+          "own_max_health_damage_ratio",
+          "health_gain_damage_dealt_ratio",
+          "cooldown_per_target_seconds",
+          "charged_attack_enemy_champion"
+        ]
+      },
+      {
+        "id": "item:heartsteel|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Per-target cooldown, health gain from damage dealt Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/heartsteel"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "charge_range_units",
+          "charge_seconds",
+          "damage_base",
+          "own_max_health_damage_ratio",
+          "health_gain_damage_dealt_ratio",
+          "cooldown_per_target_seconds",
+          "charged_attack_enemy_champion"
+        ]
+      },
+      {
+        "id": "item:sterak-s-gage|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Base-AD conversion, Lifeline and Fury Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/steraks-gage"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "bonus_ad_base_ad_ratio",
+          "health_threshold_ratio",
+          "shield_bonus_health_ratio",
+          "shield_decay_seconds",
+          "cooldown_seconds",
+          "fury_duration_seconds"
+        ]
+      },
+      {
+        "id": "item:sterak-s-gage|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "35% health threshold; sampling unknown Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/steraks-gage"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "bonus_ad_base_ad_ratio",
+          "health_threshold_ratio",
+          "shield_bonus_health_ratio",
+          "shield_decay_seconds",
+          "cooldown_seconds",
+          "fury_duration_seconds"
+        ]
+      },
+      {
+        "id": "item:sterak-s-gage|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "5s decay, 8s Fury, 70s card vs 75s historical cooldown Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/steraks-gage"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "bonus_ad_base_ad_ratio",
+          "health_threshold_ratio",
+          "shield_bonus_health_ratio",
+          "shield_decay_seconds",
+          "cooldown_seconds",
+          "fury_duration_seconds"
+        ]
+      },
+      {
+        "id": "item:death-s-dance|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Damage storage/true repayment, Defy clears pool and heals Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/deaths-dance"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "storage_melee_ratio",
+          "storage_ranged_ratio",
+          "storage_physical",
+          "storage_magic",
+          "repayment_true_damage",
+          "repayment_duration_seconds",
+          "defy_damage_credit_window_seconds",
+          "defy_heal_bonus_ad_ratio",
+          "defy_heal_duration_seconds",
+          "defy_clears_remaining_storage"
+        ]
+      },
+      {
+        "id": "item:death-s-dance|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Physical/magic damage and damage-credit takedown Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/deaths-dance"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "storage_melee_ratio",
+          "storage_ranged_ratio",
+          "storage_physical",
+          "storage_magic",
+          "repayment_true_damage",
+          "repayment_duration_seconds",
+          "defy_damage_credit_window_seconds",
+          "defy_heal_bonus_ad_ratio",
+          "defy_heal_duration_seconds",
+          "defy_clears_remaining_storage"
+        ]
+      },
+      {
+        "id": "item:death-s-dance|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s repayment, 3s credit, 2s heal Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/deaths-dance"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "storage_melee_ratio",
+          "storage_ranged_ratio",
+          "storage_physical",
+          "storage_magic",
+          "repayment_true_damage",
+          "repayment_duration_seconds",
+          "defy_damage_credit_window_seconds",
+          "defy_heal_bonus_ad_ratio",
+          "defy_heal_duration_seconds",
+          "defy_clears_remaining_storage"
+        ]
+      },
+      {
+        "id": "item:death-s-dance|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Melee/ranged storage split; remaining pool cleared Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/deaths-dance"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "storage_melee_ratio",
+          "storage_ranged_ratio",
+          "storage_physical",
+          "storage_magic",
+          "repayment_true_damage",
+          "repayment_duration_seconds",
+          "defy_damage_credit_window_seconds",
+          "defy_heal_bonus_ad_ratio",
+          "defy_heal_duration_seconds",
+          "defy_clears_remaining_storage"
+        ]
+      },
+      {
+        "id": "item:dawnshroud|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Reveal, magic damage, resistance amp Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/dawnshroud"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "near_enemy_range_units",
+          "reveal_seconds",
+          "damage_base",
+          "damage_bonus_health_ratio",
+          "temporary_armor_amp_ratio",
+          "temporary_mr_amp_ratio",
+          "cooldown_seconds",
+          "immobilize_or_be_immobilized_trigger"
+        ]
+      },
+      {
+        "id": "item:dawnshroud|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Immobilize or become immobilized; nearby enemy Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/dawnshroud"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "near_enemy_range_units",
+          "reveal_seconds",
+          "damage_base",
+          "damage_bonus_health_ratio",
+          "temporary_armor_amp_ratio",
+          "temporary_mr_amp_ratio",
+          "cooldown_seconds",
+          "immobilize_or_be_immobilized_trigger"
+        ]
+      },
+      {
+        "id": "item:dawnshroud|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s reveal/cooldown; resistance duration unknown Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/dawnshroud"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "near_enemy_range_units",
+          "reveal_seconds",
+          "damage_base",
+          "damage_bonus_health_ratio",
+          "temporary_armor_amp_ratio",
+          "temporary_mr_amp_ratio",
+          "cooldown_seconds",
+          "immobilize_or_be_immobilized_trigger"
+        ]
+      },
+      {
+        "id": "item:dawnshroud|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Both immobilization directions; exact resistance basis unknown Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/dawnshroud"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "near_enemy_range_units",
+          "reveal_seconds",
+          "damage_base",
+          "damage_bonus_health_ratio",
+          "temporary_armor_amp_ratio",
+          "temporary_mr_amp_ratio",
+          "cooldown_seconds",
+          "immobilize_or_be_immobilized_trigger"
+        ]
+      },
+      {
+        "id": "item:sheen|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Reduced structure damage; multiplier unknown Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/sheen"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "spellblade_base_ad_ratio",
+          "window_seconds",
+          "cooldown_seconds",
+          "ability_then_next_attack_trigger",
+          "structure_damage_reduced"
+        ]
+      },
+      {
+        "id": "item:trinity-force|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Reduced structure damage; Valor nonstacking, ranged half Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/trinity-force"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "spellblade_base_ad_ratio",
+          "window_seconds",
+          "cooldown_seconds",
+          "ability_then_next_attack_trigger",
+          "structure_damage_reduced",
+          "valor_on_hit_movement_speed",
+          "valor_duration_seconds",
+          "valor_movement_nonstacking",
+          "valor_ranged_multiplier"
+        ]
+      },
+      {
+        "id": "item:guardian-angel|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Revive uses base health and max mana; simultaneous lethal events open Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/guardian-angel"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "lethal_damage_trigger",
+          "revive_base_health_ratio",
+          "revive_max_mana_ratio",
+          "stasis_duration_seconds",
+          "cooldown_seconds"
+        ]
+      },
+      {
+        "id": "item:goredrinker|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Card heal per champion hit; historical broader recipient conflict retained Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/goredrinker"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "passive_omnivamp_ratio",
+          "active_base_ad_damage_ratio",
+          "active_heal_ad_ratio",
+          "active_heal_missing_health_ratio",
+          "heal_per_enemy_champion_hit",
+          "active_nearby_enemy_target",
+          "manual_activation_trigger",
+          "cooldown_seconds"
+        ]
+      },
+      {
+        "id": "item:stridebreaker|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Separate manual area active and physical-damage passive Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/stridebreaker"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "active_ad_damage_ratio",
+          "slow_ratio",
+          "slow_seconds",
+          "cooldown_seconds",
+          "manual_activation_trigger",
+          "active_nearby_enemy_target",
+          "physical_damage_trigger",
+          "temporary_movement_speed",
+          "movement_duration_seconds"
+        ]
+      },
+      {
+        "id": "item:shurelya-s-battlesong|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Nearby ally recipients; radius and refresh unknown Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/shurelyas-battlesong"
+        ],
+        "reviewed_at": "2026-12-10",
+        "community_fields": [
+          "manual_activation_trigger",
+          "nearby_ally_target",
+          "active_movement_speed_ratio",
+          "duration_seconds",
+          "cooldown_seconds"
+        ]
+      },
+      {
+        "id": "item:armorcrusher-boots|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Flat movement bonus Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "assetdepth-7.2-item-armorcrusher-boots-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "assetdepth-7.2-item-armorcrusher-boots-effect-rule-20261209"
+      },
+      {
+        "id": "item:armorcrusher-boots|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Out of combat Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "assetdepth-7.2-item-armorcrusher-boots-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "assetdepth-7.2-item-armorcrusher-boots-effect-rule-20261209"
+      },
+      {
+        "id": "item:berserker-s-greaves|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "On-hit heal; eligible targets not specified Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "core-c2c3-7.3g-berserker-s-greaves-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "core-c2c3-7.3g-berserker-s-greaves-rule-20261209"
+      },
+      {
+        "id": "item:black-cleaver|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Armor reduction and Chase at stack cap Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-7.1g-item-black-cleaver-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-7.1g-item-black-cleaver-effect-rule-20261209"
+      },
+      {
+        "id": "item:black-cleaver|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Chase triggers at five Sunder stacks Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-7.1g-item-black-cleaver-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-7.1g-item-black-cleaver-effect-rule-20261209"
+      },
+      {
+        "id": "item:black-cleaver|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Five-stack cap Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-7.1g-item-black-cleaver-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-7.1g-item-black-cleaver-effect-rule-20261209"
+      },
+      {
+        "id": "item:chempunk-chainsword|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Healing reduction Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-4.4-item-chempunk-chainsword-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-4.4-item-chempunk-chainsword-effect-rule-20261209"
+      },
+      {
+        "id": "item:chempunk-chainsword|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Physical damage to enemy champion Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-4.4-item-chempunk-chainsword-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-4.4-item-chempunk-chainsword-effect-rule-20261209"
+      },
+      {
+        "id": "item:chempunk-chainsword|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Champion physical-damage predicate Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-4.4-item-chempunk-chainsword-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-4.4-item-chempunk-chainsword-effect-rule-20261209"
+      },
+      {
+        "id": "item:crimson-lucidity|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Champion ability damage, ally heal/shield or summoner spell cast Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "assetdepth-7.2-item-crimson-lucidity-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "assetdepth-7.2-item-crimson-lucidity-effect-rule-20261209"
+      },
+      {
+        "id": "item:dead-man-s-plate|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Momentum magic damage and slow Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "wide5-2.1-item-dead-mans-plate-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "wide5-2.1-item-dead-mans-plate-effect-rule-20261209"
+      },
+      {
+        "id": "item:dead-man-s-plate|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Attack with momentum Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "wide5-2.1-item-dead-mans-plate-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "wide5-2.1-item-dead-mans-plate-effect-rule-20261209"
+      },
+      {
+        "id": "item:dead-man-s-plate|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "One-second slow at full momentum Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "wide5-2.1-item-dead-mans-plate-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "wide5-2.1-item-dead-mans-plate-effect-rule-20261209"
+      },
+      {
+        "id": "item:dead-man-s-plate|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Full-momentum slow for melee Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "wide5-2.1-item-dead-mans-plate-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "wide5-2.1-item-dead-mans-plate-effect-rule-20261209"
+      },
+      {
+        "id": "item:divine-sunderer|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Spellblade heal with distinct class ratios Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-6.0-item-divine-sunderer-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-6.0-item-divine-sunderer-effect-rule-20261209"
+      },
+      {
+        "id": "item:divine-sunderer|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Spellblade heal resolution; initial trigger not restated Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-6.0-item-divine-sunderer-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-6.0-item-divine-sunderer-effect-rule-20261209"
+      },
+      {
+        "id": "item:divine-sunderer|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Melee/ranged self-heal split Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-6.0-item-divine-sunderer-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-6.0-item-divine-sunderer-effect-rule-20261209"
+      },
+      {
+        "id": "item:echoes-of-helia|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Pre-mitigation damage storage and consuming heal Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209"
+      },
+      {
+        "id": "item:echoes-of-helia|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Damage enemy champion then heal/shield ally Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209"
+      },
+      {
+        "id": "item:echoes-of-helia|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Level-dependent storage cap Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209"
+      },
+      {
+        "id": "item:echoes-of-helia|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Self excluded from consuming trigger; pre-mitigation basis Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209"
+      },
+      {
+        "id": "item:eclipse|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Ever Rising Moon shield coefficients Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-6.0-item-eclipse-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-6.0-item-eclipse-effect-rule-20261209"
+      },
+      {
+        "id": "item:eclipse|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Melee/ranged shield coefficients differ Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-6.0-item-eclipse-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-6.0-item-eclipse-effect-rule-20261209"
+      },
+      {
+        "id": "item:executioner-s-calling|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Healing reduction Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209"
+      },
+      {
+        "id": "item:executioner-s-calling|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Physical damage to enemy champion Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209"
+      },
+      {
+        "id": "item:executioner-s-calling|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s duration Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209"
+      },
+      {
+        "id": "item:executioner-s-calling|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Champion physical-damage predicate Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209"
+      },
+      {
+        "id": "item:hexdrinker|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Historical Lifeline removal; no claim about other effects Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itemdepth2-4.4-item-hexdrinker-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itemdepth2-4.4-item-hexdrinker-effect-rule-20261209"
+      },
+      {
+        "id": "item:hexdrinker|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Lifeline removed in announced version Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itemdepth2-4.4-item-hexdrinker-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itemdepth2-4.4-item-hexdrinker-effect-rule-20261209"
+      },
+      {
+        "id": "item:hextech-alternator|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Historical bonus magic damage Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-4.4-item-hextech-alternator-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-4.4-item-hextech-alternator-effect-rule-20261209"
+      },
+      {
+        "id": "item:hextech-alternator|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Damaging ability or empowered attack hits champion Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-4.4-item-hextech-alternator-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-4.4-item-hextech-alternator-effect-rule-20261209"
+      },
+      {
+        "id": "item:hextech-alternator|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "20s cooldown Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-4.4-item-hextech-alternator-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-4.4-item-hextech-alternator-effect-rule-20261209"
+      },
+      {
+        "id": "item:hextech-alternator|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Champion-only predicate Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-4.4-item-hextech-alternator-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-4.4-item-hextech-alternator-effect-rule-20261209"
+      },
+      {
+        "id": "item:hollow-radiance|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Separate combat and kill damage Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itemdepth2-7.0-item-hollow-radiance-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itemdepth2-7.0-item-hollow-radiance-effect-rule-20261209"
+      },
+      {
+        "id": "item:hollow-radiance|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Combat or enemy/neutral monster kill Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itemdepth2-7.0-item-hollow-radiance-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itemdepth2-7.0-item-hollow-radiance-effect-rule-20261209"
+      },
+      {
+        "id": "item:hollow-radiance|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Immolate per second for five seconds Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itemdepth2-7.0-item-hollow-radiance-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itemdepth2-7.0-item-hollow-radiance-effect-rule-20261209"
+      },
+      {
+        "id": "item:hollow-radiance|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Distinct minion/monster multipliers; Desolate centered on slain unit Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itemdepth2-7.0-item-hollow-radiance-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itemdepth2-7.0-item-hollow-radiance-effect-rule-20261209"
+      },
+      {
+        "id": "item:hullbreaker|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Isolated resistance/structure damage and siege/super minion buff Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itemdepth2-3.1-item-hullbreaker-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itemdepth2-3.1-item-hullbreaker-effect-rule-20261209"
+      },
+      {
+        "id": "item:hullbreaker|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "No allied champion within 1200 units Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itemdepth2-3.1-item-hullbreaker-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itemdepth2-3.1-item-hullbreaker-effect-rule-20261209"
+      },
+      {
+        "id": "item:hullbreaker|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Ally entering range removes resistance immediately; minion classes specified Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itemdepth2-3.1-item-hullbreaker-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itemdepth2-3.1-item-hullbreaker-effect-rule-20261209"
+      },
+      {
+        "id": "item:iceborn-gauntlet|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Spellblade damage scales with AD and bonus armor Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "family-3.2a-item-iceborn-gauntlet-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "family-3.2a-item-iceborn-gauntlet-effect-rule-20261209"
+      },
+      {
+        "id": "item:iceborn-gauntlet|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Spellblade damage application; exact AD basis not specified Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "family-3.2a-item-iceborn-gauntlet-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "family-3.2a-item-iceborn-gauntlet-effect-rule-20261209"
+      },
+      {
+        "id": "item:kaenic-rookern|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Magic-only shield with level/max-health terms Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itemdepth2-6.0-item-kaenic-rookern-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itemdepth2-6.0-item-kaenic-rookern-effect-rule-20261209"
+      },
+      {
+        "id": "item:kaenic-rookern|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "No magic damage for twelve seconds Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itemdepth2-6.0-item-kaenic-rookern-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itemdepth2-6.0-item-kaenic-rookern-effect-rule-20261209"
+      },
+      {
+        "id": "item:kaenic-rookern|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "12s recharge condition Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itemdepth2-6.0-item-kaenic-rookern-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itemdepth2-6.0-item-kaenic-rookern-effect-rule-20261209"
+      },
+      {
+        "id": "item:kaenic-rookern|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Magic-only shield Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itemdepth2-6.0-item-kaenic-rookern-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itemdepth2-6.0-item-kaenic-rookern-effect-rule-20261209"
+      },
+      {
+        "id": "item:lord-dominik-s-regard|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Damage amp dependent on target bonus health Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itemdepth2-7.1-item-lord-dominik-s-regard-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itemdepth2-7.1-item-lord-dominik-s-regard-effect-rule-20261209"
+      },
+      {
+        "id": "item:lord-dominik-s-regard|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Damage enemy champion Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itemdepth2-7.1-item-lord-dominik-s-regard-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itemdepth2-7.1-item-lord-dominik-s-regard-effect-rule-20261209"
+      },
+      {
+        "id": "item:lord-dominik-s-regard|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Maximum at 1500 target bonus HP Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itemdepth2-7.1-item-lord-dominik-s-regard-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itemdepth2-7.1-item-lord-dominik-s-regard-effect-rule-20261209"
+      },
+      {
+        "id": "item:lord-dominik-s-regard|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Bonus-health basis; no interpolation Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "itemdepth2-7.1-item-lord-dominik-s-regard-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "itemdepth2-7.1-item-lord-dominik-s-regard-effect-rule-20261209"
+      },
+      {
+        "id": "item:malignance|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Ultimate haste plus ground damage and MR reduction Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-6.1-item-malignance-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-6.1-item-malignance-effect-rule-20261209"
+      },
+      {
+        "id": "item:malignance|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Ultimate damages enemy champion Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-6.1-item-malignance-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-6.1-item-malignance-effect-rule-20261209"
+      },
+      {
+        "id": "item:malignance|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s ground effect; per-second damage Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-6.1-item-malignance-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-6.1-item-malignance-effect-rule-20261209"
+      },
+      {
+        "id": "item:malignance|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Radius scales with damage up to stated cap Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-6.1-item-malignance-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-6.1-item-malignance-effect-rule-20261209"
+      },
+      {
+        "id": "item:maw-of-malmortius|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "75s Lifeline cooldown; threshold not restated Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "family-7.2-item-maw-of-malmortius-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "family-7.2-item-maw-of-malmortius-effect-rule-20261209"
+      },
+      {
+        "id": "item:morellonomicon|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Healing reduction Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-4.4-item-morellonomicon-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-4.4-item-morellonomicon-effect-rule-20261209"
+      },
+      {
+        "id": "item:morellonomicon|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Magic damage to enemy champion Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-4.4-item-morellonomicon-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-4.4-item-morellonomicon-effect-rule-20261209"
+      },
+      {
+        "id": "item:morellonomicon|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s debuff Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-4.4-item-morellonomicon-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-4.4-item-morellonomicon-effect-rule-20261209"
+      },
+      {
+        "id": "item:morellonomicon|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Champion magic-damage gate Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-4.4-item-morellonomicon-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-4.4-item-morellonomicon-effect-rule-20261209"
+      },
+      {
+        "id": "item:navori-quickblades|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Remaining basic-ability cooldown reduction Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209"
+      },
+      {
+        "id": "item:navori-quickblades|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Basic attack Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209"
+      },
+      {
+        "id": "item:navori-quickblades|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "15% remaining cooldown per eligible attack Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209"
+      },
+      {
+        "id": "item:navori-quickblades|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Basic ability scope; former Impermanence removed Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209"
+      },
+      {
+        "id": "item:oceanid-s-trident|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Shield debuff and first-application existing-shield reduction Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-4.4-item-oceanid-s-trident-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-4.4-item-oceanid-s-trident-effect-rule-20261209"
+      },
+      {
+        "id": "item:oceanid-s-trident|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Ability damage to champion Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-4.4-item-oceanid-s-trident-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-4.4-item-oceanid-s-trident-effect-rule-20261209"
+      },
+      {
+        "id": "item:oceanid-s-trident|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s debuff; distinct area/single-target caps Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-4.4-item-oceanid-s-trident-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-4.4-item-oceanid-s-trident-effect-rule-20261209"
+      },
+      {
+        "id": "item:oceanid-s-trident|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Area and single-target scaling differ; first application reduces existing shields Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-4.4-item-oceanid-s-trident-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-4.4-item-oceanid-s-trident-effect-rule-20261209"
+      },
+      {
+        "id": "item:overlord-s-bloodmail|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "AD from bonus HP and missing-health amp Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-7.0d-item-overlord-s-bloodmail-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-7.0d-item-overlord-s-bloodmail-effect-rule-20261209"
+      },
+      {
+        "id": "item:overlord-s-bloodmail|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Bonus and missing health scaling Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-7.0d-item-overlord-s-bloodmail-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-7.0d-item-overlord-s-bloodmail-effect-rule-20261209"
+      },
+      {
+        "id": "item:overlord-s-bloodmail|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Amplification capped below 30% health Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-7.0d-item-overlord-s-bloodmail-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-7.0d-item-overlord-s-bloodmail-effect-rule-20261209"
+      },
+      {
+        "id": "item:overlord-s-bloodmail|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Separate bonus and missing HP terms Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-7.0d-item-overlord-s-bloodmail-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-7.0d-item-overlord-s-bloodmail-effect-rule-20261209"
+      },
+      {
+        "id": "item:rabadon-s-deathcap|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Fixed AP amplification Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "family-7.2-item-rabadon-s-deathcap-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "family-7.2-item-rabadon-s-deathcap-effect-rule-20261209"
+      },
+      {
+        "id": "item:rabadon-s-deathcap|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Fixed modifier replaces historical level scaling Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "family-7.2-item-rabadon-s-deathcap-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "family-7.2-item-rabadon-s-deathcap-effect-rule-20261209"
+      },
+      {
+        "id": "item:randuin-s-omen|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Determination charge fraction Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "wide5-4.4b-item-randuin-s-omen-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "wide5-4.4b-item-randuin-s-omen-effect-rule-20261209"
+      },
+      {
+        "id": "item:randuin-s-omen|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Pre-mitigation basis and class-specific ratios Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "wide5-4.4b-item-randuin-s-omen-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "wide5-4.4b-item-randuin-s-omen-effect-rule-20261209"
+      },
+      {
+        "id": "item:serpent-s-fang|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Shield reduction with bonus AD scaling Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-4.4-item-serpent-s-fang-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-4.4-item-serpent-s-fang-effect-rule-20261209"
+      },
+      {
+        "id": "item:serpent-s-fang|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Damage enemy champion Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-4.4-item-serpent-s-fang-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-4.4-item-serpent-s-fang-effect-rule-20261209"
+      },
+      {
+        "id": "item:serpent-s-fang|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s; melee/ranged caps differ Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-4.4-item-serpent-s-fang-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-4.4-item-serpent-s-fang-effect-rule-20261209"
+      },
+      {
+        "id": "item:serpent-s-fang|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "First application reduces existing shields; class-specific bases/caps Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-4.4-item-serpent-s-fang-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-4.4-item-serpent-s-fang-effect-rule-20261209"
+      },
+      {
+        "id": "item:titanic-hydra|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Historical primary/cone damage; Colossus separately removed in 7.0d Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-5.0-item-titanic-hydra-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-5.0-item-titanic-hydra-effect-rule-20261209"
+      },
+      {
+        "id": "item:titanic-hydra|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Next attack with Cleave ready Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-5.0-item-titanic-hydra-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-5.0-item-titanic-hydra-effect-rule-20261209"
+      },
+      {
+        "id": "item:titanic-hydra|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "1.75s interval Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-5.0-item-titanic-hydra-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-5.0-item-titanic-hydra-effect-rule-20261209"
+      },
+      {
+        "id": "item:titanic-hydra|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Ranged factor and primary hit includes structures Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth-5.0-item-titanic-hydra-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth-5.0-item-titanic-hydra-effect-rule-20261209"
+      },
+      {
+        "id": "item:unending-despair|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Area max-HP damage and heal from damage dealt Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-7.0d-item-unending-despair-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-7.0d-item-unending-despair-effect-rule-20261209"
+      },
+      {
+        "id": "item:unending-despair|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Enemy champion combat Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-7.0d-item-unending-despair-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-7.0d-item-unending-despair-effect-rule-20261209"
+      },
+      {
+        "id": "item:unending-despair|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Every 4s; item haste does not affect period Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-7.0d-item-unending-despair-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-7.0d-item-unending-despair-effect-rule-20261209"
+      },
+      {
+        "id": "item:unending-despair|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Nearby enemy champions; item haste excluded Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-7.0d-item-unending-despair-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-7.0d-item-unending-despair-effect-rule-20261209"
+      },
+      {
+        "id": "item:winter-s-approach|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Mana charge, max-mana health and mana refund Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-7.3-item-winter-s-approach-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-7.3-item-winter-s-approach-effect-rule-20261209"
+      },
+      {
+        "id": "item:winter-s-approach|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Eligible mana charge action Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-7.3-item-winter-s-approach-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-7.3-item-winter-s-approach-effect-rule-20261209"
+      },
+      {
+        "id": "item:winter-s-approach|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Three charges per 10s, 700 cap Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-7.3-item-winter-s-approach-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-7.3-item-winter-s-approach-effect-rule-20261209"
+      },
+      {
+        "id": "item:winter-s-approach|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Separate mana refund and max-mana health scaling Scoped documentary reference; unshown details and exact-current continuity not inferred.",
+        "evidence": [
+          "breadth2-7.3-item-winter-s-approach-effect-rule-20261209"
+        ],
+        "reviewed_at": "2026-12-10",
+        "reviewed_rule_claim": "breadth2-7.3-item-winter-s-approach-effect-rule-20261209"
       }
     ],
     "issue_decisions": [

@@ -257,6 +257,41 @@ def single_item_gap_counter(projection, closure, intake):
             "source_patch": matches[0]["source_patch"],
             "source_locator": matches[0]["source_locator"],
             "current_admission": False}
+    # Explicitly reviewed scoped ledger rules and item cards. No automatic
+    # dimension disposition from a source's mere presence.
+    for d in policy["dimension_decisions"]:
+        if "reviewed_rule_claim" not in d and "community_fields" not in d:
+            continue
+        key = d["id"]
+        if (key not in cells or cells[key]["dimension"] not in DIMENSIONS[4:8]
+                or d["status"] != ADDRESSED
+                or sum(k in d for k in ("reviewed_rule_claim", "community_fields",
+                                         "publisher_patch")) != 1):
+            raise ValueError("invalid explicit effect review")
+        row = row_index[cells[key]["entity_id"]]
+        if "reviewed_rule_claim" in d:
+            cid = d["reviewed_rule_claim"]
+            if (d["evidence"] != [cid]
+                    or cid not in row["integrated_field_review"]["claim_ids"]
+                    or {"claim_id": cid, "field": "effect.rule"} not in
+                       row["source_field_evidence"]["all_effect_components"]["references"]):
+                raise ValueError("invalid scoped effect rule review")
+            cell_evidence[key].add(cid)
+            cells[key]["reviewed_effect_reference"] = {"claim_id": cid,
+                                                        "current_admission": False}
+        else:
+            ref = row.get("final_community_reference") or {}
+            fields = d["community_fields"]
+            if (not fields or len(fields) != len(set(fields))
+                    or not set(fields) <= set(ref.get("effect", {}))
+                    or d["evidence"] != [ref.get("source_locator")]
+                    or ref.get("current_admission") is not False):
+                raise ValueError("invalid scoped card effect review")
+            cell_evidence[key].add(ref["source_locator"])
+            cells[key]["reviewed_effect_reference"] = {
+                "source_locator": ref["source_locator"],
+                "source_patch": ref["source_patch"], "fields": fields,
+                "current_admission": False}
     _decisions(policy["dimension_decisions"], cells, cell_evidence)
     counts = Counter(c["status"] for c in cells.values())
     ic = Counter(i["status"] for i in issues.values())

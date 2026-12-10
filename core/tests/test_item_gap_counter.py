@@ -45,14 +45,16 @@ class ItemGapCounter(unittest.TestCase):
 
     def test_disposition_requires_evidence(self):
         cl = deepcopy(self.closure)
-        d = {"id": "item:warmog-s-armor|all_effect_components", "status": "source_limited",
-             "reason": "Synthetic source-boundary test", "reviewed_at": "2026-12-10", "evidence": ["invalid"]}
-        cl["gap_counter_policy"]["dimension_decisions"].append(d)
+        d = next(x for x in cl["gap_counter_policy"]["dimension_decisions"]
+                 if x["id"] == "item:warmog-s-armor|all_effect_components")
+        d["evidence"] = ["invalid"]
         with self.assertRaises(ValueError):
             single_item_gap_counter(self.projection, cl, self.intake)
         d["evidence"] = ["https://wrstats.app/en/items/warmogs-armor"]
+        d.pop("community_fields")
+        d["status"] = "document_review_required"
         r = single_item_gap_counter(self.projection, cl, self.intake)
-        self.assertEqual(r["summary"]["active_document_cells"], self.result["summary"]["active_document_cells"] - 1)
+        self.assertEqual(r["summary"]["active_document_cells"], self.result["summary"]["active_document_cells"] + 1)
         self.assertFalse(r["summary"]["documentary_queue_closed"])
 
     def test_no_implicit_passive_absence(self):
@@ -127,3 +129,15 @@ class ItemGapCounter(unittest.TestCase):
         d["evidence"] = ["https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"]
         with self.assertRaises(ValueError):
             single_item_gap_counter(self.projection, bad, self.intake)
+
+    def test_explicit_rule_and_card_dimension_review_scope(self):
+        cells = {c["id"]: c for c in self.result["cells"]}
+        self.assertEqual(cells["item:echoes-of-helia|exceptions_and_variants"]["status"], "reference_addressed")
+        self.assertFalse(cells["item:warmog-s-armor|timing_and_limits"]["reviewed_effect_reference"]["current_admission"])
+        for key, field, bad_value in [("item:echoes-of-helia|exceptions_and_variants", "reviewed_rule_claim", "invalid"),
+                                      ("item:warmog-s-armor|timing_and_limits", "community_fields", ["not_a_field"])]:
+            cl = deepcopy(self.closure)
+            d = next(x for x in cl["gap_counter_policy"]["dimension_decisions"] if x["id"] == key)
+            d[field] = bad_value
+            with self.assertRaises(ValueError):
+                single_item_gap_counter(self.projection, cl, self.intake)
