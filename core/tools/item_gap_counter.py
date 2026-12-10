@@ -197,6 +197,33 @@ def single_item_gap_counter(projection, closure, intake):
         explicit_questions += 1
     if used_aliases != set(aliases):
         raise ValueError("stale question conflict alias")
+    # A scoped follow-up must identify the original named publisher question and
+    # an exact same-item reference. Partial answers retain the source limitation.
+    for d in policy["issue_decisions"]:
+        if "named_card_review" not in d:
+            continue
+        review = d["named_card_review"]
+        key = d["id"]
+        entry = issues.get(key)
+        e = (entry or {}).get("entity_id", "")
+        locator = "https://wrstats.app/en/items/" + e.removeprefix("item:").replace("-s-", "s-")
+        if (not entry or entry["kind"] != "question"
+                or not entry["field"].startswith("publisher_detail_")
+                or entry["status"] != ACTIVE
+                or review["source_id"] != "wrstats"
+                or review["source_locator"] != locator
+                or review["source_patch"] not in {"7.3g", "7.3h", "unknown"}
+                or not review["patch_basis"].strip()
+                or (review["map"], review["mode"]) != ("summoners_rift", "standard_balance")
+                or review["current_admission"] is not False
+                or review["gameplay_verified"] is not False
+                or not review["facts"].strip()
+                or d["evidence"] != [entry["source_locator"], locator]
+                or d["status"] not in {ADDRESSED, "source_limited"}
+                or (d["status"] == "source_limited") != bool(review["remaining"].strip())):
+            raise ValueError("invalid named card review")
+        issue_evidence[key].update(d["evidence"])
+        entry["reviewed_named_card"] = review
     _decisions(policy["issue_decisions"], issues, issue_evidence)
     by_issue = defaultdict(list)
     for i in issues.values():
