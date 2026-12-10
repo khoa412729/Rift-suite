@@ -1764,7 +1764,16 @@
         "all_source_fields_closed": false,
         "current_admission": false,
         "empirical_deferred": true,
-        "ci": "pending"
+        "ci": "pending",
+        "qa_repair": {
+          "failed_commit": "fd5a9925d5692c5aa4967846c860303bfed22c7f",
+          "failed_core_run": 48564197421,
+          "failed_job": 149214361717,
+          "tests": 268,
+          "failures": 2,
+          "reason": "Two existing assertions swapped six conflict crosschecks and nine final community references. Restore six and update closure count to nine; no guard or workflow removed.",
+          "ci": "pending"
+        }
       }
     }
   }

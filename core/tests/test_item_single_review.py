@@ -371,7 +371,7 @@ class SingleItemReview(unittest.TestCase):
         by = {r["entity_id"]: r for r in self.result["rows"]}
         refs = [(r, c["community_crosscheck"]) for r in by.values()
                 for c in r["depth_conflicts"] if c.get("community_crosscheck")]
-        self.assertEqual(len(refs), 9)
+        self.assertEqual(len(refs), 6)
         for row, ref in refs:
             self.assertFalse(ref["current_admission"])
             self.assertTrue(any(x["source_locator"] == ref["source_locator"]
@@ -400,7 +400,7 @@ class SingleItemReview(unittest.TestCase):
         self.assertEqual(sum(len(r["static_conflict_dispositions"]) for r in result["rows"]), 14)
         self.assertTrue(all(r["current_complete_formula"] is None and r["current_shop_legal"] is None for r in result["rows"]))
         refs = {r["entity_id"]:r["final_community_reference"] for r in result["rows"] if r["final_community_reference"]}
-        self.assertEqual(len(refs), 6)
+        self.assertEqual(len(refs), 9)
         self.assertEqual(refs["item:edge-of-night"]["effect"]["cooldown_seconds"], 35)
         self.assertEqual(refs["item:serrated-dirk"]["stats"]["flat_armor_penetration"], 8)
         self.assertEqual(refs["item:oblivion-orb"]["stats"]["health"], 125)
