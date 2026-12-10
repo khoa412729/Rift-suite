@@ -56,3 +56,60 @@ class RunePairResolutionTests(unittest.TestCase):
         self.assertEqual(s["mechanism_or_reference_candidates"], sum(bool(p["mechanism_ids"] or p["reference_ids"]) for p in self.r["pairs"]))
         self.assertEqual(s["exact_current_admitted"], 0)
         self.assertEqual((self.r["game"], self.r["map"], self.r["region"], self.r["mode"]), ("wild_rift","summoners_rift","global","standard_balance"))
+
+    def test_directional_disposition_complete(self):
+        r = self.r
+        refs = {x["id"]: x for x in load("knowledge/research.json")["records"]}
+        index = r["component_reference_index"]
+        rules = {x["id"]: x for x in r["mechanisms"]}
+        self.assertEqual(set(index), set(r["catalog"]))
+        count = 0
+        evidence = {"both_components_referenced": 0, "one_component_referenced": 0, "no_matching_publisher_component": 0}
+        for p in r["pairs"]:
+            self.assertEqual(p["empirical_state"], "deferred_RC-018")
+            self.assertEqual(set(p["mechanism_ids"]), {q["mechanism"] for q in p["directional_dispositions"]})
+            for q in p["directional_dispositions"]:
+                count += 1
+                m = rules[q["mechanism"]]
+                self.assertEqual(set((q["from"], q["to"])), set(p["entities"]))
+                self.assertIn(m["from"], r["components"][q["from"]])
+                self.assertIn(m["to"], r["components"][q["to"]])
+                self.assertTrue(q["contexts"])
+                if not p["same_owner_declared_possible"]:
+                    self.assertNotIn("same_owner", q["contexts"])
+                self.assertIsNone(q["current_result"])
+                a = index[q["from"]]["reference_groups"][m["id"]+":from"]
+                b = index[q["to"]]["reference_groups"][m["id"]+":to"]
+                expected = "both_components_referenced" if a and b else "one_component_referenced" if a or b else "no_matching_publisher_component"
+                self.assertEqual(q["evidence"], expected)
+                evidence[expected] += 1
+                for id_, claim_ids in ((q["from"], a), (q["to"], b)):
+                    for k in claim_ids:
+                        self.assertEqual(refs[k]["entity_id"], id_)
+                        self.assertEqual(refs[k]["source_id"], "riot_global")
+                        self.assertEqual(refs[k]["mode"], "standard_balance")
+        self.assertEqual(count, r["stats"]["directional_questions"])
+        self.assertEqual(r["static_review"]["initial_candidates_dispositioned"], 649)
+        self.assertEqual(r["static_review"]["component_reference_coverage"], {"both": evidence["both_components_referenced"], "one": evidence["one_component_referenced"], "none": evidence["no_matching_publisher_component"]})
+        self.assertEqual(r["stats"]["static_pair_dispositions"], 1378)
+
+    def test_conditional_formula_provenance(self):
+        refs = {x["id"]: x for x in load("knowledge/research.json")["records"]}
+        formulas = {x["id"]: x for x in self.r["conditional_formulas"]}
+        self.assertEqual(len(formulas), self.r["stats"]["conditional_formulas"])
+        for p in self.r["pairs"]:
+            for id_ in p.get("conditional_formula_ids", []):
+                f = formulas[id_]
+                self.assertEqual(f["entities"], p["entities"])
+                self.assertFalse(f["current_admission"])
+                for x in f["parameters"]:
+                    record = refs[x["claim_id"]]
+                    self.assertEqual(record["value"], x["value"])
+                    self.assertEqual(record["patch"], x["patch"])
+                    self.assertEqual(record["field"], x["field"])
+        g = formulas["grasp_demolish_delta"]["parameters"]
+        self.assertAlmostEqual(g[0]["value"] * g[1]["value"], 2.24)
+        self.assertAlmostEqual(g[0]["value"] * g[2]["value"], 1.6)
+        a,b = [x["value"] for x in formulas["empowerment_cut_down"]["parameters"]]
+        self.assertAlmostEqual(1+a+b, 1.1457)
+        self.assertAlmostEqual((1+a)*(1+b), 1.150956)
