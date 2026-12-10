@@ -1270,20 +1270,107 @@ def combat_resolution_scenario(key, **inputs):
 
 
 
+
+def single_item_profiles(records, demand, review):
+    """Join existing evidence pointers for each single-item candidate, without admission."""
+    if (review["target_patch"], review["map"], review["mode"], review["region"]) != (
+            "7.3h", "summoners_rift", "standard_balance", "global"):
+        raise ValueError("single item review is scoped to standard 7.3h research")
+    receipt = current_receipt(demand)
+    follow = demand["item_rift_scope_followup"]
+    candidates = {r["entity_id"]: r for r in follow["catalog_candidates"]}
+    strict = set(receipt["catalog_ids"])
+    catalog = rule_quantitative_catalog(records, demand)
+    triage = {r["entity_id"]: r for r in follow["quantitative_rule_expansion"]["remaining_candidate_triage"]}
+    latest = {}
+    for row in latest_field_candidates(records, receipt, "7.3h"):
+        latest.setdefault(row["entity_id"], []).append(row)
+    rules = {}
+    for cid, row in catalog["rules"].items():
+        if patch_order(row["record"]["patch"]) <= patch_order("7.3h"):
+            rules.setdefault(row["entity_id"], []).append(cid)
+    deltas = {}
+    for row in patch_delta_candidates(records, demand)["rows"]:
+        deltas.setdefault(row["entity_id"], []).append(row)
+    recipes = {}
+    for row in review["recipes"]:
+        entity = row["entity_id"]
+        if (entity not in strict or entity in recipes or row["source_patch"] != "7.3"
+            or row["current_admission"] is not False
+            or row["source_locator"] != "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+            or not row["components"]
+            or any(c["entity_id"] not in strict or type(c["gold"]) is not int or c["gold"] <= 0 for c in row["components"])
+            or type(row["combine_gold"]) is not int or row["combine_gold"] < 0
+            or sum(c["gold"] for c in row["components"]) + row["combine_gold"] != row["total_gold"]):
+            raise ValueError("invalid historical recipe")
+        recipes[entity] = row
+    modifiers = {}
+    for row in review["static_modifiers"]:
+        if (row["entity_id"] not in strict or row["source_patch"] != "7.3"
+                or row["current_admission"] is not False or row["unit"] != "ratio"
+                or row["source_locator"] != "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+                or not row["field"].startswith("stats.")):
+            raise ValueError("invalid historical stat modifier")
+        bounded(row["value"], [0, 1])
+        modifiers.setdefault(row["entity_id"], []).append(row)
+    residual = {r["entity_id"]: r for r in review["residual_effects"]}
+    expected_residual = {e for e, r in triage.items() if r["disposition"] == "unresolved_effect_source"}
+    if set(residual) != expected_residual or any(
+            r["coefficient_admitted"] is not False or r["current_admission"] is not False
+            for r in residual.values()):
+        raise ValueError("residual effect scope mismatch")
+    rows = []
+    for item in catalog["items"]:
+        entity = item["entity_id"]
+        fields = latest.get(entity, [])
+        row = {
+            "entity_id": entity,
+            "strict_identity": entity in strict,
+            "catalog_disposition": candidates[entity]["status"],
+            "effect_disposition": ("quantitative_reference" if item["has_quantitative_reference"]
+                                   else triage[entity]["disposition"]),
+            "price_claims": [x for x in fields if x["field"] == "price"],
+            "stat_claims": [x for x in fields if x["field"].startswith("stats.")],
+            "effect_claims": [x for x in fields if x["field"].startswith("effect.")],
+            "rule_claim_ids": sorted(rules.get(entity, [])),
+            "arithmetic_keys": sorted(set(item["legacy_keys"] + item["composite_keys"]
+                                         + item["rule_composite_keys"] + item["staged_composite_keys"])),
+            "staged_reference_locators": sorted({r["source_locator"] for r in item["staged_references"]}),
+            "delta_references": deltas.get(entity, []),
+            "historical_recipe": recipes.get(entity),
+            "historical_static_modifiers": modifiers.get(entity, []),
+            "unresolved_effect": residual.get(entity),
+            "current_shop_legal": None,
+            "current_complete_formula": None,
+            "current_passive_absent_confirmed": False,
+        }
+        rows.append(row)
+    if len(rows) != len(candidates) or {r["entity_id"] for r in rows} != set(candidates):
+        raise ValueError("catalog coverage mismatch")
+    return {"target_patch":"7.3h", "map":"summoners_rift", "mode":"standard_balance",
+            "rows":rows, "runtime_activation_allowed":False}
+
+
 def main():
     parser = argparse.ArgumentParser()
     choice = parser.add_mutually_exclusive_group(required=True)
     choice.add_argument("--entity")
     choice.add_argument("--all-catalog", action="store_true",
                         help="Batch exact-scope reference pointers for the receipt catalog")
+    choice.add_argument("--single-item-profiles", action="store_true", help="Single-item evidence and remaining-gap projection")
     parser.add_argument("--patch", required=True)
     parser.add_argument("--field")
     parser.add_argument("--map", default="summoners_rift")
     parser.add_argument("--mode", default="standard_balance")
     a = parser.parse_args()
     records = load("knowledge/research.json")["records"]
-    receipt = current_receipt(load("knowledge/consumer_demand.json"))
-    if a.all_catalog:
+    demand = load("knowledge/consumer_demand.json")
+    receipt = current_receipt(demand)
+    if a.single_item_profiles:
+        if a.patch != "7.3h" or a.map != "summoners_rift" or a.mode != "standard_balance" or a.field:
+            parser.error("single-item profiles require standard Summoner's Rift 7.3h and no field filter")
+        result = single_item_profiles(records, demand, load("knowledge/item_single_review.json"))
+    elif a.all_catalog:
         if a.map != "summoners_rift" or a.mode != "standard_balance":
             parser.error("standard Summoner's Rift only")
         result = catalog_batch(records, receipt, a.patch, a.field)

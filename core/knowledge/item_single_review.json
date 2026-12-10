@@ -1,0 +1,550 @@
+{
+  "schema": 1,
+  "baseline": "85a4c6065c4bc3bae2708a345ed6e1538d828cd7",
+  "target_patch": "7.3h",
+  "map": "summoners_rift",
+  "mode": "standard_balance",
+  "region": "global",
+  "reviewed_at": "2026-12-10",
+  "scope": "Single item only; companion to existing strict item receipt, not a second authoritative catalog.",
+  "recipes": [
+    {
+      "entity_id": "item:trinity-force",
+      "components": [
+        {
+          "entity_id": "item:sheen",
+          "gold": 800
+        },
+        {
+          "entity_id": "item:phage",
+          "gold": 1000
+        },
+        {
+          "entity_id": "item:hearthbound-axe",
+          "gold": 1200
+        }
+      ],
+      "combine_gold": 333,
+      "total_gold": 3333,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:last-whisper",
+      "components": [
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 700,
+      "total_gold": 1200,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:recurve-bow",
+      "components": [
+        {
+          "entity_id": "item:dagger",
+          "gold": 400
+        }
+      ],
+      "combine_gold": 500,
+      "total_gold": 900,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:noonquiver",
+      "components": [
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:brawler-s-gloves",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 300,
+      "total_gold": 1300,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:pickaxe",
+      "components": [
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 300,
+      "total_gold": 800,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:hearthbound-axe",
+      "components": [
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:dagger",
+          "gold": 400
+        }
+      ],
+      "combine_gold": 300,
+      "total_gold": 1200,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:bandleglass-mirror",
+      "components": [
+        {
+          "entity_id": "item:amplifying-tome",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:ring-of-revelation",
+          "gold": 300
+        }
+      ],
+      "combine_gold": 100,
+      "total_gold": 900,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:whispering-circlet",
+      "components": [
+        {
+          "entity_id": "item:forbidden-idol",
+          "gold": 700
+        },
+        {
+          "entity_id": "item:tear-of-the-goddess",
+          "gold": 400
+        },
+        {
+          "entity_id": "item:ruby-crystal",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 800,
+      "total_gold": 2400,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:echoes-of-helia",
+      "components": [
+        {
+          "entity_id": "item:bandleglass-mirror",
+          "gold": 900
+        },
+        {
+          "entity_id": "item:kindlegem",
+          "gold": 1000
+        }
+      ],
+      "combine_gold": 500,
+      "total_gold": 2400,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:ardent-censer",
+      "components": [
+        {
+          "entity_id": "item:forbidden-idol",
+          "gold": 700
+        },
+        {
+          "entity_id": "item:aether-wisp",
+          "gold": 950
+        }
+      ],
+      "combine_gold": 750,
+      "total_gold": 2400,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:imperial-mandate",
+      "components": [
+        {
+          "entity_id": "item:bandleglass-mirror",
+          "gold": 900
+        },
+        {
+          "entity_id": "item:blasting-wand",
+          "gold": 800
+        }
+      ],
+      "combine_gold": 900,
+      "total_gold": 2600,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:harmonic-echo",
+      "components": [
+        {
+          "entity_id": "item:bandleglass-mirror",
+          "gold": 900
+        },
+        {
+          "entity_id": "item:kindlegem",
+          "gold": 1000
+        }
+      ],
+      "combine_gold": 600,
+      "total_gold": 2500,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:blade-of-the-ruined-king",
+      "components": [
+        {
+          "entity_id": "item:vampiric-scepter",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:pickaxe",
+          "gold": 800
+        },
+        {
+          "entity_id": "item:recurve-bow",
+          "gold": 900
+        }
+      ],
+      "combine_gold": 200,
+      "total_gold": 3100,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:kraken-slayer",
+      "components": [
+        {
+          "entity_id": "item:recurve-bow",
+          "gold": 900
+        },
+        {
+          "entity_id": "item:hearthbound-axe",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 300,
+      "total_gold": 2900,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:bloodthirster",
+      "components": [
+        {
+          "entity_id": "item:vampiric-scepter",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:b-f-sword",
+          "gold": 1500
+        }
+      ],
+      "combine_gold": 500,
+      "total_gold": 3200,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:mortal-reminder",
+      "components": [
+        {
+          "entity_id": "item:last-whisper",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:executioner-s-calling",
+          "gold": 800
+        },
+        {
+          "entity_id": "item:brawler-s-gloves",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 500,
+      "total_gold": 3000,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:force-of-nature",
+      "components": [
+        {
+          "entity_id": "item:winged-moonplate",
+          "gold": 900
+        },
+        {
+          "entity_id": "item:negatron-cloak",
+          "gold": 900
+        },
+        {
+          "entity_id": "item:ruby-crystal",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 500,
+      "total_gold": 2800,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:phantom-dancer",
+      "components": [
+        {
+          "entity_id": "item:zeal",
+          "gold": 1400
+        },
+        {
+          "entity_id": "item:dagger",
+          "gold": 400
+        },
+        {
+          "entity_id": "item:dagger",
+          "gold": 400
+        }
+      ],
+      "combine_gold": 450,
+      "total_gold": 2650,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:terminus",
+      "components": [
+        {
+          "entity_id": "item:recurve-bow",
+          "gold": 900
+        },
+        {
+          "entity_id": "item:hearthbound-axe",
+          "gold": 1200
+        }
+      ],
+      "combine_gold": 900,
+      "total_gold": 3000,
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Build Path",
+      "current_admission": false
+    }
+  ],
+  "static_modifiers": [
+    {
+      "entity_id": "item:forbidden-idol",
+      "field": "stats.heal_shield_power",
+      "value": 0.06,
+      "unit": "ratio",
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Base Stats",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:last-whisper",
+      "field": "stats.armor_penetration",
+      "value": 0.15,
+      "unit": "ratio",
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Base Stats",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:vampiric-scepter",
+      "field": "stats.lifesteal",
+      "value": 0.08,
+      "unit": "ratio",
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Base Stats",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:winged-moonplate",
+      "field": "stats.movement_speed_bonus",
+      "value": 0.04,
+      "unit": "ratio",
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Base Stats",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:zeal",
+      "field": "stats.movement_speed_bonus",
+      "value": 0.04,
+      "unit": "ratio",
+      "source_patch": "7.3",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "section": "Main gameplay item adjustments / individual item / Base Stats",
+      "current_admission": false
+    }
+  ],
+  "residual_effects": [
+    {
+      "entity_id": "item:catalyst-of-aeons",
+      "disposition": "source_limited_static_review_finished",
+      "source_locators": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "https://wrpocket.app/en/items/catalyst-of-aeons"
+      ],
+      "note": "Eternity family at 7.0; damage-to-mana and cast-to-heal source lead.",
+      "current_shop_legal": null,
+      "current_passive_absent_confirmed": false,
+      "current_admission": false,
+      "discovery_locator": "https://wiki.leagueoflegends.com/en-us/WR%3ACatalyst_of_Aeons",
+      "question": "Eternity; champion-damage mana return and mana-spend healing; per-cast/toggle caps require scoped source.",
+      "coefficient_admitted": false
+    },
+    {
+      "entity_id": "item:sheen",
+      "disposition": "source_limited_static_review_finished",
+      "source_locators": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "https://wrpocket.app/en/items/sheen",
+        "https://wiki.leagueoflegends.com/en-us/WR%3ASheen"
+      ],
+      "note": "Historical Spellblade family; community scaling, window and cooldown lead.",
+      "current_shop_legal": null,
+      "current_passive_absent_confirmed": false,
+      "current_admission": false,
+      "discovery_locator": "https://wiki.leagueoflegends.com/en-us/WR%3ASheen",
+      "question": "Spellblade; ability then empowered basic attack; base AD, expiry, cooldown and structure modifier remain source-limited.",
+      "coefficient_admitted": false
+    },
+    {
+      "entity_id": "item:spectre-s-cowl",
+      "disposition": "source_limited_static_review_finished",
+      "source_locators": [
+        "https://wrpocket.app/en/items/spectres-cowl"
+      ],
+      "note": "Spectral Visit regeneration after champion damage.",
+      "current_shop_legal": null,
+      "current_passive_absent_confirmed": false,
+      "current_admission": false,
+      "discovery_locator": "https://wrpocket.app/en/items/spectres-cowl",
+      "question": "Champion-damage regeneration lead; 7.3 Force of Nature recipe removes this component, not proof of item removal.",
+      "coefficient_admitted": false
+    },
+    {
+      "entity_id": "item:trinity-force",
+      "disposition": "source_limited_static_review_finished",
+      "source_locators": [
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "https://wrstats.app/en/items/trinity-force"
+      ],
+      "note": "Publisher family and stats; inherited and community scaling lead.",
+      "current_shop_legal": null,
+      "current_passive_absent_confirmed": false,
+      "current_admission": false,
+      "discovery_locator": "https://wiki.leagueoflegends.com/en-us/WR%3ATrinity_Force",
+      "question": "Spellblade and attack-triggered movement; distinguish removed kill-triggered Valor from remaining effect. Recipe and stat changes are documented, not proof of passive coefficients.",
+      "coefficient_admitted": false
+    },
+    {
+      "entity_id": "item:warden-s-mail",
+      "disposition": "source_limited_static_review_finished",
+      "source_locators": [
+        "https://wrpocket.app/en/items/wardens-mail"
+      ],
+      "note": "Cold Steel attack speed debuff; stacking with Frozen Heart unresolved.",
+      "current_shop_legal": null,
+      "current_passive_absent_confirmed": false,
+      "current_admission": false,
+      "discovery_locator": "https://wrpocket.app/en/items/wardens-mail",
+      "question": "Attack-speed debuff lead; duration, affected attacker and coefficient not admitted.",
+      "coefficient_admitted": false
+    }
+  ],
+  "target_patch_fields": [
+    {
+      "entity_id": "item:blade-of-the-ruined-king",
+      "field": "effect.target_current_health_ratio_melee",
+      "value": 0.09,
+      "source_patch": "7.3h",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:fated-ashes",
+      "field": "price",
+      "value": 800,
+      "source_patch": "7.3h",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:fated-ashes",
+      "field": "stats.ability_power",
+      "value": 30,
+      "source_patch": "7.3h",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "current_admission": false
+    }
+  ],
+  "limitations": [
+    "Community locators only; do not ingest numerical coefficients or copy descriptions.",
+    "No live purchase legality, passive absence, current complete formula or current patch carry-forward asserted.",
+    "Historical recipe prices are not live prices; no cross-item combat interaction, runtime or scoring changes.",
+    "Two broader catalog candidates outside strict receipt must not enter strict selection."
+  ]
+}
