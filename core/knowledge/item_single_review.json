@@ -5605,6 +5605,184 @@
         },
         "limitation": "Publisher bug fix for delayed bleed absorption by AD/AP shields; not proof of all shield interactions or current behavior.",
         "current_admission": false
+      },
+      {
+        "entity_id": "item:iceborn-gauntlet",
+        "source_patch": "7.2b",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2b/",
+        "section": "Standard item section / iceborn-gauntlet",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3000,
+          "health": 300
+        },
+        "limitation": "Official price and health delta.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:chempunk-chainsword",
+        "source_patch": "4.4b",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4b/",
+        "section": "Standard item section / chempunk-chainsword",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "ability_haste": 15
+        },
+        "limitation": "Additional haste delta; existing ledger retains AD and health.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:hexdrinker",
+        "source_patch": "4.4",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+        "section": "Standard item section / hexdrinker",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "lifeline_removed": true
+        },
+        "limitation": "Explicit historical removal.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:winter-s-approach",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / winter-s-approach",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "max_mana_health_ratio": 0.15,
+          "mana_cap": 700,
+          "window_seconds": 10,
+          "window_max_triggers": 3,
+          "attack_trigger": true,
+          "mana_spend_trigger": true,
+          "champion_damage_received_trigger": true,
+          "structure_damage_received_trigger": true,
+          "epic_monster_damage_received_trigger": true,
+          "one_tear_item_only": true
+        },
+        "limitation": "Separate Awe and Mana Charge; exact event ordering not stated.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:echoes-of-helia",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / echoes-of-helia",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "pre_mitigation_storage": true,
+          "consumes_all_fragments": true,
+          "self_consume_excluded": true
+        },
+        "limitation": "Existing ledger contains full stat list and coefficients; no multi-recipient ordering inferred.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:lord-dominik-s-regard",
+        "source_patch": "7.1",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1/",
+        "section": "Standard item section / lord-dominik-s-regard",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "giant_slayer_target_champion_only": true
+        },
+        "limitation": "Existing ledger contains stat list, cap and condition; interpolation not stated.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:hollow-radiance",
+        "source_patch": "7.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "section": "Standard item section / hollow-radiance",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "separate_kill_burst": true
+        },
+        "limitation": "Immolate and Desolate separate. Target multipliers retained in original ledger.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:oblivion-orb",
+        "source_patch": "7.0",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "section": "Standard item section / oblivion-orb",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "affliction_renamed": true
+        },
+        "limitation": "Name change only; no numeric change inferred.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:death-s-dance",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / death-s-dance",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "storage_physical": true,
+          "storage_magic": true,
+          "repayment_true_damage": true,
+          "defy_clears_remaining_storage": true
+        },
+        "limitation": "Existing ledger retains coefficients; no sampling or tick order inferred.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:dusk-and-dawn",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / dusk-and-dawn",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3100,
+          "ap": 70,
+          "health": 350,
+          "ability_haste": 20,
+          "attack_speed_ratio": 0.25,
+          "base_ad_damage_ratio": 0.75,
+          "ap_damage_ratio": 0.1,
+          "extra_on_hit": 1,
+          "cooldown_seconds": 1.5
+        },
+        "limitation": "Full historical introduction; 7.3 revision adds healing.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:lord-dominik-s-regard",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / lord-dominik-s-regard",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "ad": 35,
+          "armor_penetration_ratio": 0.35
+        },
+        "limitation": "Official stat deltas; not whole profile.",
+        "current_admission": false
       }
     ],
     "source_conflicts": [
@@ -5756,6 +5934,70 @@
           "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
         },
         "disposition": "7.3h exact announced new melee ratio is 9%; prior value in 7.3h differs from 7.3 introduction. Intermediate change or editorial inconsistency not inferred. Retain both, current admission false."
+      },
+      {
+        "entity_id": "item:hollow-radiance",
+        "field": "effect.immolate_target_multipliers",
+        "publisher": {
+          "patch": "7.0",
+          "monster": 1.25,
+          "minion": 2,
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/"
+        },
+        "community": {
+          "patch": "unknown",
+          "monster": 2,
+          "minion": 1.25,
+          "source_locator": "https://wrpocket.app/en/items"
+        },
+        "disposition": "Retain opposite assignments; no target patch inference."
+      },
+      {
+        "entity_id": "item:radiant-virtue",
+        "field": "effect.heal_basis",
+        "publisher": {
+          "patch": "6.3",
+          "basis": "owner_max_health",
+          "ratio": 0.03,
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3/"
+        },
+        "community": {
+          "patch": "unknown",
+          "basis": "recipient_max_health",
+          "ratio": 0.025,
+          "source_locator": "https://wrpocket.app/en/items"
+        },
+        "disposition": "Different bases; transition unknown."
+      },
+      {
+        "entity_id": "item:oblivion-orb",
+        "field": "stats.health",
+        "publisher": {
+          "patch": "7.3g_inherited",
+          "source_locator": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+          "note": "Inherited HP key present"
+        },
+        "community": {
+          "patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items/oblivion-orb",
+          "note": "HP not listed"
+        },
+        "disposition": "Omission does not establish zero."
+      },
+      {
+        "entity_id": "item:serrated-dirk",
+        "field": "stats.flat_armor_penetration",
+        "publisher": {
+          "patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items",
+          "note": "Stat +8"
+        },
+        "community": {
+          "patch": "unknown",
+          "source_locator": "https://wrpocket.app/en/items",
+          "note": "Sharp +8"
+        },
+        "disposition": "Same display, not independent additive stats."
       }
     ],
     "catalog_boundary": {
@@ -13289,6 +13531,3860 @@
         "item:verdant-barrier"
       ],
       "notes": "Historical source list completeness only when full list is explicitly published; no current profile continuity, or passive absence inference. Source-specific historical semantics not merged into later revisions.",
+      "current_admission": false
+    },
+    "integrated_field_pass": {
+      "baseline": "e0fa111bf0cbe92c5f8044f5ca0ed899e46e5641",
+      "reviewed_at": "2026-12-10",
+      "target_patch": "7.3h",
+      "reviewed_candidate_count": 177,
+      "rows": [
+        {
+          "entity_id": "item:abyssal-mask",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-abyssal-mask-effect-aura-range-meters-20261209",
+            "itembreadth-7.3-item-abyssal-mask-effect-magic-damage-taken-amp-20261209",
+            "itembreadth-7.3-item-abyssal-mask-effect-rule-20261209",
+            "itembreadth-7.3-item-abyssal-mask-price-20261209",
+            "itembreadth-7.3-item-abyssal-mask-stats-health-20261209",
+            "itembreadth-7.3-item-abyssal-mask-stats-magic-resistance-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:aether-wisp",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-aether-wisp-stats-movement-speed-bonus-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:amaranth-s-twinguard",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth2-7.3-item-amaranth-s-twinguard-effect-max-stacks-20261209",
+            "breadth2-7.3-item-amaranth-s-twinguard-effect-rule-20261209",
+            "breadth2-7.3-item-amaranth-s-twinguard-price-20261209",
+            "breadth2-7.3-item-amaranth-s-twinguard-stats-health-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:amplifying-tome",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-amplifying-tome-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:archangel-s-staff",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-archangel-s-staff-effect-mana-per-stack-20261209",
+            "assetdepth-7.2-item-archangel-s-staff-price-20261209",
+            "assetdepth-7.2-item-archangel-s-staff-stats-ability-haste-20261209",
+            "assetdepth-7.2-item-archangel-s-staff-stats-ability-power-20261209",
+            "itemdepth2-7.0-item-archangel-s-staff-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:ardent-censer",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3g-ardent-as",
+            "riftitem-7.3-item-ardent-censer-effect-attack-speed-granted-20261209",
+            "riftitem-7.3-item-ardent-censer-effect-duration-20261209",
+            "riftitem-7.3-item-ardent-censer-effect-on-hit-magic-damage-20261209",
+            "riftitem-7.3-item-ardent-censer-effect-rule-20261209",
+            "riftitem-7.3-item-ardent-censer-price-20261209",
+            "riftitem-7.3-item-ardent-censer-stats-ability-power-20261209",
+            "riftitem-7.3-item-ardent-censer-stats-heal-shield-power-20261209",
+            "riftitem-7.3-item-ardent-censer-stats-movement-speed-bonus-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3g"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:armorcrusher-boots",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-armorcrusher-boots-effect-bonus-movement-speed-flat-20261209",
+            "assetdepth-7.2-item-armorcrusher-boots-effect-rule-20261209",
+            "assetdepth-7.2-item-armorcrusher-boots-price-20261209",
+            "assetdepth-7.2-item-armorcrusher-boots-stats-armor-penetration-20261209",
+            "assetdepth-7.2-item-armorcrusher-boots-stats-attack-damage-20261209",
+            "assetdepth-7.2-item-armorcrusher-boots-stats-flat-armor-penetration-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:armored-advance",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-armored-advance-effect-champion-attack-damage-reduction-20261209",
+            "assetdepth-7.2-item-armored-advance-effect-cooldown-20261209",
+            "assetdepth-7.2-item-armored-advance-effect-shield-max-health-ratio-20261209",
+            "assetdepth-7.2-item-armored-advance-effect-shield-range-20261209",
+            "assetdepth-7.2-item-armored-advance-price-20261209",
+            "assetdepth-7.2-item-armored-advance-stats-armor-20261209",
+            "assetdepth-7.2-item-armored-advance-stats-health-20261209",
+            "parameter-7.2-item-armored-advance-effect-rule-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:b-f-sword",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-b-f-sword-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:bami-s-cinder",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-bami-s-cinder-price-20261209",
+            "itembreadth-7.3-item-bami-s-cinder-stats-ability-haste-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:bandleglass-mirror",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-bandleglass-mirror-price-20261209",
+            "itembreadth-7.3-item-bandleglass-mirror-stats-ability-haste-20261209",
+            "itembreadth-7.3-item-bandleglass-mirror-stats-ability-power-20261209",
+            "itembreadth-7.3-item-bandleglass-mirror-stats-mana-regen-ratio-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [
+            "7.3"
+          ],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:banshee-s-veil",
+          "strict_identity": true,
+          "claim_ids": [
+            "family-7.2-item-banshee-s-veil-effect-cooldown-20261209",
+            "family-7.2-item-banshee-s-veil-effect-rule-20261209",
+            "family-7.2-item-banshee-s-veil-price-20261209",
+            "family-7.2-item-banshee-s-veil-stats-ability-power-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [
+            "7.2"
+          ],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:berserker-s-greaves",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3g-berserker-as",
+            "7.3g-berserker-heal",
+            "assetdepth-7.2-item-berserker-s-greaves-price-20261209",
+            "assetdepth-7.2-item-berserker-s-greaves-stats-attack-speed-bonus-20261209",
+            "core-c2c3-7.3g-berserker-s-greaves-rule-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3g"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:black-cleaver",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth-7.1g-item-black-cleaver-effect-max-stacks-20261209",
+            "breadth-7.1g-item-black-cleaver-effect-rule-20261209",
+            "itemdepth2-7.0-item-black-cleaver-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.1g"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:black-mist-scythe",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3f-scythe-gpm"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3f"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:blackfire-torch",
+          "strict_identity": true,
+          "claim_ids": [
+            "family-7.2-item-blackfire-torch-effect-rule-20261209",
+            "family-7.2-item-blackfire-torch-price-20261209",
+            "family-7.2-item-blackfire-torch-stats-ability-power-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [
+            "7.2"
+          ],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:blade-of-the-ruined-king",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3-bork-as",
+            "7.3-bork-cap",
+            "7.3-bork-drain-cd",
+            "7.3-bork-drain-hits",
+            "7.3-bork-lifesteal",
+            "7.3-bork-melee",
+            "7.3-bork-min",
+            "7.3-bork-price",
+            "7.3-bork-ranged",
+            "7.3-bork-slow",
+            "7.3-bork-slow-duration",
+            "7.3h-bork-melee",
+            "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3",
+            "7.3h"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:blasting-wand",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2-item-blasting-wand-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:bloodletter-s-curse",
+          "strict_identity": true,
+          "claim_ids": [
+            "family-7.2-item-bloodletter-s-curse-effect-rule-20261209",
+            "family-7.2-item-bloodletter-s-curse-price-20261209",
+            "family-7.2-item-bloodletter-s-curse-stats-ability-power-20261209",
+            "family-7.2-item-bloodletter-s-curse-stats-health-20261209",
+            "wide3-7.2-item-bloodletter-s-curse-effect-duration-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [
+            "7.2"
+          ],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:bloodthirster",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3-bloodthirster-ad",
+            "7.3-bloodthirster-lifesteal",
+            "7.3-bloodthirster-price",
+            "accel-7.3-item-bloodthirster-effect-rule-20261209",
+            "wide5-4.2a-item-bloodthirster-effect-rule-20261209",
+            "wide5-4.2a-item-bloodthirster-stats-attack_damage-20261209",
+            "wide5-4.4b-item-bloodthirster-effect-attack_speed_granted-20261209",
+            "wide5-4.4b-item-bloodthirster-effect-rule-20261209",
+            "wide5-4.4b-item-bloodthirster-price-20261209",
+            "wide5-4.4b-item-bloodthirster-stats-attack_damage-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:boots-of-dynamism",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-boots-of-dynamism-price-20261209",
+            "assetdepth-7.2-item-boots-of-dynamism-stats-attack-damage-20261209",
+            "assetdepth-7.2-item-boots-of-dynamism-stats-flat-armor-penetration-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:boots-of-mana",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-boots-of-mana-price-20261209",
+            "assetdepth-7.2-item-boots-of-mana-stats-ability-power-20261209",
+            "assetdepth-7.2-item-boots-of-mana-stats-mana-regen-ratio-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:boots-of-speed",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2-item-boots-of-speed-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:bramble-vest",
+          "strict_identity": true,
+          "claim_ids": [
+            "itemdepth2-2.4-item-bramble-vest-effect-duration-20261209",
+            "itemdepth2-2.4-item-bramble-vest-effect-thorns-damage-20261209",
+            "itemdepth2-4.1-item-bramble-vest-effect-thorns-damage-20261209",
+            "itemdepth2-7.0-item-bramble-vest-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "2.4"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:brawler-s-gloves",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-brawler-s-gloves-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:bulwark-of-the-mountain",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3f-bulwark-gpm"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3f"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:catalyst-of-aeons",
+          "strict_identity": true,
+          "claim_ids": [
+            "itemdepth2-6.1b-item-catalyst-of-aeons-price-20261209",
+            "itemdepth2-7.0-item-catalyst-of-aeons-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "source_limited_effect_semantics",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:caulfield-s-warhammer",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-caulfield-s-warhammer-price-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:chain-vest",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-chain-vest-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:chainlaced-crushers",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-chainlaced-crushers-effect-cooldown-20261209",
+            "assetdepth-7.2-item-chainlaced-crushers-effect-shield-max-health-ratio-20261209",
+            "assetdepth-7.2-item-chainlaced-crushers-effect-shield-range-20261209",
+            "assetdepth-7.2-item-chainlaced-crushers-price-20261209",
+            "assetdepth-7.2-item-chainlaced-crushers-stats-health-20261209",
+            "assetdepth-7.2-item-chainlaced-crushers-stats-magic-resistance-20261209",
+            "assetdepth-7.2-item-chainlaced-crushers-stats-tenacity-20261209",
+            "parameter-7.2-item-chainlaced-crushers-effect-rule-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:chempunk-chainsword",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth-4.4-item-chempunk-chainsword-effect-rule-20261209",
+            "wide5-4.4b-item-chempunk-chainsword-stats-attack_damage-20261209",
+            "wide5-4.4b-item-chempunk-chainsword-stats-health-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [
+            "4.4"
+          ],
+          "supplemental_publisher_patches": [
+            "4.4b"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:cloth-armor",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-cloth-armor-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:cosmic-drive",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2-item-cosmic-drive-effect-bonus-movement-speed-flat-20261209",
+            "itembreadth-7.2-item-cosmic-drive-effect-duration-20261209",
+            "itembreadth-7.2-item-cosmic-drive-effect-rule-20261209",
+            "itembreadth-7.2-item-cosmic-drive-price-20261209",
+            "itembreadth-7.2-item-cosmic-drive-stats-ability-haste-20261209",
+            "itembreadth-7.2-item-cosmic-drive-stats-ability-power-20261209",
+            "itembreadth-7.2-item-cosmic-drive-stats-health-20261209",
+            "itembreadth-7.3-item-cosmic-drive-stats-movement-speed-bonus-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2",
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:crimson-lucidity",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-crimson-lucidity-effect-duration-20261209",
+            "assetdepth-7.2-item-crimson-lucidity-effect-movement-speed-melee-ratio-20261209",
+            "assetdepth-7.2-item-crimson-lucidity-effect-movement-speed-ranged-ratio-20261209",
+            "assetdepth-7.2-item-crimson-lucidity-effect-rule-20261209",
+            "assetdepth-7.2-item-crimson-lucidity-effect-same-ability-proc-interval-20261209",
+            "assetdepth-7.2-item-crimson-lucidity-effect-summoner-spell-haste-20261209",
+            "assetdepth-7.2-item-crimson-lucidity-price-20261209",
+            "assetdepth-7.2-item-crimson-lucidity-stats-ability-haste-20261209",
+            "assetdepth-7.2-item-crimson-lucidity-stats-mana-regen-ratio-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:cryptbloom",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2-item-cryptbloom-effect-cooldown-20261209",
+            "itembreadth-7.2-item-cryptbloom-effect-heal-ap-ratio-20261209",
+            "itembreadth-7.2-item-cryptbloom-effect-heal-base-20261209",
+            "itembreadth-7.2-item-cryptbloom-effect-rule-20261209",
+            "itembreadth-7.2-item-cryptbloom-effect-takedown-credit-window-20261209",
+            "itembreadth-7.2-item-cryptbloom-price-20261209",
+            "itembreadth-7.2-item-cryptbloom-stats-ability-haste-20261209",
+            "itembreadth-7.2-item-cryptbloom-stats-magic-penetration-ratio-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:dagger",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth2-7.3-item-dagger-price-20261209",
+            "breadth2-7.3-item-dagger-stats-attack-speed-bonus-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:dawnshroud",
+          "strict_identity": true,
+          "claim_ids": [
+            "itemdepth2-4.0-item-dawnshroud-effect-cooldown-20261209",
+            "itemdepth2-4.0-item-dawnshroud-effect-dawnbringer-damage-20261209",
+            "itemdepth2-4.0-item-dawnshroud-effect-duration-20261209",
+            "itemdepth2-4.0-item-dawnshroud-effect-rule-20261209",
+            "itemdepth2-4.0-item-dawnshroud-price-20261209",
+            "itemdepth2-4.0-item-dawnshroud-stats-armor-20261209",
+            "itemdepth2-4.0-item-dawnshroud-stats-health-20261209",
+            "itemdepth2-4.0-item-dawnshroud-stats-magic-resistance-20261209",
+            "itemdepth2-6.3-item-dawnshroud-effect-dawnbringer-damage-20261209",
+            "itemdepth2-6.3-item-dawnshroud-effect-dawnbringer-resistance-amp-20261209",
+            "itemdepth2-6.3-item-dawnshroud-effect-rule-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:dead-man-s-plate",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-dead-man-s-plate-stats-movement-speed-bonus-20261209",
+            "itemdepth2-7.0-item-dead-man-s-plate-effect-purchase-exclusivity-20261209",
+            "wide5-2.1-item-dead-mans-plate-effect-rule-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:death-s-dance",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3a-deaths-dance-price",
+            "core-c2c3-7.3-death-s-dance-rule-20261209",
+            "riftitem-7.3-item-death-s-dance-effect-cauterize-duration-20261209",
+            "riftitem-7.3-item-death-s-dance-effect-cauterize-melee-ratio-20261209",
+            "riftitem-7.3-item-death-s-dance-effect-cauterize-ranged-ratio-20261209",
+            "riftitem-7.3-item-death-s-dance-effect-defy-heal-bonus-ad-ratio-20261209",
+            "riftitem-7.3-item-death-s-dance-effect-defy-heal-duration-20261209",
+            "riftitem-7.3-item-death-s-dance-effect-takedown-credit-window-20261209",
+            "riftitem-7.3-item-death-s-dance-price-20261209",
+            "riftitem-7.3-item-death-s-dance-stats-armor-20261209",
+            "riftitem-7.3-item-death-s-dance-stats-attack-damage-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "6.3",
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:diadem-of-songs",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3a-diadem-harmony",
+            "7.3d-diadem-healshield",
+            "riftitem-7.3-item-diadem-of-songs-effect-diadem-combat-window-20261209",
+            "riftitem-7.3-item-diadem-of-songs-effect-diadem-heal-max-mana-ratio-20261209",
+            "riftitem-7.3-item-diadem-of-songs-effect-diadem-range-20261209",
+            "riftitem-7.3-item-diadem-of-songs-effect-harmony-mana-ratio-20261209",
+            "riftitem-7.3-item-diadem-of-songs-effect-mana-refund-ratio-20261209",
+            "riftitem-7.3-item-diadem-of-songs-effect-rule-20261209",
+            "riftitem-7.3-item-diadem-of-songs-stats-heal-shield-power-20261209",
+            "riftitem-7.3-item-diadem-of-songs-stats-health-20261209",
+            "riftitem-7.3-item-diadem-of-songs-stats-mana-20261209",
+            "riftitem-7.3-item-diadem-of-songs-stats-mana-regen-ratio-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [
+            "7.3"
+          ],
+          "supplemental_publisher_patches": [
+            "7.3",
+            "7.3a",
+            "7.3d"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:divine-sunderer",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3d-divine-price",
+            "breadth-6.0-item-divine-sunderer-effect-rule-20261209",
+            "itemdepth2-7.0-item-divine-sunderer-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "3.1"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:dusk-and-dawn",
+          "strict_identity": true,
+          "claim_ids": [
+            "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+            "targeted-7.3-item-dusk-and-dawn-effect-spellblade-ap-ratio-20261209",
+            "targeted-7.3-item-dusk-and-dawn-stats-ability-power-20261209",
+            "targeted-7.3-item-dusk-and-dawn-stats-attack-speed-bonus-20261209",
+            "targeted-7.3-item-dusk-and-dawn-stats-health-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [
+            "7.2"
+          ],
+          "supplemental_publisher_patches": [
+            "7.2",
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:duskblade-of-draktharr",
+          "strict_identity": true,
+          "claim_ids": [
+            "itemdepth2-4.3d-item-duskblade-of-draktharr-effect-nightstalker-damage-range-20261209",
+            "itemdepth2-4.3d-item-duskblade-of-draktharr-effect-nightstalker-slow-duration-20261209",
+            "itemdepth2-4.3d-item-duskblade-of-draktharr-stats-flat-armor-penetration-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.0"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:echoes-of-helia",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-echoes-of-helia-effect-damage-storage-ratio-20261209",
+            "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209",
+            "itembreadth-7.3-item-echoes-of-helia-effect-storage-cap-range-20261209",
+            "itembreadth-7.3-item-echoes-of-helia-price-20261209",
+            "itembreadth-7.3-item-echoes-of-helia-stats-ability-haste-20261209",
+            "itembreadth-7.3-item-echoes-of-helia-stats-ability-power-20261209",
+            "itembreadth-7.3-item-echoes-of-helia-stats-health-20261209",
+            "itembreadth-7.3-item-echoes-of-helia-stats-mana-regen-ratio-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [
+            "7.3"
+          ],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:eclipse",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3f-eclipse-ad",
+            "breadth-6.0-item-eclipse-effect-rule-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "5.2",
+            "6.0",
+            "7.2e"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:edge-of-night",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2-item-edge-of-night-price-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "source_limited_effect_semantics",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:essence-reaver",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3d-essence-ad",
+            "accel-7.3-item-essence-reaver-effect-rule-20261209",
+            "itemdepth2-7.0-item-essence-reaver-effect-purchase-exclusivity-20261209",
+            "wide3-7.3-item-essence-reaver-effect-cooldown-20261209",
+            "wide3-7.3-item-essence-reaver-effect-mana-refund-ratio-20261209",
+            "wide5-4.2a-item-essence-reaver-effect-cooldown-20261209",
+            "wide5-4.2a-item-essence-reaver-effect-rule-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3",
+            "7.3d"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:executioner-s-calling",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209",
+            "riftitem-7.3-item-executioner-s-calling-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:experimental-hexplate",
+          "strict_identity": true,
+          "claim_ids": [],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.0d"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:fated-ashes",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3h-fated-ashes-ap",
+            "7.3h-fated-ashes-price",
+            "itembreadth-7.2-item-fated-ashes-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2",
+            "7.3h"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:fiendhunter-bolts",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3d-fiendhunter-crit",
+            "7.3d-fiendhunter-true",
+            "riftitem-7.3-item-fiendhunter-bolts-effect-attack-speed-granted-20261209",
+            "riftitem-7.3-item-fiendhunter-bolts-effect-bonus-true-damage-if-crit-ratio-20261209",
+            "riftitem-7.3-item-fiendhunter-bolts-effect-cooldown-20261209",
+            "riftitem-7.3-item-fiendhunter-bolts-effect-duration-20261209",
+            "riftitem-7.3-item-fiendhunter-bolts-effect-guaranteed-crit-damage-multiplier-20261209",
+            "riftitem-7.3-item-fiendhunter-bolts-effect-rule-20261209",
+            "riftitem-7.3-item-fiendhunter-bolts-effect-trigger-hits-20261209",
+            "riftitem-7.3-item-fiendhunter-bolts-effect-ultimate-haste-20261209",
+            "riftitem-7.3-item-fiendhunter-bolts-price-20261209",
+            "riftitem-7.3-item-fiendhunter-bolts-stats-attack-speed-bonus-20261209",
+            "riftitem-7.3-item-fiendhunter-bolts-stats-critical-chance-20261209",
+            "riftitem-7.3-item-fiendhunter-bolts-stats-movement-speed-bonus-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3",
+            "7.3d"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:fiendish-codex",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2-item-fiendish-codex-price-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:fimbulwinter",
+          "strict_identity": false,
+          "claim_ids": [],
+          "stat_key_count": 0,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:forbidden-idol",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2-item-forbidden-idol-stats-ability-haste-20261209",
+            "itembreadth-7.3-item-forbidden-idol-price-20261209",
+            "itembreadth-7.3-item-forbidden-idol-stats-heal-shield-power-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:force-of-nature",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth2-7.3-item-force-of-nature-effect-duration-20261209",
+            "breadth2-7.3-item-force-of-nature-effect-max-stacks-20261209",
+            "breadth2-7.3-item-force-of-nature-effect-rule-20261209",
+            "breadth2-7.3-item-force-of-nature-price-20261209",
+            "breadth2-7.3-item-force-of-nature-stats-health-20261209",
+            "family-7.2-item-force-of-nature-effect-rule-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:frozen-heart",
+          "strict_identity": true,
+          "claim_ids": [
+            "core-c2c3-7.3-frozen-heart-rule-20261209",
+            "riftitem-7.2-item-frozen-heart-price-20261209",
+            "riftitem-7.2-item-frozen-heart-stats-ability-haste-20261209",
+            "riftitem-7.2-item-frozen-heart-stats-mana-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:galeforce",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-galeforce-effect-active-damage-base-range-20261209",
+            "assetdepth-7.2-item-galeforce-effect-active-damage-bonus-ad-ratio-20261209",
+            "assetdepth-7.2-item-galeforce-effect-cooldown-20261209",
+            "assetdepth-7.2-item-galeforce-effect-missile-count-20261209",
+            "assetdepth-7.2-item-galeforce-effect-rule-20261209",
+            "assetdepth-7.2-item-galeforce-price-20261209",
+            "assetdepth-7.2-item-galeforce-stats-attack-damage-20261209",
+            "assetdepth-7.2-item-galeforce-stats-attack-speed-bonus-20261209",
+            "assetdepth-7.2-item-galeforce-stats-critical-chance-20261209",
+            "assetdepth-7.2-item-galeforce-stats-movement-speed-bonus-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [
+            "7.2"
+          ],
+          "supplemental_publisher_patches": [
+            "7.2",
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:gargoyle-stoneplate",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-gargoyle-stoneplate-effect-cooldown-20261209",
+            "assetdepth-7.2-item-gargoyle-stoneplate-effect-duration-20261209",
+            "assetdepth-7.2-item-gargoyle-stoneplate-effect-rule-20261209",
+            "assetdepth-7.2-item-gargoyle-stoneplate-effect-shield-base-20261209",
+            "assetdepth-7.2-item-gargoyle-stoneplate-effect-shield-bonus-health-ratio-20261209",
+            "assetdepth-7.2-item-gargoyle-stoneplate-price-20261209",
+            "assetdepth-7.2-item-gargoyle-stoneplate-stats-ability-haste-20261209",
+            "assetdepth-7.2-item-gargoyle-stoneplate-stats-armor-20261209",
+            "assetdepth-7.2-item-gargoyle-stoneplate-stats-health-20261209",
+            "assetdepth-7.2-item-gargoyle-stoneplate-stats-magic-resistance-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:giant-s-belt",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-giant-s-belt-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:glacial-shroud",
+          "strict_identity": true,
+          "claim_ids": [
+            "itemdepth2-5.0-item-glacial-shroud-price-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:gluttonous-greaves",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-gluttonous-greaves-effect-omnivamp-cap-20261209",
+            "assetdepth-7.2-item-gluttonous-greaves-effect-rule-20261209",
+            "assetdepth-7.2-item-gluttonous-greaves-effect-takedown-omnivamp-per-stack-20261209",
+            "assetdepth-7.2-item-gluttonous-greaves-price-20261209",
+            "assetdepth-7.2-item-gluttonous-greaves-stats-attack-damage-20261209",
+            "assetdepth-7.2-item-gluttonous-greaves-stats-omnivamp-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:goredrinker",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3f-goredrinker-ad",
+            "assetdepth-7.2-item-goredrinker-effect-active-damage-total-ad-ratio-20261209",
+            "assetdepth-7.2-item-goredrinker-effect-cooldown-20261209",
+            "assetdepth-7.2-item-goredrinker-effect-heal-missing-health-ratio-20261209",
+            "assetdepth-7.2-item-goredrinker-effect-heal-total-ad-ratio-20261209",
+            "assetdepth-7.2-item-goredrinker-effect-rule-20261209",
+            "assetdepth-7.2-item-goredrinker-price-20261209",
+            "assetdepth-7.2-item-goredrinker-stats-ability-haste-20261209",
+            "assetdepth-7.2-item-goredrinker-stats-attack-damage-20261209",
+            "assetdepth-7.2-item-goredrinker-stats-health-20261209",
+            "assetdepth-7.2-item-goredrinker-stats-omnivamp-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3f"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:guardian-angel",
+          "strict_identity": true,
+          "claim_ids": [
+            "family-7.2-item-guardian-angel-effect-cooldown-20261209",
+            "family-7.2-item-guardian-angel-effect-rule-20261209",
+            "family-7.2-item-guardian-angel-price-20261209",
+            "family-7.2-item-guardian-angel-stats-attack-damage-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:guinsoo-s-rageblade",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3-rageblade-ad",
+            "7.3-rageblade-ap",
+            "7.3-rageblade-onhit",
+            "7.3-rageblade-period",
+            "7.3-rageblade-price",
+            "7.3-rageblade-stack-as",
+            "7.3-rageblade-stacks",
+            "7.3g-guinsoo-as",
+            "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3",
+            "7.3g"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:gunmetal-greaves",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3g-gunmetal-as",
+            "7.3g-gunmetal-heal",
+            "assetdepth-7.2-item-gunmetal-greaves-effect-duration-20261209",
+            "assetdepth-7.2-item-gunmetal-greaves-effect-movement-speed-melee-ratio-20261209",
+            "assetdepth-7.2-item-gunmetal-greaves-effect-movement-speed-ranged-ratio-20261209",
+            "assetdepth-7.2-item-gunmetal-greaves-effect-on-hit-healing-20261209",
+            "assetdepth-7.2-item-gunmetal-greaves-effect-rule-20261209",
+            "assetdepth-7.2-item-gunmetal-greaves-price-20261209",
+            "assetdepth-7.2-item-gunmetal-greaves-stats-attack-speed-bonus-20261209",
+            "assetdepth-7.2-item-gunmetal-greaves-stats-lifesteal-20261209",
+            "core-c2c3-7.3g-gunmetal-greaves-rule-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2",
+            "7.3g"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:harmonic-echo",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3g-harmonic-ap",
+            "assetdepth-7.3-item-harmonic-echo-effect-chain-heal-ratio-20261209",
+            "assetdepth-7.3-item-harmonic-echo-effect-chain-shield-ratio-20261209",
+            "assetdepth-7.3-item-harmonic-echo-effect-rule-20261209",
+            "assetdepth-7.3-item-harmonic-echo-price-20261209",
+            "assetdepth-7.3-item-harmonic-echo-stats-ability-haste-20261209",
+            "assetdepth-7.3-item-harmonic-echo-stats-ability-power-20261209",
+            "assetdepth-7.3-item-harmonic-echo-stats-heal-shield-power-20261209",
+            "assetdepth-7.3-item-harmonic-echo-stats-health-20261209",
+            "assetdepth-7.3-item-harmonic-echo-stats-mana-20261209",
+            "wide4-7.0-item-harmonic-echo-effect-rule-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.0",
+            "7.3",
+            "7.3g"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:haunting-guise",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth2-7.2-item-haunting-guise-effect-rule-20261209",
+            "breadth2-7.2-item-haunting-guise-price-20261209",
+            "breadth2-7.2-item-haunting-guise-stats-health-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:hearthbound-axe",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-hearthbound-axe-price-20261209",
+            "itembreadth-7.3-item-hearthbound-axe-stats-attack-damage-20261209",
+            "itembreadth-7.3-item-hearthbound-axe-stats-attack-speed-bonus-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:heartsteel",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth-5.0-item-heartsteel-effect-cooldown-20261209",
+            "breadth-5.0-item-heartsteel-effect-rule-20261209",
+            "breadth-5.0-item-heartsteel-price-20261209",
+            "breadth-5.0-item-heartsteel-stats-health-20261209",
+            "breadth-6.0-item-heartsteel-effect-rule-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "5.0",
+            "5.0a"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:hexdrinker",
+          "strict_identity": true,
+          "claim_ids": [
+            "itemdepth2-4.4-item-hexdrinker-effect-rule-20261209",
+            "itemdepth2-4.4-item-hexdrinker-price-20261209",
+            "itemdepth2-4.4-item-hexdrinker-stats-attack-damage-20261209",
+            "itemdepth2-4.4-item-hexdrinker-stats-magic-resistance-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "4.4"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:hexoptics-c44",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-hexoptics-c44-effect-attack-range-bonus-20261209",
+            "itembreadth-7.3-item-hexoptics-c44-effect-damage-amp-20261209",
+            "itembreadth-7.3-item-hexoptics-c44-effect-damage-amp-max-distance-20261209",
+            "itembreadth-7.3-item-hexoptics-c44-effect-duration-20261209",
+            "itembreadth-7.3-item-hexoptics-c44-effect-rule-20261209",
+            "itembreadth-7.3-item-hexoptics-c44-effect-takedown-credit-window-20261209",
+            "itembreadth-7.3-item-hexoptics-c44-price-20261209",
+            "itembreadth-7.3-item-hexoptics-c44-stats-attack-damage-20261209",
+            "itembreadth-7.3-item-hexoptics-c44-stats-critical-chance-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:hextech-alternator",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth-4.4-item-hextech-alternator-effect-cooldown-20261209",
+            "breadth-4.4-item-hextech-alternator-effect-rule-20261209",
+            "breadth-4.4-item-hextech-alternator-price-20261209",
+            "breadth-4.4-item-hextech-alternator-stats-ability-power-20261209",
+            "breadth-4.4-item-hextech-alternator-stats-health-20261209",
+            "breadth-7.2-item-hextech-alternator-price-20261209",
+            "breadth-7.2-item-hextech-alternator-stats-ability-power-20261209",
+            "breadth-7.2-item-hextech-alternator-stats-health-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:hextech-rocketbelt",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3f-rocketbelt-damage",
+            "7.3f-rocketbelt-hp",
+            "7.3f-rocketbelt-price",
+            "assetdepth-7.2-item-hextech-rocketbelt-effect-active-damage-20261209",
+            "assetdepth-7.2-item-hextech-rocketbelt-effect-additional-missile-multiplier-20261209",
+            "assetdepth-7.2-item-hextech-rocketbelt-effect-cooldown-20261209",
+            "assetdepth-7.2-item-hextech-rocketbelt-effect-missile-count-20261209",
+            "assetdepth-7.2-item-hextech-rocketbelt-effect-rule-20261209",
+            "assetdepth-7.2-item-hextech-rocketbelt-price-20261209",
+            "assetdepth-7.2-item-hextech-rocketbelt-stats-ability-haste-20261209",
+            "assetdepth-7.2-item-hextech-rocketbelt-stats-ability-power-20261209",
+            "assetdepth-7.2-item-hextech-rocketbelt-stats-health-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [
+            "7.2"
+          ],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:hollow-radiance",
+          "strict_identity": true,
+          "claim_ids": [
+            "itemdepth2-7.0-item-hollow-radiance-effect-desolate-damage-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-effect-duration-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-effect-immolate-bonus-health-ratio-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-effect-immolate-damage-base-range-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-effect-immolate-minion-multiplier-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-effect-immolate-monster-multiplier-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-effect-purchase-exclusivity-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-effect-rule-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-price-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-stats-ability-haste-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-stats-health-20261209",
+            "itemdepth2-7.0-item-hollow-radiance-stats-magic-resistance-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [
+            "7.0"
+          ],
+          "supplemental_publisher_patches": [
+            "7.0"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:horizon-focus",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2-item-horizon-focus-effect-damage-amp-20261209",
+            "itembreadth-7.2-item-horizon-focus-price-20261209",
+            "itembreadth-7.2-item-horizon-focus-stats-ability-haste-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:hullbreaker",
+          "strict_identity": true,
+          "claim_ids": [
+            "itemdepth2-3.1-item-hullbreaker-effect-ally-exclusion-range-20261209",
+            "itemdepth2-3.1-item-hullbreaker-effect-bonus-resistance-range-20261209",
+            "itemdepth2-3.1-item-hullbreaker-effect-rule-20261209",
+            "itemdepth2-3.1-item-hullbreaker-effect-structure-damage-amp-20261209",
+            "itemdepth2-3.1-item-hullbreaker-price-20261209",
+            "itemdepth2-3.1-item-hullbreaker-stats-attack-damage-20261209",
+            "itemdepth2-3.1-item-hullbreaker-stats-health-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.1g"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:iceborn-gauntlet",
+          "strict_identity": true,
+          "claim_ids": [
+            "family-3.2a-item-iceborn-gauntlet-effect-rule-20261209",
+            "itemdepth2-7.0-item-iceborn-gauntlet-effect-purchase-exclusivity-20261209",
+            "riftitem-3.2a-item-iceborn-gauntlet-effect-spellblade-damage-20261209",
+            "riftitem-3.2a-item-iceborn-gauntlet-price-20261209",
+            "riftitem-3.2a-item-iceborn-gauntlet-stats-health-20261209",
+            "riftitem-3.2a-item-iceborn-gauntlet-stats-mana-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2b"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:immortal-shieldbow",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3g-shieldbow-melee",
+            "7.3g-shieldbow-ranged",
+            "core-c2c3-7.3g-immortal-shieldbow-rule-20261209",
+            "wide5-4.2a-item-immortal-shieldbow-effect-rule-20261209",
+            "wide5-4.4b-item-immortal-shieldbow-effect-rule-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:immortal-treads",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-immortal-treads-effect-damage-amp-20261209",
+            "assetdepth-7.2-item-immortal-treads-effect-heal-shield-amp-20261209",
+            "assetdepth-7.2-item-immortal-treads-effect-health-threshold-ratio-20261209",
+            "assetdepth-7.2-item-immortal-treads-effect-omnivamp-cap-20261209",
+            "assetdepth-7.2-item-immortal-treads-effect-takedown-omnivamp-per-stack-20261209",
+            "assetdepth-7.2-item-immortal-treads-price-20261209",
+            "assetdepth-7.2-item-immortal-treads-stats-omnivamp-20261209",
+            "parameter-7.2-item-immortal-treads-effect-rule-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:imperial-mandate",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.3-item-imperial-mandate-effect-cc-ability-haste-20261209",
+            "assetdepth-7.3-item-imperial-mandate-effect-damage-amp-20261209",
+            "assetdepth-7.3-item-imperial-mandate-effect-duration-20261209",
+            "assetdepth-7.3-item-imperial-mandate-effect-rule-20261209",
+            "assetdepth-7.3-item-imperial-mandate-price-20261209",
+            "assetdepth-7.3-item-imperial-mandate-stats-ability-power-20261209",
+            "assetdepth-7.3-item-imperial-mandate-stats-health-20261209",
+            "assetdepth-7.3-item-imperial-mandate-stats-mana-regen-ratio-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:infinity-edge",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3-infinity-ad",
+            "7.3-infinity-crit",
+            "accel-7.3-item-infinity-edge-effect-rule-20261209",
+            "breadth-7.1g-item-infinity-edge-stats-attack-damage-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:infinity-orb",
+          "strict_identity": true,
+          "claim_ids": [
+            "targeted-7.3-item-infinity-orb-effect-rule-20261209",
+            "wide5-2.2a-item-infinity-orb-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2",
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:ionian-boots-of-lucidity",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-ionian-boots-of-lucidity-price-20261209",
+            "assetdepth-7.2-item-ionian-boots-of-lucidity-stats-health-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:jaurim-s-fist",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-jaurim-s-fist-price-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "4.4"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:kaenic-rookern",
+          "strict_identity": true,
+          "claim_ids": [
+            "itemdepth2-6.0-item-kaenic-rookern-effect-magic-shield-recharge-20261209",
+            "itemdepth2-6.0-item-kaenic-rookern-effect-rule-20261209",
+            "itemdepth2-6.0-item-kaenic-rookern-effect-shield-max-health-ratio-20261209",
+            "itemdepth2-6.0-item-kaenic-rookern-effect-shield-range-20261209",
+            "itemdepth2-6.0-item-kaenic-rookern-price-20261209",
+            "itemdepth2-6.0-item-kaenic-rookern-stats-health-20261209",
+            "itemdepth2-6.0-item-kaenic-rookern-stats-health-regen-ratio-20261209",
+            "itemdepth2-6.0-item-kaenic-rookern-stats-magic-resistance-20261209",
+            "itemdepth2-7.2c-item-kaenic-rookern-effect-shield-max-health-ratio-20261209",
+            "itemdepth2-7.2c-item-kaenic-rookern-effect-shield-range-20261209",
+            "itemdepth2-7.2c-item-kaenic-rookern-stats-magic-resistance-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2c"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:kindlegem",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-kindlegem-price-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:kircheis-shard",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth2-7.3-item-kircheis-shard-effect-cooldown-20261209",
+            "breadth2-7.3-item-kircheis-shard-effect-rule-20261209",
+            "breadth2-7.3-item-kircheis-shard-price-20261209",
+            "breadth2-7.3-item-kircheis-shard-stats-attack-damage-20261209",
+            "breadth2-7.3-item-kircheis-shard-stats-attack-speed-bonus-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:knight-s-vow",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-knight-s-vow-price-20261209",
+            "itembreadth-7.3-item-knight-s-vow-stats-health-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.0d"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:kraken-slayer",
+          "strict_identity": true,
+          "claim_ids": [
+            "accel-7.3-item-kraken-slayer-effect-rule-20261209",
+            "wide3-7.3-item-kraken-slayer-effect-trigger-hits-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:last-whisper",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3-last-whisper-pen",
+            "itemdepth2-7.0-item-last-whisper-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:liandry-s-torment",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3f-liandry-ap",
+            "family-7.2-item-liandry-s-torment-effect-rule-20261209",
+            "family-7.2-item-liandry-s-torment-stats-ability-power-20261209",
+            "family-7.2-item-liandry-s-torment-stats-health-20261209",
+            "wide4-7.0-item-liandry-s-torment-effect-rule-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2",
+            "7.3f"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:lich-bane",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3f-lich-ap",
+            "7.3f-lich-ms",
+            "family-7.2-item-lich-bane-effect-rule-20261209",
+            "family-7.2-item-lich-bane-effect-spellblade-ap-ratio-20261209",
+            "family-7.2-item-lich-bane-stats-ability-power-20261209",
+            "itemdepth2-7.0-item-lich-bane-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:locket-of-the-iron-solari",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3b-locket-health",
+            "7.3b-locket-price",
+            "assetdepth-7.2-item-locket-of-the-iron-solari-effect-cooldown-20261209",
+            "assetdepth-7.2-item-locket-of-the-iron-solari-effect-duration-20261209",
+            "assetdepth-7.2-item-locket-of-the-iron-solari-effect-repeat-shield-multiplier-20261209",
+            "assetdepth-7.2-item-locket-of-the-iron-solari-effect-repeat-shield-window-20261209",
+            "assetdepth-7.2-item-locket-of-the-iron-solari-effect-rule-20261209",
+            "assetdepth-7.2-item-locket-of-the-iron-solari-effect-shield-range-20261209",
+            "assetdepth-7.2-item-locket-of-the-iron-solari-price-20261209",
+            "assetdepth-7.2-item-locket-of-the-iron-solari-stats-ability-haste-20261209",
+            "assetdepth-7.2-item-locket-of-the-iron-solari-stats-armor-20261209",
+            "assetdepth-7.2-item-locket-of-the-iron-solari-stats-health-20261209",
+            "assetdepth-7.2-item-locket-of-the-iron-solari-stats-magic-resistance-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:long-sword",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-long-sword-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:lord-dominik-s-regard",
+          "strict_identity": true,
+          "claim_ids": [
+            "itemdepth2-7.1-item-lord-dominik-s-regard-effect-giant-slayer-cap-bonus-health-20261209",
+            "itemdepth2-7.1-item-lord-dominik-s-regard-effect-giant-slayer-max-amp-20261209",
+            "itemdepth2-7.1-item-lord-dominik-s-regard-effect-rule-20261209",
+            "itemdepth2-7.1-item-lord-dominik-s-regard-price-20261209",
+            "itemdepth2-7.1-item-lord-dominik-s-regard-stats-armor-penetration-20261209",
+            "itemdepth2-7.1-item-lord-dominik-s-regard-stats-attack-damage-20261209",
+            "itemdepth2-7.1-item-lord-dominik-s-regard-stats-critical-chance-20261209",
+            "itemdepth2-7.2b-item-lord-dominik-s-regard-stats-attack-damage-20261209",
+            "itemdepth2-7.3-item-lord-dominik-s-regard-recipe-20261209",
+            "itemdepth2-7.3-item-lord-dominik-s-regard-stats-armor-penetration-20261209",
+            "itemdepth2-7.3-item-lord-dominik-s-regard-stats-attack-damage-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [
+            "7.1"
+          ],
+          "supplemental_publisher_patches": [
+            "7.1",
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:lost-chapter",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2-item-lost-chapter-price-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:luden-s-echo",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3f-ludens-first",
+            "7.3f-ludens-other",
+            "accel-7.3f-item-luden-s-echo-effect-first-projectile-damage-20261209",
+            "accel-7.3f-item-luden-s-echo-effect-secondary-projectile-damage-20261209",
+            "assetdepth-7.2-item-luden-s-echo-effect-cooldown-20261209",
+            "assetdepth-7.2-item-luden-s-echo-effect-rule-20261209",
+            "assetdepth-7.2-item-luden-s-echo-price-20261209",
+            "assetdepth-7.2-item-luden-s-echo-stats-ability-haste-20261209",
+            "assetdepth-7.2-item-luden-s-echo-stats-ability-power-20261209",
+            "assetdepth-7.2-item-luden-s-echo-stats-mana-20261209",
+            "targeted-7.3-item-luden-s-echo-effect-cooldown-20261209",
+            "targeted-7.3-item-luden-s-echo-effect-first-projectile-damage-20261209",
+            "targeted-7.3-item-luden-s-echo-effect-rule-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2",
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:malignance",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth-6.1-item-malignance-effect-duration-20261209",
+            "breadth-6.1-item-malignance-effect-rule-20261209",
+            "breadth-6.1-item-malignance-price-20261209",
+            "breadth-6.1-item-malignance-stats-ability-power-20261209",
+            "family-7.2-item-malignance-price-20261209",
+            "family-7.2-item-malignance-stats-ability-power-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:manamune",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2a-item-manamune-effect-mana-per-stack-20261209",
+            "itembreadth-7.3-item-manamune-effect-ad-max-mana-ratio-20261209",
+            "itembreadth-7.3-item-manamune-effect-mana-charge-triggers-20261209",
+            "itembreadth-7.3-item-manamune-effect-mana-charge-window-20261209",
+            "itembreadth-7.3-item-manamune-effect-mana-per-stack-20261209",
+            "itembreadth-7.3-item-manamune-effect-mana-refund-ratio-20261209",
+            "itembreadth-7.3-item-manamune-effect-mana-stack-cap-20261209",
+            "itembreadth-7.3-item-manamune-effect-rule-20261209",
+            "itembreadth-7.3-item-manamune-price-20261209",
+            "itembreadth-7.3-item-manamune-stats-ability-haste-20261209",
+            "itembreadth-7.3-item-manamune-stats-attack-damage-20261209",
+            "itembreadth-7.3-item-manamune-stats-mana-20261209",
+            "itemdepth2-7.0-item-manamune-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:mantle-of-the-twelfth-hour",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2-item-mantle-of-the-twelfth-hour-effect-cooldown-20261209",
+            "itemdepth2-7.0-item-mantle-of-the-twelfth-hour-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:maw-of-malmortius",
+          "strict_identity": true,
+          "claim_ids": [
+            "family-7.2-item-maw-of-malmortius-effect-cooldown-20261209",
+            "family-7.2-item-maw-of-malmortius-effect-rule-20261209",
+            "itemdepth2-7.0-item-maw-of-malmortius-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.0",
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:mejai-s-soulstealer",
+          "strict_identity": false,
+          "claim_ids": [],
+          "stat_key_count": 0,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "4.4",
+            "4.4a"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:mercurial-scimitar",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-mercurial-scimitar-effect-cc-immunity-duration-20261209",
+            "assetdepth-7.2-item-mercurial-scimitar-effect-cooldown-20261209",
+            "assetdepth-7.2-item-mercurial-scimitar-effect-duration-20261209",
+            "assetdepth-7.2-item-mercurial-scimitar-effect-rule-20261209",
+            "assetdepth-7.2-item-mercurial-scimitar-effect-slow-resistance-ratio-20261209",
+            "assetdepth-7.2-item-mercurial-scimitar-effect-tenacity-ratio-20261209",
+            "assetdepth-7.2-item-mercurial-scimitar-price-20261209",
+            "assetdepth-7.2-item-mercurial-scimitar-stats-attack-damage-20261209",
+            "assetdepth-7.2-item-mercurial-scimitar-stats-lifesteal-20261209",
+            "assetdepth-7.2-item-mercurial-scimitar-stats-magic-resistance-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [
+            "7.2"
+          ],
+          "supplemental_publisher_patches": [
+            "7.2",
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:mercury-s-treads",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-mercury-s-treads-price-20261209",
+            "assetdepth-7.2-item-mercury-s-treads-stats-health-20261209",
+            "assetdepth-7.2-item-mercury-s-treads-stats-health-regen-ratio-20261209",
+            "assetdepth-7.2-item-mercury-s-treads-stats-magic-resistance-20261209",
+            "assetdepth-7.2-item-mercury-s-treads-stats-tenacity-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2",
+            "7.2c"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:mikael-s-blessing",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-mikael-s-blessing-effect-cc-immunity-duration-20261209",
+            "assetdepth-7.2-item-mikael-s-blessing-effect-cooldown-20261209",
+            "assetdepth-7.2-item-mikael-s-blessing-effect-heal-range-20261209",
+            "assetdepth-7.2-item-mikael-s-blessing-effect-rule-20261209",
+            "assetdepth-7.2-item-mikael-s-blessing-price-20261209",
+            "assetdepth-7.2-item-mikael-s-blessing-stats-ability-haste-20261209",
+            "assetdepth-7.2-item-mikael-s-blessing-stats-heal-shield-power-20261209",
+            "assetdepth-7.2-item-mikael-s-blessing-stats-health-20261209",
+            "assetdepth-7.2-item-mikael-s-blessing-stats-mana-regen-ratio-20261209",
+            "assetdepth-7.2c-item-mikael-s-blessing-effect-cooldown-20261209",
+            "assetdepth-7.2c-item-mikael-s-blessing-effect-rule-20261209",
+            "assetdepth-7.2c-item-mikael-s-blessing-stats-heal-shield-power-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2",
+            "7.2c"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:morellonomicon",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3f-morello-price",
+            "breadth2-2.4-item-morellonomicon-effect-rule-20261209",
+            "breadth2-2.4-item-morellonomicon-price-20261209",
+            "breadth2-3.5-item-morellonomicon-price-20261209",
+            "breadth2-3.5-item-morellonomicon-stats-ability-power-20261209",
+            "breadth2-4.4-item-morellonomicon-effect-rule-20261209",
+            "family-7.2-item-morellonomicon-price-20261209",
+            "family-7.2-item-morellonomicon-stats-health-20261209",
+            "wide5-4.4b-item-morellonomicon-price-20261209",
+            "wide5-4.4b-item-morellonomicon-stats-health-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:mortal-reminder",
+          "strict_identity": true,
+          "claim_ids": [
+            "accel-7.3-item-mortal-reminder-effect-rule-20261209",
+            "itemdepth2-7.0-item-mortal-reminder-effect-purchase-exclusivity-20261209",
+            "riftitem-7.3-item-mortal-reminder-effect-duration-20261209",
+            "riftitem-7.3-item-mortal-reminder-effect-grievous-wounds-ratio-20261209",
+            "riftitem-7.3-item-mortal-reminder-price-20261209",
+            "riftitem-7.3-item-mortal-reminder-stats-armor-penetration-20261209",
+            "riftitem-7.3-item-mortal-reminder-stats-attack-damage-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:muramana",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-muramana-effect-ability-max-mana-ratio-melee-20261209",
+            "itembreadth-7.3-item-muramana-effect-ability-max-mana-ratio-ranged-20261209",
+            "itembreadth-7.3-item-muramana-effect-ad-max-mana-ratio-20261209",
+            "itembreadth-7.3-item-muramana-effect-mana-refund-ratio-20261209",
+            "itembreadth-7.3-item-muramana-effect-on-hit-max-mana-ratio-20261209",
+            "itembreadth-7.3-item-muramana-effect-rule-20261209",
+            "itembreadth-7.3-item-muramana-price-20261209",
+            "itembreadth-7.3-item-muramana-stats-ability-haste-20261209",
+            "itembreadth-7.3-item-muramana-stats-attack-damage-20261209",
+            "itemdepth2-7.0-item-muramana-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:nashor-s-tooth",
+          "strict_identity": true,
+          "claim_ids": [
+            "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209",
+            "targeted-7.3-item-nashor-s-tooth-price-20261209",
+            "targeted-7.3-item-nashor-s-tooth-stats-ability-power-20261209",
+            "targeted-7.3-item-nashor-s-tooth-stats-attack-speed-bonus-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:navori-quickblades",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209",
+            "breadth2-7.1b-item-navori-quickblades-price-20261209",
+            "breadth2-7.1b-item-navori-quickblades-stats-attack-damage-20261209",
+            "breadth2-7.1b-item-navori-quickblades-stats-attack-speed-bonus-20261209",
+            "breadth2-7.1b-item-navori-quickblades-stats-movement-speed-bonus-20261209",
+            "breadth2-7.2b-item-navori-quickblades-price-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:needlessly-large-rod",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2-item-needlessly-large-rod-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:negatron-cloak",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-negatron-cloak-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:noonquiver",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-noonquiver-price-20261209",
+            "itembreadth-7.3-item-noonquiver-stats-attack-damage-20261209",
+            "itembreadth-7.3-item-noonquiver-stats-critical-chance-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:null-magic-mantle",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-null-magic-mantle-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:oblivion-orb",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth2-2.4-item-oblivion-orb-effect-rule-20261209",
+            "breadth2-2.4-item-oblivion-orb-price-20261209",
+            "breadth2-2.4-item-oblivion-orb-stats-ability-power-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.0"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:oceanid-s-trident",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth-4.4-item-oceanid-s-trident-effect-duration-20261209",
+            "breadth-4.4-item-oceanid-s-trident-effect-rule-20261209",
+            "breadth-4.4-item-oceanid-s-trident-price-20261209",
+            "breadth-4.4-item-oceanid-s-trident-stats-ability-power-20261209",
+            "breadth-4.4-item-oceanid-s-trident-stats-health-20261209",
+            "family-7.2-item-oceanid-s-trident-stats-ability-power-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:overlord-s-bloodmail",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth2-7.0d-item-overlord-s-bloodmail-effect-rule-20261209",
+            "breadth2-7.0d-item-overlord-s-bloodmail-price-20261209",
+            "breadth2-7.0d-item-overlord-s-bloodmail-stats-attack-damage-20261209",
+            "breadth2-7.0d-item-overlord-s-bloodmail-stats-health-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.0d"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:phage",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-phage-effect-bonus-movement-speed-flat-20261209",
+            "itembreadth-7.3-item-phage-effect-duration-20261209",
+            "itembreadth-7.3-item-phage-effect-movement-speed-ranged-flat-20261209",
+            "itembreadth-7.3-item-phage-effect-rule-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:phantom-dancer",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3-pd-duration",
+            "7.3-pd-ms",
+            "7.3-pd-price",
+            "7.3-pd-stack-as",
+            "7.3-pd-stacks",
+            "accel-7.3-item-phantom-dancer-effect-rule-20261209",
+            "wide4-7.0-item-phantom-dancer-effect-rule-20261209",
+            "wide5-4.2a-item-phantom-dancer-effect-attack_speed_granted-20261209",
+            "wide5-4.2a-item-phantom-dancer-price-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:pickaxe",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth2-7.3-item-pickaxe-price-20261209",
+            "breadth2-7.3-item-pickaxe-stats-attack-damage-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:plated-steelcaps",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-plated-steelcaps-effect-champion-attack-damage-reduction-20261209",
+            "assetdepth-7.2-item-plated-steelcaps-effect-rule-20261209",
+            "assetdepth-7.2-item-plated-steelcaps-price-20261209",
+            "assetdepth-7.2-item-plated-steelcaps-stats-armor-20261209",
+            "assetdepth-7.2-item-plated-steelcaps-stats-health-regen-ratio-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:quicksilver-sash",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-quicksilver-sash-effect-cc-immunity-duration-20261209",
+            "assetdepth-7.2-item-quicksilver-sash-effect-cooldown-20261209",
+            "assetdepth-7.2-item-quicksilver-sash-effect-duration-20261209",
+            "assetdepth-7.2-item-quicksilver-sash-effect-rule-20261209",
+            "assetdepth-7.2-item-quicksilver-sash-effect-slow-resistance-ratio-20261209",
+            "assetdepth-7.2-item-quicksilver-sash-effect-tenacity-ratio-20261209",
+            "assetdepth-7.2-item-quicksilver-sash-price-20261209",
+            "assetdepth-7.2-item-quicksilver-sash-stats-magic-resistance-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [
+            "7.2"
+          ],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:rabadon-s-deathcap",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-rabadon-s-deathcap-effect-ap-amp-ratio-20261209",
+            "family-7.2-item-rabadon-s-deathcap-effect-rule-20261209",
+            "family-7.2-item-rabadon-s-deathcap-stats-ability-power-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:radiant-virtue",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-radiant-virtue-price-20261209",
+            "itembreadth-7.3-item-radiant-virtue-stats-ability-haste-20261209",
+            "itembreadth-7.3-item-radiant-virtue-stats-armor-20261209",
+            "itembreadth-7.3-item-radiant-virtue-stats-magic-resistance-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "6.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:randuin-s-omen",
+          "strict_identity": true,
+          "claim_ids": [
+            "wide5-4.4b-item-randuin-s-omen-effect-rule-20261209",
+            "wide5-4.4b-item-randuin-s-omen-price-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.1e"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:rapid-firecannon",
+          "strict_identity": true,
+          "claim_ids": [
+            "accel-7.3-item-rapid-firecannon-effect-rule-20261209",
+            "riftitem-7.3-item-rapid-firecannon-effect-attack-range-cap-20261209",
+            "riftitem-7.3-item-rapid-firecannon-effect-attack-range-ratio-20261209",
+            "riftitem-7.3-item-rapid-firecannon-effect-energized-magic-damage-20261209",
+            "riftitem-7.3-item-rapid-firecannon-price-20261209",
+            "riftitem-7.3-item-rapid-firecannon-stats-attack-speed-bonus-20261209",
+            "riftitem-7.3-item-rapid-firecannon-stats-critical-chance-20261209",
+            "riftitem-7.3-item-rapid-firecannon-stats-movement-speed-bonus-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:recurve-bow",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth2-7.3-item-recurve-bow-price-20261209",
+            "breadth2-7.3-item-recurve-bow-stats-attack-speed-bonus-20261209",
+            "target6-4.4-item-recurve-bow-effect-rule-20261209",
+            "wide3-7.0-item-recurve-bow-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:redemption",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-redemption-effect-cooldown-20261209",
+            "assetdepth-7.2-item-redemption-effect-delay-20261209",
+            "assetdepth-7.2-item-redemption-effect-heal-range-20261209",
+            "assetdepth-7.2-item-redemption-effect-rule-20261209",
+            "assetdepth-7.2-item-redemption-effect-target-max-health-true-damage-ratio-20261209",
+            "assetdepth-7.2-item-redemption-price-20261209",
+            "assetdepth-7.2-item-redemption-stats-ability-haste-20261209",
+            "assetdepth-7.2-item-redemption-stats-ability-power-20261209",
+            "assetdepth-7.2-item-redemption-stats-heal-shield-power-20261209",
+            "assetdepth-7.2-item-redemption-stats-health-20261209",
+            "assetdepth-7.2-item-redemption-stats-mana-regen-ratio-20261209",
+            "itemdepth2-7.0-item-redemption-effect-purchase-exclusivity-20261209",
+            "riftitem-7.0-item-redemption-effect-rule-20261209",
+            "riftitem-7.0-item-redemption-effect-salvation-period-20261209",
+            "riftitem-7.0-item-redemption-effect-salvation-periodic-heal-20261209",
+            "riftitem-7.0-item-redemption-effect-salvation-range-20261209",
+            "riftitem-7.0-item-redemption-stats-ability-haste-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.0",
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:relic-shield",
+          "strict_identity": true,
+          "claim_ids": [
+            "itemdepth2-3.4-item-relic-shield-effect-heal-range-20261209",
+            "itemdepth2-3.4-item-relic-shield-effect-rule-20261209",
+            "itemdepth2-3.4-item-relic-shield-price-20261209",
+            "itemdepth2-3.4-item-relic-shield-stats-health-20261209",
+            "itemdepth2-4.3-item-relic-shield-effect-charge-recharge-20261209",
+            "itemdepth2-4.3-item-relic-shield-effect-execute-health-ratio-20261209",
+            "itemdepth2-4.3-item-relic-shield-effect-gold-per-trigger-20261209",
+            "itemdepth2-4.3-item-relic-shield-effect-heal-range-20261209",
+            "itemdepth2-4.3-item-relic-shield-effect-max-charges-20261209",
+            "itemdepth2-4.3-item-relic-shield-effect-quest-gold-20261209",
+            "itemdepth2-4.3-item-relic-shield-effect-rule-20261209",
+            "itemdepth2-4.3-item-relic-shield-price-20261209",
+            "itemdepth2-4.3-item-relic-shield-stats-health-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "5.0",
+            "7.0"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:riftmaker",
+          "strict_identity": true,
+          "claim_ids": [
+            "family-7.2-item-riftmaker-effect-rule-20261209",
+            "family-7.2-item-riftmaker-price-20261209",
+            "family-7.2-item-riftmaker-stats-ability-power-20261209",
+            "family-7.2-item-riftmaker-stats-health-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:ring-of-revelation",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2-item-ring-of-revelation-price-20261209",
+            "itembreadth-7.2-item-ring-of-revelation-stats-ability-haste-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:rod-of-ages",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3f-rod-hp-stack",
+            "7.3f-rod-mana-refund",
+            "7.3f-rod-mana-stack",
+            "7.3f-rod-price",
+            "itemdepth2-7.0-item-rod-of-ages-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2",
+            "7.3f"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:ruby-crystal",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-ruby-crystal-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:runaan-s-hurricane",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3-runaans-as",
+            "7.3-runaans-price",
+            "7.3-runaans-ratio",
+            "7.3-runaans-rule",
+            "7.3-runaans-targets",
+            "itembreadth-7.3-item-runaan-s-hurricane-effect-bolt-damage-ratio-20261209",
+            "itembreadth-7.3-item-runaan-s-hurricane-effect-bolt-targets-20261209",
+            "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
+            "itembreadth-7.3-item-runaan-s-hurricane-price-20261209",
+            "itembreadth-7.3-item-runaan-s-hurricane-stats-attack-speed-bonus-20261209",
+            "itembreadth-7.3-item-runaan-s-hurricane-stats-movement-speed-bonus-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:rylai-s-crystal-scepter",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2-item-rylai-s-crystal-scepter-stats-health-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:seeker-s-armguard",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-seeker-s-armguard-effect-cooldown-20261209",
+            "assetdepth-7.2-item-seeker-s-armguard-effect-duration-20261209",
+            "assetdepth-7.2-item-seeker-s-armguard-effect-rule-20261209",
+            "assetdepth-7.2-item-seeker-s-armguard-price-20261209",
+            "assetdepth-7.2-item-seeker-s-armguard-stats-ability-power-20261209",
+            "assetdepth-7.2-item-seeker-s-armguard-stats-armor-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [
+            "7.2"
+          ],
+          "supplemental_publisher_patches": [
+            "7.2",
+            "7.2e"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:seraph-s-embrace",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-seraph-s-embrace-effect-ap-max-mana-ratio-20261209",
+            "assetdepth-7.2-item-seraph-s-embrace-effect-cooldown-20261209",
+            "assetdepth-7.2-item-seraph-s-embrace-effect-rule-20261209",
+            "assetdepth-7.2-item-seraph-s-embrace-effect-shield-max-mana-ratio-20261209",
+            "assetdepth-7.2-item-seraph-s-embrace-stats-ability-haste-20261209",
+            "assetdepth-7.2-item-seraph-s-embrace-stats-ability-power-20261209",
+            "itemdepth2-7.0-item-seraph-s-embrace-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2",
+            "7.2a"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:serpent-s-fang",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth-3.4-item-serpent-s-fang-effect-duration-20261209",
+            "breadth-3.4-item-serpent-s-fang-effect-rule-20261209",
+            "breadth-3.4-item-serpent-s-fang-price-20261209",
+            "breadth-3.4-item-serpent-s-fang-stats-attack-damage-20261209",
+            "breadth-4.4-item-serpent-s-fang-effect-rule-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "4.4"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:serrated-dirk",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-serrated-dirk-price-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "source_limited_effect_semantics",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:serylda-s-grudge",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-serylda-s-grudge-effect-duration-20261209",
+            "itembreadth-7.3-item-serylda-s-grudge-effect-health-threshold-ratio-20261209",
+            "itembreadth-7.3-item-serylda-s-grudge-effect-rule-20261209",
+            "itembreadth-7.3-item-serylda-s-grudge-effect-slow-20261209",
+            "itembreadth-7.3-item-serylda-s-grudge-price-20261209",
+            "itembreadth-7.3-item-serylda-s-grudge-stats-armor-penetration-20261209",
+            "itembreadth-7.3-item-serylda-s-grudge-stats-attack-damage-20261209",
+            "itemdepth2-7.0-item-serylda-s-grudge-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:sheen",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth-4.4-item-sheen-price-20261209",
+            "focus3-2.2-item-sheen-price-20261209",
+            "itemdepth2-7.0-item-sheen-effect-purchase-exclusivity-20261209",
+            "wide3-7.0-item-sheen-effect-rule-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:shurelya-s-battlesong",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-shurelya-s-battlesong-effect-cooldown-20261209",
+            "assetdepth-7.2-item-shurelya-s-battlesong-effect-duration-20261209",
+            "assetdepth-7.2-item-shurelya-s-battlesong-effect-movement-speed-ratio-20261209",
+            "assetdepth-7.2-item-shurelya-s-battlesong-effect-rule-20261209",
+            "assetdepth-7.2-item-shurelya-s-battlesong-price-20261209",
+            "assetdepth-7.2-item-shurelya-s-battlesong-stats-ability-haste-20261209",
+            "assetdepth-7.2-item-shurelya-s-battlesong-stats-ability-power-20261209",
+            "assetdepth-7.2-item-shurelya-s-battlesong-stats-mana-regen-ratio-20261209",
+            "assetdepth-7.2-item-shurelya-s-battlesong-stats-movement-speed-bonus-20261209",
+            "assetdepth-7.3-item-shurelya-s-battlesong-stats-movement-speed-bonus-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:spear-of-shojin",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth-5.0-item-spear-of-shojin-effect-cooldown-20261209",
+            "breadth-5.0-item-spear-of-shojin-effect-rule-20261209",
+            "breadth-5.0-item-spear-of-shojin-price-20261209",
+            "breadth-5.0-item-spear-of-shojin-stats-attack-damage-20261209",
+            "breadth-5.0-item-spear-of-shojin-stats-health-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.0"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:spectral-sickle",
+          "strict_identity": true,
+          "claim_ids": [
+            "itemdepth2-3.4-item-spectral-sickle-effect-gold-per-trigger-20261209",
+            "itemdepth2-3.4-item-spectral-sickle-effect-rule-20261209",
+            "itemdepth2-3.4-item-spectral-sickle-price-20261209",
+            "itemdepth2-4.3-item-spectral-sickle-effect-charge-recharge-20261209",
+            "itemdepth2-4.3-item-spectral-sickle-effect-gold-per-trigger-20261209",
+            "itemdepth2-4.3-item-spectral-sickle-effect-heal-range-20261209",
+            "itemdepth2-4.3-item-spectral-sickle-effect-max-charges-20261209",
+            "itemdepth2-4.3-item-spectral-sickle-effect-quest-gold-20261209",
+            "itemdepth2-4.3-item-spectral-sickle-effect-rule-20261209",
+            "itemdepth2-4.3-item-spectral-sickle-price-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "5.0",
+            "7.0"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:spectre-s-cowl",
+          "strict_identity": true,
+          "claim_ids": [
+            "itemdepth2-6.0-item-spectre-s-cowl-price-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "source_limited_effect_semantics",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:spellslinger-s-shoes",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-spellslinger-s-shoes-effect-minion-bonus-true-damage-20261209",
+            "assetdepth-7.2-item-spellslinger-s-shoes-effect-rule-20261209",
+            "assetdepth-7.2-item-spellslinger-s-shoes-price-20261209",
+            "assetdepth-7.2-item-spellslinger-s-shoes-stats-ability-power-20261209",
+            "assetdepth-7.2-item-spellslinger-s-shoes-stats-flat-magic-penetration-20261209",
+            "assetdepth-7.2-item-spellslinger-s-shoes-stats-magic-penetration-ratio-20261209",
+            "assetdepth-7.2-item-spellslinger-s-shoes-stats-mana-regen-ratio-20261209"
+          ],
+          "stat_key_count": 5,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:staff-of-flowing-water",
+          "strict_identity": true,
+          "claim_ids": [
+            "itemdepth2-7.1b-item-staff-of-flowing-water-stats-mana-regen-ratio-20261209",
+            "riftitem-7.3-item-staff-of-flowing-water-effect-duration-20261209",
+            "riftitem-7.3-item-staff-of-flowing-water-effect-rapids-bonus-ap-20261209",
+            "riftitem-7.3-item-staff-of-flowing-water-effect-rapids-bonus-haste-20261209",
+            "riftitem-7.3-item-staff-of-flowing-water-effect-rule-20261209",
+            "riftitem-7.3-item-staff-of-flowing-water-price-20261209",
+            "riftitem-7.3-item-staff-of-flowing-water-stats-ability-haste-20261209",
+            "riftitem-7.3-item-staff-of-flowing-water-stats-heal-shield-power-20261209",
+            "riftitem-7.3-item-staff-of-flowing-water-stats-health-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:statikk-shiv",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3b-statikk-energized",
+            "7.3b-statikk-price",
+            "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+            "accel-7.3b-item-statikk-shiv-effect-rule-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3",
+            "7.3b"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:sterak-s-gage",
+          "strict_identity": true,
+          "claim_ids": [
+            "family-7.2-item-sterak-s-gage-effect-cooldown-20261209",
+            "family-7.2-item-sterak-s-gage-effect-rule-20261209",
+            "itemdepth2-7.0-item-sterak-s-gage-effect-purchase-exclusivity-20261209",
+            "targeted-7.3-item-sterak-s-gage-stats-tenacity-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:stormrazor",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3d-storm-bolt",
+            "7.3d-storm-ms",
+            "accel-7.3-item-stormrazor-effect-rule-20261209",
+            "accel-7.3d-item-stormrazor-effect-rule-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3",
+            "7.3d"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:stormsurge",
+          "strict_identity": true,
+          "claim_ids": [
+            "family-7.2-item-stormsurge-effect-cooldown-20261209",
+            "family-7.2-item-stormsurge-effect-rule-20261209",
+            "family-7.2-item-stormsurge-price-20261209",
+            "family-7.2-item-stormsurge-stats-ability-power-20261209",
+            "family-7.2-item-stormsurge-stats-movement-speed-bonus-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [
+            "7.2"
+          ],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:stridebreaker",
+          "strict_identity": true,
+          "claim_ids": [
+            "itemdepth2-7.2-item-stridebreaker-effect-active-damage-total-ad-ratio-20261209",
+            "itemdepth2-7.2-item-stridebreaker-effect-bonus-movement-speed-flat-20261209",
+            "itemdepth2-7.2-item-stridebreaker-effect-cooldown-20261209",
+            "itemdepth2-7.2-item-stridebreaker-effect-duration-20261209",
+            "itemdepth2-7.2-item-stridebreaker-effect-rule-20261209",
+            "itemdepth2-7.2-item-stridebreaker-effect-slow-20261209",
+            "itemdepth2-7.2-item-stridebreaker-effect-stride-duration-20261209",
+            "itemdepth2-7.2-item-stridebreaker-price-20261209",
+            "itemdepth2-7.2-item-stridebreaker-stats-attack-damage-20261209",
+            "itemdepth2-7.2-item-stridebreaker-stats-attack-speed-bonus-20261209",
+            "itemdepth2-7.2-item-stridebreaker-stats-health-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2c"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:sundered-sky",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth-6.0-item-sundered-sky-effect-rule-20261209",
+            "riftitem-5.2-item-sundered-sky-effect-cooldown-20261209",
+            "riftitem-5.2-item-sundered-sky-effect-critical-multiplier-20261209",
+            "riftitem-5.2-item-sundered-sky-effect-lightshield-heal-20261209",
+            "riftitem-5.2-item-sundered-sky-effect-rule-20261209",
+            "riftitem-5.2-item-sundered-sky-price-20261209",
+            "riftitem-5.2-item-sundered-sky-stats-ability-haste-20261209",
+            "riftitem-5.2-item-sundered-sky-stats-attack-damage-20261209",
+            "riftitem-5.2-item-sundered-sky-stats-health-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "5.2",
+            "6.0",
+            "7.1e"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:sunfire-aegis",
+          "strict_identity": true,
+          "claim_ids": [
+            "itemdepth2-7.0-item-sunfire-aegis-effect-purchase-exclusivity-20261209",
+            "riftitem-7.3-item-sunfire-aegis-effect-immolate-damage-20261209",
+            "riftitem-7.3-item-sunfire-aegis-effect-immolate-minion-multiplier-range-20261209",
+            "riftitem-7.3-item-sunfire-aegis-effect-immolate-monster-multiplier-20261209",
+            "targeted-7.3-item-sunfire-aegis-effect-rule-20261209",
+            "wide5-2.2a-item-sunfire-aegis-effect-rule-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:tear-of-the-goddess",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2-item-tear-of-the-goddess-effect-mana-per-stack-20261209",
+            "itembreadth-7.2-item-tear-of-the-goddess-price-20261209",
+            "itembreadth-7.2-item-tear-of-the-goddess-stats-ability-haste-20261209",
+            "itembreadth-7.2-item-tear-of-the-goddess-stats-mana-20261209",
+            "itembreadth-7.2a-item-tear-of-the-goddess-effect-mana-per-stack-20261209",
+            "itembreadth-7.3-item-tear-of-the-goddess-price-20261209",
+            "itemdepth2-7.0-item-tear-of-the-goddess-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2",
+            "7.2a",
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:terminus",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3-terminus-ad",
+            "7.3-terminus-as",
+            "7.3-terminus-onhit",
+            "7.3-terminus-pen",
+            "7.3-terminus-price",
+            "7.3-terminus-resist",
+            "7.3-terminus-stacks",
+            "accel-7.3-item-terminus-effect-rule-20261209",
+            "itemdepth2-7.0-item-terminus-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:the-collector",
+          "strict_identity": true,
+          "claim_ids": [
+            "accel-7.3-item-the-collector-effect-rule-20261209",
+            "riftitem-7.3-item-the-collector-effect-execute-bonus-gold-20261209",
+            "riftitem-7.3-item-the-collector-effect-execute-threshold-per-proc-20261209",
+            "riftitem-7.3-item-the-collector-effect-health-threshold-ratio-20261209",
+            "riftitem-7.3-item-the-collector-stats-attack-damage-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:thornmail",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3b-thornmail-price",
+            "itemdepth2-7.0-item-thornmail-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.0",
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:titanic-hydra",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth-5.0-item-titanic-hydra-effect-cooldown-20261209",
+            "breadth-5.0-item-titanic-hydra-effect-rule-20261209",
+            "breadth-5.0-item-titanic-hydra-price-20261209",
+            "breadth-5.0-item-titanic-hydra-stats-health-20261209",
+            "breadth2-7.0d-item-titanic-hydra-effect-rule-20261209",
+            "breadth2-7.0d-item-titanic-hydra-stats-attack-damage-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "5.0",
+            "5.0a",
+            "7.0d"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:trinity-force",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth2-7.1b-item-trinity-force-effect-rule-20261209",
+            "breadth2-7.1b-item-trinity-force-stats-health-20261209",
+            "itemdepth2-7.0-item-trinity-force-effect-purchase-exclusivity-20261209",
+            "targeted-7.3-item-trinity-force-stats-attack-damage-20261209",
+            "targeted-7.3-item-trinity-force-stats-movement-speed-bonus-20261209",
+            "wide5-4.4b-item-trinity-force-price-20261209",
+            "wide5-4.4b-item-trinity-force-stats-attack_damage-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:unending-despair",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth2-7.0d-item-unending-despair-effect-rule-20261209",
+            "breadth2-7.0d-item-unending-despair-price-20261209",
+            "breadth2-7.0d-item-unending-despair-stats-health-20261209",
+            "breadth2-7.2e-item-unending-despair-stats-health-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.0d",
+            "7.2e"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:vampiric-scepter",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-vampiric-scepter-stats-lifesteal-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:verdant-barrier",
+          "strict_identity": true,
+          "claim_ids": [
+            "family-7.2-item-verdant-barrier-effect-cooldown-20261209",
+            "family-7.2-item-verdant-barrier-effect-rule-20261209",
+            "family-7.2-item-verdant-barrier-price-20261209",
+            "family-7.2-item-verdant-barrier-stats-ability-power-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [
+            "7.2"
+          ],
+          "supplemental_publisher_patches": [
+            "7.2",
+            "7.2e"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:void-amethyst",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2-item-void-amethyst-price-20261209",
+            "itembreadth-7.2-item-void-amethyst-stats-ability-power-20261209",
+            "itembreadth-7.2-item-void-amethyst-stats-magic-penetration-ratio-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:void-staff",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2-item-void-staff-price-20261209",
+            "itembreadth-7.2-item-void-staff-stats-ability-power-20261209",
+            "itembreadth-7.2-item-void-staff-stats-magic-penetration-ratio-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:warden-s-mail",
+          "strict_identity": true,
+          "claim_ids": [
+            "focus3-2.2-item-warden-s-mail-price-20261209"
+          ],
+          "stat_key_count": 1,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [],
+          "effect_reference_disposition": "source_limited_effect_semantics",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:warmog-s-armor",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3b-warmog-threshold",
+            "accel-7.3b-item-warmog-s-armor-effect-trigger-health-threshold-20261209",
+            "breadth-6.0-item-warmog-s-armor-effect-rule-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.0",
+            "7.3b"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:whispering-circlet",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3a-circlet-harmony",
+            "7.3d-circlet-healshield",
+            "riftitem-7.3-item-whispering-circlet-effect-harmony-mana-ratio-20261209",
+            "riftitem-7.3-item-whispering-circlet-effect-mana-charge-max-per-window-20261209",
+            "riftitem-7.3-item-whispering-circlet-effect-mana-charge-window-20261209",
+            "riftitem-7.3-item-whispering-circlet-effect-mana-per-stack-20261209",
+            "riftitem-7.3-item-whispering-circlet-effect-mana-refund-ratio-20261209",
+            "riftitem-7.3-item-whispering-circlet-effect-mana-stack-cap-20261209",
+            "riftitem-7.3-item-whispering-circlet-effect-rule-20261209",
+            "riftitem-7.3-item-whispering-circlet-price-20261209",
+            "riftitem-7.3-item-whispering-circlet-stats-heal-shield-power-20261209",
+            "riftitem-7.3-item-whispering-circlet-stats-health-20261209",
+            "riftitem-7.3-item-whispering-circlet-stats-mana-20261209",
+            "riftitem-7.3-item-whispering-circlet-stats-mana-regen-ratio-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [
+            "7.3"
+          ],
+          "supplemental_publisher_patches": [
+            "7.3",
+            "7.3a",
+            "7.3d"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:winged-moonplate",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-winged-moonplate-stats-movement-speed-bonus-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:winter-s-approach",
+          "strict_identity": true,
+          "claim_ids": [
+            "breadth2-7.3-item-winter-s-approach-effect-mana-per-stack-20261209",
+            "breadth2-7.3-item-winter-s-approach-effect-mana-refund-ratio-20261209",
+            "breadth2-7.3-item-winter-s-approach-effect-rule-20261209",
+            "breadth2-7.3-item-winter-s-approach-stats-health-20261209",
+            "itemdepth2-7.0-item-winter-s-approach-effect-purchase-exclusivity-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:wit-s-end",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3-wits-as",
+            "7.3-wits-onhit",
+            "7.3-wits-tenacity",
+            "accel-7.3-item-wit-s-end-effect-rule-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:yordle-trap",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.2-item-yordle-trap-effect-movement-speed-ratio-20261209",
+            "itembreadth-7.2-item-yordle-trap-price-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:youmuu-s-ghostblade",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3b-youmuu-price",
+            "itemdepth2-7.0-item-youmuu-s-ghostblade-effect-purchase-exclusivity-20261209",
+            "riftitem-7.3-item-youmuu-s-ghostblade-effect-bonus-movement-speed-flat-20261209",
+            "riftitem-7.3-item-youmuu-s-ghostblade-effect-movement-speed-ranged-flat-20261209",
+            "riftitem-7.3-item-youmuu-s-ghostblade-effect-out-of-combat-delay-20261209",
+            "riftitem-7.3-item-youmuu-s-ghostblade-effect-rule-20261209",
+            "riftitem-7.3-item-youmuu-s-ghostblade-stats-movement-speed-bonus-20261209",
+            "wide5-2.1-item-youmuu-s-ghostblade-effect-rule-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3",
+            "7.3b"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:yun-tal-wildarrows",
+          "strict_identity": true,
+          "claim_ids": [
+            "7.3a-yun-tal-as",
+            "7.3a-yun-tal-flurry-as",
+            "7.3a-yun-tal-flurry-cd",
+            "7.3b-yun-tal-price",
+            "riftitem-7.3-item-yun-tal-wildarrows-effect-attack-cooldown-reduction-20261209",
+            "riftitem-7.3-item-yun-tal-wildarrows-effect-attack-speed-granted-20261209",
+            "riftitem-7.3-item-yun-tal-wildarrows-effect-cooldown-20261209",
+            "riftitem-7.3-item-yun-tal-wildarrows-effect-crit-cooldown-reduction-20261209",
+            "riftitem-7.3-item-yun-tal-wildarrows-effect-crit-per-attack-melee-20261209",
+            "riftitem-7.3-item-yun-tal-wildarrows-effect-crit-per-attack-ranged-20261209",
+            "riftitem-7.3-item-yun-tal-wildarrows-effect-crit-stack-cap-20261209",
+            "riftitem-7.3-item-yun-tal-wildarrows-effect-duration-20261209",
+            "riftitem-7.3-item-yun-tal-wildarrows-effect-rule-20261209",
+            "riftitem-7.3-item-yun-tal-wildarrows-price-20261209",
+            "riftitem-7.3-item-yun-tal-wildarrows-stats-attack-damage-20261209",
+            "riftitem-7.3-item-yun-tal-wildarrows-stats-attack-speed-bonus-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3",
+            "7.3a",
+            "7.3b"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:zeal",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-zeal-stats-movement-speed-bonus-20261209"
+          ],
+          "stat_key_count": 3,
+          "has_inherited_effect": false,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:zeke-s-convergence",
+          "strict_identity": true,
+          "claim_ids": [
+            "itembreadth-7.3-item-zeke-s-convergence-effect-activation-delay-max-20261209",
+            "itembreadth-7.3-item-zeke-s-convergence-effect-damage-base-20261209",
+            "itembreadth-7.3-item-zeke-s-convergence-effect-duration-20261209",
+            "itembreadth-7.3-item-zeke-s-convergence-effect-rule-20261209",
+            "itembreadth-7.3-item-zeke-s-convergence-effect-slow-20261209",
+            "itembreadth-7.3-item-zeke-s-convergence-effect-ultimate-haste-20261209",
+            "itembreadth-7.3-item-zeke-s-convergence-price-20261209",
+            "itembreadth-7.3-item-zeke-s-convergence-stats-ability-haste-20261209",
+            "itembreadth-7.3-item-zeke-s-convergence-stats-armor-20261209",
+            "itembreadth-7.3-item-zeke-s-convergence-stats-health-20261209",
+            "itembreadth-7.3-item-zeke-s-convergence-stats-magic-resistance-20261209"
+          ],
+          "stat_key_count": 4,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.3"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:zhonya-s-hourglass",
+          "strict_identity": true,
+          "claim_ids": [
+            "assetdepth-7.2-item-zhonya-s-hourglass-effect-cooldown-20261209",
+            "assetdepth-7.2-item-zhonya-s-hourglass-effect-duration-20261209",
+            "assetdepth-7.2-item-zhonya-s-hourglass-effect-rule-20261209",
+            "assetdepth-7.2-item-zhonya-s-hourglass-price-20261209",
+            "assetdepth-7.2-item-zhonya-s-hourglass-stats-ability-power-20261209",
+            "assetdepth-7.2-item-zhonya-s-hourglass-stats-armor-20261209"
+          ],
+          "stat_key_count": 2,
+          "has_inherited_effect": true,
+          "source_snapshot_patches": [],
+          "supplemental_publisher_patches": [
+            "7.2"
+          ],
+          "effect_reference_disposition": "source_terms_available_not_complete",
+          "current_admission": false
+        }
+      ],
+      "source_stat_snapshots": [
+        {
+          "entity_id": "item:blackfire-torch",
+          "source_patch": "7.2",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.mana"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:bloodletter-s-curse",
+          "source_patch": "7.2",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.health"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:banshee-s-veil",
+          "source_patch": "7.2",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "fields": [
+            "stats.ability_power",
+            "stats.magic_resistance"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:verdant-barrier",
+          "source_patch": "7.2",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "fields": [
+            "stats.ability_power",
+            "stats.magic_resistance"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:dusk-and-dawn",
+          "source_patch": "7.2",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.attack_speed_bonus",
+            "stats.health"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:echoes-of-helia",
+          "source_patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.health",
+            "stats.mana_regen_ratio"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:bandleglass-mirror",
+          "source_patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.mana_regen_ratio"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:whispering-circlet",
+          "source_patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "fields": [
+            "stats.heal_shield_power",
+            "stats.health",
+            "stats.mana",
+            "stats.mana_regen_ratio"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:diadem-of-songs",
+          "source_patch": "7.3",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "fields": [
+            "stats.heal_shield_power",
+            "stats.health",
+            "stats.mana",
+            "stats.mana_regen_ratio"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:lord-dominik-s-regard",
+          "source_patch": "7.1",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1/",
+          "fields": [
+            "stats.armor_penetration",
+            "stats.attack_damage",
+            "stats.critical_chance"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:chempunk-chainsword",
+          "source_patch": "4.4",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+          "fields": [
+            "stats.ability_haste",
+            "stats.attack_damage",
+            "stats.health"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:hollow-radiance",
+          "source_patch": "7.0",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+          "fields": [
+            "stats.ability_haste",
+            "stats.health",
+            "stats.magic_resistance"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:stormsurge",
+          "source_patch": "7.2",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "fields": [
+            "stats.ability_power",
+            "stats.flat_magic_penetration",
+            "stats.movement_speed_bonus"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:galeforce",
+          "source_patch": "7.2",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "fields": [
+            "stats.attack_damage",
+            "stats.attack_speed_bonus",
+            "stats.critical_chance",
+            "stats.movement_speed_bonus"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:hextech-rocketbelt",
+          "source_patch": "7.2",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "fields": [
+            "stats.ability_haste",
+            "stats.ability_power",
+            "stats.health"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:seeker-s-armguard",
+          "source_patch": "7.2",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "fields": [
+            "stats.ability_power",
+            "stats.armor"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:mercurial-scimitar",
+          "source_patch": "7.2",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "fields": [
+            "stats.attack_damage",
+            "stats.magic_resistance",
+            "stats.physical_vamp"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:quicksilver-sash",
+          "source_patch": "7.2",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "fields": [
+            "stats.magic_resistance"
+          ],
+          "scope": "explicit_base_stat_list_at_source_patch_not_current",
+          "current_admission": false
+        }
+      ],
+      "community_rows": [
+        {
+          "entity_id": "item:iceborn-gauntlet",
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items/iceborn-gauntlet",
+          "source_patch": "unknown",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "base_ad_ratio": 1,
+            "bonus_armor_ratio": 0.25,
+            "window_seconds": 10,
+            "field_seconds": 2,
+            "slow_ratio": 0.3,
+            "cooldown_seconds": 1.5,
+            "structure_damage_reduced": true
+          },
+          "limitation": "Area physical damage after ability; field size scales with armor; exact radius and structure coefficient unknown.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:dawnshroud",
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/items/dawnshroud",
+          "source_patch": "unknown",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "near_enemy_range_units": 400,
+            "reveal_seconds": 3,
+            "cooldown_seconds": 3
+          },
+          "limitation": "Immobilize or be immobilized near enemy champion; resistance duration unknown.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:serrated-dirk",
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items",
+          "source_patch": "unknown",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "flat_armor_penetration": 8,
+            "stat_effect_same_value": true
+          },
+          "limitation": "Stat and Sharp repeat same value; do not double count.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:hollow-radiance",
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items",
+          "source_patch": "unknown",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "immolate_minion_multiplier": 1.25,
+            "immolate_monster_multiplier": 2
+          },
+          "limitation": "Community swaps Riot 7.0 target multipliers.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:oblivion-orb",
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items/oblivion-orb",
+          "source_patch": "unknown",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "ap": 35,
+            "wounds_ratio": 0.4,
+            "wounds_seconds": 3
+          },
+          "limitation": "Enemy champion magic damage; HP absent from displayed stats, not proof of removal.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:quicksilver-sash",
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items",
+          "source_patch": "unknown",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "knockup_activation_excluded": true,
+            "knockback_activation_excluded": true
+          },
+          "limitation": "Active-use exception distinct from immunity window.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:mercurial-scimitar",
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items",
+          "source_patch": "unknown",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "knockup_activation_excluded": true,
+            "knockback_activation_excluded": true
+          },
+          "limitation": "Active-use exception; suppression not inferred.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:recurve-bow",
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items",
+          "source_patch": "unknown",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "on_hit_physical_damage": 15
+          },
+          "limitation": "Independent on-hit term listed, publisher 7.3 only restates price and AS.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:radiant-virtue",
+          "source_id": "wrpocket",
+          "source_locator": "https://wrpocket.app/en/items",
+          "source_patch": "unknown",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "max_health_gain_ratio": 0.1,
+            "heal_recipient_max_health_ratio": 0.025,
+            "duration_seconds": 6,
+            "range_units": 1200,
+            "cooldown_seconds": 60
+          },
+          "limitation": "Different health basis from 6.3; no transition date inferred.",
+          "current_admission": false
+        }
+      ],
+      "added_publisher_rows": 11,
+      "closure": "partial_source_review_no_current_admission",
       "current_admission": false
     }
   }

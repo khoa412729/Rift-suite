@@ -867,7 +867,7 @@
     "planning_only": false,
     "status": "final_static_review_closed_candidate_native_ci_pending_empirical_deferred",
     "evidence": "knowledge/rune_spell_resolution.json",
-    "next": "Continue genuinely missing single-item reference fields, especially complete patch-scoped stat sets, trigger/target details and unresolved source conflicts; no client prerequisite. Use field-depth distinctions and source lineage rather than count targets.",
+    "next": "Use normalized 177-candidate historical field history to reconcile actual same-patch contradictions and source-limited effect fields; no client prerequisite.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1457,7 +1457,7 @@
     "item_single_review": {
       "baseline": "85a4c6065c4bc3bae2708a345ed6e1538d828cd7",
       "receipt": "knowledge/item_single_review.json",
-      "status": "single_item_source_lineage_partial_ci_pending",
+      "status": "single_item_integrated_field_pass_ci_pending",
       "catalog_candidates": 177,
       "strict_identities": 175,
       "quantitative_reference_identities": 136,
@@ -1552,7 +1552,7 @@
       ],
       "recipe_dispositions": 177,
       "residual_recipe_dispositions": 20,
-      "publisher_depth_rows": 193,
+      "publisher_depth_rows": 204,
       "empirical_confirmation_required_for_static_work": false,
       "parameter_followup_rows": 50,
       "parameter_followup_identities": 36,
@@ -1616,6 +1616,24 @@
           }
         ],
         "ci": "pending"
+      },
+      "integrated_field_pass": {
+        "baseline": "e0fa111bf0cbe92c5f8044f5ca0ed899e46e5641",
+        "catalog_candidates": 177,
+        "strict_identities": 175,
+        "source_claim_links": 945,
+        "historical_full_stat_lists": 18,
+        "added_publisher_rows": 11,
+        "community_rows": 9,
+        "added_conflict_dispositions": 4,
+        "all_source_fields_closed": false,
+        "ci": "pending",
+        "prior_ci": [
+          48511360125,
+          48511360081,
+          48511360009,
+          48511360030
+        ]
       }
     }
   }

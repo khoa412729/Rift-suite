@@ -1351,7 +1351,7 @@ def single_item_depth_catalog(review, candidate_ids):
     for row in data.get("publisher_fields", []):
         entity, patch = row["entity_id"], row["source_patch"]
         if (entity not in candidate_ids or (entity, patch) in fields
-                or patch not in ("2.4","3.1","4.4","4.4a","5.0","5.0a","5.2","6.0","6.3","7.0","7.0d","7.1e","7.1g","7.2","7.2a","7.2c","7.2e","7.3","7.3a","7.3b","7.3d","7.3f","7.3g","7.3h")
+                or patch not in ("2.4","3.1","4.4","4.4a","4.4b","5.0","5.0a","5.2","6.0","6.3","7.0","7.0d","7.1","7.1e","7.1g","7.2","7.2a","7.2b","7.2c","7.2e","7.3","7.3a","7.3b","7.3d","7.3f","7.3g","7.3h")
                 or row["source_locator"] != _single_item_publisher_url(patch)
                 or row["source_id"] != "riot_global"
                 or row["map"] != "summoners_rift" or row["mode"] != "standard_balance"
@@ -1453,19 +1453,20 @@ def single_item_field_review(projection):
         stat_keys={"ad","ap","hp","health","armor","mr","ability_haste","attack_speed_ratio","crit_ratio","mana","movement_speed","movement_speed_ratio","adaptive_ad","adaptive_ap","omnivamp_ratio","lifesteal_ratio","physical_vamp_ratio","flat_armor_penetration","flat_magic_pen","armor_penetration_ratio","magic_pen_ratio","heal_shield_ratio","tenacity_ratio","mana_regen_ratio","base_mana_regen_ratio","health_regen_ratio"}
         stats=bool(acquisition.get("stats") or row["stat_claims"] or has("stats") or row["historical_static_modifiers"] or any(stat_keys.intersection(v["parameters"]) for v in row["publisher_depth"]))
         recipe=bool(acquisition or row["historical_recipe"] or row.get("community_recipe") or has("recipe") or any(v["parameters"].get("no_recipe") is True for v in row["publisher_depth"]))
-        effect=bool(row["effect_claims"] or row["rule_claim_ids"] or row["community_reference"] or row.get("residual_community_reference") or has("effect") or any(set(v["parameters"])-stat_keys-{"price","no_recipe"}-{k for k in v["parameters"] if k.endswith("_removed")} for v in row["publisher_depth"]))
-        conflict=bool(row["depth_conflicts"] or any(v["status"]=="conflict" for v in row["effect_claims"]+row["price_claims"]+row["stat_claims"]))
+        effect=bool(row["effect_claims"] or row["rule_claim_ids"] or row["community_reference"] or row.get("residual_community_reference") or row.get("integrated_community_reference") or has("effect") or any(set(v["parameters"])-stat_keys-{"price","no_recipe"}-{k for k in v["parameters"] if k.endswith("_removed")} for v in row["publisher_depth"]))
+        conflict=bool(row["depth_conflicts"] or row.get("same_patch_stat_disagreements") or any(v["status"]=="conflict" for v in row["effect_claims"]+row["price_claims"]+row["stat_claims"]))
         residual=row.get("residual_depth_review") or {}
         parameters={k for v in row["publisher_depth"] for k in v["parameters"]}
         parameters.update((row.get("community_reference") or {}).get("parameters", {}))
         parameters.update((row.get("residual_community_reference") or {}).get("parameters", {}))
+        parameters.update((row.get("integrated_community_reference") or {}).get("parameters", {}))
         effect_fields={v["field"] for v in row["effect_claims"]}
         timing=any(any(t in k for t in ("cooldown","duration","window","interval","period","stack","threshold","cap","delay","charge")) for k in parameters|effect_fields)
         exceptions=any(any(t in k for t in ("melee","ranged","monster","minion","structure","excluded","immunity","exclusivity")) for k in parameters|effect_fields)
         rule=bool(row["rule_claim_ids"] or (residual.get("field_claim_ids") or {}).get("effect.rule"))
         fields={"identity_and_availability":"candidate_not_current_shop_verified",
                 "price":"reference_only" if price else "missing_reference",
-                "complete_stat_set":"partial_or_inherited_reference" if stats else "missing_reference",
+                "complete_stat_set":"historical_full_list_reference" if row.get("historical_stat_snapshots") else ("partial_or_inherited_reference" if stats else "missing_reference"),
                 "recipe_or_upgrade":acquisition.get("kind","reference_only") if recipe else "missing_or_not_applicable_unresolved",
                 "all_effect_components":"partial_or_inherited_reference" if effect else "missing_or_not_applicable_unresolved",
                 "activation_and_targets":"partial_rule_reference" if rule else "review_required",
@@ -1524,6 +1525,126 @@ def residual_single_item_depth_catalog(review, records, receipt, candidate_ids):
             _number(value)
         community[entity] = row
     return out, community
+
+
+# Normalize base-stat terms only; never fold temporary effects into base stats.
+SINGLE_ITEM_STAT_PARAMETERS = {
+    "ad":"stats.attack_damage", "ap":"stats.ability_power", "health":"stats.health",
+    "hp":"stats.health", "mana":"stats.mana", "armor":"stats.armor", "mr":"stats.magic_resistance",
+    "ability_haste":"stats.ability_haste", "attack_speed_ratio":"stats.attack_speed_bonus",
+    "crit_ratio":"stats.critical_chance", "movement_speed_ratio":"stats.movement_speed_bonus",
+    "movement_speed":"stats.movement_speed_flat", "flat_armor_penetration":"stats.flat_armor_penetration",
+    "flat_magic_pen":"stats.flat_magic_penetration", "armor_penetration_ratio":"stats.armor_penetration",
+    "magic_pen_ratio":"stats.magic_penetration_ratio", "lifesteal_ratio":"stats.lifesteal",
+    "physical_vamp_ratio":"stats.physical_vamp", "omnivamp_ratio":"stats.omnivamp",
+    "heal_shield_ratio":"stats.heal_shield_power", "tenacity_ratio":"stats.tenacity",
+    "base_mana_regen_ratio":"stats.mana_regen_ratio", "mana_regen_ratio":"stats.mana_regen_ratio",
+    "health_regen_ratio":"stats.health_regen_ratio", "adaptive_ad":"stats.adaptive_attack_damage",
+    "adaptive_ap":"stats.adaptive_ability_power",
+}
+SINGLE_ITEM_STAT_REMOVALS = {
+    "attack_damage_removed":"stats.attack_damage", "attack_speed_removed":"stats.attack_speed_bonus",
+    "ability_haste_removed":"stats.ability_haste", "health_removed":"stats.health",
+    "mana_removed":"stats.mana", "armor_removed":"stats.armor", "mr_removed":"stats.magic_resistance",
+    "crit_removed":"stats.critical_chance", "movement_speed_removed":"stats.movement_speed_bonus",
+    "physical_vamp_removed":"stats.physical_vamp", "omnivamp_removed":"stats.omnivamp",
+    "heal_shield_removed":"stats.heal_shield_power", "health_regen_removed":"stats.health_regen_ratio",
+}
+
+
+def integrated_single_item_fields(review, records, receipt, candidate_ids):
+    """Validate all-candidate pointer inventory; never admit source data."""
+    data=review.get("depth_review",{}).get("integrated_field_pass")
+    if not data:
+        return {}, {}, {}
+    rows=data["rows"]
+    if len(rows)!=len(candidate_ids) or {r["entity_id"] for r in rows}!=candidate_ids:
+        raise ValueError("integrated single item coverage mismatch")
+    by_id={r["id"]:r for r in records}
+    entries={}
+    for row in rows:
+        e=row["entity_id"]
+        if row["current_admission"] is not False or row["strict_identity"]!=(e in receipt["catalog_ids"]):
+            raise ValueError("invalid integrated item admission")
+        ids=row["claim_ids"]
+        if len(ids)!=len(set(ids)):
+            raise ValueError("duplicate integrated claim")
+        for cid in ids:
+            claim=by_id.get(cid); scope=receipt["reviewed_claims"].get(cid)
+            if (not claim or not scope or scope["map"]!="summoners_rift"
+                    or receipt["aliases"].get(claim["entity_id"],claim["entity_id"])!=e
+                    or claim["domain"]!="item" or claim["region"]!="global"
+                    or claim["mode"]!="standard_balance" or claim["source_id"]!="riot_global"
+                    or claim["value"] is None or patch_order(claim["patch"])>patch_order("7.3h")
+                    or any(scope[k]!=claim[k] for k in ("entity_id","patch","field","source_locator"))):
+                raise ValueError("invalid integrated source pointer")
+        entries[e]=row
+    snapshots={}
+    for row in data["source_stat_snapshots"]:
+        e,patch=row["entity_id"],row["source_patch"]
+        if (e not in entries or row["current_admission"] is not False
+                or row["source_locator"]!=_single_item_publisher_url(patch)
+                or not row["fields"] or len(row["fields"])!=len(set(row["fields"]))
+                or any(f not in SINGLE_ITEM_STAT_PARAMETERS.values() for f in row["fields"])):
+            raise ValueError("invalid historical stat snapshot")
+        snapshots.setdefault(e,[]).append(row)
+    communities={}
+    for row in data["community_rows"]:
+        e=row["entity_id"]
+        if (e not in entries or e in communities or row["source_id"]!="wrpocket"
+                or not row["source_locator"].startswith("https://wrpocket.app/")
+                or row["source_patch"]!="unknown" or row["map"]!="summoners_rift"
+                or row["mode"]!="standard_balance" or row["current_admission"] is not False
+                or row["upstream_independence"]!="unresolved"):
+            raise ValueError("invalid integrated community source")
+        for value in row["parameters"].values():
+            if type(value) is not bool:
+                _number(value)
+        communities[e]=row
+    return entries,snapshots,communities
+
+
+def single_item_stat_history(row, records_by_id):
+    """Normalize and deduplicate historical stat claims; never combine patches."""
+    groups={}
+    def add(field,patch,source,locator,state,value,reference):
+        key=(field,patch,source,locator,state,value)
+        groups.setdefault(key,set()).add(reference)
+    for cid in (row.get("integrated_field_review") or {}).get("claim_ids",[]):
+        claim=records_by_id[cid]
+        if claim["field"].startswith("stats.") and type(claim["value"]) in (int,float):
+            add(claim["field"],claim["patch"],claim["source_id"],claim["source_locator"],"reported_value",claim["value"],cid)
+    for ref in row["publisher_depth"]:
+        for k,v in ref["parameters"].items():
+            if k in SINGLE_ITEM_STAT_PARAMETERS and type(v) in (int,float):
+                add(SINGLE_ITEM_STAT_PARAMETERS[k],ref["source_patch"],ref["source_id"],ref["source_locator"],"reported_value",v,"publisher_depth:"+k)
+            elif k in SINGLE_ITEM_STAT_REMOVALS and v is True:
+                add(SINGLE_ITEM_STAT_REMOVALS[k],ref["source_patch"],ref["source_id"],ref["source_locator"],"removed",None,"publisher_depth:"+k)
+    for ref in row["historical_static_modifiers"]:
+        add(ref["field"],ref["source_patch"],"riot_global",ref["source_locator"],"reported_value",ref["value"],"static_modifier:"+ref["field"])
+    for kind in ("residual_recipe_reference",):
+        ref=row.get(kind) or {}
+        for k,v in ref.get("stats",{}).items():
+            if k in SINGLE_ITEM_STAT_PARAMETERS and type(v) in (int,float):
+                add(SINGLE_ITEM_STAT_PARAMETERS[k],ref["source_patch"],ref["source_id"],ref["source_locator"],"reported_value",v,kind+":"+k)
+    return [{"field":f,"source_patch":p,"source_id":s,"source_locator":loc,"state":state,
+             "value":value,"references":sorted(ids),"current_admission":False}
+            for (f,p,s,loc,state,value),ids in sorted(groups.items(),key=lambda kv:repr(kv[0]))]
+
+
+def single_item_stat_disagreements(history):
+    groups={}
+    for ref in history:
+        if ref["source_id"]=="riot_global":
+            groups.setdefault((ref["field"],ref["source_patch"]),[]).append(ref)
+    out=[]
+    for (field,patch),refs in sorted(groups.items()):
+        values={0 if x["state"]=="removed" else x["value"] for x in refs}
+        if len(values)>1:
+            out.append({"field":field,"source_patch":patch,"candidate_values":sorted(values),
+                        "references":sorted({r for x in refs for r in x["references"]}),
+                        "status":"same_patch_disagreement","current_admission":False})
+    return out
 
 
 def single_item_profiles(records, demand, review):
@@ -1589,6 +1710,7 @@ def single_item_profiles(records, demand, review):
     residual_recipes = residual_recipe_catalog(review, set(candidates))
     depth = single_item_depth_catalog(review, set(candidates))
     residual_depth, residual_community = residual_single_item_depth_catalog(review, records, receipt, set(candidates))
+    integrated, snapshots, integrated_community = integrated_single_item_fields(review, records, receipt, set(candidates))
     conflicts = review.get("depth_review", {}).get("source_conflicts", [])
     records_by_id = {r["id"]: r for r in records}
     rows = []
@@ -1617,6 +1739,9 @@ def single_item_profiles(records, demand, review):
             "community_reference": community.get(entity),
             "residual_depth_review": residual_depth.get(entity),
             "residual_community_reference": residual_community.get(entity),
+            "integrated_field_review": integrated.get(entity),
+            "historical_stat_snapshots": snapshots.get(entity, []),
+            "integrated_community_reference": integrated_community.get(entity),
             "publisher_depth": [v for (e,p),v in depth.items() if e == entity],
             "depth_arithmetic_keys": sorted(k for k, spec in SINGLE_ITEM_DEPTH_REFERENCES.items() if spec[0] == entity and (entity,spec[1]) in depth),
             "depth_conflicts": [v for v in conflicts if v["entity_id"] == entity],
@@ -1627,6 +1752,8 @@ def single_item_profiles(records, demand, review):
             "current_complete_formula": None,
             "current_passive_absent_confirmed": False,
         }
+        row["normalized_publisher_stat_history"] = single_item_stat_history(row, records_by_id)
+        row["same_patch_stat_disagreements"] = single_item_stat_disagreements(row["normalized_publisher_stat_history"])
         row["deduplicated_source_index"] = single_item_source_index(row, records_by_id)
         rows.append(row)
     if len(rows) != len(candidates) or {r["entity_id"] for r in rows} != set(candidates):
@@ -1697,6 +1824,7 @@ def single_item_source_index(row, records_by_id):
         groups.setdefault(key, set()).add(claim)
     claim_ids = set(row["rule_claim_ids"])
     claim_ids.update((row.get("residual_depth_review") or {}).get("strict_publisher_claim_ids", []))
+    claim_ids.update((row.get("integrated_field_review") or {}).get("claim_ids", []))
     for claim in row["price_claims"] + row["stat_claims"] + row["effect_claims"]:
         claim_ids.update(claim["history_claim_ids"])
     for claim_id in sorted(claim_ids):
@@ -1705,7 +1833,7 @@ def single_item_source_index(row, records_by_id):
             add(claim["source_id"], claim["source_locator"], claim["patch"], claim_id)
     for ref in row["publisher_depth"]:
         add(ref["source_id"], ref["source_locator"], ref["source_patch"], "publisher_depth")
-    for key in ("historical_recipe", "community_recipe", "residual_recipe_reference", "community_reference", "residual_community_reference"):
+    for key in ("historical_recipe", "community_recipe", "residual_recipe_reference", "community_reference", "residual_community_reference", "integrated_community_reference"):
         ref = row.get(key)
         if ref:
             add(ref.get("source_id", "riot_global"), ref.get("source_locator"), ref.get("source_patch", "unknown"), key)

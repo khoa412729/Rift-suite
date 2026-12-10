@@ -306,3 +306,41 @@ class SingleItemReview(unittest.TestCase):
         self.assertEqual(by["item:heartsteel"]["timing_and_limits"],"partial_parameter_reference")
         self.assertEqual(by["item:divine-sunderer"]["exceptions_and_variants"],"partial_parameter_reference")
         self.assertEqual(by["item:blade-of-the-ruined-king"]["patch_continuity"],"conflict_or_discontinuity")
+
+    def test_integrated_all_item_fields_and_normalization(self):
+        from tools.item_rift_scope import single_item_field_review, single_item_stat_disagreements
+        data=self.review["depth_review"]["integrated_field_pass"]
+        self.assertEqual(len(data["rows"]),177)
+        self.assertEqual({r["entity_id"] for r in data["rows"]},set(self.by))
+        self.assertTrue(all(r["integrated_field_review"] for r in self.by.values()))
+        for row in self.by.values():
+            h=row["normalized_publisher_stat_history"]
+            self.assertTrue(all(x["field"].startswith("stats.") and not x["current_admission"] for x in h))
+            self.assertEqual(len(h),len({(x["field"],x["source_patch"],x["source_id"],x["source_locator"],x["state"],x["value"]) for x in h}))
+        helia=self.by["item:echoes-of-helia"]
+        self.assertEqual(helia["historical_stat_snapshots"][0]["source_patch"],"7.3")
+        self.assertEqual(len(helia["historical_stat_snapshots"][0]["fields"]),4)
+        merc=self.by["item:mercurial-scimitar"]["normalized_publisher_stat_history"]
+        self.assertTrue(any(x["field"]=="stats.physical_vamp" and x["state"]=="removed" and x["source_patch"]=="7.3" for x in merc))
+        self.assertTrue(any(x["field"]=="stats.lifesteal" and x["value"]==.12 for x in merc))
+        self.assertEqual(self.by["item:iceborn-gauntlet"]["integrated_community_reference"]["parameters"]["field_seconds"],2)
+        self.assertEqual(self.by["item:hollow-radiance"]["integrated_community_reference"]["parameters"]["immolate_minion_multiplier"],1.25)
+        reviewed={r["entity_id"]:r["fields"] for r in single_item_field_review(self.result)["rows"]}
+        self.assertEqual(reviewed["item:echoes-of-helia"]["complete_stat_set"],"historical_full_list_reference")
+        for mutation in ("coverage","scope","claim"):
+            bad=deepcopy(self.review)
+            data=bad["depth_review"]["integrated_field_pass"]
+            if mutation=="coverage": data["rows"].pop()
+            elif mutation=="scope": data["community_rows"][0]["map"]="howling_abyss"
+            else: data["rows"][0]["claim_ids"].append("unknown-claim")
+            with self.assertRaises(ValueError):
+                single_item_profiles(self.records,self.demand,bad)
+
+    def test_same_patch_stat_disagreement(self):
+        from tools.item_rift_scope import single_item_stat_disagreements
+        def r(p,v,ref):
+            return {"field":"stats.attack_damage","source_patch":p,"source_id":"riot_global",
+                    "state":"reported_value","value":v,"references":[ref]}
+        self.assertEqual(single_item_stat_disagreements([r("7.2",35,"old"),r("7.3",50,"new")]),[])
+        self.assertEqual(single_item_stat_disagreements([r("7.3",50,"a"),r("7.3",50,"b")]),[])
+        self.assertEqual(single_item_stat_disagreements([r("7.3",50,"a"),r("7.3",55,"b")])[0]["candidate_values"],[50,55])
