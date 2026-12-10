@@ -52524,7 +52524,7 @@
           "key": "edge_night_2_6",
           "entity_id": "item:edge-of-night",
           "patch": "2.6",
-          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/dev-new-items-in-patch-2-6/",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/dev/dev-new-items-in-patch-2-6/",
           "section": "Shield Yourself / Edge of Night",
           "facts": {
             "eligible_abilities_blocked": 1
@@ -52924,7 +52924,7 @@
             "entity_id": "item:edge-of-night",
             "disposition": "publisher_historical_effect",
             "source_locators": [
-              "https://wildrift.leagueoflegends.com/en-us/news/game-updates/dev-new-items-in-patch-2-6/",
+              "https://wildrift.leagueoflegends.com/en-us/news/dev/dev-new-items-in-patch-2-6/",
               "https://wrpocket.app/en/items/edge-of-night"
             ],
             "note": "Annul blocks one enemy ability at introduction; current cooldown not publisher verified.",
@@ -53177,7 +53177,30 @@
         ],
         "current_formula_admissions": 0,
         "current_interaction_admissions": 0,
-        "runtime_activation_allowed": false
+        "runtime_activation_allowed": false,
+        "delta_arithmetic": {
+          "scope": "one announced field per expression; no current formula composition or proc inference",
+          "keys": [
+            "bork_melee_delta",
+            "lich_bane_ap_term_delta",
+            "luden_first_projectile_delta",
+            "luden_subsequent_projectile_delta",
+            "rocketbelt_active_delta",
+            "rod_mana_refund_delta",
+            "rod_health_stack_delta",
+            "rod_mana_stack_delta",
+            "berserker_on_hit_heal_delta",
+            "gunmetal_on_hit_heal_delta",
+            "shieldbow_melee_range_delta",
+            "shieldbow_ranged_range_delta",
+            "stormrazor_bolt_delta"
+          ],
+          "direct_7_3h_expression_count": 1,
+          "older_source_expression_count": 12,
+          "current_admissions": 0,
+          "runtime_activation_allowed": false,
+          "baseline": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6"
+        }
       }
     },
     "quantitative_expansion": {

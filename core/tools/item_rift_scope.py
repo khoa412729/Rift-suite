@@ -811,6 +811,76 @@ def conditional_combat_order_reference(catalog,demand,key,**inputs):
             "current_interaction_admitted":False,"runtime_activation_allowed":False}
 
 
+
+# One announced field per expression. Never join different source patches into a
+# complete current item effect or infer eligibility, caps, proc count, or order.
+DELTA_ARITHMETIC_REFERENCES = {
+    "bork_melee_delta": ("item:blade-of-the-ruined-king", "effect.target_current_health_ratio_melee", "multiply", "target_current_health", "number"),
+    "lich_bane_ap_term_delta": ("item:lich-bane", "effect.spellblade_ap_ratio", "multiply", "ability_power", "number"),
+    "luden_first_projectile_delta": ("item:luden-s-echo", "effect.first_projectile_damage", "linear", "ability_power", "number"),
+    "luden_subsequent_projectile_delta": ("item:luden-s-echo", "effect.secondary_projectile_damage", "linear", "ability_power", "number"),
+    "rocketbelt_active_delta": ("item:hextech-rocketbelt", "effect.active_damage", "linear", "ability_power", "number"),
+    "rod_mana_refund_delta": ("item:rod-of-ages", "effect.mana_refund_ratio", "multiply", "eligible_mana_spent", "number"),
+    "rod_health_stack_delta": ("item:rod-of-ages", "effect.health_per_stack", "multiply", "eligible_stacks", "count"),
+    "rod_mana_stack_delta": ("item:rod-of-ages", "effect.mana_per_stack", "multiply", "eligible_stacks", "count"),
+    "berserker_on_hit_heal_delta": ("item:berserker-s-greaves", "effect.on_hit_healing", "multiply", "eligible_hits", "count"),
+    "gunmetal_on_hit_heal_delta": ("item:gunmetal-greaves", "effect.on_hit_healing", "multiply", "eligible_hits", "count"),
+    "shieldbow_melee_range_delta": ("item:immortal-shieldbow", "effect.shield_melee_range", "range", "level_shield", "number"),
+    "shieldbow_ranged_range_delta": ("item:immortal-shieldbow", "effect.shield_ranged_range", "range", "level_shield", "number"),
+    "stormrazor_bolt_delta": ("item:stormrazor", "effect.bolt_damage", "multiply", "eligible_procs", "count"),
+}
+
+def evaluate_delta_reference(projection,key,**inputs):
+    """Evaluate a published delta component, retaining the actual source patch."""
+    import math
+    if key not in DELTA_ARITHMETIC_REFERENCES:
+        raise ValueError("unreviewed delta expression")
+    entity,field,op,arg,kind=DELTA_ARITHMETIC_REFERENCES[key]
+    _check_reference_inputs({arg:kind},inputs)
+    if (projection.get("map")!="summoners_rift" or projection.get("mode")!="standard_balance"
+        or projection.get("runtime_activation_allowed") is not False):
+        raise ValueError("invalid projection scope")
+    target=projection["target_patch"]
+    if not patch_order("7.3")<=patch_order(target)<=patch_order("7.3h"):
+        raise ValueError("outside reviewed patch chain")
+    candidates=[r for r in projection["rows"] if (r["entity_id"],r["field"])==(entity,field)]
+    if len(candidates)!=1:
+        raise ValueError("delta unavailable or ambiguous for requested patch")
+    row=candidates[0]
+    actual=row["source_patch"]
+    expected="direct_target_patch_delta" if actual==target else "older_publisher_delta_candidate"
+    if (patch_order(actual)>patch_order(target) or row["status"]!=expected
+        or row["canonical_value"] is not None or row["current_shop_legal"] is not None
+        or row["variant"] is not None):
+        raise ValueError("delta not an eligible reference")
+    sources=[r for r in row["delta_history"] if r["patch"]==actual]
+    value=row["announced_value"]
+    if not sources or any(r["entity_id"]!=entity or DELTA_FIELDS.get(r["parameter"])!=field
+                          or r["map"]!="summoners_rift" or r["scope"]!="publisher standard item section"
+                          or r["current_admission"] is not False or r["after"]!=value
+                          or not r["source_locator"].startswith("https://wildrift.leagueoflegends.com/")
+                          for r in sources):
+        raise ValueError("inconsistent publisher delta provenance")
+    x=inputs[arg]
+    if op=="multiply":
+        _number(value)
+        result=value*x
+    else:
+        if not isinstance(value,list) or len(value)!=2:
+            raise ValueError("expected two-component delta")
+        for v in value:
+            _number(v)
+        result=value[0]+value[1]*x if op=="linear" else bounded(x,value)
+    if not math.isfinite(result):
+        raise ValueError("nonfinite result")
+    return {"expression":key,"entity_id":entity,"field":field,
+            "target_patch":target,"source_patch":actual,"status":expected,
+            "result":result,"announced_value":value,"baseline_link":row["baseline_link"],
+            "chain_breaks":row["chain_breaks"],"sources":sources,
+            "current_complete_formula":None,"canonical_value":None,"current_shop_legal":None,
+            "runtime_activation_allowed":False}
+
+
 def main():
     parser = argparse.ArgumentParser()
     choice = parser.add_mutually_exclusive_group(required=True)

@@ -240,3 +240,50 @@ class QuantitativeItemExpansion(unittest.TestCase):
         self.assertEqual(out["result"]["stored_after_event"],0)
         self.assertIsNone(out["result"]["harmonic_chain_recursion"])
         self.assertFalse(out["current_interaction_admitted"])
+
+    def test_delta_component_arithmetic_and_scope(self):
+        from copy import deepcopy
+        from tools.item_rift_scope import patch_delta_candidates, evaluate_delta_reference as ev, DELTA_ARITHMETIC_REFERENCES
+        p=patch_delta_candidates(self.rows,self.demand,"7.3h")
+        cases=[
+            ("bork_melee_delta",{"target_current_health":2000},180,"7.3h"),
+            ("lich_bane_ap_term_delta",{"ability_power":200},100,"7.3f"),
+            ("luden_first_projectile_delta",{"ability_power":200},98,"7.3f"),
+            ("luden_subsequent_projectile_delta",{"ability_power":200},25.3,"7.3f"),
+            ("rocketbelt_active_delta",{"ability_power":200},140,"7.3f"),
+            ("rod_mana_refund_delta",{"eligible_mana_spent":100},20,"7.3f"),
+            ("rod_health_stack_delta",{"eligible_stacks":3},60,"7.3f"),
+            ("rod_mana_stack_delta",{"eligible_stacks":3},120,"7.3f"),
+            ("berserker_on_hit_heal_delta",{"eligible_hits":3},15,"7.3g"),
+            ("gunmetal_on_hit_heal_delta",{"eligible_hits":3},15,"7.3g"),
+            ("shieldbow_melee_range_delta",{"level_shield":380},380,"7.3g"),
+            ("shieldbow_ranged_range_delta",{"level_shield":550},550,"7.3g"),
+            ("stormrazor_bolt_delta",{"eligible_procs":2},200,"7.3d"),
+        ]
+        self.assertEqual(set(DELTA_ARITHMETIC_REFERENCES),{c[0] for c in cases})
+        for key,inputs,expected,patch in cases:
+            with self.subTest(key=key):
+                out=ev(p,key,**inputs)
+                self.assertAlmostEqual(out["result"],expected)
+                self.assertEqual(out["source_patch"],patch)
+                self.assertEqual(out["status"],"direct_target_patch_delta" if patch=="7.3h" else "older_publisher_delta_candidate")
+                self.assertIsNone(out["canonical_value"])
+                self.assertIsNone(out["current_complete_formula"])
+                self.assertFalse(out["runtime_activation_allowed"])
+        self.assertEqual(ev(p,"bork_melee_delta",target_current_health=2000)["baseline_link"],"discontinuity")
+        with self.assertRaises(ValueError):
+            ev(patch_delta_candidates(self.rows,self.demand,"7.3g"),"bork_melee_delta",target_current_health=2000)
+        with self.assertRaises(ValueError):
+            ev(p,"shieldbow_melee_range_delta",level_shield=701)
+        with self.assertRaises(ValueError):
+            ev(p,"rod_health_stack_delta",eligible_stacks=1.5)
+        with self.assertRaises(ValueError):
+            ev(p,"bork_melee_delta",target_current_health=-100)
+        for mutate in ("map","value","admission"):
+            bad=deepcopy(p)
+            row=next(r for r in bad["rows"] if r["entity_id"]=="item:blade-of-the-ruined-king" and r["field"]=="effect.target_current_health_ratio_melee")
+            if mutate=="map": bad["map"]="howling_abyss"
+            elif mutate=="value": row["announced_value"]=.1
+            else: row["canonical_value"]=.09
+            with self.assertRaises(ValueError):
+                ev(bad,"bork_melee_delta",target_current_health=2000)
