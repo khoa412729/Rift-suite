@@ -10,13 +10,14 @@
   "capture_date_from_filenames": "2026-12-10",
   "patch": null,
   "region": null,
-  "policy": "Internal documentary review only. File inventory is not claim coverage. Sample facts are literal visible UI observations, not independent gameplay observations, canonical admission, exact patch or legal-mode proof. Preserve conflicts. Map-specific records require explicit scope; do not import ARAM variants. Existing rights and release gates remain. No raw images in repository.",
+  "policy": "Internal documentary review only. File inventory is not claim coverage. Sample facts are literal visible UI observations, not independent gameplay observations, canonical admission, exact patch or legal-mode proof. Preserve conflicts. Map-specific records require explicit scope; do not import ARAM variants. Existing rights and release gates remain. No raw images in repository. Owner confirms supplied batch is the current patch as of 2026-12-10; prioritize owner evidence for visible compatible fields. Numeric patch label and independent gameplay verification remain separate.",
   "counts": {
     "files": 165,
-    "visually_reviewed": 5,
-    "pending": 160,
+    "visually_reviewed": 8,
+    "pending": 157,
     "gameplay_tests": 0,
-    "canonical_admissions": 0
+    "canonical_admissions": 0,
+    "direct_owner_attachments": 1
   },
   "folders": [
     {
@@ -143,21 +144,75 @@
           "name": "Screenshot_2026-12-10-21-48-57-784_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1104155,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "da71a43a941e4d82f06e0a40e36cc4dacb8ef8fb9919cd38b7b800ad24474497",
+            "entity_candidate": "Pháo Đài Sơn Thạch",
+            "locator": "right pane, title and first part of tooltip",
+            "facts": {
+              "health": 175,
+              "ability_haste": 10,
+              "interval_seconds": 60,
+              "gold_per_interval": 60,
+              "health_per_interval": 25,
+              "adaptive_ad_per_interval": 2,
+              "adaptive_ap_per_interval": 4,
+              "health_stack_cap": 250,
+              "adaptive_ad_cap": 20,
+              "adaptive_ap_cap": 40,
+              "upgrade_only": true,
+              "build_editor_addable": false
+            },
+            "scope_limit": "Name visible; English entity mapping and upgrade prerequisite not established. Gold cap not stated."
+          }
         },
         {
           "id": "1orBnqquw668oqcfjYziamSDahgkOkTmf",
           "name": "Screenshot_2026-12-10-21-49-02-510_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1134442,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "d57db825a339256337662bbcd88b9ecc9f4a08b7b398e27a3e2e61e021f17bc9",
+            "entity_candidate": "Pháo Đài Sơn Thạch (continuation candidate)",
+            "locator": "right pane, scrolled tooltip with overlapping adaptive caps",
+            "facts": {
+              "revealed_ward_bonus_damage": 2,
+              "ward_reveal_sources": [
+                "sweeper",
+                "control ward",
+                "scryer bloom"
+              ],
+              "out_of_combat_move_speed_toward_perfect_partner": 0.1,
+              "distance_threshold": 2500,
+              "move_speed_beyond_threshold": 0.3,
+              "upgrade_only": true,
+              "build_editor_addable": false
+            },
+            "scope_limit": "Name scrolled off; same visible cap text and consecutive captures support association but exact identity not independently displayed."
+          }
         },
         {
           "id": "1WSnC20pnhSMlGQYNVe9S8VfEsB6YCPUN",
           "name": "Screenshot_2026-12-10-21-49-09-569_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1105490,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "eb25a708b4915b328f5900723a7d64473cfdad2694b77e507741d50bcdaa6c4a",
+            "entity_candidate": "Spectral Sickle / Liềm Ma",
+            "locator": "right pane and basic support item icon",
+            "facts": {
+              "price_gold": 500,
+              "adaptive_ad": 10,
+              "adaptive_ap": 20,
+              "tribute_charge_interval_seconds": 30,
+              "tribute_charge_cap": 3,
+              "team_duplicate_active_limit": 1,
+              "reduced_minion_and_monster_kill_gold": true
+            },
+            "scope_limit": "Bottom scrolled out; exact charge consumption, recipient, upgrade condition and gold penalty coefficient not shown."
+          }
         },
         {
           "id": "15DES2GsBtRPkiPfdLTE63kPiEeDSxfqf",
@@ -1305,6 +1360,7 @@
     }
   ],
   "workflow": [
+    "Apply owner-confirmed current tooltip precedence for exact fields, preserving historical records. Blade of the Ruined King is first reconciled direct attachment.",
     "Continue active single-item source depth first; use screenshots to identify item/category/price/visible stat fields, match exact identity and scope before source reconciliation.",
     "Reconcile spell and rune component claims and prior static pair dispositions only where new evidence is material; tooltip alone cannot prove pair interaction.",
     "Route Map Elements to existing systems/objective/economy queue; read adjacent screenshots for scrolled descriptions; do not infer hidden fields.",
@@ -1314,9 +1370,105 @@
   "validation": {
     "unique_file_ids": true,
     "all_jpeg": true,
-    "raw_sha256_for_sample_count": 5,
+    "raw_sha256_for_sample_count": 8,
     "independent_review": false,
-    "ci": "pending"
+    "ci": "pending",
+    "direct_attachment_hash_count": 1
   },
-  "rollback": "Revert intake commit only; leave Drive originals unchanged."
+  "rollback": "Revert intake commit only; leave Drive originals unchanged.",
+  "owner_source_priority": {
+    "direction_date": "2026-12-10",
+    "highest": "owner-supplied client UI and explicit owner corrections",
+    "scope": "same visible field and compatible game/mode/version",
+    "owner_confirmed_latest_as_of": "2026-12-10",
+    "project_target_patch": "7.3h",
+    "patch_label_directly_visible": false,
+    "canonical_admission": false,
+    "rule": "Owner direction 2026-12-10: owner-supplied client captures and explicit corrections are the highest-priority reference for the same visible field, version and game/mode scope, ahead of publisher, community and inherited reference values. The owner confirms the supplied December 10 client capture set is the latest patch; record this as owner-confirmed current as of that date (project target 7.3h, numeric patch label not visible). Do not require a redundant patch confirmation for this batch. Use other sources only to fill unshown fields, identify variants, and preserve historical or unresolved contradictions. Priority is not automatic canonical admission or gameplay verification; distinguish tooltip from measured behavior, preserve provenance, rights, protected inputs and release/runtime/scoring gates. Do not extrapolate across modes, unseen fields or later patches."
+  },
+  "direct_owner_attachments": [
+    {
+      "entity_id": "item:blade-of-the-ruined-king",
+      "entity_name_vi": "Gươm Vô Danh",
+      "source_id": "client_observations",
+      "source_locator": "Owner attachment 16374.jpg, highlighted item and right tooltip; conversation upload file_00000000e734820681a408f517c76210",
+      "sha256": "037ca854d61ff89c6d4e9310a68aafeb68db00b824a046a7c6de3b748a8f68c8",
+      "bytes": 82346,
+      "source_kind": "owner_supplied_ui_capture",
+      "owner_confirmed_current_as_of": "2026-12-10",
+      "project_target_patch": "7.3h",
+      "patch_label_visible": false,
+      "mode": "build_editor_standard_item_candidate",
+      "field_selection": "preferred_current_documentary_reference",
+      "facts": {
+        "price": 3100,
+        "stats.attack_damage": 40,
+        "stats.attack_speed_bonus": 0.3,
+        "stats.lifesteal": 0.12,
+        "effect.target_current_health_ratio_melee": 0.09,
+        "effect.target_current_health_ratio_ranged": 0.06,
+        "effect.on_hit_minimum": 15,
+        "effect.on_hit_monster_cap": 100,
+        "effect.trigger_hits": 3,
+        "effect.slow": 0.3,
+        "effect.duration": 1.5,
+        "effect.cooldown": 30
+      },
+      "components": [
+        {
+          "name": "Cú Đánh Vô Danh",
+          "trigger": "basic attack",
+          "damage_type": "physical",
+          "damage_basis": "target current health",
+          "event": "on-hit"
+        },
+        {
+          "name": "Rút Sức",
+          "target": "enemy champion",
+          "trigger": "three hits by basic attacks or abilities",
+          "result": "slow"
+        }
+      ],
+      "conditional_arithmetic": {
+        "expression": "raw bonus physical damage = max(15, target_current_health * ratio); for monsters min(100, raw bonus damage)",
+        "melee_ratio": 0.09,
+        "ranged_ratio": 0.06,
+        "scope": "tooltip-derived arithmetic, not measured; before mitigation; no trigger order or rounding inferred"
+      },
+      "reconciliation": {
+        "melee": {
+          "preferred": 0.09,
+          "agrees": [
+            "7.3h-bork-melee"
+          ],
+          "historical_differences": [
+            "7.3-bork-melee",
+            "card-g-bork-melee",
+            "wildrifter-g-bork-melee",
+            "pocket-unknown-bork-melee"
+          ]
+        },
+        "ranged": {
+          "preferred": 0.06,
+          "agrees": [
+            "card-g-bork-ranged"
+          ],
+          "historical_differences": [
+            "7.3-bork-ranged",
+            "wildrifter-g-bork-ranged",
+            "pocket-unknown-bork-ranged"
+          ]
+        },
+        "other_fields": "Price, attack damage, attack speed, lifesteal, minimum, cap, three hits, slow, duration and cooldown agree with the existing cited historical rows. Preserve source history, use owner reference first for current review."
+      },
+      "unknowns": [
+        "recipe and combine price",
+        "three-hit tracking window and reset",
+        "exact interaction with multi-hit abilities and simultaneous events",
+        "damage rounding/mitigation and other on-hit interactions"
+      ],
+      "canonical_admission": false,
+      "gameplay_verified": false
+    }
+  ]
 }

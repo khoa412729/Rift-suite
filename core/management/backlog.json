@@ -1813,24 +1813,27 @@
       }
     },
     "client_tooltip_intake": {
-      "state": "inventory_registered_partial_visual_review",
+      "state": "owner_priority_current_documentary_review_in_progress",
       "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
       "baseline": "966f6f1fcfb49b6749b5b30f819bbc08a6a58bc7",
       "counts": {
         "files": 165,
-        "visually_reviewed": 5,
-        "pending": 160,
+        "visually_reviewed": 8,
+        "pending": 157,
         "gameplay_tests": 0,
-        "canonical_admissions": 0
+        "canonical_admissions": 0,
+        "direct_owner_attachments": 1
       },
-      "next": "Prioritize all remaining Items screenshots; match existing item field gaps, then Spells/Runes material reconciliation and Map Elements system research. No new gameplay tests or runtime admissions.",
+      "next": "Read remaining 17 item Drive screenshots; reconcile visible fields and source conflicts, then rune/spell and map; preserve exact unknowns and gates.",
       "prior_ci": [
         48565158740,
         48565159194,
         48565158872,
         48565158969
       ],
-      "ci": "pending"
+      "ci": "pending",
+      "owner_source_priority": "highest for visible compatible fields; latest patch confirmed by owner 2026-12-10",
+      "reconciled_item": "item:blade-of-the-ruined-king"
     }
   }
 }
