@@ -113,3 +113,33 @@ class RunePairResolutionTests(unittest.TestCase):
         a,b = [x["value"] for x in formulas["empowerment_cut_down"]["parameters"]]
         self.assertAlmostEqual(1+a+b, 1.1457)
         self.assertAlmostEqual((1+a)*(1+b), 1.150956)
+
+    def test_residual_review_receipts(self):
+        r = self.r
+        z = r["residual_review"]
+        refs = {x["id"]: x for x in load("knowledge/research.json")["records"]}
+        findings = {x["id"]: x for x in r["findings"]}
+        self.assertEqual(z["reviewed_original_unmapped"], 681)
+        self.assertEqual(z["new_pair_reference_count"] + z["remaining_unmapped"], 681)
+        self.assertEqual(len(z["added"]), z["new_pair_reference_count"])
+        self.assertEqual(z["remaining_unmapped"], sum(not p["mechanism_ids"] and not p["reference_ids"] for p in r["pairs"]))
+        self.assertEqual(sum(z["remaining_dispositions"].values()), z["remaining_unmapped"])
+        seen = set()
+        for entry in z["added"]:
+            pair = self.pairs[tuple(entry["pair"])]
+            ref = findings[entry["id"]]
+            self.assertNotIn(tuple(entry["pair"]), seen)
+            seen.add(tuple(entry["pair"]))
+            self.assertIn(entry["id"], pair["reference_ids"])
+            self.assertFalse(ref["current_admission"])
+            if ref["context"] == "same_owner":
+                self.assertTrue(pair["same_owner_declared_possible"])
+            for k in ref["claim_ids"]:
+                self.assertIn(refs[k]["entity_id"], pair["entities"])
+                self.assertEqual(refs[k]["source_id"], "riot_global")
+                self.assertIsNotNone(refs[k]["value"])
+        p = self.pair("hextech-flashtraption", "nimbus-cloak")
+        c = [findings[k] for k in p["reference_ids"] if findings[k].get("kind") == "conflicting_discovery"]
+        self.assertEqual(len(c), 1)
+        self.assertEqual(len(c[0]["discovery_only"]), 2)
+        self.assertTrue(self.pair("botanist", "cheap-shot")["reference_ids"])
