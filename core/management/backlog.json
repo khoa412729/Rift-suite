@@ -1908,7 +1908,7 @@
         "canonical_admissions": 0,
         "direct_owner_attachments": 1
       },
-      "next": "Verify native QA and refine unresolved same-client conflicts and remaining field semantics; consult projection for documentary priority before historical references. No runtime changes.",
+      "next": "Verify native projection parity; refine exact field aliases for owner-only rows and resolve explicitly held source conflicts when new owner evidence exists. Continue single-item documentary queue.",
       "prior_ci": [
         {
           "id": 48583515617,
@@ -1937,10 +1937,24 @@
       "reconciliation": {
         "observations": 1059,
         "source_labels": 119,
-        "entities": 114,
-        "explicit_field_aliases": 215,
+        "entities": 117,
+        "explicit_field_aliases": 212,
+        "unique_entity_scope_fields": 932,
+        "states": {
+          "preferred_documentary_with_history": 233,
+          "owner_documentary_only": 680,
+          "mode_excluded": 6,
+          "owner_disputed": 2,
+          "source_conflict_review_required": 11
+        },
+        "historical_claim_links": 328,
+        "matching_historical_claim_links": 227,
+        "different_historical_claim_links": 101,
+        "repeated_equal_observations": 127,
+        "mixed_historical_unit_groups": 0,
         "derived_projection": "python -m tools.owner_documentary --summary-only",
-        "native_ci": "pending"
+        "native_ci": "pending",
+        "measurement": "Host JS independent projection of source receipt and ledger; native Python parity still pending."
       }
     }
   }

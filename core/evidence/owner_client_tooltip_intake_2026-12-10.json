@@ -5135,22 +5135,22 @@
         "scope": "wild_rift_map_guide"
       },
       "Dẫn Nhịp Trận Đấu — đầu trận": {
-        "entity_id": "game_rule:match-timeline",
+        "entity_id": "game_rule:match-timeline-early",
         "identity": "new_documentary_identity",
         "scope": "wild_rift_map_guide"
       },
       "Dẫn Nhịp Trận Đấu — giữa trận": {
-        "entity_id": "game_rule:match-timeline",
+        "entity_id": "game_rule:match-timeline-mid",
         "identity": "new_documentary_identity",
         "scope": "wild_rift_map_guide"
       },
       "Dẫn Nhịp Trận Đấu — cuối trận": {
-        "entity_id": "game_rule:match-timeline",
+        "entity_id": "game_rule:match-timeline-late",
         "identity": "new_documentary_identity",
         "scope": "wild_rift_map_guide"
       },
       "Dẫn Nhịp Trận Đấu — giai đoạn cuối trận": {
-        "entity_id": "game_rule:match-timeline",
+        "entity_id": "game_rule:match-timeline-late-final",
         "identity": "new_documentary_identity",
         "scope": "wild_rift_map_guide"
       }
@@ -5233,9 +5233,6 @@
         },
         "area_damage_bonus_ad_ratio": {
           "field": "burn.bonus_ad_ratio"
-        },
-        "area_damage_bonus_ap_ratio": {
-          "field": "burn.ap_ratio"
         },
         "area_damage_bonus_armor_ratio": {
           "field": "burn.bonus_armor_ratio"
@@ -5475,9 +5472,6 @@
         },
         "ranged_movement_speed_endpoints": {
           "field": "stats.ranged_movement_speed_ratio_range"
-        },
-        "basic_ability_haste": {
-          "field": "stats.ability_haste"
         },
         "basic_ability_remaining_cooldown_reduction": {
           "field": "effect.basic_cooldown_remaining_refund"
@@ -5791,9 +5785,6 @@
       "rune:bone-plating": {
         "cooldown_s": {
           "field": "cooldown"
-        },
-        "next_ability_or_attack_count": {
-          "field": "effect.trigger_hits"
         }
       },
       "rune:overgrowth": {
@@ -5963,7 +5954,7 @@
       "adaptive_ad": "stats.adaptive_attack_damage",
       "adaptive_ap": "stats.adaptive_ability_power"
     },
-    "policy": "Generated on demand from this receipt and historical ledger, not a copied data catalog. Matching is explicit, field semantics and transforms bounded. New fields remain owner documentary only; historical records remain intact. Build editor is standard candidate, not explicit ranked legality. Arena excluded. Same-owner disagreements cannot select a preferred value. No runtime/canonical admission.",
+    "policy": "Generated on demand from this receipt and historical ledger, not a copied data catalog. Matching is explicit, field semantics and transforms bounded. New fields remain owner documentary only; historical records remain intact. Build editor is standard candidate, not explicit ranked legality. Arena excluded. Same-owner disagreements cannot select a preferred value. No runtime/canonical admission. Field-specific holds preserve unrelated clear clauses; cannon/vehicle distinction is identity separation, not a value conflict. Distinct timeline phases have distinct documentary identities.",
     "special_boundaries": [
       "Smite 10s cast lockout versus 45s charge recharge; historical cooldown=45 is not compared to 10s.",
       "Grasp health-icon base is ambiguous; no max-health ratio alias.",
@@ -5975,10 +5966,51 @@
     "inventory": {
       "observations": 1059,
       "source_labels": 119,
-      "entities": 114,
-      "explicit_field_aliases": 215,
+      "entities": 117,
+      "explicit_field_aliases": 212,
+      "unique_entity_scope_fields": 932,
+      "states": {
+        "preferred_documentary_with_history": 233,
+        "owner_documentary_only": 680,
+        "mode_excluded": 6,
+        "owner_disputed": 2,
+        "source_conflict_review_required": 11
+      },
+      "historical_claim_links": 328,
+      "matching_historical_claim_links": 227,
+      "different_historical_claim_links": 101,
+      "repeated_equal_observations": 127,
+      "mixed_historical_unit_groups": 0,
       "derived_projection": "python -m tools.owner_documentary --summary-only",
-      "native_ci": "pending"
+      "native_ci": "pending",
+      "measurement": "Host JS independent projection of source receipt and ledger; native Python parity still pending."
+    },
+    "conflict_holds": {
+      "objective:ocean-dragon": [
+        "slayer_missing_health_heal_ratio_intro",
+        "slayer_missing_health_heal_ratio_detail",
+        "elder_spawn_s_stated_in_elemental_detail"
+      ],
+      "objective:infernal-dragon": [
+        "elder_spawn_s_stated_in_elemental_detail"
+      ],
+      "objective:mountain-dragon": [
+        "elder_spawn_s_stated_in_elemental_detail"
+      ],
+      "objective:elder-dragon": [
+        "first_spawn_minute_intro"
+      ],
+      "game_rule:match-timeline-late-final": [
+        "elder_first_spawn_s_timeline"
+      ],
+      "map:scryers-bloom": [
+        "intro_includes_traps_and_green_wards",
+        "trap_green_ward_reveal_detail"
+      ],
+      "mechanic:caster-minion": [
+        "attack_range_intro",
+        "attack_range_detail"
+      ]
     }
   }
 }

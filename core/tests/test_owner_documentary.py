@@ -43,3 +43,19 @@ class OwnerDocumentaryTests(unittest.TestCase):
                     for e in x["sample"].get("entities", [x["sample"]]))
         count += sum(len(x["facts"]) for x in j["direct_owner_attachments"])
         self.assertEqual(self.result["summary"]["input_field_observations"], count)
+
+    def test_field_specific_holds_and_distinct_wave_identity(self):
+        self.assertEqual(self.rows["objective:ocean-dragon", "owner.soul_heal_base"]["preferred_documentary_value"], 250)
+        self.assertEqual(self.rows["objective:elder-dragon", "owner.enemy_champion_execute_below_health_ratio"]["preferred_documentary_value"], .15)
+        self.assertEqual(self.rows["mechanic:cannon-minion", "owner.first_spawn_s"]["preferred_documentary_value"], 50)
+        self.assertEqual(self.rows["mechanic:siege-vehicle", "owner.first_spawn_s"]["preferred_documentary_value"], 675)
+        self.assertEqual(self.rows["map:scryers-bloom", "owner.enemy_champion_reveal_s"]["preferred_documentary_value"], 3)
+    def test_recorded_inventory_matches_native_projection(self):
+        from tools.check_research_batch import load
+        p = load("evidence/owner_client_tooltip_intake_2026-12-10.json")["reconciliation"]["inventory"]
+        s = self.result["summary"]
+        self.assertEqual(s["unique_entity_scope_fields"], p["unique_entity_scope_fields"])
+        self.assertEqual(s["states"], p["states"])
+        self.assertEqual(s["historical_links"], p["historical_claim_links"])
+        self.assertEqual(s["matching_historical_links"], p["matching_historical_claim_links"])
+        self.assertEqual(s["different_historical_links"], p["different_historical_claim_links"])

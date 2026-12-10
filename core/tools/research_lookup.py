@@ -82,11 +82,25 @@ def main():
     import argparse
     parser=argparse.ArgumentParser()
     parser.add_argument("--batch-domain",nargs="+",help="Non-item ledger domains; known entity-field navigation")
+    parser.add_argument("--owner-documentary", action="store_true", help="Owner-priority documentary projection, separate from exact-scope ledger")
+    parser.add_argument("--owner-entity", help="Filter owner documentary projection by exact entity ID")
+    parser.add_argument("--owner-summary", action="store_true", help="Owner documentary summary only")
     parser.add_argument("--patch")
     parser.add_argument("--region")
     parser.add_argument("--mode")
     args=parser.parse_args()
-    if args.batch_domain:
+    if args.owner_documentary:
+        if args.batch_domain or any((args.patch,args.region,args.mode)):
+            parser.error("owner documentary context cannot be mixed with exact ledger scope")
+        from tools.owner_documentary import current
+        result = current()
+        if args.owner_entity:
+            result["rows"] = [r for r in result["rows"] if r["entity_id"] == args.owner_entity]
+        if args.owner_summary:
+            result.pop("rows")
+    elif args.owner_entity or args.owner_summary:
+        parser.error("owner filters require --owner-documentary")
+    elif args.batch_domain:
         if not all((args.patch,args.region,args.mode)):
             parser.error("batch requires --patch, --region and --mode")
         result=domain_batch(load("knowledge/research.json")["records"],

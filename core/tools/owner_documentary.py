@@ -78,6 +78,9 @@ def project(intake, ledger):
         # Historical comparison is documentary only, restricted to standard-balance records.
         comparable = [r for r in refs if r["mode"] == "standard_balance" and
                       r["region"] in ("global", "unspecified", "unknown")]
+        mixed_units = len({r["unit"] for r in comparable}) > 1
+        if mixed_units:
+            comparable = []
         state = ("mode_excluded" if scope == "arena_excluded" else
                  "owner_disputed" if len(values) != 1 else
                  "preferred_documentary_with_history" if comparable else
@@ -89,16 +92,14 @@ def project(intake, ledger):
                      "matching_historical_claim_ids": sorted(r["id"] for r in comparable if r["value"] in values),
                      "different_historical_claim_ids": sorted(r["id"] for r in comparable if r["value"] not in values),
                      "other_scope_claim_ids": sorted(r["id"] for r in refs if r not in comparable),
+                     "historical_unit_ambiguity": mixed_units,
                      "canonical_value": None})
-    # Cross-field conflicts from the same source are deliberately explicit, even
-    # when the source's distinct wording is not a shared normalized field.
-    conflict_ids = set()
-    for c in intake["map_folder_review"]["conflicts"]:
-        conflict_ids.update(c["source_ids"])
+    # Hold only the explicitly disputed source clauses, across all repeated scrolls.
+    # Distinct cannon/vehicle identities are not a numeric conflict.
     for row in rows:
-        if any(o["capture_id"] in conflict_ids for o in row["observations"]):
+        held = policy["conflict_holds"].get(row["entity_id"], [])
+        if any(o["raw_field"] in held for o in row["observations"]):
             row["source_conflict_review_required"] = True
-            # Conservative capture-wide hold, rather than guessing which clause is safe.
             row["preferred_documentary_value"] = None
             row["state"] = "source_conflict_review_required"
     return {"kind": "owner_documentary_projection", "owner_confirmed_as_of": policy["owner_priority_as_of"],
@@ -107,7 +108,9 @@ def project(intake, ledger):
                         "unique_entity_scope_fields": len(rows),
                         "entities": len({r["entity_id"] for r in rows}),
                         "states": dict(Counter(r["state"] for r in rows)),
-                        "historical_links": sum(len(r["matching_historical_claim_ids"]) + len(r["different_historical_claim_ids"]) for r in rows)},
+                        "historical_links": sum(len(r["matching_historical_claim_ids"]) + len(r["different_historical_claim_ids"]) for r in rows),
+                        "matching_historical_links": sum(len(r["matching_historical_claim_ids"]) for r in rows),
+                        "different_historical_links": sum(len(r["different_historical_claim_ids"]) for r in rows)},
             "rows": rows, "source_conflicts": intake["map_folder_review"]["conflicts"],
             "runtime_activation_allowed": False, "canonical_admission": False}
 
