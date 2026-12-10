@@ -13,8 +13,8 @@
   "policy": "Internal documentary review only. File inventory is not claim coverage. Sample facts are literal visible UI observations, not independent gameplay observations, canonical admission, exact patch or legal-mode proof. Preserve conflicts. Map-specific records require explicit scope; do not import ARAM variants. Existing rights and release gates remain. No raw images in repository. Owner confirms supplied batch is the current patch as of 2026-12-10; prioritize owner evidence for visible compatible fields. Numeric patch label and independent gameplay verification remain separate.",
   "counts": {
     "files": 165,
-    "visually_reviewed": 25,
-    "pending": 140,
+    "visually_reviewed": 37,
+    "pending": 128,
     "gameplay_tests": 0,
     "canonical_admissions": 0,
     "direct_owner_attachments": 1
@@ -526,21 +526,73 @@
           "name": "Screenshot_2026-12-10-21-42-55-219_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1112584,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "39377fba458256ec174e68f3f26f1c8f32d8b9555c2c6d9be5e13fa458f39900",
+            "entity_candidate": "Tốc Hành / Ghost",
+            "locator": "bottom spell tooltip",
+            "facts": {
+              "cooldown_s": 90,
+              "duration_s": 8,
+              "decays_to_bonus_movement_speed": 0.25,
+              "takedown_extension_s": 6,
+              "refreshes_effect_on_takedown": true,
+              "refresh_can_reach_initial_effect": true
+            },
+            "scope_limit": "Owner-confirmed current capture. Initial speed bonus not numerically shown; exact maximum duration interpretation not inferred."
+          }
         },
         {
           "id": "1ljbt71Qn7AH2ZRyKjVAd56GhBoohkYrj",
           "name": "Screenshot_2026-12-10-21-43-03-015_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1260204,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "108570ea848d3b10cb451f913824297ffa75e692efb4bfd39eb72825ccc7367a",
+            "entity_candidate": "Hồi Máu / Heal",
+            "locator": "bottom spell tooltip",
+            "facts": {
+              "cooldown_s": 100,
+              "heal_health_endpoints": [
+                110,
+                400
+              ],
+              "targets": [
+                "self",
+                "lowest-health nearby allied champion"
+              ],
+              "movement_speed_bonus": 0.3,
+              "movement_speed_duration_s": 2,
+              "previous_heal_received_multiplier": 0.5
+            },
+            "scope_limit": "Owner-confirmed current capture. Previous-heal penalty window and ally range not displayed; level interpolation not inferred."
+          }
         },
         {
           "id": "196MGRnCDJwyBFhwEcodzge27OFvyjMn5",
           "name": "Screenshot_2026-12-10-21-43-07-066_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1051895,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "45b6c64f609fb44d08269b3121ba4799f30316c1cf23ffc1a2dafaec496435b4",
+            "entity_candidate": "Lá Chắn / Barrier",
+            "locator": "bottom spell tooltip",
+            "facts": {
+              "cooldown_s": 100,
+              "shield_endpoints": [
+                120,
+                560
+              ],
+              "shield_duration_s": 2.5,
+              "displayed_maps": [
+                "Tốc Chiến",
+                "Vực Gió Hú"
+              ]
+            },
+            "scope_limit": "Owner-confirmed current capture. Level interpolation not inferred."
+          }
         },
         {
           "id": "1-KehM9gZWFfBOeoq8wDafd4_cxLKA-Hq",
@@ -572,63 +624,212 @@
           "name": "Screenshot_2026-12-10-21-43-17-649_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1213321,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "91cf7982884300cb3f81864cc2e1360139c211ab61bd5477b0e6eb347d7b6e5c",
+            "entity_candidate": "Thanh Tẩy / Cleanse",
+            "locator": "bottom spell tooltip",
+            "facts": {
+              "cooldown_s": 110,
+              "removes_crowd_control": true,
+              "includes_summoner_spell_debuffs": true,
+              "crowd_control_immunity_duration_s": 0.25,
+              "displayed_maps": [
+                "Tốc Chiến",
+                "Vực Gió Hú"
+              ]
+            },
+            "scope_limit": "Owner-confirmed current capture. No exception list shown; not proof all specific displacement/suppression effects are removed."
+          }
         },
         {
           "id": "1pM_14x1owjUmpEgaaVkkatdeccvzlLcZ",
           "name": "Screenshot_2026-12-10-21-43-21-808_com.riotgames.league.wildriftvn.jpg",
           "bytes": 932605,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "bd7d6e617368662ff7b2f3c607e69469c96227f33634e04311a849933cc70b57",
+            "entity_candidate": "Tốc Biến / Flash",
+            "locator": "bottom spell tooltip",
+            "facts": {
+              "cooldown_s": 150,
+              "short_distance_teleport": true,
+              "direction": "forward or selected direction",
+              "displayed_maps": [
+                "Tốc Chiến",
+                "Vực Gió Hú"
+              ]
+            },
+            "scope_limit": "Owner-confirmed current capture. Numerical range and terrain rules not shown."
+          }
         },
         {
           "id": "1yCComF6IC3G05lal7DD3vk05wmoAI1yN",
           "name": "Screenshot_2026-12-10-21-43-25-279_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1244666,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "d1ebb19c0c1c4cd276c6f633e2651c86d23b8cc3d168ca06db07e2978081bb8f",
+            "entity_candidate": "Thiêu Đốt / Ignite",
+            "locator": "bottom spell tooltip",
+            "facts": {
+              "cooldown_s": 100,
+              "target": "enemy champion",
+              "true_damage_endpoints": [
+                72,
+                380
+              ],
+              "duration_s": 5,
+              "grievous_wounds_heal_reduction": 0.6,
+              "grants_vision_of_target": true
+            },
+            "scope_limit": "Owner-confirmed current capture. Tick cadence, reveal type and level interpolation not shown."
+          }
         },
         {
           "id": "1mpWLJWAbAjoGdZ8sDvJ8gALm4fli0yiD",
           "name": "Screenshot_2026-12-10-21-43-40-032_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1241562,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "98b329aab34f5f8c52675f3e525e7ee26122eb7ec7e3fb4508a4106da7aa320f",
+            "entity_candidate": "Trừng Phạt / Smite",
+            "locator": "bottom spell tooltip",
+            "facts": {
+              "cooldown_s": 10,
+              "base_true_damage": 600,
+              "base_damage_targets": [
+                "minion",
+                "monster"
+              ],
+              "monster_attack_area_true_damage_per_second_displayed": 18,
+              "monster_attack_area_duration_s": 2,
+              "area_damage_bonus_ad_ratio": 0.1,
+              "area_damage_bonus_ap_ratio": 0.12
+            },
+            "scope_limit": "Owner-confirmed current capture. Scaling icon by 18 indicates level dependence; exact progression and area radius not displayed; coefficient list continues."
+          }
         },
         {
           "id": "14J1iK77GHMFK8hG4KusDZIwMIaenQrCP",
           "name": "Screenshot_2026-12-10-21-43-46-896_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1242879,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "eb9ce1da4c7652d6a171f6ad897630a3286e0796cf0ad48e090cfa4152b64d3a",
+            "entity_candidate": "Trừng Phạt / Smite",
+            "locator": "bottom spell tooltip",
+            "facts": {
+              "area_damage_bonus_ad_ratio": 0.1,
+              "area_damage_bonus_ap_ratio": 0.12,
+              "area_damage_bonus_armor_ratio": 0.2,
+              "area_damage_bonus_mr_ratio": 0.2,
+              "area_damage_bonus_health_ratio": 0.04,
+              "extra_monster_damage_ratio": 0.1
+            },
+            "scope_limit": "Owner-confirmed current capture. Overlapping scroll; multiplication ordering not shown."
+          }
         },
         {
           "id": "1gPzvlUPfJX5t-H0P0mmQRnj3zsEA6O9z",
           "name": "Screenshot_2026-12-10-21-43-57-418_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1234294,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "eb4b432ab0bc553ccf198089c55db04d3e8832acbf7d5b497ffd006d6aec4cec",
+            "entity_candidate": "Trừng Phạt / Smite",
+            "locator": "bottom spell tooltip",
+            "facts": {
+              "hunter_resource_stacks_accumulate_over_time": true,
+              "hunter_resource_consumption_per_camp_clear": 1,
+              "hunter_resource_gold_per_consumed_stack": 30,
+              "monster_attack_heal_per_second_endpoints": [
+                5,
+                35
+              ],
+              "ordinary_monster_damage_received_multiplier": 0.5
+            },
+            "scope_limit": "Owner-confirmed current capture. Ordinary monsters only, excludes epic monsters; resource stack cadence not shown."
+          }
         },
         {
           "id": "1S16mMOTN6sGBHxzPohp61xJXoLvhERqO",
           "name": "Screenshot_2026-12-10-21-44-06-630_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1251624,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "6bd6514a2736f5ffee00b10fd4aa05d381cb8d36ec13b005715565c48d694355",
+            "entity_candidate": "Trừng Phạt / Smite",
+            "locator": "bottom spell tooltip",
+            "facts": {
+              "hunter_stack_upgrade_thresholds": [
+                8,
+                20
+              ],
+              "upgraded_true_damage": [
+                1000,
+                1400
+              ],
+              "max_upgrade_jungle_river_out_of_combat_movement_speed": 0.1,
+              "max_upgrade_jungle_river_in_combat_movement_speed": 0.05,
+              "upgraded_champion_true_damage": 40,
+              "upgraded_champion_movement_speed_steal": 0.25
+            },
+            "scope_limit": "Owner-confirmed current capture. Champion target effect continues in next capture."
+          }
         },
         {
           "id": "1118UcDPDMwSZzePA7QbqEa4G8kfZfGyp",
           "name": "Screenshot_2026-12-10-21-44-10-307_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1230191,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "c7d3f63a0af7a578316b86424198971430ab7f8e53dbcd00915247086593b717",
+            "entity_candidate": "Trừng Phạt / Smite",
+            "locator": "bottom spell tooltip",
+            "facts": {
+              "upgraded_champion_true_damage": 40,
+              "upgraded_champion_movement_speed_steal": 0.25,
+              "upgraded_champion_movement_speed_steal_duration_s": 2,
+              "spell_charge_interval_s": 45,
+              "spell_charge_max": 2
+            },
+            "scope_limit": "Owner-confirmed current capture. Charge system distinct from Hunter Resource stacks."
+          }
         },
         {
           "id": "1j8kqH4F5BAyJEnJIoJ70s9grbqedc-Zf",
           "name": "Screenshot_2026-12-10-21-44-17-841_com.riotgames.league.wildriftvn.jpg",
           "bytes": 1252440,
           "mime": "image/jpeg",
-          "status": "pending_visual_review"
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "0cc413bc88427f4e47285495b2f04c3f2b9d004b8abbebab6bb706dc51e2839b",
+            "entity_candidate": "Dịch Chuyển / Teleport",
+            "locator": "bottom spell tooltip",
+            "facts": {
+              "cooldown_s": 180,
+              "channel_s": 3.5,
+              "targets": [
+                "allied structure",
+                "allied champion",
+                "allied ward"
+              ],
+              "excluded": "areas within enemy inhibitor range",
+              "structure_only_first_minutes": 6,
+              "displayed_maps": [
+                "Đấu Trường"
+              ]
+            },
+            "scope_limit": "Owner-confirmed current capture. Arena-only display; retain as scope exclusion, never assign these numbers to standard Rift spell or enchant."
+          }
         }
       ]
     },
@@ -1628,7 +1829,7 @@
   "validation": {
     "unique_file_ids": true,
     "all_jpeg": true,
-    "raw_sha256_for_sample_count": 25,
+    "raw_sha256_for_sample_count": 37,
     "independent_review": false,
     "ci": "pending",
     "direct_attachment_hash_count": 1
@@ -1774,5 +1975,23 @@
       "gameplay verification",
       "canonical admission"
     ]
+  },
+  "spell_folder_review": {
+    "state": "all_13_images_visual_extract_complete",
+    "images": 13,
+    "new_this_batch": 12,
+    "distinct_displayed_spell_names": 9,
+    "standard_candidate_names": 8,
+    "explicit_scope_exclusion": [
+      "Dịch Chuyển / Teleport — Đấu Trường"
+    ],
+    "smite_scrolls": [
+      "1mpWLJWAbAjoGdZ8sDvJ8gALm4fli0yiD",
+      "14J1iK77GHMFK8hG4KusDZIwMIaenQrCP",
+      "1gPzvlUPfJX5t-H0P0mmQRnj3zsEA6O9z",
+      "1S16mMOTN6sGBHxzPohp61xJXoLvhERqO",
+      "1118UcDPDMwSZzePA7QbqEa4G8kfZfGyp"
+    ],
+    "limits": "Tooltip parameters only. Distinguish spell charges from Hunter Resource; no interaction behavior or unshown exceptions inferred."
   }
 }
