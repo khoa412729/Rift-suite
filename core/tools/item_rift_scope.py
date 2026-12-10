@@ -941,6 +941,18 @@ def spell_pair_reference(demand, records, first, second, *, patch="7.3h",
             if cid not in claims or claims[cid]["source_locator"] != parameter["source_locator"]:
                 raise ValueError("missing parameter provenance")
         selected_parameters.append(parameter)
+    completion = pair[0].get("completion")
+    if completion is not None:
+        review = r["completion_review"]
+        if completion["finding"] not in {x["id"] for x in review["findings"]}:
+            raise ValueError("missing completion finding")
+        if completion["current_admission"] is not False or completion["actual_result"] is not None:
+            raise ValueError("invalid empirical admission")
+        dispositions = completion["question_dispositions"]
+        if [x["question"] for x in dispositions] != pair[0]["component_questions"] or any(
+            x["state"] != "external_evidence_required" or x["actual_result"] is not None for x in dispositions
+        ):
+            raise ValueError("invalid question disposition")
     return {**pair[0], "references": refs, "parameter_references": selected_parameters,
             "target_patch": patch, "runtime_activation_allowed": False}
 
@@ -1034,6 +1046,76 @@ def spell_pair_scenario(key, **inputs):
         result = {"strongest_only":max(a,b),"multiplicative":1-(1-a)*(1-b),
                   "additive_capped":min(1,a+b),"actual_overlap_policy":None,
                   "actual_refresh_duration":None}
+    elif key == "shield_pool_candidate":
+        _check_reference_inputs({"first":"number","second":"number","same_recipient":"bool"}, inputs)
+        a,b = inputs["first"],inputs["second"]
+        result = {"separate_recipient_pools":[a,b] if not inputs["same_recipient"] else None,
+                  "same_recipient_additive":a+b if inputs["same_recipient"] else None,
+                  "same_recipient_strongest":max(a,b) if inputs["same_recipient"] else None,
+                  "actual_pool_policy":None}
+    elif key == "cast_sequence_candidate":
+        _check_reference_inputs({"first_eligible":"bool","second_eligible_before":"bool",
+                                 "second_eligible_after":"bool","first_locks_second":"bool"}, inputs)
+        result = {"conditional_second_before":inputs["second_eligible_before"],
+                  "conditional_second_after":inputs["first_eligible"] and inputs["second_eligible_after"]
+                                             and not inputs["first_locks_second"],
+                  "actual_cast_policy":None}
+    elif key == "heal_damage_order_candidate":
+        _check_reference_inputs({"health":"number","max_health":"number","heal":"number",
+                                 "damage":"number","shield":"number"}, inputs)
+        h,m,q,d,s = (inputs[k] for k in ("health","max_health","heal","damage","shield"))
+        if not 0 < h <= m:
+            raise ValueError("invalid living health state")
+        damage = max(0,d-s)
+        before = max(0,min(m,h+q)-damage)
+        after_hit = max(0,h-damage)
+        result = {"heal_first_health":before,"damage_first_health":min(m,after_hit+q) if after_hit else 0,
+                  "actual_order":None}
+    elif key == "cleanse_reapply_candidate":
+        _check_reference_inputs({"active":"bool","removal_eligible":"bool","new_application":"bool",
+                                 "immunity_active":"bool","immunity_eligible":"bool"}, inputs)
+        residual = inputs["active"] and not inputs["removal_eligible"]
+        new = inputs["new_application"] and not (inputs["immunity_active"] and inputs["immunity_eligible"])
+        result = {"conditional_residual":residual,"conditional_new_application":new,
+                  "conditional_active":residual or new,"actual_component_policy":None}
+    elif key == "movement_overlap_candidate":
+        _check_reference_inputs({"base_speed":"number","first_bonus":"ratio","second_bonus":"ratio",
+                                 "slow":"ratio"}, inputs)
+        b,a,c,s = (inputs[k] for k in ("base_speed","first_bonus","second_bonus","slow"))
+        result = {"additive_bonuses_then_slow":b*(1+a+c)*(1-s),
+                  "multiplicative_bonuses_then_slow":b*(1+a)*(1+c)*(1-s),
+                  "strongest_bonus_then_slow":b*(1+max(a,c))*(1-s),
+                  "actual_speed_curve":None}
+    elif key == "heal_mark_candidate":
+        _check_reference_inputs({"elapsed":"number","mark_duration":"number","same_recipient":"bool",
+                                 "source_eligible":"bool","heal":"number","multiplier":"ratio"}, inputs)
+        marked = inputs["same_recipient"] and inputs["source_eligible"] and inputs["elapsed"] < inputs["mark_duration"]
+        result = {"conditional_mark_active":marked,
+                  "conditional_heal":inputs["heal"]*(inputs["multiplier"] if marked else 1),
+                  "actual_mark_duration":None,"actual_source_eligibility":None}
+    elif key == "damage_snapshot_candidate":
+        _check_reference_inputs({"raw_tick":"number","reduction":"ratio","eligible":"bool",
+                                 "active_at_cast":"bool","active_at_tick":"bool"}, inputs)
+        d,r = inputs["raw_tick"],inputs["reduction"]
+        result = {"cast_snapshot":d*(1-r if inputs["eligible"] and inputs["active_at_cast"] else 1),
+                  "tick_evaluation":d*(1-r if inputs["eligible"] and inputs["active_at_tick"] else 1),
+                  "actual_snapshot_policy":None}
+    elif key == "channel_interruption_candidate":
+        _check_reference_inputs({"elapsed":"number","channel_duration":"number","interrupt_event":"bool",
+                                 "interrupt_eligible":"bool","destination_valid":"bool",
+                                 "caster_alive":"bool"}, inputs)
+        t,d = inputs["elapsed"],inputs["channel_duration"]
+        valid = inputs["caster_alive"] and inputs["destination_valid"]
+        interrupted = inputs["interrupt_event"] and inputs["interrupt_eligible"]
+        result = {"interrupt_first_completion":valid and t>=d and not (interrupted and t==d),
+                  "completion_first_completion":valid and t>=d,
+                  "conditional_interrupted_before":interrupted and t<d,
+                  "actual_priority":None,"actual_refund":None}
+    elif key == "takedown_extension_candidate":
+        _check_reference_inputs({"remaining":"number","extension":"number","qualifying":"bool"}, inputs)
+        result = {"conditional_remaining":inputs["remaining"]+inputs["extension"]
+                  if inputs["remaining"]>0 and inputs["qualifying"] else inputs["remaining"],
+                  "actual_credit_policy":None}
     else:
         raise ValueError("unknown spell pair scenario")
     return {"scenario":key,"result":result,"status":"conditional_arithmetic_only",

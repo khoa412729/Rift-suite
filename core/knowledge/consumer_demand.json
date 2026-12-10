@@ -56913,7 +56913,38 @@
           "barrier_strength",
           "barrier_duration",
           "ignite_total_damage"
-        ]
+        ],
+        "completion": {
+          "finding": "roles",
+          "conclusion": "Separate personal shield pools for distinct recipients; repeat on same recipient is conditional.",
+          "observation": "Record owner/recipient, remaining capacity and expiry for each legal cast.",
+          "scenario": "shield_pool_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "same-recipient pool vs separate self shields; same-player duplicate legality",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -56959,7 +56990,38 @@
           "ignite_total_damage",
           "exhaust_slow",
           "exhaust_range"
-        ]
+        ],
+        "completion": {
+          "finding": "cleanse_parts",
+          "conclusion": "Shield and debuff removal are separate effects.",
+          "observation": "Test cast eligibility under disable and remaining shield before/after cleanse.",
+          "scenario": "cast_sequence_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "shield preservation, cast eligibility under disables",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57007,7 +57069,38 @@
           "smite_burn_7_3f",
           "smite_burn_followup_ticks",
           "smite_burn_bonus_health_7_3"
-        ]
+        ],
+        "completion": {
+          "finding": "exhaust_parts",
+          "conclusion": "Outgoing reduction belongs to damage source; absorption belongs to recipient.",
+          "observation": "Compare exhausted source vs unaffected source and eligible shield damage.",
+          "scenario": "shield_tick",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "incoming reduction before shield and expiry",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57053,7 +57146,38 @@
           "ghost_extension",
           "smite_jungle_speed",
           "smite_jungle_speed_ooc"
-        ]
+        ],
+        "completion": {
+          "finding": "roles",
+          "conclusion": "Relocation is not a published shield modifier.",
+          "observation": "Compare shield persistence and legal cast order before/after blink.",
+          "scenario": "cast_sequence_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "shield persistence and cast ordering",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57101,7 +57225,38 @@
           "ghost_extension",
           "smite_jungle_speed",
           "smite_jungle_speed_ooc"
-        ]
+        ],
+        "completion": {
+          "finding": "roles",
+          "conclusion": "Shield pool and movement modifier are different effect channels.",
+          "observation": "Check simultaneous durations and cast lockout.",
+          "scenario": "cast_sequence_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "shield persistence; movement is separate",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57151,7 +57306,38 @@
           "barrier_duration",
           "ignite_total_damage",
           "heal_base_6_0"
-        ]
+        ],
+        "completion": {
+          "finding": "roles",
+          "conclusion": "Health restoration is distinct from shield capacity.",
+          "observation": "Compare restoration before vs after damage and lethal threshold.",
+          "scenario": "heal_damage_order_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "heal does not become a shield by default; order at lethal threshold",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57196,7 +57382,38 @@
           "barrier_strength",
           "barrier_duration",
           "ignite_total_damage"
-        ]
+        ],
+        "completion": {
+          "finding": "shield_wounds",
+          "conclusion": "Wounds affect healing, not shield capacity in community reference; true-damage eligibility separate.",
+          "observation": "Measure shield and health at each tick around expiry.",
+          "scenario": "shield_expiry_comparison",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "tick_before_expiry",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "tick_at_expiry",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "tick_after_expiry",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "shield_eligible_for_true_damage",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57258,7 +57475,33 @@
           "smite_burn_followup_ticks",
           "smite_jungle_speed",
           "smite_jungle_speed_ooc"
-        ]
+        ],
+        "completion": {
+          "finding": "smite_parts",
+          "conclusion": "Champion cast eligibility must precede shield evaluation; monster damage separate.",
+          "observation": "Measure shield/health deltas from eligible champion cast.",
+          "scenario": "shield_tick",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "champion_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "shield_eligible_for_true_damage",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "monster_cast_not_champion_damage",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57304,7 +57547,38 @@
           "barrier_strength",
           "barrier_duration",
           "ignite_total_damage"
-        ]
+        ],
+        "completion": {
+          "finding": "tp_lineage",
+          "conclusion": "Shield expiry and channel completion are separate events.",
+          "observation": "Compare cast before/during channel, interruption and cooldown.",
+          "scenario": "channel_interruption_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "shield persistence and cast interruption",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57348,7 +57622,38 @@
           "cleanse_immunity",
           "exhaust_slow",
           "exhaust_range"
-        ]
+        ],
+        "completion": {
+          "finding": "cleanse_parts",
+          "conclusion": "Repeated immunity requires legal casts and same recipient.",
+          "observation": "Test staggered casts and reapplication during immunity.",
+          "scenario": "cleanse_reapply_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "same-player duplicate legality, overlapping immunity across repeated casts",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57396,7 +57701,33 @@
           "smite_burn_7_3f",
           "smite_burn_followup_ticks",
           "smite_burn_bonus_health_7_3"
-        ]
+        ],
+        "completion": {
+          "finding": "cleanse_parts",
+          "conclusion": "Slow and damage reduction must be checked independently.",
+          "observation": "Measure each component after removal and reapplication.",
+          "scenario": "cleanse_reapply_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "slow_remaining",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "damage_reduction_remaining",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "reapply_during_immunity",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57443,7 +57774,38 @@
           "ghost_extension",
           "smite_jungle_speed",
           "smite_jungle_speed_ooc"
-        ]
+        ],
+        "completion": {
+          "finding": "cleanse_parts",
+          "conclusion": "Disable removal and blink are distinct; cast eligibility not assumed.",
+          "observation": "Test before/after removal with identical disable.",
+          "scenario": "cast_sequence_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "cast after removal vs before removal",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57492,7 +57854,38 @@
           "ghost_extension",
           "smite_jungle_speed",
           "smite_jungle_speed_ooc"
-        ]
+        ],
+        "completion": {
+          "finding": "cleanse_parts",
+          "conclusion": "Slow removal does not itself refresh Ghost.",
+          "observation": "Measure speed and remaining Ghost duration.",
+          "scenario": "movement_overlap_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "slow removal and speed-buff persistence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57547,7 +57940,38 @@
           "heal_speed",
           "heal_speed_duration",
           "heal_base_6_0"
-        ]
+        ],
+        "completion": {
+          "finding": "heal_mark",
+          "conclusion": "Heal recipient mark and harmful spell debuff differ.",
+          "observation": "Check mark persistence and restoration; do not add a third spell to pair result.",
+          "scenario": "heal_mark_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "whether removal changes wounds/Heal eligibility; same-event order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57595,7 +58019,38 @@
           "exhaust_slow",
           "exhaust_range",
           "ignite_total_damage"
-        ]
+        ],
+        "completion": {
+          "finding": "cleanse_parts",
+          "conclusion": "DoT, wounds, vision and reapplication distinct.",
+          "observation": "Record each remaining component independently.",
+          "scenario": "cleanse_reapply_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "remaining_dot_ticks",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "wounds_remaining",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "vision_remaining",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "reapply_during_immunity",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57659,7 +58114,33 @@
           "smite_burn_followup_ticks",
           "smite_jungle_speed",
           "smite_jungle_speed_ooc"
-        ]
+        ],
+        "completion": {
+          "finding": "smite_parts",
+          "conclusion": "Only eligible champion speed-steal component is a removal candidate.",
+          "observation": "Check target eligibility, slow/steal removal, already resolved damage.",
+          "scenario": "cleanse_reapply_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "upgraded_champion_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "speed_steal_removal",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "damage_already_resolved",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57707,7 +58188,38 @@
           "cleanse_immunity",
           "exhaust_slow",
           "exhaust_range"
-        ]
+        ],
+        "completion": {
+          "finding": "tp_lineage",
+          "conclusion": "Removal and immunity do not establish channel continuity.",
+          "observation": "Test Cleanse during channel and observe cooldown/refund.",
+          "scenario": "channel_interruption_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "cast during channel, cancellation and immunity",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57755,7 +58267,38 @@
           "smite_burn_7_3f",
           "smite_burn_followup_ticks",
           "smite_burn_bonus_health_7_3"
-        ]
+        ],
+        "completion": {
+          "finding": "debuff_overlap",
+          "conclusion": "Slow and outgoing reduction have independent stacking rules.",
+          "observation": "Compare same/different targets, staggered expiry and damage.",
+          "scenario": "repeat_debuff_comparison",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "same_target",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "different_targets",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "slow_vs_damage_reduction",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "refresh_vs_stack",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57798,7 +58341,38 @@
           "ghost_extension",
           "smite_jungle_speed",
           "smite_jungle_speed_ooc"
-        ]
+        ],
+        "completion": {
+          "finding": "exhaust_parts",
+          "conclusion": "Movement slow does not establish blink distance modification.",
+          "observation": "Compare endpoint, cast eligibility and slow after blink.",
+          "scenario": "cast_sequence_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "slow vs blink distance and cast eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57843,7 +58417,38 @@
           "ghost_extension",
           "smite_jungle_speed",
           "smite_jungle_speed_ooc"
-        ]
+        ],
+        "completion": {
+          "finding": "exhaust_parts",
+          "conclusion": "Speed bonus and slow are distinct modifiers.",
+          "observation": "Measure speed before/during/after decay and caps.",
+          "scenario": "movement_overlap_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "slow and speed stacking/caps",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57903,7 +58508,38 @@
           "smite_burn_7_3f",
           "smite_burn_followup_ticks",
           "smite_burn_bonus_health_7_3"
-        ]
+        ],
+        "completion": {
+          "finding": "exhaust_parts",
+          "conclusion": "Heal restoration and movement bonus are separate; outgoing damage reduction not healing reduction.",
+          "observation": "Measure restoration and speed for same recipient.",
+          "scenario": "movement_overlap_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "slow and Heal speed boost; healing independent of damage reduction",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -57950,7 +58586,38 @@
           "smite_burn_7_3f",
           "smite_burn_followup_ticks",
           "smite_burn_bonus_health_7_3"
-        ]
+        ],
+        "completion": {
+          "finding": "exhaust_parts",
+          "conclusion": "True damage eligibility and snapshot policy not inferred from type.",
+          "observation": "Compare Exhaust before Ignite, mid-burn and expiry.",
+          "scenario": "damage_snapshot_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "cast_before_dot",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_after_dot",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "true_damage_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "expiry_mid_dot",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58001,7 +58668,33 @@
           "smite_burn_7_3f",
           "smite_burn_followup_ticks",
           "smite_burn_bonus_health_7_3"
-        ]
+        ],
+        "completion": {
+          "finding": "smite_parts",
+          "conclusion": "Champion cast, monster cast and jungle burn require separate eligibility.",
+          "observation": "Compare all three damage channels with Exhaust.",
+          "scenario": "exhaust_component_comparison",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "champion_cast_vs_monster_cast",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "jungle_burn_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "true_damage_modifier",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58052,7 +58745,38 @@
           "smite_burn_7_3f",
           "smite_burn_followup_ticks",
           "smite_burn_bonus_health_7_3"
-        ]
+        ],
+        "completion": {
+          "finding": "tp_lineage",
+          "conclusion": "Slow and outgoing reduction do not establish channel interruption.",
+          "observation": "Apply Exhaust during channel; observe completion and refund.",
+          "scenario": "channel_interruption_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "slow/damage modifier vs interruption",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58094,7 +58818,38 @@
           "ghost_extension",
           "smite_jungle_speed",
           "smite_jungle_speed_ooc"
-        ]
+        ],
+        "completion": {
+          "finding": "roles",
+          "conclusion": "Distinct casters have independent relocation; duplicate selection unverified.",
+          "observation": "Record two legal casts and endpoints, cast lockout.",
+          "scenario": "cast_sequence_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "separate casters or repeat cast; no duplicate loadout assumption",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58138,7 +58893,38 @@
           "ghost_extension",
           "smite_jungle_speed",
           "smite_jungle_speed_ooc"
-        ]
+        ],
+        "completion": {
+          "finding": "roles",
+          "conclusion": "Blink and movement speed are distinct outputs.",
+          "observation": "Check Ghost persistence and blink endpoint.",
+          "scenario": "movement_overlap_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "blink vs movement buff and collision",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58184,7 +58970,38 @@
           "ghost_extension",
           "smite_jungle_speed",
           "smite_jungle_speed_ooc"
-        ]
+        ],
+        "completion": {
+          "finding": "roles",
+          "conclusion": "Heal target selection may depend on position at cast.",
+          "observation": "Compare target/range before and after blink.",
+          "scenario": "cast_sequence_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "ally selection before/after relocation",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58228,7 +59045,38 @@
           "ghost_extension",
           "smite_jungle_speed",
           "smite_jungle_speed_ooc"
-        ]
+        ],
+        "completion": {
+          "finding": "roles",
+          "conclusion": "Target eligibility and range must be evaluated at actual cast position.",
+          "observation": "Compare before/after blink with same enemy and visibility.",
+          "scenario": "cast_sequence_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "cast range and target visibility before/after relocation",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58291,7 +59139,38 @@
           "smite_burn_mr_7_3f",
           "smite_burn_bonus_health_7_3",
           "smite_burn_followup_ticks"
-        ]
+        ],
+        "completion": {
+          "finding": "smite_parts",
+          "conclusion": "Monster and champion eligibility distinct from relocation.",
+          "observation": "Compare target range and cast order before/after blink.",
+          "scenario": "cast_sequence_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "monster cast range and target selection before/after relocation",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58333,7 +59212,38 @@
           "teleport_cooldown_current",
           "teleport_channel",
           "teleport_early_limit"
-        ]
+        ],
+        "completion": {
+          "finding": "tp_lineage",
+          "conclusion": "Blink during channel is not known legal or canceling.",
+          "observation": "Test Flash before/during channel and cooldown/refund.",
+          "scenario": "channel_interruption_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "cast_before_channel",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_during_channel",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cancel_refund",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "destination_revalidation",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58379,7 +59289,38 @@
           "ghost_extension",
           "smite_jungle_speed",
           "smite_jungle_speed_ooc"
-        ]
+        ],
+        "completion": {
+          "finding": "roles",
+          "conclusion": "Distinct casters' personal buffs separate; repeat on same caster unverified.",
+          "observation": "Test independent recipients and legal repeat expiry.",
+          "scenario": "movement_overlap_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "separate self buffs, same-player repeat/duplicate legality",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58427,7 +59368,38 @@
           "ghost_extension",
           "smite_jungle_speed",
           "smite_jungle_speed_ooc"
-        ]
+        ],
+        "completion": {
+          "finding": "roles",
+          "conclusion": "Two movement buffs can overlap; aggregation/cap unknown.",
+          "observation": "Compare single and combined speeds across expiry.",
+          "scenario": "movement_overlap_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "two speed boosts, duration and cap",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58471,7 +59443,38 @@
           "ghost_duration",
           "ghost_extension",
           "smite_champion_damage_7_1g"
-        ]
+        ],
+        "completion": {
+          "finding": "ignite_wounds",
+          "conclusion": "Historical qualifying takedown extends Ghost; damage attribution separate.",
+          "observation": "Observe qualifying Ignite kill/assist and remaining duration.",
+          "scenario": "takedown_extension_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "Ignite kill credit extends Ghost if qualifying",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58537,7 +59540,38 @@
           "smite_jungle_speed",
           "smite_jungle_speed_ooc",
           "exhaust_slow"
-        ]
+        ],
+        "completion": {
+          "finding": "smite_parts",
+          "conclusion": "Champion cast credit and jungle speed bonus are separate.",
+          "observation": "Check qualifying takedown and jungle/river speed overlap.",
+          "scenario": "takedown_extension_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "champion target eligibility/kill credit; jungle movement separate",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58587,7 +59621,38 @@
           "ghost_extension",
           "smite_jungle_speed",
           "smite_jungle_speed_ooc"
-        ]
+        ],
+        "completion": {
+          "finding": "tp_lineage",
+          "conclusion": "Movement buff timer and channel are distinct.",
+          "observation": "Observe speed duration before/during/after teleport.",
+          "scenario": "channel_interruption_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "speed persistence and cast during channel",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58637,7 +59702,38 @@
           "heal_speed",
           "heal_speed_duration",
           "heal_base_6_0"
-        ]
+        ],
+        "completion": {
+          "finding": "heal_mark",
+          "conclusion": "Historical recipient-specific half-heal; duration unknown.",
+          "observation": "Test same/different recipients and interval sweep for mark.",
+          "scenario": "heal_mark_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "recent_mark_per_recipient",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "repeat_heal_half_historical",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "mark_duration_and_refresh",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "separate_speed_effect",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58688,7 +59784,38 @@
           "ignite_wounds_history",
           "heal_base_6_0",
           "ignite_total_damage"
-        ]
+        ],
+        "completion": {
+          "finding": "ignite_wounds",
+          "conclusion": "Wounds reduce eligible healing; coefficient/overlap unknown.",
+          "observation": "Compare active/expired wounds and recent Heal mark.",
+          "scenario": "heal_overlap_comparison",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "wounds_active_at_heal",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "repeat_mark_at_heal",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "combined_modifier_policy",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "clamp_to_missing_health",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58741,7 +59868,38 @@
           "smite_jungle_heal",
           "heal_repeat_factor",
           "heal_base_6_0"
-        ]
+        ],
+        "completion": {
+          "finding": "smite_parts",
+          "conclusion": "Direct spell restoration and jungle healing are distinct.",
+          "observation": "Test recipient mark on jungle heal with source conditions.",
+          "scenario": "heal_mark_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "heal_mark_scope",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_vs_large_monster_kill",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "wounds_at_heal",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "missing_health",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58793,7 +59951,38 @@
           "heal_speed",
           "heal_speed_duration",
           "heal_base_6_0"
-        ]
+        ],
+        "completion": {
+          "finding": "tp_lineage",
+          "conclusion": "Heal recipient selection and channel legality are separate.",
+          "observation": "Compare Heal before/during channel, range and completion.",
+          "scenario": "channel_interruption_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "ally selection/range and cast during channel",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58838,7 +60027,43 @@
           "ignite_wounds_history",
           "heal_repeat_factor",
           "ignite_total_damage"
-        ]
+        ],
+        "completion": {
+          "finding": "debuff_overlap",
+          "conclusion": "Wounds refresh is a community hypothesis; DoT stacking and credit separate.",
+          "observation": "Record two owners, per-tick damage, wounds and kill credit.",
+          "scenario": "repeat_debuff_comparison",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "same_target",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "different_targets",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "refresh_vs_stack",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "kill_credit",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "wounds_magnitude",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58903,7 +60128,38 @@
           "smite_jungle_speed",
           "smite_jungle_speed_ooc",
           "ignite_total_damage"
-        ]
+        ],
+        "completion": {
+          "finding": "smite_parts",
+          "conclusion": "Lethal race valid only for target eligible to both casts.",
+          "observation": "Check champion target and compare eligible damage ordering.",
+          "scenario": "objective_race",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "target eligibility differs; lethal order only if same target eligible",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -58951,7 +60207,38 @@
           "ignite_wounds_history",
           "heal_repeat_factor",
           "ignite_total_damage"
-        ]
+        ],
+        "completion": {
+          "finding": "tp_lineage",
+          "conclusion": "Periodic damage and interruption are distinct.",
+          "observation": "Apply burn before/during channel; record damage, death, interruption/refund.",
+          "scenario": "channel_interruption_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "periodic damage interruption and target death",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -59018,7 +60305,43 @@
           "smite_burn_followup_ticks",
           "smite_jungle_speed",
           "smite_jungle_speed_ooc"
-        ]
+        ],
+        "completion": {
+          "finding": "smite_charges",
+          "conclusion": "Two owners' tiers and charges independent inputs, not inferred legality.",
+          "observation": "Measure simultaneous monster casts and attribution; separately test recharge.",
+          "scenario": "objective_race",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "same_monster",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "each_caster_tier",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "same_timestamp_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "first_lethal",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "charges_independent",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -59083,7 +60406,38 @@
           "smite_burn_followup_ticks",
           "smite_jungle_speed",
           "smite_jungle_speed_ooc"
-        ]
+        ],
+        "completion": {
+          "finding": "tp_lineage",
+          "conclusion": "Objective cast eligibility during channel unknown.",
+          "observation": "Check monster range, cast lockout, completion/refund.",
+          "scenario": "channel_interruption_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "cast during channel, objective target range",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "source_target_eligibility",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "cast_or_effect_order",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "current_scope_evidence",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       },
       {
         "entities": [
@@ -59127,7 +60481,38 @@
           "teleport_cooldown_current",
           "teleport_channel",
           "teleport_early_limit"
-        ]
+        ],
+        "completion": {
+          "finding": "tp_lineage",
+          "conclusion": "Independent channel events may target same destination; no timing arbitration assumed.",
+          "observation": "Compare same destination, destination death, simultaneous completion/refund.",
+          "scenario": "channel_interruption_candidate",
+          "state": "static_review_complete_empirical_deferred",
+          "question_dispositions": [
+            {
+              "question": "independent_channels",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "same_destination",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "target_death",
+              "state": "external_evidence_required",
+              "actual_result": null
+            },
+            {
+              "question": "same_timestamp_completion",
+              "state": "external_evidence_required",
+              "actual_result": null
+            }
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
       }
     ],
     "stats": {
@@ -59140,7 +60525,10 @@
       "parameter_references": 34,
       "exact_target_parameter_references": 1,
       "component_mapped_pairs": 45,
-      "component_question_groups": 178
+      "component_question_groups": 178,
+      "static_reviewed_pairs": 45,
+      "deferred_empirical_pairs": 45,
+      "question_dispositions": 178
     },
     "fixture_execution": "not_executed",
     "runtime_activation_allowed": false,
@@ -59767,6 +61155,234 @@
         "corrected_pair_reference_links": 9,
         "scope": "historical reference only"
       }
+    },
+    "completion_review": {
+      "schema": 1,
+      "baseline": "aedc50e3a36279cfbcd9a19898700da1bdd92cfa",
+      "prior_ci": [
+        {
+          "name": "Suite core QA",
+          "id": 48468869891,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48468870034,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48468869954,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48468869911,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "reviewed_on": "2026-12-10",
+      "state": "static_reference_review_complete_external_evidence_deferred",
+      "sources": [
+        {
+          "id": "support",
+          "locator": "https://support.riotgames.com/en-us/wild-rift/gameplay/spells/",
+          "usage": "linked_reference_only",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "heal",
+          "locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+          "usage": "linked_reference_only",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "cleanse",
+          "locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+          "usage": "linked_reference_only",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "tp",
+          "locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/",
+          "usage": "linked_reference_only",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "tp_current",
+          "locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+          "usage": "linked_reference_only",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "tp_prior",
+          "locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2b/",
+          "usage": "linked_reference_only",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "smite",
+          "locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "usage": "linked_reference_only",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "wrstats",
+          "locator": "https://wrstats.app/en/spells/smite",
+          "usage": "linked_reference_only",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "pocket",
+          "locator": "https://wrpocket.app/en/spells/smite",
+          "usage": "linked_reference_only",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "spell_list",
+          "locator": "https://wrstats.app/en/spells",
+          "usage": "linked_reference_only",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "debuff",
+          "locator": "https://liquipedia.net/wildrift/Debuff",
+          "usage": "linked_reference_only",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "ignite",
+          "locator": "https://liquipedia.net/wildrift/Ignite",
+          "usage": "linked_reference_only",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "wildrifter",
+          "locator": "https://wildrifter.com/en/spells",
+          "usage": "linked_reference_only",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "smite_wiki",
+          "locator": "https://liquipedia.net/wildrift/Smite",
+          "usage": "linked_reference_only",
+          "current_pair_admitted": false
+        }
+      ],
+      "findings": [
+        {
+          "id": "roles",
+          "source_ids": [
+            "support"
+          ],
+          "state": "historical_publisher",
+          "summary": "Barrier is personal, Heal affects self/allied recipient, Ignite and Exhaust target opponents, Flash relocates caster; exact legality not established.",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "heal_mark",
+          "source_ids": [
+            "heal",
+            "support"
+          ],
+          "state": "historical_publisher",
+          "summary": "Repeat Heal reduces healing to half for recently affected recipients; duration and speed penalty not specified.",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "debuff_overlap",
+          "source_ids": [
+            "debuff"
+          ],
+          "state": "discovery_only",
+          "summary": "Community describes refresh without added debuff magnitude; cannot infer Ignite damage stacking or Exhaust-specific behavior.",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "shield_wounds",
+          "source_ids": [
+            "ignite"
+          ],
+          "state": "discovery_only",
+          "summary": "Community distinguishes healing suppression from shields; absorption and expiry order not established.",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "cleanse_parts",
+          "source_ids": [
+            "cleanse",
+            "spell_list"
+          ],
+          "state": "historical_and_discovery",
+          "summary": "General spell-debuff removal documented; each component and reapplication must be distinguished.",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "exhaust_parts",
+          "source_ids": [
+            "support",
+            "cleanse",
+            "spell_list"
+          ],
+          "state": "historical_and_discovery",
+          "summary": "Slow and outgoing reduction distinct; true-damage eligibility not established.",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "smite_charges",
+          "source_ids": [
+            "wrstats",
+            "pocket",
+            "smite_wiki"
+          ],
+          "state": "conflict",
+          "summary": "WRstats reports 3 charges; Pocket and older wiki 2; no current cap selected; economy stacks are separate.",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "smite_parts",
+          "source_ids": [
+            "smite",
+            "wrstats",
+            "pocket",
+            "wildrifter"
+          ],
+          "state": "conflict",
+          "summary": "Monster cast, champion cast, jungle burn and healing separate; existing 3% versus 4% bonus-health conflict retained.",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "tp_lineage",
+          "source_ids": [
+            "tp",
+            "tp_prior",
+            "tp_current"
+          ],
+          "state": "historical_and_exact_parameter",
+          "summary": "180 to 150 to 180 seconds cooldown lineage; channel timing historical; interruption/refund unknown.",
+          "current_pair_admitted": false
+        },
+        {
+          "id": "ignite_wounds",
+          "source_ids": [
+            "support",
+            "spell_list",
+            "ignite"
+          ],
+          "state": "conflict",
+          "summary": "50% historical support versus 60% community and earlier publisher evidence; no current ratio selected.",
+          "current_pair_admitted": false
+        }
+      ],
+      "limitations": [
+        "No client or observed replay; zero exact current pair admissions.",
+        "Community references are discovery only; no redistribution or bulk ingestion.",
+        "Inherited identity list is not proof of current Ranked legality."
+      ]
     }
   }
 }

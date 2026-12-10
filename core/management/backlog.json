@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3 spell pair damage channels and source lineage",
+    "active_batch": "C3 spell × spell static completion",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Resolve repeat-Heal mark duration, Cleanse component removal, Exhaust true-damage eligibility, repeated-debuff stacking and Teleport interrupt/refund; preserve unknowns.",
+    "next": "Spell × spell static review complete; defer exact current component observations to RC-018 when client evidence exists. Return to remaining C3 work without repeating this static review.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1030,7 +1030,7 @@
       ]
     },
     "spell_pair_resolution": {
-      "baseline": "5aaf009e4d68dcb37fbf8d1455b1d78d6bead5ed",
+      "baseline": "aedc50e3a36279cfbcd9a19898700da1bdd92cfa",
       "evidence": "knowledge/consumer_demand.json#spell_pair_resolution",
       "stats": {
         "identities": 9,
@@ -1042,7 +1042,10 @@
         "parameter_references": 34,
         "exact_target_parameter_references": 1,
         "component_mapped_pairs": 45,
-        "component_question_groups": 178
+        "component_question_groups": 178,
+        "static_reviewed_pairs": 45,
+        "deferred_empirical_pairs": 45,
+        "question_dispositions": 178
       },
       "prior_ci": [
         {
@@ -1066,7 +1069,7 @@
           "conclusion": "success"
         }
       ],
-      "status": "candidate_native_ci_pending",
+      "status": "static_review_complete_candidate_ci_pending_empirical_deferred",
       "prior_queue": "C3/C4 equipment and combat resolution retained; champion-specific interaction deferred.",
       "followup": {
         "core": 48465043589,
@@ -1081,6 +1084,38 @@
         "added_parameter_references": 16,
         "corrected_pair_reference_links": 9,
         "scope": "historical reference only"
+      },
+      "completion": {
+        "prior_ci": [
+          {
+            "name": "Suite core QA",
+            "id": 48468869891,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48468870034,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48468869954,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48468869911,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "findings": 10,
+        "conditional_scenarios": 19,
+        "empirical_deferred": true,
+        "release_admitted": false
       }
     }
   }

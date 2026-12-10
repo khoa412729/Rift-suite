@@ -157,3 +157,43 @@ class SpellPairResolutionTests(unittest.TestCase):
         self.assertAlmostEqual(r["multiplicative"],.64)
         self.assertAlmostEqual(r["additive_capped"],.8)
         self.assertIsNone(r["actual_overlap_policy"])
+
+    def test_static_completion_matrix(self):
+        r=self.d["spell_pair_resolution"]
+        self.assertEqual(r["stats"]["static_reviewed_pairs"],45)
+        self.assertEqual(r["stats"]["deferred_empirical_pairs"],45)
+        self.assertEqual(r["stats"]["question_dispositions"],178)
+        sources={x["id"] for x in r["completion_review"]["sources"]}
+        findings={x["id"] for x in r["completion_review"]["findings"]}
+        for f in r["completion_review"]["findings"]:
+            self.assertTrue(set(f["source_ids"]) <= sources)
+            self.assertFalse(f["current_pair_admitted"])
+        for p in r["pairs"]:
+            x=spell_pair_reference(self.d,self.rows,*p["entities"])["completion"]
+            self.assertIn(x["finding"],findings)
+            self.assertTrue(x["observation"])
+            self.assertTrue(x["conclusion"])
+            self.assertIsNone(x["actual_result"])
+            self.assertFalse(x["current_admission"])
+        bad=deepcopy(self.d)
+        bad["spell_pair_resolution"]["pairs"][0]["completion"]["question_dispositions"][0]["actual_result"]=True
+        with self.assertRaises(ValueError):
+            spell_pair_reference(bad,self.rows,*bad["spell_pair_resolution"]["pairs"][0]["entities"])
+
+    def test_completion_conditional_scenarios(self):
+        cases=[
+            ("shield_pool_candidate",dict(first=20,second=30,same_recipient=True),"same_recipient_additive",50),
+            ("cast_sequence_candidate",dict(first_eligible=True,second_eligible_before=False,second_eligible_after=True,first_locks_second=False),"conditional_second_after",True),
+            ("heal_damage_order_candidate",dict(health=40,max_health=100,heal=30,damage=50,shield=0),"damage_first_health",0),
+            ("cleanse_reapply_candidate",dict(active=True,removal_eligible=True,new_application=True,immunity_active=True,immunity_eligible=False),"conditional_active",True),
+            ("movement_overlap_candidate",dict(base_speed=100,first_bonus=.2,second_bonus=.3,slow=.2),"additive_bonuses_then_slow",120),
+            ("heal_mark_candidate",dict(elapsed=5,mark_duration=5,same_recipient=True,source_eligible=True,heal=100,multiplier=.5),"conditional_heal",100),
+            ("damage_snapshot_candidate",dict(raw_tick=100,reduction=.4,eligible=True,active_at_cast=False,active_at_tick=True),"tick_evaluation",60),
+            ("channel_interruption_candidate",dict(elapsed=3.5,channel_duration=3.5,interrupt_event=True,interrupt_eligible=True,destination_valid=True,caster_alive=True),"interrupt_first_completion",False),
+            ("takedown_extension_candidate",dict(remaining=2,extension=6,qualifying=True),"conditional_remaining",8)]
+        for key,inputs,field,expected in cases:
+            with self.subTest(key=key):
+                out=spell_pair_scenario(key,**inputs)
+                self.assertAlmostEqual(out["result"][field],expected)
+                self.assertFalse(out["current_interaction_admitted"])
+                self.assertFalse(out["runtime_activation_allowed"])
