@@ -59,3 +59,26 @@ class SingleItemReview(unittest.TestCase):
                 bad["residual_effects"].pop()
             with self.assertRaises(ValueError):
                 single_item_profiles(self.records, self.demand, bad)
+
+    def test_actual_pinned_r2_pointer_profiles(self):
+        from pathlib import Path
+        from tools.item_rift_scope import single_item_inherited_profiles, inherited_trinity_spellblade_reference
+        root = Path(__file__).resolve().parents[2] / "laboratory"
+        joined = single_item_inherited_profiles(self.result, root)
+        counts = {}
+        for field in ("gold", "stats", "recipe", "effect", "category"):
+            counts[field] = Counter(r["inherited_r2_pointers"][field]["state"] for r in joined["rows"])
+        for field, known in (("gold",172),("stats",175),("recipe",117),("effect",140),("category",175)):
+            self.assertEqual(counts[field]["inherited_reference"], known)
+            self.assertEqual(counts[field]["unknown_identity"], 2)
+            self.assertEqual(sum(counts[field].values()), 177)
+        self.assertTrue(all("numeric_value" not in hit for row in joined["rows"]
+                            for hit in row["inherited_r2_pointers"].values()))
+        self.assertFalse(joined["inherited_values_exported"])
+        self.assertEqual(inherited_trinity_spellblade_reference(root,base_ad=100,eligible_hit=True)["result"],200)
+        self.assertEqual(inherited_trinity_spellblade_reference(root,base_ad=100,eligible_hit=False)["result"],0)
+        self.assertFalse(inherited_trinity_spellblade_reference(root,base_ad=100,eligible_hit=True)["current_gameplay_verified"])
+        with self.assertRaises(ValueError):
+            inherited_trinity_spellblade_reference(root,base_ad=-1,eligible_hit=True)
+        with self.assertRaises(ValueError):
+            inherited_trinity_spellblade_reference(root,base_ad=100,eligible_hit=1)

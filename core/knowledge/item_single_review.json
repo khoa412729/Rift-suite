@@ -546,5 +546,27 @@
     "No live purchase legality, passive absence, current complete formula or current patch carry-forward asserted.",
     "Historical recipe prices are not live prices; no cross-item combat interaction, runtime or scoring changes.",
     "Two broader catalog candidates outside strict receipt must not enter strict selection."
-  ]
+  ],
+  "inherited_pointer_review": {
+    "source_blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+    "source_path": "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json",
+    "patch": "7.3g",
+    "catalog_candidates": 177,
+    "identity_present": 175,
+    "field_presence": {
+      "gold": 172,
+      "stats": 175,
+      "recipe": 117,
+      "effect": 140,
+      "category": 175
+    },
+    "limitations": "Presence is not correctness or complete effect semantics; empty string effect is unknown. Original values not exported. Four residual effects lack a usable inherited formula.",
+    "conditional_arithmetic": {
+      "key": "trinity_spellblade_r2",
+      "entity_id": "item:trinity-force",
+      "field": "effect",
+      "status": "inherited_reference_only",
+      "current_admission": false
+    }
+  }
 }

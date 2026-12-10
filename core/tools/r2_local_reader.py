@@ -89,12 +89,12 @@ def _resolve(obj,path):
         obj=obj[key]
     return obj
 
-def inherited_query(k,p,manifest,entity,field):
+def inherited_query(k,p,manifest,entity,field,*,_index=None):
     """Exact identity and field lookup; inherited scope never becomes canonical.
     A numeric scalar or rank series can be read internally; text/compound values
     expose only their exact source pointer and shape. No fallback to other entities.
     """
-    idx=inherited_index(k,p)
+    idx=inherited_index(k,p) if _index is None else _index
     result={"entity_id":entity,"field":field,"evidence":"inherited","baseline_patch":manifest["patch"],
             "scope":"ranked_inherited_unverified","canonical_value":None,"runtime_activation_allowed":False}
     if entity not in idx:
@@ -154,6 +154,8 @@ def inherited_query(k,p,manifest,entity,field):
         raw=raw["value"]
         pointer=pointer+["value"]
     known=raw is not None and status!="unknown" and raw!=[] and raw!={}
+    if entity.startswith("item:") and raw == "":
+        known=False
     if isinstance(raw,dict) and raw.get("status")=="unknown":
         known=False
     def numeric(v):

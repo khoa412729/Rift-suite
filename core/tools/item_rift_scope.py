@@ -1351,6 +1351,57 @@ def single_item_profiles(records, demand, review):
             "rows":rows, "runtime_activation_allowed":False}
 
 
+
+def single_item_inherited_profiles(projection, source_root):
+    """Attach exact original R2 pointers, not raw values or a persisted copy."""
+    from tools.r2_local_reader import (read_originals, check_audit, inherited_index,
+                                      inherited_query, MANIFEST, ROOT)
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    audit = json.loads((ROOT/"baseline/r2_structural_audit.json").read_text(encoding="utf-8"))
+    k, p = read_originals(source_root, manifest)
+    check_audit(k, p, audit, manifest)
+    index = inherited_index(k, p)
+    rows = []
+    for row in projection["rows"]:
+        entity = row["entity_id"]
+        pointers = {}
+        for field in ("gold", "stats", "recipe", "effect", "category"):
+            hit = inherited_query(k, p, manifest, entity, field, _index=index)
+            pointers[field] = {key: value for key, value in hit.items() if key != "numeric_value"}
+        rows.append({**row, "inherited_r2_pointers":pointers})
+    return {**projection, "rows":rows, "inherited_baseline":"7.3g", "inherited_values_exported":False}
+
+
+def inherited_trinity_spellblade_reference(source_root, *, base_ad, eligible_hit):
+    """One inherited 7.3g component only; no current or structural target inference."""
+    from tools.r2_local_reader import read_originals, check_audit, inherited_query, MANIFEST, ROOT
+    _number(base_ad)
+    if type(eligible_hit) is not bool:
+        raise ValueError("eligibility must be explicit")
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    audit = json.loads((ROOT/"baseline/r2_structural_audit.json").read_text(encoding="utf-8"))
+    k, p = read_originals(source_root, manifest)
+    check_audit(k, p, audit, manifest)
+    hit = inherited_query(k, p, manifest, "item:trinity-force", "effect")
+    if (hit["state"] != "inherited_reference"
+            or hit["source_blob"] != "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee"):
+        raise ValueError("pinned inherited effect missing")
+    effect = p["items"][hit["locator"][1]]["effect"]
+    if not isinstance(effect, str) or "Spellblade" not in effect:
+        raise ValueError("inherited effect changed")
+    match = re.search(r"(?<![0-9])([0-9]+(?:[.][0-9]+)?)% base AD", effect)
+    if not match:
+        raise ValueError("inherited base AD term absent")
+    result = float(match.group(1))/100 * base_ad if eligible_hit else 0
+    if not math.isfinite(result):
+        raise ValueError("nonfinite result")
+    return {"entity_id":"item:trinity-force", "reference_key":"trinity_spellblade_r2",
+            "result":result, "output":"raw_bonus_physical_non_structure_candidate",
+            "source":{key:value for key,value in hit.items() if key != "numeric_value"},
+            "limitation":"Caller establishes eligible hit; no current cooldown, target multiplier, mitigation or procurement legality.",
+            "current_gameplay_verified":False, "runtime_activation_allowed":False}
+
+
 def main():
     parser = argparse.ArgumentParser()
     choice = parser.add_mutually_exclusive_group(required=True)
@@ -1360,16 +1411,21 @@ def main():
     choice.add_argument("--single-item-profiles", action="store_true", help="Single-item evidence and remaining-gap projection")
     parser.add_argument("--patch", required=True)
     parser.add_argument("--field")
+    parser.add_argument("--source-root", help="Optional original R2 checkout for pointer-only single-item profiles")
     parser.add_argument("--map", default="summoners_rift")
     parser.add_argument("--mode", default="standard_balance")
     a = parser.parse_args()
     records = load("knowledge/research.json")["records"]
     demand = load("knowledge/consumer_demand.json")
     receipt = current_receipt(demand)
+    if a.source_root and not a.single_item_profiles:
+        parser.error("--source-root is only valid for single-item profiles")
     if a.single_item_profiles:
         if a.patch != "7.3h" or a.map != "summoners_rift" or a.mode != "standard_balance" or a.field:
             parser.error("single-item profiles require standard Summoner's Rift 7.3h and no field filter")
         result = single_item_profiles(records, demand, load("knowledge/item_single_review.json"))
+        if a.source_root:
+            result = single_item_inherited_profiles(result, a.source_root)
     elif a.all_catalog:
         if a.map != "summoners_rift" or a.mode != "standard_balance":
             parser.error("standard Summoner's Rift only")
