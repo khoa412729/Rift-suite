@@ -1,0 +1,6565 @@
+{
+  "schema": 1,
+  "baseline": "ff16a82bc213bad74b1167e5adc047030c042807",
+  "scope": {
+    "game": "wild_rift",
+    "map": "summoners_rift",
+    "region": "global",
+    "mode": "standard_balance",
+    "target_patch": "7.3h"
+  },
+  "source_matrix": {
+    "path": "knowledge/consumer_demand.json",
+    "blob": "b409244b8f115c3d8e59e49ec0752a5878f32084",
+    "rune_key": "rune_pair_resolution",
+    "spell_key": "spell_pair_resolution"
+  },
+  "policy": "Static research only; candidate rule associations are conditional questions, not independently verified pair behavior. No dependency identified is not proof of independence. Same-owner, allied and opposing contexts are separate; current catalog/loadout legality not established. No champion-specific, equipment or empirical work.",
+  "catalog": {
+    "runes": [
+      "rune:absolute-focus",
+      "rune:aery",
+      "rune:arcane-comet",
+      "rune:axiom-arcanist",
+      "rune:battle-zeal",
+      "rune:bone-plating",
+      "rune:botanist",
+      "rune:brutal",
+      "rune:celerity",
+      "rune:chain-assault",
+      "rune:cheap-shot",
+      "rune:conqueror",
+      "rune:coup-de-grace",
+      "rune:courage-of-the-colossus",
+      "rune:cut-down",
+      "rune:dark-harvest",
+      "rune:demolish",
+      "rune:electrocute",
+      "rune:empowered-attack",
+      "rune:empowerment",
+      "rune:eyeball-collector",
+      "rune:first-strike",
+      "rune:fleet-footwork",
+      "rune:font-of-life",
+      "rune:gathering-storm",
+      "rune:grasp-of-the-undying",
+      "rune:guardian",
+      "rune:hextech-flashtraption",
+      "rune:hubris",
+      "rune:ice-overlord",
+      "rune:ixtali-seedjar",
+      "rune:last-stand",
+      "rune:legend-alacrity",
+      "rune:legend-bloodline",
+      "rune:legend-haste",
+      "rune:lethal-tempo",
+      "rune:manaflow-band",
+      "rune:nimbus-cloak",
+      "rune:nullifying-orb",
+      "rune:overgrowth",
+      "rune:perseverance",
+      "rune:phase-rush",
+      "rune:relentless-hunter",
+      "rune:revitalize",
+      "rune:scorch",
+      "rune:second-wind",
+      "rune:sudden-impact",
+      "rune:transcendence",
+      "rune:triumph",
+      "rune:tyrant",
+      "rune:unshakeable",
+      "rune:zombie-ward"
+    ],
+    "spells": [
+      "spell:barrier",
+      "spell:cleanse",
+      "spell:exhaust",
+      "spell:flash",
+      "spell:ghost",
+      "spell:heal",
+      "spell:ignite",
+      "spell:smite",
+      "spell:teleport"
+    ]
+  },
+  "spell_components": {
+    "spell:barrier": [
+      "self_shield"
+    ],
+    "spell:cleanse": [
+      "remove_disables",
+      "remove_spell_debuffs",
+      "disable_immunity"
+    ],
+    "spell:exhaust": [
+      "enemy_slow",
+      "outgoing_damage_reduction"
+    ],
+    "spell:flash": [
+      "self_blink"
+    ],
+    "spell:ghost": [
+      "self_speed",
+      "collision_bypass",
+      "takedown_extension"
+    ],
+    "spell:heal": [
+      "self_heal",
+      "ally_heal",
+      "recipient_repeat_mark",
+      "self_speed",
+      "ally_speed"
+    ],
+    "spell:ignite": [
+      "enemy_periodic_true_damage",
+      "enemy_wounds",
+      "enemy_vision"
+    ],
+    "spell:smite": [
+      "monster_cast_damage",
+      "upgraded_champion_damage_candidate",
+      "upgraded_champion_speed_steal_candidate",
+      "jungle_burn",
+      "jungle_heal",
+      "large_monster_kill_heal",
+      "charges",
+      "consumed_conservation_stacks"
+    ],
+    "spell:teleport": [
+      "channel",
+      "allied_destination",
+      "cooldown"
+    ]
+  },
+  "component_reference_index": {
+    "rune:absolute-focus": {
+      "publisher_claim_ids": [
+        "core-c2c3-7.3g-absolute-focus-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:aery": {
+      "publisher_claim_ids": [
+        "parameter-7.3b-rune-aery-effect-rule-20261209",
+        "runes2-7.2-rune-aery-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:arcane-comet": {
+      "publisher_claim_ids": [
+        "parameter-7.2-rune-arcane-comet-effect-rule-20261209",
+        "runes2-5.1-rune-arcane-comet-effect-rule-20261209",
+        "runes2-6.0-rune-arcane-comet-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:axiom-arcanist": {
+      "publisher_claim_ids": [
+        "runes1-6.3a-axiom-arcanist-effect-rule-20261209",
+        "runes2-6.3c-rune-axiom-arcanist-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:battle-zeal": {
+      "publisher_claim_ids": [
+        "runes1-7.1-battle-zeal-effect-rule-20261209",
+        "runes1-7.2-battle-zeal-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:bone-plating": {
+      "publisher_claim_ids": [
+        "parameter-2.3-rune-bone-plating-effect-rule-20261209",
+        "runes2-7.2-rune-bone-plating-effect-rule-20261209",
+        "runes3-4.1b-rune-bone-plating-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:botanist": {
+      "publisher_claim_ids": [
+        "runes1-7.1-botanist-effect-rule-20261209",
+        "runes1-7.2-botanist-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:brutal": {
+      "publisher_claim_ids": [
+        "parameter-7.2-rune-brutal-effect-rule-20261209",
+        "wide5-3.3-rune-brutal-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:celerity": {
+      "publisher_claim_ids": [
+        "runes1-6.3a-celerity-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:chain-assault": {
+      "publisher_claim_ids": [
+        "runes1-6.3a-chain-assault-effect-rule-20261209",
+        "runes1-7.2-chain-assault-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:cheap-shot": {
+      "publisher_claim_ids": [
+        "breadth-4.3-rune-cheap-shot-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:conqueror": {
+      "publisher_claim_ids": [
+        "core-c2c3-7.3-conqueror-rule-20261209",
+        "wide5-3.3-rune-conqueror-effect-rule-20261209",
+        "runes6-5.0-conqueror-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:coup-de-grace": {
+      "publisher_claim_ids": [
+        "breadth-4.3-rune-coup-de-grace-effect-rule-20261209",
+        "breadth-5.2a-rune-coup-de-grace-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:courage-of-the-colossus": {
+      "publisher_claim_ids": [
+        "breadth-7.2-rune-courage-of-the-colossus-effect-rule-20261209",
+        "runes1-4.3-courage-of-the-colossus-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:cut-down": {
+      "publisher_claim_ids": [
+        "breadth-7.2-rune-cut-down-effect-rule-20261209",
+        "breadth2-7.1-rune-cut-down-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:dark-harvest": {
+      "publisher_claim_ids": [
+        "parameter-7.2-rune-dark-harvest-effect-rule-20261209",
+        "runes1-6.3a-dark-harvest-effect-rule-20261209",
+        "runes2-6.3c-rune-dark-harvest-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:demolish": {
+      "publisher_claim_ids": [
+        "accel-7.3-rune-demolish-effect-rule-20261209",
+        "breadth-7.1g-rune-demolish-effect-rule-20261209",
+        "wide5-3.2-rune-demolish-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:electrocute": {
+      "publisher_claim_ids": [
+        "breadth2-7.2-rune-electrocute-effect-rule-20261209",
+        "runes2-3.5-rune-electrocute-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:empowered-attack": {
+      "publisher_claim_ids": [
+        "breadth-4.3-rune-empowered-attack-effect-rule-20261209",
+        "runes2-5.1-rune-empowered-attack-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:empowerment": {
+      "publisher_claim_ids": [
+        "breadth2-7.1-rune-empowerment-effect-rule-20261209",
+        "breadth2-7.2-rune-empowerment-effect-rule-20261209",
+        "breadth2-5.1-rune-empowerment-effect-rule-20261209",
+        "runes3-6.0d-rune-empowerment-effect-rule-20261209",
+        "runes6-5.1a-empowerment-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:eyeball-collector": {
+      "publisher_claim_ids": [
+        "runes1-7.1-eyeball-collector-effect-rule-20261209",
+        "runes1-7.2-eyeball-collector-effect-rule-20261209",
+        "runes2-4.3-rune-eyeball-collector-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:first-strike": {
+      "publisher_claim_ids": [
+        "parameter-7.2-rune-first-strike-effect-rule-20261209",
+        "runes2-7.1-rune-first-strike-effect-rule-20261209",
+        "runes2-4.3-rune-first-strike-effect-rule-20261209",
+        "runes2-5.1a-rune-first-strike-effect-rule-20261209",
+        "runes2-5.3d-rune-first-strike-effect-rule-20261209",
+        "runes2-6.3c-rune-first-strike-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:fleet-footwork": {
+      "publisher_claim_ids": [
+        "parameter-7.2-rune-fleet-footwork-effect-rule-20261209",
+        "wide5-3.2-rune-fleet-footwork-effect-rule-20261209",
+        "wide5-3.3-rune-fleet-footwork-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:font-of-life": {
+      "publisher_claim_ids": [
+        "breadth-7.2-rune-font-of-life-effect-rule-20261209",
+        "breadth2-7.1-rune-font-of-life-effect-rule-20261209",
+        "runes3-2.3-rune-font-of-life-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:gathering-storm": {
+      "publisher_claim_ids": [
+        "runes1-7.1-gathering-storm-effect-rule-20261209",
+        "runes3-2.3-rune-gathering-storm-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:grasp-of-the-undying": {
+      "publisher_claim_ids": [
+        "parameter-7.3b-rune-grasp-of-the-undying-effect-rule-20261209",
+        "wide5-3.3-rune-grasp-of-the-undying-effect-rule-20261209",
+        "runes2-7.2-rune-grasp-of-the-undying-effect-rule-20261209",
+        "runes2-6.0-rune-grasp-of-the-undying-effect-rule-20261209",
+        "runes3-3.2-rune-grasp-of-the-undying-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:guardian": {
+      "publisher_claim_ids": [
+        "runes1-7.1-guardian-effect-rule-20261209",
+        "runes1-7.2-guardian-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:hextech-flashtraption": {
+      "publisher_claim_ids": [
+        "runes1-7.2-hextech-flashtraption-effect-rule-20261209",
+        "runes1-4.3-hextech-flashtraption-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:hubris": {
+      "publisher_claim_ids": [
+        "runes1-7.1-hubris-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:ice-overlord": {
+      "publisher_claim_ids": [
+        "runes1-7.1-ice-overlord-effect-rule-20261209",
+        "runes1-7.2-ice-overlord-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:ixtali-seedjar": {
+      "publisher_claim_ids": [
+        "runes1-7.1-ixtali-seedjar-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:last-stand": {
+      "publisher_claim_ids": [
+        "runes1-4.3-last-stand-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:legend-alacrity": {
+      "publisher_claim_ids": [
+        "accel-7.3-rune-legend-alacrity-effect-rule-20261209",
+        "runes2-7.2-rune-legend-alacrity-effect-rule-20261209",
+        "runes2-4.3-rune-legend-alacrity-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:legend-bloodline": {
+      "publisher_claim_ids": [
+        "breadth-4.3-rune-legend-bloodline-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:legend-haste": {
+      "publisher_claim_ids": [
+        "accel-7.3-rune-legend-haste-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:lethal-tempo": {
+      "publisher_claim_ids": [
+        "core-c2c3-7.3-lethal-tempo-rule-20261209",
+        "wide5-3.2-rune-lethal-tempo-effect-rule-20261209",
+        "runes6-5.0-lethal-tempo-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:manaflow-band": {
+      "publisher_claim_ids": [],
+      "owner_ui_receipt": "owner-ui-manaflow-band-20261209-01"
+    },
+    "rune:nimbus-cloak": {
+      "publisher_claim_ids": [
+        "wide5-3.2-rune-nimbus-cloak-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": "owner-ui-nimbus-cloak-20261209-01"
+    },
+    "rune:nullifying-orb": {
+      "publisher_claim_ids": [
+        "breadth-3.2-rune-nullifying-orb-effect-rule-20261209",
+        "breadth-4.3-rune-nullifying-orb-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:overgrowth": {
+      "publisher_claim_ids": [
+        "runes1-7.2-overgrowth-effect-rule-20261209",
+        "runes1-4.3-overgrowth-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:perseverance": {
+      "publisher_claim_ids": [
+        "breadth-7.2-rune-perseverance-effect-rule-20261209",
+        "runes2-4.2-rune-perseverance-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:phase-rush": {
+      "publisher_claim_ids": [
+        "runes1-7.2-phase-rush-effect-rule-20261209",
+        "runes1-3.5-phase-rush-effect-rule-20261209",
+        "runes3-2.3-rune-phase-rush-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:relentless-hunter": {
+      "publisher_claim_ids": [
+        "runes1-7.1-relentless-hunter-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:revitalize": {
+      "publisher_claim_ids": [
+        "breadth-4.3-rune-revitalize-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:scorch": {
+      "publisher_claim_ids": [
+        "breadth2-3.2-rune-scorch-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:second-wind": {
+      "publisher_claim_ids": [
+        "parameter-2.3-rune-second-wind-effect-rule-20261209",
+        "parameter-3.0b-rune-second-wind-effect-rule-20261209",
+        "parameter-7.2-rune-second-wind-effect-rule-20261209",
+        "runes3-4.1b-rune-second-wind-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:sudden-impact": {
+      "publisher_claim_ids": [
+        "runes1-7.2-sudden-impact-effect-rule-20261209",
+        "runes1-6.0-sudden-impact-effect-rule-20261209",
+        "runes2-3.5-rune-sudden-impact-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:transcendence": {
+      "publisher_claim_ids": [
+        "runes1-7.2-transcendence-effect-rule-20261209",
+        "runes2-4.2-rune-transcendence-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:triumph": {
+      "publisher_claim_ids": [
+        "runes1-7.1-triumph-effect-rule-20261209",
+        "runes2-4.3-rune-triumph-effect-rule-20261209",
+        "runes3-3.0b-rune-triumph-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:tyrant": {
+      "publisher_claim_ids": [
+        "runes1-6.3a-tyrant-effect-rule-20261209",
+        "runes1-7.2-tyrant-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:unshakeable": {
+      "publisher_claim_ids": [
+        "runes1-6.3a-unshakeable-effect-rule-20261209",
+        "runes1-7.2-unshakeable-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "rune:zombie-ward": {
+      "publisher_claim_ids": [
+        "runes1-7.1-zombie-ward-effect-rule-20261209",
+        "runes1-7.2-zombie-ward-effect-rule-20261209",
+        "runes2-4.3-rune-zombie-ward-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "spell:barrier": {
+      "publisher_claim_ids": [
+        "spells1-6.0-barrier-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "spell:cleanse": {
+      "publisher_claim_ids": [
+        "breadth-6.0-spell-cleanse-effect-rule-20261209",
+        "spells1-6.0d-cleanse-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "spell:exhaust": {
+      "publisher_claim_ids": [
+        "spells1-3.1-exhaust-effect-rule-20261209",
+        "spells1-6.0-exhaust-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "spell:flash": {
+      "publisher_claim_ids": [
+        "spells1-2.5-flash-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "spell:ghost": {
+      "publisher_claim_ids": [
+        "spells1-2.2-ghost-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "spell:heal": {
+      "publisher_claim_ids": [
+        "spells1-3.1-heal-effect-rule-20261209",
+        "spells1-6.0-heal-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "spell:ignite": {
+      "publisher_claim_ids": [
+        "spells1-3.1-ignite-effect-rule-20261209",
+        "spells1-2.4-ignite-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "spell:smite": {
+      "publisher_claim_ids": [
+        "wide5-3.2-spell-smite-effect-rule-20261209",
+        "spells1-7.3-smite-effect-rule-20261209",
+        "spells1-7.3a-smite-effect-rule-20261209",
+        "spells1-7.3f-smite-effect-rule-20261209",
+        "assetdepth-3.1-spell-smite-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    },
+    "spell:teleport": {
+      "publisher_claim_ids": [
+        "spells1-6.2-teleport-effect-rule-20261209"
+      ],
+      "owner_ui_receipt": null
+    }
+  },
+  "source_review": [
+    {
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-2a/",
+      "patch": "3.2a",
+      "relation": "Nimbus movement range revised from 5–25% to 5–35%; keep owner UI 10–40%, 3s distinct."
+    },
+    {
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-1/",
+      "patch": "6.1",
+      "relation": "Sudden Impact revised to one qualifying hit after relocation, with level bonuses; Transcendence specifies basic ability cooldown."
+    },
+    {
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+      "patch": "7.3",
+      "relation": "Jungle burn separately scales with .10 bonus AD, .12 AP, .20 bonus armor, .20 bonus MR, .03 bonus health; not fixed monster cast."
+    },
+    {
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+      "patch": "7.3f",
+      "relation": "Jungle burn base revised; armor/MR terms explicitly .20 each."
+    }
+  ],
+  "rules": [
+    {
+      "id": "nimbus_cast",
+      "spells": [
+        "spell:barrier",
+        "spell:cleanse",
+        "spell:exhaust",
+        "spell:flash",
+        "spell:ghost",
+        "spell:heal",
+        "spell:ignite",
+        "spell:smite",
+        "spell:teleport"
+      ],
+      "runes": [
+        "rune:nimbus-cloak"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Published general cast trigger; distinguish accepted cast, failed cast, charge use, Teleport start/completion/cancel, cooldown basis, refresh and duration. No per-spell magnitude or current eligibility inferred.",
+      "parameter_reference_ids": [],
+      "kind": "publisher_general_trigger",
+      "current_admission": false
+    },
+    {
+      "id": "hexflash_replacement",
+      "spells": [
+        "spell:flash"
+      ],
+      "runes": [
+        "rune:hextech-flashtraption"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Historical Flash replacement while unavailable; separate ordinary Flash cooldown, Hexflash channel and combat lockout.",
+      "parameter_reference_ids": [],
+      "kind": "publisher_general_trigger",
+      "current_admission": false
+    },
+    {
+      "id": "relocation_damage",
+      "spells": [
+        "spell:flash",
+        "spell:teleport"
+      ],
+      "runes": [
+        "rune:sudden-impact"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Published blink/teleport predicate; separate successful relocation from attempt, subsequent qualifying damage, four-second window and cooldown. Patch 6.1 revised proc; 7.2 changes damage, not proof of exact spell eligibility.",
+      "parameter_reference_ids": [
+        "teleport_channel",
+        "teleport_cooldown_current"
+      ],
+      "kind": "publisher_general_trigger",
+      "current_admission": false
+    },
+    {
+      "id": "relocation_charge",
+      "spells": [
+        "spell:flash",
+        "spell:teleport"
+      ],
+      "runes": [
+        "rune:fleet-footwork"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Displacement versus travelled distance for charge; no distance credit assumed.",
+      "parameter_reference_ids": [],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "relocation_combat",
+      "spells": [
+        "spell:flash",
+        "spell:teleport"
+      ],
+      "runes": [
+        "rune:hextech-flashtraption",
+        "rune:sudden-impact"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Separate replacement spell, channel, relocation identity and spell lockouts.",
+      "parameter_reference_ids": [],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "speed_stack",
+      "spells": [
+        "spell:ghost",
+        "spell:heal",
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:celerity",
+        "rune:fleet-footwork",
+        "rune:nimbus-cloak",
+        "rune:phase-rush",
+        "rune:relentless-hunter",
+        "rune:triumph"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Flat/percent speed stacking, caps and duration; Smite only eligible upgraded/area speed, not baseline monster cast.",
+      "parameter_reference_ids": [
+        "heal_speed",
+        "heal_speed_duration",
+        "ghost_duration",
+        "smite_jungle_speed",
+        "smite_jungle_speed_ooc"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "ally_speed",
+      "spells": [
+        "spell:heal"
+      ],
+      "runes": [
+        "rune:celerity",
+        "rune:fleet-footwork",
+        "rune:nimbus-cloak",
+        "rune:phase-rush",
+        "rune:relentless-hunter",
+        "rune:triumph"
+      ],
+      "contexts": [
+        "ally"
+      ],
+      "question": "Recipient may have own speed modifiers; confirm target, cap and duration.",
+      "parameter_reference_ids": [
+        "heal_speed",
+        "heal_speed_duration"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "charge_speed",
+      "spells": [
+        "spell:ghost",
+        "spell:heal",
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:fleet-footwork"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Movement rate may alter distance charge rate; no extra charge per cast inferred.",
+      "parameter_reference_ids": [],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "enemy_slow",
+      "spells": [
+        "spell:exhaust",
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:celerity",
+        "rune:fleet-footwork",
+        "rune:nimbus-cloak",
+        "rune:phase-rush",
+        "rune:relentless-hunter",
+        "rune:triumph",
+        "rune:unshakeable"
+      ],
+      "contexts": [
+        "enemy"
+      ],
+      "question": "Slow resistance, speed stacking and cap; Smite champion slow/steal eligibility unresolved.",
+      "parameter_reference_ids": [
+        "exhaust_slow",
+        "smite_champion_steal"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "slow_proc",
+      "spells": [
+        "spell:exhaust",
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:cheap-shot",
+        "rune:courage-of-the-colossus",
+        "rune:ice-overlord",
+        "rune:perseverance"
+      ],
+      "contexts": [
+        "same_owner",
+        "ally",
+        "enemy"
+      ],
+      "question": "Slow is not immobilization. Check source ownership and impaired movement predicate; no Courage/Ice Overlord trigger from slow alone.",
+      "parameter_reference_ids": [
+        "exhaust_slow",
+        "smite_champion_steal"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "cleanse_cc",
+      "spells": [
+        "spell:cleanse"
+      ],
+      "runes": [
+        "rune:cheap-shot",
+        "rune:courage-of-the-colossus",
+        "rune:ice-overlord",
+        "rune:perseverance",
+        "rune:phase-rush",
+        "rune:unshakeable"
+      ],
+      "contexts": [
+        "enemy",
+        "same_owner"
+      ],
+      "question": "Separate removal of rune-applied CC, immunity window, tenacity and trigger ownership. Cleanse does not retroactively undo a proc; exact eligibility unresolved.",
+      "parameter_reference_ids": [
+        "cleanse_immunity"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "cleanse_rune_debuff",
+      "spells": [
+        "spell:cleanse"
+      ],
+      "runes": [
+        "rune:chain-assault",
+        "rune:dark-harvest",
+        "rune:first-strike",
+        "rune:ice-overlord",
+        "rune:scorch",
+        "rune:sudden-impact"
+      ],
+      "contexts": [
+        "enemy"
+      ],
+      "question": "Rune state, mark, damage packet and spell debuff are distinct; no general rune-mark purge inferred.",
+      "parameter_reference_ids": [
+        "cleanse_immunity"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "heal_amp",
+      "spells": [
+        "spell:heal",
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:revitalize"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Source/recipient heal amplification, low-health threshold, missing-health clamp; Smite cast heal removed in 7.3, only eligible jungle/kill heal.",
+      "parameter_reference_ids": [
+        "heal_base_6_0",
+        "heal_repeat_factor",
+        "smite_cast_heal_removed",
+        "smite_large_monster_heal",
+        "smite_jungle_heal"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "heal_amp_ally",
+      "spells": [
+        "spell:heal"
+      ],
+      "runes": [
+        "rune:revitalize"
+      ],
+      "contexts": [
+        "ally"
+      ],
+      "question": "Distinguish healing source modifier vs recipient modifier and repeat mark; no double counting.",
+      "parameter_reference_ids": [
+        "heal_base_6_0",
+        "heal_repeat_factor"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "shield_amp",
+      "spells": [
+        "spell:barrier"
+      ],
+      "runes": [
+        "rune:revitalize"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Personal shield eligibility, low-health condition, amplification composition and expiry.",
+      "parameter_reference_ids": [
+        "barrier_strength",
+        "barrier_duration"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "heal_overlap",
+      "spells": [
+        "spell:heal",
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:conqueror",
+        "rune:fleet-footwork",
+        "rune:font-of-life",
+        "rune:grasp-of-the-undying",
+        "rune:legend-bloodline",
+        "rune:second-wind",
+        "rune:triumph"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Separate healing events, order, missing-health clamp and Heal repeat penalty scope; do not apply mark to rune or jungle heal without evidence.",
+      "parameter_reference_ids": [
+        "heal_repeat_factor",
+        "smite_large_monster_heal",
+        "smite_jungle_heal"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "ally_heal_overlap",
+      "spells": [
+        "spell:heal"
+      ],
+      "runes": [
+        "rune:conqueror",
+        "rune:fleet-footwork",
+        "rune:font-of-life",
+        "rune:grasp-of-the-undying",
+        "rune:legend-bloodline",
+        "rune:second-wind",
+        "rune:triumph"
+      ],
+      "contexts": [
+        "ally"
+      ],
+      "question": "Two sources can heal same recipient, attribution and order unresolved.",
+      "parameter_reference_ids": [
+        "heal_repeat_factor",
+        "heal_base_6_0"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "shield_overlap",
+      "spells": [
+        "spell:barrier"
+      ],
+      "runes": [
+        "rune:aery",
+        "rune:courage-of-the-colossus",
+        "rune:guardian",
+        "rune:nullifying-orb"
+      ],
+      "contexts": [
+        "same_owner",
+        "ally"
+      ],
+      "question": "Same recipient shield overlap, independent source, pool consumption order, refresh and expiry.",
+      "parameter_reference_ids": [
+        "barrier_strength",
+        "barrier_duration"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "heal_threshold",
+      "spells": [
+        "spell:heal",
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:absolute-focus",
+        "rune:coup-de-grace",
+        "rune:cut-down",
+        "rune:dark-harvest",
+        "rune:last-stand",
+        "rune:nullifying-orb",
+        "rune:revitalize",
+        "rune:second-wind",
+        "rune:tyrant"
+      ],
+      "contexts": [
+        "same_owner",
+        "enemy"
+      ],
+      "question": "Only owner heal changes owner threshold; enemy heal changes target threshold. Pre/post event HP and missing vs max HP distinct.",
+      "parameter_reference_ids": [
+        "heal_base_6_0",
+        "smite_large_monster_heal"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "ally_threshold",
+      "spells": [
+        "spell:heal"
+      ],
+      "runes": [
+        "rune:absolute-focus",
+        "rune:last-stand",
+        "rune:nullifying-orb",
+        "rune:revitalize",
+        "rune:second-wind"
+      ],
+      "contexts": [
+        "ally"
+      ],
+      "question": "Ally Heal may change recipient HP before rune threshold sampling.",
+      "parameter_reference_ids": [
+        "heal_base_6_0"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "shield_threshold",
+      "spells": [
+        "spell:barrier"
+      ],
+      "runes": [
+        "rune:absolute-focus",
+        "rune:bone-plating",
+        "rune:coup-de-grace",
+        "rune:cut-down",
+        "rune:dark-harvest",
+        "rune:first-strike",
+        "rune:guardian",
+        "rune:last-stand",
+        "rune:nullifying-orb",
+        "rune:revitalize",
+        "rune:second-wind",
+        "rune:tyrant"
+      ],
+      "contexts": [
+        "same_owner",
+        "enemy"
+      ],
+      "question": "Shield does not add actual current HP; may delay damage crossing threshold; distinguish self or enemy predicate.",
+      "parameter_reference_ids": [
+        "barrier_strength"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "wounds",
+      "spells": [
+        "spell:ignite"
+      ],
+      "runes": [
+        "rune:conqueror",
+        "rune:fleet-footwork",
+        "rune:font-of-life",
+        "rune:grasp-of-the-undying",
+        "rune:legend-bloodline",
+        "rune:second-wind",
+        "rune:triumph"
+      ],
+      "contexts": [
+        "enemy"
+      ],
+      "question": "Active wounds on recipient affect eligible rune heal/vamp, not shield. Historical .60 vs support .50 conflict retained; no current coefficient.",
+      "parameter_reference_ids": [
+        "ignite_wounds_history"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "damage_vs_shield",
+      "spells": [
+        "spell:ignite",
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:aery",
+        "rune:courage-of-the-colossus",
+        "rune:guardian",
+        "rune:nullifying-orb"
+      ],
+      "contexts": [
+        "enemy"
+      ],
+      "question": "Periodic true damage or eligible champion Smite damage versus shield; separate absorption, expiry, champion eligibility and jungle-only burn.",
+      "parameter_reference_ids": [
+        "ignite_total_damage",
+        "smite_champion_damage_7_1g"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "incoming_damage",
+      "spells": [
+        "spell:ignite",
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:absolute-focus",
+        "rune:bone-plating",
+        "rune:guardian",
+        "rune:ice-overlord",
+        "rune:last-stand",
+        "rune:nullifying-orb",
+        "rune:perseverance",
+        "rune:revitalize",
+        "rune:second-wind",
+        "rune:unshakeable"
+      ],
+      "contexts": [
+        "enemy"
+      ],
+      "question": "True damage, flat reduction, shield and reactive thresholds distinct; no armor/MR mitigation or reactive proc inferred.",
+      "parameter_reference_ids": [
+        "ignite_total_damage",
+        "smite_champion_damage_7_1g"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "rune_vs_barrier",
+      "spells": [
+        "spell:barrier"
+      ],
+      "runes": [
+        "rune:aery",
+        "rune:arcane-comet",
+        "rune:axiom-arcanist",
+        "rune:battle-zeal",
+        "rune:brutal",
+        "rune:chain-assault",
+        "rune:cheap-shot",
+        "rune:coup-de-grace",
+        "rune:cut-down",
+        "rune:dark-harvest",
+        "rune:electrocute",
+        "rune:empowered-attack",
+        "rune:empowerment",
+        "rune:first-strike",
+        "rune:grasp-of-the-undying",
+        "rune:ice-overlord",
+        "rune:last-stand",
+        "rune:lethal-tempo",
+        "rune:scorch",
+        "rune:sudden-impact",
+        "rune:tyrant"
+      ],
+      "contexts": [
+        "enemy"
+      ],
+      "question": "Rune packet vs personal spell shield; damage type, eligibility, pool consumption and subsequent health threshold.",
+      "parameter_reference_ids": [
+        "barrier_strength",
+        "barrier_duration"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "spell_damage_proc",
+      "spells": [
+        "spell:ignite",
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:aery",
+        "rune:arcane-comet",
+        "rune:battle-zeal",
+        "rune:chain-assault",
+        "rune:conqueror",
+        "rune:dark-harvest",
+        "rune:electrocute",
+        "rune:empowerment",
+        "rune:legend-bloodline",
+        "rune:lethal-tempo",
+        "rune:phase-rush"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Spell damage is not automatically attack/ability, eligible proc, or vamp packet. Ignite ticks one cast; Smite monster/champion/burn separate.",
+      "parameter_reference_ids": [
+        "ignite_total_damage",
+        "smite_champion_damage_7_1g",
+        "smite_tiers"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "spell_trigger_specific",
+      "spells": [
+        "spell:ignite",
+        "spell:smite",
+        "spell:exhaust"
+      ],
+      "runes": [
+        "rune:aery",
+        "rune:arcane-comet",
+        "rune:cheap-shot",
+        "rune:dark-harvest",
+        "rune:first-strike",
+        "rune:font-of-life",
+        "rune:manaflow-band",
+        "rune:scorch",
+        "rune:sudden-impact",
+        "rune:transcendence"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Distinguish hostile cast, actual damage, ability hit, empowered attack, slow and qualifying target; no automatic trigger or extra counter. Manaflow owner tooltip ability/empowered attack only.",
+      "parameter_reference_ids": [],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "damage_modifier",
+      "spells": [
+        "spell:ignite",
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:axiom-arcanist",
+        "rune:battle-zeal",
+        "rune:coup-de-grace",
+        "rune:cut-down",
+        "rune:empowerment",
+        "rune:last-stand"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "7.2 general true-damage modifier rule does not establish eligibility for Ignite or monster Smite fixed damage/burn; preserve packet type and scope.",
+      "parameter_reference_ids": [
+        "ignite_total_damage",
+        "smite_tiers",
+        "smite_champion_damage_7_1g"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "exhaust_rune_damage",
+      "spells": [
+        "spell:exhaust"
+      ],
+      "runes": [
+        "rune:aery",
+        "rune:arcane-comet",
+        "rune:axiom-arcanist",
+        "rune:battle-zeal",
+        "rune:brutal",
+        "rune:chain-assault",
+        "rune:cheap-shot",
+        "rune:conqueror",
+        "rune:coup-de-grace",
+        "rune:cut-down",
+        "rune:dark-harvest",
+        "rune:electrocute",
+        "rune:empowered-attack",
+        "rune:empowerment",
+        "rune:first-strike",
+        "rune:grasp-of-the-undying",
+        "rune:ice-overlord",
+        "rune:last-stand",
+        "rune:legend-bloodline",
+        "rune:lethal-tempo",
+        "rune:scorch",
+        "rune:sudden-impact",
+        "rune:tyrant"
+      ],
+      "contexts": [
+        "enemy"
+      ],
+      "question": "Exhaust outgoing modifier versus rune damage, including true damage, and realized vamp; no eligible scope or composition assumed.",
+      "parameter_reference_ids": [],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "spell_takedown",
+      "spells": [
+        "spell:ignite",
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:axiom-arcanist",
+        "rune:dark-harvest",
+        "rune:eyeball-collector",
+        "rune:hubris",
+        "rune:legend-alacrity",
+        "rune:legend-bloodline",
+        "rune:legend-haste",
+        "rune:relentless-hunter",
+        "rune:triumph"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Spell attribution and champion/monster distinction; kill vs assist; separate counters, charge/Conservation and rune reset.",
+      "parameter_reference_ids": [
+        "smite_consumed_stacks",
+        "smite_tiers"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "ghost_takedown",
+      "spells": [
+        "spell:ghost"
+      ],
+      "runes": [
+        "rune:aery",
+        "rune:arcane-comet",
+        "rune:axiom-arcanist",
+        "rune:brutal",
+        "rune:chain-assault",
+        "rune:cheap-shot",
+        "rune:dark-harvest",
+        "rune:electrocute",
+        "rune:empowered-attack",
+        "rune:empowerment",
+        "rune:eyeball-collector",
+        "rune:first-strike",
+        "rune:grasp-of-the-undying",
+        "rune:hubris",
+        "rune:ice-overlord",
+        "rune:legend-alacrity",
+        "rune:legend-bloodline",
+        "rune:legend-haste",
+        "rune:lethal-tempo",
+        "rune:relentless-hunter",
+        "rune:scorch",
+        "rune:sudden-impact",
+        "rune:triumph",
+        "rune:tyrant"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Ghost extension and rune takedown trigger can share champion takedown; separate attribution, timer and rune rewards.",
+      "parameter_reference_ids": [
+        "ghost_duration",
+        "ghost_extension"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "spell_haste_boundary",
+      "spells": [
+        "spell:barrier",
+        "spell:cleanse",
+        "spell:exhaust",
+        "spell:flash",
+        "spell:ghost",
+        "spell:heal",
+        "spell:ignite",
+        "spell:smite",
+        "spell:teleport"
+      ],
+      "runes": [
+        "rune:axiom-arcanist",
+        "rune:legend-haste",
+        "rune:phase-rush",
+        "rune:transcendence"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Ability haste, ultimate haste and basic ability refund not summoner spell haste; do not shorten spell cooldown or charges by these values. Check scope before use.",
+      "parameter_reference_ids": [],
+      "kind": "scope_boundary",
+      "current_admission": false
+    },
+    {
+      "id": "smite_adaptive_burn",
+      "spells": [
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:absolute-focus",
+        "rune:conqueror",
+        "rune:eyeball-collector",
+        "rune:gathering-storm",
+        "rune:hubris",
+        "rune:zombie-ward"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Jungle burn explicitly uses bonus AD/AP; eligible adaptive stat change can conditionally change burn only, not fixed cast damage.",
+      "parameter_reference_ids": [
+        "smite_tiers"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "smite_resist_burn",
+      "spells": [
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:ice-overlord",
+        "rune:perseverance",
+        "rune:unshakeable"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Bonus armor/MR terms on jungle burn; distinguish temporary bonus classification, snapshot, no fixed-cast increase.",
+      "parameter_reference_ids": [
+        "smite_burn_armor_7_3f",
+        "smite_burn_mr_7_3f"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "smite_health_burn",
+      "spells": [
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:grasp-of-the-undying",
+        "rune:overgrowth"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Bonus health term only; do not substitute total or max health gain without classification.",
+      "parameter_reference_ids": [
+        "smite_burn_bonus_health_7_3"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "smite_unit_reward",
+      "spells": [
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:axiom-arcanist",
+        "rune:dark-harvest",
+        "rune:eyeball-collector",
+        "rune:hubris",
+        "rune:legend-alacrity",
+        "rune:legend-bloodline",
+        "rune:legend-haste",
+        "rune:overgrowth",
+        "rune:relentless-hunter",
+        "rune:triumph"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Separate nearby monster death from participation and champion-only rewards; no automatic rune stack, soul, takedown or cooldown from monster Smite.",
+      "parameter_reference_ids": [
+        "smite_consumed_stacks"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "teleport_ward_target",
+      "spells": [
+        "spell:teleport"
+      ],
+      "runes": [
+        "rune:zombie-ward"
+      ],
+      "contexts": [
+        "same_owner",
+        "ally"
+      ],
+      "question": "Zombie ward may or may not be eligible Teleport destination; early structures-only phase, ward ownership and target expiry.",
+      "parameter_reference_ids": [
+        "teleport_early_limit",
+        "teleport_channel"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "teleport_interrupt",
+      "spells": [
+        "spell:teleport"
+      ],
+      "runes": [
+        "rune:aery",
+        "rune:arcane-comet",
+        "rune:brutal",
+        "rune:chain-assault",
+        "rune:cheap-shot",
+        "rune:courage-of-the-colossus",
+        "rune:dark-harvest",
+        "rune:electrocute",
+        "rune:empowered-attack",
+        "rune:empowerment",
+        "rune:first-strike",
+        "rune:grasp-of-the-undying",
+        "rune:ice-overlord",
+        "rune:lethal-tempo",
+        "rune:perseverance",
+        "rune:scorch",
+        "rune:sudden-impact",
+        "rune:tyrant"
+      ],
+      "contexts": [
+        "enemy"
+      ],
+      "question": "Distinguish channel disruption by qualifying control versus damage/slow; no universal cancel rule.",
+      "parameter_reference_ids": [
+        "teleport_channel",
+        "teleport_cooldown_current"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "hexflash_channel_interrupt",
+      "spells": [
+        "spell:exhaust",
+        "spell:ignite",
+        "spell:smite",
+        "spell:cleanse",
+        "spell:teleport"
+      ],
+      "runes": [
+        "rune:hextech-flashtraption"
+      ],
+      "contexts": [
+        "same_owner",
+        "enemy"
+      ],
+      "question": "Replacement channel and combat lockout; spell use or incoming damage/control may affect availability, no specific interruption asserted.",
+      "parameter_reference_ids": [],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "rune_smite_health_threshold",
+      "spells": [
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:absolute-focus",
+        "rune:last-stand",
+        "rune:nullifying-orb",
+        "rune:revitalize",
+        "rune:second-wind"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Jungle healing can shift owner HP threshold; burn tick and kill heal order separate.",
+      "parameter_reference_ids": [
+        "smite_large_monster_heal",
+        "smite_jungle_heal"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    },
+    {
+      "id": "smite_vamp",
+      "spells": [
+        "spell:smite"
+      ],
+      "runes": [
+        "rune:conqueror",
+        "rune:legend-bloodline"
+      ],
+      "contexts": [
+        "same_owner"
+      ],
+      "question": "Monster cast, burn and innate jungle healing distinct from vamp; eligible damage and target modifiers unresolved.",
+      "parameter_reference_ids": [
+        "smite_cast_heal_removed",
+        "smite_jungle_heal"
+      ],
+      "kind": "conditional_component_dependency",
+      "current_admission": false
+    }
+  ],
+  "pairs": [
+    {
+      "rune": "rune:absolute-focus",
+      "spell": "spell:barrier",
+      "rules": [
+        "shield_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:absolute-focus",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:absolute-focus",
+      "spell": "spell:exhaust",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:absolute-focus",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:absolute-focus",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:absolute-focus",
+      "spell": "spell:heal",
+      "rules": [
+        "heal_threshold",
+        "ally_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:absolute-focus",
+      "spell": "spell:ignite",
+      "rules": [
+        "incoming_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:absolute-focus",
+      "spell": "spell:smite",
+      "rules": [
+        "heal_threshold",
+        "incoming_damage",
+        "smite_adaptive_burn",
+        "rune_smite_health_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:absolute-focus",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:aery",
+      "spell": "spell:barrier",
+      "rules": [
+        "shield_overlap",
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:aery",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:aery",
+      "spell": "spell:exhaust",
+      "rules": [
+        "spell_trigger_specific",
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:aery",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:aery",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:aery",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:aery",
+      "spell": "spell:ignite",
+      "rules": [
+        "damage_vs_shield",
+        "spell_damage_proc",
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:aery",
+      "spell": "spell:smite",
+      "rules": [
+        "damage_vs_shield",
+        "spell_damage_proc",
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:aery",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:arcane-comet",
+      "spell": "spell:barrier",
+      "rules": [
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:arcane-comet",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:arcane-comet",
+      "spell": "spell:exhaust",
+      "rules": [
+        "spell_trigger_specific",
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:arcane-comet",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:arcane-comet",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:arcane-comet",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:arcane-comet",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_damage_proc",
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:arcane-comet",
+      "spell": "spell:smite",
+      "rules": [
+        "spell_damage_proc",
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:arcane-comet",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:axiom-arcanist",
+      "spell": "spell:barrier",
+      "rules": [
+        "rune_vs_barrier",
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:axiom-arcanist",
+      "spell": "spell:cleanse",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:axiom-arcanist",
+      "spell": "spell:exhaust",
+      "rules": [
+        "exhaust_rune_damage",
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:axiom-arcanist",
+      "spell": "spell:flash",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:axiom-arcanist",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown",
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:axiom-arcanist",
+      "spell": "spell:heal",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:axiom-arcanist",
+      "spell": "spell:ignite",
+      "rules": [
+        "damage_modifier",
+        "spell_takedown",
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:axiom-arcanist",
+      "spell": "spell:smite",
+      "rules": [
+        "damage_modifier",
+        "spell_takedown",
+        "spell_haste_boundary",
+        "smite_unit_reward"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:axiom-arcanist",
+      "spell": "spell:teleport",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:battle-zeal",
+      "spell": "spell:barrier",
+      "rules": [
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:battle-zeal",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:battle-zeal",
+      "spell": "spell:exhaust",
+      "rules": [
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:battle-zeal",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:battle-zeal",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:battle-zeal",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:battle-zeal",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_damage_proc",
+        "damage_modifier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:battle-zeal",
+      "spell": "spell:smite",
+      "rules": [
+        "spell_damage_proc",
+        "damage_modifier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:battle-zeal",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:bone-plating",
+      "spell": "spell:barrier",
+      "rules": [
+        "shield_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:bone-plating",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:bone-plating",
+      "spell": "spell:exhaust",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:bone-plating",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:bone-plating",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:bone-plating",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:bone-plating",
+      "spell": "spell:ignite",
+      "rules": [
+        "incoming_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:bone-plating",
+      "spell": "spell:smite",
+      "rules": [
+        "incoming_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:bone-plating",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:botanist",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:botanist",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:botanist",
+      "spell": "spell:exhaust",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:botanist",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:botanist",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:botanist",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:botanist",
+      "spell": "spell:ignite",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:botanist",
+      "spell": "spell:smite",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:botanist",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:brutal",
+      "spell": "spell:barrier",
+      "rules": [
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:brutal",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:brutal",
+      "spell": "spell:exhaust",
+      "rules": [
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:brutal",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:brutal",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:brutal",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:brutal",
+      "spell": "spell:ignite",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:brutal",
+      "spell": "spell:smite",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:brutal",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:celerity",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:celerity",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:celerity",
+      "spell": "spell:exhaust",
+      "rules": [
+        "enemy_slow"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:celerity",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:celerity",
+      "spell": "spell:ghost",
+      "rules": [
+        "speed_stack"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:celerity",
+      "spell": "spell:heal",
+      "rules": [
+        "speed_stack",
+        "ally_speed"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:celerity",
+      "spell": "spell:ignite",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:celerity",
+      "spell": "spell:smite",
+      "rules": [
+        "speed_stack",
+        "enemy_slow"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:celerity",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:chain-assault",
+      "spell": "spell:barrier",
+      "rules": [
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:chain-assault",
+      "spell": "spell:cleanse",
+      "rules": [
+        "cleanse_rune_debuff"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:chain-assault",
+      "spell": "spell:exhaust",
+      "rules": [
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:chain-assault",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:chain-assault",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:chain-assault",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:chain-assault",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_damage_proc"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:chain-assault",
+      "spell": "spell:smite",
+      "rules": [
+        "spell_damage_proc"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:chain-assault",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cheap-shot",
+      "spell": "spell:barrier",
+      "rules": [
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cheap-shot",
+      "spell": "spell:cleanse",
+      "rules": [
+        "cleanse_cc"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cheap-shot",
+      "spell": "spell:exhaust",
+      "rules": [
+        "slow_proc",
+        "spell_trigger_specific",
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cheap-shot",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cheap-shot",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cheap-shot",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cheap-shot",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cheap-shot",
+      "spell": "spell:smite",
+      "rules": [
+        "slow_proc",
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cheap-shot",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:conqueror",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:conqueror",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:conqueror",
+      "spell": "spell:exhaust",
+      "rules": [
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:conqueror",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:conqueror",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:conqueror",
+      "spell": "spell:heal",
+      "rules": [
+        "heal_overlap",
+        "ally_heal_overlap"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:conqueror",
+      "spell": "spell:ignite",
+      "rules": [
+        "wounds",
+        "spell_damage_proc"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:conqueror",
+      "spell": "spell:smite",
+      "rules": [
+        "heal_overlap",
+        "spell_damage_proc",
+        "smite_adaptive_burn",
+        "smite_vamp"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:conqueror",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:coup-de-grace",
+      "spell": "spell:barrier",
+      "rules": [
+        "shield_threshold",
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:coup-de-grace",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:coup-de-grace",
+      "spell": "spell:exhaust",
+      "rules": [
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:coup-de-grace",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:coup-de-grace",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:coup-de-grace",
+      "spell": "spell:heal",
+      "rules": [
+        "heal_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:coup-de-grace",
+      "spell": "spell:ignite",
+      "rules": [
+        "damage_modifier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:coup-de-grace",
+      "spell": "spell:smite",
+      "rules": [
+        "heal_threshold",
+        "damage_modifier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:coup-de-grace",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:courage-of-the-colossus",
+      "spell": "spell:barrier",
+      "rules": [
+        "shield_overlap"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:courage-of-the-colossus",
+      "spell": "spell:cleanse",
+      "rules": [
+        "cleanse_cc"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:courage-of-the-colossus",
+      "spell": "spell:exhaust",
+      "rules": [
+        "slow_proc"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:courage-of-the-colossus",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:courage-of-the-colossus",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:courage-of-the-colossus",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:courage-of-the-colossus",
+      "spell": "spell:ignite",
+      "rules": [
+        "damage_vs_shield"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:courage-of-the-colossus",
+      "spell": "spell:smite",
+      "rules": [
+        "slow_proc",
+        "damage_vs_shield"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:courage-of-the-colossus",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cut-down",
+      "spell": "spell:barrier",
+      "rules": [
+        "shield_threshold",
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cut-down",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cut-down",
+      "spell": "spell:exhaust",
+      "rules": [
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cut-down",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cut-down",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cut-down",
+      "spell": "spell:heal",
+      "rules": [
+        "heal_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cut-down",
+      "spell": "spell:ignite",
+      "rules": [
+        "damage_modifier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cut-down",
+      "spell": "spell:smite",
+      "rules": [
+        "heal_threshold",
+        "damage_modifier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:cut-down",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:dark-harvest",
+      "spell": "spell:barrier",
+      "rules": [
+        "shield_threshold",
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:dark-harvest",
+      "spell": "spell:cleanse",
+      "rules": [
+        "cleanse_rune_debuff"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:dark-harvest",
+      "spell": "spell:exhaust",
+      "rules": [
+        "spell_trigger_specific",
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:dark-harvest",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:dark-harvest",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:dark-harvest",
+      "spell": "spell:heal",
+      "rules": [
+        "heal_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:dark-harvest",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_damage_proc",
+        "spell_trigger_specific",
+        "spell_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:dark-harvest",
+      "spell": "spell:smite",
+      "rules": [
+        "heal_threshold",
+        "spell_damage_proc",
+        "spell_trigger_specific",
+        "spell_takedown",
+        "smite_unit_reward"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:dark-harvest",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:demolish",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:demolish",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:demolish",
+      "spell": "spell:exhaust",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:demolish",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:demolish",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:demolish",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:demolish",
+      "spell": "spell:ignite",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:demolish",
+      "spell": "spell:smite",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:demolish",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:electrocute",
+      "spell": "spell:barrier",
+      "rules": [
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:electrocute",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:electrocute",
+      "spell": "spell:exhaust",
+      "rules": [
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:electrocute",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:electrocute",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:electrocute",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:electrocute",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_damage_proc"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:electrocute",
+      "spell": "spell:smite",
+      "rules": [
+        "spell_damage_proc"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:electrocute",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowered-attack",
+      "spell": "spell:barrier",
+      "rules": [
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowered-attack",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowered-attack",
+      "spell": "spell:exhaust",
+      "rules": [
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowered-attack",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowered-attack",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowered-attack",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowered-attack",
+      "spell": "spell:ignite",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowered-attack",
+      "spell": "spell:smite",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowered-attack",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowerment",
+      "spell": "spell:barrier",
+      "rules": [
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowerment",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowerment",
+      "spell": "spell:exhaust",
+      "rules": [
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowerment",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowerment",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowerment",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowerment",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_damage_proc",
+        "damage_modifier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowerment",
+      "spell": "spell:smite",
+      "rules": [
+        "spell_damage_proc",
+        "damage_modifier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:empowerment",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:eyeball-collector",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:eyeball-collector",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:eyeball-collector",
+      "spell": "spell:exhaust",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:eyeball-collector",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:eyeball-collector",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:eyeball-collector",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:eyeball-collector",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:eyeball-collector",
+      "spell": "spell:smite",
+      "rules": [
+        "spell_takedown",
+        "smite_adaptive_burn",
+        "smite_unit_reward"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:eyeball-collector",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:first-strike",
+      "spell": "spell:barrier",
+      "rules": [
+        "shield_threshold",
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:first-strike",
+      "spell": "spell:cleanse",
+      "rules": [
+        "cleanse_rune_debuff"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:first-strike",
+      "spell": "spell:exhaust",
+      "rules": [
+        "spell_trigger_specific",
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:first-strike",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:first-strike",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:first-strike",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:first-strike",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:first-strike",
+      "spell": "spell:smite",
+      "rules": [
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:first-strike",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:fleet-footwork",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:fleet-footwork",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:fleet-footwork",
+      "spell": "spell:exhaust",
+      "rules": [
+        "enemy_slow"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:fleet-footwork",
+      "spell": "spell:flash",
+      "rules": [
+        "relocation_charge"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:fleet-footwork",
+      "spell": "spell:ghost",
+      "rules": [
+        "speed_stack",
+        "charge_speed"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:fleet-footwork",
+      "spell": "spell:heal",
+      "rules": [
+        "speed_stack",
+        "ally_speed",
+        "charge_speed",
+        "heal_overlap",
+        "ally_heal_overlap"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:fleet-footwork",
+      "spell": "spell:ignite",
+      "rules": [
+        "wounds"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:fleet-footwork",
+      "spell": "spell:smite",
+      "rules": [
+        "speed_stack",
+        "charge_speed",
+        "enemy_slow",
+        "heal_overlap"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:fleet-footwork",
+      "spell": "spell:teleport",
+      "rules": [
+        "relocation_charge"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:font-of-life",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:font-of-life",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:font-of-life",
+      "spell": "spell:exhaust",
+      "rules": [
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:font-of-life",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:font-of-life",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:font-of-life",
+      "spell": "spell:heal",
+      "rules": [
+        "heal_overlap",
+        "ally_heal_overlap"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:font-of-life",
+      "spell": "spell:ignite",
+      "rules": [
+        "wounds",
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:font-of-life",
+      "spell": "spell:smite",
+      "rules": [
+        "heal_overlap",
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:font-of-life",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:gathering-storm",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:gathering-storm",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:gathering-storm",
+      "spell": "spell:exhaust",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:gathering-storm",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:gathering-storm",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:gathering-storm",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:gathering-storm",
+      "spell": "spell:ignite",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:gathering-storm",
+      "spell": "spell:smite",
+      "rules": [
+        "smite_adaptive_burn"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:gathering-storm",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:grasp-of-the-undying",
+      "spell": "spell:barrier",
+      "rules": [
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:grasp-of-the-undying",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:grasp-of-the-undying",
+      "spell": "spell:exhaust",
+      "rules": [
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:grasp-of-the-undying",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:grasp-of-the-undying",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:grasp-of-the-undying",
+      "spell": "spell:heal",
+      "rules": [
+        "heal_overlap",
+        "ally_heal_overlap"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:grasp-of-the-undying",
+      "spell": "spell:ignite",
+      "rules": [
+        "wounds"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:grasp-of-the-undying",
+      "spell": "spell:smite",
+      "rules": [
+        "heal_overlap",
+        "smite_health_burn"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:grasp-of-the-undying",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:guardian",
+      "spell": "spell:barrier",
+      "rules": [
+        "shield_overlap",
+        "shield_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:guardian",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:guardian",
+      "spell": "spell:exhaust",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:guardian",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:guardian",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:guardian",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:guardian",
+      "spell": "spell:ignite",
+      "rules": [
+        "damage_vs_shield",
+        "incoming_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:guardian",
+      "spell": "spell:smite",
+      "rules": [
+        "damage_vs_shield",
+        "incoming_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:guardian",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hextech-flashtraption",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hextech-flashtraption",
+      "spell": "spell:cleanse",
+      "rules": [
+        "hexflash_channel_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hextech-flashtraption",
+      "spell": "spell:exhaust",
+      "rules": [
+        "hexflash_channel_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hextech-flashtraption",
+      "spell": "spell:flash",
+      "rules": [
+        "hexflash_replacement",
+        "relocation_combat"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hextech-flashtraption",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hextech-flashtraption",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hextech-flashtraption",
+      "spell": "spell:ignite",
+      "rules": [
+        "hexflash_channel_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hextech-flashtraption",
+      "spell": "spell:smite",
+      "rules": [
+        "hexflash_channel_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hextech-flashtraption",
+      "spell": "spell:teleport",
+      "rules": [
+        "relocation_combat",
+        "hexflash_channel_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hubris",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hubris",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hubris",
+      "spell": "spell:exhaust",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hubris",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hubris",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hubris",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hubris",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hubris",
+      "spell": "spell:smite",
+      "rules": [
+        "spell_takedown",
+        "smite_adaptive_burn",
+        "smite_unit_reward"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:hubris",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ice-overlord",
+      "spell": "spell:barrier",
+      "rules": [
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ice-overlord",
+      "spell": "spell:cleanse",
+      "rules": [
+        "cleanse_cc",
+        "cleanse_rune_debuff"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ice-overlord",
+      "spell": "spell:exhaust",
+      "rules": [
+        "slow_proc",
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ice-overlord",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ice-overlord",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ice-overlord",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ice-overlord",
+      "spell": "spell:ignite",
+      "rules": [
+        "incoming_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ice-overlord",
+      "spell": "spell:smite",
+      "rules": [
+        "slow_proc",
+        "incoming_damage",
+        "smite_resist_burn"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ice-overlord",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ixtali-seedjar",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ixtali-seedjar",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ixtali-seedjar",
+      "spell": "spell:exhaust",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ixtali-seedjar",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ixtali-seedjar",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ixtali-seedjar",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ixtali-seedjar",
+      "spell": "spell:ignite",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ixtali-seedjar",
+      "spell": "spell:smite",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:ixtali-seedjar",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:last-stand",
+      "spell": "spell:barrier",
+      "rules": [
+        "shield_threshold",
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:last-stand",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:last-stand",
+      "spell": "spell:exhaust",
+      "rules": [
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:last-stand",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:last-stand",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:last-stand",
+      "spell": "spell:heal",
+      "rules": [
+        "heal_threshold",
+        "ally_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:last-stand",
+      "spell": "spell:ignite",
+      "rules": [
+        "incoming_damage",
+        "damage_modifier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:last-stand",
+      "spell": "spell:smite",
+      "rules": [
+        "heal_threshold",
+        "incoming_damage",
+        "damage_modifier",
+        "rune_smite_health_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:last-stand",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-alacrity",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-alacrity",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-alacrity",
+      "spell": "spell:exhaust",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-alacrity",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-alacrity",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-alacrity",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-alacrity",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-alacrity",
+      "spell": "spell:smite",
+      "rules": [
+        "spell_takedown",
+        "smite_unit_reward"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-alacrity",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-bloodline",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-bloodline",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-bloodline",
+      "spell": "spell:exhaust",
+      "rules": [
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-bloodline",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-bloodline",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-bloodline",
+      "spell": "spell:heal",
+      "rules": [
+        "heal_overlap",
+        "ally_heal_overlap"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-bloodline",
+      "spell": "spell:ignite",
+      "rules": [
+        "wounds",
+        "spell_damage_proc",
+        "spell_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-bloodline",
+      "spell": "spell:smite",
+      "rules": [
+        "heal_overlap",
+        "spell_damage_proc",
+        "spell_takedown",
+        "smite_unit_reward",
+        "smite_vamp"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-bloodline",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-haste",
+      "spell": "spell:barrier",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-haste",
+      "spell": "spell:cleanse",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-haste",
+      "spell": "spell:exhaust",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-haste",
+      "spell": "spell:flash",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-haste",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown",
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-haste",
+      "spell": "spell:heal",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-haste",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_takedown",
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-haste",
+      "spell": "spell:smite",
+      "rules": [
+        "spell_takedown",
+        "spell_haste_boundary",
+        "smite_unit_reward"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:legend-haste",
+      "spell": "spell:teleport",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:lethal-tempo",
+      "spell": "spell:barrier",
+      "rules": [
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:lethal-tempo",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:lethal-tempo",
+      "spell": "spell:exhaust",
+      "rules": [
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:lethal-tempo",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:lethal-tempo",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:lethal-tempo",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:lethal-tempo",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_damage_proc"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:lethal-tempo",
+      "spell": "spell:smite",
+      "rules": [
+        "spell_damage_proc"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:lethal-tempo",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:manaflow-band",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:manaflow-band",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:manaflow-band",
+      "spell": "spell:exhaust",
+      "rules": [
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:manaflow-band",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:manaflow-band",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:manaflow-band",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:manaflow-band",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:manaflow-band",
+      "spell": "spell:smite",
+      "rules": [
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:manaflow-band",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nimbus-cloak",
+      "spell": "spell:barrier",
+      "rules": [
+        "nimbus_cast"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nimbus-cloak",
+      "spell": "spell:cleanse",
+      "rules": [
+        "nimbus_cast"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nimbus-cloak",
+      "spell": "spell:exhaust",
+      "rules": [
+        "nimbus_cast",
+        "enemy_slow"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nimbus-cloak",
+      "spell": "spell:flash",
+      "rules": [
+        "nimbus_cast"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nimbus-cloak",
+      "spell": "spell:ghost",
+      "rules": [
+        "nimbus_cast",
+        "speed_stack"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nimbus-cloak",
+      "spell": "spell:heal",
+      "rules": [
+        "nimbus_cast",
+        "speed_stack",
+        "ally_speed"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nimbus-cloak",
+      "spell": "spell:ignite",
+      "rules": [
+        "nimbus_cast"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nimbus-cloak",
+      "spell": "spell:smite",
+      "rules": [
+        "nimbus_cast",
+        "speed_stack",
+        "enemy_slow"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nimbus-cloak",
+      "spell": "spell:teleport",
+      "rules": [
+        "nimbus_cast"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nullifying-orb",
+      "spell": "spell:barrier",
+      "rules": [
+        "shield_overlap",
+        "shield_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nullifying-orb",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nullifying-orb",
+      "spell": "spell:exhaust",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nullifying-orb",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nullifying-orb",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nullifying-orb",
+      "spell": "spell:heal",
+      "rules": [
+        "heal_threshold",
+        "ally_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nullifying-orb",
+      "spell": "spell:ignite",
+      "rules": [
+        "damage_vs_shield",
+        "incoming_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nullifying-orb",
+      "spell": "spell:smite",
+      "rules": [
+        "heal_threshold",
+        "damage_vs_shield",
+        "incoming_damage",
+        "rune_smite_health_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:nullifying-orb",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:overgrowth",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:overgrowth",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:overgrowth",
+      "spell": "spell:exhaust",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:overgrowth",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:overgrowth",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:overgrowth",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:overgrowth",
+      "spell": "spell:ignite",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:overgrowth",
+      "spell": "spell:smite",
+      "rules": [
+        "smite_health_burn",
+        "smite_unit_reward"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:overgrowth",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:perseverance",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:perseverance",
+      "spell": "spell:cleanse",
+      "rules": [
+        "cleanse_cc"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:perseverance",
+      "spell": "spell:exhaust",
+      "rules": [
+        "slow_proc"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:perseverance",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:perseverance",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:perseverance",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:perseverance",
+      "spell": "spell:ignite",
+      "rules": [
+        "incoming_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:perseverance",
+      "spell": "spell:smite",
+      "rules": [
+        "slow_proc",
+        "incoming_damage",
+        "smite_resist_burn"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:perseverance",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:phase-rush",
+      "spell": "spell:barrier",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:phase-rush",
+      "spell": "spell:cleanse",
+      "rules": [
+        "cleanse_cc",
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:phase-rush",
+      "spell": "spell:exhaust",
+      "rules": [
+        "enemy_slow",
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:phase-rush",
+      "spell": "spell:flash",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:phase-rush",
+      "spell": "spell:ghost",
+      "rules": [
+        "speed_stack",
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:phase-rush",
+      "spell": "spell:heal",
+      "rules": [
+        "speed_stack",
+        "ally_speed",
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:phase-rush",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_damage_proc",
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:phase-rush",
+      "spell": "spell:smite",
+      "rules": [
+        "speed_stack",
+        "enemy_slow",
+        "spell_damage_proc",
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:phase-rush",
+      "spell": "spell:teleport",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:relentless-hunter",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:relentless-hunter",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:relentless-hunter",
+      "spell": "spell:exhaust",
+      "rules": [
+        "enemy_slow"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:relentless-hunter",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:relentless-hunter",
+      "spell": "spell:ghost",
+      "rules": [
+        "speed_stack",
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:relentless-hunter",
+      "spell": "spell:heal",
+      "rules": [
+        "speed_stack",
+        "ally_speed"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:relentless-hunter",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:relentless-hunter",
+      "spell": "spell:smite",
+      "rules": [
+        "speed_stack",
+        "enemy_slow",
+        "spell_takedown",
+        "smite_unit_reward"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:relentless-hunter",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:revitalize",
+      "spell": "spell:barrier",
+      "rules": [
+        "shield_amp",
+        "shield_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:revitalize",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:revitalize",
+      "spell": "spell:exhaust",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:revitalize",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:revitalize",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:revitalize",
+      "spell": "spell:heal",
+      "rules": [
+        "heal_amp",
+        "heal_amp_ally",
+        "heal_threshold",
+        "ally_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:revitalize",
+      "spell": "spell:ignite",
+      "rules": [
+        "incoming_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:revitalize",
+      "spell": "spell:smite",
+      "rules": [
+        "heal_amp",
+        "heal_threshold",
+        "incoming_damage",
+        "rune_smite_health_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:revitalize",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:scorch",
+      "spell": "spell:barrier",
+      "rules": [
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:scorch",
+      "spell": "spell:cleanse",
+      "rules": [
+        "cleanse_rune_debuff"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:scorch",
+      "spell": "spell:exhaust",
+      "rules": [
+        "spell_trigger_specific",
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:scorch",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:scorch",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:scorch",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:scorch",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:scorch",
+      "spell": "spell:smite",
+      "rules": [
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:scorch",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:second-wind",
+      "spell": "spell:barrier",
+      "rules": [
+        "shield_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:second-wind",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:second-wind",
+      "spell": "spell:exhaust",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:second-wind",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:second-wind",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:second-wind",
+      "spell": "spell:heal",
+      "rules": [
+        "heal_overlap",
+        "ally_heal_overlap",
+        "heal_threshold",
+        "ally_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:second-wind",
+      "spell": "spell:ignite",
+      "rules": [
+        "wounds",
+        "incoming_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:second-wind",
+      "spell": "spell:smite",
+      "rules": [
+        "heal_overlap",
+        "heal_threshold",
+        "incoming_damage",
+        "rune_smite_health_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:second-wind",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:sudden-impact",
+      "spell": "spell:barrier",
+      "rules": [
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:sudden-impact",
+      "spell": "spell:cleanse",
+      "rules": [
+        "cleanse_rune_debuff"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:sudden-impact",
+      "spell": "spell:exhaust",
+      "rules": [
+        "spell_trigger_specific",
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:sudden-impact",
+      "spell": "spell:flash",
+      "rules": [
+        "relocation_damage",
+        "relocation_combat"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:sudden-impact",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:sudden-impact",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:sudden-impact",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:sudden-impact",
+      "spell": "spell:smite",
+      "rules": [
+        "spell_trigger_specific"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:sudden-impact",
+      "spell": "spell:teleport",
+      "rules": [
+        "relocation_damage",
+        "relocation_combat",
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:transcendence",
+      "spell": "spell:barrier",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:transcendence",
+      "spell": "spell:cleanse",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:transcendence",
+      "spell": "spell:exhaust",
+      "rules": [
+        "spell_trigger_specific",
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:transcendence",
+      "spell": "spell:flash",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:transcendence",
+      "spell": "spell:ghost",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:transcendence",
+      "spell": "spell:heal",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:transcendence",
+      "spell": "spell:ignite",
+      "rules": [
+        "spell_trigger_specific",
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:transcendence",
+      "spell": "spell:smite",
+      "rules": [
+        "spell_trigger_specific",
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:transcendence",
+      "spell": "spell:teleport",
+      "rules": [
+        "spell_haste_boundary"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:triumph",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:triumph",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:triumph",
+      "spell": "spell:exhaust",
+      "rules": [
+        "enemy_slow"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:triumph",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:triumph",
+      "spell": "spell:ghost",
+      "rules": [
+        "speed_stack",
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:triumph",
+      "spell": "spell:heal",
+      "rules": [
+        "speed_stack",
+        "ally_speed",
+        "heal_overlap",
+        "ally_heal_overlap"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:triumph",
+      "spell": "spell:ignite",
+      "rules": [
+        "wounds",
+        "spell_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:triumph",
+      "spell": "spell:smite",
+      "rules": [
+        "speed_stack",
+        "enemy_slow",
+        "heal_overlap",
+        "spell_takedown",
+        "smite_unit_reward"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:triumph",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:tyrant",
+      "spell": "spell:barrier",
+      "rules": [
+        "shield_threshold",
+        "rune_vs_barrier"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:tyrant",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:tyrant",
+      "spell": "spell:exhaust",
+      "rules": [
+        "exhaust_rune_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:tyrant",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:tyrant",
+      "spell": "spell:ghost",
+      "rules": [
+        "ghost_takedown"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:tyrant",
+      "spell": "spell:heal",
+      "rules": [
+        "heal_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:tyrant",
+      "spell": "spell:ignite",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:tyrant",
+      "spell": "spell:smite",
+      "rules": [
+        "heal_threshold"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:tyrant",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_interrupt"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:unshakeable",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:unshakeable",
+      "spell": "spell:cleanse",
+      "rules": [
+        "cleanse_cc"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:unshakeable",
+      "spell": "spell:exhaust",
+      "rules": [
+        "enemy_slow"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:unshakeable",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:unshakeable",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:unshakeable",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:unshakeable",
+      "spell": "spell:ignite",
+      "rules": [
+        "incoming_damage"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:unshakeable",
+      "spell": "spell:smite",
+      "rules": [
+        "enemy_slow",
+        "incoming_damage",
+        "smite_resist_burn"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:unshakeable",
+      "spell": "spell:teleport",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:zombie-ward",
+      "spell": "spell:barrier",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:zombie-ward",
+      "spell": "spell:cleanse",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:zombie-ward",
+      "spell": "spell:exhaust",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:zombie-ward",
+      "spell": "spell:flash",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:zombie-ward",
+      "spell": "spell:ghost",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:zombie-ward",
+      "spell": "spell:heal",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:zombie-ward",
+      "spell": "spell:ignite",
+      "rules": [],
+      "state": "no_material_dependency_identified",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:zombie-ward",
+      "spell": "spell:smite",
+      "rules": [
+        "smite_adaptive_burn"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    },
+    {
+      "rune": "rune:zombie-ward",
+      "spell": "spell:teleport",
+      "rules": [
+        "teleport_ward_target"
+      ],
+      "state": "conditional_static_review",
+      "current_result": null,
+      "current_admission": false,
+      "empirical_state": "deferred_RC-018"
+    }
+  ],
+  "stats": {
+    "runes": 52,
+    "spells": 9,
+    "pairs": 468,
+    "candidate_pairs": 259,
+    "no_dependency_identified": 209,
+    "rule_families": 41,
+    "rule_pair_links": 416,
+    "publisher_general_trigger_pairs": 12,
+    "current_admitted": 0
+  },
+  "by_spell": {
+    "spell:barrier": 32,
+    "spell:cleanse": 16,
+    "spell:exhaust": 37,
+    "spell:flash": 8,
+    "spell:ghost": 29,
+    "spell:heal": 22,
+    "spell:ignite": 42,
+    "spell:smite": 47,
+    "spell:teleport": 26
+  },
+  "prior_ci": [
+    {
+      "name": "Suite strategy QA",
+      "id": 48475885100,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Suite laboratory QA",
+      "id": 48475884953,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Suite Yi Lab QA",
+      "id": 48475885067,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Suite core QA",
+      "id": 48475885047,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "limitations": [
+    "Component references are identity-level historical locators, not proof every listed rule is supported by every record.",
+    "Flash has a partial historical dash interaction reference, not all blink mechanics; Cleanse/Smite variant boundaries preserved.",
+    "No exact patch pair admission, runtime activation or release."
+  ],
+  "next": "Targeted source/parameter and context review, including Nimbus per-spell boundaries, proc eligibility, quantitative conditional scenarios and residuals; no new empirical protocols."
+}
