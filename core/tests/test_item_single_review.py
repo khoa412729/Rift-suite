@@ -366,3 +366,26 @@ class SingleItemReview(unittest.TestCase):
         rv=self.by["item:radiant-virtue"]["depth_conflicts"]
         basis=next(x for x in rv if x["field"]=="effect.heal_basis")
         self.assertEqual(basis["resolution"]["heal_coefficient"]["value"],.025)
+
+    def test_conflict_community_crosschecks_remain_scoped(self):
+        by = {r["entity_id"]: r for r in self.result["rows"]}
+        refs = [(r, c["community_crosscheck"]) for r in by.values()
+                for c in r["depth_conflicts"] if c.get("community_crosscheck")]
+        self.assertEqual(len(refs), 6)
+        for row, ref in refs:
+            self.assertFalse(ref["current_admission"])
+            self.assertTrue(any(x["source_locator"] == ref["source_locator"]
+                                and x["source_patch"] == ref["source_patch"]
+                                for x in row["deduplicated_source_index"]))
+            self.assertTrue(any(x.get("source_locator") == ref["source_locator"]
+                                for x in row["source_field_evidence"]["patch_continuity"]["references"]))
+            self.assertIsNone(row["current_complete_formula"])
+        rod = next(ref for row, ref in refs if row["entity_id"] == "item:rod-of-ages")
+        self.assertEqual(rod["parameters"]["veteran_stack_cap"], 10)
+        for mutation, value in (("source_patch", "7.3"), ("map", "howling_abyss"),
+                                ("current_admission", True)):
+            bad = deepcopy(self.review)
+            c = next(x for x in bad["depth_review"]["source_conflicts"] if x.get("community_crosscheck"))
+            c["community_crosscheck"][mutation] = value
+            with self.assertRaises(ValueError):
+                single_item_profiles(self.records, self.demand, bad)

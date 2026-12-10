@@ -867,7 +867,7 @@
     "planning_only": false,
     "status": "final_static_review_closed_candidate_native_ci_pending_empirical_deferred",
     "evidence": "knowledge/rune_spell_resolution.json",
-    "next": "Source inventory and nine-dimension navigation integrated for all 177 candidates. Do not chase duplicate receipt counts; review concrete unresolved source gaps and contradictions only. Exact-current and empirical work deferred.",
+    "next": "Continue concrete single-item source gaps; six conflict crosschecks integrated, no source exhaustion assertion. Close internal single-item research only once executable gaps are addressed or individually source-limited.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1457,7 +1457,7 @@
     "item_single_review": {
       "baseline": "85a4c6065c4bc3bae2708a345ed6e1538d828cd7",
       "receipt": "knowledge/item_single_review.json",
-      "status": "single_item_integrated_source_inventory_ci_pending",
+      "status": "single_item_targeted_conflict_crosscheck_candidate_ci_pending",
       "catalog_candidates": 177,
       "strict_identities": 175,
       "quantitative_reference_identities": 136,
@@ -1669,6 +1669,35 @@
           "all_source_fields_closed": false,
           "ci": "pending"
         }
+      },
+      "conflict_crosscheck": {
+        "baseline": "81871d1f10ad65421d531accb0af1b40db2fb2dc",
+        "previous_ci": [
+          {
+            "name": "Suite core QA",
+            "id": 48517221440,
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48517221447,
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48517221439,
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48517221580,
+            "conclusion": "success"
+          }
+        ],
+        "source_specific_crosschecks": 6,
+        "source_research_closed": false,
+        "current_admission": false,
+        "remaining": "148 partial effect profiles, 24 stat-only candidates not absence proof, five source-limited effect classifications in prior all-item inventory; review concrete unaddressed terms rather than count targets. No empirical prerequisite."
       }
     }
   }

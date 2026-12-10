@@ -5956,7 +5956,24 @@
           ]
         },
         "disposition": "7.2 publisher states total 15 over 3s, extra 45 against monsters. A 5/15 community number could be a per-tick convention, but tick interval and exact source interpretation remain unresolved. No automatic conversion.",
-        "target_patch_note": "7.3h changes only price and AP."
+        "target_patch_note": "7.3h changes only price and AP.",
+        "community_crosscheck": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/fated-ashes",
+          "source_patch": "7.3h",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "damage_over_duration": 5,
+            "monster_extra_damage": 15,
+            "duration_seconds": 3
+          },
+          "limitation": "Source labels 7.3h and repeats 5/15; it states damage over duration, not per tick. Historical 15/45 conflict persists; no tick conversion.",
+          "current_admission": false
+        }
       },
       {
         "entity_id": "item:sterak-s-gage",
@@ -6068,7 +6085,29 @@
           "stack_cap": 10,
           "period_seconds": 35
         },
-        "disposition": "Do not derive cap from inconsistent publisher totals; use community scoped cadence and cap only. Preserve disagreement and avoid current admission."
+        "disposition": "Do not derive cap from inconsistent publisher totals; use community scoped cadence and cap only. Preserve disagreement and avoid current admission.",
+        "community_crosscheck": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/rod-of-ages",
+          "source_patch": "7.3g",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "veteran_stack_cap": 10,
+            "period_seconds": 35,
+            "health_per_stack": 20,
+            "mana_per_stack": 40,
+            "ap_per_stack": 4,
+            "mana_refund_ratio": 0.2,
+            "heal_mana_spent_ratio": 0.2,
+            "heal_cap_per_cast": 25
+          },
+          "limitation": "Explicit community cap and cadence; totals 200/400/40 are internally consistent. 7.3f publisher supports HP/mana per stack and refund deltas; 7.2 inconsistent parenthetical totals retained.",
+          "current_admission": false
+        }
       },
       {
         "entity_id": "item:blade-of-the-ruined-king",
@@ -6089,6 +6128,28 @@
           "source_patch": "7.2a",
           "value": 0.085,
           "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2a/"
+        },
+        "community_crosscheck": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/blade-of-the-ruined-king",
+          "source_patch": "7.3g",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "current_health_ratio_melee": 0.08,
+            "current_health_ratio_ranged": 0.06,
+            "minimum_damage": 15,
+            "monster_cap": 100,
+            "drain_hit_count": 3,
+            "drain_slow_ratio": 0.3,
+            "drain_duration_seconds": 1.5,
+            "drain_cooldown_seconds": 30
+          },
+          "limitation": "Site card differs from its own 7.3 history (8.5%/7%). The melee 8% matches 7.3h publisher before-value, not proof of an intervening change. Ranged 6% remains separate.",
+          "current_admission": false
         }
       },
       {
@@ -6106,7 +6167,27 @@
           "minion": 1.25,
           "source_locator": "https://wrpocket.app/en/items"
         },
-        "disposition": "Retain opposite assignments; no target patch inference."
+        "disposition": "Retain opposite assignments; no target patch inference.",
+        "community_crosscheck": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/hollow-radiance",
+          "source_patch": "7.3h",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "immolate_monster_multiplier": 1.25,
+            "immolate_minion_multiplier": 2,
+            "immolate_bonus_hp_ratio": 0.01,
+            "immolate_duration_seconds": 5,
+            "desolate_base": 30,
+            "desolate_bonus_hp_ratio": 0.02
+          },
+          "limitation": "Card matches 7.0 publisher ordering; opposite undated community ordering remains disputed; upstream independence unknown.",
+          "current_admission": false
+        }
       },
       {
         "entity_id": "item:radiant-virtue",
@@ -6136,6 +6217,26 @@
             "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0a/"
           },
           "remaining": "Heal basis and ranged modifier continuity still unresolved",
+          "current_admission": false
+        },
+        "community_crosscheck": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/radiant-virtue",
+          "source_patch": "7.3h",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "max_health_gain_ratio": 0.1,
+            "heal_owner_max_health_ratio_per_second": 0.025,
+            "duration_seconds": 6,
+            "range_units": 1200,
+            "cooldown_seconds": 60,
+            "ranged_heal_multiplier": 0.5
+          },
+          "limitation": "Card specifies owner max HP and ranged owner healing reduction, consistent with historical publisher basis. Other community recipient-basis wording remains disputed; no snapshot/tick ordering inferred.",
           "current_admission": false
         }
       },
@@ -6182,7 +6283,27 @@
           "value": 70,
           "source_locator": "https://wrpocket.app/en/items"
         },
-        "disposition": "Different source-specific values, no change date or exact current admission."
+        "disposition": "Different source-specific values, no change date or exact current admission.",
+        "community_crosscheck": {
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/maw-of-malmortius",
+          "source_patch": "7.3g",
+          "retrieved_at": "2026-12-10",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "region": "global_reference_not_verified",
+          "upstream_independence": "unresolved",
+          "parameters": {
+            "cooldown_seconds": 70,
+            "health_threshold_ratio": 0.35,
+            "shield_min": 220,
+            "shield_max": 530,
+            "shield_duration_seconds": 3,
+            "combat_omnivamp_ratio": 0.1
+          },
+          "limitation": "Card says 70s while same site's 7.2 history and Riot say 75s. No dated change or level interpolation inferred.",
+          "current_admission": false
+        }
       }
     ],
     "catalog_boundary": {

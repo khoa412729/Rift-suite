@@ -1730,6 +1730,15 @@ def single_item_source_field_evidence(row, records_by_id):
         put("complete_stat_set",{"reference":"historical_full_list","source_patch":ref["source_patch"],"source_locator":ref["source_locator"]})
     for ref in row["depth_conflicts"]:
         put("patch_continuity",{"reference":"source_conflict","field":ref["field"]})
+        cross = ref.get("community_crosscheck")
+        if cross:
+            for k in cross["parameters"]:
+                pointer={"source_patch":cross["source_patch"],"source_locator":cross["source_locator"],"parameter":k}
+                classify_field("effect."+k,pointer)
+                if any(t in k for t in ("health_ratio", "hit_count", "range_units", "mana_spent", "threshold")):
+                    put("activation_and_targets",pointer)
+            put("patch_continuity",{"reference":"conflict_community_crosscheck",
+                                     "source_patch":cross["source_patch"],"source_locator":cross["source_locator"]})
     for ref in row["same_patch_stat_disagreements"]:
         put("patch_continuity",{"reference":"same_patch_conflict","field":ref["field"],"source_patch":ref["source_patch"]})
     put("identity_and_availability",{"reference":"catalog_candidate","strict_identity":row["strict_identity"]})
@@ -1807,6 +1816,20 @@ def single_item_profiles(records, demand, review):
     residual_depth, residual_community = residual_single_item_depth_catalog(review, records, receipt, set(candidates))
     integrated, snapshots, integrated_community = integrated_single_item_fields(review, records, receipt, set(candidates))
     conflicts = review.get("depth_review", {}).get("source_conflicts", [])
+    for conflict in conflicts:
+        ref = conflict.get("community_crosscheck")
+        if ref:
+            if (conflict["entity_id"] not in candidates
+                    or ref["source_id"] != "wrstats"
+                    or ref["source_locator"] != "https://wrstats.app/en/items/" + conflict["entity_id"].removeprefix("item:")
+                    or ref["source_patch"] not in ("7.3g", "7.3h")
+                    or ref["map"] != "summoners_rift" or ref["mode"] != "standard_balance"
+                    or ref["region"] != "global_reference_not_verified"
+                    or ref["upstream_independence"] != "unresolved"
+                    or ref["current_admission"] is not False or not ref["parameters"]):
+                raise ValueError("invalid conflict community crosscheck")
+            for value in ref["parameters"].values():
+                _number(value)
     records_by_id = {r["id"]: r for r in records}
     rows = []
     for item in catalog["items"]:
@@ -1937,6 +1960,10 @@ def single_item_source_index(row, records_by_id):
             cross = ref.get("crosscheck")
             if cross:
                 add(cross["source_id"], cross["source_locator"], cross.get("patch"), key + "_crosscheck")
+    for ref in row["depth_conflicts"]:
+        cross = ref.get("community_crosscheck")
+        if cross:
+            add(cross["source_id"], cross["source_locator"], cross["source_patch"], "conflict_community_crosscheck")
     for ref in row["historical_static_modifiers"]:
         add("riot_global", ref["source_locator"], ref["source_patch"], ref["field"])
     return [{"source_id": s, "source_locator": loc, "source_patch": patch, "references": sorted(claims)}
