@@ -6,7 +6,7 @@ from collections import defaultdict, Counter
 from tools.check_research_batch import load
 
 def transform(value, operation=None):
-    if operation is None:
+    if operation is None or operation == "zero_base_cap":
         return value
     if operation == "minutes":
         return value * 60
@@ -17,6 +17,20 @@ def transform(value, operation=None):
             raise ValueError("expected pair")
         return value[0 if operation == "first" else 1]
     raise ValueError("unsupported conversion")
+
+def value_shape(value):
+    """Preserve types without interpreting an unlabeled numeric icon as a unit."""
+    if isinstance(value, bool):
+        return "boolean"
+    if isinstance(value, (int, float)):
+        return "number"
+    if isinstance(value, str):
+        return "text"
+    if isinstance(value, list):
+        return "ordered_list"
+    if isinstance(value, dict):
+        return "object"
+    raise ValueError("unsupported owner value shape")
 
 def project(intake, ledger):
     policy = intake["reconciliation"]
@@ -34,7 +48,7 @@ def project(intake, ledger):
         if scope == "arena_excluded":
             excluded += 1
             specs = None
-        elif entity.startswith("item:"):
+        elif specs is None and entity.startswith("item:"):
             field = policy["item_field_aliases"].get(raw, raw)
             if direct or (entity, field) in hist:
                 specs = {"field": field}
@@ -75,6 +89,12 @@ def project(intake, ledger):
             if o["value"] not in values:
                 values.append(o["value"])
         refs = hist.get((entity, field), []) if scope != "arena_excluded" else []
+        refinement = next((x for x in policy.get("semantic_refinements", [])
+                           if x["entity_id"] == entity and x["field"] == field and
+                           all(v in x["allowed_values"] for v in values) and
+                           x["preferred"] in values), None)
+        if refinement:
+            values = [refinement["preferred"]]
         # Historical comparison is documentary only, restricted to standard-balance records.
         comparable = [r for r in refs if r["mode"] == "standard_balance" and
                       r["region"] in ("global", "unspecified", "unknown")]
@@ -89,6 +109,8 @@ def project(intake, ledger):
                      "state": state, "preferred_documentary_value": values[0] if state in
                      ("preferred_documentary_with_history", "owner_documentary_only") else None,
                      "observations": observations,
+                     "semantic_refinement": refinement,
+                     "value_shape": value_shape(observations[0]["value"]),
                      "matching_historical_claim_ids": sorted(r["id"] for r in comparable if r["value"] in values),
                      "different_historical_claim_ids": sorted(r["id"] for r in comparable if r["value"] not in values),
                      "other_scope_claim_ids": sorted(r["id"] for r in refs if r not in comparable),

@@ -59,3 +59,28 @@ class OwnerDocumentaryTests(unittest.TestCase):
         self.assertEqual(s["historical_links"], p["historical_claim_links"])
         self.assertEqual(s["matching_historical_links"], p["matching_historical_claim_links"])
         self.assertEqual(s["different_historical_links"], p["different_historical_claim_links"])
+
+    def test_original_source_refinements(self):
+        self.assertEqual(self.rows["map:honeyfruit", "owner.destroy_trigger"]["preferred_documentary_value"], "basic attack")
+        self.assertEqual(self.rows["objective:ocean-dragon", "owner.soul_trigger"]["preferred_documentary_value"], "attack or ability hits enemy champion")
+        self.assertEqual(self.rows["item:tear-of-the-goddess", "effect.mana_per_stack"]["preferred_documentary_value"], 5)
+        self.assertEqual(self.rows["spell:smite", "burn.bonus_health_ratio"]["preferred_documentary_value"], .04)
+    def test_utilization(self):
+        from tools.owner_utilization import build, calculate
+        from tools.check_research_batch import load
+        j = load("evidence/owner_client_tooltip_intake_2026-12-10.json")
+        r = build(self.result, j, load("knowledge/rune_spell_resolution.json"))
+        m = j["reconciliation"]["inventory"]
+        self.assertEqual(len(r["formula_recipes"]), m["conditional_formula_recipes"])
+        self.assertEqual(len(r["component_references"]), m["rune_spell_components_with_owner_fields"])
+        self.assertEqual(len(r["pair_references"]), m["rune_spell_pairs_with_both_components"])
+        fs = {f["id"]: f for f in r["formula_recipes"]}
+        self.assertEqual(calculate(fs["bork_raw_on_hit_melee"], [2000]), 180)
+        self.assertEqual(calculate(fs["bork_raw_on_hit_melee"], [2000], monster=True), 100)
+        self.assertEqual(calculate(fs["tear_mana_growth"], [200]), 700)
+        self.assertAlmostEqual(calculate(fs["ocean_soul"], [100,200,500]), 398)
+        self.assertAlmostEqual(calculate(fs["smite_bonus_hp_delta"], [500]), 20)
+        self.assertTrue(all(x["actual_result"] is None for x in r["pair_references"]))
+        self.assertFalse(r["canonical_admission"])
+        with self.assertRaises(ValueError):
+            calculate(fs["tear_mana_growth"], [1.5])

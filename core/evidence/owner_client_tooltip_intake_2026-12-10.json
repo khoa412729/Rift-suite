@@ -5934,6 +5934,64 @@
         "spawn_s": {
           "field": "spawn_time"
         }
+      },
+      "item:tear-of-the-goddess": {
+        "mana_charge_gain": {
+          "field": "effect.mana_per_stack"
+        }
+      },
+      "item:relic-shield": {
+        "tribute_gold": {
+          "field": "effect.gold_per_trigger"
+        },
+        "quest_gold": {
+          "field": "effect.quest_gold"
+        },
+        "tribute_charge_cap": {
+          "field": "effect.max_charges"
+        },
+        "tribute_charge_interval_seconds": {
+          "field": "effect.charge_recharge"
+        },
+        "heal_health_endpoints": {
+          "field": "effect.heal_range"
+        },
+        "minion_execute_health_below_ratio": {
+          "field": "effect.execute_health_ratio"
+        }
+      },
+      "item:spectral-sickle": {
+        "tribute_gold": {
+          "field": "effect.gold_per_trigger"
+        },
+        "quest_gold": {
+          "field": "effect.quest_gold"
+        },
+        "tribute_charge_cap": {
+          "field": "effect.max_charges"
+        },
+        "tribute_charge_interval_seconds": {
+          "field": "effect.charge_recharge"
+        },
+        "heal_health_endpoints": {
+          "field": "effect.heal_range"
+        }
+      },
+      "item:bulwark-of-the-mountain": {
+        "gold_per_interval": {
+          "field": "effect.gold_per_minute"
+        }
+      },
+      "item:black-mist-scythe": {
+        "gold_per_interval": {
+          "field": "effect.gold_per_minute"
+        }
+      },
+      "rune:legend-haste": {
+        "max_additional_ability_haste": {
+          "field": "stats.ability_haste_cap",
+          "operation": "zero_base_cap"
+        }
       }
     },
     "item_field_aliases": {
@@ -5962,28 +6020,30 @@
       "Minion wave speed starting time and per-type facts retained; do not automatically apply to all waves.",
       "Guide advice and terrain scope separate from mechanical values."
     ],
-    "state": "field_projection_implemented_pending_native_ci",
+    "state": "supplied_source_utilization_implemented_pending_native_ci",
     "inventory": {
       "observations": 1059,
       "source_labels": 119,
       "entities": 117,
-      "explicit_field_aliases": 212,
+      "explicit_field_aliases": 227,
       "unique_entity_scope_fields": 932,
       "states": {
-        "preferred_documentary_with_history": 233,
-        "owner_documentary_only": 680,
+        "preferred_documentary_with_history": 248,
+        "owner_documentary_only": 667,
         "mode_excluded": 6,
-        "owner_disputed": 2,
         "source_conflict_review_required": 11
       },
-      "historical_claim_links": 328,
-      "matching_historical_claim_links": 227,
-      "different_historical_claim_links": 101,
+      "historical_claim_links": 346,
+      "matching_historical_claim_links": 240,
+      "different_historical_claim_links": 106,
       "repeated_equal_observations": 127,
       "mixed_historical_unit_groups": 0,
+      "conditional_formula_recipes": 24,
+      "rune_spell_components_with_owner_fields": 60,
+      "rune_spell_pairs_with_both_components": 416,
       "derived_projection": "python -m tools.owner_documentary --summary-only",
       "native_ci": "pending",
-      "measurement": "Host JS independent projection of source receipt and ledger; native Python parity still pending."
+      "measurement": "Independent JS projection; native tests compare snapshot. Historical link counts may vary on subsequent ledger expansion."
     },
     "conflict_holds": {
       "objective:ocean-dragon": [
@@ -6010,6 +6070,334 @@
       "mechanic:caster-minion": [
         "attack_range_intro",
         "attack_range_detail"
+      ]
+    },
+    "semantic_refinements": [
+      {
+        "entity_id": "map:honeyfruit",
+        "field": "owner.destroy_trigger",
+        "allowed_values": [
+          "attack",
+          "basic attack"
+        ],
+        "preferred": "basic attack",
+        "reason": "Original introduction uses general attack; detail explicitly specifies basic attack. No claim that every other action is excluded."
+      },
+      {
+        "entity_id": "objective:ocean-dragon",
+        "field": "owner.soul_trigger",
+        "allowed_values": [
+          "attack or ability hits enemy champion; restores health",
+          "attack or ability hits enemy champion"
+        ],
+        "preferred": "attack or ability hits enemy champion",
+        "reason": "Both source panels state same hit predicate; healing is the separate result, not a conflicting predicate."
+      }
+    ],
+    "source_review": {
+      "date": "2026-12-10",
+      "manifest": {
+        "drive_images": 165,
+        "local_sha256_computed_for_each": true,
+        "filename_sha256_manifest_fnv1a32": "ca4dab18",
+        "direct_attachment_sha256_verified": true,
+        "limitation": "FNV-1a aggregate is only a compact manifest parity check; per-image SHA-256 remains source locator."
+      },
+      "reopened_originals": [
+        "21-58-16-359",
+        "21-58-23-334",
+        "22-01-33-465",
+        "22-01-50-148",
+        "22-01-11-328",
+        "22-02-15-934",
+        "22-02-46-783",
+        "22-02-49-160",
+        "22-03-06-498",
+        "22-03-08-731"
+      ],
+      "dispositions": [
+        "Honeyfruit introduction/detail predicate refined to basic attack; Ocean soul predicate refined to common trigger, preserving result as separate fact.",
+        "Ocean Slayer 2.8% versus 2%, Elder 1130 versus 1140, Scryer's ward/trap reveal, caster qualitative range: source-limited, no guessed value.",
+        "Cannon vs siege vehicle distinct identities, not conflict."
+      ],
+      "source_limited_is_not_gameplay_validation": true
+    },
+    "conditional_formula_recipes": [
+      {
+        "id": "bork_raw_on_hit_melee",
+        "entity_id": "item:blade-of-the-ruined-king",
+        "fields": [
+          "effect.target_current_health_ratio_melee",
+          "effect.on_hit_minimum",
+          "effect.on_hit_monster_cap"
+        ],
+        "operation": "bounded_hit",
+        "expression": "max(minimum, current_health * ratio), capped for monsters",
+        "conditions": "Qualifying basic attack; pre-mitigation; caller supplies current health and monster branch."
+      },
+      {
+        "id": "bork_raw_on_hit_ranged",
+        "entity_id": "item:blade-of-the-ruined-king",
+        "fields": [
+          "effect.target_current_health_ratio_ranged",
+          "effect.on_hit_minimum",
+          "effect.on_hit_monster_cap"
+        ],
+        "operation": "bounded_hit",
+        "expression": "max(minimum, current_health * ratio), capped for monsters",
+        "conditions": "Qualifying basic attack; pre-mitigation; no rounding or ordering inferred."
+      },
+      {
+        "id": "tear_mana_refund",
+        "entity_id": "item:tear-of-the-goddess",
+        "fields": [
+          "owner.mana_spent_refund_fraction"
+        ],
+        "operation": "linear",
+        "expression": "mana_spent * fraction",
+        "conditions": "Eligible mana spent; no timing/rounding inferred."
+      },
+      {
+        "id": "tear_mana_growth",
+        "entity_id": "item:tear-of-the-goddess",
+        "fields": [
+          "effect.mana_per_stack",
+          "owner.mana_charge_cap"
+        ],
+        "operation": "capped_growth",
+        "expression": "min(cap, eligible_triggers * gain)",
+        "conditions": "Caller supplies qualifying trigger count after 3/10s limit; not an elapsed time simulator."
+      },
+      {
+        "id": "bulwark-of-the-mountain_health",
+        "entity_id": "item:bulwark-of-the-mountain",
+        "fields": [
+          "owner.health_per_interval",
+          "owner.health_stack_cap"
+        ],
+        "operation": "capped_growth",
+        "expression": "min(cap, completed_intervals * gain)",
+        "conditions": "Only growth component; AD/AP alternatives, not simultaneous; caller supplies eligible completed intervals."
+      },
+      {
+        "id": "bulwark-of-the-mountain_ad",
+        "entity_id": "item:bulwark-of-the-mountain",
+        "fields": [
+          "owner.adaptive_ad_per_interval",
+          "owner.adaptive_ad_cap"
+        ],
+        "operation": "capped_growth",
+        "expression": "min(cap, completed_intervals * gain)",
+        "conditions": "Only growth component; AD/AP alternatives, not simultaneous; caller supplies eligible completed intervals."
+      },
+      {
+        "id": "bulwark-of-the-mountain_ap",
+        "entity_id": "item:bulwark-of-the-mountain",
+        "fields": [
+          "owner.adaptive_ap_per_interval",
+          "owner.adaptive_ap_cap"
+        ],
+        "operation": "capped_growth",
+        "expression": "min(cap, completed_intervals * gain)",
+        "conditions": "Only growth component; AD/AP alternatives, not simultaneous; caller supplies eligible completed intervals."
+      },
+      {
+        "id": "black-mist-scythe_health",
+        "entity_id": "item:black-mist-scythe",
+        "fields": [
+          "owner.health_per_interval",
+          "owner.health_stack_cap"
+        ],
+        "operation": "capped_growth",
+        "expression": "min(cap, completed_intervals * gain)",
+        "conditions": "Only growth component; AD/AP alternatives, not simultaneous; caller supplies eligible completed intervals."
+      },
+      {
+        "id": "black-mist-scythe_ad",
+        "entity_id": "item:black-mist-scythe",
+        "fields": [
+          "owner.adaptive_ad_per_interval",
+          "owner.adaptive_ad_cap"
+        ],
+        "operation": "capped_growth",
+        "expression": "min(cap, completed_intervals * gain)",
+        "conditions": "Only growth component; AD/AP alternatives, not simultaneous; caller supplies eligible completed intervals."
+      },
+      {
+        "id": "black-mist-scythe_ap",
+        "entity_id": "item:black-mist-scythe",
+        "fields": [
+          "owner.adaptive_ap_per_interval",
+          "owner.adaptive_ap_cap"
+        ],
+        "operation": "capped_growth",
+        "expression": "min(cap, completed_intervals * gain)",
+        "conditions": "Only growth component; AD/AP alternatives, not simultaneous; caller supplies eligible completed intervals."
+      },
+      {
+        "id": "dark_harvest",
+        "entity_id": "rune:dark-harvest",
+        "fields": [
+          "damage.base",
+          "damage.per_soul",
+          "damage.bonus_ad_ratio",
+          "damage.ap_ratio"
+        ],
+        "operation": "affine",
+        "expression": "base + souls * per_soul + bonus_AD * AD_ratio + AP * AP_ratio",
+        "conditions": "Qualifying proc; raw adaptive damage, no post-hit stack order."
+      },
+      {
+        "id": "manaflow_growth",
+        "entity_id": "rune:manaflow-band",
+        "fields": [
+          "owner.permanent_max_mana_per_hit",
+          "owner.max_mana_gain"
+        ],
+        "operation": "capped_growth",
+        "expression": "min(cap, eligible_hits * gain)",
+        "conditions": "Only eligible triggers; no unstated cooldown."
+      },
+      {
+        "id": "demolish_melee",
+        "entity_id": "rune:demolish",
+        "fields": [
+          "damage.melee_base",
+          "damage.melee_max_health_ratio"
+        ],
+        "operation": "affine",
+        "expression": "base + max_health * ratio",
+        "conditions": "Qualifying turret proc; raw physical damage."
+      },
+      {
+        "id": "demolish_ranged",
+        "entity_id": "rune:demolish",
+        "fields": [
+          "damage.ranged_base",
+          "damage.ranged_max_health_ratio"
+        ],
+        "operation": "affine",
+        "expression": "base + max_health * ratio",
+        "conditions": "Qualifying turret proc; raw physical damage."
+      },
+      {
+        "id": "first_strike_bonus",
+        "entity_id": "rune:first-strike",
+        "fields": [
+          "effect.bonus_true_damage_ratio"
+        ],
+        "operation": "linear",
+        "expression": "eligible_damage * ratio",
+        "conditions": "Eligible damage input supplied; no ordering or mitigation claim."
+      },
+      {
+        "id": "first_strike_gold_melee",
+        "entity_id": "rune:first-strike",
+        "fields": [
+          "effect.gold_conversion_melee",
+          "effect.initial_gold"
+        ],
+        "operation": "offset_linear",
+        "expression": "bonus_damage * conversion + initial_gold",
+        "conditions": "Qualifying full effect; no fractional gold rounding."
+      },
+      {
+        "id": "first_strike_gold_ranged",
+        "entity_id": "rune:first-strike",
+        "fields": [
+          "effect.gold_conversion_ranged",
+          "effect.initial_gold"
+        ],
+        "operation": "offset_linear",
+        "expression": "bonus_damage * conversion + initial_gold",
+        "conditions": "Qualifying full effect; no fractional gold rounding."
+      },
+      {
+        "id": "infernal_soul",
+        "entity_id": "objective:infernal-dragon",
+        "fields": [
+          "owner.soul_aoe_adaptive_damage_base",
+          "owner.soul_bonus_ad_ratio",
+          "owner.soul_ap_ratio"
+        ],
+        "operation": "affine",
+        "expression": "base + bonus_AD * AD_ratio + AP * AP_ratio",
+        "conditions": "Qualifying hit; raw adaptive explosion."
+      },
+      {
+        "id": "ocean_soul",
+        "entity_id": "objective:ocean-dragon",
+        "fields": [
+          "owner.soul_heal_base",
+          "owner.soul_bonus_ad_ratio",
+          "owner.soul_ap_ratio",
+          "owner.soul_bonus_health_ratio"
+        ],
+        "operation": "affine",
+        "expression": "base + bonus_AD * AD_ratio + AP * AP_ratio + bonus_HP * HP_ratio",
+        "conditions": "Total heal over displayed 4 seconds; not tick distribution."
+      },
+      {
+        "id": "smite_bonus_hp_delta",
+        "entity_id": "spell:smite",
+        "fields": [
+          "burn.bonus_health_ratio"
+        ],
+        "operation": "linear",
+        "expression": "eligible_bonus_HP_delta * ratio",
+        "conditions": "Area burn coefficient only, not cast damage."
+      },
+      {
+        "id": "smite_bonus_ad_delta",
+        "entity_id": "spell:smite",
+        "fields": [
+          "burn.bonus_ad_ratio"
+        ],
+        "operation": "linear",
+        "expression": "eligible_bonus_AD_delta * ratio",
+        "conditions": "Area burn coefficient only."
+      },
+      {
+        "id": "smite_bonus_armor_delta",
+        "entity_id": "spell:smite",
+        "fields": [
+          "burn.bonus_armor_ratio"
+        ],
+        "operation": "linear",
+        "expression": "eligible_bonus_armor_delta * ratio",
+        "conditions": "Area burn coefficient only."
+      },
+      {
+        "id": "smite_bonus_mr_delta",
+        "entity_id": "spell:smite",
+        "fields": [
+          "burn.bonus_magic_resistance_ratio"
+        ],
+        "operation": "linear",
+        "expression": "eligible_bonus_MR_delta * ratio",
+        "conditions": "Area burn coefficient only."
+      },
+      {
+        "id": "herald_eye",
+        "entity_id": "objective:rift-herald",
+        "fields": [
+          "owner.back_eye_hit_true_damage_ratio_of_herald_max_health"
+        ],
+        "operation": "linear",
+        "expression": "Herald_max_HP * ratio",
+        "conditions": "Qualifying exposed-eye hit."
+      }
+    ],
+    "utilization_policy": {
+      "state": "all_extracted_observations_routed",
+      "owner_only": "New documentary fields are valid first-class source fields under owner.*; no fictitious historical counterpart. Scalar, endpoint, collection, predicate and rule shapes retained; unknown numeric units never guessed.",
+      "scope_limits": "Arena Teleport excluded; no canonical admission, runtime, cross-pair outcome or legality inferred.",
+      "unresolved": "Source-limited disagreements retained; do not require new client tests to close supplied-source processing.",
+      "consumer_routes": [
+        "single_item_gap_counter",
+        "existing research_lookup",
+        "rune_spell_resolution components and rule links",
+        "map/objective timeline and formula references"
       ]
     }
   }
