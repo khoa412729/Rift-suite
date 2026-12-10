@@ -113,3 +113,59 @@ class QuantitativeItemExpansion(unittest.TestCase):
         self.assertEqual(out["result"]["ability_only"],60)
         self.assertIsNone(out["result"]["empowered_attack_combined"])
         self.assertIsNone(interaction(c,"terminus_and_target_shred",stacks=3)["result"]["effective_resistance"])
+
+
+    def test_rule_coverage_and_source_binding(self):
+        from tools.item_rift_scope import rule_quantitative_catalog, RULE_COMBAT_REFERENCES, STAGED_COMBAT_REFERENCES, evaluate_rule_combat_reference as ev
+        c = rule_quantitative_catalog(self.rows,self.demand,self.catalog)
+        receipt = self.demand["item_rift_scope_followup"]["quantitative_rule_expansion"]
+        self.assertEqual(len(c["items"]),177)
+        self.assertEqual(len(RULE_COMBAT_REFERENCES),receipt["rule_composite_keys"])
+        self.assertEqual(len(STAGED_COMBAT_REFERENCES),receipt["staged_composite_keys"])
+        self.assertEqual(sum(i["has_quantitative_reference"] for i in c["items"]),receipt["items_with_any_quantitative_reference"])
+        self.assertEqual({i["entity_id"] for i in c["items"] if not i["has_quantitative_reference"]},set(receipt["unresolved_catalog_candidates"]))
+        self.assertEqual(len(c["staged"]),receipt["staged_source_receipts"])
+        self.assertTrue(all(i["current_complete_formula"] is None for i in c["items"]))
+        for key, spec in RULE_COMBAT_REFERENCES.items():
+            args = {k:False if t=="bool" else "champion" if t=="target" else .3 if t=="ratio" else 1 if t in ("count","level") else 100 for k,t in spec[5].items()}
+            overrides = {"liandry_torment_bounds":{"published_ratio":.02},"oceanid_shield_bounds":{"published_reduction_ratio":.45},"serpent_4_4_shield_bounds":{"published_reduction_ratio":.45},"bloodthirster_overheal":{"level_cap":200},"guardian_angel_mana":{"max_mana":100,"mana_before":50}}
+            args.update(overrides.get(key,{}))
+            with self.subTest(key=key):
+                out=ev(c,key,**args)
+                self.assertFalse(out["runtime_activation_allowed"])
+                self.assertEqual(out["source"]["claim_id"],spec[3])
+        for key, spec in STAGED_COMBAT_REFERENCES.items():
+            args = {k:False if t=="bool" else .05 if t=="ratio" else 1 if t=="count" else 100 for k,t in spec[1].items()}
+            args.update({"bami_4_1_burn":{"level_damage":15},"maw_7_0_shield":{"level_shield":300,"magic_damage":True}}.get(key,{}))
+            with self.subTest(key=key):
+                self.assertFalse(ev(c,key,**args)["runtime_activation_allowed"])
+
+    def test_rule_arithmetic_and_interaction_boundaries(self):
+        from tools.item_rift_scope import rule_quantitative_catalog, evaluate_rule_combat_reference as ev, rule_interaction_reference as it
+        c=rule_quantitative_catalog(self.rows,self.demand,self.catalog)
+        def val(key,**x): return ev(c,key,**x)["result"]
+        self.assertEqual(val("nashor_gnaw",bonus_ap=200),55)
+        self.assertAlmostEqual(val("navori_remaining_cd",remaining_basic_ability_cd=10),8.5)
+        self.assertEqual(val("eclipse_shield",bonus_ad=100,ranged=True),88)
+        self.assertAlmostEqual(val("riftmaker_amp",eligible_seconds=10),.08)
+        self.assertAlmostEqual(val("bloodmail_bonus_ad",bonus_health=1000),25)
+        self.assertIsNone(val("bloodmail_retribution_cap",health_ratio=.3,eligible_ad=200))
+        self.assertEqual(val("statikk_bounce_limit",level=13),6)
+        self.assertEqual(val("heartsteel_6_0_damage",max_health=2000),210)
+        self.assertEqual(val("thornmail_7_0_thorns",bonus_armor=100,bonus_health=1000),46)
+        self.assertEqual(val("thornmail_7_2_health_term",bonus_health=1000),10)
+        self.assertEqual(val("maw_7_0_shield",post_damage_health_ratio=.34,magic_damage=True,level_shield=300),300)
+        self.assertEqual(val("maw_7_0_shield",post_damage_health_ratio=.35,magic_damage=True,level_shield=300),0)
+        self.assertEqual(val("bami_4_1_burn",level_damage=15,eligible_ticks=3),45)
+        with self.assertRaises(ValueError):
+            val("statikk_bounce_limit",level=16)
+        with self.assertRaises(ValueError):
+            val("serpent_4_4_shield_bounds",shield_before=100,ranged=True,published_reduction_ratio=.6)
+        self.assertEqual(it(c,"on_hit_components_7_3",bonus_ap=200,eligible_on_hit_count=2)["result"]["combined_if_all_eligible"],250)
+        self.assertIsNone(it(c,"wounds_comparison_4_4",eligible_heal=100)["result"]["combined"])
+        self.assertIsNone(it(c,"shield_suppression_comparison_4_4",shield_before=100,ranged=False,area=True,serpent_reduction=.5,oceanid_reduction=.4)["result"]["combined"])
+        out=it(c,"knight_redirect_partition_7_0d",eligible_damage_basis=1000)
+        self.assertEqual(out["result"]["redirected_component"],120)
+        self.assertEqual(out["result"]["remaining_component"],880)
+        self.assertIsNone(out["result"]["owner_post_mitigation_damage"])
+        self.assertFalse(out["current_interaction_admitted"])

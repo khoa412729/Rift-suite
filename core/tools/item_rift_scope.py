@@ -297,7 +297,7 @@ COMBAT_REFERENCES = {
     "lich_bane_ap_term": ("item:lich-bane", "7.3f", None, ["effect.spellblade_ap_ratio"], {"ability_power":"number"}, lambda c, x: c[0]*x['ability_power'], "raw_ap_scaling_term", "Not full Spellblade damage."),
     "whispering_mana": ("item:whispering-circlet", "7.3", None, ["effect.mana_per_stack","effect.mana_stack_cap"], {"eligible_triggers":"count"}, lambda c, x: min(c[1],c[0]*x['eligible_triggers']), "bonus_mana", "Window and upgrade handled separately."),
     "diadem_heal": ("item:diadem-of-songs", "7.3", None, ["effect.diadem_heal_max_mana_ratio"], {"max_mana":"number"}, lambda c, x: c[0]*x['max_mana'], "raw_heal_per_tick", "Already eligible recipient and combat window."),
-    "warmog_health_threshold": ("item:warmog-s-armor", "7.3b", None, ["effect.trigger_health_threshold"], {"threshold_health_basis":"number"}, lambda c, x: x['threshold_health_basis'] >= c[0], "meets_numeric_threshold", "Caller supplies correct health basis; regeneration eligibility not established."),
+    "warmog_health_threshold": ("item:warmog-s-armor", "7.3b", None, ["effect.trigger_health_threshold"], {"threshold_health_basis":"number"}, lambda c, x: x['threshold_health_basis'] - c[0], "health_minus_published_threshold", "Caller supplies health basis; equality and regeneration eligibility not established."),
     "gargoyle_shield": ("item:gargoyle-stoneplate", "7.2", None, ["effect.shield_base","effect.shield_bonus_health_ratio"], {"bonus_health":"number"}, lambda c, x: c[0]+c[1]*x['bonus_health'], "raw_shield", "Before shield modifiers."),
     "redemption_enemy_damage": ("item:redemption", "7.2", "active_rift", ["effect.target_max_health_true_damage_ratio"], {"target_max_health":"number"}, lambda c, x: c[0]*x['target_max_health'], "raw_true_damage", "Active form only; periodic 7.0 is separate."),
     "locket_repeat_shield": ("item:locket-of-the-iron-solari", "7.2", None, ["effect.shield_range","effect.repeat_shield_multiplier"], {"level_shield":"number","repeat_within_window":"bool"}, lambda c, x: bounded(x['level_shield'],c[0])*(c[1] if x['repeat_within_window'] else 1), "raw_shield", "Per recipient; level base supplied, no interpolation."),
@@ -410,6 +410,198 @@ def combat_interaction_reference(catalog, key, **inputs):
     return {"interaction": key, "result": result, "components": components,
             "limitation": limitation, "current_interaction_admitted": False,
             "runtime_activation_allowed": False}
+
+
+
+# The second batch resolves numeric statements still stored as reviewed rule
+# references, plus individually reviewed publisher deltas staged outside the ledger.
+RULE_COMBAT_REFERENCES = {
+    "frozen_heart_aura": ("item:frozen-heart", "7.3", None, "core-c2c3-7.3-frozen-heart-rule-20261209", "25%", {"eligible_attack_speed":"number"}, lambda x: x['eligible_attack_speed']*.75, "isolated_attack_speed", "Aura already applies; AS floor and modifier order unknown."),
+    "nashor_gnaw": ("item:nashor-s-tooth", "7.3", None, "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209", "0.20 bonus AP", {"bonus_ap":"number"}, lambda x: 15+.20*x['bonus_ap'], "raw_magic_on_hit", "Bonus AP specifically; eligible on-hit only."),
+    "infinity_orb_threshold": ("item:infinity-orb", "7.3", None, "targeted-7.3-item-infinity-orb-effect-rule-20261209", "40%", {"target_health_ratio":"ratio"}, lambda x: None if x['target_health_ratio']==.4 else x['target_health_ratio']<.4, "below_announced_threshold", "Eligible damage classes and exact equality not stated."),
+    "blackfire_burn_tick": ("item:blackfire-torch", "7.2", None, "family-7.2-item-blackfire-torch-effect-rule-20261209", "0.02 AP", {"ability_power":"number","monster":"bool"}, lambda x: (40 if x['monster'] else 20)+.02*x['ability_power'], "raw_magic_per_tick", "No tick count or refresh assumptions."),
+    "blackfire_ap_bonus": ("item:blackfire-torch", "7.2", None, "family-7.2-item-blackfire-torch-effect-rule-20261209", "4% AP", {"eligible_affected_targets":"count"}, lambda x: .04*x['eligible_affected_targets'], "isolated_ap_amp_ratio", "Only source-qualified affected targets; no stacking law with Deathcap."),
+    "liandry_madness": ("item:liandry-s-torment", "7.2", None, "family-7.2-item-liandry-s-torment-effect-rule-20261209", "2% damage per second", {"eligible_seconds":"count"}, lambda x: min(.06,.02*x['eligible_seconds']), "damage_amp_ratio", "Combat duration supplied; reset timing not inferred."),
+    "liandry_torment_bounds": ("item:liandry-s-torment", "7.0", None, "wide4-7.0-item-liandry-s-torment-effect-rule-20261209", "0.6–3%", {"target_max_health":"number","published_ratio":"ratio"}, lambda x: bounded(x['published_ratio'],[.006,.03])*x['target_max_health'], "raw_magic_per_tick_candidate", "Caller supplies valid scaling coefficient, no interpolation."),
+    "riftmaker_amp": ("item:riftmaker", "7.2", None, "family-7.2-item-riftmaker-effect-rule-20261209", "2% per second", {"eligible_seconds":"count"}, lambda x: min(.08,.02*x['eligible_seconds']), "damage_amp_ratio", "Combat stage already established."),
+    "riftmaker_full_vamp": ("item:riftmaker", "7.2", None, "family-7.2-item-riftmaker-effect-rule-20261209", "10% melee or 6% ranged", {"ranged":"bool"}, lambda x: .06 if x['ranged'] else .10, "item_omnivamp_at_cap", "Only at cap; actual healing basis and AoE rules not inferred."),
+    "riftmaker_health_ap": ("item:riftmaker", "7.2", None, "family-7.2-item-riftmaker-effect-rule-20261209", "2% bonus health", {"bonus_health":"number"}, lambda x: .02*x['bonus_health'], "bonus_ap", "Isolated conversion."),
+    "divine_sunderer_heal": ("item:divine-sunderer", "6.0", None, "breadth-6.0-item-divine-sunderer-effect-rule-20261209", "6% max HP melee or 2.5% ranged", {"published_max_hp_basis":"number","ranged":"bool"}, lambda x: (.025 if x['ranged'] else .06)*x['published_max_hp_basis'], "raw_heal_scaling_term", "Source summary does not resolve owner vs target max HP basis."),
+    "eclipse_shield": ("item:eclipse", "6.0", None, "breadth-6.0-item-eclipse-effect-rule-20261209", "35% bonus AD", {"bonus_ad":"number","ranged":"bool"}, lambda x: 70+.18*x['bonus_ad'] if x['ranged'] else 140+.35*x['bonus_ad'], "raw_shield", "Trigger and cooldown not inferred."),
+    "chempunk_wounds": ("item:chempunk-chainsword", "4.4", None, "breadth-4.4-item-chempunk-chainsword-effect-rule-20261209", "50% Grievous Wounds", {"eligible_heal":"number"}, lambda x: .5*x['eligible_heal'], "heal_after_isolated_reduction", "Debuff active; duration not stated in source."),
+    "navori_remaining_cd": ("item:navori-quickblades", "7.1b", None, "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209", "15%", {"remaining_basic_ability_cd":"number"}, lambda x: .85*x['remaining_basic_ability_cd'], "remaining_cd_after_one_attack", "One eligible basic attack; no item cooldown or time advancement."),
+    "bloodmail_bonus_ad": ("item:overlord-s-bloodmail", "7.0d", None, "breadth2-7.0d-item-overlord-s-bloodmail-effect-rule-20261209", "2.5% bonus health", {"bonus_health":"number"}, lambda x: .025*x['bonus_health'], "bonus_ad", "Tyranny only; no AD amplification order."),
+    "bloodmail_retribution_cap": ("item:overlord-s-bloodmail", "7.0d", None, "breadth2-7.0d-item-overlord-s-bloodmail-effect-rule-20261209", "9% increased AD", {"health_ratio":"ratio","eligible_ad":"number"}, lambda x: .09*x['eligible_ad'] if x['health_ratio']<.3 else None, "bonus_ad_at_documented_cap", "Below 30% only; exact scaling curve elsewhere unknown."),
+    "haunting_guise_amp": ("item:haunting-guise", "7.2", None, "breadth2-7.2-item-haunting-guise-effect-rule-20261209", "2% per second", {"eligible_seconds":"count"}, lambda x: min(.06,.02*x['eligible_seconds']), "damage_amp_ratio", "No simultaneous component/upgraded item stack assumption."),
+    "executioner_wounds": ("item:executioner-s-calling", "2.4", None, "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209", "40% healing reduction", {"eligible_heal":"number"}, lambda x: .6*x['eligible_heal'], "heal_after_isolated_reduction", "Historical active debuff only."),
+    "morello_2_4_wounds": ("item:morellonomicon", "2.4", None, "breadth2-2.4-item-morellonomicon-effect-rule-20261209", "60% under health threshold", {"eligible_heal":"number","target_health_ratio":"ratio"}, lambda x: x['eligible_heal']*(.4 if x['target_health_ratio']<.5 else .6), "heal_after_isolated_reduction", "Historical stronger reduction below threshold only."),
+    "morello_4_4_wounds": ("item:morellonomicon", "4.4", None, "breadth2-4.4-item-morellonomicon-effect-rule-20261209", "50% healing reduction", {"eligible_heal":"number"}, lambda x: .5*x['eligible_heal'], "heal_after_isolated_reduction", "Historical active debuff only."),
+    "oblivion_orb_wounds": ("item:oblivion-orb", "2.4", None, "breadth2-2.4-item-oblivion-orb-effect-rule-20261209", "40% healing reduction", {"eligible_heal":"number"}, lambda x: .6*x['eligible_heal'], "heal_after_isolated_reduction", "Historical active debuff only."),
+    "recurve_reinforced": ("item:recurve-bow", "4.4", None, "target6-4.4-item-recurve-bow-effect-rule-20261209", "15 physical", {"eligible_hits":"count"}, lambda x: 15*x['eligible_hits'], "raw_physical", "Historical eligible on-hit count supplied; no attack duplication inferred."),
+    "randuin_charge": ("item:randuin-s-omen", "4.4b", None, "wide5-4.4b-item-randuin-s-omen-effect-rule-20261209", "25% for melee and 18% for ranged", {"eligible_pre_mitigation_damage":"number","ranged":"bool"}, lambda x: (.18 if x['ranged'] else .25)*x['eligible_pre_mitigation_damage'], "determination_charge_term", "Pre-mitigation basis; release/cap not supplied."),
+    "deadmans_slow": ("item:dead-man-s-plate", "2.1", None, "wide5-2.1-item-dead-mans-plate-effect-rule-20261209", "50% slow", {"max_momentum_melee":"bool"}, lambda x: .5 if x['max_momentum_melee'] else None, "slow_ratio", "One-second historical slow; nonmax/ranged not inferred."),
+    "statikk_bounce_limit": ("item:statikk-shiv", "7.3", None, "accel-7.3-item-statikk-shiv-effect-rule-20261209", "3/4/5/6", {"level":"level"}, lambda x: 3+sum(x['level']>=l for l in (5,9,13)), "published_bounce_count", "Does not infer unique targets or total proc events."),
+    "statikk_magic_per_target": ("item:statikk-shiv", "7.3", None, "accel-7.3-item-statikk-shiv-effect-rule-20261209", "60 magic damage", {"target":"target"}, lambda x: 60 if x['target']=='champion' else 90, "raw_magic_per_target", "Eligible target; secondary on-hit independently documented, no recursive chain."),
+    "bloodthirster_overheal": ("item:bloodthirster", "7.3", None, "accel-7.3-item-bloodthirster-effect-rule-20261209", "165–345", {"surplus_lifesteal_heal":"number","existing_shield":"number","level_cap":"number"}, lambda x: min(bounded(x['level_cap'],[165,345]),x['existing_shield']+x['surplus_lifesteal_heal']), "raw_shield_candidate", "Cap supplied; actual decay and suppression timing not inferred."),
+    "essence_spellblade": ("item:essence-reaver", "7.3", None, "accel-7.3-item-essence-reaver-effect-rule-20261209", "135% base AD", {"base_ad":"number","crit_scaled_damage":"number"}, lambda x: 1.35*x['base_ad']+bounded(x['crit_scaled_damage'],[0,80]), "raw_physical", "Crit-derived term supplied, not assumed linear."),
+    "heartsteel_5_0_damage": ("item:heartsteel", "5.0", None, "breadth-5.0-item-heartsteel-effect-rule-20261209", "120 + 5%", {"max_health":"number"}, lambda x: 120+.05*x['max_health'], "raw_physical", "Charged eligible hit only."),
+    "heartsteel_5_0_gain": ("item:heartsteel", "5.0", None, "breadth-5.0-item-heartsteel-effect-rule-20261209", "15% of damage", {"eligible_damage_basis":"number"}, lambda x: .15*x['eligible_damage_basis'], "permanent_health_gain", "Damage basis stage supplied; no carry into 6.0+."),
+    "heartsteel_6_0_damage": ("item:heartsteel", "6.0", None, "breadth-6.0-item-heartsteel-effect-rule-20261209", "140 + 3.5%", {"max_health":"number"}, lambda x: 140+.035*x['max_health'], "raw_physical", "Only new damage coefficient; other mechanics not carried forward."),
+    "titanic_5_0_primary": ("item:titanic-hydra", "5.0", None, "breadth-5.0-item-titanic-hydra-effect-rule-20261209", "25 + 3%", {"bonus_health":"number","ranged":"bool"}, lambda x: (25+.03*x['bonus_health'])*(.75 if x['ranged'] else 1), "raw_physical_on_hit", "Historical only; structure and proc eligibility separate."),
+    "titanic_5_0_cone": ("item:titanic-hydra", "5.0", None, "breadth-5.0-item-titanic-hydra-effect-rule-20261209", "80 + 10%", {"bonus_health":"number","ranged":"bool"}, lambda x: (80+.10*x['bonus_health'])*(.75 if x['ranged'] else 1), "raw_physical_cone_candidate", "Historical ranged multiplier interpretation; no duplicate primary hit."),
+    "warmog_6_0_regen": ("item:warmog-s-armor", "6.0", None, "breadth-6.0-item-warmog-s-armor-effect-rule-20261209", "4.5%", {"max_health":"number"}, lambda x: .045*x['max_health'], "raw_heal_per_second", "Active passive only; later patch supersedes rate."),
+    "oceanid_shield_bounds": ("item:oceanid-s-trident", "4.4", None, "breadth-4.4-item-oceanid-s-trident-effect-rule-20261209", "Area base 25% cap 45%", {"shield_before":"number","area":"bool","published_reduction_ratio":"ratio"}, lambda x: x['shield_before']*(1-bounded(x['published_reduction_ratio'],[.25,.45] if x['area'] else [.4,.6])), "shield_after_isolated_reduction", "Caller supplies AP-scaled coefficient; first application may affect existing shield."),
+    "serpent_3_4_shield": ("item:serpent-s-fang", "3.4", None, "breadth-3.4-item-serpent-s-fang-effect-rule-20261209", "50% melee or 35% ranged", {"shield_before":"number","ranged":"bool"}, lambda x: x['shield_before']*(.65 if x['ranged'] else .5), "shield_after_isolated_reduction", "Historical new shield or first application; not healing."),
+    "serpent_4_4_shield_bounds": ("item:serpent-s-fang", "4.4", None, "breadth-4.4-item-serpent-s-fang-effect-rule-20261209", "caps 60% melee/45% ranged", {"shield_before":"number","ranged":"bool","published_reduction_ratio":"ratio"}, lambda x: x['shield_before']*(1-bounded(x['published_reduction_ratio'],[.25,.45] if x['ranged'] else [.4,.6])), "shield_after_isolated_reduction", "Caller supplies AD-scaled coefficient; no interpolation or stacking."),
+    "malignance_burn": ("item:malignance", "6.1", None, "breadth-6.1-item-malignance-effect-rule-20261209", "60 + 5% AP", {"ability_power":"number"}, lambda x: 60+.05*x['ability_power'], "raw_magic_per_second", "Ground occupancy supplied; flat MR reduction separate."),
+    "black_cleaver_full_shred": ("item:black-cleaver", "7.1g", None, "breadth-7.1g-item-black-cleaver-effect-rule-20261209", "30%", {"full_stacks":"bool"}, lambda x: .30 if x['full_stacks'] else None, "target_armor_reduction_ratio", "Full stacks only; no per-stack interpolation or personal penetration."),
+    "twinguard_full_resistance": ("item:amaranth-s-twinguard", "7.3", None, "breadth2-7.3-item-amaranth-s-twinguard-effect-rule-20261209", "30% bonus armor", {"full_stacks":"bool"}, lambda x: .30 if x['full_stacks'] else None, "published_resistance_modifier_ratio", "Raw modifier only; resistance basis/order not inferred."),
+    "force_nature_full_mr": ("item:force-of-nature", "7.3", None, "breadth2-7.3-item-force-of-nature-effect-rule-20261209", "70 bonus magic resistance", {"full_stacks":"bool"}, lambda x: 70 if x['full_stacks'] else 0, "bonus_magic_resistance", "Former percentage reduction removed; no magic damage pipeline."),
+    "shieldbow_4_4b": ("item:immortal-shieldbow", "4.4b", None, "wide5-4.4b-item-immortal-shieldbow-effect-rule-20261209", "3 per percentage point", {"crit_ratio":"ratio"}, lambda x: 300+3*100*x['crit_ratio'], "raw_shield", "Historical crit-scaled version only."),
+    "guardian_angel_mana": ("item:guardian-angel", "7.2", None, "family-7.2-item-guardian-angel-effect-rule-20261209", "Restores all mana", {"max_mana":"number","mana_before":"number"}, lambda x: x['max_mana']-bounded(x['mana_before'],[0,x['max_mana']]), "mana_restored", "Resurrect completion only."),
+    "phantom_dancer_ms": ("item:phantom-dancer", "7.3", None, "accel-7.3-item-phantom-dancer-effect-rule-20261209", "1% movement speed", {"stacks":"count"}, lambda x: .01*min(5,x['stacks']), "bonus_movement_speed_ratio", "Not total movement speed or cap formula."),
+    "stormrazor_7_3d_damage": ("item:stormrazor", "7.3d", None, "accel-7.3d-item-stormrazor-effect-rule-20261209", "100 damage", {"eligible_procs":"count"}, lambda x: 100*x['eligible_procs'], "raw_damage", "Only explicit proc count; no 7.3 duration carry-forward."),
+    "bloodletter_full_or_partial": ("item:bloodletter-s-curse", "7.2", None, "family-7.2-item-bloodletter-s-curse-effect-rule-20261209", "7.5% per stack", {"stacks":"count"}, lambda x: min(.30,.075*x['stacks']), "target_mr_reduction_ratio", "Not personal magic penetration; no ordering."),
+    "gluttonous_omnivamp_full": ("item:gluttonous-greaves", "7.2", None, "assetdepth-7.2-item-gluttonous-greaves-effect-rule-20261209", "Base 5% omnivamp", {"eligible_takedowns":"count"}, lambda x: min(.1,.05+.005*x['eligible_takedowns']), "item_omnivamp_ratio", "Raw item-specific cap, no total vamp."),
+    "essence_mana_refund": ("item:essence-reaver", "7.3", None, "accel-7.3-item-essence-reaver-effect-rule-20261209", "refund mana equal to half damage", {"eligible_damage_basis":"number"}, lambda x: .5*x['eligible_damage_basis'], "mana_refund", "Damage basis supplied; no inferred mitigation stage."),
+    "dusk_and_dawn_damage": ("item:dusk-and-dawn", "7.3", None, "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209", "0.75 base AD", {"base_ad":"number","ability_power":"number"}, lambda x: .75*x['base_ad']+.1*x['ability_power'], "raw_magic", "Do not conflate delayed additional on-hit with new basic attack."),
+    "dusk_and_dawn_heal": ("item:dusk-and-dawn", "7.3", None, "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209", "0.03 bonus health", {"ability_power":"number","bonus_health":"number"}, lambda x: .1*x['ability_power']+.03*x['bonus_health'], "raw_heal", "Separate raw healing component."),
+}
+
+STAGED_COMBAT_REFERENCES = {
+    "knight_redirect": ("knight_7_0d", {"eligible_damage_basis":"number"}, lambda c, x: c['redirect_ratio']*x['eligible_damage_basis'], "redirected_damage_component", "No mitigation stage or health threshold inferred."),
+    "knight_heal": ("knight_7_0d", {"worthy_damage_dealt":"number"}, lambda c, x: c['heal_ratio']*x['worthy_damage_dealt'], "raw_heal", "Damage to champions by designated ally; no healing modifiers."),
+    "thornmail_7_0_thorns": ("thornmail_7_0", {"bonus_armor":"number","bonus_health":"number"}, lambda c, x: c['base_damage']+c['bonus_armor_ratio']*x['bonus_armor']+c['bonus_health_ratio']*x['bonus_health'], "raw_magic_reflection", "Retaliation distinct from Entwine; historical."),
+    "thornmail_7_2_health_term": ("thornmail_7_2", {"bonus_health":"number"}, lambda c, x: c['bonus_health_ratio']*x['bonus_health'], "raw_magic_scaling_term", "No previous base or armor coefficient carry-forward."),
+    "warmog_7_0_regen": ("warmog_7_0", {"max_health":"number"}, lambda c, x: c['regen_ratio']*x['max_health'], "raw_heal_per_second", "Active passive only."),
+    "warmog_7_0_received_amp": ("warmog_7_0", {"eligible_received_heal_shield":"number"}, lambda c, x: x['eligible_received_heal_shield']*(1+c['received_heal_shield_amp']), "heal_shield_after_isolated_amp", "No stacking or order inference."),
+    "maw_7_0_shield": ("maw_7_0", {"post_damage_health_ratio":"ratio","magic_damage":"bool","level_shield":"number"}, lambda c, x: bounded(x['level_shield'],[c['magic_shield_low'],c['magic_shield_high']]) if x['magic_damage'] and x['post_damage_health_ratio']<c['health_threshold'] else 0, "raw_magic_shield_candidate", "Caller must establish Lifeline ready and purchase legality separately."),
+    "bami_4_1_burn": ("bami_4_1", {"level_damage":"number","eligible_ticks":"count"}, lambda c, x: bounded(x['level_damage'],[c['tick_damage_low'],c['tick_damage_high']])*x['eligible_ticks'], "raw_magic", "Actual tick count and target modifiers not inferred."),
+    "rylai_3_2_slow": ("rylai_3_2", {}, lambda c, x: c['slow_ratio'], "slow_ratio", "Historical coefficient only."),
+    "rylai_6_3e_duration": ("rylai_6_3e", {}, lambda c, x: c['slow_duration'], "slow_duration_seconds", "No cross-patch combination."),
+    "mercury_6_3e_reduction": ("mercury_6_3e", {"eligible_magic_damage":"number","level_reduction":"ratio"}, lambda c, x: x['eligible_magic_damage']*(1-bounded(x['level_reduction'],[c['reduction_low'],c['reduction_high']])), "damage_after_isolated_modifier", "Only champion magic damage; no global mitigation pipeline."),
+}
+
+
+def _check_reference_inputs(types, inputs):
+    if set(inputs) != set(types):
+        raise ValueError("incorrect input set")
+    for k, kind in types.items():
+        v = inputs[k]
+        if kind == "bool":
+            if type(v) is not bool:
+                raise ValueError("boolean required")
+        elif kind == "target":
+            if v not in ("champion", "minion", "monster"):
+                raise ValueError("unsupported target")
+        else:
+            _number(v)
+            if kind in ("count", "level") and type(v) is not int:
+                raise ValueError("integer required")
+            if kind == "level":
+                bounded(v, [1, 15])
+            elif kind == "ratio":
+                bounded(v, [0, 1])
+
+
+def rule_quantitative_catalog(records, demand, typed_catalog=None):
+    receipt = current_receipt(demand)
+    base = typed_catalog if typed_catalog is not None else quantitative_catalog(records, demand)
+    rules = {}
+    for r in records:
+        review = receipt["reviewed_claims"].get(r["id"])
+        entity = receipt["aliases"].get(r["entity_id"], r["entity_id"])
+        if (not review or entity not in receipt["catalog_ids"] or r["domain"] != "item"
+            or r["field"] != "effect.rule" or r["mode"] != "standard_balance"
+            or r["region"] != "global" or r["source_id"] != "riot_global"
+            or not isinstance(r["value"], dict) or review["map"] != "summoners_rift"
+            or any(review[k] != r[k] for k in ("entity_id", "patch", "field", "source_locator"))):
+            continue
+        rules[r["id"]] = {"record": r, "entity_id": entity, "variant": review["variant"]}
+    staged = {r["key"]: r for r in demand["item_rift_scope_followup"]["quantitative_rule_expansion"]["staged_publisher_references"]
+              if r["map"] == "summoners_rift" and r["mode"] == "standard_balance"
+              and r["region"] == "global" and r["source_id"] == "riot_global"
+              and r["status"] == "reference_only" and r["current_admission"] is False}
+    items = []
+    for item in base["items"]:
+        entity = item["entity_id"]
+        rule_keys = [k for k, s in RULE_COMBAT_REFERENCES.items() if s[0] == entity]
+        staged_keys = [k for k, s in STAGED_COMBAT_REFERENCES.items()
+                       if s[0] in staged and staged[s[0]]["entity_id"] == entity]
+        has_reference = item["disposition"] != "no_reviewed_quantitative_effect" or bool(rule_keys or staged_keys)
+        items.append({**item, "rule_composite_keys": rule_keys, "staged_composite_keys": staged_keys,
+                      "has_quantitative_reference": has_reference})
+    return {"typed": base, "rules": rules, "staged": staged, "items": items,
+            "runtime_activation_allowed": False}
+
+
+def evaluate_rule_combat_reference(catalog, key, **inputs):
+    if key in RULE_COMBAT_REFERENCES:
+        entity, patch, variant, cid, anchor, types, op, output, limitation = RULE_COMBAT_REFERENCES[key]
+        row = catalog["rules"].get(cid)
+        if (not row or (row["entity_id"], row["record"]["patch"], row["variant"]) != (entity, patch, variant)
+            or anchor not in json.dumps(row["record"]["value"], ensure_ascii=False)):
+            raise ValueError("exact reviewed source rule absent or changed")
+        _check_reference_inputs(types, inputs)
+        result = op(inputs)
+        source = {"claim_id": cid, "source_locator": row["record"]["source_locator"]}
+    elif key in STAGED_COMBAT_REFERENCES:
+        sid, types, op, output, limitation = STAGED_COMBAT_REFERENCES[key]
+        row = catalog["staged"].get(sid)
+        if not row:
+            raise ValueError("missing scoped staged publisher receipt")
+        entity, patch, variant = row["entity_id"], row["patch"], None
+        _check_reference_inputs(types, inputs)
+        result = op(row["facts"], inputs)
+        source = {"staged_receipt": sid, "source_locator": row["source_locator"]}
+    else:
+        raise ValueError("unknown rule-derived combat reference")
+    if result is not None and type(result) is not bool and not math.isfinite(result):
+        raise ValueError("nonfinite result")
+    return {"reference_key": key, "entity_id": entity, "patch": patch, "variant": variant,
+            "result": result, "output": output, "source": source, "limitation": limitation,
+            "current_gameplay_verified": False, "runtime_activation_allowed": False}
+
+
+def rule_interaction_reference(catalog, key, **inputs):
+    ev = lambda k, **x: evaluate_rule_combat_reference(catalog, k, **x)
+    if key == "on_hit_components_7_3":
+        _check_reference_inputs({"bonus_ap":"number", "eligible_on_hit_count":"count"}, inputs)
+        nashor = ev("nashor_gnaw", bonus_ap=inputs["bonus_ap"])
+        typed = catalog["typed"]
+        wit = evaluate_effect_reference(typed,"item:wit-s-end","7.3",None,"effect.on_hit_magic_damage")
+        guinsoo = evaluate_effect_reference(typed,"item:guinsoo-s-rageblade","7.3",None,"effect.on_hit_magic_damage")
+        n = inputs["eligible_on_hit_count"]
+        result = {"nashor_raw":n*nashor["result"],"wit_raw":n*wit["result"],"guinsoo_raw":n*guinsoo["result"],
+                  "actual_proc_count":None,"combined_if_all_eligible":n*(nashor["result"]+wit["result"]+guinsoo["result"])}
+        refs = [nashor,wit,guinsoo]
+        limitation = "Caller-supplied eligible on-hit count only; no recursion, Runaan propagation, Kraken attack count or Dusk timing inferred."
+    elif key == "wounds_comparison_4_4":
+        _check_reference_inputs({"eligible_heal":"number"}, inputs)
+        a = ev("chempunk_wounds", **inputs)
+        b = ev("morello_4_4_wounds", **inputs)
+        result = {"chempunk_alone":a["result"],"morello_alone":b["result"],"combined":None}
+        refs = [a,b]
+        limitation = "Compare separate active wound effects. No strongest-only or stacking admission."
+    elif key == "shield_suppression_comparison_4_4":
+        _check_reference_inputs({"shield_before":"number","ranged":"bool","area":"bool",
+                                 "serpent_reduction":"ratio","oceanid_reduction":"ratio"},inputs)
+        a = ev("serpent_4_4_shield_bounds",shield_before=inputs["shield_before"],ranged=inputs["ranged"],published_reduction_ratio=inputs["serpent_reduction"])
+        b = ev("oceanid_shield_bounds",shield_before=inputs["shield_before"],area=inputs["area"],published_reduction_ratio=inputs["oceanid_reduction"])
+        result = {"serpent_alone":a["result"],"oceanid_alone":b["result"],"combined":None}
+        refs = [a,b]
+        limitation = "Caller supplies source-bounded scaled reductions. Existing shield vs new shield and first application require eligibility; stacking unresolved."
+    elif key == "knight_redirect_partition_7_0d":
+        _check_reference_inputs({"eligible_damage_basis":"number"},inputs)
+        a = ev("knight_redirect",**inputs)
+        result = {"redirected_component":a["result"],"remaining_component":inputs["eligible_damage_basis"]-a["result"],
+                  "owner_post_mitigation_damage":None,"ally_post_mitigation_damage":None}
+        refs = [a]
+        limitation = "Arithmetic partition at caller-supplied basis only; no ordering of armor, shields, true damage or other redirection."
+    else:
+        raise ValueError("unreviewed rule interaction")
+    return {"interaction":key,"result":result,"references":refs,"limitation":limitation,
+            "current_interaction_admitted":False,"runtime_activation_allowed":False}
 
 
 def main():
