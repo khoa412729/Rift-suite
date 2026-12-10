@@ -12551,8 +12551,8 @@
       },
       {
         "id": "item:archangel-s-staff|question|publisher_detail_archangel_s_staff",
-        "status": "reference_addressed",
-        "reason": "Mana expenditure grants 14 maximum mana, limited to three triggers per 10 seconds, up to 700 bonus mana, then automatic Seraph upgrade. Card lists a 25% mana refund. Scoped documentary answer only; no event-order or exact-current admission.",
+        "status": "source_limited",
+        "reason": "Mana expenditure grants 14 maximum mana, limited to three triggers per 10 seconds, up to 700 bonus mana, then automatic Seraph upgrade. Card lists a 25% mana refund. Refund-versus-charge accounting, trigger-window boundary and exact event ordering remain undocumented.",
         "evidence": [
           "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
           "https://wrstats.app/en/items/archangels-staff"
@@ -12561,13 +12561,13 @@
         "named_card_review": {
           "source_id": "wrstats",
           "source_locator": "https://wrstats.app/en/items/archangels-staff",
-          "source_patch": "7.3g",
-          "patch_basis": "Observed site header on retrieved page or excerpt, not client verification.",
+          "source_patch": "7.3h",
+          "patch_basis": "WRstats site header observed 2026-12-11; not client verification.",
           "map": "summoners_rift",
           "mode": "standard_balance",
           "region": "global_reference_not_verified",
           "facts": "Mana expenditure grants 14 maximum mana, limited to three triggers per 10 seconds, up to 700 bonus mana, then automatic Seraph upgrade. Card lists a 25% mana refund.",
-          "remaining": "",
+          "remaining": "Refund-versus-charge accounting, trigger-window boundary and exact event ordering remain undocumented.",
           "current_admission": false,
           "gameplay_verified": false
         }
@@ -12798,6 +12798,3338 @@
           "region": "global_reference_not_verified",
           "facts": "Ability damage produces a three-second burn with per-second damage basis; champion or monster affected grants 4% AP per target, with separate monster damage basis.",
           "remaining": "Burn refresh, exact tick schedule and AP target-count persistence remain unspecified.",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:catalyst-of-aeons|question|toggle_and_cap_sampling",
+        "status": "source_limited",
+        "reason": "Mana expenditure heal and per-cast cap documented; toggle drain accounting and cap sampling not specified.",
+        "evidence": [
+          "https://wrstats.app/en/items/catalyst-of-aeons"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/catalyst-of-aeons",
+          "source_patch": "7.3h",
+          "fields": [
+            "mana_from_champion_damage_ratio",
+            "heal_mana_spent_ratio",
+            "heal_cap_per_cast",
+            "enemy_champion_damage_trigger",
+            "mana_spent_trigger"
+          ],
+          "remaining": "Mana expenditure heal and per-cast cap documented; toggle drain accounting and cap sampling not specified.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:warden-s-mail|question|qualifying_attack_predicate_and_refresh",
+        "status": "source_limited",
+        "reason": "Attacker AS debuff and duration given; secondary attack payload and repeat-hit refresh unstated.",
+        "evidence": [
+          "https://wrstats.app/en/items/wardens-mail"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/wardens-mail",
+          "source_patch": "7.3h",
+          "fields": [
+            "attacker_attack_speed_reduction_ratio",
+            "duration_seconds",
+            "struck_by_attack_trigger"
+          ],
+          "remaining": "Attacker AS debuff and duration given; secondary attack payload and repeat-hit refresh unstated.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:spectre-s-cowl|question|regen_basis_and_refresh",
+        "status": "source_limited",
+        "reason": "Regen percentage and champion damage trigger given; base/total regeneration basis and refresh unspecified.",
+        "evidence": [
+          "https://wrstats.app/en/items/spectres-cowl"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/spectres-cowl",
+          "source_patch": "7.3h",
+          "fields": [
+            "health_regen_ratio",
+            "duration_seconds",
+            "enemy_champion_damage_trigger"
+          ],
+          "remaining": "Regen percentage and champion damage trigger given; base/total regeneration basis and refresh unspecified.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:warmog-s-armor|question|temporary_bonus_health_eligibility",
+        "status": "source_limited",
+        "reason": "Bonus-health threshold given; temporary health contributions not enumerated.",
+        "evidence": [
+          "https://wrstats.app/en/items/warmogs-armor"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/warmogs-armor",
+          "source_patch": "7.3g",
+          "fields": [
+            "bonus_health_threshold",
+            "no_damage_seconds",
+            "regen_max_health_per_second",
+            "received_heal_shield_amp"
+          ],
+          "remaining": "Bonus-health threshold given; temporary health contributions not enumerated.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:warmog-s-armor|question|self_regeneration_amplification",
+        "status": "source_limited",
+        "reason": "Regeneration and incoming heal/shield amp distinct; self-regeneration amplification not established.",
+        "evidence": [
+          "https://wrstats.app/en/items/warmogs-armor"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/warmogs-armor",
+          "source_patch": "7.3g",
+          "fields": [
+            "bonus_health_threshold",
+            "no_damage_seconds",
+            "regen_max_health_per_second",
+            "received_heal_shield_amp"
+          ],
+          "remaining": "Regeneration and incoming heal/shield amp distinct; self-regeneration amplification not established.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:spear-of-shojin|question|stack_expiry_and_refresh_policy",
+        "status": "source_limited",
+        "reason": "Stack lifetime and cast lockout given; independent/shared expiry and refresh at cap unspecified.",
+        "evidence": [
+          "https://wrstats.app/en/items/spear-of-shojin"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/spear-of-shojin",
+          "source_patch": "7.3g",
+          "fields": [
+            "basic_ability_haste",
+            "damage_amp_per_stack",
+            "stack_cap",
+            "duration_seconds",
+            "per_cast_lockout_seconds",
+            "ability_damage_enemy_or_monster_trigger",
+            "champion_ability_and_passive_damage_scope"
+          ],
+          "remaining": "Stack lifetime and cast lockout given; independent/shared expiry and refresh at cap unspecified.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:spear-of-shojin|question|damage_categories_within_passive_scope",
+        "status": "source_limited",
+        "reason": "Ability/passive scope documented; hybrid and secondary damage classification unresolved.",
+        "evidence": [
+          "https://wrstats.app/en/items/spear-of-shojin"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/spear-of-shojin",
+          "source_patch": "7.3g",
+          "fields": [
+            "basic_ability_haste",
+            "damage_amp_per_stack",
+            "stack_cap",
+            "duration_seconds",
+            "per_cast_lockout_seconds",
+            "ability_damage_enemy_or_monster_trigger",
+            "champion_ability_and_passive_damage_scope"
+          ],
+          "remaining": "Ability/passive scope documented; hybrid and secondary damage classification unresolved.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:heartsteel|question|charge_interrupt_and_grace_period",
+        "status": "source_limited",
+        "reason": "Proximity and charge duration given; range exit, reset and grace policy absent.",
+        "evidence": [
+          "https://wrstats.app/en/items/heartsteel"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/heartsteel",
+          "source_patch": "7.3g",
+          "fields": [
+            "charge_range_units",
+            "charge_seconds",
+            "damage_base",
+            "own_max_health_damage_ratio",
+            "health_gain_damage_dealt_ratio",
+            "cooldown_per_target_seconds",
+            "charged_attack_enemy_champion"
+          ],
+          "remaining": "Proximity and charge duration given; range exit, reset and grace policy absent.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:heartsteel|question|post_mitigation_damage_basis_details",
+        "status": "source_limited",
+        "reason": "Growth uses damage dealt wording; shield absorption, rounding and mitigation sampling not specified.",
+        "evidence": [
+          "https://wrstats.app/en/items/heartsteel"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/heartsteel",
+          "source_patch": "7.3g",
+          "fields": [
+            "charge_range_units",
+            "charge_seconds",
+            "damage_base",
+            "own_max_health_damage_ratio",
+            "health_gain_damage_dealt_ratio",
+            "cooldown_per_target_seconds",
+            "charged_attack_enemy_champion"
+          ],
+          "remaining": "Growth uses damage dealt wording; shield absorption, rounding and mitigation sampling not specified.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:sterak-s-gage|question|fury_size_magnitude",
+        "status": "source_limited",
+        "reason": "Eight-second Fury duration but no numeric size multiplier; Riot 7.3 removes temporary tenacity, not a size coefficient.",
+        "evidence": [
+          "https://wrstats.app/en/items/steraks-gage"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/steraks-gage",
+          "source_patch": "7.3g",
+          "fields": [
+            "bonus_ad_base_ad_ratio",
+            "health_threshold_ratio",
+            "shield_bonus_health_ratio",
+            "shield_decay_seconds",
+            "cooldown_seconds",
+            "fury_duration_seconds"
+          ],
+          "remaining": "Eight-second Fury duration but no numeric size multiplier; Riot 7.3 removes temporary tenacity, not a size coefficient.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:sterak-s-gage|question|crowd_control_removal_scope",
+        "status": "source_limited",
+        "reason": "Card omits cleanse categories; historical Riot 5.1 exempted airborne, while 7.3 explicitly removes Fury tenacity only. Do not infer cleanse continuity.",
+        "evidence": [
+          "https://wrstats.app/en/items/steraks-gage"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/steraks-gage",
+          "source_patch": "7.3g",
+          "fields": [
+            "bonus_ad_base_ad_ratio",
+            "health_threshold_ratio",
+            "shield_bonus_health_ratio",
+            "shield_decay_seconds",
+            "cooldown_seconds",
+            "fury_duration_seconds"
+          ],
+          "remaining": "Card omits cleanse categories; historical Riot 5.1 exempted airborne, while 7.3 explicitly removes Fury tenacity only. Do not infer cleanse continuity.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:mantle-of-the-twelfth-hour|question|level_interpolation",
+        "status": "source_limited",
+        "reason": "Health/heal endpoints supplied; interpolation and rounding unknown.",
+        "evidence": [
+          "https://wrstats.app/en/items/mantle-of-the-twelfth-hour"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/mantle-of-the-twelfth-hour",
+          "source_patch": "7.3g",
+          "fields": [
+            "health_threshold_ratio",
+            "bonus_health_min",
+            "bonus_health_max",
+            "heal_base_min",
+            "heal_base_max",
+            "heal_bonus_armor_ratio",
+            "heal_bonus_mr_ratio",
+            "heal_health_unspecified_basis_ratio",
+            "duration_seconds",
+            "temporary_size_ratio",
+            "temporary_movement_speed_ratio",
+            "temporary_tenacity_ratio",
+            "cooldown_seconds"
+          ],
+          "remaining": "Health/heal endpoints supplied; interpolation and rounding unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:mantle-of-the-twelfth-hour|question|heal_tick_schedule",
+        "status": "source_limited",
+        "reason": "Total heal terms and five-second buff are not a tick schedule; no equal-tick assumption.",
+        "evidence": [
+          "https://wrstats.app/en/items/mantle-of-the-twelfth-hour"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/mantle-of-the-twelfth-hour",
+          "source_patch": "7.3g",
+          "fields": [
+            "health_threshold_ratio",
+            "bonus_health_min",
+            "bonus_health_max",
+            "heal_base_min",
+            "heal_base_max",
+            "heal_bonus_armor_ratio",
+            "heal_bonus_mr_ratio",
+            "heal_health_unspecified_basis_ratio",
+            "duration_seconds",
+            "temporary_size_ratio",
+            "temporary_movement_speed_ratio",
+            "temporary_tenacity_ratio",
+            "cooldown_seconds"
+          ],
+          "remaining": "Total heal terms and five-second buff are not a tick schedule; no equal-tick assumption.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:dawnshroud|question|resistance_buff_duration",
+        "status": "source_limited",
+        "reason": "Reveal duration does not establish resistance buff lifetime.",
+        "evidence": [
+          "https://wrstats.app/en/items/dawnshroud"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/dawnshroud",
+          "source_patch": "7.3g",
+          "fields": [
+            "near_enemy_range_units",
+            "reveal_seconds",
+            "damage_base",
+            "damage_bonus_health_ratio",
+            "temporary_armor_amp_ratio",
+            "temporary_mr_amp_ratio",
+            "cooldown_seconds",
+            "immobilize_or_be_immobilized_trigger"
+          ],
+          "remaining": "Reveal duration does not establish resistance buff lifetime.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:dawnshroud|question|resistance_basis",
+        "status": "source_limited",
+        "reason": "Resistance ratios present; base/bonus/total basis and calculation order unspecified.",
+        "evidence": [
+          "https://wrstats.app/en/items/dawnshroud"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/dawnshroud",
+          "source_patch": "7.3g",
+          "fields": [
+            "near_enemy_range_units",
+            "reveal_seconds",
+            "damage_base",
+            "damage_bonus_health_ratio",
+            "temporary_armor_amp_ratio",
+            "temporary_mr_amp_ratio",
+            "cooldown_seconds",
+            "immobilize_or_be_immobilized_trigger"
+          ],
+          "remaining": "Resistance ratios present; base/bonus/total basis and calculation order unspecified.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:dawnshroud|question|damage_radius_and_target_selection",
+        "status": "source_limited",
+        "reason": "Nearby range supports trigger/reveal; damage radius equality and target ordering not established.",
+        "evidence": [
+          "https://wrstats.app/en/items/dawnshroud"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/dawnshroud",
+          "source_patch": "7.3g",
+          "fields": [
+            "near_enemy_range_units",
+            "reveal_seconds",
+            "damage_base",
+            "damage_bonus_health_ratio",
+            "temporary_armor_amp_ratio",
+            "temporary_mr_amp_ratio",
+            "cooldown_seconds",
+            "immobilize_or_be_immobilized_trigger"
+          ],
+          "remaining": "Nearby range supports trigger/reveal; damage radius equality and target ordering not established.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:sheen|question|structure_damage_multiplier",
+        "status": "source_limited",
+        "reason": "Scoped card confirms reduction; numeric coefficient absent from card. Wild Rift Wiki supplies a 0.5 structure multiplier as an undated community reference; patch continuity unknown.",
+        "evidence": [
+          "https://wrstats.app/en/items/sheen",
+          "https://wiki.leagueoflegends.com/en-us/WR%3ASheen"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/sheen",
+          "source_patch": "7.3h",
+          "fields": [
+            "spellblade_base_ad_ratio",
+            "window_seconds",
+            "cooldown_seconds",
+            "ability_then_next_attack_trigger",
+            "structure_damage_reduced"
+          ],
+          "remaining": "Scoped card confirms reduction; numeric coefficient absent from card. Wild Rift Wiki supplies a 0.5 structure multiplier as an undated community reference; patch continuity unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false,
+          "supplemental_reference": {
+            "source_id": "leagueoflegends_wiki",
+            "source_locator": "https://wiki.leagueoflegends.com/en-us/WR%3ASheen",
+            "source_patch": "unknown",
+            "retrieved_at": "2026-12-11",
+            "structure_damage_multiplier": 0.5,
+            "current_admission": false
+          }
+        }
+      },
+      {
+        "id": "item:trinity-force|question|structure_damage_multiplier",
+        "status": "source_limited",
+        "reason": "Scoped card confirms reduction; numeric coefficient absent from card. Wild Rift Wiki supplies a 0.5 structure multiplier as an undated community reference; patch continuity unknown.",
+        "evidence": [
+          "https://wrstats.app/en/items/trinity-force",
+          "https://wiki.leagueoflegends.com/en-us/WR%3ATrinity_Force"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/trinity-force",
+          "source_patch": "7.3h",
+          "fields": [
+            "spellblade_base_ad_ratio",
+            "window_seconds",
+            "cooldown_seconds",
+            "ability_then_next_attack_trigger",
+            "structure_damage_reduced",
+            "valor_on_hit_movement_speed",
+            "valor_duration_seconds",
+            "valor_movement_nonstacking",
+            "valor_ranged_multiplier"
+          ],
+          "remaining": "Scoped card confirms reduction; numeric coefficient absent from card. Wild Rift Wiki supplies a 0.5 structure multiplier as an undated community reference; patch continuity unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false,
+          "supplemental_reference": {
+            "source_id": "leagueoflegends_wiki",
+            "source_locator": "https://wiki.leagueoflegends.com/en-us/WR%3ATrinity_Force",
+            "source_patch": "unknown",
+            "retrieved_at": "2026-12-11",
+            "structure_damage_multiplier": 0.5,
+            "current_admission": false
+          }
+        }
+      },
+      {
+        "id": "item:frozen-heart|question|aura_update_and_exit_delay",
+        "status": "source_limited",
+        "reason": "650-unit aura and attack-speed reduction specified; update cadence and exit grace absent.",
+        "evidence": [
+          "https://wrstats.app/en/items/frozen-heart"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/frozen-heart",
+          "source_patch": "7.3g",
+          "fields": [
+            "aura_enemy_champion_attack_speed_reduction_ratio",
+            "aura_target_range_units",
+            "aura_enemy_champion_proximity_trigger"
+          ],
+          "remaining": "650-unit aura and attack-speed reduction specified; update cadence and exit grace absent.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:guardian-angel|question|resurrection_priority_and_exceptions",
+        "status": "source_limited",
+        "reason": "Resurrection component documented; priority versus other death prevention and unusual lethal events not.",
+        "evidence": [
+          "https://wrstats.app/en/items/guardian-angel"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/guardian-angel",
+          "source_patch": "7.3h",
+          "fields": [
+            "lethal_damage_trigger",
+            "revive_base_health_ratio",
+            "revive_max_mana_ratio",
+            "stasis_duration_seconds",
+            "cooldown_seconds"
+          ],
+          "remaining": "Resurrection component documented; priority versus other death prevention and unusual lethal events not.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:goredrinker|question|active_radius_and_heal_sampling",
+        "status": "source_limited",
+        "reason": "Nearby targets and per-champion heal terms present; radius and heal sampling/order unknown.",
+        "evidence": [
+          "https://wrstats.app/en/items/goredrinker"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/goredrinker",
+          "source_patch": "7.3g",
+          "fields": [
+            "passive_omnivamp_ratio",
+            "active_base_ad_damage_ratio",
+            "active_heal_ad_ratio",
+            "active_heal_missing_health_ratio",
+            "heal_per_enemy_champion_hit",
+            "active_nearby_enemy_target",
+            "manual_activation_trigger",
+            "cooldown_seconds"
+          ],
+          "remaining": "Nearby targets and per-champion heal terms present; radius and heal sampling/order unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:stridebreaker|question|dash_distance_radius_and_refresh",
+        "status": "source_limited",
+        "reason": "Riot 7.2 describes short forward dash; no distance, radius or movement-buff refresh policy.",
+        "evidence": [
+          "https://wrstats.app/en/items/stridebreaker"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/stridebreaker",
+          "source_patch": "7.3h",
+          "fields": [
+            "active_ad_damage_ratio",
+            "slow_ratio",
+            "slow_seconds",
+            "cooldown_seconds",
+            "manual_activation_trigger",
+            "active_nearby_enemy_target",
+            "physical_damage_trigger",
+            "temporary_movement_speed",
+            "movement_duration_seconds"
+          ],
+          "remaining": "Riot 7.2 describes short forward dash; no distance, radius or movement-buff refresh policy.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:gargoyle-stoneplate|question|shield_decay_curve_and_size_magnitude",
+        "status": "source_limited",
+        "reason": "Initial shield and decay interval stated; exact curve and size multiplier unknown.",
+        "evidence": [
+          "https://wrstats.app/en/items/gargoyle-stoneplate"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/gargoyle-stoneplate",
+          "source_patch": "7.3g",
+          "fields": [
+            "manual_activation_trigger",
+            "shield_self_target",
+            "shield_base",
+            "shield_bonus_health_ratio",
+            "shield_decay_seconds",
+            "cooldown_seconds",
+            "size_increase"
+          ],
+          "remaining": "Initial shield and decay interval stated; exact curve and size multiplier unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:locket-of-the-iron-solari|question|shield_level_curve_and_radius",
+        "status": "source_limited",
+        "reason": "Shield endpoints and repeat-recipient rule documented; level curve and radius omitted.",
+        "evidence": [
+          "https://wrstats.app/en/items/locket-of-the-iron-solari"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/locket-of-the-iron-solari",
+          "source_patch": "7.3g",
+          "fields": [
+            "manual_activation_trigger",
+            "shield_self_and_nearby_allied_champion_target",
+            "shield_min",
+            "shield_max",
+            "duration_seconds",
+            "cooldown_seconds",
+            "repeat_recipient_window_seconds",
+            "repeat_shield_multiplier"
+          ],
+          "remaining": "Shield endpoints and repeat-recipient rule documented; level curve and radius omitted.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:redemption|question|area_radius_and_level_curve",
+        "status": "source_limited",
+        "reason": "Ally-level heal endpoints and delay given; exact radius and level curve absent; no ARAM import.",
+        "evidence": [
+          "https://wrstats.app/en/items/redemption"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/redemption",
+          "source_patch": "7.3g",
+          "fields": [
+            "manual_area_activation_trigger",
+            "delay_seconds",
+            "heal_min",
+            "heal_max",
+            "heal_uses_ally_level",
+            "heal_allied_units_target",
+            "enemy_champion_max_health_true_damage_ratio",
+            "cooldown_seconds",
+            "usable_while_dead"
+          ],
+          "remaining": "Ally-level heal endpoints and delay given; exact radius and level curve absent; no ARAM import.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:shurelya-s-battlesong|question|ally_radius_and_refresh",
+        "status": "source_limited",
+        "reason": "Nearby allies and duration given; numeric radius and overlap/refresh unknown.",
+        "evidence": [
+          "https://wrstats.app/en/items/shurelyas-battlesong"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/shurelyas-battlesong",
+          "source_patch": "7.3g",
+          "fields": [
+            "manual_activation_trigger",
+            "nearby_ally_target",
+            "active_movement_speed_ratio",
+            "duration_seconds",
+            "cooldown_seconds"
+          ],
+          "remaining": "Nearby allies and duration given; numeric radius and overlap/refresh unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:quicksilver-sash|question|suppression_and_other_cc_exceptions",
+        "status": "source_limited",
+        "reason": "Card forbids activation while airborne/knocked back; Riot 7.2 broadly describes removal and immunity. Suppression and other categories need explicit scope; distinguish activation from immunity.",
+        "evidence": [
+          "https://wrstats.app/en/items/quicksilver-sash"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/quicksilver-sash",
+          "source_patch": "7.3h",
+          "fields": [
+            "manual_activation_trigger",
+            "self_cleanse_target",
+            "cc_immunity_seconds",
+            "temporary_tenacity_ratio",
+            "temporary_slow_resist_ratio",
+            "after_duration_seconds",
+            "cooldown_seconds",
+            "activation_blocked_airborne",
+            "activation_blocked_knockback"
+          ],
+          "remaining": "Card forbids activation while airborne/knocked back; Riot 7.2 broadly describes removal and immunity. Suppression and other categories need explicit scope; distinguish activation from immunity.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:mercurial-scimitar|question|suppression_and_other_cc_exceptions",
+        "status": "source_limited",
+        "reason": "Card forbids activation while airborne/knocked back; Riot 7.2 broadly describes removal and immunity. Suppression and other categories need explicit scope; distinguish activation from immunity.",
+        "evidence": [
+          "https://wrstats.app/en/items/mercurial-scimitar"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/mercurial-scimitar",
+          "source_patch": "7.3h",
+          "fields": [
+            "manual_activation_trigger",
+            "self_cleanse_target",
+            "cc_immunity_seconds",
+            "temporary_tenacity_ratio",
+            "temporary_slow_resist_ratio",
+            "after_duration_seconds",
+            "cooldown_seconds",
+            "activation_blocked_airborne",
+            "activation_blocked_knockback"
+          ],
+          "remaining": "Card forbids activation while airborne/knocked back; Riot 7.2 broadly describes removal and immunity. Suppression and other categories need explicit scope; distinguish activation from immunity.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:zhonya-s-hourglass|question|stasis_damage_and_targeting_exceptions",
+        "status": "source_limited",
+        "reason": "Stasis state documented; pending damage and pre-existing effect/targeting exceptions not enumerated.",
+        "evidence": [
+          "https://wrstats.app/en/items/zhonyas-hourglass"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/zhonyas-hourglass",
+          "source_patch": "7.3g",
+          "fields": [
+            "manual_activation_trigger",
+            "self_stasis_target",
+            "stasis_duration_seconds",
+            "cooldown_seconds",
+            "damage_immunity",
+            "untargetable",
+            "movement_disabled",
+            "attack_disabled",
+            "ability_use_disabled",
+            "item_use_disabled"
+          ],
+          "remaining": "Stasis state documented; pending damage and pre-existing effect/targeting exceptions not enumerated.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:mikael-s-blessing|question|self_targeting_range_and_heal_curve",
+        "status": "source_limited",
+        "reason": "Ally target and endpoints given; self-use, radius and level interpolation unknown; cleanse/immunity conflict retained.",
+        "evidence": [
+          "https://wrstats.app/en/items/mikaels-blessing"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/mikaels-blessing",
+          "source_patch": "7.3g",
+          "fields": [
+            "manual_activation_trigger",
+            "allied_champion_target",
+            "heal_min",
+            "heal_max",
+            "cc_immunity_seconds",
+            "cooldown_seconds",
+            "cleanse_excludes_knockup",
+            "cleanse_excludes_suppression"
+          ],
+          "remaining": "Ally target and endpoints given; self-use, radius and level interpolation unknown; cleanse/immunity conflict retained.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:hextech-rocketbelt|question|dash_range_projectile_count_continuity",
+        "status": "source_limited",
+        "reason": "Riot 7.2 historical announcement specifies seven missiles; card does not establish count continuity or dash distance.",
+        "evidence": [
+          "https://wrstats.app/en/items/hextech-rocketbelt"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/hextech-rocketbelt",
+          "source_patch": "7.3g",
+          "fields": [
+            "manual_activation_trigger",
+            "dash_forward",
+            "damage_base",
+            "damage_ap_ratio",
+            "cooldown_seconds",
+            "additional_missile_champion_monster_multiplier",
+            "champion_monster_multi_missile_target"
+          ],
+          "remaining": "Riot 7.2 historical announcement specifies seven missiles; card does not establish count continuity or dash distance.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:galeforce|question|target_health_order_and_dash_range",
+        "status": "source_limited",
+        "reason": "Three projectiles and champion priority stated; absolute/percentage health, tie-break and dash distance absent.",
+        "evidence": [
+          "https://wrstats.app/en/items/galeforce"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/galeforce",
+          "source_patch": "7.3h",
+          "fields": [
+            "manual_activation_trigger",
+            "projectile_count",
+            "lowest_health_enemy_target",
+            "champion_priority_target",
+            "damage_min",
+            "damage_max",
+            "damage_bonus_ad_ratio",
+            "cooldown_seconds"
+          ],
+          "remaining": "Three projectiles and champion priority stated; absolute/percentage health, tie-break and dash distance absent.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:rod-of-ages|question|rod_mana_sampling_and_toggle",
+        "status": "source_limited",
+        "reason": "Mana recovery and heal cap given; toggle event and expenditure sampling absent.",
+        "evidence": [
+          "https://wrstats.app/en/items/rod-of-ages"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/rod-of-ages",
+          "source_patch": "7.3g",
+          "fields": [
+            "mana_from_champion_damage_ratio",
+            "heal_mana_spent_ratio",
+            "heal_cap_per_cast",
+            "health_per_stack",
+            "mana_per_stack",
+            "ap_per_stack",
+            "stack_interval_seconds",
+            "stack_cap"
+          ],
+          "remaining": "Mana recovery and heal cap given; toggle event and expenditure sampling absent.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:rod-of-ages|question|rod_stack_timer_start_and_sale",
+        "status": "source_limited",
+        "reason": "Stack interval/cap and per-stack terms given; timer start and sell/rebuy retention unspecified.",
+        "evidence": [
+          "https://wrstats.app/en/items/rod-of-ages"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/rod-of-ages",
+          "source_patch": "7.3g",
+          "fields": [
+            "mana_from_champion_damage_ratio",
+            "heal_mana_spent_ratio",
+            "heal_cap_per_cast",
+            "health_per_stack",
+            "mana_per_stack",
+            "ap_per_stack",
+            "stack_interval_seconds",
+            "stack_cap"
+          ],
+          "remaining": "Stack interval/cap and per-stack terms given; timer start and sell/rebuy retention unspecified.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:eclipse|question|eclipse_event_identity_and_target_switch",
+        "status": "source_limited",
+        "reason": "Distinct attack/ability trigger and window given; same-cast dispatch, target switch and counter reset unknown.",
+        "evidence": [
+          "https://wrstats.app/en/items/eclipse"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/eclipse",
+          "source_patch": "7.3g",
+          "fields": [
+            "hit_count",
+            "window_seconds",
+            "damage_target_max_health_melee_ratio",
+            "damage_target_max_health_ranged_ratio",
+            "shield_melee_base",
+            "shield_melee_bonus_ad_ratio",
+            "shield_ranged_base",
+            "shield_ranged_bonus_ad_ratio",
+            "shield_duration_seconds",
+            "cooldown_seconds",
+            "enemy_champion_distinct_attack_ability_trigger"
+          ],
+          "remaining": "Distinct attack/ability trigger and window given; same-cast dispatch, target switch and counter reset unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:lich-bane|question|lich_bane_structure_multiplier_and_cooldown_start",
+        "status": "source_limited",
+        "reason": "Card gives reduced structure damage and cooldown value, not coefficient/start. Historical wiki post-effect wording is not exact-current continuity.",
+        "evidence": [
+          "https://wrstats.app/en/items/lich-bane"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/lich-bane",
+          "source_patch": "7.3g",
+          "fields": [
+            "spellblade_base_ad_ratio",
+            "spellblade_ap_ratio",
+            "window_seconds",
+            "cooldown_seconds",
+            "ability_then_next_attack_trigger",
+            "structure_damage_reduced"
+          ],
+          "remaining": "Card gives reduced structure damage and cooldown value, not coefficient/start. Historical wiki post-effect wording is not exact-current continuity.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:rylai-s-crystal-scepter|question|rylai_repeat_hit_refresh_and_damage_classes",
+        "status": "source_limited",
+        "reason": "Ability/empowered attack trigger given; repeated-hit refresh and full damage taxonomy absent.",
+        "evidence": [
+          "https://wrstats.app/en/items/rylais-crystal-scepter"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/rylais-crystal-scepter",
+          "source_patch": "7.3g",
+          "fields": [
+            "slow_ratio",
+            "duration_seconds",
+            "damaging_ability_trigger",
+            "empowered_attack_trigger"
+          ],
+          "remaining": "Ability/empowered attack trigger given; repeated-hit refresh and full damage taxonomy absent.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:maw-of-malmortius|question|maw_cooldown_70_vs_publisher_75_lineage",
+        "status": "source_limited",
+        "reason": "Card 70s versus Riot 7.2 75s; no dated transition in reviewed lineage. Retain conflict.",
+        "evidence": [
+          "https://wrstats.app/en/items/maw-of-malmortius"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/maw-of-malmortius",
+          "source_patch": "7.3g",
+          "fields": [
+            "health_threshold_ratio",
+            "omnivamp_ratio",
+            "magic_shield_min",
+            "magic_shield_max",
+            "shield_duration_seconds",
+            "cooldown_seconds",
+            "magic_damage_trigger",
+            "omnivamp_until_combat_ends"
+          ],
+          "remaining": "Card 70s versus Riot 7.2 75s; no dated transition in reviewed lineage. Retain conflict.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:maw-of-malmortius|question|maw_level_curve_and_damage_order",
+        "status": "source_limited",
+        "reason": "Threshold, magic shield endpoints and duration given; level curve and triggering-hit order unknown.",
+        "evidence": [
+          "https://wrstats.app/en/items/maw-of-malmortius"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/maw-of-malmortius",
+          "source_patch": "7.3g",
+          "fields": [
+            "health_threshold_ratio",
+            "omnivamp_ratio",
+            "magic_shield_min",
+            "magic_shield_max",
+            "shield_duration_seconds",
+            "cooldown_seconds",
+            "magic_damage_trigger",
+            "omnivamp_until_combat_ends"
+          ],
+          "remaining": "Threshold, magic shield endpoints and duration given; level curve and triggering-hit order unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:randuin-s-omen|question|randuin_stack_expiry_and_crit_payload",
+        "status": "source_limited",
+        "reason": "Stack cap and physical crit reduction present; expiry, mixed crit payload and refresh unspecified.",
+        "evidence": [
+          "https://wrstats.app/en/items/randuins-omen"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/randuins-omen",
+          "source_patch": "7.3g",
+          "fields": [
+            "movement_per_stack_ratio",
+            "slow_resist_per_stack_ratio",
+            "stack_cap",
+            "critical_physical_damage_reduction_ratio",
+            "physical_critical_hit_trigger"
+          ],
+          "remaining": "Stack cap and physical crit reduction present; expiry, mixed crit payload and refresh unspecified.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:iceborn-gauntlet|question|iceborn_field_radius_curve_and_structure_multiplier",
+        "status": "source_limited",
+        "reason": "Armor-dependent field and reduced structure damage stated; radius function and structure multiplier unknown.",
+        "evidence": [
+          "https://wrstats.app/en/items/iceborn-gauntlet"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/iceborn-gauntlet",
+          "source_patch": "7.3g",
+          "fields": [
+            "spellblade_base_ad_ratio",
+            "spellblade_bonus_armor_ratio",
+            "window_seconds",
+            "cooldown_seconds",
+            "field_duration_seconds",
+            "slow_ratio",
+            "ability_then_next_attack_trigger",
+            "armor_increases_field_size",
+            "structure_damage_reduced"
+          ],
+          "remaining": "Armor-dependent field and reduced structure damage stated; radius function and structure multiplier unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:thornmail|question|thornmail_qualifying_attack_payload_and_damage_order",
+        "status": "source_limited",
+        "reason": "Attack and wounds predicates documented; secondary payload and ordering relative to incoming damage unknown.",
+        "evidence": [
+          "https://wrstats.app/en/items/thornmail"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/thornmail",
+          "source_patch": "7.3h",
+          "fields": [
+            "thorns_base",
+            "thorns_bonus_armor_ratio",
+            "thorns_bonus_health_ratio",
+            "wounds_ratio",
+            "wounds_duration_seconds",
+            "struck_by_attack_trigger",
+            "champion_attack_received_wounds_trigger",
+            "damage_enemy_champion_wounds_trigger"
+          ],
+          "remaining": "Attack and wounds predicates documented; secondary payload and ordering relative to incoming damage unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:bami-s-cinder|question|bami_radius_combat_predicate_and_level_curve",
+        "status": "source_limited",
+        "reason": "Periodic damage endpoints and target multiplier given; radius, combat start/exit and level curve unknown.",
+        "evidence": [
+          "https://wrstats.app/en/items/bamis-cinder"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/bamis-cinder",
+          "source_patch": "7.3g",
+          "fields": [
+            "damage_min",
+            "damage_max",
+            "period_seconds",
+            "minion_monster_multiplier",
+            "nearby_enemy_target"
+          ],
+          "remaining": "Periodic damage endpoints and target multiplier given; radius, combat start/exit and level curve unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:bramble-vest|question|bramble_qualifying_attack_payload_and_refresh",
+        "status": "source_limited",
+        "reason": "Attack receipt and champion damage conditions documented; secondary payload eligibility and refresh absent.",
+        "evidence": [
+          "https://wrstats.app/en/items/bramble-vest"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/bramble-vest",
+          "source_patch": "7.3g",
+          "fields": [
+            "thorns_base",
+            "thorns_bonus_armor_ratio",
+            "wounds_ratio",
+            "wounds_duration_seconds",
+            "struck_by_attack_trigger",
+            "champion_attack_received_wounds_trigger",
+            "damage_enemy_champion_wounds_trigger"
+          ],
+          "remaining": "Attack receipt and champion damage conditions documented; secondary payload eligibility and refresh absent.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:horizon-focus|question|horizon_distance_origin_and_first_hit_amp",
+        "status": "source_limited",
+        "reason": "Range threshold, reveal and amp given; distance origin and first-hit amp unspecified.",
+        "evidence": [
+          "https://wrstats.app/en/items/horizon-focus"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/horizon-focus",
+          "source_patch": "7.3g",
+          "fields": [
+            "hypershot_range_units",
+            "hypershot_reveal_seconds",
+            "hypershot_damage_amp_ratio",
+            "focus_range_units",
+            "focus_reveal_seconds",
+            "focus_cooldown_seconds",
+            "ability_damage_enemy_champion_trigger"
+          ],
+          "remaining": "Range threshold, reveal and amp given; distance origin and first-hit amp unspecified.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:archangel-s-staff|question|archangel_refund_and_charge_order",
+        "status": "source_limited",
+        "reason": "Refund and charge rules explicit, event ordering not; same limitation as publisher question.",
+        "evidence": [
+          "https://wrstats.app/en/items/archangels-staff"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/archangels-staff",
+          "source_patch": "7.3h",
+          "fields": [
+            "ap_max_mana_ratio",
+            "mana_refund_ratio",
+            "mana_per_trigger",
+            "mana_cap",
+            "window_seconds",
+            "window_max_triggers",
+            "mana_spend_trigger",
+            "tear_family_limit",
+            "automatic_upgrade_at_cap"
+          ],
+          "remaining": "Refund and charge rules explicit, event ordering not; same limitation as publisher question.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:seraph-s-embrace|question|seraph_shield_order_and_threshold_equality",
+        "status": "source_limited",
+        "reason": "Below-threshold trigger and max-mana shield given; equality and order relative to triggering hit not established.",
+        "evidence": [
+          "https://wrstats.app/en/items/seraphs-embrace"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/seraphs-embrace",
+          "source_patch": "7.3g",
+          "fields": [
+            "ap_max_mana_ratio",
+            "mana_refund_ratio",
+            "health_threshold_ratio",
+            "shield_max_mana_ratio",
+            "shield_duration_seconds",
+            "cooldown_seconds",
+            "damage_below_threshold_trigger",
+            "tear_family_limit"
+          ],
+          "remaining": "Below-threshold trigger and max-mana shield given; equality and order relative to triggering hit not established.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:infinity-orb|question|infinity_orb_health_sampling_and_crit_payload",
+        "status": "source_limited",
+        "reason": "Threshold and damage bonus given; pre/post-hit sampling and critical payload unknown.",
+        "evidence": [
+          "https://wrstats.app/en/items/infinity-orb"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/infinity-orb",
+          "source_patch": "7.3g",
+          "fields": [
+            "health_threshold_ratio",
+            "bonus_damage_ratio",
+            "ability_trigger",
+            "empowered_attack_trigger"
+          ],
+          "remaining": "Threshold and damage bonus given; pre/post-hit sampling and critical payload unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:knight-s-vow|question|knights_vow_radius_redirect_order_and_health_floor",
+        "status": "source_limited",
+        "reason": "Redirect and healing ratios documented; range, redirect order and owner HP floor absent.",
+        "evidence": [
+          "https://wrstats.app/en/items/knights-vow"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/knights-vow",
+          "source_patch": "7.3g",
+          "fields": [
+            "redirect_damage_ratio",
+            "heal_ally_champion_damage_dealt_ratio",
+            "nearby_pledged_ally_trigger",
+            "pledge_on_purchase_or_repurchase"
+          ],
+          "remaining": "Redirect and healing ratios documented; range, redirect order and owner HP floor absent.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:radiant-virtue|question|radiant_health_snapshot_tick_and_expiry",
+        "status": "source_limited",
+        "reason": "Health amp, rate, range and duration given; snapshot order, first/last ticks and expiry behavior unspecified.",
+        "evidence": [
+          "https://wrstats.app/en/items/radiant-virtue"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/radiant-virtue",
+          "source_patch": "7.3h",
+          "fields": [
+            "max_health_amp_ratio",
+            "duration_seconds",
+            "heal_owner_max_health_per_second_ratio",
+            "heal_range_units",
+            "cooldown_seconds",
+            "ranged_heal_multiplier",
+            "ultimate_cast_trigger",
+            "owner_and_allied_champions_target"
+          ],
+          "remaining": "Health amp, rate, range and duration given; snapshot order, first/last ticks and expiry behavior unspecified.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:divine-sunderer|question|divine_sunderer_heal_basis_vs_historical_wording",
+        "status": "source_limited",
+        "reason": "Scoped card uses target maximum HP; historical alternate wording remains disputed, no current selection.",
+        "evidence": [
+          "https://wrstats.app/en/items/divine-sunderer"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/divine-sunderer",
+          "source_patch": "7.3g",
+          "fields": [
+            "damage_target_max_health_melee_ratio",
+            "damage_target_max_health_ranged_ratio",
+            "heal_target_max_health_melee_ratio",
+            "heal_target_max_health_ranged_ratio",
+            "window_seconds",
+            "cooldown_seconds",
+            "ability_then_next_attack_trigger",
+            "champion_target_heal",
+            "structure_damage_reduced"
+          ],
+          "remaining": "Scoped card uses target maximum HP; historical alternate wording remains disputed, no current selection.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:divine-sunderer|question|divine_sunderer_structure_multiplier",
+        "status": "source_limited",
+        "reason": "Card confirms reduced structure damage but not coefficient. Wild Rift Wiki supplies a 0.5 structure multiplier as an undated community reference; patch continuity unknown.",
+        "evidence": [
+          "https://wrstats.app/en/items/divine-sunderer",
+          "https://wiki.leagueoflegends.com/en-us/WR%3ADivine_Sunderer"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/divine-sunderer",
+          "source_patch": "7.3g",
+          "fields": [
+            "damage_target_max_health_melee_ratio",
+            "damage_target_max_health_ranged_ratio",
+            "heal_target_max_health_melee_ratio",
+            "heal_target_max_health_ranged_ratio",
+            "window_seconds",
+            "cooldown_seconds",
+            "ability_then_next_attack_trigger",
+            "champion_target_heal",
+            "structure_damage_reduced"
+          ],
+          "remaining": "Card confirms reduced structure damage but not coefficient. Wild Rift Wiki supplies a 0.5 structure multiplier as an undated community reference; patch continuity unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false,
+          "supplemental_reference": {
+            "source_id": "leagueoflegends_wiki",
+            "source_locator": "https://wiki.leagueoflegends.com/en-us/WR%3ADivine_Sunderer",
+            "source_patch": "unknown",
+            "retrieved_at": "2026-12-11",
+            "structure_damage_multiplier": 0.5,
+            "current_admission": false
+          }
+        }
+      },
+      {
+        "id": "item:chempunk-chainsword|question|chempunk_refresh_and_damage_payload",
+        "status": "source_limited",
+        "reason": "Physical champion damage predicate and wounds duration given; secondary event eligibility and refresh absent.",
+        "evidence": [
+          "https://wrstats.app/en/items/chempunk-chainsword"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/chempunk-chainsword",
+          "source_patch": "7.3g",
+          "fields": [
+            "wounds_ratio",
+            "duration_seconds",
+            "physical_damage_enemy_champion_trigger"
+          ],
+          "remaining": "Physical champion damage predicate and wounds duration given; secondary event eligibility and refresh absent.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:experimental-hexplate|question|hexplate_ranged_branch_card_omission_vs_7_0d",
+        "status": "source_limited",
+        "reason": "Card omits ranged branch; historical 7.0d branch remains separate, omission not removal.",
+        "evidence": [
+          "https://wrstats.app/en/items/experimental-hexplate"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/experimental-hexplate",
+          "source_patch": "7.3g",
+          "fields": [
+            "ultimate_ability_haste",
+            "attack_speed_ratio",
+            "movement_speed_ratio",
+            "duration_seconds",
+            "cooldown_seconds",
+            "ultimate_cast_trigger"
+          ],
+          "remaining": "Card omits ranged branch; historical 7.0d branch remains separate, omission not removal.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:fated-ashes|question|fated_ashes_tick_and_refresh_scope",
+        "status": "source_limited",
+        "reason": "Card 5/15 over 3s versus Riot 7.2 15/45 over 3s; no tick conversion or refresh inference.",
+        "evidence": [
+          "https://wrstats.app/en/items/fated-ashes"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/fated-ashes",
+          "source_patch": "7.3h",
+          "fields": [
+            "damage_over_duration",
+            "monster_extra_damage",
+            "duration_seconds",
+            "damaging_ability_trigger"
+          ],
+          "remaining": "Card 5/15 over 3s versus Riot 7.2 15/45 over 3s; no tick conversion or refresh inference.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:duskblade-of-draktharr|question|duskblade_cooldown_scope_and_level_curve",
+        "status": "source_limited",
+        "reason": "Damage endpoints and takedown refresh given; level curve and target-specific/shared cooldown semantics unknown.",
+        "evidence": [
+          "https://wrstats.app/en/items/duskblade-of-draktharr"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/duskblade-of-draktharr",
+          "source_patch": "7.3g",
+          "fields": [
+            "damage_min",
+            "damage_max",
+            "slow_ratio",
+            "slow_duration_seconds",
+            "cooldown_seconds",
+            "first_attack_enemy_champion_trigger",
+            "champion_takedown_refresh"
+          ],
+          "remaining": "Damage endpoints and takedown refresh given; level curve and target-specific/shared cooldown semantics unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:recurve-bow|question|recurve_bow_eligible_targets_and_on_hit_dispatch",
+        "status": "source_limited",
+        "reason": "Attack on-hit damage given; secondary targets and dispatch exceptions not enumerated.",
+        "evidence": [
+          "https://wrstats.app/en/items/recurve-bow"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/recurve-bow",
+          "source_patch": "7.3g",
+          "fields": [
+            "on_hit_physical_damage",
+            "attack_on_hit_trigger"
+          ],
+          "remaining": "Attack on-hit damage given; secondary targets and dispatch exceptions not enumerated.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:boots-of-mana|question|boots_mana_multi_hit_cadence",
+        "status": "source_limited",
+        "reason": "Minion attack/active ability bonus given; multi-hit cadence, cast gating and other targets unknown.",
+        "evidence": [
+          "https://wrstats.app/en/items/boots-of-mana"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/boots-of-mana",
+          "source_patch": "7.3g",
+          "fields": [
+            "manaless_base_health_regen_ratio",
+            "minion_bonus_true_damage",
+            "minion_attack_active_ability_trigger",
+            "manaless_champion_scope"
+          ],
+          "remaining": "Minion attack/active ability bonus given; multi-hit cadence, cast gating and other targets unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:ionian-boots-of-lucidity|question|ionian_spell_identity_and_haste_order",
+        "status": "source_limited",
+        "reason": "Spell cooldown reduction stated; exact spell set and combination with haste not established.",
+        "evidence": [
+          "https://wrstats.app/en/items/ionian-boots-of-lucidity"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/ionian-boots-of-lucidity",
+          "source_patch": "7.3g",
+          "fields": [
+            "spell_cooldown_reduction_ratio"
+          ],
+          "remaining": "Spell cooldown reduction stated; exact spell set and combination with haste not established.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:lost-chapter|question|lost_chapter_tick_cadence",
+        "status": "source_limited",
+        "reason": "Total mana restoration over three seconds, tick schedule unspecified.",
+        "evidence": [
+          "https://wrstats.app/en/items/lost-chapter"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/lost-chapter",
+          "source_patch": "7.3g",
+          "fields": [
+            "mana_restore_max_ratio",
+            "mana_restore_duration_seconds",
+            "level_up_trigger"
+          ],
+          "remaining": "Total mana restoration over three seconds, tick schedule unspecified.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:armorcrusher-boots|question|armorcrusher_combat_exit_delay",
+        "status": "source_limited",
+        "reason": "Out-of-combat bonus specified; exit delay and predicate absent.",
+        "evidence": [
+          "https://wrstats.app/en/items/armorcrusher-boots"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/armorcrusher-boots",
+          "source_patch": "7.3g",
+          "fields": [
+            "out_of_combat_movement_speed_flat",
+            "out_of_combat_trigger"
+          ],
+          "remaining": "Out-of-combat bonus specified; exit delay and predicate absent.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:hearthbound-axe|question|hearthbound_axe_inherited_effect_lineage",
+        "status": "source_limited",
+        "reason": "Card omits effects; preserve inherited effect pointer, no dated removal or passive absence established.",
+        "evidence": [
+          "https://wrstats.app/en/items/hearthbound-axe"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/hearthbound-axe",
+          "source_patch": "7.3g",
+          "fields": [],
+          "remaining": "Card omits effects; preserve inherited effect pointer, no dated removal or passive absence established.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:noonquiver|question|noonquiver_inherited_effect_lineage",
+        "status": "source_limited",
+        "reason": "Riot 7.3 changes stat profile; card omission does not establish historical proc removal.",
+        "evidence": [
+          "https://wrstats.app/en/items/noonquiver"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/noonquiver",
+          "source_patch": "7.3h",
+          "fields": [],
+          "remaining": "Riot 7.3 changes stat profile; card omission does not establish historical proc removal.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:boots-of-dynamism|question|boots_dynamism_legacy_effect_lineage",
+        "status": "source_limited",
+        "reason": "Card omission does not establish removal or continuity of inherited effect.",
+        "evidence": [
+          "https://wrstats.app/en/items/boots-of-dynamism"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/boots-of-dynamism",
+          "source_patch": "7.3g",
+          "fields": [],
+          "remaining": "Card omission does not establish removal or continuity of inherited effect.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:mercury-s-treads|question|mercury_legacy_effect_lineage",
+        "status": "source_limited",
+        "reason": "Card omits legacy Dissolve; retain historical pointer and reviewed 7.2 lineage, not inferred absence.",
+        "evidence": [
+          "https://wrstats.app/en/items/mercurys-treads"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/mercurys-treads",
+          "source_patch": "7.3g",
+          "fields": [],
+          "remaining": "Card omits legacy Dissolve; retain historical pointer and reviewed 7.2 lineage, not inferred absence.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:jaurim-s-fist|question|jaurim_historical_stat_lineage",
+        "status": "source_limited",
+        "reason": "Displayed card and historical stat changes separate; no undocumented transition or passive absence inferred.",
+        "evidence": [
+          "https://wrstats.app/en/items/jaurims-fist"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/jaurims-fist",
+          "source_patch": "7.3g",
+          "fields": [],
+          "remaining": "Displayed card and historical stat changes separate; no undocumented transition or passive absence inferred.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:vampiric-scepter|question|vampiric_card_physical_vamp_vs_publisher_lifesteal",
+        "status": "source_limited",
+        "reason": "Riot 7.3 explicitly replaces 8% physical vamp with 8% lifesteal; differing card label remains scoped, no equivalence assumed.",
+        "evidence": [
+          "https://wrstats.app/en/items/vampiric-scepter"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "final_community_reference",
+          "source_locator": "https://wrstats.app/en/items/vampiric-scepter",
+          "source_patch": "7.3g",
+          "fields": [],
+          "remaining": "Riot 7.3 explicitly replaces 8% physical vamp with 8% lifesteal; differing card label remains scoped, no equivalence assumed.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:amaranth-s-twinguard|question|publisher_detail_amaranth_s_twinguard",
+        "status": "source_limited",
+        "reason": "One stack per eligible second; max-stack buff ends leaving champion combat. Timeout, partial decay and resistance order absent.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "stack_per_second",
+            "stack_cap",
+            "size_ratio",
+            "bonus_armor_ratio",
+            "bonus_mr_ratio",
+            "temporary_tenacity_ratio",
+            "enemy_champion_combat_trigger",
+            "price",
+            "health",
+            "armor",
+            "mr",
+            "max_stack_buff_ends_leaving_combat"
+          ],
+          "remaining": "One stack per eligible second; max-stack buff ends leaving champion combat. Timeout, partial decay and resistance order absent.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:dusk-and-dawn|question|publisher_detail_dusk_and_dawn",
+        "status": "source_limited",
+        "reason": "Delayed additional on-hit explicit; delay, structure factor and pending attack expiry unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "base_ad_damage_ratio",
+            "ap_damage_ratio",
+            "ap_heal_ratio",
+            "bonus_health_heal_ratio",
+            "extra_on_hit",
+            "cooldown_seconds",
+            "ap",
+            "health",
+            "attack_speed_ratio",
+            "structure_damage_reduced",
+            "ability_then_next_attack_trigger",
+            "extra_on_hit_delayed"
+          ],
+          "remaining": "Delayed additional on-hit explicit; delay, structure factor and pending attack expiry unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:yun-tal-wildarrows|question|publisher_detail_yun_tal_wildarrows",
+        "status": "source_limited",
+        "reason": "Permanent crit stacks and Flurry cooldown reduction explicit; retrigger at expiry and sell/rebuy unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "ad",
+            "crit_ratio",
+            "attack_speed_ratio",
+            "crit_gain_melee",
+            "crit_gain_ranged",
+            "crit_cap",
+            "flurry_attack_speed",
+            "flurry_duration_seconds",
+            "flurry_cooldown_seconds",
+            "cooldown_reduction_attack_seconds",
+            "cooldown_reduction_crit_seconds",
+            "basic_attack_permanent_crit_trigger",
+            "enemy_champion_attack_flurry_trigger",
+            "crit_cooldown_reduction_replaces_normal"
+          ],
+          "remaining": "Permanent crit stacks and Flurry cooldown reduction explicit; retrigger at expiry and sell/rebuy unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:fiendhunter-bolts|question|publisher_detail_fiendhunter_bolts",
+        "status": "source_limited",
+        "reason": "Next three attacks within eight seconds; natural crit branch explicit; miss consumption and window reset unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "crit_ratio",
+            "attack_speed_ratio",
+            "movement_speed_ratio",
+            "ultimate_ability_haste",
+            "opening_attack_count",
+            "opening_attack_speed_ratio",
+            "opening_crit_damage_multiplier",
+            "opening_bonus_true_ratio",
+            "opening_window_seconds",
+            "cooldown_seconds",
+            "ultimate_cast_opening_trigger",
+            "natural_crit_true_damage_branch"
+          ],
+          "remaining": "Next three attacks within eight seconds; natural crit branch explicit; miss consumption and window reset unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:nashor-s-tooth|question|publisher_detail_nashor_s_tooth",
+        "status": "source_limited",
+        "reason": "Basic attacks and bonus AP coefficient explicit; do not substitute total AP or assume secondary dispatch.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "attack_speed_ratio",
+            "ap",
+            "ability_haste",
+            "on_hit_base",
+            "on_hit_bonus_ap_ratio",
+            "magic_fang_removed",
+            "basic_attack_on_hit_trigger"
+          ],
+          "remaining": "Basic attacks and bonus AP coefficient explicit; do not substitute total AP or assume secondary dispatch.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:stormsurge|question|publisher_detail_stormsurge",
+        "status": "source_limited",
+        "reason": "Threshold over 2.5s, delayed hit and death AoE explicit; damage sampling and AoE radius absent.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "price",
+            "ap",
+            "flat_magic_pen",
+            "movement_speed_ratio",
+            "trigger_max_health_ratio",
+            "trigger_window_seconds",
+            "movement_buff_ratio",
+            "movement_buff_seconds",
+            "cooldown_seconds",
+            "delay_seconds",
+            "damage_base",
+            "ap_damage_ratio",
+            "death_branch_gold",
+            "champion_damage_threshold_trigger",
+            "target_death_before_squall_branch"
+          ],
+          "remaining": "Threshold over 2.5s, delayed hit and death AoE explicit; damage sampling and AoE radius absent.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:luden-s-echo|question|publisher_detail_luden_s_echo",
+        "status": "source_limited",
+        "reason": "Five secondary targets and per-missing-target primary bonus explicit; radius, selection and allocation order unknown. Later 7.3f delta separate.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "damage_base",
+            "damage_ap_ratio",
+            "max_secondary_targets",
+            "missing_target_base",
+            "missing_target_ap_ratio",
+            "cooldown_seconds",
+            "damaging_ability_trigger",
+            "empowered_basic_attack_trigger"
+          ],
+          "remaining": "Five secondary targets and per-missing-target primary bonus explicit; radius, selection and allocation order unknown. Later 7.3f delta separate.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:kircheis-shard|question|publisher_detail_kircheis_shard",
+        "status": "source_limited",
+        "reason": "Champion damage trigger and attack cooldown reduction; precise eligible event and floor/order absent.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "attack_speed_ratio",
+            "attack_damage_removed",
+            "magic_damage",
+            "cooldown_seconds",
+            "attack_cooldown_reduction_seconds"
+          ],
+          "remaining": "Champion damage trigger and attack cooldown reduction; precise eligible event and floor/order absent.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:phage|question|publisher_detail_phage",
+        "status": "source_limited",
+        "reason": "Basic attack on a unit, ranged branch and nonstacking explicit; refresh and excluded unit types unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "movement_speed_melee",
+            "movement_speed_ranged",
+            "duration_seconds",
+            "stacking"
+          ],
+          "remaining": "Basic attack on a unit, ranged branch and nonstacking explicit; refresh and excluded unit types unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:mejai-s-soulstealer|question|publisher_detail_mejai_s_soulstealer",
+        "status": "source_limited",
+        "reason": "Historical 4.4 stack gain/loss and cap; current legality and simultaneous kill/death order unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+          "source_patch": "4.4",
+          "fields": [
+            "stack_cap",
+            "death_loss",
+            "melee_kill",
+            "ranged_kill",
+            "assist",
+            "ap_per_stack",
+            "movement_stack_threshold",
+            "movement_ratio"
+          ],
+          "remaining": "Historical 4.4 stack gain/loss and cap; current legality and simultaneous kill/death order unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:fated-ashes|question|publisher_detail_fated_ashes",
+        "status": "source_limited",
+        "reason": "7.2 damage/duration versus card conflict; 7.3h price/AP only, no reapplication or tick conversion.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "damage_over_duration",
+            "monster_extra_damage",
+            "duration_seconds",
+            "price",
+            "ap"
+          ],
+          "remaining": "7.2 damage/duration versus card conflict; 7.3h price/AP only, no reapplication or tick conversion.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:riftmaker|question|publisher_detail_riftmaker",
+        "status": "source_limited",
+        "reason": "Champion-combat ramp and max-ramp omnivamp; timeout/reset and first-tick/evaluation order unspecified.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "amp_per_second",
+            "amp_cap",
+            "omnivamp_melee",
+            "omnivamp_ranged",
+            "ap_bonus_health_ratio",
+            "price",
+            "ap",
+            "health"
+          ],
+          "remaining": "Champion-combat ramp and max-ramp omnivamp; timeout/reset and first-tick/evaluation order unspecified.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:frozen-heart|question|publisher_detail_frozen_heart",
+        "status": "source_limited",
+        "reason": "Enemy-champion radius and AS reduction; edge update/exit cadence and reduction order unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "attack_speed_reduction_ratio",
+            "range_units"
+          ],
+          "remaining": "Enemy-champion radius and AS reduction; edge update/exit cadence and reduction order unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:phantom-dancer|question|publisher_detail_phantom_dancer",
+        "status": "source_limited",
+        "reason": "Champion attacks stack for six seconds up to five; refresh, independent expiry and target transfer unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "attack_speed_per_stack",
+            "movement_per_stack",
+            "stack_cap",
+            "duration_seconds"
+          ],
+          "remaining": "Champion attacks stack for six seconds up to five; refresh, independent expiry and target transfer unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:spellslinger-s-shoes|question|publisher_detail_spellslinger_s_shoes",
+        "status": "source_limited",
+        "reason": "Minion attack and active ability extra damage; multi-hit gating and other targets not documented.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "minion_true_damage"
+          ],
+          "remaining": "Minion attack and active ability extra damage; multi-hit gating and other targets not documented.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:armored-advance|question|publisher_detail_armored_advance",
+        "status": "source_limited",
+        "reason": "Champion physical damage physical shield; endpoints and block ratio; shield expiry and damage order unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "champion_attack_block_ratio",
+            "shield_min",
+            "shield_max",
+            "shield_max_health_ratio",
+            "cooldown_seconds"
+          ],
+          "remaining": "Champion physical damage physical shield; endpoints and block ratio; shield expiry and damage order unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:gunmetal-greaves|question|publisher_detail_gunmetal_greaves",
+        "status": "source_limited",
+        "reason": "7.2 attack heal and champion-hit movement branches explicit; later heal delta separate; secondary hit/refresh eligibility unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "on_hit_heal",
+            "movement_ratio",
+            "ranged_movement_ratio",
+            "movement_seconds"
+          ],
+          "remaining": "7.2 attack heal and champion-hit movement branches explicit; later heal delta separate; secondary hit/refresh eligibility unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:berserker-s-greaves|question|publisher_detail_berserker_s_greaves",
+        "status": "source_limited",
+        "reason": "7.3g heal and AS delta only; target eligibility and timing not restated.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+          "source_patch": "7.3g",
+          "fields": [
+            "on_hit_heal",
+            "attack_speed_ratio"
+          ],
+          "remaining": "7.3g heal and AS delta only; target eligibility and timing not restated.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:immortal-treads|question|publisher_detail_immortal_treads",
+        "status": "source_limited",
+        "reason": "Above/below half-health branches and takedown cap explicit; equality, snapshot and order unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "adaptive_ad",
+            "adaptive_ap",
+            "omnivamp_ratio",
+            "takedown_omnivamp_increment",
+            "omnivamp_cap",
+            "health_threshold",
+            "damage_amp",
+            "heal_shield_amp"
+          ],
+          "remaining": "Above/below half-health branches and takedown cap explicit; equality, snapshot and order unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:gluttonous-greaves|question|publisher_detail_gluttonous_greaves",
+        "status": "source_limited",
+        "reason": "Takedown increment and cap stated; precise credit and persistence unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "adaptive_ad",
+            "adaptive_ap",
+            "omnivamp_ratio",
+            "takedown_omnivamp_increment",
+            "omnivamp_cap"
+          ],
+          "remaining": "Takedown increment and cap stated; precise credit and persistence unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:crimson-lucidity|question|publisher_detail_crimson_lucidity",
+        "status": "source_limited",
+        "reason": "Per-ability interval and movement branches; exact cast/hit trigger and haste stacking unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "summoner_spell_haste_ratio",
+            "movement_ratio",
+            "ranged_movement_ratio",
+            "movement_seconds",
+            "per_ability_interval_seconds"
+          ],
+          "remaining": "Per-ability interval and movement branches; exact cast/hit trigger and haste stacking unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:plated-steelcaps|question|publisher_detail_plated_steelcaps",
+        "status": "source_limited",
+        "reason": "7.2 reduction historical; later 7.2c/7.3 changes separate; payload and damage reduction order unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "champion_attack_block_ratio"
+          ],
+          "remaining": "7.2 reduction historical; later 7.2c/7.3 changes separate; payload and damage reduction order unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:infinity-edge|question|publisher_detail_infinity_edge",
+        "status": "source_limited",
+        "reason": "7.3 normal crit multiplier and Limit Break removal; champion overrides and interactions deferred.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "ad",
+            "crit_damage_multiplier",
+            "limit_break_removed"
+          ],
+          "remaining": "7.3 normal crit multiplier and Limit Break removal; champion overrides and interactions deferred.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:serylda-s-grudge|question|publisher_detail_serylda_s_grudge",
+        "status": "source_limited",
+        "reason": "Below-health threshold and active ability/empowered attack slow; sampling and refresh unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "ad",
+            "armor_penetration_ratio",
+            "slow_health_threshold",
+            "slow_ratio",
+            "slow_seconds",
+            "frostbite_removed"
+          ],
+          "remaining": "Below-health threshold and active ability/empowered attack slow; sampling and refresh unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:mortal-reminder|question|publisher_detail_mortal_reminder",
+        "status": "source_limited",
+        "reason": "Physical champion damage applies wounds; order and repeat refresh unspecified.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "ad",
+            "armor_penetration_ratio",
+            "wounds_ratio",
+            "wounds_seconds",
+            "attack_speed_removed"
+          ],
+          "remaining": "Physical champion damage applies wounds; order and repeat refresh unspecified.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:ardent-censer|question|publisher_detail_ardent_censer",
+        "status": "source_limited",
+        "reason": "Eligible ally heal/shield gives both six-second buff; simultaneous recipients and refresh unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "ap",
+            "heal_shield_ratio",
+            "movement_speed_ratio",
+            "ability_haste_removed",
+            "health_removed",
+            "attack_speed_buff_ratio",
+            "on_hit_magic_damage",
+            "duration_seconds",
+            "self_trigger_excluded",
+            "owner_and_ally_receive"
+          ],
+          "remaining": "Eligible ally heal/shield gives both six-second buff; simultaneous recipients and refresh unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:stormrazor|question|publisher_detail_stormrazor",
+        "status": "source_limited",
+        "reason": "Movement/attacks charge Energized; threshold/cadence not restated; shared interaction deferred.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "ad",
+            "crit_ratio",
+            "attack_speed_ratio",
+            "energized_magic_damage",
+            "energized_movement_ratio",
+            "movement_seconds"
+          ],
+          "remaining": "Movement/attacks charge Energized; threshold/cadence not restated; shared interaction deferred.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:rapid-firecannon|question|publisher_detail_rapid_firecannon",
+        "status": "source_limited",
+        "reason": "Energized range cap and damage stated; charge cadence and attack eligibility unspecified.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "crit_ratio",
+            "attack_speed_ratio",
+            "movement_speed_ratio",
+            "energized_magic_damage",
+            "attack_range_ratio",
+            "attack_range_cap_units"
+          ],
+          "remaining": "Energized range cap and damage stated; charge cadence and attack eligibility unspecified.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:immortal-shieldbow|question|publisher_detail_immortal_shieldbow",
+        "status": "source_limited",
+        "reason": "Lifeline endpoints by attack type, threshold and duration; level curve, snapshot and application order unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "ad",
+            "crit_ratio",
+            "lifeline_health_threshold",
+            "shield_duration_seconds",
+            "shield_melee_min",
+            "shield_melee_max",
+            "shield_ranged_min",
+            "shield_ranged_max",
+            "cooldown_seconds"
+          ],
+          "remaining": "Lifeline endpoints by attack type, threshold and duration; level curve, snapshot and application order unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:statikk-shiv|question|publisher_detail_statikk_shiv",
+        "status": "source_limited",
+        "reason": "Bounce-count level breakpoints and bonus charge per attack; selection, recursion and charge order unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "ad",
+            "ap",
+            "attack_speed_ratio",
+            "movement_speed_ratio",
+            "champion_magic_damage",
+            "minion_monster_magic_damage",
+            "bounce_count_level1",
+            "bounce_count_level5",
+            "bounce_count_level9",
+            "bounce_count_level13",
+            "extra_energized_per_basic_attack"
+          ],
+          "remaining": "Bounce-count level breakpoints and bonus charge per attack; selection, recursion and charge order unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:bloodthirster|question|publisher_detail_bloodthirster",
+        "status": "source_limited",
+        "reason": "Lifesteal overheal shield cap endpoints; exact level curve and decay/expiry unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "ad",
+            "lifesteal_ratio",
+            "crit_removed",
+            "health_removed",
+            "physical_vamp_removed",
+            "shield_cap_low",
+            "shield_cap_high"
+          ],
+          "remaining": "Lifesteal overheal shield cap endpoints; exact level curve and decay/expiry unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:essence-reaver|question|publisher_detail_essence_reaver",
+        "status": "source_limited",
+        "reason": "Spellblade coefficient, crit endpoints and mana recovery basis; exact crit curve and sampling unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "ad",
+            "spellblade_base_ad_ratio",
+            "crit_scaled_flat_min",
+            "crit_scaled_flat_max",
+            "mana_from_damage_ratio",
+            "window_seconds",
+            "cooldown_seconds"
+          ],
+          "remaining": "Spellblade coefficient, crit endpoints and mana recovery basis; exact crit curve and sampling unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:the-collector|question|publisher_detail_the_collector",
+        "status": "source_limited",
+        "reason": "Initial threshold, increment and gold; cap, increment timing and execute ordering unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "ad",
+            "execute_initial_health_ratio",
+            "execute_increment_ratio",
+            "execute_bonus_gold"
+          ],
+          "remaining": "Initial threshold, increment and gold; cap, increment timing and execute ordering unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:wit-s-end|question|publisher_detail_wit_s_end",
+        "status": "source_limited",
+        "reason": "Basic attack magic on-hit; secondary eligibility and other components not restated.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "attack_speed_ratio",
+            "tenacity_ratio",
+            "on_hit_magic_damage"
+          ],
+          "remaining": "Basic attack magic on-hit; secondary eligibility and other components not restated.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:runaan-s-hurricane|question|publisher_detail_runaan_s_hurricane",
+        "status": "source_limited",
+        "reason": "Two nearby bolts, crit/on-hit and Wind Blade removal; selection, recursion and exclusions unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "attack_speed_ratio",
+            "movement_speed_ratio",
+            "secondary_bolts",
+            "bolt_damage_ratio",
+            "wind_blade_removed"
+          ],
+          "remaining": "Two nearby bolts, crit/on-hit and Wind Blade removal; selection, recursion and exclusions unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:imperial-mandate|question|publisher_detail_imperial_mandate",
+        "status": "source_limited",
+        "reason": "CC ability haste and champion mark duration/amp; CC categories, refresh and stacking unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "health",
+            "ap",
+            "base_mana_regen_ratio",
+            "cc_ability_haste",
+            "mark_duration_seconds",
+            "mark_damage_amp",
+            "cc_enemy_champion_only"
+          ],
+          "remaining": "CC ability haste and champion mark duration/amp; CC categories, refresh and stacking unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:zeke-s-convergence|question|publisher_detail_zeke_s_convergence",
+        "status": "source_limited",
+        "reason": "Ultimate, max delay, total damage and duration; proximity radius, tick and cooldown restart unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "health",
+            "armor",
+            "mr",
+            "ability_haste",
+            "mana_removed",
+            "ultimate_ability_haste",
+            "storm_total_damage",
+            "slow_ratio",
+            "storm_duration_seconds",
+            "max_activation_delay_seconds"
+          ],
+          "remaining": "Ultimate, max delay, total damage and duration; proximity radius, tick and cooldown restart unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:yordle-trap|question|publisher_detail_yordle_trap",
+        "status": "source_limited",
+        "reason": "Slow/immobilize trigger, melee/ranged duration and gold; radius, credit edge cases and refresh unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "health",
+            "armor",
+            "mr",
+            "duration_melee_seconds",
+            "duration_ranged_seconds",
+            "owner_flat_movement",
+            "attack_speed_melee_ratio",
+            "attack_speed_ranged_ratio",
+            "kill_gold"
+          ],
+          "remaining": "Slow/immobilize trigger, melee/ranged duration and gold; radius, credit edge cases and refresh unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:mantle-of-the-twelfth-hour|question|publisher_detail_mantle_of_the_twelfth_hour",
+        "status": "source_limited",
+        "reason": "Riot bonus-health basis, threshold and endpoints; snapshot, level curve and 70/75 cooldown conflict retained.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "health",
+            "armor_removed",
+            "mr_removed",
+            "ability_haste",
+            "health_threshold",
+            "bonus_health_min",
+            "bonus_health_max",
+            "heal_min",
+            "heal_max",
+            "heal_bonus_armor_ratio",
+            "heal_bonus_mr_ratio",
+            "heal_bonus_health_ratio",
+            "duration_seconds",
+            "size_ratio",
+            "temporary_tenacity_ratio",
+            "temporary_movement_speed_ratio"
+          ],
+          "remaining": "Riot bonus-health basis, threshold and endpoints; snapshot, level curve and 70/75 cooldown conflict retained.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:abyssal-mask|question|publisher_detail_abyssal_mask",
+        "status": "source_limited",
+        "reason": "6.5-meter aura and magic amp; boundary and stacking/order unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "health",
+            "mr",
+            "magic_damage_taken_amp",
+            "aura_range_meters"
+          ],
+          "remaining": "6.5-meter aura and magic amp; boundary and stacking/order unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:youmuu-s-ghostblade|question|publisher_detail_youmuu_s_ghostblade",
+        "status": "source_limited",
+        "reason": "Three seconds after enemy-champion combat, movement branch; precise combat transitions and refresh unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "movement_speed_ratio",
+            "out_of_combat_delay_seconds",
+            "flat_movement_melee",
+            "flat_movement_ranged",
+            "spectral_haste_removed"
+          ],
+          "remaining": "Three seconds after enemy-champion combat, movement branch; precise combat transitions and refresh unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:sunfire-aegis|question|publisher_detail_sunfire_aegis",
+        "status": "source_limited",
+        "reason": "Combat periodic damage and minion/monster multiplier; radius, combat predicate and interpolation unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "immolate_base",
+            "immolate_bonus_health_ratio",
+            "period_seconds",
+            "minion_multiplier_low",
+            "minion_multiplier_high",
+            "monster_multiplier",
+            "flametouch_removed"
+          ],
+          "remaining": "Combat periodic damage and minion/monster multiplier; radius, combat predicate and interpolation unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:cryptbloom|question|publisher_detail_cryptbloom",
+        "status": "source_limited",
+        "reason": "Champion death credit window and nova formula; radius, recipient selection and heal order unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "price",
+            "magic_pen_ratio",
+            "ability_haste",
+            "takedown_credit_seconds",
+            "heal_base",
+            "heal_ap_ratio",
+            "cooldown_seconds"
+          ],
+          "remaining": "Champion death credit window and nova formula; radius, recipient selection and heal order unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:bloodletter-s-curse|question|publisher_detail_bloodletter_s_curse",
+        "status": "source_limited",
+        "reason": "Ability/passive magic damage champion trigger, shred/cap/duration; refresh and order unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "price",
+            "ap",
+            "health",
+            "ability_haste",
+            "mr_shred_per_stack",
+            "mr_shred_cap",
+            "duration_seconds"
+          ],
+          "remaining": "Ability/passive magic damage champion trigger, shred/cap/duration; refresh and order unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:banshee-s-veil|question|publisher_detail_banshee_s_veil",
+        "status": "source_limited",
+        "reason": "Next hostile ability shield and 30-second cooldown; payload and restart conditions absent.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "price",
+            "ap",
+            "mr",
+            "annul_count",
+            "cooldown_seconds"
+          ],
+          "remaining": "Next hostile ability shield and 30-second cooldown; payload and restart conditions absent.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:verdant-barrier|question|publisher_detail_verdant_barrier",
+        "status": "source_limited",
+        "reason": "7.2 initial 30s, 7.2e explicit 50→65 separate; 30→50 transition and blocked payload unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "price",
+            "ap",
+            "mr",
+            "annul_count",
+            "cooldown_seconds"
+          ],
+          "remaining": "7.2 initial 30s, 7.2e explicit 50→65 separate; 30→50 transition and blocked payload unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:liandry-s-torment|question|publisher_detail_liandry_s_torment",
+        "status": "source_limited",
+        "reason": "7.2 burn ratio and champion ramp; tick/application cadence and expiry unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "ap",
+            "health",
+            "torment_max_health_ratio",
+            "madness_per_second",
+            "madness_cap"
+          ],
+          "remaining": "7.2 burn ratio and champion ramp; tick/application cadence and expiry unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:cosmic-drive|question|publisher_detail_cosmic_drive",
+        "status": "source_limited",
+        "reason": "Magic/true champion damage grants flat movement for four seconds; refresh and secondary events unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "price",
+            "ap",
+            "health",
+            "ability_haste",
+            "flat_movement",
+            "duration_seconds"
+          ],
+          "remaining": "Magic/true champion damage grants flat movement for four seconds; refresh and secondary events unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:haunting-guise|question|publisher_detail_haunting_guise",
+        "status": "source_limited",
+        "reason": "Ramp per second and cap; first tick and out-of-combat expiry/reset unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "price",
+            "health",
+            "amp_per_second",
+            "amp_cap"
+          ],
+          "remaining": "Ramp per second and cap; first tick and out-of-combat expiry/reset unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:infinity-orb|question|publisher_detail_infinity_orb",
+        "status": "source_limited",
+        "reason": "7.3 threshold change only; 7.2 Thunderfall removal separate; full damage payload not restated.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "crit_health_threshold_ratio"
+          ],
+          "remaining": "7.3 threshold change only; 7.2 Thunderfall removal separate; full damage payload not restated.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:staff-of-flowing-water|question|publisher_detail_staff_of_flowing_water",
+        "status": "source_limited",
+        "reason": "Ally heal/shield buff both, excluding self; radius, refresh and full-health continuity unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "source_patch": "7.3",
+          "fields": [
+            "price",
+            "health",
+            "heal_shield_ratio",
+            "ability_haste",
+            "rapids_ap",
+            "rapids_haste",
+            "duration_seconds",
+            "self_trigger_excluded",
+            "owner_and_ally_receive"
+          ],
+          "remaining": "Ally heal/shield buff both, excluding self; radius, refresh and full-health continuity unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:seeker-s-armguard|question|publisher_detail_seeker_s_armguard",
+        "status": "source_limited",
+        "reason": "Stasis and original cooldown; 7.2e change separate; activation under CC and cooldown start unknown.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "fields": [
+            "price",
+            "ap",
+            "armor",
+            "stasis_duration_seconds",
+            "cooldown_seconds"
+          ],
+          "remaining": "Stasis and original cooldown; 7.2e change separate; activation under CC and cooldown start unknown.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:sterak-s-gage|question|publisher_detail_sterak_s_gage",
+        "status": "source_limited",
+        "reason": "Historical current shield decay basis and partial absorption behavior; rate/ticks and later cooldown lineage unresolved.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "publisher_depth",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+          "source_patch": "4.4",
+          "fields": [
+            "shield_decay_current_value_basis",
+            "partial_absorption_no_early_zero"
+          ],
+          "remaining": "Historical current shield decay basis and partial absorption behavior; rate/ticks and later cooldown lineage unresolved.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
+          "current_admission": false,
+          "gameplay_verified": false
+        }
+      },
+      {
+        "id": "item:blade-of-the-ruined-king|owner_unknown|three-hit tracking window and reset",
+        "status": "source_limited",
+        "reason": "Owner tooltip confirms three-hit trigger, slow, duration and cooldown. Reopened 7.3h card confirms attacks or abilities against a champion, but neither gives tracking window, target-switch or reset rules.",
+        "evidence": [
+          "037ca854d61ff89c6d4e9310a68aafeb68db00b824a046a7c6de3b748a8f68c8"
+        ],
+        "reviewed_at": "2026-12-11",
+        "named_existing_review": {
+          "reference_kind": "owner_direct",
+          "source_locator": "037ca854d61ff89c6d4e9310a68aafeb68db00b824a046a7c6de3b748a8f68c8",
+          "source_patch": "7.3h",
+          "fields": [
+            "effect.trigger_hits",
+            "effect.slow",
+            "effect.duration",
+            "effect.cooldown"
+          ],
+          "remaining": "Owner tooltip confirms three-hit trigger, slow, duration and cooldown. Reopened 7.3h card confirms attacks or abilities against a champion, but neither gives tracking window, target-switch or reset rules.",
+          "map": "summoners_rift",
+          "mode": "standard_balance",
           "current_admission": false,
           "gameplay_verified": false
         }
