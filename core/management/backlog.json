@@ -1811,6 +1811,26 @@
           "ci": "pending"
         }
       }
+    },
+    "client_tooltip_intake": {
+      "state": "inventory_registered_partial_visual_review",
+      "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+      "baseline": "966f6f1fcfb49b6749b5b30f819bbc08a6a58bc7",
+      "counts": {
+        "files": 165,
+        "visually_reviewed": 5,
+        "pending": 160,
+        "gameplay_tests": 0,
+        "canonical_admissions": 0
+      },
+      "next": "Prioritize all remaining Items screenshots; match existing item field gaps, then Spells/Runes material reconciliation and Map Elements system research. No new gameplay tests or runtime admissions.",
+      "prior_ci": [
+        48565158740,
+        48565159194,
+        48565158872,
+        48565158969
+      ],
+      "ci": "pending"
     }
   }
 }

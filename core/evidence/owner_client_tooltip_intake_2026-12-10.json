@@ -1,0 +1,1322 @@
+{
+  "schema": 1,
+  "as_of": "2026-12-10",
+  "baseline": "966f6f1fcfb49b6749b5b30f819bbc08a6a58bc7",
+  "source_id": "client_observations",
+  "kind": "owner_supplied_client_ui_reference_intake",
+  "drive_root_id": "1NR01qkCKGP_nbAtWLwe9W1sCJEljbSZl",
+  "originals": "Private Drive, read in place. No raw image redistribution or copying into Git.",
+  "language": "vi-VN",
+  "capture_date_from_filenames": "2026-12-10",
+  "patch": null,
+  "region": null,
+  "policy": "Internal documentary review only. File inventory is not claim coverage. Sample facts are literal visible UI observations, not independent gameplay observations, canonical admission, exact patch or legal-mode proof. Preserve conflicts. Map-specific records require explicit scope; do not import ARAM variants. Existing rights and release gates remain. No raw images in repository.",
+  "counts": {
+    "files": 165,
+    "visually_reviewed": 5,
+    "pending": 160,
+    "gameplay_tests": 0,
+    "canonical_admissions": 0
+  },
+  "folders": [
+    {
+      "name": "Items",
+      "folder_id": "1oWity67YdzSi7yrDu2_DiHinMXuvv4mJ",
+      "count": 22,
+      "files": [
+        {
+          "id": "1CXjwTVMaHBjXmA0_GAicRJ5mFBAJZnY-",
+          "name": "Screenshot_2026-12-10-21-47-56-861_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 943187,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1pzGjQaqSn8mLx33Hj-0FyThkJLaaPt5q",
+          "name": "Screenshot_2026-12-10-21-48-00-520_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 943719,
+          "mime": "image/jpeg",
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "c7eefdc1386781bb3080369a8cc437469cccb22ec6597da29b887ffa987cb0e5",
+            "entity_candidate": "Long Sword / Kiếm Dài",
+            "locator": "right tooltip and highlighted basic item price",
+            "facts": {
+              "gold": 500,
+              "attack_damage": 12
+            },
+            "scope_limit": "Smolder popular-build editor; explicit patch and map not visible."
+          }
+        },
+        {
+          "id": "1pcqh9uvjnfum0UjfKvGO0BNGYmAQAX2U",
+          "name": "Screenshot_2026-12-10-21-48-02-472_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 940107,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1_s6DDkECTG2HT8WvkrVL8wAm28c-zr6y",
+          "name": "Screenshot_2026-12-10-21-48-04-836_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1031428,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1E_nt2RNG1fIpK_5OpbIDIGhMbExKLnje",
+          "name": "Screenshot_2026-12-10-21-48-13-079_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1037877,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1rN0B4AyfqsVOyVBamSiCudi5LWsObA1A",
+          "name": "Screenshot_2026-12-10-21-48-15-941_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1034919,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1-_j2IcWRFOio8w5n0qXgyN9vSAsMyp-J",
+          "name": "Screenshot_2026-12-10-21-48-17-836_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1039913,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1Gy4jy8e23z5sUueXl3MMbMoIdrnvFySW",
+          "name": "Screenshot_2026-12-10-21-48-21-433_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1021519,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1pkaphSI3Plj0p8iPf5x9WcvYISC0NLNO",
+          "name": "Screenshot_2026-12-10-21-48-23-370_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1017996,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1Vaf48VAmkmrRR5gT9Z4yGyvP-J-A6fwr",
+          "name": "Screenshot_2026-12-10-21-48-27-982_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1098660,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1DGjH87DnTKdJ0iskjx85JRKWwvV-G4qn",
+          "name": "Screenshot_2026-12-10-21-48-37-950_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1125720,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1DN4aAbz1L-OGTHXGsRBsl7BEF5QYrDSN",
+          "name": "Screenshot_2026-12-10-21-48-42-096_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1124380,
+          "mime": "image/jpeg",
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "54dd6c6a5c5904bfcb5746fbdcdf22d3f8e0c17ec875702f8e3f33a689e9007b",
+            "entity_candidate": "support starter, shield icon; exact identity not established",
+            "locator": "selected basic item and scrolled right tooltip",
+            "facts": {
+              "displayed_price_gold": 500,
+              "tribute_condition_visible_gems": 3,
+              "ward_bonus_damage": 1,
+              "minion_gold_received_fraction": 0.5,
+              "monster_gold_reduction_fraction": 0.5
+            },
+            "scope_limit": "Tooltip starts mid-sentence; selected item name absent. Do not attach to canonical identity or treat as complete."
+          }
+        },
+        {
+          "id": "1cnXuU39AmtKuh48ycOh-MbvnuQEUbxxB",
+          "name": "Screenshot_2026-12-10-21-48-45-895_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1126326,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1nWzDcUwsVxryqNr7LZPnhE9GqinjBvpN",
+          "name": "Screenshot_2026-12-10-21-48-57-784_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1104155,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1orBnqquw668oqcfjYziamSDahgkOkTmf",
+          "name": "Screenshot_2026-12-10-21-49-02-510_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1134442,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1WSnC20pnhSMlGQYNVe9S8VfEsB6YCPUN",
+          "name": "Screenshot_2026-12-10-21-49-09-569_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1105490,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "15DES2GsBtRPkiPfdLTE63kPiEeDSxfqf",
+          "name": "Screenshot_2026-12-10-21-49-13-857_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1121529,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1K4_v_7UBuu9BerWZIhkESIuoLh2_vA0J",
+          "name": "Screenshot_2026-12-10-21-49-17-495_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1126834,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1zdhhetsZY711kJgexFp5e1t6ILNPO0H2",
+          "name": "Screenshot_2026-12-10-21-49-20-601_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1123050,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1dvJNTpucJd7jYmH6gbcxpxRP3tkBRK6-",
+          "name": "Screenshot_2026-12-10-21-49-25-791_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1107377,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1pL6-z6rJX_ouEC4pE_ZKqgZmTqP4UVXO",
+          "name": "Screenshot_2026-12-10-21-49-30-788_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1134650,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1xh5RSQQOUUX3Kad5cwRo7ijAbDX2EWiU",
+          "name": "Screenshot_2026-12-10-21-49-40-709_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 978350,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        }
+      ]
+    },
+    {
+      "name": "Spells",
+      "folder_id": "1kNBSD6O0S27K_iz7DvJ0t_PzTa_6JIEB",
+      "count": 13,
+      "files": [
+        {
+          "id": "174j_pH3BNyk5uMsraAmIO-GGUQM_C0jq",
+          "name": "Screenshot_2026-12-10-21-42-55-219_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1112584,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1ljbt71Qn7AH2ZRyKjVAd56GhBoohkYrj",
+          "name": "Screenshot_2026-12-10-21-43-03-015_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1260204,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "196MGRnCDJwyBFhwEcodzge27OFvyjMn5",
+          "name": "Screenshot_2026-12-10-21-43-07-066_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1051895,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1-KehM9gZWFfBOeoq8wDafd4_cxLKA-Hq",
+          "name": "Screenshot_2026-12-10-21-43-14-370_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1301265,
+          "mime": "image/jpeg",
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "7f272aa7ce29a8a3bf3a3d1a1f77adc8580e627b3346b60475ec0ebca49a341e",
+            "entity_candidate": "Exhaust / Kiệt Sức",
+            "locator": "bottom spell description",
+            "facts": {
+              "cooldown_s": 100,
+              "initial_slow_fraction": 0.35,
+              "damage_dealt_reduction_fraction": 0.4,
+              "duration_s": 2.5,
+              "slow_decays": true,
+              "target": "selected enemy champion",
+              "displayed_maps": [
+                "Tốc Chiến",
+                "Vực Gió Hú"
+              ]
+            },
+            "scope_limit": "Tooltip, not a measured cast; exact patch not shown."
+          }
+        },
+        {
+          "id": "1xXKxqG_YvN07ky28lCKLbjrSyWxS9Snf",
+          "name": "Screenshot_2026-12-10-21-43-17-649_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1213321,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1pM_14x1owjUmpEgaaVkkatdeccvzlLcZ",
+          "name": "Screenshot_2026-12-10-21-43-21-808_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 932605,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1yCComF6IC3G05lal7DD3vk05wmoAI1yN",
+          "name": "Screenshot_2026-12-10-21-43-25-279_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1244666,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1mpWLJWAbAjoGdZ8sDvJ8gALm4fli0yiD",
+          "name": "Screenshot_2026-12-10-21-43-40-032_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1241562,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "14J1iK77GHMFK8hG4KusDZIwMIaenQrCP",
+          "name": "Screenshot_2026-12-10-21-43-46-896_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1242879,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1gPzvlUPfJX5t-H0P0mmQRnj3zsEA6O9z",
+          "name": "Screenshot_2026-12-10-21-43-57-418_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1234294,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1S16mMOTN6sGBHxzPohp61xJXoLvhERqO",
+          "name": "Screenshot_2026-12-10-21-44-06-630_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1251624,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1118UcDPDMwSZzePA7QbqEa4G8kfZfGyp",
+          "name": "Screenshot_2026-12-10-21-44-10-307_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1230191,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1j8kqH4F5BAyJEnJIoJ70s9grbqedc-Zf",
+          "name": "Screenshot_2026-12-10-21-44-17-841_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1252440,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        }
+      ]
+    },
+    {
+      "name": "Runes",
+      "folder_id": "1M23I-3s_0uwzDaSJKDTGwArQjnoG9tl8",
+      "count": 22,
+      "files": [
+        {
+          "id": "1RPjcSQA1mp-bNL-QgmqQxnXPmwRbE_ym",
+          "name": "Screenshot_2026-12-10-21-44-49-603_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 885688,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "17Zq0nejnO2z7yigPoJZ-xXfx2dsE4vkR",
+          "name": "Screenshot_2026-12-10-21-45-27-776_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 913006,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1ysEXjZk-nrvTbV500zBm1QTkMmvyC8jm",
+          "name": "Screenshot_2026-12-10-21-45-40-589_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 949062,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "16ruRlz4YyvsqgghTcYF_0SkFzDRzquIZ",
+          "name": "Screenshot_2026-12-10-21-45-44-867_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 842588,
+          "mime": "image/jpeg",
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "8c5edf8e827ab36251bc66f2a8e7deb39d821babe75a1065b45e243bb129f396",
+            "locator": "keystone list, center pane",
+            "entities": [
+              {
+                "entity_candidate": "Grasp of the Undying / Quyền Năng Bất Diệt",
+                "facts": {
+                  "combat_interval_s": 3,
+                  "damage_health_icon_coefficient": 0.03,
+                  "heal_health_icon_coefficient": 0.013,
+                  "permanent_health": 8,
+                  "ranged_effect_reduction": 0.6
+                },
+                "scope_limit": "Health icon base not textually defined; do not infer max or bonus health."
+              },
+              {
+                "entity_candidate": "Guardian / Người Bảo Hộ",
+                "facts": {
+                  "ally_radius": 350,
+                  "ability_target_protection_s": 2.5,
+                  "shield_duration_s": 1.5,
+                  "cooldown_s_endpoints": [
+                    55,
+                    25
+                  ],
+                  "shield_base_endpoints": [
+                    40,
+                    165
+                  ],
+                  "bonus_health_coefficient": 0.06,
+                  "ability_power_icon_coefficient": 0.15,
+                  "damage_threshold_endpoints": [
+                    70,
+                    240
+                  ]
+                },
+                "scope_limit": "Level progression endpoints shown, no interpolation inferred."
+              }
+            ],
+            "scope_limit": "Build editor; exact patch and mode not shown."
+          }
+        },
+        {
+          "id": "16iDn2m3mfN6y-o44gvaiznmY9SLvSeP7",
+          "name": "Screenshot_2026-12-10-21-45-50-044_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 859799,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "15DrDFaPEfcrynX02kbXYeuk5lPdyNlFM",
+          "name": "Screenshot_2026-12-10-21-45-57-480_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 914514,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1aY0TJcHE480lAwz7EmF8yi6FWL1iUIA-",
+          "name": "Screenshot_2026-12-10-21-46-05-969_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 940290,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1M5GV8cLJfKO1GWbr_FLvmP0odA8UC7e1",
+          "name": "Screenshot_2026-12-10-21-46-23-804_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 919758,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1eJOkDPHgAKmRRoucsMnrLZjJLS-A3yy5",
+          "name": "Screenshot_2026-12-10-21-46-26-667_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 939520,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "12-qZqBnUoyVL7eZ32aQFObOkvBjaEBUq",
+          "name": "Screenshot_2026-12-10-21-46-31-650_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 940971,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "15IZ6UO36tKjYtOLQ0M-aUpWvHWO76bPH",
+          "name": "Screenshot_2026-12-10-21-46-39-494_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 859315,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "19HQ2fYeqE1nmDz2rjTQ6SDFlrHtHnmYl",
+          "name": "Screenshot_2026-12-10-21-46-41-576_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 844574,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1RiOog0JWUoGybUjtFto5kndqPFwdW-Em",
+          "name": "Screenshot_2026-12-10-21-46-43-734_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 874482,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1A1E7V_fBURxm25YaMiYbfv0KCzKXvK3r",
+          "name": "Screenshot_2026-12-10-21-46-50-210_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 925865,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "12OFUuqae9o8xyk_vXeRyzNnP41Jd3GAG",
+          "name": "Screenshot_2026-12-10-21-46-55-010_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 942308,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1YdLUCj7JOVl-UZoSnz_Xa3XDbNy9V4xe",
+          "name": "Screenshot_2026-12-10-21-46-57-954_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 871448,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1PLImSGvqH5WR5DsEVMZtex0bkJtFv_lE",
+          "name": "Screenshot_2026-12-10-21-46-59-938_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 866546,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1fcIcY7VwfhKKGqN7D5UknuaGr0SzvfOT",
+          "name": "Screenshot_2026-12-10-21-47-06-245_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 891739,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1QrQpAQMGZt1Z5t0SlzH_myzlbgnBWz8C",
+          "name": "Screenshot_2026-12-10-21-47-08-564_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 902077,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1P6PibI0SDCSFvEXWo6rqafUX_mqBksuz",
+          "name": "Screenshot_2026-12-10-21-47-11-949_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 865360,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1A2aFj4QOI920BwwR5bPfPD03iY5muGtI",
+          "name": "Screenshot_2026-12-10-21-47-14-430_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 898344,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1A1wQM-w5xIIvA18n9O7u-c1ITFtsBME4",
+          "name": "Screenshot_2026-12-10-21-47-16-201_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 920656,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        }
+      ]
+    },
+    {
+      "name": "Map Elements",
+      "folder_id": "1Mc9tTiaL9tnqiO2IWLXeLxvjT7hpAyOt",
+      "count": 108,
+      "files": [
+        {
+          "id": "1B4peusgDVKMYKLGUSdKNy6Jo2eFBM8ay",
+          "name": "Screenshot_2026-12-10-21-54-35-503_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1039480,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1dn1D7-zs_RxCWUUeL5wWWfr0KZleUV66",
+          "name": "Screenshot_2026-12-10-21-54-43-670_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1047163,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1O6Lytwi2teJIc7UXmwR7JzctUVXddaRS",
+          "name": "Screenshot_2026-12-10-21-55-00-088_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1029473,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1JUfw5K37H0WUB9EkkVHxY2HbT6jMcDcw",
+          "name": "Screenshot_2026-12-10-21-55-03-575_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1025391,
+          "mime": "image/jpeg",
+          "status": "tooltip_sample_read",
+          "sample": {
+            "sha256": "423b66b55f6d682df90e15f5c3e51f93ac9d093a73142bda7bbf522df3427170",
+            "entity_candidate": "Nexus / Nhà Chính",
+            "locator": "arena guide, Wild Rift map tab; center-left text",
+            "facts": {
+              "trigger": "Nexus damages enemy champion",
+              "buff_duration_s": 3.5,
+              "damage_increase_fraction_per_stack_displayed": 0.4,
+              "max_stacks": 5,
+              "reveals_hidden_nearby": true
+            },
+            "scope_limit": "Partial scroll; range and stacking arithmetic unspecified; no inferred damage formula."
+          }
+        },
+        {
+          "id": "16zxrSH1Mf_iy_QrkkyYDKKIsrYOR_R-i",
+          "name": "Screenshot_2026-12-10-21-55-06-981_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1021406,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1xBZz0-wsiafmGNHp9D5HBD01IMoPkaxQ",
+          "name": "Screenshot_2026-12-10-21-55-11-177_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1040510,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1CdgFNNrxDo5aPBtf6J5jLpwJZH8Vf7k6",
+          "name": "Screenshot_2026-12-10-21-55-34-947_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 993682,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1pmcsdNumn2oezajgKTD6Rb0dgPuIWg_U",
+          "name": "Screenshot_2026-12-10-21-55-39-086_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1003054,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1dAKZeNDlHPLtP1AANvg7rlby79kCXF8h",
+          "name": "Screenshot_2026-12-10-21-55-45-859_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1013402,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1-58APi05Uaz9-F_h_5XFkEIt8Rit79bF",
+          "name": "Screenshot_2026-12-10-21-55-49-860_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1020657,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1SQtDyXIP3yAvwMFWdQRzqRPskvjspYA4",
+          "name": "Screenshot_2026-12-10-21-55-55-175_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1021267,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "12UL0BH5rnLdWCdTbJcw7-38mWLAjR_QX",
+          "name": "Screenshot_2026-12-10-21-55-59-701_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1007310,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1qR8-XVkB9vckGWdAg04Ttiwbwgr63rjO",
+          "name": "Screenshot_2026-12-10-21-56-03-237_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 990134,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1uHI8m4YpJtIdgJ8v6XAHWi5tUzMBZJXd",
+          "name": "Screenshot_2026-12-10-21-56-12-039_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 985823,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1bALSSWn7f293CbZBTUqn3kubS-FdAXX7",
+          "name": "Screenshot_2026-12-10-21-56-14-904_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 987825,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1WXSntLwCxYEdJe5D8fyR8pyn-5d2Ac8B",
+          "name": "Screenshot_2026-12-10-21-56-20-982_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 932924,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1ZEmGINLeLXjxikmAb5MeZXZbQRIUrlFC",
+          "name": "Screenshot_2026-12-10-21-57-19-844_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 934215,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1l3X9oia2bQZJs_0upwHgpEiWboHO0337",
+          "name": "Screenshot_2026-12-10-21-57-22-761_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 947940,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1Q-bOpE4CnPTI_UJIIR35Huh8xU9dALwh",
+          "name": "Screenshot_2026-12-10-21-57-25-259_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 942024,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1H_LAcUV5o8Y7pIPbRB3_OOAFTrhs9M42",
+          "name": "Screenshot_2026-12-10-21-57-27-515_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 965503,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1LD-rPfkFUb1w8QTtOE6xH4Oiwvc07nHl",
+          "name": "Screenshot_2026-12-10-21-57-31-034_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 956320,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1Vu5BpI4f4Fnl3f6h8e7-taOeelmgN_Aa",
+          "name": "Screenshot_2026-12-10-21-57-34-103_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 918043,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1n62FM6vnyCGfncRIChFSajY6p4QdYJdr",
+          "name": "Screenshot_2026-12-10-21-57-39-628_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 915094,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1rx9ftmgQGNUIwuctLjrIdBdbKMmacOKC",
+          "name": "Screenshot_2026-12-10-21-57-42-576_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 901184,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1wISMgbPFEcAbB0kB8hHByWDfOTBat64A",
+          "name": "Screenshot_2026-12-10-21-57-47-569_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 939616,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1cQvdxVAH6LV8vDUs3NGKw5y1JP2SjPr0",
+          "name": "Screenshot_2026-12-10-21-57-50-982_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 903315,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1FqJukLLhQ-gbQRPM9fV8VdMFFq0-p_d1",
+          "name": "Screenshot_2026-12-10-21-57-53-963_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 929283,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1p1FrYo6A-g2HvBPb-r3LVFmCTi16kODS",
+          "name": "Screenshot_2026-12-10-21-57-58-197_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 930501,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1kM-Wz4rrVJCOMS4uMyxKeun3vN6UPwPB",
+          "name": "Screenshot_2026-12-10-21-58-02-900_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 947142,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1HjSrefZxeWoYBDSM_ixcaLrmtopTziYA",
+          "name": "Screenshot_2026-12-10-21-58-06-021_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 934662,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1StnNOvgjVrFEdPUBEZEQRsFyHlINxgqm",
+          "name": "Screenshot_2026-12-10-21-58-09-525_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 932969,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1C5rkbTjy4oKhlHwmuB_XLol94MD9uuLv",
+          "name": "Screenshot_2026-12-10-21-58-11-740_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 899321,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1cL6A5XMmTrvw4dicsUmJUrs4B7nHObCo",
+          "name": "Screenshot_2026-12-10-21-58-16-359_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 912668,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1KKrPj7v_9STl7FrB2BYvjD3lkxHDl9V4",
+          "name": "Screenshot_2026-12-10-21-58-23-334_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 928831,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1mCGP8nboJJobcJ9jw8taNN2vepOSrW31",
+          "name": "Screenshot_2026-12-10-21-58-25-419_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 921933,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1RdlCeBlcoymDc-JQDFG58ijSWFtFGl2L",
+          "name": "Screenshot_2026-12-10-21-58-31-609_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 836244,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1VsBbkqBpYTjtM8EyJsKWawkllg3ps3Uk",
+          "name": "Screenshot_2026-12-10-21-58-37-633_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 991160,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1iFP-RhPDO2cRqAjV38OQznyW1GYOfJik",
+          "name": "Screenshot_2026-12-10-21-58-49-500_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 966363,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1olu4wLaWTQjqk4zyrM_XChvF7YCkixhR",
+          "name": "Screenshot_2026-12-10-21-58-51-823_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 945276,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1qe9XRv7_IOESacj3k_A101UdtTtEE0jr",
+          "name": "Screenshot_2026-12-10-21-58-53-932_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 975943,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1T3iELyT-wzBO2mZtvXeTi5KYmEYrE88h",
+          "name": "Screenshot_2026-12-10-21-59-00-760_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 990418,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1CLNOGZhXJ3gDlCLJ5wBb877vmG_G4xZC",
+          "name": "Screenshot_2026-12-10-21-59-08-139_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 997203,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1ZDCRU59RQ-OqkByY0pqUXFoe42nMxqay",
+          "name": "Screenshot_2026-12-10-21-59-10-305_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 969984,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "10zuItHa8NS3ZEkT0I6gFx3wODquTECrW",
+          "name": "Screenshot_2026-12-10-21-59-15-086_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1114094,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1ijD-DbrwXXYP3-31Gz8pEZXV8jHUzO8s",
+          "name": "Screenshot_2026-12-10-21-59-22-030_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1050185,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1a_Wb3_M3HnkW72tavunzrxbugQ5bUrbF",
+          "name": "Screenshot_2026-12-10-21-59-24-944_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1056039,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "193ixCaTbCBpfl4XV2jj4Gw9k_YpfpueQ",
+          "name": "Screenshot_2026-12-10-21-59-30-057_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1039307,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1-1Y-rlZ_OMW207g_3ar22bx1Rsyncpke",
+          "name": "Screenshot_2026-12-10-21-59-37-450_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 820875,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1nMm1WoSi2h_ZBCCn5pxCkixCbrtz6B-z",
+          "name": "Screenshot_2026-12-10-21-59-42-427_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 907180,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "19JoaoVp1G3q2Uw_gsDnPyze65GWXR9vT",
+          "name": "Screenshot_2026-12-10-21-59-46-083_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 906012,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1n-e-pxo7rar2XhxmjgmZqB7vPrQPrr5t",
+          "name": "Screenshot_2026-12-10-21-59-48-960_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 881830,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1o4stIgSZ7TXBzC4Rh2EQ87dDHVTykE_X",
+          "name": "Screenshot_2026-12-10-21-59-51-230_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 968752,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1Jjl0tPdAf3bvTuO6FHH5v8hh1mK70DAh",
+          "name": "Screenshot_2026-12-10-21-59-53-813_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 952921,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1Yhz2W6PrWAg4EY6N1uRmsdMoGUKDaXpv",
+          "name": "Screenshot_2026-12-10-21-59-57-183_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1084732,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1FjHNzmeZJZKOxHGXO4vTT6j3Eh4TCsc4",
+          "name": "Screenshot_2026-12-10-22-00-00-379_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1106716,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1OJRe_f25Zb2CYpObI3IDdGR72Che4b7Y",
+          "name": "Screenshot_2026-12-10-22-00-03-386_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1096311,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1roG8PhJGhP-EiC5FsjE_wxHeYJ1mxtKt",
+          "name": "Screenshot_2026-12-10-22-00-06-131_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1122231,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "18mzcaZlvHuhGgsuxIiox505ZvjHBXoPj",
+          "name": "Screenshot_2026-12-10-22-00-08-231_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1093670,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1tc6OU6FAgFjw1ylxt_9J4uf_bbo7UvsI",
+          "name": "Screenshot_2026-12-10-22-00-12-652_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1120925,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1xubm-UawhrX_1pL53IDAYcCbZ9o6CszK",
+          "name": "Screenshot_2026-12-10-22-00-16-072_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1140146,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1KiUNs1tjq5PvaSDBelx9hnP70hvS4A5i",
+          "name": "Screenshot_2026-12-10-22-00-21-543_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 979864,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1VflDdU3nVND3PL1o7np3suCjiA6BGExL",
+          "name": "Screenshot_2026-12-10-22-00-23-530_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 939180,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1SXGf5ENbVf2oU62okWfaYifLLVI3YR73",
+          "name": "Screenshot_2026-12-10-22-00-28-881_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 974209,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1weoIh1X3Ry5gpTT3zEb_yZ_o-yy8iRPH",
+          "name": "Screenshot_2026-12-10-22-00-33-295_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1001516,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1I6yZpjU56VBzc9StLZCNC0RIclF0WZox",
+          "name": "Screenshot_2026-12-10-22-00-40-370_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 978249,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1j3PolE7ybzmbomqO7FIkQD8iK2Q_p074",
+          "name": "Screenshot_2026-12-10-22-00-42-210_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 952196,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1HssSKORfTZswgg_5j0Dn3Y1Tt_F_8LQD",
+          "name": "Screenshot_2026-12-10-22-01-02-941_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 969378,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1mcUGufIgLsBBWVD_YlKRvIn-ZJ0O7MtA",
+          "name": "Screenshot_2026-12-10-22-01-06-534_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 961578,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1zTGWnXT_18YKBscaqqvxBBOkef0q01Wd",
+          "name": "Screenshot_2026-12-10-22-01-11-328_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 966549,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1zb86LJ9PLeVeN43mE-1Y46ovMzpS98Ki",
+          "name": "Screenshot_2026-12-10-22-01-17-395_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 948583,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1Ki8VGoEgBKgmZLyv1JZG5E9bwuozAAKh",
+          "name": "Screenshot_2026-12-10-22-01-21-463_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 964643,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1IwakmjlJfyer34MJMBk0FwI7QfEkujpv",
+          "name": "Screenshot_2026-12-10-22-01-25-181_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 960994,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1yk-fLK65umj11T5xj5xScdbGC4ZqXqDv",
+          "name": "Screenshot_2026-12-10-22-01-28-096_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 958993,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1_97c68eNBcBaIyg7Vv79omu1zgG9R1bn",
+          "name": "Screenshot_2026-12-10-22-01-30-495_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 913086,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1kAgEfIbdcRyZBnbrisMnD5cMv9omQyI6",
+          "name": "Screenshot_2026-12-10-22-01-33-465_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 948722,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1FZFV1Tkm0ln3Q7-MZkh1_OwDkPkug9OG",
+          "name": "Screenshot_2026-12-10-22-01-42-856_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 948927,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1SIhyVS4d0KpKCwgqt2pJNTkNLj9L6zd0",
+          "name": "Screenshot_2026-12-10-22-01-45-522_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 960139,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1jCKD3ky-p213fnDbBE0bHl5dS056pkL5",
+          "name": "Screenshot_2026-12-10-22-01-50-148_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 938772,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1DcxIOtgaYe3nxplsWtsYOazbXsE1dxkF",
+          "name": "Screenshot_2026-12-10-22-02-15-934_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1002486,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1Wq1P2DVwmjkLLqkb5J8-NF-nsmvxax8G",
+          "name": "Screenshot_2026-12-10-22-02-21-582_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1016094,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1Vw3cIM9EBFYLQYjiXC1tWOUBX812I6n8",
+          "name": "Screenshot_2026-12-10-22-02-24-300_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 984246,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1n024403ttQvRvoA4KdzOZrVc0pUwmnJ1",
+          "name": "Screenshot_2026-12-10-22-02-31-565_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 890132,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1xK0vDg2nu6CSuu9bMXg4-m4WupPgz7gf",
+          "name": "Screenshot_2026-12-10-22-02-41-339_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 891830,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1Jgj2xU425XE6C2zCZZLBHYgGocAFft5y",
+          "name": "Screenshot_2026-12-10-22-02-44-699_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 956990,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1zpO_96a8ETEqRTyrBn9Kj57fVemp8MV3",
+          "name": "Screenshot_2026-12-10-22-02-46-783_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 948560,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "19Y1BRVHaALBk171VwyRvlyU-zpbLBpsV",
+          "name": "Screenshot_2026-12-10-22-02-49-160_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 977321,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1w0aKfGbYEH4S6z-vlRPsRFKHGUfF_tK_",
+          "name": "Screenshot_2026-12-10-22-02-51-216_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 951417,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1oic4-PahWD5582PMqqHk_ctUzAdKIV9g",
+          "name": "Screenshot_2026-12-10-22-02-56-376_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 795480,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1yUg-rBh8BfUarWPosGsa7SJf5VuG2IjY",
+          "name": "Screenshot_2026-12-10-22-02-58-909_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 837650,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1Dtln74u25CisuXjszG92sz0fU5Y_cgjI",
+          "name": "Screenshot_2026-12-10-22-03-01-159_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 824228,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "10ZxgKiKBcEJBihGnLBEcX4iS9mW8eVnm",
+          "name": "Screenshot_2026-12-10-22-03-06-498_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 792043,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1qaKWLa33BDOowkZf1efMxAPoQ17aM_VU",
+          "name": "Screenshot_2026-12-10-22-03-08-731_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 829495,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1r7dZP9fi38Cmz3rvaa1PSb8HF1r2XMjy",
+          "name": "Screenshot_2026-12-10-22-03-10-306_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 817188,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "12Ra6EpxSwM6LD06_mmcssDllyg8v40Jq",
+          "name": "Screenshot_2026-12-10-22-03-13-334_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 800893,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "18rXQA9BmN4DP-gJwSyalaj8H5yhvNbZa",
+          "name": "Screenshot_2026-12-10-22-03-15-525_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 837664,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1zq3ecSdkjDQkakm2SRaECRGAu-4_F-rG",
+          "name": "Screenshot_2026-12-10-22-03-18-425_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 831063,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "12AmzYsPkjA2TLoGUHXFk-u-msZ9rUjOR",
+          "name": "Screenshot_2026-12-10-22-03-21-761_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 832513,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1zKhnRxF6Vt5FNhktxV-zi7QjLXdADYeI",
+          "name": "Screenshot_2026-12-10-22-03-24-109_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 861205,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1gtHeb7j7xOS6gNEDWSMe8FFSd3Pc_wn8",
+          "name": "Screenshot_2026-12-10-22-03-28-261_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 794922,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1Az0RBtKt5cY5TljROpuWo-eKetfYwxVw",
+          "name": "Screenshot_2026-12-10-22-03-30-730_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 846529,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1XN-NZAQ4TjOTG-MQPkXWb233F5QVH4QR",
+          "name": "Screenshot_2026-12-10-22-03-35-082_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 838996,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1wfa2DPig3d__iRlAEY095RL-IO2kAoGE",
+          "name": "Screenshot_2026-12-10-22-04-46-979_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1507819,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "18PwFA_CliKJv1_ZOF2OCRe1Zru_rsTt2",
+          "name": "Screenshot_2026-12-10-22-04-49-976_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1524116,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1jLzYH0jFzoZBGG6vmCmp1yVG10V1G6Hl",
+          "name": "Screenshot_2026-12-10-22-04-51-522_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1554547,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1XdnsywzKmErK9VKKCvahZVxgEWlIk3pa",
+          "name": "Screenshot_2026-12-10-22-05-45-189_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1454199,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1i_unRdx4chXeXSm_Kw5MQK1e8iq_XvYh",
+          "name": "Screenshot_2026-12-10-22-05-59-485_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1445101,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1w1mtJOlsbfe9AS8-TKLFnMpgQwbQwUOf",
+          "name": "Screenshot_2026-12-10-22-06-05-939_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1442351,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        },
+        {
+          "id": "1oH3HsXg-1UG-iyHufvFn6XG3OUxdqQtm",
+          "name": "Screenshot_2026-12-10-22-06-10-110_com.riotgames.league.wildriftvn.jpg",
+          "bytes": 1456948,
+          "mime": "image/jpeg",
+          "status": "pending_visual_review"
+        }
+      ]
+    },
+    {
+      "name": "Champions",
+      "folder_id": "1gH3vrbwP50vo3YMkiAhvUjKRTiuD_2xY",
+      "count": 0,
+      "files": []
+    }
+  ],
+  "workflow": [
+    "Continue active single-item source depth first; use screenshots to identify item/category/price/visible stat fields, match exact identity and scope before source reconciliation.",
+    "Reconcile spell and rune component claims and prior static pair dispositions only where new evidence is material; tooltip alone cannot prove pair interaction.",
+    "Route Map Elements to existing systems/objective/economy queue; read adjacent screenshots for scrolled descriptions; do not infer hidden fields.",
+    "Champions folder currently empty; leave champion-specific interactions deferred.",
+    "Record exact image ID, locator, hash when raw read, capture context, source conflict, review state and scope; retain unresolved fields and existing canonical gates."
+  ],
+  "validation": {
+    "unique_file_ids": true,
+    "all_jpeg": true,
+    "raw_sha256_for_sample_count": 5,
+    "independent_review": false,
+    "ci": "pending"
+  },
+  "rollback": "Revert intake commit only; leave Drive originals unchanged."
+}
