@@ -231,6 +231,32 @@ def single_item_gap_counter(projection, closure, intake):
                           "status": defaults[dim], "evidence_state": evidence[dim]["state"],
                           "reference_count": len(evidence[dim]["references"]), "current_admission": False}
             cell_evidence[key] = _tokens(evidence[dim]["references"]) | _tokens(list(ow.values()))
+    # A manually reviewed publisher clause can identify a dimension even when
+    # the parameter-name classifier cannot (for example, prose-only triggers).
+    # Bind it to the exact existing scoped publisher row; no generic URL grant.
+    for d in policy["dimension_decisions"]:
+        if "publisher_patch" not in d:
+            continue
+        key = d["id"]
+        if key not in cells or cells[key]["dimension"] not in {
+                "all_effect_components", "activation_and_targets",
+                "timing_and_limits", "exceptions_and_variants"}:
+            raise ValueError("invalid publisher dimension review")
+        row = row_index[cells[key]["entity_id"]]
+        matches = [p for p in row["publisher_depth"]
+                   if p["source_patch"] == d["publisher_patch"]
+                   and p["source_id"] == "riot_global"
+                   and p["map"] == "summoners_rift"
+                   and p["mode"] == "standard_balance"
+                   and p["current_admission"] is False
+                   and d["evidence"] == [p["source_locator"]]]
+        if len(matches) != 1 or d["status"] != ADDRESSED:
+            raise ValueError("invalid publisher dimension evidence")
+        cell_evidence[key].add(matches[0]["source_locator"])
+        cells[key]["reviewed_publisher_reference"] = {
+            "source_patch": matches[0]["source_patch"],
+            "source_locator": matches[0]["source_locator"],
+            "current_admission": False}
     _decisions(policy["dimension_decisions"], cells, cell_evidence)
     counts = Counter(c["status"] for c in cells.values())
     ic = Counter(i["status"] for i in issues.values())

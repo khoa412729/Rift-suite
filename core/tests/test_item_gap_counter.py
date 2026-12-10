@@ -109,3 +109,21 @@ class ItemGapCounter(unittest.TestCase):
         bad["gap_counter_policy"]["publisher_questions"][0]["source_locator"] = "invalid"
         with self.assertRaises(ValueError):
             single_item_gap_counter(self.projection, bad, self.intake)
+
+    def test_explicit_publisher_dimension_review_scope(self):
+        cells = {c["id"]: c for c in self.result["cells"]}
+        item = cells["item:phantom-dancer|activation_and_targets"]
+        self.assertEqual(item["status"], "reference_addressed")
+        self.assertEqual(item["reviewed_publisher_reference"]["source_patch"], "7.3")
+        self.assertFalse(item["reviewed_publisher_reference"]["current_admission"])
+        self.assertEqual(cells["item:relic-shield|exceptions_and_variants"]["status"], "reference_addressed")
+        bad = deepcopy(self.closure)
+        d = next(x for x in bad["gap_counter_policy"]["dimension_decisions"] if x["id"] == item["id"])
+        d["publisher_patch"] = "7.2"
+        with self.assertRaises(ValueError):
+            single_item_gap_counter(self.projection, bad, self.intake)
+        bad = deepcopy(self.closure)
+        d = next(x for x in bad["gap_counter_policy"]["dimension_decisions"] if x["id"] == item["id"])
+        d["evidence"] = ["https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"]
+        with self.assertRaises(ValueError):
+            single_item_gap_counter(self.projection, bad, self.intake)

@@ -3331,6 +3331,2132 @@
           "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
         ],
         "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:kircheis-shard|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "40 magic damage proc; attacks reduce its cooldown. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:kircheis-shard|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Damage to an enemy champion triggers proc. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:kircheis-shard|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "25s cooldown; each attack removes 1s. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:phage|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Flat movement reward on attack. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:phage|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Basic attack hitting a unit. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:phage|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "2s duration. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:phage|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "20 melee / 10 ranged; non-stacking. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:mejai-s-soulstealer|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Glory stacks add AP and unlock movement bonus. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "4.4"
+      },
+      {
+        "id": "item:mejai-s-soulstealer|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Champion kills/assists grant stacks; death loses stacks. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "4.4"
+      },
+      {
+        "id": "item:mejai-s-soulstealer|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "30 cap, death removes 10; movement threshold 10. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "4.4"
+      },
+      {
+        "id": "item:mejai-s-soulstealer|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Melee and ranged kills yield distinct stacks. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "4.4"
+      },
+      {
+        "id": "item:fated-ashes|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Historical burn plus monster bonus; conflicting later amount retained. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:fated-ashes|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s burn duration. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:fated-ashes|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Separate monster bonus. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:riftmaker|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Combat damage ramp, full-ramp omnivamp and bonus-health AP. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:riftmaker|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Enemy champion combat; vamp gated at maximum ramp. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:riftmaker|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "2% per second up to 8%. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:riftmaker|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Melee/ranged omnivamp split; only at full ramp. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:frozen-heart|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "650-unit aura reach; no temporal timer asserted. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:frozen-heart|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Enemy champions in aura, not all unit classes. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:amaranth-s-twinguard|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Full-stack benefit ends on leaving combat; tenacity is temporary. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:phantom-dancer|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Attack speed and movement stacks. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:phantom-dancer|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Basic attack against champion. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:phantom-dancer|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Five stacks; 6s duration. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:force-of-nature|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Magic-damage stack system and full-stack movement/MR. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:force-of-nature|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Champion magic damage grants stacks; damage to enemy champion refreshes. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:force-of-nature|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Four stacks, 7s duration. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:force-of-nature|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Old magic damage reduction removed; full-stack benefit distinct. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:spellslinger-s-shoes|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Extra true damage to minions. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:spellslinger-s-shoes|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Basic attacks and active ability hits on minions. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:spellslinger-s-shoes|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Minion-specific bonus. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:chainlaced-crushers|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Level-based and max-health shield terms. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:chainlaced-crushers|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Champion magic damage triggers shield. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:chainlaced-crushers|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "12s cooldown. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:chainlaced-crushers|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Magic damage predicate; level scaling endpoints not interpolation. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:armored-advance|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Champion attack reduction and health-scaled shield. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:armored-advance|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Champion physical damage triggers shield. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:armored-advance|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "12s cooldown. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:armored-advance|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Champion attacks have separate reduction; physical shield predicate. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:gunmetal-greaves|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "On-hit heal and movement buff; later heal delta separate. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:gunmetal-greaves|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "On-hit healing reference. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:gunmetal-greaves|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "2s movement buff. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:gunmetal-greaves|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Ranged movement bonus is lower. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:berserker-s-greaves|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Patch records on-hit heal amount (5); other effects not restated. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3g"
+      },
+      {
+        "id": "item:immortal-treads|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Adaptive offense, omnivamp stacks and health-dependent damage/heal-shield bonuses. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:immortal-treads|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Takedowns increase omnivamp; health threshold selects bonus. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:immortal-treads|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Omnivamp capped at 10%. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:immortal-treads|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Above/below health branches; equality unknown. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:gluttonous-greaves|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Adaptive offense and accumulating omnivamp. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:gluttonous-greaves|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Takedown increases omnivamp. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:gluttonous-greaves|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "0.5 percentage point per takedown; 10% cap. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:crimson-lucidity|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Summoner spell haste and temporary movement. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:crimson-lucidity|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "4s movement duration and per-ability interval. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:crimson-lucidity|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Melee/ranged movement split. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:plated-steelcaps|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Champion attack damage reduction reference. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:plated-steelcaps|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Champion attack damage. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:plated-steelcaps|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Champion attack scope; no general damage reduction. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:manamune|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Charge accepts attack or mana expenditure; capped charge is separate from max-mana AD scaling. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:archangel-s-staff|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Mana charge increment in patch delta. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:seraph-s-embrace|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Max-mana AP and shield terms; later shield change remains separate. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:seraph-s-embrace|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "70s cooldown. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:whispering-circlet|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Harmony, mana refund and stacking mana charge. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:whispering-circlet|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Mana expenditure grants charge; automatically upgrades at cap. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:whispering-circlet|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "700 cap; up to two activations per 10s. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:whispering-circlet|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Mana spend only; automatic transformation. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:diadem-of-songs|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Harmony, refund and periodic ally healing; subsequent ratio changes separate. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:diadem-of-songs|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Nearby lowest-health ally when owner or recent recipient is fighting. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:diadem-of-songs|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "1s period, 3s combat window and 800 range. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:diadem-of-songs|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Recent recipient can establish combat condition; tie handling unknown. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:infinity-edge|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Normal crit multiplier 2.3; old Limit Break removed. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:infinity-edge|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Critical strike damage. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:infinity-edge|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Old Limit Break no longer part of this version; champion-specific exceptions deferred. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:serylda-s-grudge|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Armor penetration and health-gated slow; old Frostbite removed. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:serylda-s-grudge|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Active ability or empowered attack against target below 60% health. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:serylda-s-grudge|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "1s slow. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:serylda-s-grudge|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Health-gated proc; former Frostbite removed. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:mortal-reminder|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Armor penetration and wounds effect. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:mortal-reminder|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Physical damage to enemy champion. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:mortal-reminder|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s wounds. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:mortal-reminder|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Champion physical-damage gate. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:ardent-censer|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Attack-speed buff and on-hit magic damage for eligible recipients. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:ardent-censer|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Heal/shield another allied champion buffs owner and ally. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:ardent-censer|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "6s duration. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:ardent-censer|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Self-only trigger excluded; two recipients. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:hexoptics-c44|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Distance-based attack amplification and temporary range increase. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:hexoptics-c44|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Attack distance affects amp; qualifying champion death grants range. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:hexoptics-c44|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s credit window; 8s range buff. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:hexoptics-c44|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Amplification capped at 10%; distance reaches cap at 550. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:stormrazor|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Energized bonus magic damage and temporary movement; later balance delta separate. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:stormrazor|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Movement and attacks build Energized. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:stormrazor|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "1.5s movement buff. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:rapid-firecannon|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Energized magic damage and extra attack range. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:rapid-firecannon|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Energized attack. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:rapid-firecannon|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Added range capped at 150. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:rapid-firecannon|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Range modifier capped, not total attack range. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:immortal-shieldbow|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Lifeline shield at low health. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:immortal-shieldbow|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Damage crossing 35% health threshold. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:immortal-shieldbow|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s shield, 70s cooldown. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:immortal-shieldbow|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Different melee/ranged shield endpoints. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:statikk-shiv|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Energized chain damage and extra charge per attack. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:statikk-shiv|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Energized attack; basic attacks add extra charge. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:statikk-shiv|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Level breakpoints govern bounce cap. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:statikk-shiv|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Champion vs minion/monster damage split; secondary hits apply on-hit. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:bloodthirster|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Overheal from lifesteal becomes shield. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:bloodthirster|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Lifesteal overheal. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:bloodthirster|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Level-dependent shield cap endpoints. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:bloodthirster|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Old crit/health/physical vamp stats removed; shield uses lifesteal overheal. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:essence-reaver|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Spellblade damage plus mana restoration. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:essence-reaver|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Cast ability then attack. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:essence-reaver|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "10s window, 1.5s cooldown. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:essence-reaver|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Crit-scaled flat contribution distinct from base-AD term. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:the-collector|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Execute threshold, incremental threshold and bonus gold. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:the-collector|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Damage leaves enemy champion below execute threshold. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:the-collector|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Champion-only execute condition. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:kraken-slayer|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Third-hit physical damage with missing-health amplification. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:kraken-slayer|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Third eligible attack. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:kraken-slayer|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Every third attack; amplification capped at 75%. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:kraken-slayer|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Distinct melee/ranged base endpoints. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:guinsoo-s-rageblade|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Extra on-hit only at max stacks; former crit restriction removed. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:wit-s-end|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Basic attack bonus magic damage. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:wit-s-end|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Basic attack on-hit. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:terminus|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "On-hit magic damage and alternating resistance/penetration stacks. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:terminus|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Alternating attack effects. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:terminus|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Three-stack cap. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:terminus|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Light/dark effects are separate. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:runaan-s-hurricane|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Two secondary bolts, each with damage ratio. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:runaan-s-hurricane|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Secondary attack bolts. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:runaan-s-hurricane|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Two bolts per eligible attack. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:runaan-s-hurricane|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Secondary bolts can crit/apply on-hit; Wind Blade removed. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:imperial-mandate|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "CC-specific ability haste and damage-amplifying mark. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:imperial-mandate|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Enemy champion CC creates mark. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:imperial-mandate|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "4s mark duration. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:imperial-mandate|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "CC-only haste and champion mark predicate. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:harmonic-echo|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Secondary heal/shield with distinct ratios. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:harmonic-echo|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Heal/shield allied champion. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:harmonic-echo|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Secondary self excluded; fallback original ally if no alternate. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:zeke-s-convergence|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Ultimate haste, damaging/slowing storm. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:zeke-s-convergence|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Ultimate cast; proximity or timeout starts storm. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:zeke-s-convergence|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "5s storm and maximum 5s delay. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:zeke-s-convergence|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Enemy champion proximity or timeout branches. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:yordle-trap|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Movement/attack-speed empowerment and eligible kill gold. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:yordle-trap|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Slow or immobilize enemy champion. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:yordle-trap|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "8s melee / 4s ranged. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:yordle-trap|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Melee/ranged duration and attack-speed splits; nearby allies benefit. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:mantle-of-the-twelfth-hour|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Bonus health, heal, temporary size/tenacity/movement. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:mantle-of-the-twelfth-hour|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Damage crossing 30% health threshold. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:mantle-of-the-twelfth-hour|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "5s duration. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:mantle-of-the-twelfth-hour|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Health gain distinct from healing; armor/MR/health terms separate. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:abyssal-mask|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Nearby enemy champion magic damage amplification. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:abyssal-mask|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Enemy champion within aura. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:abyssal-mask|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "6.5m aura reach. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:abyssal-mask|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Champion-only aura; no units conversion. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:youmuu-s-ghostblade|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Out-of-combat movement; former Spectral Haste removed. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:youmuu-s-ghostblade|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Leaving enemy-champion combat. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:youmuu-s-ghostblade|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s out-of-combat delay. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:youmuu-s-ghostblade|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Melee/ranged flat movement differs. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:nashor-s-tooth|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Publisher explicitly uses bonus AP rather than total AP; Magic Fang removed. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:sunfire-aegis|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Periodic Immolate; former Flametouch removed. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:sunfire-aegis|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "In combat against nearby units. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:sunfire-aegis|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "1s period. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:sunfire-aegis|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Minion/monster multipliers differ; historical stacking replaced. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:cryptbloom|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Takedown-triggered healing nova. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:cryptbloom|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Enemy champion death within damage credit window; heals allies. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:cryptbloom|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s credit window; 60s cooldown. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:cryptbloom|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Champion death gate and allied healing. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:bloodletter-s-curse|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Stacking magic-resistance reduction. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:bloodletter-s-curse|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Ability/passive magic damage against champion. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:bloodletter-s-curse|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "6s duration; 30% cap. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:bloodletter-s-curse|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Ability/passive damage scope. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:banshee-s-veil|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "One hostile ability spell shield. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:banshee-s-veil|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Next hostile ability. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:banshee-s-veil|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "30s cooldown. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:verdant-barrier|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Single hostile-ability shield. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:verdant-barrier|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Next hostile ability. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:verdant-barrier|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "65s cooldown after 50s predecessor; earlier 30s lineage unresolved. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-72e/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2e"
+      },
+      {
+        "id": "item:liandry-s-torment|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Max-health burn and combat ramp. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:liandry-s-torment|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Enemy champion combat for Madness. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:liandry-s-torment|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "2% amp per second up to 6%. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:cosmic-drive|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Temporary movement from damage. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:cosmic-drive|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Magic/true damage to champion. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:cosmic-drive|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "4s movement duration. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:cosmic-drive|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Champion magic/true damage only. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:lost-chapter|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Mana restoration on level-up. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:lost-chapter|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Level-up. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:lost-chapter|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "3s restoration. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:haunting-guise|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Combat damage amplification ramp. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:haunting-guise|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Enemy champion combat. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:haunting-guise|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "2% per second, capped at 6%. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:infinity-orb|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Low-health critical effect threshold (40%); other terms not restated. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:luden-s-echo|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Missing secondary targets contribute additional main-target damage. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:staff-of-flowing-water|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "AP and haste buff for healer and ally. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:staff-of-flowing-water|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Heal or shield another allied champion. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:staff-of-flowing-water|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "6s duration. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:staff-of-flowing-water|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Self excluded; both recipients gain buff. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.3"
+      },
+      {
+        "id": "item:hextech-rocketbelt|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Repeat missile damage reduction applies to champions/monsters; no minion inference. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:seeker-s-armguard|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Self stasis with action lockout and immunity. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:seeker-s-armguard|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Self activation. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:seeker-s-armguard|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "2.5s stasis; historical cooldown superseded separately. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:seeker-s-armguard|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Untargetable and damage immune; movement, attacks, abilities, items disabled. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:gargoyle-stoneplate|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Self shield decays; exact decay curve unknown. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:mikael-s-blessing|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Suppression/airborne exceptions explicitly apply to immunity; initial cleanse separately unresolved. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "7.2"
+      },
+      {
+        "id": "item:sterak-s-gage|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Historical shield decay uses current shield value; partial absorption does not force early zero. Scoped historical publisher reference, not full current behavior.",
+        "evidence": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/"
+        ],
+        "reviewed_at": "2026-12-10",
+        "publisher_patch": "4.4"
+      },
+      {
+        "id": "item:tear-of-the-goddess|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Mana refund and charge accumulation are separate effects. Owner-visible tooltip scope only; unshown event ordering/edge cases not inferred.",
+        "evidence": [
+          "4d53f88e7ca2ec5ce69766e6ebcd3ee3226cdff32d97b7e4f9ed8c1536eed59c"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:tear-of-the-goddess|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "One Tear-family item allowed. Owner-visible tooltip scope only; unshown event ordering/edge cases not inferred.",
+        "evidence": [
+          "4d53f88e7ca2ec5ce69766e6ebcd3ee3226cdff32d97b7e4f9ed8c1536eed59c"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:relic-shield|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Tribute, execute, income sharing/reduction, ward damage and quest upgrade are documented across scrolls. Owner-visible tooltip scope only; unshown event ordering/edge cases not inferred.",
+        "evidence": [
+          "74478e06c5f4482414f167d6631621bc35c825a38b3b690285914991843a1990",
+          "a7c0b102ffd52ff817bd19963cb87fdc8a776a4b10f1166e9949b2fdc91f6d54",
+          "54dd6c6a5c5904bfcb5746fbdcdf22d3f8e0c17ec875702f8e3f33a689e9007b",
+          "39377db4fd96041b64d2cadcfbc9d8e01de539516061d2d6fc3fd79cdffe396a"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:relic-shield|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "One active team copy; minion/monster income and ward-reveal branches; upgrade after 750 quest gold. Owner-visible tooltip scope only; unshown event ordering/edge cases not inferred.",
+        "evidence": [
+          "74478e06c5f4482414f167d6631621bc35c825a38b3b690285914991843a1990",
+          "a7c0b102ffd52ff817bd19963cb87fdc8a776a4b10f1166e9949b2fdc91f6d54",
+          "54dd6c6a5c5904bfcb5746fbdcdf22d3f8e0c17ec875702f8e3f33a689e9007b",
+          "39377db4fd96041b64d2cadcfbc9d8e01de539516061d2d6fc3fd79cdffe396a"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:spectral-sickle|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Tribute, full-charge minion-death trigger, shared gold, ward damage and quest upgrade documented. Owner-visible tooltip scope only; unshown event ordering/edge cases not inferred.",
+        "evidence": [
+          "eb25a708b4915b328f5900723a7d64473cfdad2694b77e507741d50bcdaa6c4a",
+          "4213f991efa41ef9a05dc182a3977a9186fcc8f5c258e66a82f0eb91ab46d549",
+          "88a584c20a1bc007e927c937743d97443702c330495e3009c074ac3f9c7406be",
+          "799f661d85e09d9737c57369e9aded3824f4b60aa532f6e3b4b1dcb37c203c25"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:spectral-sickle|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "One active team copy; nearest-ally credit, reduced monster gold, ward reveal and quest branches. Owner-visible tooltip scope only; unshown event ordering/edge cases not inferred.",
+        "evidence": [
+          "eb25a708b4915b328f5900723a7d64473cfdad2694b77e507741d50bcdaa6c4a",
+          "4213f991efa41ef9a05dc182a3977a9186fcc8f5c258e66a82f0eb91ab46d549",
+          "88a584c20a1bc007e927c937743d97443702c330495e3009c074ac3f9c7406be",
+          "799f661d85e09d9737c57369e9aded3824f4b60aa532f6e3b4b1dcb37c203c25"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:bulwark-of-the-mountain|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Periodic gold, health and adaptive offense growth; ward damage and partner movement buffs. Owner-visible tooltip scope only; unshown event ordering/edge cases not inferred.",
+        "evidence": [
+          "da71a43a941e4d82f06e0a40e36cc4dacb8ef8fb9919cd38b7b800ad24474497",
+          "d57db825a339256337662bbcd88b9ecc9f4a08b7b398e27a3e2e61e021f17bc9"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:bulwark-of-the-mountain|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Upgrade-only; revealed ward predicate; out-of-combat partner movement has distance branch. Owner-visible tooltip scope only; unshown event ordering/edge cases not inferred.",
+        "evidence": [
+          "da71a43a941e4d82f06e0a40e36cc4dacb8ef8fb9919cd38b7b800ad24474497",
+          "d57db825a339256337662bbcd88b9ecc9f4a08b7b398e27a3e2e61e021f17bc9"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:black-mist-scythe|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Periodic gold/health/adaptive growth plus ward damage and partner movement. Owner-visible tooltip scope only; unshown event ordering/edge cases not inferred.",
+        "evidence": [
+          "9dde755ee04d9335ae8b2d8f4fd8e22e97aefd4ebae1825906f1cb3e56999dbf",
+          "63ed7bf9ccc55b9a17589a0c9d366257f418237d77f5cdcfa464fed60343dd1b"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:black-mist-scythe|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Upgrade-only; revealed ward predicate; out-of-combat partner movement changes beyond distance threshold. Owner-visible tooltip scope only; unshown event ordering/edge cases not inferred.",
+        "evidence": [
+          "9dde755ee04d9335ae8b2d8f4fd8e22e97aefd4ebae1825906f1cb3e56999dbf",
+          "63ed7bf9ccc55b9a17589a0c9d366257f418237d77f5cdcfa464fed60343dd1b"
+        ],
+        "reviewed_at": "2026-12-10"
       }
     ],
     "issue_decisions": [
@@ -3548,6 +5674,519 @@
         "reason": "Secondary target selection and radius, missing-target redistribution order.",
         "source_patch": "7.3",
         "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:kircheis-shard",
+        "field": "publisher_detail_kircheis_shard",
+        "reason": "Exact damage-event predicate and cooldown floor/order.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:phage",
+        "field": "publisher_detail_phage",
+        "reason": "Refresh policy and qualifying unit edge cases.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:mejai-s-soulstealer",
+        "field": "publisher_detail_mejai_s_soulstealer",
+        "reason": "Current shop status and simultaneous kill/death ordering.",
+        "source_patch": "4.4",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:fated-ashes",
+        "field": "publisher_detail_fated_ashes",
+        "reason": "Reapplication, eligibility and tick basis; existing damage conflict remains.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:riftmaker",
+        "field": "publisher_detail_riftmaker",
+        "reason": "Ramp reset, first tick and damage ordering.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:frozen-heart",
+        "field": "publisher_detail_frozen_heart",
+        "reason": "Aura edge/refresh and attack-speed calculation order.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:phantom-dancer",
+        "field": "publisher_detail_phantom_dancer",
+        "reason": "Refresh, stack decay and target transfer.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:force-of-nature",
+        "field": "publisher_detail_force_of_nature",
+        "reason": "Refresh at cap, mixed damage events and expiry.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:spellslinger-s-shoes",
+        "field": "publisher_detail_spellslinger_s_shoes",
+        "reason": "Multi-hit cadence and other target behavior.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:chainlaced-crushers",
+        "field": "publisher_detail_chainlaced_crushers",
+        "reason": "Shield duration, level curve and cooldown start.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:armored-advance",
+        "field": "publisher_detail_armored_advance",
+        "reason": "Shield expiry, damage order and level curve.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:gunmetal-greaves",
+        "field": "publisher_detail_gunmetal_greaves",
+        "reason": "Movement trigger details and heal eligibility.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:berserker-s-greaves",
+        "field": "publisher_detail_berserker_s_greaves",
+        "reason": "Full on-hit eligibility, timing and remaining components.",
+        "source_patch": "7.3g",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:immortal-treads",
+        "field": "publisher_detail_immortal_treads",
+        "reason": "Health snapshot, threshold equality and stack ordering.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:gluttonous-greaves",
+        "field": "publisher_detail_gluttonous_greaves",
+        "reason": "Takedown credit and persistence.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:crimson-lucidity",
+        "field": "publisher_detail_crimson_lucidity",
+        "reason": "Exact ability trigger and haste stacking.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:plated-steelcaps",
+        "field": "publisher_detail_plated_steelcaps",
+        "reason": "Eligible attack payload and damage-resolution order.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:archangel-s-staff",
+        "field": "publisher_detail_archangel_s_staff",
+        "reason": "Full charge predicates, limits and upgrade details not restated.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:seraph-s-embrace",
+        "field": "publisher_detail_seraph_s_embrace",
+        "reason": "Shield trigger, duration and mana sampling.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:whispering-circlet",
+        "field": "publisher_detail_whispering_circlet",
+        "reason": "Mana cost refund order and charge reset.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:diadem-of-songs",
+        "field": "publisher_detail_diadem_of_songs",
+        "reason": "Target tie-break, health metric and combat window renewal.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:infinity-edge",
+        "field": "publisher_detail_infinity_edge",
+        "reason": "Crit overrides and champion-specific rules deferred.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:serylda-s-grudge",
+        "field": "publisher_detail_serylda_s_grudge",
+        "reason": "Health sampling and repeated slow refresh.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:mortal-reminder",
+        "field": "publisher_detail_mortal_reminder",
+        "reason": "Application order and repeated wounds refresh.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:ardent-censer",
+        "field": "publisher_detail_ardent_censer",
+        "reason": "Refresh and simultaneous recipient handling.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:hexoptics-c44",
+        "field": "publisher_detail_hexoptics_c44",
+        "reason": "Distance curve, repeated takedowns and range overrides.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:stormrazor",
+        "field": "publisher_detail_stormrazor",
+        "reason": "Charge threshold, proc cadence and shared Energized interaction deferred.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:rapid-firecannon",
+        "field": "publisher_detail_rapid_firecannon",
+        "reason": "Charge cadence and eligibility.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:immortal-shieldbow",
+        "field": "publisher_detail_immortal_shieldbow",
+        "reason": "Level curve, damage snapshot and shield application order.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:statikk-shiv",
+        "field": "publisher_detail_statikk_shiv",
+        "reason": "Bounce selection, charge cadence and recursion.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:bloodthirster",
+        "field": "publisher_detail_bloodthirster",
+        "reason": "Shield decay and level curve.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:essence-reaver",
+        "field": "publisher_detail_essence_reaver",
+        "reason": "Crit curve and mana damage sampling.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:the-collector",
+        "field": "publisher_detail_the_collector",
+        "reason": "Threshold cap, increment trigger and execution ordering.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:kraken-slayer",
+        "field": "publisher_detail_kraken_slayer",
+        "reason": "Counter reset, target switching and level curve.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:wit-s-end",
+        "field": "publisher_detail_wit_s_end",
+        "reason": "Eligible secondary on-hit and other components not restated.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:terminus",
+        "field": "publisher_detail_terminus",
+        "reason": "Duration, alternation initial state and reset.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:runaan-s-hurricane",
+        "field": "publisher_detail_runaan_s_hurricane",
+        "reason": "Target selection, projectile eligibility and on-hit recursion.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:imperial-mandate",
+        "field": "publisher_detail_imperial_mandate",
+        "reason": "CC category eligibility, stacking and refresh.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:harmonic-echo",
+        "field": "publisher_detail_harmonic_echo",
+        "reason": "Radius, ties and ordering of recipient selection.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:zeke-s-convergence",
+        "field": "publisher_detail_zeke_s_convergence",
+        "reason": "Tick cadence, proximity radius and cooldown behavior.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:yordle-trap",
+        "field": "publisher_detail_yordle_trap",
+        "reason": "Radius, credit and refresh.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:mantle-of-the-twelfth-hour",
+        "field": "publisher_detail_mantle_of_the_twelfth_hour",
+        "reason": "Health snapshot, level curve and conflicting cooldown.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:abyssal-mask",
+        "field": "publisher_detail_abyssal_mask",
+        "reason": "Range boundary and damage amplification stacking.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:youmuu-s-ghostblade",
+        "field": "publisher_detail_youmuu_s_ghostblade",
+        "reason": "Combat entry/exit and refresh semantics.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:sunfire-aegis",
+        "field": "publisher_detail_sunfire_aegis",
+        "reason": "Combat predicate, radius and minion scaling.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:cryptbloom",
+        "field": "publisher_detail_cryptbloom",
+        "reason": "Radius, target eligibility and heal ordering.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:bloodletter-s-curse",
+        "field": "publisher_detail_bloodletter_s_curse",
+        "reason": "Stack refresh, repeated damage and shred ordering.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:banshee-s-veil",
+        "field": "publisher_detail_banshee_s_veil",
+        "reason": "Cooldown restart and blocked payload.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:verdant-barrier",
+        "field": "publisher_detail_verdant_barrier",
+        "reason": "Blocked payload and cooldown lineage (7.2e separate).",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:liandry-s-torment",
+        "field": "publisher_detail_liandry_s_torment",
+        "reason": "Burn tick cadence, application and ramp expiry.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:cosmic-drive",
+        "field": "publisher_detail_cosmic_drive",
+        "reason": "Refresh and precise movement terms.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:lost-chapter",
+        "field": "publisher_detail_lost_chapter",
+        "reason": "Restore tick cadence.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:haunting-guise",
+        "field": "publisher_detail_haunting_guise",
+        "reason": "Ramp expiry and first tick.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:infinity-orb",
+        "field": "publisher_detail_infinity_orb",
+        "reason": "Eligible damage type and multiplier; previous removed effect separate.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:staff-of-flowing-water",
+        "field": "publisher_detail_staff_of_flowing_water",
+        "reason": "Refresh, radius and full-health behavior continuity.",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:seeker-s-armguard",
+        "field": "publisher_detail_seeker_s_armguard",
+        "reason": "Activation under CC and cooldown restart; 7.2e changes cooldown.",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "status": "document_review_required",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:sterak-s-gage",
+        "field": "publisher_detail_sterak_s_gage",
+        "reason": "Exact decay curve and latest cooldown conflict.",
+        "source_patch": "4.4",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
         "status": "document_review_required",
         "current_admission": false
       }
