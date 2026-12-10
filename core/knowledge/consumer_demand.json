@@ -55534,5 +55534,430 @@
         "no_carry_forward_admission": true
       }
     }
+  },
+  "combat_resolution": {
+    "schema": 1,
+    "baseline": "e1bd5db94475623016dc621a1927cd404f9ada3c",
+    "target_patch": "7.3h",
+    "map": "summoners_rift",
+    "mode": "standard_balance",
+    "region": "global",
+    "status": "reference_candidate_not_gameplay_admission",
+    "rules": [
+      {
+        "id": "crit_base",
+        "family": "attack",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Marksman Systematic Adjustments",
+        "relation": "Ordinary base critical multiplier is 2; only critical-eligible components use it.",
+        "open_question": "Ability-specific crit coefficients, crit chance overflow, special crits and on-hit crit eligibility.",
+        "claim_ids": [
+          "7.3-base-crit"
+        ],
+        "entities": [
+          "mechanic:critical-strike"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "attack_speed",
+        "family": "attack",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Marksman Systematic Adjustments / appendix",
+        "relation": "Champion base frequency plus champion-specific ratio times total bonus AS, ordinary cap 3.",
+        "open_question": "Override cap, slow stacking, attack windup and reset timing.",
+        "claim_ids": [
+          "7.3-as-rule",
+          "7.3-attack-speed-cap"
+        ],
+        "entities": [
+          "mechanic:attack-speed"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "rageblade",
+        "family": "attack",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Guinsoo's Rageblade",
+        "relation": "At four stacks, each third basic attack emits an additional on-hit; separate basic-attack and on-hit event classes.",
+        "open_question": "Whether the extra hit advances Kraken, Lethal Tempo, Yi passive or BORK Drain counters; first full-stack hit timing.",
+        "claim_ids": [],
+        "entities": [
+          "item:guinsoo-s-rageblade",
+          "rune:lethal-tempo",
+          "ability:master-yi-e",
+          "item:kraken-slayer"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "dusk_dawn",
+        "family": "attack",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Dusk and Dawn",
+        "relation": "A Spellblade attack can emit a delayed extra on-hit.",
+        "open_question": "Delay, snapshot, recursion, shared cooldown and interaction with Rageblade.",
+        "claim_ids": [],
+        "entities": [
+          "item:dusk-and-dawn",
+          "item:guinsoo-s-rageblade"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "lethal_tempo",
+        "family": "attack",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Rune adjustments / Lethal Tempo",
+        "relation": "Champion basic hits grant stacks; six is the announced cap, full stacks grant an AS-scaled adaptive component.",
+        "open_question": "Same-hit stack credit, damage sampling before/after attack, current cap override.",
+        "claim_ids": [
+          "core-c2c3-7.3-lethal-tempo-rule-20261209"
+        ],
+        "entities": [
+          "rune:lethal-tempo",
+          "item:guinsoo-s-rageblade"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "lifesteal",
+        "family": "sustain",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Lifesteal",
+        "relation": "Basic attacks, on-hit damage and abilities classified as basic attacks are eligible damage classes.",
+        "open_question": "Shielded damage, overkill, secondary targets, true damage exceptions, healing modifier order.",
+        "claim_ids": [],
+        "entities": [
+          "item:blade-of-the-ruined-king",
+          "item:bloodthirster",
+          "ability:master-yi-e"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "damage_defer",
+        "family": "damage",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Death's Dance / Cauterize",
+        "relation": "Eligible physical/magic damage is partitioned into immediate and stored amounts; stored part is true damage over three seconds.",
+        "open_question": "Exact storage basis relative to shield absorption, reduction, redirection and incoming damage event.",
+        "claim_ids": [],
+        "entities": [
+          "item:death-s-dance",
+          "spell:barrier",
+          "spell:exhaust"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "defy",
+        "family": "damage",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Death's Dance / Defy",
+        "relation": "Qualifying champion death clears remaining deferred damage and grants a timed heal.",
+        "open_question": "Same-timestamp lethal tick versus death, healing suppression and amplification.",
+        "claim_ids": [],
+        "entities": [
+          "item:death-s-dance",
+          "spell:ignite",
+          "rune:revitalize"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "true_modifier",
+        "family": "damage",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Items / Riftmaker",
+        "relation": "Percentage item/rune modifiers can affect true damage; do not generalize to all skills/spells.",
+        "open_question": "Exhaust, flat blocks, deferred true damage, stacking of multiple modifiers.",
+        "claim_ids": [
+          "wide4-7.2-mechanic-true-damage-amplification-effect-rule-20261209"
+        ],
+        "entities": [
+          "item:riftmaker",
+          "ability:master-yi-e",
+          "spell:exhaust"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "purchase_groups",
+        "family": "stacking",
+        "source_patch": "7.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "section": "Equipment mutual exclusivity changes",
+        "relation": "Eight historical purchase families distinguish mutually exclusive item groups from effect stacking.",
+        "open_question": "Current membership, upgrades, duplicate debuffs from different players and skill-based shred.",
+        "claim_ids": [],
+        "entities": [
+          "item:black-cleaver",
+          "item:terminus",
+          "item:trinity-force",
+          "item:sterak-s-gage"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "cleaver_stack",
+        "family": "resistance",
+        "source_patch": "7.1g",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1g/",
+        "section": "Black Cleaver",
+        "relation": "Announced armor reduction cap is five stacks and 30 percent.",
+        "open_question": "Whether first hit benefits from new stack; combine with other owners and champion armor shred.",
+        "claim_ids": [],
+        "entities": [
+          "item:black-cleaver"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "wounds_ignite",
+        "family": "sustain",
+        "source_patch": "2.4",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4/",
+        "section": "Ignite",
+        "relation": "Historical Ignite applies healing reduction.",
+        "open_question": "Strongest-only or stacking with item wounds; effect refresh; damage/heal at same timestamp.",
+        "claim_ids": [
+          "spells1-2.4-ignite-effect-rule-20261209"
+        ],
+        "entities": [
+          "spell:ignite",
+          "item:morellonomicon",
+          "item:thornmail"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "revitalize",
+        "family": "sustain",
+        "source_patch": "4.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-3/",
+        "section": "Revitalize",
+        "relation": "Historical heal/shield amplification with additional low-health condition.",
+        "open_question": "Sampling recipient health, multiplicative/additive stacking with item power, self-vs-ally distinctions.",
+        "claim_ids": [
+          "breadth-4.3-rune-revitalize-effect-rule-20261209"
+        ],
+        "entities": [
+          "rune:revitalize",
+          "spell:heal",
+          "spell:barrier"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "barrier",
+        "family": "sustain",
+        "source_patch": "6.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+        "section": "Barrier",
+        "relation": "Historical self shield has finite duration.",
+        "open_question": "Typed shield consumption priority, anti-shield debuff application and damage deferral.",
+        "claim_ids": [
+          "spells1-6.0-barrier-effect-rule-20261209"
+        ],
+        "entities": [
+          "spell:barrier",
+          "item:serpent-s-fang",
+          "item:death-s-dance"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "jax_dodge",
+        "family": "attack",
+        "source_patch": "6.1b",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-1b/",
+        "section": "Jax / Counter Strike",
+        "relation": "Dodge extended to abilities with on-hit effects.",
+        "open_question": "Per-component attack denial, rune counters, delayed hits, damage outside on-hit classification.",
+        "claim_ids": [
+          "family-6.1b-ability-jax-e-effect-rule-20261209"
+        ],
+        "entities": [
+          "ability:jax-e",
+          "item:guinsoo-s-rageblade",
+          "rune:lethal-tempo"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "exhaust",
+        "family": "damage",
+        "source_patch": "6.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+        "section": "Exhaust",
+        "relation": "Publisher restated slow/range, not damage modifier.",
+        "open_question": "Current damage modifier and eligibility for true damage, periodic damage and damage from triggered items.",
+        "claim_ids": [
+          "spells1-6.0-exhaust-effect-rule-20261209"
+        ],
+        "entities": [
+          "spell:exhaust"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      },
+      {
+        "id": "bork_delta",
+        "family": "attack",
+        "source_patch": "7.3h",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+        "section": "Items / Blade of the Ruined King",
+        "relation": "Direct melee coefficient delta to 9%; historical chain discontinuity retained.",
+        "open_question": "Current health snapshot before base hit or after it; extra-hit sampling and monster cap.",
+        "claim_ids": [],
+        "entities": [
+          "item:blade-of-the-ruined-king",
+          "item:guinsoo-s-rageblade"
+        ],
+        "status": "historical_publisher_reference",
+        "current_admission": false
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "armor_order",
+        "family": "resistance",
+        "entities": [
+          "item:black-cleaver",
+          "item:terminus",
+          "item:mortal-reminder"
+        ],
+        "source_locators": [
+          "https://liquipedia.net/wildrift/Armor_penetration",
+          "https://thenexus.store/wild-rift/tools/calculators"
+        ],
+        "candidate": "flat reduction -> percentage reduction -> percentage personal penetration -> flat personal penetration",
+        "open_question": "Confirm negative resistance, combining multiple percentage modifiers, ally-visible shred, first-hit stack timing and cap; no PC carry-forward.",
+        "status": "unresolved_hypothesis_locator_only",
+        "current_admission": false
+      },
+      {
+        "id": "mr_order",
+        "family": "resistance",
+        "entities": [
+          "item:bloodletter-s-curse",
+          "item:cryptbloom",
+          "item:malignance"
+        ],
+        "source_locators": [
+          "https://hub-game.com/wildrift/en/calculator"
+        ],
+        "candidate": "Test same four stages as armor, not established equivalence.",
+        "open_question": "Verify flat and percentage MR reductions, personal penetration and effects of negative MR.",
+        "status": "unresolved_hypothesis_locator_only",
+        "current_admission": false
+      },
+      {
+        "id": "damage_order",
+        "family": "damage",
+        "entities": [
+          "item:death-s-dance",
+          "item:knight-s-vow",
+          "spell:barrier",
+          "spell:exhaust"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "candidate": "Partial order only; compare mitigation, redirect, defer, typed shield and health loss permutations.",
+        "open_question": "No universal total order or stacking law established.",
+        "status": "unresolved_hypothesis_locator_only",
+        "current_admission": false
+      },
+      {
+        "id": "shield_heal_order",
+        "family": "sustain",
+        "entities": [
+          "item:serpent-s-fang",
+          "item:oceanid-s-trident",
+          "rune:revitalize",
+          "spell:ignite",
+          "spell:heal",
+          "spell:barrier"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-3/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/"
+        ],
+        "candidate": "Compare strongest-only, additive and multiplicative effects; distinguish existing/new shields and actual vs raw healing.",
+        "open_question": "Recipient/source modifier precedence, eligible shield order, overheal, debuff timing.",
+        "status": "unresolved_hypothesis_locator_only",
+        "current_admission": false
+      },
+      {
+        "id": "proc_dispatch",
+        "family": "attack",
+        "entities": [
+          "item:guinsoo-s-rageblade",
+          "item:dusk-and-dawn",
+          "item:kraken-slayer",
+          "rune:lethal-tempo",
+          "ability:master-yi-e",
+          "ability:jax-e"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-1b/"
+        ],
+        "candidate": "Separate attack, on-hit, delayed on-hit, cast, damage and kill events.",
+        "open_question": "Per-source counters, internal cooldowns, recursive proc suppression, denial/expiry order.",
+        "status": "unresolved_hypothesis_locator_only",
+        "current_admission": false
+      },
+      {
+        "id": "lifeline_priority",
+        "family": "stacking",
+        "entities": [
+          "item:immortal-shieldbow",
+          "item:maw-of-malmortius",
+          "item:seraph-s-embrace",
+          "spell:barrier"
+        ],
+        "source_locators": [
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+          "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        ],
+        "candidate": "Threshold crossing and shield creation are distinct events; no assumed simultaneous activation.",
+        "open_question": "Current purchase eligibility, competing thresholds, lethal hit and existing shield.",
+        "status": "unresolved_hypothesis_locator_only",
+        "current_admission": false
+      }
+    ],
+    "policy": "Source patch never promoted to target. Community sources locator-only; arithmetic scenarios use explicit caller assumptions, no universal event engine. Existing strict item scope and consumer projections preserved.",
+    "current_rules_admitted": 0,
+    "client_fixture_execution": "not_executed",
+    "runtime_activation_allowed": false
   }
 }

@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C4 source gap dispositions, delta arithmetic and conditional event contracts",
+    "active_batch": "C3/C4 combat resolution partial order and cross-domain references",
     "client_observations": "deferred_for_internal_development_only",
     "planning_only": false,
     "status": "candidate_native_ci_pending",
     "evidence": "knowledge/consumer_demand.json",
-    "next": "Resolve five locator-only effects through publisher or owner UI, verify current shop and coefficients; qualify stacking and damage order with evidence.",
+    "next": "Verify combat-reference native QA; qualify six open interaction families with exact-scope publisher or owner/client evidence; preserve five locator-only equipment effects and current shop gaps.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -979,6 +979,17 @@
         ]
       },
       "rollback": "Revert candidate commit only; preserve later knowledge changes and all evidence. Do not reset branch."
+    },
+    "combat_resolution": {
+      "baseline": "e1bd5db94475623016dc621a1927cd404f9ada3c",
+      "receipt": "knowledge/consumer_demand.json#combat_resolution",
+      "state": "candidate_native_ci_pending",
+      "historical_publisher_relations": 17,
+      "unresolved_hypotheses": 6,
+      "conditional_arithmetic_scenarios": 8,
+      "current_admissions": 0,
+      "acceptance": "Native QA verifies receipt provenance, scope, distinct event counters, finite inputs, damage conservation and unknown results. No gameplay test.",
+      "rollback": "Revert this candidate only; no runtime, R2 or scoring change."
     }
   }
 }

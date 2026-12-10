@@ -881,6 +881,122 @@ def evaluate_delta_reference(projection,key,**inputs):
             "runtime_activation_allowed":False}
 
 
+
+def combat_resolution_references(demand, records):
+    """Read-only cross-domain reference receipt, not a total order or current game model."""
+    r = demand["combat_resolution"]
+    if (r["map"], r["mode"], r["region"], r["target_patch"]) != (
+            "summoners_rift", "standard_balance", "global", "7.3h"):
+        raise ValueError("unsupported combat reference scope")
+    if r["runtime_activation_allowed"] is not False or r["current_rules_admitted"] != 0:
+        raise ValueError("unexpected admission")
+    index = {x["id"]: x for x in records}
+    ids = set()
+    for row in r["rules"] + r["hypotheses"]:
+        if row["id"] in ids or row["current_admission"] is not False:
+            raise ValueError("duplicate or admitted reference")
+        ids.add(row["id"])
+        for cid in row.get("claim_ids", []):
+            claim = index.get(cid)
+            if (claim is None or claim["patch"] != row["source_patch"]
+                    or claim["source_id"] != "riot_global"
+                    or claim["source_locator"] != row["source_locator"]):
+                raise ValueError("invalid source claim pointer")
+    return r
+
+
+def combat_resolution_scenario(key, **inputs):
+    """Isolated arithmetic for explicit hypothetical inputs only.
+
+    No effect is automatically eligible. No patch defaults, timing scheduler,
+    recursion, or inferred composition. Never supply this output to runtime.
+    """
+    if key == "resistance_candidate":
+        _check_reference_inputs({
+            "base_resistance": "number", "flat_reduction": "number",
+            "percent_reduction": "ratio", "percent_penetration": "ratio",
+            "flat_penetration": "number"}, inputs)
+        x = inputs
+        # Compare two candidate orders; no stacking assumption for the
+        # caller-provided aggregate percentage per stage.
+        def pen(shared):
+            return shared if shared < 0 else max(0, shared * (1-x["percent_penetration"])-x["flat_penetration"])
+        flat_first = x["base_resistance"]-x["flat_reduction"]
+        a = flat_first * (1-x["percent_reduction"]) if flat_first >= 0 else flat_first
+        b = x["base_resistance"]*(1-x["percent_reduction"])-x["flat_reduction"]
+        result = {"flat_reduction_first_shared": a, "flat_reduction_first_effective": pen(a),
+                  "percent_reduction_first_shared": b, "percent_reduction_first_effective": pen(b),
+                  "actual_order": None, "negative_resistance_game_rule": None}
+    elif key == "crit_component":
+        _check_reference_inputs({"raw": "number", "multiplier": "number", "eligible": "bool",
+                                 "critical": "bool"}, inputs)
+        result = {"conditional_raw": inputs["raw"]*(inputs["multiplier"] if inputs["eligible"] and inputs["critical"] else 1)}
+    elif key == "attack_frequency":
+        _check_reference_inputs({"base": "number", "ratio": "number", "bonus": "number",
+                                 "cap": "number"}, inputs)
+        uncapped = inputs["base"]+inputs["ratio"]*inputs["bonus"]
+        result = {"uncapped": uncapped, "conditional_capped": min(uncapped, inputs["cap"]),
+                  "actual_attack_count": None}
+    elif key == "eligible_proc_count":
+        _check_reference_inputs({"basic_hits": "count", "extra_on_hits": "count",
+                                 "eligible_counter_events": "count", "period": "count",
+                                 "starting_counter": "count", "ready_limit": "count"}, inputs)
+        n, period = inputs["eligible_counter_events"], inputs["period"]
+        start = inputs["starting_counter"]
+        if not period or start >= period or n > inputs["basic_hits"]+inputs["extra_on_hits"]:
+            raise ValueError("invalid explicit counter scenario")
+        due = (start+n)//period
+        result = {"on_hit_events": inputs["basic_hits"]+inputs["extra_on_hits"],
+                  "basic_attack_events": inputs["basic_hits"], "due_if_eligible": due,
+                  "conditional_proc_limit": min(due, inputs["ready_limit"]),
+                  "actual_recursive_procs": None, "actual_counter_after_cooldown": None}
+    elif key == "modifier_comparison":
+        _check_reference_inputs({"raw": "number", "first": "ratio", "second": "ratio"}, inputs)
+        x, a, b = inputs["raw"], inputs["first"], inputs["second"]
+        result = {"strongest_reduction": x*(1-max(a,b)),
+                  "additive_reduction": x*max(0,1-a-b),
+                  "multiplicative_reduction": x*(1-a)*(1-b),
+                  "additive_amplification": x*(1+a+b),
+                  "multiplicative_amplification": x*(1+a)*(1+b),
+                  "actual_stack_policy": None}
+    elif key == "shield_defer_comparison":
+        _check_reference_inputs({"eligible_damage": "number", "eligible_shield": "number",
+                                 "defer_ratio": "ratio"}, inputs)
+        d, s, r = inputs["eligible_damage"], inputs["eligible_shield"], inputs["defer_ratio"]
+        absorbed_first = min(d,s)
+        remaining = d-absorbed_first
+        deferred_first = d*r
+        absorbed_after = min(s,d-deferred_first)
+        result = {"shield_first": {"absorbed": absorbed_first, "deferred": remaining*r,
+                                    "immediate_health_damage": remaining*(1-r)},
+                  "defer_first": {"absorbed": absorbed_after, "deferred": deferred_first,
+                                   "immediate_health_damage": d-deferred_first-absorbed_after},
+                  "actual_order": None}
+    elif key == "healing_component":
+        _check_reference_inputs({"raw_heal": "number", "amp_multiplier": "number",
+                                 "reduction": "ratio", "missing_health": "number"}, inputs)
+        raw = inputs["raw_heal"]*inputs["amp_multiplier"]*(1-inputs["reduction"])
+        applied = min(raw,inputs["missing_health"])
+        result = {"conditional_modified_heal": raw, "conditional_health_restored": applied,
+                  "conditional_overheal": raw-applied, "actual_trigger_order": None}
+    elif key == "lifesteal_component":
+        _check_reference_inputs({"eligible_damage_basis": "number", "ratio": "ratio",
+                                 "eligible": "bool"}, inputs)
+        result = {"conditional_raw_heal": inputs["eligible_damage_basis"]*inputs["ratio"] if inputs["eligible"] else 0,
+                  "actual_damage_basis": None}
+    else:
+        raise ValueError("unsupported combat reference scenario")
+    def finite(v):
+        if isinstance(v, dict):
+            return all(finite(x) for x in v.values())
+        return v is None or math.isfinite(v)
+    if not finite(result):
+        raise ValueError("nonfinite result")
+    return {"scenario": key, "result": result, "status": "conditional_arithmetic_only",
+            "current_interaction_admitted": False, "runtime_activation_allowed": False}
+
+
+
 def main():
     parser = argparse.ArgumentParser()
     choice = parser.add_mutually_exclusive_group(required=True)
