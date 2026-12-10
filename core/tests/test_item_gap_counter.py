@@ -82,3 +82,15 @@ class ItemGapCounter(unittest.TestCase):
         self.assertTrue(inherited_item_recipe_arithmetic(pack, pointer)["arithmetic_valid"])
         pack["combat"]["recipes"]["x"]["combine"] = 301
         self.assertFalse(inherited_item_recipe_arithmetic(pack, pointer)["arithmetic_valid"])
+
+    def test_active_item_source_scopes(self):
+        by = {r["entity_id"]: r for r in self.projection["rows"]}
+        self.assertEqual(by["item:guardian-angel"]["final_community_reference"]["effect"]["revive_base_health_ratio"], .5)
+        self.assertEqual(by["item:quicksilver-sash"]["final_community_reference"]["effect"]["activation_blocked_airborne"], True)
+        self.assertEqual(by["item:zhonya-s-hourglass"]["final_community_reference"]["effect"]["cooldown_seconds"], 90)
+        self.assertTrue(any(c["field"] == "effect.cooldown" for c in by["item:zhonya-s-hourglass"]["depth_conflicts"]))
+        self.assertTrue(any(c["field"] == "effect.heal_eligible_target" for c in by["item:redemption"]["depth_conflicts"]))
+        self.assertEqual(by["item:shurelya-s-battlesong"]["final_community_reference"]["combine_gold"], 650)
+        self.assertTrue(all(r["current_complete_formula"] is None for r in by.values()))
+        self.assertTrue(any(i["id"] == "item:zhonya-s-hourglass|conflict|effect.cooldown"
+                            and i["status"] == "document_review_required" for i in self.result["named_issues"]))

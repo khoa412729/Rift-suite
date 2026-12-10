@@ -865,9 +865,9 @@
     "active_batch": "C3/C4 single-item source depth",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "source_depth_wave1_candidate_native_ci_pending",
+    "status": "source_depth_wave2_candidate_native_ci_pending",
     "evidence": "knowledge/item_single_review.json + knowledge/item_single_static_closure.json",
-    "next": "Continue single-item documentary source depth against measured active cells; do not close by pointer count. No cross-item work yet.",
+    "next": "Continue single-item effect/stat/exception source depth, resolve documentary differences; defer empirical and cross-item work. No release or runtime promotion.",
     "tested_commit": "c13399ff3ab657d525d66f7140db2fb3f8e4b9b6",
     "core_ci": 48457785725,
     "acceleration": {
@@ -1552,7 +1552,7 @@
       ],
       "recipe_dispositions": 177,
       "residual_recipe_dispositions": 20,
-      "publisher_depth_rows": 227,
+      "publisher_depth_rows": 232,
       "empirical_confirmation_required_for_static_work": false,
       "parameter_followup_rows": 50,
       "parameter_followup_identities": 36,
@@ -1813,7 +1813,7 @@
       },
       "gap_counter": {
         "baseline": "0936f410c1213422fdf327dd3d8833a486b57ba4",
-        "status": "source_depth_wave1_candidate_native_ci_pending",
+        "status": "source_depth_wave2_candidate_native_ci_pending",
         "command": "python -m tools.item_rift_scope --item-gap-counter --patch 7.3h --summary-only",
         "details": "omit --summary-only",
         "policy": "knowledge/item_single_static_closure.json#gap_counter_policy",
@@ -1855,6 +1855,25 @@
           "owner_capture_aliases": 5,
           "explicit_dimension_decisions": 79,
           "explicit_issue_decisions": 3,
+          "ci": "pending",
+          "verified_commit": "f649edd35de0f728bcf532c12f3a6f8e5069b528",
+          "core_ci": 48587993011,
+          "active_document_cells": 728,
+          "applicability_pending": 45,
+          "named_document_issues": 27,
+          "reference_addressed": 615,
+          "source_limited": 36,
+          "recipe_reference_addressed": 177,
+          "mapped_images": 22
+        },
+        "wave2": {
+          "baseline": "55e3fd8cd217705209c158cae008bb879098cef8",
+          "baseline_active_cells": 728,
+          "baseline_active_named_issues": 27,
+          "new_community_profiles": 14,
+          "new_publisher_rows": 5,
+          "new_conflicts": 6,
+          "additional_dimension_decisions": 47,
           "ci": "pending"
         }
       }

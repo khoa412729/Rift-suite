@@ -2131,11 +2131,11 @@ def apply_single_item_static_closure(projection, review, closure):
                 put("complete_stat_set", key)
             for key in ref["effect"]:
                 put("all_effect_components", key)
-                if any(x in key for x in ("trigger", "attack_on", "threshold", "damage_scope")):
+                if any(x in key for x in ("trigger", "attack_on", "threshold", "damage_scope", "recipient", "target")):
                     put("activation_and_targets", key)
-                if any(x in key for x in ("seconds", "stack_cap", "threshold")):
+                if any(x in key for x in ("seconds", "cap", "threshold", "cooldown", "duration")):
                     put("timing_and_limits", key)
-                if any(x in key for x in ("target", "champion", "monster", "scope", "lockout")):
+                if any(x in key for x in ("target", "champion", "monster", "scope", "lockout", "blocked", "excluded", "excludes", "disabled", "immunity", "untargetable", "while_dead", "repeat_recipient", "ranged", "structure")):
                     put("exceptions_and_variants", key)
             put("patch_continuity", "site_patch_label_only")
             group = next((v for v in index if (v["source_id"], v["source_locator"], v["source_patch"]) ==

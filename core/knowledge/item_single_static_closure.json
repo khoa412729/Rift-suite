@@ -978,6 +978,640 @@
         "structure_damage_multiplier"
       ],
       "current_admission": false
+    },
+    {
+      "entity_id": "item:frozen-heart",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/frozen-heart",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "armor": 80,
+        "mana": 400,
+        "ability_haste": 20
+      },
+      "price": 2550,
+      "components": [
+        {
+          "entity_id": "item:warden-s-mail",
+          "gold": 1050
+        },
+        {
+          "entity_id": "item:glacial-shroud",
+          "gold": 1000
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {
+        "aura_enemy_champion_attack_speed_reduction_ratio": 0.25,
+        "aura_target_range_units": 650,
+        "aura_enemy_champion_proximity_trigger": true
+      },
+      "limitation": "Riot 7.3 matches aura terms; no ability-hit stacking requirement in this redesign. No discrete activation cooldown stated.",
+      "remaining_source_questions": [
+        "aura_update_and_exit_delay"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:guardian-angel",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/guardian-angel",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "armor": 40,
+        "ad": 45
+      },
+      "price": 3200,
+      "components": [
+        {
+          "entity_id": "item:b-f-sword",
+          "gold": 1500
+        },
+        {
+          "entity_id": "item:chain-vest",
+          "gold": 900
+        }
+      ],
+      "combine_gold": 800,
+      "effect": {
+        "lethal_damage_trigger": true,
+        "revive_base_health_ratio": 0.5,
+        "revive_max_mana_ratio": 1,
+        "stasis_duration_seconds": 4,
+        "cooldown_seconds": 180
+      },
+      "limitation": "Base health, not maximum health; no interpretation of lethal events or simultaneous death prevention.",
+      "remaining_source_questions": [
+        "resurrection_priority_and_exceptions"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:goredrinker",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/goredrinker",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 400,
+        "ad": 45,
+        "ability_haste": 15
+      },
+      "price": 3100,
+      "components": [
+        {
+          "entity_id": "item:jaurim-s-fist",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:phage",
+          "gold": 1000
+        },
+        {
+          "entity_id": "item:ring-of-revelation",
+          "gold": 300
+        }
+      ],
+      "combine_gold": 600,
+      "effect": {
+        "passive_omnivamp_ratio": 0.08,
+        "active_base_ad_damage_ratio": 1.75,
+        "active_heal_ad_ratio": 0.2,
+        "active_heal_missing_health_ratio": 0.1,
+        "heal_per_enemy_champion_hit": true,
+        "active_nearby_enemy_target": true,
+        "manual_activation_trigger": true,
+        "cooldown_seconds": 12
+      },
+      "limitation": "Standard tab; 7.2 Riot wording says Attack Damage and each enemy hit, not base AD or explicit champion restriction. Preserve source-specific target/basis differences; no radius or heal sampling inferred.",
+      "remaining_source_questions": [
+        "active_radius_and_heal_sampling"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:stridebreaker",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/stridebreaker",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 400,
+        "ad": 40,
+        "attack_speed_ratio": 0.25
+      },
+      "price": 3100,
+      "components": [
+        {
+          "entity_id": "item:jaurim-s-fist",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:phage",
+          "gold": 1000
+        },
+        {
+          "entity_id": "item:dagger",
+          "gold": 400
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {
+        "active_ad_damage_ratio": 1,
+        "slow_ratio": 0.4,
+        "slow_seconds": 3,
+        "cooldown_seconds": 25,
+        "manual_activation_trigger": true,
+        "active_nearby_enemy_target": true,
+        "physical_damage_trigger": true,
+        "temporary_movement_speed": 20,
+        "movement_duration_seconds": 2
+      },
+      "limitation": "Dash and AoE physical damage, passive movement separate. No exact dash/radius or refresh rule stated.",
+      "remaining_source_questions": [
+        "dash_distance_radius_and_refresh"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:gargoyle-stoneplate",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/gargoyle-stoneplate",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 200,
+        "armor": 45,
+        "mr": 45,
+        "ability_haste": 10
+      },
+      "price": 2900,
+      "components": [
+        {
+          "entity_id": "item:chain-vest",
+          "gold": 900
+        },
+        {
+          "entity_id": "item:negatron-cloak",
+          "gold": 900
+        },
+        {
+          "entity_id": "item:ruby-crystal",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 600,
+      "effect": {
+        "manual_activation_trigger": true,
+        "shield_self_target": true,
+        "shield_base": 100,
+        "shield_bonus_health_ratio": 0.9,
+        "shield_decay_seconds": 2.5,
+        "cooldown_seconds": 60,
+        "size_increase": true
+      },
+      "limitation": "Standard tab; source describes size gain without amount. Riot 7.2 matches shield terms.",
+      "remaining_source_questions": [
+        "shield_decay_curve_and_size_magnitude"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:locket-of-the-iron-solari",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/locket-of-the-iron-solari",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 300,
+        "armor": 30,
+        "mr": 30,
+        "ability_haste": 10
+      },
+      "price": 2500,
+      "components": [
+        {
+          "entity_id": "item:kindlegem",
+          "gold": 1000
+        },
+        {
+          "entity_id": "item:cloth-armor",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:null-magic-mantle",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {
+        "manual_activation_trigger": true,
+        "shield_self_and_nearby_allied_champion_target": true,
+        "shield_min": 250,
+        "shield_max": 370,
+        "duration_seconds": 2.5,
+        "cooldown_seconds": 60,
+        "repeat_recipient_window_seconds": 20,
+        "repeat_shield_multiplier": 0.5
+      },
+      "limitation": "Per-recipient repeat penalty; no level interpolation, radius or exact repeated-source identity inferred.",
+      "remaining_source_questions": [
+        "shield_level_curve_and_radius"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:redemption",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/redemption",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ap": 40,
+        "ability_haste": 10,
+        "mana_regen_ratio": 0.5,
+        "heal_shield_ratio": 0.08
+      },
+      "price": 2450,
+      "components": [
+        {
+          "entity_id": "item:fiendish-codex",
+          "gold": 900
+        },
+        {
+          "entity_id": "item:forbidden-idol",
+          "gold": 700
+        }
+      ],
+      "combine_gold": 850,
+      "effect": {
+        "manual_area_activation_trigger": true,
+        "delay_seconds": 2.5,
+        "heal_min": 150,
+        "heal_max": 350,
+        "heal_uses_ally_level": true,
+        "heal_allied_units_target": true,
+        "enemy_champion_max_health_true_damage_ratio": 0.1,
+        "cooldown_seconds": 60,
+        "usable_while_dead": true
+      },
+      "limitation": "Standard tab; not ARAM or Yordle. Riot 7.2 says allied champions; card says allied units. Preserve ambiguity for nonchampions.",
+      "remaining_source_questions": [
+        "area_radius_and_level_curve"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:shurelya-s-battlesong",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/shurelyas-battlesong",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ap": 55,
+        "ability_haste": 20,
+        "movement_speed_ratio": 0.04,
+        "mana_regen_ratio": 0.5
+      },
+      "price": 2500,
+      "components": [
+        {
+          "entity_id": "item:bandleglass-mirror",
+          "gold": 900
+        },
+        {
+          "entity_id": "item:aether-wisp",
+          "gold": 950
+        }
+      ],
+      "combine_gold": 650,
+      "effect": {
+        "manual_activation_trigger": true,
+        "nearby_ally_target": true,
+        "active_movement_speed_ratio": 0.3,
+        "duration_seconds": 4,
+        "cooldown_seconds": 60
+      },
+      "limitation": "Card total reconciles with 650 combine; same page history and Riot 7.3 list 600 combine (sum 2450). No interpolation or radius/refresh assumed.",
+      "remaining_source_questions": [
+        "ally_radius_and_refresh"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:quicksilver-sash",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/quicksilver-sash",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "mr": 30
+      },
+      "price": 1100,
+      "components": [
+        {
+          "entity_id": "item:null-magic-mantle",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 600,
+      "effect": {
+        "manual_activation_trigger": true,
+        "self_cleanse_target": true,
+        "cc_immunity_seconds": 0.25,
+        "temporary_tenacity_ratio": 0.3,
+        "temporary_slow_resist_ratio": 0.3,
+        "after_duration_seconds": 1.5,
+        "cooldown_seconds": 60,
+        "activation_blocked_airborne": true,
+        "activation_blocked_knockback": true
+      },
+      "limitation": "Standard tab; explicit activation restriction is distinct from cleanse or immunity predicate. Suppression interaction not inferred.",
+      "remaining_source_questions": [
+        "suppression_and_other_cc_exceptions"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:mercurial-scimitar",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/mercurial-scimitar",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "mr": 40,
+        "ad": 45,
+        "lifesteal_ratio": 0.12
+      },
+      "price": 3100,
+      "components": [
+        {
+          "entity_id": "item:quicksilver-sash",
+          "gold": 1100
+        },
+        {
+          "entity_id": "item:vampiric-scepter",
+          "gold": 1200
+        },
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 300,
+      "effect": {
+        "manual_activation_trigger": true,
+        "self_cleanse_target": true,
+        "cc_immunity_seconds": 0.25,
+        "temporary_tenacity_ratio": 0.3,
+        "temporary_slow_resist_ratio": 0.3,
+        "after_duration_seconds": 1.5,
+        "cooldown_seconds": 60,
+        "activation_blocked_airborne": true,
+        "activation_blocked_knockback": true
+      },
+      "limitation": "Physical vamp replaced by lifesteal, not additive; activation restriction distinct from immunity. Suppression not inferred.",
+      "remaining_source_questions": [
+        "suppression_and_other_cc_exceptions"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:zhonya-s-hourglass",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/zhonyas-hourglass",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "armor": 40,
+        "ap": 110
+      },
+      "price": 3300,
+      "components": [
+        {
+          "entity_id": "item:seeker-s-armguard",
+          "gold": 1400
+        },
+        {
+          "entity_id": "item:needlessly-large-rod",
+          "gold": 1400
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {
+        "manual_activation_trigger": true,
+        "self_stasis_target": true,
+        "stasis_duration_seconds": 2.5,
+        "cooldown_seconds": 90,
+        "damage_immunity": true,
+        "untargetable": true,
+        "movement_disabled": true,
+        "attack_disabled": true,
+        "ability_use_disabled": true,
+        "item_use_disabled": true
+      },
+      "limitation": "Standard tab; card cooldown 90s vs Riot 7.2 and card history 120s. Exact change not located.",
+      "remaining_source_questions": [
+        "stasis_damage_and_targeting_exceptions"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:mikael-s-blessing",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/mikaels-blessing",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 300,
+        "ability_haste": 15,
+        "mana_regen_ratio": 0.5,
+        "heal_shield_ratio": 0.09
+      },
+      "price": 2500,
+      "components": [
+        {
+          "entity_id": "item:forbidden-idol",
+          "gold": 700
+        },
+        {
+          "entity_id": "item:kindlegem",
+          "gold": 1000
+        }
+      ],
+      "combine_gold": 800,
+      "effect": {
+        "manual_activation_trigger": true,
+        "allied_champion_target": true,
+        "heal_min": 150,
+        "heal_max": 250,
+        "cc_immunity_seconds": 0.2,
+        "cooldown_seconds": 75,
+        "cleanse_excludes_knockup": true,
+        "cleanse_excludes_suppression": true
+      },
+      "limitation": "Card puts exceptions on cleanse; Riot 7.2 puts exceptions on immunity. Keep distinction; no self-target or radius inference.",
+      "remaining_source_questions": [
+        "self_targeting_range_and_heal_curve"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:hextech-rocketbelt",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/hextech-rocketbelt",
+      "source_patch": "7.3g",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "health": 300,
+        "ap": 70,
+        "ability_haste": 20
+      },
+      "price": 2650,
+      "components": [
+        {
+          "entity_id": "item:hextech-alternator",
+          "gold": 1100
+        },
+        {
+          "entity_id": "item:amplifying-tome",
+          "gold": 500
+        },
+        {
+          "entity_id": "item:kindlegem",
+          "gold": 1000
+        }
+      ],
+      "combine_gold": 50,
+      "effect": {
+        "manual_activation_trigger": true,
+        "dash_forward": true,
+        "damage_base": 110,
+        "damage_ap_ratio": 0.15,
+        "cooldown_seconds": 30,
+        "additional_missile_champion_monster_multiplier": 0.1,
+        "champion_monster_multi_missile_target": true
+      },
+      "limitation": "Repeat-hit reduction explicitly for champions/monsters; missile count seven from historical Riot 7.2, not restated here.",
+      "remaining_source_questions": [
+        "dash_range_projectile_count_continuity"
+      ],
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:galeforce",
+      "source_id": "wrstats",
+      "source_locator": "https://wrstats.app/en/items/galeforce",
+      "source_patch": "7.3h",
+      "patch_basis": "site header on retrieved item page; not a client version claim",
+      "retrieved_at": "2026-12-10",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global_reference_not_verified",
+      "upstream_independence": "unresolved",
+      "stats": {
+        "ad": 60,
+        "crit_ratio": 0.25,
+        "movement_speed_ratio": 0.04
+      },
+      "price": 3100,
+      "components": [
+        {
+          "entity_id": "item:noonquiver",
+          "gold": 1300
+        },
+        {
+          "entity_id": "item:pickaxe",
+          "gold": 800
+        },
+        {
+          "entity_id": "item:long-sword",
+          "gold": 500
+        }
+      ],
+      "combine_gold": 500,
+      "effect": {
+        "manual_activation_trigger": true,
+        "projectile_count": 3,
+        "lowest_health_enemy_target": true,
+        "champion_priority_target": true,
+        "damage_min": 40,
+        "damage_max": 125,
+        "damage_bonus_ad_ratio": 0.35,
+        "cooldown_seconds": 60
+      },
+      "limitation": "Riot 7.2 explicitly total across three missiles; card describes target priority. No percent/absolute HP tie break, range or allocation inferred.",
+      "remaining_source_questions": [
+        "target_health_order_and_dash_range"
+      ],
+      "current_admission": false
     }
   ],
   "conflict_dispositions": [
@@ -1082,6 +1716,42 @@
       "field": "effect.heal_health_basis",
       "disposition": "source_specific_unresolved_no_current_admission",
       "current_admission": false
+    },
+    {
+      "entity_id": "item:goredrinker",
+      "field": "effect.active_damage_ad_basis",
+      "disposition": "source_specific_unresolved_no_current_admission",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:goredrinker",
+      "field": "effect.heal_eligible_target",
+      "disposition": "source_specific_unresolved_no_current_admission",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:redemption",
+      "field": "effect.heal_eligible_target",
+      "disposition": "source_specific_unresolved_no_current_admission",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:shurelya-s-battlesong",
+      "field": "recipe.combine_gold",
+      "disposition": "source_specific_unresolved_no_current_admission",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:zhonya-s-hourglass",
+      "field": "effect.cooldown",
+      "disposition": "source_specific_unresolved_no_current_admission",
+      "current_admission": false
+    },
+    {
+      "entity_id": "item:mikael-s-blessing",
+      "field": "effect.cc_exception_scope",
+      "disposition": "source_specific_unresolved_no_current_admission",
+      "current_admission": false
     }
   ],
   "source_notes": [
@@ -1117,6 +1787,14 @@
       "added_publisher_rows": 9,
       "new_source_conflicts": 3,
       "temporary_stat_reclassifications": 3,
+      "current_admission": false
+    },
+    "active_item_depth": {
+      "baseline": "55e3fd8cd217705209c158cae008bb879098cef8",
+      "profiles": 14,
+      "publisher_rows": 5,
+      "new_conflicts": 6,
+      "source_review_only": true,
       "current_admission": false
     }
   },
@@ -1859,6 +2537,429 @@
         "evidence": [
           "037ca854d61ff89c6d4e9310a68aafeb68db00b824a046a7c6de3b748a8f68c8",
           "https://wrstats.app/en/items/blade-of-the-ruined-king"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:frozen-heart|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/frozen-heart"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:frozen-heart|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/frozen-heart"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:guardian-angel|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/guardian-angel"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:guardian-angel|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/guardian-angel"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:guardian-angel|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Reviewed visible cooldown/timing terms; disputed source coefficients retained, unshown scheduling separate.",
+        "evidence": [
+          "https://wrstats.app/en/items/guardian-angel"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:goredrinker|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/goredrinker"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:goredrinker|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/goredrinker"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:goredrinker|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Reviewed visible cooldown/timing terms; disputed source coefficients retained, unshown scheduling separate.",
+        "evidence": [
+          "https://wrstats.app/en/items/goredrinker"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:stridebreaker|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/stridebreaker"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:stridebreaker|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/stridebreaker"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:stridebreaker|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Reviewed visible cooldown/timing terms; disputed source coefficients retained, unshown scheduling separate.",
+        "evidence": [
+          "https://wrstats.app/en/items/stridebreaker"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:gargoyle-stoneplate|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/gargoyle-stoneplate"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:gargoyle-stoneplate|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/gargoyle-stoneplate"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:gargoyle-stoneplate|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Reviewed visible cooldown/timing terms; disputed source coefficients retained, unshown scheduling separate.",
+        "evidence": [
+          "https://wrstats.app/en/items/gargoyle-stoneplate"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:locket-of-the-iron-solari|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/locket-of-the-iron-solari"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:locket-of-the-iron-solari|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/locket-of-the-iron-solari"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:locket-of-the-iron-solari|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Reviewed visible cooldown/timing terms; disputed source coefficients retained, unshown scheduling separate.",
+        "evidence": [
+          "https://wrstats.app/en/items/locket-of-the-iron-solari"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:redemption|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/redemption"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:redemption|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/redemption"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:redemption|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Reviewed visible cooldown/timing terms; disputed source coefficients retained, unshown scheduling separate.",
+        "evidence": [
+          "https://wrstats.app/en/items/redemption"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:shurelya-s-battlesong|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/shurelyas-battlesong"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:shurelya-s-battlesong|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/shurelyas-battlesong"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:shurelya-s-battlesong|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Reviewed visible cooldown/timing terms; disputed source coefficients retained, unshown scheduling separate.",
+        "evidence": [
+          "https://wrstats.app/en/items/shurelyas-battlesong"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:quicksilver-sash|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/quicksilver-sash"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:quicksilver-sash|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/quicksilver-sash"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:quicksilver-sash|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Reviewed visible cooldown/timing terms; disputed source coefficients retained, unshown scheduling separate.",
+        "evidence": [
+          "https://wrstats.app/en/items/quicksilver-sash"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:mercurial-scimitar|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/mercurial-scimitar"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:mercurial-scimitar|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/mercurial-scimitar"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:mercurial-scimitar|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Reviewed visible cooldown/timing terms; disputed source coefficients retained, unshown scheduling separate.",
+        "evidence": [
+          "https://wrstats.app/en/items/mercurial-scimitar"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:zhonya-s-hourglass|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/zhonyas-hourglass"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:zhonya-s-hourglass|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/zhonyas-hourglass"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:zhonya-s-hourglass|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Reviewed visible cooldown/timing terms; disputed source coefficients retained, unshown scheduling separate.",
+        "evidence": [
+          "https://wrstats.app/en/items/zhonyas-hourglass"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:mikael-s-blessing|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/mikaels-blessing"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:mikael-s-blessing|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/mikaels-blessing"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:mikael-s-blessing|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Reviewed visible cooldown/timing terms; disputed source coefficients retained, unshown scheduling separate.",
+        "evidence": [
+          "https://wrstats.app/en/items/mikaels-blessing"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:hextech-rocketbelt|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/hextech-rocketbelt"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:hextech-rocketbelt|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/hextech-rocketbelt"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:hextech-rocketbelt|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Reviewed visible cooldown/timing terms; disputed source coefficients retained, unshown scheduling separate.",
+        "evidence": [
+          "https://wrstats.app/en/items/hextech-rocketbelt"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:galeforce|all_effect_components",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/galeforce"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:galeforce|activation_and_targets",
+        "status": "reference_addressed",
+        "reason": "Reviewed displayed named component and target/trigger of source-scoped standard card; open detailed issues recorded separately, not current admission.",
+        "evidence": [
+          "https://wrstats.app/en/items/galeforce"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:galeforce|timing_and_limits",
+        "status": "reference_addressed",
+        "reason": "Reviewed visible cooldown/timing terms; disputed source coefficients retained, unshown scheduling separate.",
+        "evidence": [
+          "https://wrstats.app/en/items/galeforce"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:quicksilver-sash|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Source explicitly supplies a qualifying exception or target branch, not an exhaustive exception list. Remaining specific unknowns/conflicts kept separately.",
+        "evidence": [
+          "https://wrstats.app/en/items/quicksilver-sash"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:mercurial-scimitar|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Source explicitly supplies a qualifying exception or target branch, not an exhaustive exception list. Remaining specific unknowns/conflicts kept separately.",
+        "evidence": [
+          "https://wrstats.app/en/items/mercurial-scimitar"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:zhonya-s-hourglass|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Source explicitly supplies a qualifying exception or target branch, not an exhaustive exception list. Remaining specific unknowns/conflicts kept separately.",
+        "evidence": [
+          "https://wrstats.app/en/items/zhonyas-hourglass"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:redemption|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Source explicitly supplies a qualifying exception or target branch, not an exhaustive exception list. Remaining specific unknowns/conflicts kept separately.",
+        "evidence": [
+          "https://wrstats.app/en/items/redemption"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:locket-of-the-iron-solari|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Source explicitly supplies a qualifying exception or target branch, not an exhaustive exception list. Remaining specific unknowns/conflicts kept separately.",
+        "evidence": [
+          "https://wrstats.app/en/items/locket-of-the-iron-solari"
+        ],
+        "reviewed_at": "2026-12-10"
+      },
+      {
+        "id": "item:galeforce|exceptions_and_variants",
+        "status": "reference_addressed",
+        "reason": "Source explicitly supplies a qualifying exception or target branch, not an exhaustive exception list. Remaining specific unknowns/conflicts kept separately.",
+        "evidence": [
+          "https://wrstats.app/en/items/galeforce"
         ],
         "reviewed_at": "2026-12-10"
       }

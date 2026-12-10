@@ -397,10 +397,10 @@ class SingleItemReview(unittest.TestCase):
         self.assertEqual(len(result["rows"]), 177)
         self.assertFalse(result["bounded_static_review_closed"])
         self.assertFalse(result["all_source_fields_closed"])
-        self.assertEqual(sum(len(r["static_conflict_dispositions"]) for r in result["rows"]), 17)
+        self.assertEqual(sum(len(r["static_conflict_dispositions"]) for r in result["rows"]), 23)
         self.assertTrue(all(r["current_complete_formula"] is None and r["current_shop_legal"] is None for r in result["rows"]))
         refs = {r["entity_id"]:r["final_community_reference"] for r in result["rows"] if r["final_community_reference"]}
-        self.assertEqual(len(refs), 17)
+        self.assertEqual(len(refs), 31)
         self.assertEqual(refs["item:edge-of-night"]["effect"]["cooldown_seconds"], 35)
         self.assertEqual(refs["item:serrated-dirk"]["stats"]["flat_armor_penetration"], 8)
         self.assertEqual(refs["item:oblivion-orb"]["stats"]["health"], 125)

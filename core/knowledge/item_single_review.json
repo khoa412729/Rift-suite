@@ -6156,6 +6156,97 @@
         },
         "limitation": "Historical clarification of decay basis, not exact rate or tick curve.",
         "current_admission": false
+      },
+      {
+        "entity_id": "item:stridebreaker",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / stridebreaker",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3100,
+          "ad": 40,
+          "health": 400,
+          "attack_speed_ratio": 0.15,
+          "active_ad_damage_ratio": 1,
+          "slow_ratio": 0.4,
+          "slow_seconds": 3,
+          "cooldown_seconds": 25,
+          "temporary_movement_speed": 20,
+          "movement_duration_seconds": 2
+        },
+        "limitation": "Short forward dash, physical damage nearby enemies; movement passive physical damage trigger.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:goredrinker",
+        "source_patch": "7.2",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Standard item section / goredrinker",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 3100,
+          "ad": 40,
+          "health": 350,
+          "ability_haste": 15,
+          "omnivamp_ratio": 0.08,
+          "active_ad_damage_ratio": 1.75,
+          "active_heal_ad_ratio": 0.2,
+          "active_heal_missing_health_ratio": 0.1,
+          "cooldown_seconds": 12
+        },
+        "limitation": "Riot says Attack Damage, not explicitly base AD; heal per enemy hit. Keep later community wording separate.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:hextech-rocketbelt",
+        "source_patch": "7.3f",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "section": "Standard item section / hextech-rocketbelt",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2650,
+          "health": 300,
+          "damage_base": 110,
+          "damage_ap_ratio": 0.15
+        },
+        "limitation": "Standard active damage delta; missile count not restated.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:shurelya-s-battlesong",
+        "source_patch": "7.3",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item section / shurelya-s-battlesong",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "movement_speed_ratio": 0.04
+        },
+        "limitation": "Recipe line 900+950+600 sums 2450; card instead says 2500 with 650 combine; keep unresolved.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:locket-of-the-iron-solari",
+        "source_patch": "7.3b",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+        "section": "Standard item section / locket-of-the-iron-solari",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "parameters": {
+          "price": 2500,
+          "health": 300
+        },
+        "limitation": "Price and health delta; active not restated.",
+        "current_admission": false
       }
     ],
     "source_conflicts": [
@@ -6571,6 +6662,96 @@
           "source_locator": "https://wrstats.app/en/items/mantle-of-the-twelfth-hour"
         },
         "disposition": "Community headline omits the bonus qualifier, its own change history and Riot specify bonus HP. Treat community basis as unspecified rather than contradicting it with max HP."
+      },
+      {
+        "entity_id": "item:goredrinker",
+        "field": "effect.active_damage_ad_basis",
+        "publisher": {
+          "patch": "7.2",
+          "value": "attack_damage_unspecified_basis",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        },
+        "community": {
+          "patch": "7.3g",
+          "value": "base_attack_damage",
+          "source_locator": "https://wrstats.app/en/items/goredrinker"
+        },
+        "disposition": "Riot does not explicitly say base AD; community card does. Do not conflate."
+      },
+      {
+        "entity_id": "item:goredrinker",
+        "field": "effect.heal_eligible_target",
+        "publisher": {
+          "patch": "7.2",
+          "value": "enemy_hit",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        },
+        "community": {
+          "patch": "7.3g",
+          "value": "enemy_champion_hit",
+          "source_locator": "https://wrstats.app/en/items/goredrinker"
+        },
+        "disposition": "Different target wording; no nonchampion heal assumed."
+      },
+      {
+        "entity_id": "item:redemption",
+        "field": "effect.heal_eligible_target",
+        "publisher": {
+          "patch": "7.2",
+          "value": "allied_champion",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        },
+        "community": {
+          "patch": "7.3g",
+          "value": "allied_unit",
+          "source_locator": "https://wrstats.app/en/items/redemption"
+        },
+        "disposition": "Do not infer minion/monster heal from broader wording."
+      },
+      {
+        "entity_id": "item:shurelya-s-battlesong",
+        "field": "recipe.combine_gold",
+        "publisher": {
+          "patch": "7.3",
+          "value": 600,
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+        },
+        "community": {
+          "patch": "7.3g",
+          "value": 650,
+          "source_locator": "https://wrstats.app/en/items/shurelyas-battlesong"
+        },
+        "disposition": "Riot and card history list 600; card recipe 650 sums to displayed 2500. Retain both."
+      },
+      {
+        "entity_id": "item:zhonya-s-hourglass",
+        "field": "effect.cooldown",
+        "publisher": {
+          "patch": "7.2",
+          "value": 120,
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        },
+        "community": {
+          "patch": "7.3g",
+          "value": 90,
+          "source_locator": "https://wrstats.app/en/items/zhonyas-hourglass"
+        },
+        "disposition": "Card history 120 vs headline 90; no dated transition located."
+      },
+      {
+        "entity_id": "item:mikael-s-blessing",
+        "field": "effect.cc_exception_scope",
+        "publisher": {
+          "patch": "7.2",
+          "value": "immunity",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+        },
+        "community": {
+          "patch": "7.3g",
+          "value": "cleanse",
+          "source_locator": "https://wrstats.app/en/items/mikaels-blessing"
+        },
+        "disposition": "Suppression/airborne exceptions attached to different phases; no equivalence inferred."
       }
     ],
     "catalog_boundary": {
@@ -15277,6 +15458,7 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
+            "7.2",
             "7.3f"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
@@ -15522,7 +15704,8 @@
             "7.2"
           ],
           "supplemental_publisher_patches": [
-            "7.2"
+            "7.2",
+            "7.3f"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
           "current_admission": false
@@ -15911,7 +16094,8 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
-            "7.2"
+            "7.2",
+            "7.3b"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
           "current_admission": false
@@ -16894,7 +17078,8 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
-            "7.2"
+            "7.2",
+            "7.3"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
           "current_admission": false
@@ -17105,6 +17290,7 @@
           "has_inherited_effect": true,
           "source_snapshot_patches": [],
           "supplemental_publisher_patches": [
+            "7.2",
             "7.2c"
           ],
           "effect_reference_disposition": "source_terms_available_not_complete",
