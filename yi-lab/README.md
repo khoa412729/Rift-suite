@@ -38,3 +38,5 @@ python -m yilab.calibration quality/calibration_plans.json
 Empty observation/review/calibration ledgers are intentional. Structural checks, review metadata, model predictions and CI success do not certify game accuracy or release. See [client evidence](docs/CLIENT_EVIDENCE.md), [trace](docs/M1_TRACE.md) and [calibration](docs/M1_CALIBRATION.md). External empirical work is deferred.
 
 [Internal redundancy cleanup](docs/INTERNAL_CLEANUP.md) records refactoring decisions and rollback scope. Earlier README chronology remains in Git history and milestone documentation.
+
+M5 v0.3 stack sensitivity: `python -m yilab.build_optimizer examples/stacked_core.json --stacked-core`; see [stacked research](docs/M5_STACKED_CORE.md).

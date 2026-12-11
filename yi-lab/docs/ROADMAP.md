@@ -26,3 +26,5 @@ M3/M5 documentary input bridge: full accepted Yi-specific Core receipts and shar
 Migration cleanup: remove duplicated R2 projections, read inherited inputs only when required by historical models; current knowledge lives in Core. Retire Yi Lab HTML until later. See MIGRATION_CLEANUP.md.
 
 M5 v0.2: Core owner static-field overlays and conditional BORK/three historical flat magic on-hit models, two explicit timing/multiplicity policies; legacy default unchanged. Stack effects, other passives, crit, rune/spell, current legality still open. See M5_CONDITIONAL_CORE.md.
+
+M5 v0.3 opt-in stack sensitivity: Guinsoo AS ramp and independent Terminus fixed stack states, historical publisher parameters read from Core; see M5_STACKED_CORE.md. No full runtime admission.

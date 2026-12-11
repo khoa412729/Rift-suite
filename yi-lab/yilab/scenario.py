@@ -39,7 +39,7 @@ def _build(spec):
         raise ValueError("targets or actions")
     procs=[]
     for p in spec.get("procs",[]):
-        keys(p,("name","trigger","damage"),("cooldown_ms","current_hp_ratio","minimum","monster_cap","hp_sample"))
+        keys(p,("name","trigger","damage"),("cooldown_ms","current_hp_ratio","minimum","monster_cap","hp_sample","attack_speed_per_stack","stack_cap"))
         procs.append(Proc(p["name"],p["trigger"],construct(Damage,p["damage"]),
                           **{k:v for k,v in p.items() if k not in ("name","trigger","damage")}))
     c=Combat(construct(YiState,spec["yi"]),{k:construct(Target,v) for k,v in sorted(spec["targets"].items())},

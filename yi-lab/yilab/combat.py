@@ -295,11 +295,17 @@ class Proc:
     minimum: float = 0
     monster_cap: float | None = None
     hp_sample: str = "post_base"
+    attack_speed_per_stack: float = 0
+    stack_cap: int = 0
     def __post_init__(self):
         if not isinstance(self.name,str) or not self.name or self.trigger not in ("on_attack","on_hit"):
             raise ValueError("proc identity")
         if not isinstance(self.damage,Damage) or type(self.cooldown_ms) is not int or self.cooldown_ms < 0:
             raise ValueError("proc configuration")
+        nonnegative(self.attack_speed_per_stack,"proc stack attack speed")
+        if type(self.stack_cap) is not int or not 0<=self.stack_cap<=100 or bool(self.stack_cap)!=bool(self.attack_speed_per_stack):
+            raise ValueError("proc attack speed stack configuration")
+        nonnegative(self.attack_speed_per_stack*self.stack_cap,"proc stack maximum")
         if self.hp_sample not in ("pre_base", "post_base"):
             raise ValueError("proc HP sample")
         if self.current_hp_ratio is None:
@@ -329,7 +335,7 @@ def checkpoint(c):
     if c.self_target is not None:
         targets.append(c.self_target)
     states=[(t,deepcopy(vars(t))) for t in targets]
-    adapter=(c.next_attack,c._cursor,dict(c._proc_ready),c.policy,dict(c._buffs),dict(c._ally_hits))
+    adapter=(c.next_attack,c._cursor,dict(c._proc_ready),c.policy,dict(c._buffs),dict(c._ally_hits),dict(c._proc_stacks))
     return state,states,len(yi.events),len(c.trace),adapter
 
 def restore(c, saved):
@@ -339,7 +345,7 @@ def restore(c, saved):
     del c.trace[n_trace:]
     for t,s in states:
         vars(t).clear(); vars(t).update(s)
-    c.next_attack,c._cursor,c._proc_ready,c.policy,c._buffs,c._ally_hits=adapter
+    c.next_attack,c._cursor,c._proc_ready,c.policy,c._buffs,c._ally_hits,c._proc_stacks=adapter
 
 def atomic(action):
     @wraps(action)
@@ -367,6 +373,7 @@ class Combat:
     trace: list = field(default_factory=list,init=False)
     _cursor: int = field(default=0,init=False)
     _proc_ready: dict = field(default_factory=dict,init=False)
+    _proc_stacks: dict = field(default_factory=dict,init=False)
     _buffs: dict = field(default_factory=dict,init=False)
     _ally_hits: dict = field(default_factory=dict,init=False)
 
@@ -535,6 +542,9 @@ class Combat:
             nonnegative(self._bonus(kind,y.now),"buff total")
         if not isinstance(self._proc_ready,dict) or not set(self._proc_ready)<={p.name for p in self.procs} or any(type(v) is not int or v<0 for v in self._proc_ready.values()):
             raise ValueError("proc cooldown state")
+        caps={p.name:p.stack_cap for p in self.procs if p.stack_cap}
+        if not isinstance(self._proc_stacks,dict) or any(k not in caps or type(v) is not int or not 1<=v<=caps[k] for k,v in self._proc_stacks.items()):
+            raise ValueError("proc stack state")
 
     def _recipient(self, target):
         return self.self_target if target is None else self._target(target)
@@ -613,6 +623,14 @@ class Combat:
                         continue
                     self._proc_ready[proc.name]=event.time_ms+proc.cooldown_ms
                     self._damage(event.time_ms,target,proc.packet(self.targets[target], hp_before),proc.name,source_kind="synthetic_proc")
+                    if proc.stack_cap:
+                        old=self._proc_stacks.get(proc.name,0)
+                        count=min(proc.stack_cap,old+1)
+                        self._proc_stacks[proc.name]=count
+                        if count!=old:
+                            self.trace.append({"time_ms":event.time_ms,"kind":"proc_as_stack",
+                                               "source":proc.name,"stacks":count,"bonus_as":count*proc.attack_speed_per_stack,
+                                               "status":"scenario_model"})
                 for name,(expires,trigger,packet,charges) in sorted(self._ally_hits.items()):
                     if self.targets[target].hp<=0:
                         break
@@ -837,7 +855,10 @@ class Combat:
 
     def effective_attack_speed(self):
         bonus = r_attack_speed_bonus(self.yi.r_rank) * self.policy.attack_speed_ratio if self.yi.r_active else 0
-        return min(self.policy.attack_speed_cap,self.policy.attack_speed+bonus+self._bonus("attack_speed",self.yi.now)*self.policy.attack_speed_ratio)
+        speed=self.policy.attack_speed+bonus+self._bonus("attack_speed",self.yi.now)*self.policy.attack_speed_ratio
+        if self._proc_stacks:
+            speed+=sum(self._proc_stacks.get(p.name,0)*p.attack_speed_per_stack for p in self.procs)*self.policy.attack_speed_ratio
+        return min(self.policy.attack_speed_cap,speed)
 
     @atomic
     def auto(self,target,*,crit_primary=False,crit_secondary=False,retarget=None,blind=False):

@@ -61,7 +61,44 @@ def owner_field(entity, field, raw_fields):
         raise ValueError("unsupported owner scope or semantics")
     return numeric(row["preferred_documentary_value"]), row
 
-def context(spec):
+def historical_claim(entity, claim_id, field, unit):
+    claims=[r for r in entity["historical_or_other_scope"]+entity["exact_records"] if r["id"]==claim_id]
+    if len(claims)!=1:
+        raise ValueError("missing historical claim: "+claim_id)
+    row=claims[0]
+    if (row["entity_id"],row["field"],row["unit"],row["patch"],row["mode"],row["region"],row["source_id"])!=(
+            entity["entity_id"],field,unit,"7.3","standard_balance","global","riot_global"):
+        raise ValueError("historical stack claim scope mismatch")
+    return row
+
+def stack_parameters(entity):
+    name=entity["name"]
+    if name=="Guinsoo's Rageblade":
+        mapping=(("as","7.3-rageblade-stack-as","effect.attack_speed_per_stack","ratio"),
+                 ("cap","7.3-rageblade-stacks","effect.max_stacks","stacks"),
+                 ("extra_period","7.3-rageblade-period","effect.extra_on_hit_period","hits"))
+    elif name=="Terminus":
+        mapping=(("pen","7.3-terminus-pen","effect.penetration_per_stack","ratio"),
+                 ("cap","7.3-terminus-stacks","effect.max_stacks","stacks"),
+                 ("resistance","7.3-terminus-resist","effect.resistance_per_stack_range","resistance"))
+    else:
+        return {}
+    rows={key:historical_claim(entity,claim,field,unit) for key,claim,field,unit in mapping}
+    vals={key:r["value"] for key,r in rows.items()}
+    if type(vals["cap"]) is not int or not 1<=vals["cap"]<=100:
+        raise ValueError("stack cap")
+    if name=="Guinsoo's Rageblade":
+        if not 0<numeric(vals["as"])<=1 or type(vals["extra_period"]) is not int or vals["extra_period"]<=0:
+            raise ValueError("AS stack parameters")
+    else:
+        if numeric(vals["pen"])*vals["cap"]>1 or not isinstance(vals["resistance"],list) or len(vals["resistance"])!=2:
+            raise ValueError("Terminus parameters")
+        lo,hi=map(numeric,vals["resistance"])
+        if lo>hi:
+            raise ValueError("Terminus resistance range")
+    return {"values":vals,"claims":rows,"current_admission":False}
+
+def context(spec, *, stacked=False):
     ref = reviewed(query("build", items=spec["pool"], patch=REFERENCE_TARGET))
     model = model_inputs()
     provenance = {}
@@ -97,6 +134,8 @@ def context(spec):
                     expected_entity, "effect.on_hit_magic_damage", "damage", "7.3", "standard_balance", "global", "riot_global"):
                 raise ValueError("historical claim scope mismatch")
             coefficients[name] = {"kind":"historical_publisher_7.3", "value":numeric(row["value"]), "claim":row}
+            if stacked and name in ("Guinsoo's Rageblade","Terminus"):
+                coefficients[name]["stack_parameters"]=stack_parameters(entity)
         if name == BORK:
             formula_result = reviewed(query("formula", formula_id="bork_raw_on_hit_melee", inputs=[0]))
             if formula_result["source_blobs"] != ref["source_blobs"] or formula_result["helper_blobs"] != ref["helper_blobs"]:
@@ -120,21 +159,47 @@ def proc_configs(coefficients, policy):
             proc.update(current_hp_ratio=ratio, minimum=minimum, monster_cap=cap, hp_sample=policy["hp_sample"])
         else:
             proc["damage"]["magic"] = row["value"]
+            if name=="Guinsoo\'s Rageblade" and "stack_parameters" in row:
+                vals=row["stack_parameters"]["values"]
+                proc.update(attack_speed_per_stack=vals["as"],stack_cap=vals["cap"])
         output[name] = proc
     return output
 
-def optimize_core(spec):
+STACK_LIMITS = [x for x in LIMITS if not x.startswith("Only BORK") and not x.startswith("BORK slow")] + [
+    "Historical flat on-hit and BORK retained. Guinsoo gains AS after each qualifying dispatched proc, capped, starting empty; stacks persist throughout the bounded continuous-access window. No expiry, refresh, extra on-hit dispatch or actual trigger order claimed.",
+    "Terminus fixed independent states: empty, capped dark only, capped light only at low/high resistance endpoints. No alternating stack acquisition, duration, level interpolation or simultaneous full stacks inferred. The defensive probe uses the chosen fixed resistance state from time zero.",
+    "BORK slow, other passives, Spellblade, Black Cleaver, Death's Dance, crit, rune and spell effects remain omitted. Historical stack coefficients are not current facts or guaranteed bounds.",
+]
+
+def fixed_states(coefficients):
+    row=coefficients.get("Terminus",{}).get("stack_parameters")
+    if row is None:
+        return {"unstacked":{}}
+    vals=row["values"]
+    cap=vals["cap"]
+    lo,hi=vals["resistance"]
+    return {"unstacked":{},
+            "dark_cap":{"Terminus":{"penetration":vals["pen"]*cap,"resistance":0}},
+            "light_cap_low":{"Terminus":{"penetration":0,"resistance":lo*cap}},
+            "light_cap_high":{"Terminus":{"penetration":0,"resistance":hi*cap}}}
+
+def optimize_core(spec, *, stacked=False):
     spec = request(spec)
-    model, provenance, coefficients, ref = context(spec)
+    model, provenance, coefficients, ref = context(spec, stacked=stacked)
     branches = {}
+    limits=STACK_LIMITS if stacked else LIMITS
     for name, policy in POLICIES.items():
-        report = _optimize(spec, model, proc_configs(coefficients, policy))
-        report.update(status="mixed_version_conditional_projection", limitations=LIMITS.copy(),
-                      policy=policy.copy(), reference_target=REFERENCE_TARGET, model_patch=R2_MODEL_PATCH)
-        branches[name] = report
+        for state, fixed in (fixed_states(coefficients) if stacked else {"unstacked":{}}).items():
+            report = _optimize(spec, model, proc_configs(coefficients, policy), fixed)
+            report.update(status="mixed_version_conditional_projection", limitations=limits.copy(),
+                          policy=policy.copy(), reference_target=REFERENCE_TARGET, model_patch=R2_MODEL_PATCH)
+            if stacked:
+                report["fixed_stack_state"]=state
+                report["fixed_stack_modifiers"]=fixed
+            branches[name+"__"+state if stacked else name] = report
     return {"schema":1, "status":"mixed_version_conditional_research_only", "game":"Wild Rift",
             "model_patch":R2_MODEL_PATCH, "reference_target":REFERENCE_TARGET, "client_verified":False,
             "runtime_activation_allowed":False, "release_admitted":False, "canonical_admission":False,
             "input_sha256":digest(spec), "source_blobs":ref["source_blobs"], "helper_blobs":ref["helper_blobs"],
             "static_field_provenance":provenance, "conditional_coefficients":coefficients,
-            "branches":branches, "limitations":LIMITS.copy()}
+            "branches":branches, "limitations":limits.copy()}

@@ -188,9 +188,10 @@ def optimize(spec):
     spec = request(spec)
     return _optimize(spec, model_inputs())
 
-def _optimize(spec, model, procs_by_item=None):
+def _optimize(spec, model, procs_by_item=None, fixed_by_item=None):
     items = model["items"]
     procs_by_item = procs_by_item or {}
+    fixed_by_item = fixed_by_item or {}
     pool = sorted(spec["pool"])
     candidates = []
     excluded = {"historical_conflict": 0, "over_budget": 0}
@@ -208,9 +209,20 @@ def _optimize(spec, model, procs_by_item=None):
     rows = []
     for names in [(), *candidates]:
         cost, stats, omitted = aggregate(names, items)
+        def configured(target):
+            cfg=config(spec,stats,target,model)
+            for n in names:
+                fixed=fixed_by_item.get(n)
+                if fixed:
+                    if fixed["penetration"]:
+                        cfg["outgoing"]={"armor_pen_pct":fixed["penetration"],"magic_pen_pct":fixed["penetration"]}
+                    if fixed["resistance"]:
+                        for field in ("armor","mr"):
+                            cfg["self_target"][field]+=fixed["resistance"]
+            return cfg
         targets = {}
         for label, target in sorted(spec["targets"].items()):
-            cfg = config(spec, stats, target, model)
+            cfg = configured(target)
             procs = [procs_by_item[n] for n in names if n in procs_by_item]
             if procs:
                 cfg["procs"] = procs
@@ -220,7 +232,7 @@ def _optimize(spec, model, procs_by_item=None):
                 for n in names:
                     if n in procs_by_item:
                         omitted[n] = [x for x in omitted.get(n, []) if x != "item_effect"] + ["remaining_item_effects"]
-        d = defense(spec, config(spec, stats, next(iter(spec["targets"].values())), model))
+        d = defense(spec, configured(next(iter(spec["targets"].values()))))
         rows.append({"id": " + ".join(names) or "no_items", "items": list(names),
                      "gold": cost, "modeled_stats": stats, "omitted": omitted,
                      "current_legal": None, "targets": targets, "defense": d})
@@ -246,15 +258,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("request", type=Path)
     parser.add_argument("--conditional-core", action="store_true", help="Explicit mixed-version internal sensitivity experiment")
+    parser.add_argument("--stacked-core", action="store_true", help="Opt-in historical stack sensitivity; includes conditional on-hit")
     parser.add_argument("--core-reference", action="store_true", help="Attach documentary references only; do not change simulation")
     args = parser.parse_args()
     try:
         spec = json.loads(args.request.read_text(encoding="utf-8"))
-        if args.conditional_core:
-            if args.core_reference:
+        if args.conditional_core or args.stacked_core:
+            if args.core_reference or (args.conditional_core and args.stacked_core):
                 raise ValueError("conditional experiment already includes Core evidence")
             from .conditional_core import optimize_core
-            report = optimize_core(spec)
+            report = optimize_core(spec, stacked=args.stacked_core)
         else:
             report = optimize(spec)
         if args.core_reference:
