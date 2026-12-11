@@ -5,7 +5,7 @@ All parameters are loaded from reviewed Core receipts, not a new knowledge copy.
 """
 from copy import deepcopy
 from math import isfinite
-from .core_reference import query
+from .core_reference import REFERENCE_TARGET, R2_MODEL_PATCH, query
 from .historical_r2 import model_inputs
 from .build_optimizer import request, _optimize, digest
 
@@ -44,7 +44,7 @@ def numeric(v):
     return v
 
 def reviewed(result):
-    if (result["source_state"] != "reviewed_snapshot" or result["documentary_target"] != "7.3h"
+    if (result["source_state"] != "reviewed_snapshot" or result["documentary_target"] != REFERENCE_TARGET
             or result["runtime_activation_allowed"] or result["canonical_admission"]):
         raise ValueError("Core documentary inputs changed; review conditional adapter")
     return result
@@ -62,7 +62,7 @@ def owner_field(entity, field, raw_fields):
     return numeric(row["preferred_documentary_value"]), row
 
 def context(spec):
-    ref = reviewed(query("build", items=spec["pool"], patch="7.3h"))
+    ref = reviewed(query("build", items=spec["pool"], patch=REFERENCE_TARGET))
     model = model_inputs()
     provenance = {}
     coefficients = {}
@@ -130,10 +130,10 @@ def optimize_core(spec):
     for name, policy in POLICIES.items():
         report = _optimize(spec, model, proc_configs(coefficients, policy))
         report.update(status="mixed_version_conditional_projection", limitations=LIMITS.copy(),
-                      policy=policy.copy(), reference_target="7.3h", model_patch="7.3g")
+                      policy=policy.copy(), reference_target=REFERENCE_TARGET, model_patch=R2_MODEL_PATCH)
         branches[name] = report
     return {"schema":1, "status":"mixed_version_conditional_research_only", "game":"Wild Rift",
-            "model_patch":"7.3g", "reference_target":"7.3h", "client_verified":False,
+            "model_patch":R2_MODEL_PATCH, "reference_target":REFERENCE_TARGET, "client_verified":False,
             "runtime_activation_allowed":False, "release_admitted":False, "canonical_admission":False,
             "input_sha256":digest(spec), "source_blobs":ref["source_blobs"], "helper_blobs":ref["helper_blobs"],
             "static_field_provenance":provenance, "conditional_coefficients":coefficients,

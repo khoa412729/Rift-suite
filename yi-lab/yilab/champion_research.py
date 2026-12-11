@@ -39,7 +39,9 @@ def index(catalog,metadata,research):
     return records,curated
 
 def rows(catalog,metadata,research):
-    records,curated=index(catalog,metadata,research)
+    yield from _rows(catalog, *index(catalog,metadata,research))
+
+def _rows(catalog,records,curated):
     for row in candidates(catalog):
         if row["kind"]!="champion_ability": continue
         key=(row["target"],row["target_slot"])
@@ -57,8 +59,8 @@ def rows(catalog,metadata,research):
                "outcome":None,"client_verified":False}
 
 def summary(catalog,metadata,research):
-    records,_=index(catalog,metadata,research)
-    rr=list(rows(catalog,metadata,research))
+    records,curated=index(catalog,metadata,research)
+    rr=list(_rows(catalog,records,curated))
     return {"patch":catalog["patch"],"champions":len(catalog["champions"]),"slots":len(records),
             "metadata_by_status":dict(Counter(x["metadata_status"] for x in records.values())),
             "slots_with_structured_tags":sum(bool(r["components"] or r["fields"].get("cc")) for r in records.values()),

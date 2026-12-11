@@ -24,3 +24,14 @@ Baseline `608666bc9cd976cde4fb6b097ae581d3ca1554bc`: all four workflows PASS (Yi
 - KEEP: distinct timed and combat transaction scopes, explicit model constants, version-specific source references, and generic interaction fixtures. Do not deduplicate by superficially matching coefficient values or change model assumptions.
 
 Native regression includes existing periodic order, partition, failure rollback, zone/guard and historical parity tests plus new helper and mixed schedule checks. No local native execution available through connector; CI required. Revert follow-up commit only to roll back.
+
+## Follow-up — model invariants and historical research projections
+
+Baseline `7bfb689abcebc1e9e1f5ab2a7a5ff702fe945a0c`. Yi Lab and Core CI observed PASS; other baseline workflows not complete at initial readback.
+
+- MERGE: Q mark count and repeat-hit weight shared by cast, validation and extended formula; keep exact arithmetic paths (do not switch summation to multiplication). W channel/tick/guard invariants now owned by mechanics and shared with combat validation. Guard and heal tick remain independent constants despite equal historical duration. No change in model parameters.
+- MERGE: conditional experiment reads reference/model patch labels from the Core bridge. Versioned provenance labels and independent historical source pin/evidence guards remain explicit.
+- REPLACE: research summary and mapping report reuse a single validated index instead of validating/indexing the same data twice per request. Public rows/mapping APIs still validate independently, and no persistent cache. No expansion or deletion of deferred champion evidence.
+- KEEP: source-version-specific coefficients, model hypotheses, isolated Core worker, historical adapters and compatibility APIs; not proven redundant. Migration of historical physics to latest documentary inputs is a separate model-change task, not a cleanup. No runtime admission, pin, scoring or release changes.
+
+Regression checks cover constants, original formula arithmetic, W event schedule, index call count and report parity. Native CI required; connector cannot execute local Python. Revert this commit only for rollback.

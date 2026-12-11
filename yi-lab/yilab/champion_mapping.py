@@ -5,14 +5,16 @@ A mapping is not a champion implementation, an applicable pair, or a verified ou
 import argparse
 import json
 from collections import Counter,defaultdict
-from .champion_research import load,index,rows
+from .champion_research import load,index,rows,_rows
 from .client_evidence import ROOT,read_json,require
 
 def load_rules():
     return read_json(ROOT/"data/mechanism_map.json")
 
 def mapping(catalog,metadata,research,rules):
-    records,curated=index(catalog,metadata,research)
+    return _mapping(catalog, *index(catalog,metadata,research), rules)
+
+def _mapping(catalog,records,curated,rules):
     require(rules.get("schema")==1 and rules.get("patch")==catalog["patch"] and rules.get("mode")=="ranked","mapping scope")
     tags=rules["tags"]
     require(isinstance(tags,dict) and bool(tags),"mapping tags")
@@ -47,7 +49,8 @@ def mapping(catalog,metadata,research,rules):
     return result
 
 def report(catalog,metadata,research,rules):
-    slots=mapping(catalog,metadata,research,rules)
+    records,curated=index(catalog,metadata,research)
+    slots=_mapping(catalog,records,curated,rules)
     by_champion=defaultdict(list)
     for slot in slots: by_champion[slot["champion"]].append(slot)
     families=defaultdict(set)
@@ -57,7 +60,7 @@ def report(catalog,metadata,research,rules):
         for m in slot["mechanisms"]:
             families[m["family"]].add(key)
             if m["support"]!="generic": gaps[m["family"]].add(key)
-    pairs=list(rows(catalog,metadata,research))
+    pairs=list(_rows(catalog,records,curated))
     return {"champions":len(by_champion),"slots":len(slots),"slots_by_status":dict(Counter(r["status"] for r in slots)),
             "champions_with_descriptors":sum(any(r["mechanisms"] for r in v) for v in by_champion.values()),
             "slots_with_descriptors":sum(bool(r["mechanisms"]) for r in slots),

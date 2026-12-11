@@ -11,6 +11,15 @@ PATCH = "7.3g"
 MODEL_STATUS = "modeled_partial"
 SLOTS = ("P", "Q", "W", "E", "R")
 
+# Historical model invariants, not current-patch facts. Keep distinct clocks
+# separate even when their values coincide.
+Q_MARK_COUNT = 4
+Q_REPEAT_WEIGHT = .25
+W_CHANNEL_MS = 4000
+W_TICK_MS = 500
+W_GUARD_MS = 500
+W_MAX_TICKS = W_CHANNEL_MS // W_TICK_MS
+
 class UnsupportedMechanic(ValueError):
     pass
 
@@ -31,10 +40,10 @@ def rank_value(values, rank):
 
 def q_raw(rank, total_ad, marks=1):
     """One target, 1–4 marks, no critical strikes or external procs."""
-    if type(marks) is not int or not 1 <= marks <= 4:
+    if type(marks) is not int or not 1 <= marks <= Q_MARK_COUNT:
         raise ValueError("marks")
     primary = rank_value((20, 60, 100, 140), rank) + .6 * nonnegative(total_ad, "total_ad")
-    return primary * (1 + .25 * (marks - 1))
+    return primary * (1 + Q_REPEAT_WEIGHT * (marks - 1))
 
 def p_raw(total_ad):
     return .5 * nonnegative(total_ad, "total_ad")
@@ -136,7 +145,7 @@ class YiState:
             if self.q_marks:
                 deadlines.append(self.q_until)
             if self.w_started is not None:
-                deadlines.append(self.w_started + (self.w_ticks + 1) * 500)
+                deadlines.append(self.w_started + (self.w_ticks + 1) * W_TICK_MS)
             if self.passive_stacks:
                 deadlines.append(self.passive_until)
             if not (self.channeling and self.w_pause_effects):
@@ -155,7 +164,7 @@ class YiState:
                 self.q_marks.clear()
                 self.q_profile_damage.clear()
                 self.emit("q_end")
-            if self.w_started is not None and self.w_started + (self.w_ticks + 1) * 500 == self.now:
+            if self.w_started is not None and self.w_started + (self.w_ticks + 1) * W_TICK_MS == self.now:
                 self.w_ticks += 1
                 self.emit("w_minimum_heal_tick", amount=w_minimum_tick(self.w_rank, self.ap),
                           lower_bound=True)
@@ -187,7 +196,7 @@ class YiState:
                   cooldown_policy="provisional_start_on_cast")
 
     def cast_q(self, marks, *, target_kinds=None, critical_marks=None):
-        if not isinstance(marks, dict) or not marks or any(not isinstance(t, str) or not t or type(n) is not int or n < 1 for t, n in marks.items()) or sum(marks.values()) != 4:
+        if not isinstance(marks, dict) or not marks or any(not isinstance(t, str) or not t or type(n) is not int or n < 1 for t, n in marks.items()) or sum(marks.values()) != Q_MARK_COUNT:
             raise ValueError("explicit allocation of exactly four marks required")
         profile={}
         if target_kinds is not None or critical_marks is not None:
@@ -212,8 +221,8 @@ class YiState:
             raise ValueError("pause_effects")
         self._cast("W", 25000, 50)
         self.w_pause_effects=pause_effects
-        self.w_started, self.w_until, self.w_ticks = self.now, self.now + 4000, 0
-        self.w_guard_until = self.now + 500
+        self.w_started, self.w_until, self.w_ticks = self.now, self.now + W_CHANNEL_MS, 0
+        self.w_guard_until = self.now + W_GUARD_MS
         self.emit("w_start")
 
     def interrupt_w(self):
@@ -231,7 +240,7 @@ class YiState:
             return 0.0
         if damage_kind not in ("physical","magic") or (origin!="champion" and not (extended and origin=="turret")):
             raise UnsupportedMechanic("W damage type or origin not modeled")
-        if guard or self.now-self.w_started<500:
+        if guard or self.now-self.w_started<W_GUARD_MS:
             reduction=.90
         elif documented:
             reduction=rank_value((.55,.60,.65,.70),self.w_rank)

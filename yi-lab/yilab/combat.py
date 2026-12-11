@@ -3,7 +3,8 @@ from copy import deepcopy
 from dataclasses import dataclass, field, fields
 from math import ceil, isfinite, prod
 from functools import wraps
-from .mechanics import YiState, UnsupportedMechanic, finite, nonnegative, r_attack_speed_bonus
+from .mechanics import (YiState, UnsupportedMechanic, finite, nonnegative, r_attack_speed_bonus,
+                        Q_MARK_COUNT, W_CHANNEL_MS, W_TICK_MS, W_GUARD_MS, W_MAX_TICKS)
 
 BUFF_KINDS = ("ad","ap","attack_speed","movement_speed","damage_amp","attack_range","tenacity")
 
@@ -495,19 +496,19 @@ class Combat:
         if not isinstance(y.q_marks,dict) or not isinstance(y.q_profile_damage,dict):
             raise ValueError("Q state")
         if y.q_marks:
-            if y.q_until<=y.now or any(k not in self.targets or type(v) is not int or v<1 for k,v in y.q_marks.items()) or sum(y.q_marks.values())!=4:
+            if y.q_until<=y.now or any(k not in self.targets or type(v) is not int or v<1 for k,v in y.q_marks.items()) or sum(y.q_marks.values())!=Q_MARK_COUNT:
                 raise ValueError("pending Q state")
         elif y.q_until>y.now:
             raise ValueError("Q window without pending marks")
         if y.q_profile_damage and set(y.q_profile_damage)!=set(y.q_marks):
             raise ValueError("Q profile state")
         for value in y.q_profile_damage.values(): nonnegative(value,"Q profile")
-        if type(y.w_pause_effects) is not bool or y.w_ticks>8:
+        if type(y.w_pause_effects) is not bool or y.w_ticks>W_MAX_TICKS:
             raise ValueError("W counter or pause state")
         if y.w_started is not None:
             if (type(y.w_started) is not int or not 0<=y.w_started<=y.now<y.w_until
-                    or y.w_until!=y.w_started+4000 or y.w_guard_until!=y.w_started+500
-                    or y.w_ticks!=(y.now-y.w_started)//500 or y.w_ticks>=8 or y.q_marks):
+                    or y.w_until!=y.w_started+W_CHANNEL_MS or y.w_guard_until!=y.w_started+W_GUARD_MS
+                    or y.w_ticks!=(y.now-y.w_started)//W_TICK_MS or y.w_ticks>=W_MAX_TICKS or y.q_marks):
                 raise ValueError("W channel state")
         elif y.w_pause_effects:
             raise ValueError("W pause without channel")
