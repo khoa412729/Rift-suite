@@ -14,11 +14,11 @@
   "policy": "Same owner documentary priority and limits as Items 2. Raw images and personal content excluded. No gameplay verification, current canonical admission, scoring, pins or runtime changes. Price from visible fighter grid; transformed Muramana has no separate observed purchase price. Candidate recipe icons only. No inferred absence.",
   "counts": {
     "files": 220,
-    "visually_reviewed": 69,
-    "pending": 151,
-    "distinct_named_items": 29,
-    "complementary_scrolls": 12,
-    "assigned_recipe_panels": 28,
+    "visually_reviewed": 123,
+    "pending": 97,
+    "distinct_named_items": 53,
+    "complementary_scrolls": 19,
+    "assigned_recipe_panels": 51,
     "duplicate_tooltips": 0,
     "gameplay_tests": 0,
     "canonical_admissions": 0
@@ -581,378 +581,432 @@
       "name": "Screenshot_2026-12-11-22-44-11-699_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1020703,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Đoản Đao Navori"
     },
     {
       "id": "1IscX0TupYQCUSXkaAG8aPJdgS1_-bxiv",
       "name": "Screenshot_2026-12-11-22-44-17-944_com.riotgames.league.wildriftvn.jpg",
       "bytes": 999974,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Đoản Đao Navori"
     },
     {
       "id": "1JuLqYzOrBBUQgDC5pZO_uGRwMk_TGpWy",
       "name": "Screenshot_2026-12-11-22-44-21-042_com.riotgames.league.wildriftvn.jpg",
       "bytes": 989784,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Đao Tím"
     },
     {
       "id": "1c_khH5f5SqkdlEJnQ8Bxrfi3mlZwKul6",
       "name": "Screenshot_2026-12-11-22-44-54-701_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1004818,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Đao Tím"
     },
     {
       "id": "1knT2lK-sG-fsTEoUrGAwvjIumpPg5zmv",
       "name": "Screenshot_2026-12-11-22-44-57-329_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1086479,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Dao Điện Statikk"
     },
     {
       "id": "1gTtuiFnMMM2KvuRPJ7KT1opj2lXA4jsZ",
       "name": "Screenshot_2026-12-11-22-45-02-259_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1090050,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "complementary_scroll_read",
+      "entity_candidate": "Dao Điện Statikk"
     },
     {
       "id": "12n8EUryPfsO7F870eHzNEXIM7KrfQpSk",
       "name": "Screenshot_2026-12-11-22-45-05-130_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1006954,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Dao Điện Statikk"
     },
     {
       "id": "1NCAh0cNApQOcKO-eqpU3EIAQQDjNjdYg",
       "name": "Screenshot_2026-12-11-22-45-33-350_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1062765,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Quang Kính Hextech C44"
     },
     {
       "id": "12rrQjuEvJMQG1Kx8WBNvkDDB4n0plGZ6",
       "name": "Screenshot_2026-12-11-22-45-35-898_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1018992,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Quang Kính Hextech C44"
     },
     {
       "id": "12sZWvY2XyjUs2vHcgg2GrM1__wvjMvjC",
       "name": "Screenshot_2026-12-11-22-45-38-081_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1051464,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Móc Diệt Thủy Quái"
     },
     {
       "id": "1vmHaZXrj7hy6wGqfel-ayzFrnk6bmDZp",
       "name": "Screenshot_2026-12-11-22-45-40-245_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1020874,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Móc Diệt Thủy Quái"
     },
     {
       "id": "1-uxLjS-FlEL2KdQeMTULY9nk_zSPu9wi",
       "name": "Screenshot_2026-12-11-22-45-42-458_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1012130,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Nanh Nashor"
     },
     {
       "id": "1RuzjX0S7hIC2T6487gLSN8fCt9WsJ-nN",
       "name": "Screenshot_2026-12-11-22-45-44-706_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1016242,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Nanh Nashor"
     },
     {
       "id": "1ezA3Lumh3A9q8yTnsP-ExJs3_XEq2vYq",
       "name": "Screenshot_2026-12-11-22-46-22-846_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1086279,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Mũi Tên Yun Tal"
     },
     {
       "id": "1D7QW3VxG8ZPOZeBXeTHZ-21ZTbKnjtCu",
       "name": "Screenshot_2026-12-11-22-46-26-078_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1008723,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Mũi Tên Yun Tal"
     },
     {
       "id": "1osLadOUCWm4GwMUN3r4ahBk9YBekfwEL",
       "name": "Screenshot_2026-12-11-22-46-33-686_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1064906,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Cuồng Đao Guinsoo"
     },
     {
       "id": "1m__n3v_ndJXF8UhXI7mXpEIQorhK7viN",
       "name": "Screenshot_2026-12-11-22-46-35-774_com.riotgames.league.wildriftvn.jpg",
       "bytes": 998267,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Cuồng Đao Guinsoo"
     },
     {
       "id": "1Zup-kMOY4pz7tnAob_AenV3Ia2DsuF_q",
       "name": "Screenshot_2026-12-11-22-46-48-658_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1016744,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Lời Nhắc Tử Vong"
     },
     {
       "id": "1_mov7ya4Nv95o114eGD-y_WTGrNGVotL",
       "name": "Screenshot_2026-12-11-22-46-50-470_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1000231,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Lời Nhắc Tử Vong"
     },
     {
       "id": "1c06y8Nsz5Ij1NAahOhu1T7wb0PLldfCL",
       "name": "Screenshot_2026-12-11-22-46-57-766_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1173418,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Lưỡi Hái Linh Hồn"
     },
     {
       "id": "1MfLUIbl9_UPgzO1ZEoABI0bf8TtPkOoG",
       "name": "Screenshot_2026-12-11-22-46-59-920_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1110960,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Lưỡi Hái Linh Hồn"
     },
     {
       "id": "1DJnJWlzbg7VrMB_hENN_yc6OJvjzWta4",
       "name": "Screenshot_2026-12-11-22-47-02-273_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1139601,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Nỏ Tử Thủ"
     },
     {
       "id": "1CuoTYSd5MnyIcOQ5x-Ht-U6CplgLixJX",
       "name": "Screenshot_2026-12-11-22-47-04-820_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1092716,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Nỏ Tử Thủ"
     },
     {
       "id": "1RQfUiCP3ocavXwR0XU51LELa83As0T7D",
       "name": "Screenshot_2026-12-11-22-47-08-880_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1179997,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Cung Chạng Vạng"
     },
     {
       "id": "13nUHevOyx82g_whcGq2b0QQ24Lj8IgID",
       "name": "Screenshot_2026-12-11-22-47-11-125_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1197362,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "complementary_scroll_read",
+      "entity_candidate": "Cung Chạng Vạng"
     },
     {
       "id": "1l9SRRQG5LrsCHCwsiI53iVG0mYXfgOy6",
       "name": "Screenshot_2026-12-11-22-47-13-369_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1095481,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Cung Chạng Vạng"
     },
     {
       "id": "1ImMtwwrwdoKl-pEhOyXZ8IgKzG7KyUKv",
       "name": "Screenshot_2026-12-11-22-47-17-522_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1124980,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Phong Thần Kiếm"
     },
     {
       "id": "1cuQ3zjJZBqfKiv-iCHwx_2dZLQtQzaNt",
       "name": "Screenshot_2026-12-11-22-47-21-767_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1096273,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Phong Thần Kiếm"
     },
     {
       "id": "18BxU8TfK3y_A2XgbBOKKwcRaw2ugKts9",
       "name": "Screenshot_2026-12-11-22-47-42-545_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1127505,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Nỏ Thần Dominik"
     },
     {
       "id": "1fL484IS3_sApLkTqKh0ssDv6tNjTKwu5",
       "name": "Screenshot_2026-12-11-22-47-45-515_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1101306,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Nỏ Thần Dominik"
     },
     {
       "id": "1OHBfkhA4q-iJwu-kppidemV4tgeIl3V5",
       "name": "Screenshot_2026-12-11-22-47-48-246_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1093495,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Vô Cực Kiếm"
     },
     {
       "id": "1z9EhuKcSGHdDKhuGuIBSmuCVwXdK7Hn6",
       "name": "Screenshot_2026-12-11-22-47-51-183_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1113429,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Vô Cực Kiếm"
     },
     {
       "id": "1sQaD4IOZxW8iS_T3wU7sJW8tyuT60ebd",
       "name": "Screenshot_2026-12-11-22-48-55-761_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1089714,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Vòng Thì Thầm"
     },
     {
       "id": "19Uba-BLlHZkUvPalCVFL4uwlC4OzqBrh",
       "name": "Screenshot_2026-12-11-22-48-59-492_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1103207,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "complementary_scroll_read",
+      "entity_candidate": "Vòng Thì Thầm"
     },
     {
       "id": "1IfiGRHZzqW5FyvgGMxPlDNfDhIcbhz1D",
       "name": "Screenshot_2026-12-11-22-49-02-352_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1092257,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Vương Miện Khúc Ca"
     },
     {
       "id": "1JEnuRvgJlfs7C5dGOQdUT2zHI_EDuH9L",
       "name": "Screenshot_2026-12-11-22-49-04-365_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1108642,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "complementary_scroll_read",
+      "entity_candidate": "Vương Miện Khúc Ca"
     },
     {
       "id": "1CJFsi8tOTAN4zj2UyEszPY4tb6HZj88I",
       "name": "Screenshot_2026-12-11-22-49-06-442_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1009136,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Vòng Thì Thầm"
     },
     {
       "id": "1Q7Z2fHuTCxcGN4SyhcAncZu_sG8UraXu",
       "name": "Screenshot_2026-12-11-22-49-10-126_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1040300,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Quỷ Thư Morello"
     },
     {
       "id": "1gMoONRNv3EYLETSWYqEHU8lNX9FZHzwC",
       "name": "Screenshot_2026-12-11-22-49-12-103_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1032586,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Quỷ Thư Morello"
     },
     {
       "id": "10mUVi7tR12uxuRHU9mMkeA6hW4VYlTKH",
       "name": "Screenshot_2026-12-11-22-49-14-890_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1094860,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Trượng Trường Sinh"
     },
     {
       "id": "1UMyPuDi9WVBrKL8oZ_Z_FgMyIYefouP8",
       "name": "Screenshot_2026-12-11-22-49-16-683_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1107299,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "complementary_scroll_read",
+      "entity_candidate": "Trượng Trường Sinh"
     },
     {
       "id": "1PWkAS0jDNdms3nrdYKvjd7CJHWqZrE-8",
       "name": "Screenshot_2026-12-11-22-49-19-255_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1019345,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Trượng Trường Sinh"
     },
     {
       "id": "1XVT8BukeRGa916Ab7gpUMzAKODT0aHuV",
       "name": "Screenshot_2026-12-11-22-49-21-672_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1075598,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Trát Lệnh Đế Vương"
     },
     {
       "id": "1eQmchfCyrs3gWq2DyCkYSncCo8v_ARZr",
       "name": "Screenshot_2026-12-11-22-49-23-898_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1030896,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Trát Lệnh Đế Vương"
     },
     {
       "id": "16YhLAE8YiaDjIf6clxImLy1XVEaivHMq",
       "name": "Screenshot_2026-12-11-22-49-26-478_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1102067,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Đinh Ba Hải Tinh"
     },
     {
       "id": "1D_Xtz2nLEueA6wxX-R8XqzH-UIV4_r1I",
       "name": "Screenshot_2026-12-11-22-49-28-894_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1120445,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "complementary_scroll_read",
+      "entity_candidate": "Đinh Ba Hải Tinh"
     },
     {
       "id": "17bdp0edFzFlFVprf8OBsvPtK95blKJNo",
       "name": "Screenshot_2026-12-11-22-49-30-991_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1033399,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Đinh Ba Hải Tinh"
     },
     {
       "id": "1MlAHTXmCrqCw0C4smdXSLT27_RXmBFMU",
       "name": "Screenshot_2026-12-11-22-49-34-043_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1030943,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Trượng Pha Lê Rylai"
     },
     {
       "id": "1r-tgQq-iqkgRF6nXKdS3ZzEE50lxmW31",
       "name": "Screenshot_2026-12-11-22-49-36-949_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1031910,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Trượng Pha Lê Rylai"
     },
     {
       "id": "1eZ0o07dz2HPx6z0C6d6fTtBHbPT6ZIWv",
       "name": "Screenshot_2026-12-11-22-49-40-128_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1097976,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Kính Nhắm Ma Pháp"
     },
     {
       "id": "183vc5kAFPDQf5uXkj_qmIg-uEDttkpRS",
       "name": "Screenshot_2026-12-11-22-49-49-755_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1034063,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Kính Nhắm Ma Pháp"
     },
     {
       "id": "1iRkuL0MWUHwCOUsuO3dkM8YwsbzvbeKW",
       "name": "Screenshot_2026-12-11-22-49-56-802_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1097136,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Hỏa Khuẩn"
     },
     {
       "id": "1bJcHWdgJ-BVFnIBYJ57p2tTA1WTv7nzw",
       "name": "Screenshot_2026-12-11-22-49-58-506_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1111866,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "complementary_scroll_read",
+      "entity_candidate": "Hỏa Khuẩn"
     },
     {
       "id": "1DHEtg2FEaXCyHw9XStl1aga_eulkaB31",
       "name": "Screenshot_2026-12-11-22-50-00-399_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1033426,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Hỏa Khuẩn"
     },
     {
       "id": "19xD4YXb0qKo_tR2Z7uIFFzjeulrNveWb",
@@ -2632,6 +2686,824 @@
         "scope_limit": "Icon candidate only; quantities preserved; no legality inference."
       },
       "prior_intake_matches": []
+    },
+    {
+      "entity_candidate": "Đoản Đao Navori",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded marksman build-editor item",
+      "price_gold": 2650,
+      "stats": {
+        "critical_chance_fraction": 0.25,
+        "attack_speed_fraction": 0.4,
+        "move_speed_fraction": 0.04
+      },
+      "effect": {
+        "trigger": "attacks",
+        "remaining_basic_ability_cooldown_reduction_fraction": 0.15,
+        "proc_granularity": "not shown"
+      },
+      "source_file_ids": [
+        "1gbvR8z-YtePIEsHRpaQ8WsMJ6fM8CwHZ",
+        "1IscX0TupYQCUSXkaAG8aPJdgS1_-bxiv"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1IscX0TupYQCUSXkaAG8aPJdgS1_-bxiv",
+        "components_icon_candidates": [
+          "Zeal (icon candidate)",
+          "Dao Găm",
+          "Dao Găm"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Đao Tím",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded marksman build-editor item",
+      "price_gold": 2800,
+      "stats": {
+        "attack_speed_fraction": 0.5,
+        "magic_resistance": 45,
+        "tenacity_fraction": 0.2
+      },
+      "effect": {
+        "attack_on_hit_magic_flat": 40
+      },
+      "source_file_ids": [
+        "1JuLqYzOrBBUQgDC5pZO_uGRwMk_TGpWy",
+        "1c_khH5f5SqkdlEJnQ8Bxrfi3mlZwKul6"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1c_khH5f5SqkdlEJnQ8Bxrfi3mlZwKul6",
+        "components_icon_candidates": [
+          "Recurve Bow (icon candidate)",
+          "magic resistance cloak (icon candidate)",
+          "Dao Găm"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Dao Điện Statikk",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded marksman build-editor item",
+      "price_gold": 2900,
+      "stats": {
+        "attack_damage": 40,
+        "attack_speed_fraction": 0.3,
+        "ability_power": 40,
+        "move_speed_fraction": 0.04
+      },
+      "effect": {
+        "basic_attack_extra_energize_stacks": 7,
+        "charge_trigger": "movement and attacks",
+        "lightning_targets_range": [
+          4,
+          7
+        ],
+        "magic_damage": 60,
+        "magic_damage_minions_monsters": 90,
+        "applies_on_hit_to_lightning_targets": true,
+        "target_count_scaling_and_proc_order": "not shown"
+      },
+      "source_file_ids": [
+        "1knT2lK-sG-fsTEoUrGAwvjIumpPg5zmv",
+        "1gTtuiFnMMM2KvuRPJ7KT1opj2lXA4jsZ",
+        "12n8EUryPfsO7F870eHzNEXIM7KrfQpSk"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "12n8EUryPfsO7F870eHzNEXIM7KrfQpSk",
+        "components_icon_candidates": [
+          "Pickaxe (icon candidate)",
+          "blue orb AP intermediate (icon candidate)",
+          "energized attack intermediate (icon candidate)"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Quang Kính Hextech C44",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded marksman build-editor item",
+      "price_gold": 2900,
+      "stats": {
+        "attack_damage": 55,
+        "critical_chance_fraction": 0.25
+      },
+      "effect": {
+        "attack_damage_amplification_fraction_range": [
+          0,
+          0.1
+        ],
+        "max_at_distance": 550,
+        "range_bonus_trigger": "champion damaged by owner within previous 3s dies",
+        "credit_window_s": 3,
+        "attack_range_bonus_flat": 100,
+        "duration_s": 8
+      },
+      "source_file_ids": [
+        "1NCAh0cNApQOcKO-eqpU3EIAQQDjNjdYg",
+        "12rrQjuEvJMQG1Kx8WBNvkDDB4n0plGZ6"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "12rrQjuEvJMQG1Kx8WBNvkDDB4n0plGZ6",
+        "components_icon_candidates": [
+          "Pickaxe (icon candidate)",
+          "Noonquiver (icon candidate)",
+          "Kiếm Dài"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Móc Diệt Thủy Quái",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded marksman build-editor item",
+      "price_gold": 2900,
+      "stats": {
+        "attack_damage": 45,
+        "attack_speed_fraction": 0.35,
+        "move_speed_fraction": 0.04
+      },
+      "effect": {
+        "trigger": "every third attack",
+        "bonus_physical_melee_range": [
+          150,
+          210
+        ],
+        "bonus_physical_ranged_range": [
+          120,
+          168
+        ],
+        "damage_multiplier_formula": "1 + 0.75 * target_missing_health_fraction",
+        "max_damage_increase_fraction": 0.75,
+        "base_range_scaling": "not shown"
+      },
+      "source_file_ids": [
+        "12sZWvY2XyjUs2vHcgg2GrM1__wvjMvjC",
+        "1vmHaZXrj7hy6wGqfel-ayzFrnk6bmDZp"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1vmHaZXrj7hy6wGqfel-ayzFrnk6bmDZp",
+        "components_icon_candidates": [
+          "blue axe intermediate (icon candidate)",
+          "Recurve Bow (icon candidate)",
+          "Kiếm Dài"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Nanh Nashor",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded marksman build-editor item",
+      "price_gold": 2900,
+      "stats": {
+        "attack_speed_fraction": 0.5,
+        "ability_power": 80,
+        "ability_haste": 15
+      },
+      "effect": {
+        "attack_on_hit_magic_flat": 15,
+        "attack_on_hit_ap_fraction": 0.2
+      },
+      "source_file_ids": [
+        "1-uxLjS-FlEL2KdQeMTULY9nk_zSPu9wi",
+        "1RuzjX0S7hIC2T6487gLSN8fCt9WsJ-nN"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1RuzjX0S7hIC2T6487gLSN8fCt9WsJ-nN",
+        "components_icon_candidates": [
+          "purple book intermediate (icon candidate)",
+          "Blasting Wand (icon candidate)",
+          "Recurve Bow (icon candidate)"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Mũi Tên Yun Tal",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded marksman build-editor item",
+      "price_gold": 3000,
+      "stats": {
+        "attack_damage": 50,
+        "attack_speed_fraction": 0.35
+      },
+      "effect": {
+        "per_attack_permanent_crit_melee_fraction": 0.004,
+        "per_attack_permanent_crit_ranged_fraction": 0.002,
+        "permanent_crit_cap_fraction": 0.25,
+        "flurry_trigger": "attack enemy champion",
+        "flurry_attack_speed_fraction": 0.35,
+        "flurry_duration_s": 6,
+        "flurry_cooldown_s": 25,
+        "basic_attack_cooldown_reduction_s": 1,
+        "critical_basic_attack_cooldown_reduction_s": 2
+      },
+      "source_file_ids": [
+        "1ezA3Lumh3A9q8yTnsP-ExJs3_XEq2vYq",
+        "1D7QW3VxG8ZPOZeBXeTHZ-21ZTbKnjtCu"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1D7QW3VxG8ZPOZeBXeTHZ-21ZTbKnjtCu",
+        "components_icon_candidates": [
+          "energized attack intermediate (icon candidate)",
+          "B. F. Sword (icon candidate)"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Cuồng Đao Guinsoo",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded marksman build-editor item",
+      "price_gold": 3000,
+      "stats": {
+        "attack_damage": 35,
+        "attack_speed_fraction": 0.25,
+        "ability_power": 30
+      },
+      "effect": {
+        "attack_on_hit_magic_flat": 30,
+        "basic_attack_speed_per_stack_fraction": 0.08,
+        "max_stacks": 4,
+        "max_stack_attack_speed_fraction": 0.32,
+        "full_stack_every_n_attacks_extra_on_hit": 3,
+        "extra_on_hit_applications": 1,
+        "stack_duration_and_counter_order": "not shown"
+      },
+      "source_file_ids": [
+        "1osLadOUCWm4GwMUN3r4ahBk9YBekfwEL",
+        "1m__n3v_ndJXF8UhXI7mXpEIQorhK7viN"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1m__n3v_ndJXF8UhXI7mXpEIQorhK7viN",
+        "components_icon_candidates": [
+          "Pickaxe (icon candidate)",
+          "Recurve Bow (icon candidate)",
+          "Sách Cũ"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Lời Nhắc Tử Vong",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded marksman build-editor item",
+      "price_gold": 3000,
+      "stats": {
+        "attack_damage": 35,
+        "armor_penetration_fraction": 0.3,
+        "critical_chance_fraction": 0.25
+      },
+      "effect": {
+        "trigger": "physical damage to enemy champion",
+        "grievous_wounds_fraction": 0.5,
+        "duration_s": 3
+      },
+      "source_file_ids": [
+        "1Zup-kMOY4pz7tnAob_AenV3Ia2DsuF_q",
+        "1_mov7ya4Nv95o114eGD-y_WTGrNGVotL"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1_mov7ya4Nv95o114eGD-y_WTGrNGVotL",
+        "components_icon_candidates": [
+          "Cung Xanh",
+          "Executioner's Calling (icon candidate)",
+          "crit glove (icon candidate)"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Lưỡi Hái Linh Hồn",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded marksman build-editor item",
+      "price_gold": 3000,
+      "stats": {
+        "attack_damage": 55,
+        "critical_chance_fraction": 0.25,
+        "ability_haste": 20
+      },
+      "effect": {
+        "spellblade_trigger": "next attack within 10s after ability use",
+        "spellblade_window_s": 10,
+        "spellblade_base_ad_fraction": 1.35,
+        "spellblade_flat_per_crit_percentage_point": 0.8,
+        "spellblade_flat_cap": 80,
+        "mana_restore_fraction_of_spellblade_damage": 0.5,
+        "cooldown_s": 1.5,
+        "damage_basis_before_after_mitigation": "not shown"
+      },
+      "source_file_ids": [
+        "1c06y8Nsz5Ij1NAahOhu1T7wb0PLldfCL",
+        "1MfLUIbl9_UPgzO1ZEoABI0bf8TtPkOoG"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1MfLUIbl9_UPgzO1ZEoABI0bf8TtPkOoG",
+        "components_icon_candidates": [
+          "Sheen (icon candidate)",
+          "Búa Chiến Caulfield",
+          "crit glove (icon candidate)"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Nỏ Tử Thủ",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded marksman build-editor item",
+      "price_gold": 3000,
+      "stats": {
+        "attack_damage": 55,
+        "critical_chance_fraction": 0.25
+      },
+      "effect": {
+        "trigger": "damage drops health below 35%",
+        "threshold_fraction": 0.35,
+        "shield_melee_range": [
+          380,
+          700
+        ],
+        "shield_ranged_range": [
+          320,
+          550
+        ],
+        "duration_s": 3,
+        "cooldown_s": 70,
+        "shield_level_interpolation": "not shown"
+      },
+      "source_file_ids": [
+        "1DJnJWlzbg7VrMB_hENN_yc6OJvjzWta4",
+        "1CuoTYSd5MnyIcOQ5x-Ht-U6CplgLixJX"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1CuoTYSd5MnyIcOQ5x-Ht-U6CplgLixJX",
+        "components_icon_candidates": [
+          "Noonquiver (icon candidate)",
+          "Kiếm Dài",
+          "crit glove (icon candidate)"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Cung Chạng Vạng",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded marksman build-editor item",
+      "price_gold": 3000,
+      "stats": {
+        "attack_damage": 35,
+        "attack_speed_fraction": 0.35
+      },
+      "effect": {
+        "attack_on_hit_magic_flat": 30,
+        "attack_alternates": "Light and Dark on-hit",
+        "light_armor_and_mr_range_per_stack": [
+          5,
+          8
+        ],
+        "dark_armor_pen_and_magic_pen_fraction_per_stack": 0.1,
+        "stack_duration_s": 5,
+        "max_stacks_each": 3,
+        "armor_pen_and_magic_pen_cap_fraction": 0.4,
+        "cap_scope_and_refresh_order": "not further established"
+      },
+      "source_file_ids": [
+        "1RQfUiCP3ocavXwR0XU51LELa83As0T7D",
+        "13nUHevOyx82g_whcGq2b0QQ24Lj8IgID",
+        "1l9SRRQG5LrsCHCwsiI53iVG0mYXfgOy6"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1l9SRRQG5LrsCHCwsiI53iVG0mYXfgOy6",
+        "components_icon_candidates": [
+          "blue axe intermediate (icon candidate)",
+          "Recurve Bow (icon candidate)"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Phong Thần Kiếm",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded marksman build-editor item",
+      "price_gold": 3000,
+      "stats": {
+        "attack_damage": 50,
+        "critical_chance_fraction": 0.25,
+        "attack_speed_fraction": 0.2
+      },
+      "effect": {
+        "charge_trigger": "movement and attacks",
+        "energized_magic_damage": 100,
+        "energized_move_speed_fraction": 0.35,
+        "move_speed_duration_s": 1.5
+      },
+      "source_file_ids": [
+        "1ImMtwwrwdoKl-pEhOyXZ8IgKzG7KyUKv",
+        "1cuQ3zjJZBqfKiv-iCHwx_2dZLQtQzaNt"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1cuQ3zjJZBqfKiv-iCHwx_2dZLQtQzaNt",
+        "components_icon_candidates": [
+          "energized attack intermediate (icon candidate)",
+          "B. F. Sword (icon candidate)",
+          "crit glove (icon candidate)"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Nỏ Thần Dominik",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded marksman build-editor item",
+      "price_gold": 3300,
+      "stats": {
+        "attack_damage": 35,
+        "armor_penetration_fraction": 0.35,
+        "critical_chance_fraction": 0.25
+      },
+      "effect": {
+        "damage_bonus_against_enemy_champion_based_on_target_bonus_hp": true,
+        "max_damage_bonus_fraction": 0.12,
+        "target_bonus_hp_at_max": 1200,
+        "interpolation_and_damage_classes": "not shown"
+      },
+      "source_file_ids": [
+        "18BxU8TfK3y_A2XgbBOKKwcRaw2ugKts9",
+        "1fL484IS3_sApLkTqKh0ssDv6tNjTKwu5"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1fL484IS3_sApLkTqKh0ssDv6tNjTKwu5",
+        "components_icon_candidates": [
+          "Noonquiver (icon candidate)",
+          "Cung Xanh"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Vô Cực Kiếm",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded marksman build-editor item",
+      "price_gold": 3400,
+      "stats": {
+        "attack_damage": 75,
+        "critical_chance_fraction": 0.25
+      },
+      "effect": {
+        "critical_damage_multiplier": 2.3,
+        "baseline_critical_damage_multiplier": 2
+      },
+      "source_file_ids": [
+        "1OHBfkhA4q-iJwu-kppidemV4tgeIl3V5",
+        "1z9EhuKcSGHdDKhuGuIBSmuCVwXdK7Hn6"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1z9EhuKcSGHdDKhuGuIBSmuCVwXdK7Hn6",
+        "components_icon_candidates": [
+          "Pickaxe (icon candidate)",
+          "B. F. Sword (icon candidate)",
+          "crit glove (icon candidate)"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Vòng Thì Thầm",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded magic build-editor item",
+      "price_gold": 2400,
+      "stats": {
+        "max_health": 200,
+        "max_mana": 500,
+        "mana_regen_fraction": 0.5,
+        "heal_shield_power_fraction": 0.06
+      },
+      "effect": {
+        "bonus_heal_shield_power_tooltip": "0.25% of maximum mana as additional heal/shield power; stat-unit conversion not assumed",
+        "ability_mana_spent_refund_fraction": 0.25,
+        "mana_per_spend": 14,
+        "max_triggers": 3,
+        "window_s": 10,
+        "charge_cap": 700,
+        "transforms_to": "Vương Miện Khúc Ca"
+      },
+      "source_file_ids": [
+        "1sQaD4IOZxW8iS_T3wU7sJW8tyuT60ebd",
+        "19Uba-BLlHZkUvPalCVFL4uwlC4OzqBrh",
+        "1CJFsi8tOTAN4zj2UyEszPY4tb6HZj88I"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1CJFsi8tOTAN4zj2UyEszPY4tb6HZj88I",
+        "components_icon_candidates": [
+          "Nước Mắt Nữ Thần",
+          "pink support intermediate (icon candidate)",
+          "Hồng Ngọc"
+        ],
+        "visible_upgrade_icon_count": 1,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference.",
+        "upgrade_note": "Locked evolved form; 700 charge transformation per tooltip and owner clarification; not a purchase restriction."
+      }
+    },
+    {
+      "entity_candidate": "Vương Miện Khúc Ca",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded magic build-editor item",
+      "price_gold": null,
+      "stats": {
+        "max_health": 200,
+        "max_mana": 1200,
+        "mana_regen_fraction": 0.5,
+        "heal_shield_power_fraction": 0.06
+      },
+      "effect": {
+        "bonus_heal_shield_power_tooltip": "0.25% of maximum mana as additional heal/shield power; stat-unit conversion not assumed",
+        "ability_mana_spent_refund_fraction": 0.25,
+        "trigger": "owner or ally healed/shielded by owner within last 3s is in combat with enemy champion",
+        "recent_ally_window_s": 3,
+        "heal_interval_s": 1,
+        "heal_target": "lowest-health ally within 800 of owner",
+        "heal_range": 800,
+        "heal_max_mana_fraction": 0.008,
+        "form_of": "Vòng Thì Thầm",
+        "self_target_and_tick_order": "not shown"
+      },
+      "source_file_ids": [
+        "1IfiGRHZzqW5FyvgGMxPlDNfDhIcbhz1D",
+        "1JEnuRvgJlfs7C5dGOQdUT2zHI_EDuH9L"
+      ],
+      "prior_intake_matches": []
+    },
+    {
+      "entity_candidate": "Quỷ Thư Morello",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded magic build-editor item",
+      "price_gold": 2550,
+      "stats": {
+        "max_health": 300,
+        "ability_power": 75,
+        "ability_haste": 15
+      },
+      "effect": {
+        "trigger": "magic damage to enemy champion",
+        "grievous_wounds_fraction": 0.5,
+        "duration_s": 3
+      },
+      "source_file_ids": [
+        "1Q7Z2fHuTCxcGN4SyhcAncZu_sG8UraXu",
+        "1gMoONRNv3EYLETSWYqEHU8lNX9FZHzwC"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1gMoONRNv3EYLETSWYqEHU8lNX9FZHzwC",
+        "components_icon_candidates": [
+          "Oblivion Orb (icon candidate)",
+          "red orb health intermediate (icon candidate)",
+          "Sách Cũ"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Trượng Trường Sinh",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded magic build-editor item",
+      "price_gold": 2600,
+      "stats": {
+        "max_health": 350,
+        "ability_power": 50,
+        "max_mana": 400
+      },
+      "effect": {
+        "mana_restore_fraction_of_damage_taken_from_enemy_champions": 0.2,
+        "heal_fraction_of_mana_spent": 0.2,
+        "heal_cap_per_instance": 25,
+        "stack_interval_s": 35,
+        "max_stacks": 10,
+        "hp_per_stack": 20,
+        "mana_per_stack": 40,
+        "ap_per_stack": 4,
+        "max_bonus_hp": 200,
+        "max_bonus_mana": 400,
+        "max_bonus_ap": 40
+      },
+      "source_file_ids": [
+        "10mUVi7tR12uxuRHU9mMkeA6hW4VYlTKH",
+        "1UMyPuDi9WVBrKL8oZ_Z_FgMyIYefouP8",
+        "1PWkAS0jDNdms3nrdYKvjd7CJHWqZrE-8"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1PWkAS0jDNdms3nrdYKvjd7CJHWqZrE-8",
+        "components_icon_candidates": [
+          "Blasting Wand (icon candidate)",
+          "Đá Vĩnh Hằng"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Trát Lệnh Đế Vương",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded magic build-editor item",
+      "price_gold": 2600,
+      "stats": {
+        "ability_power": 60,
+        "mana_regen_fraction": 0.5,
+        "ability_haste": 20
+      },
+      "effect": {
+        "crowd_control_ability_haste_bonus": 20,
+        "trigger": "crowd control enemy champion",
+        "mark_duration_s": 4,
+        "damage_taken_amplification_fraction": 0.07,
+        "eligible_damage_sources_and_stack_order": "not shown"
+      },
+      "source_file_ids": [
+        "1XVT8BukeRGa916Ab7gpUMzAKODT0aHuV",
+        "1eQmchfCyrs3gWq2DyCkYSncCo8v_ARZr"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1eQmchfCyrs3gWq2DyCkYSncCo8v_ARZr",
+        "components_icon_candidates": [
+          "mirror support intermediate (icon candidate)",
+          "Blasting Wand (icon candidate)"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Đinh Ba Hải Tinh",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded magic build-editor item",
+      "price_gold": 2600,
+      "stats": {
+        "max_health": 200,
+        "ability_power": 80,
+        "ability_haste": 10
+      },
+      "effect": {
+        "trigger": "ability damage to enemy champion",
+        "duration_s": 3,
+        "aoe_shield_reduction_fraction_formula": "min(.45,.25+.0005*AP)",
+        "single_target_shield_reduction_fraction_formula": "min(.60,.40+.0005*AP)",
+        "existing_shields_reduced_on_first_damage_to_unaffected_enemy": true
+      },
+      "source_file_ids": [
+        "16YhLAE8YiaDjIf6clxImLy1XVEaivHMq",
+        "1D_Xtz2nLEueA6wxX-R8XqzH-UIV4_r1I",
+        "17bdp0edFzFlFVprf8OBsvPtK95blKJNo"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "17bdp0edFzFlFVprf8OBsvPtK95blKJNo",
+        "components_icon_candidates": [
+          "purple book intermediate (icon candidate)",
+          "Blasting Wand (icon candidate)",
+          "Hồng Ngọc"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Trượng Pha Lê Rylai",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded magic build-editor item",
+      "price_gold": 2700,
+      "stats": {
+        "max_health": 350,
+        "ability_power": 65
+      },
+      "effect": {
+        "trigger": "damaging abilities and empowered attacks",
+        "slow_fraction": 0.3,
+        "slow_duration_s": 0.75
+      },
+      "source_file_ids": [
+        "1MlAHTXmCrqCw0C4smdXSLT27_RXmBFMU",
+        "1r-tgQq-iqkgRF6nXKdS3ZzEE50lxmW31"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1r-tgQq-iqkgRF6nXKdS3ZzEE50lxmW31",
+        "components_icon_candidates": [
+          "Blasting Wand (icon candidate)",
+          "Giant's Belt (icon candidate)",
+          "Sách Cũ"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Kính Nhắm Ma Pháp",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded magic build-editor item",
+      "price_gold": 2700,
+      "stats": {
+        "ability_power": 80,
+        "ability_haste": 25
+      },
+      "effect": {
+        "trigger": "ability damage to enemy champion from 600 range",
+        "distance_threshold": 600,
+        "reveal_duration_s": 8,
+        "damage_amplification_fraction": 0.1,
+        "focus_reveal_radius_around_target": 1200,
+        "focus_reveal_duration_s": 3,
+        "focus_cooldown_s": 12,
+        "amplification_source_and_exact_distance_boundary": "not shown"
+      },
+      "source_file_ids": [
+        "1eZ0o07dz2HPx6z0C6d6fTtBHbPT6ZIWv",
+        "183vc5kAFPDQf5uXkj_qmIg-uEDttkpRS"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "183vc5kAFPDQf5uXkj_qmIg-uEDttkpRS",
+        "components_icon_candidates": [
+          "purple book intermediate (icon candidate)",
+          "purple book intermediate (icon candidate)",
+          "Sách Cũ"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
+    },
+    {
+      "entity_candidate": "Hỏa Khuẩn",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "upgraded magic build-editor item",
+      "price_gold": 2700,
+      "stats": {
+        "ability_power": 90,
+        "max_mana": 500,
+        "ability_haste": 15
+      },
+      "effect": {
+        "ultimate_ability_haste": 20,
+        "trigger": "ultimate damage to champion",
+        "ground_burn_duration_s": 3,
+        "magic_damage_flat": 60,
+        "magic_damage_ap_fraction": 0.05,
+        "magic_resistance_reduction_flat": 10,
+        "radius_scales_with_damage": true,
+        "max_radius_at_damage": 800,
+        "damage_tick_cadence_and_radius_value": "not shown"
+      },
+      "source_file_ids": [
+        "1iRkuL0MWUHwCOUsuO3dkM8YwsbzvbeKW",
+        "1bJcHWdgJ-BVFnIBYJ57p2tTA1WTv7nzw",
+        "1DHEtg2FEaXCyHw9XStl1aga_eulkaB31"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1DHEtg2FEaXCyHw9XStl1aga_eulkaB31",
+        "components_icon_candidates": [
+          "Lost Chapter (icon candidate)",
+          "Blasting Wand (icon candidate)"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Icon candidate only; direct component quantities preserved; no legality inference."
+      }
     }
   ],
   "continuation_batches": [
@@ -2702,6 +3574,40 @@
         }
       ],
       "scope": "Fighter completion and assassin/marksman start; Death's Dance identity from icon; no canonical reconciliation; no raw images; no native local QA. Preserve owner clarification of Tear exclusivity in Items 2."
+    },
+    {
+      "baseline": "4f8e8d30630a25e5fd3390793ce8548a0613bd18",
+      "reviewed_new": 54,
+      "new_named_items": 24,
+      "recipe_panels": 23,
+      "complementary_scrolls": 7,
+      "baseline_ci": [
+        {
+          "name": "Suite strategy QA",
+          "id": 48832523585,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48832523548,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48832523545,
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Suite core QA",
+          "id": 48832523955,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "scope": "Marksman reviewed through Infinity Edge and initial magic items through Malignance; Tear transformation captured; no gameplay verification, canonical reconciliation, native local QA or raw image upload. Some repeated shop icons were visible without selected tooltip; no complete section coverage claim."
     }
   ]
 }
