@@ -2417,6 +2417,29 @@
         "conditional_examples": 12,
         "unique_new_pool_entities": 86,
         "exact_current_pair_admissions": 0
+      },
+      "relevance_review": {
+        "baseline": "fd79753f44f1bc968011995d0d3e24ec5a12e802",
+        "receipt": "knowledge/item_pair_resolution.json#relevance_review",
+        "metrics": {
+          "catalog_identities": 175,
+          "pair_universe": 15225,
+          "existing_reference_or_exclusion": 3670,
+          "residual_classified": 11555,
+          "residual_by_class": {
+            "shared_rule_unlinked": 4222,
+            "distinct_rule_families": 5474,
+            "one_side_unmapped": 1804,
+            "both_sides_unmapped": 55
+          },
+          "distinct_directed_context_keys": 4590,
+          "directed_reference_associations": 5959,
+          "repeated_context_associations": 1369,
+          "exact_current_pair_admissions": 0,
+          "new_special_pair_links": 0
+        },
+        "ci": "candidate_pending",
+        "next": "Review named shared-root gaps and unmapped item identities only when a concrete source path exists; preserve source-limited/empirical deferred questions. Investigate Laboratory failure without altering gates."
       }
     }
   }

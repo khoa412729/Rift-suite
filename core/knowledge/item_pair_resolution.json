@@ -15823,5 +15823,163 @@
       "Liandry 7.0 periodic endpoints are not a current interpolation.",
       "Yun Tal crit cooldown reduction replacement/addition remains unknown."
     ]
+  },
+  "relevance_review": {
+    "baseline": "fd79753f44f1bc968011995d0d3e24ec5a12e802",
+    "reviewed_at": "2026-12-11",
+    "policy": "Derived research queue only, not gameplay or shop legality. Reconstruct existing unordered pair coverage and directed context keys; never manufacture a special link for a residual pair. Family references on the same directed context key are retained as provenance, not counted as separate pair links. No historical evidence deletion. Separate exclusion group scope from directed effect scope. Different root families or no mapped membership is not proof of independence.",
+    "classification": {
+      "shared_rule_unlinked": "Both identities participate in a shared root/family but no existing pair link; review only named missing predicate, not every pair.",
+      "distinct_rule_families": "Both identities have mapped family membership but no common family or direct link; default no special edge, reopen on concrete cross-family evidence.",
+      "one_side_unmapped": "One identity lacks any mapped family role; prioritize item identity/component coverage before pair expansion.",
+      "both_sides_unmapped": "Neither identity has mapped role; identity/field research first, no pair-level claim."
+    },
+    "metrics": {
+      "catalog_identities": 175,
+      "pair_universe": 15225,
+      "existing_reference_or_exclusion": 3670,
+      "residual_classified": 11555,
+      "residual_by_class": {
+        "shared_rule_unlinked": 4222,
+        "distinct_rule_families": 5474,
+        "one_side_unmapped": 1804,
+        "both_sides_unmapped": 55
+      },
+      "distinct_directed_context_keys": 4590,
+      "directed_reference_associations": 5959,
+      "repeated_context_associations": 1369,
+      "exact_current_pair_admissions": 0,
+      "new_special_pair_links": 0
+    },
+    "examples": {
+      "distinct_rule_families": [
+        [
+          "item:abyssal-mask",
+          "item:aether-wisp"
+        ],
+        [
+          "item:abyssal-mask",
+          "item:archangel-s-staff"
+        ],
+        [
+          "item:abyssal-mask",
+          "item:ardent-censer"
+        ]
+      ],
+      "one_side_unmapped": [
+        [
+          "item:abyssal-mask",
+          "item:amplifying-tome"
+        ],
+        [
+          "item:abyssal-mask",
+          "item:black-mist-scythe"
+        ],
+        [
+          "item:abyssal-mask",
+          "item:boots-of-speed"
+        ]
+      ],
+      "shared_rule_unlinked": [
+        [
+          "item:abyssal-mask",
+          "item:armorcrusher-boots"
+        ],
+        [
+          "item:abyssal-mask",
+          "item:bami-s-cinder"
+        ],
+        [
+          "item:abyssal-mask",
+          "item:bramble-vest"
+        ]
+      ],
+      "both_sides_unmapped": [
+        [
+          "item:amplifying-tome",
+          "item:black-mist-scythe"
+        ],
+        [
+          "item:amplifying-tome",
+          "item:boots-of-speed"
+        ],
+        [
+          "item:amplifying-tome",
+          "item:brawler-s-gloves"
+        ]
+      ]
+    },
+    "documentary_reconciliation": [
+      {
+        "id": "bork_7_3h_melee",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+        "section": "Items / Blade of the Ruined King / Ruined Strikes",
+        "source_patch": "7.3h",
+        "finding": "Publisher announces melee ratio change 8% to 9%; use 9% for this publisher patch field only, not ranged or other modes. Existing historical/community contradictions and owner-visible field priority retained.",
+        "remaining": "Damage snapshot, extra on-hit eligibility and exact client field remain separate.",
+        "current_admission": false
+      },
+      {
+        "id": "fated_ashes_7_3h",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+        "section": "Items / Fated Ashes / Base Stats",
+        "source_patch": "7.3h",
+        "finding": "Publisher changes price 900 to 800 and AP 40 to 30; this does not resolve burn tick damage conflict.",
+        "remaining": "Burn interval, overlap and conversion unresolved; keep owner priority.",
+        "current_admission": false
+      },
+      {
+        "id": "yun_tal_crit_cd",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Marksman Item Adjustments / Yun Tal Wildarrows / Flurry",
+        "source_patch": "7.3",
+        "finding": "Historical attack cooldown reduction is 1 second or 2 seconds on crit, not 1 plus 2. The critical branch replaces the ordinary decrement in this published version.",
+        "remaining": "Current coefficient continuity, floor and simultaneous reductions not established.",
+        "current_admission": false
+      },
+      {
+        "id": "energized_historical_payload",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-2-5/",
+        "section": "Items / Energized Items",
+        "source_patch": "2.5",
+        "finding": "Historical bonus magic payload stacking explicitly enabled for Kircheis, Rapid Firecannon, Stormrazor and Statikk; Statikk had a separate crit-eligible portion.",
+        "remaining": "Does not establish 7.3 reworked payload stacking or shared charge consumption; retain current question.",
+        "current_admission": false
+      },
+      {
+        "id": "penetration_order_model",
+        "source_id": "wrstat",
+        "source_locator": "https://wrstat.com/builder?champion=Sett",
+        "section": "Per-item contributions / Assumptions",
+        "source_patch": "7.3d",
+        "finding": "Community model applies percent penetration before flat penetration for armor and MR. Conditional arithmetic given already reduced nonnegative resistance R: max(0,R*(1-p)-f), only when caller assumes nonnegative floor; floor is not independently established by this source.",
+        "remaining": "Exact client behavior, shred suborder, negative resistance, multiple modifiers and first-hit timing unresolved. Model not independent gameplay evidence.",
+        "current_admission": false
+      },
+      {
+        "id": "tenacity_groups_model_limit",
+        "source_id": "wrstat",
+        "source_locator": "https://wrstat.com/builder?champion=Sett",
+        "section": "Per-item contributions",
+        "source_patch": "7.3d",
+        "finding": "Model explicitly leaves multiple tenacity contributors unknown rather than assuming a universal stacking formula.",
+        "remaining": "Effect-specific stacking groups remain source-limited; no inferred independence.",
+        "current_admission": false
+      }
+    ],
+    "source_review": {
+      "distinct_pages_used": 4,
+      "retrieved_at": "2026-12-11",
+      "scope": "Riot standard Items sections and WRStat historical model; no Adventure section or raw descriptions copied.",
+      "other_discovery": "Hub-game calculator direct retrieval unavailable; Liquipedia terms/access restriction retained; not used as corroboration.",
+      "actual_current_verification": false
+    },
+    "empirical_deferred": true,
+    "runtime_activation_allowed": false,
+    "release_admitted": false
   }
 }

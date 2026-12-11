@@ -572,3 +572,54 @@ class ItemPairResolutionTests(unittest.TestCase):
         self.assertIn("item:unending-despair",pools["periodic_enemy_damage"]["members"])
         self.assertNotIn("item:shurelya-s-battlesong",pools["personal_movement_effect"]["members"])
         self.assertTrue(any("Force of Nature" in x for x in exp["scope_limits"]))
+
+    def test_residual_relevance_review_and_compact_context_index(self):
+        r = self.r
+        review = r["relevance_review"]
+        catalog = sorted(self.d["item_rift_scope"]["catalog_ids"])
+        tags = {x: set() for x in catalog}
+        pairs, directed, pools = set(), {}, {}
+        def add(a,b,context,tag,ref):
+            if a == b:
+                return
+            tags[a].add(tag)
+            tags[b].add(tag)
+            pairs.add(tuple(sorted((a,b))))
+            directed.setdefault((context,a,b),set()).add(ref)
+        for x in r["relations"]:
+            add(x["producer"],x["consumer"],x["context"],"relations:"+x["family"],"relations:"+x["id"])
+        for block in ("family_expansion","card_link_expansion","event_context_expansion"):
+            for f in r[block]["families"]:
+                for a in f["producers"]:
+                    for b in f["consumers"]:
+                        add(a["entity_id"],b["entity_id"],f["context"],block+":"+f["id"],block+":"+f["id"])
+        for block in ("root_rule_expansion","scaling_context_expansion","temporal_event_expansion"):
+            pools.update(r[block]["pools"])
+            for f in r[block]["families"]:
+                for a in pools[f["producer_pool"]]["members"]:
+                    for b in pools[f["consumer_pool"]]["members"]:
+                        add(a,b,f["context"],block+":"+f["root_rule"],block+":"+f["id"])
+        exclusion = {tuple(sorted((a,b))) for g in r["purchase_groups"] for a,b in combinations(g["members"],2)}
+        covered = pairs | exclusion
+        counts = dict.fromkeys(review["classification"],0)
+        for a,b in combinations(catalog,2):
+            if (a,b) in covered:
+                continue
+            x,y = tags[a],tags[b]
+            category = ("both_sides_unmapped" if not x and not y else "one_side_unmapped" if not x or not y else "shared_rule_unlinked" if x & y else "distinct_rule_families")
+            counts[category] += 1
+        m = review["metrics"]
+        self.assertEqual(counts,m["residual_by_class"])
+        self.assertEqual(sum(counts.values()),m["residual_classified"])
+        self.assertEqual(len(covered),m["existing_reference_or_exclusion"])
+        self.assertEqual(len(covered)+sum(counts.values()),m["pair_universe"])
+        self.assertEqual(len(directed),m["distinct_directed_context_keys"])
+        self.assertEqual(sum(map(len,directed.values())),m["directed_reference_associations"])
+        self.assertEqual(sum(len(v)-1 for v in directed.values()),m["repeated_context_associations"])
+        self.assertEqual(m["new_special_pair_links"],0)
+        self.assertEqual(m["exact_current_pair_admissions"],0)
+        self.assertFalse(review["runtime_activation_allowed"])
+        self.assertFalse(review["release_admitted"])
+        for finding in review["documentary_reconciliation"]:
+            self.assertFalse(finding["current_admission"])
+            self.assertTrue(finding["source_locator"] and finding["source_patch"] and finding["remaining"])
