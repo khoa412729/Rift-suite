@@ -196,6 +196,7 @@ def _worker(req):
                 yi["standard_overlay"] = active["master_yi_multi_component_exception_review"]["teleport_overlay"]
         return {"entity_id": e, "requested_patch": patch, "state": state,
                 "exact_standard_reference": exact,
+                "exact_records": [r for r in hist if r["id"] in exact_ids],
                 "historical_or_other_scope": [r for r in hist if r["id"] not in exact_ids],
                 "owner_documentary": owner_visible, "owner_excluded_or_other_patch": other_owner,
                 "owner_priority": docs["owner"]["owner_source_priority"],

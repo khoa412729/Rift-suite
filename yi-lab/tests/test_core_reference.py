@@ -78,3 +78,20 @@ class CoreReferenceTests(unittest.TestCase):
         before = optimize(spec)
         query("build", items=["Long Sword"])
         self.assertEqual(optimize(spec), before)
+
+    def test_exact_values_and_cli(self):
+        import json
+        import subprocess
+        import sys
+        from pathlib import Path
+        t = query("entity", entity_id="spell:teleport", field="cooldown", patch="7.3h")["result"]
+        self.assertTrue(any(r["id"] == "7.3h-teleport-cooldown" and r["value"] == 180 for r in t["exact_records"]))
+        self.assertTrue(all(r["mode"] == "standard_balance" for r in t["exact_records"]))
+        root = Path(__file__).resolve().parents[1]
+        args = [sys.executable, "-m", "yilab.build_optimizer", "examples/build_optimizer.json"]
+        ref = json.loads(subprocess.check_output(args + ["--core-reference"], cwd=root, text=True))
+        baseline = json.loads(subprocess.check_output(args, cwd=root, text=True))
+        evidence = ref.pop("core_reference")
+        self.assertEqual(ref, baseline)
+        self.assertEqual(len(evidence["result"]["items"]), 6)
+        self.assertFalse(evidence["result"]["applied_to_model"])
