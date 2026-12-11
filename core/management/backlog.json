@@ -865,9 +865,9 @@
     "active_batch": "C3/C4 item x item documentary mechanism families",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "item_pair_card_link_expansion_candidate_native_ci_pending",
+    "status": "event_context_expansion_candidate_native_ci_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact candidate native CI; extend ledger and owner field pointers with compatible stat buckets, same-identity context and pair-specific source limitations; no exhaustive pair or current admission claim.",
+    "next": "Verify exact candidate CI; deepen new event families using ledger and owner fields, distinct-owner and historical purchase restrictions. Do not infer same-event order or stacking from candidate links.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -2059,7 +2059,7 @@
       }
     },
     "item_pair_resolution": {
-      "baseline": "5b5d8cfe919ccd3ac97200cd61ab46212b74c74e",
+      "baseline": "69b7083e4f130cc506b2871fba5c39766608ca7d",
       "receipt": "knowledge/item_pair_resolution.json",
       "stats": {
         "catalog_identities": 175,
@@ -2070,7 +2070,7 @@
         "distinct_component_pairs": 45,
         "current_pair_admissions": 0
       },
-      "state": "card_link_expansion_candidate_native_ci_pending",
+      "state": "event_context_expansion_candidate_native_ci_pending",
       "owner_direction": "2026-12-11 item x item before item x rune",
       "rollback": "Revert this candidate only; no protected values or runtime changes.",
       "family_metrics": {
@@ -2111,7 +2111,7 @@
         "run_id": 48616763991,
         "reason": "Fimbulwinter source name not joined to pinned catalog; removed from projected members, retained in unmapped source list. No gate weakened."
       },
-      "next": "Verify exact candidate native CI; extend ledger and owner field pointers with compatible stat buckets, same-identity context and pair-specific source limitations; no exhaustive pair or current admission claim.",
+      "next": "Verify exact candidate CI; deepen new event families using ledger and owner fields, distinct-owner and historical purchase restrictions. Do not infer same-event order or stacking from candidate links.",
       "depth_metrics": {
         "new_documentary_boundaries": 12,
         "conditional_coefficient_links": 6,
@@ -2120,26 +2120,26 @@
         "new_exact_current_admissions": 0
       },
       "previous_candidate": {
-        "commit": "5ae9ab5b7ccb04ff5fead449b6846ba33b79cd7f",
+        "commit": "69b7083e4f130cc506b2871fba5c39766608ca7d",
         "ci": [
           {
             "name": "Suite core QA",
-            "id": 48689739893,
+            "id": 48697186357,
             "conclusion": "success"
           },
           {
             "name": "Suite Yi Lab QA",
-            "id": 48689739977,
+            "id": 48697186370,
             "conclusion": "success"
           },
           {
             "name": "Suite laboratory QA",
-            "id": 48689739884,
+            "id": 48697186349,
             "conclusion": "success"
           },
           {
             "name": "Suite strategy QA",
-            "id": 48689739867,
+            "id": 48697186402,
             "conclusion": "success"
           }
         ]
@@ -2169,6 +2169,42 @@
         "unique_card_entities_used": 81,
         "actual_external_source_read_attempts": null,
         "external_publisher_sections_reviewed": 2,
+        "exact_current_pair_admissions": 0
+      },
+      "event_context_metrics": {
+        "families": 18,
+        "directional_context_questions": 381,
+        "by_family": {
+          "recipient_heal_amplification": 3,
+          "recipient_shield_amplification": 1,
+          "allied_protection_layers": 9,
+          "pledged_ally_defense": 9,
+          "pledged_ally_damage_healing": 15,
+          "wounds_vs_recipient_amp": 12,
+          "wounds_vs_additional_heals": 48,
+          "attack_received_reflect_and_drain": 40,
+          "threshold_damage_snapshot": 75,
+          "same_owner_threshold_layers": 30,
+          "activation_stasis_state": 11,
+          "opponent_stasis_targeting": 10,
+          "slow_cleanse_and_resistance": 20,
+          "allied_mobility_protection": 5,
+          "spellblade_event_overlap": 55,
+          "mana_spend_refund_recovery": 6,
+          "health_growth_threshold": 26,
+          "ultimate_activation_stacking": 6
+        },
+        "by_context": {
+          "allied_distinct_owners": 42,
+          "opposing": 205,
+          "same_owner": 134
+        },
+        "new_distinct_component_pairs": 195,
+        "total_distinct_component_pairs": 966,
+        "total_distinct_pairs_with_reference_or_exclusion": 997,
+        "unmapped_distinct_pairs": 14228,
+        "conditional_examples": 14,
+        "source_sections_reviewed": 5,
         "exact_current_pair_admissions": 0
       }
     }

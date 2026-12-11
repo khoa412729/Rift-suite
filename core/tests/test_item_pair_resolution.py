@@ -205,3 +205,80 @@ class ItemPairResolutionTests(unittest.TestCase):
         self.assertEqual(len(exp["coefficients"]), m["conditional_arithmetic_examples"])
         self.assertEqual(m["exact_current_pair_admissions"], 0)
 
+
+    def test_event_context_expansion_exact_links_and_unresolved_boundaries(self):
+        from math import isfinite
+        r = self.r
+        exp = r["event_context_expansion"]
+        cards = {x["entity_id"]: x for x in
+                 load("knowledge/item_single_static_closure.json")["additional_references"]}
+        catalog = set(self.d["item_rift_scope"]["catalog_ids"])
+        def resolve(p):
+            self.assertIn(p["entity_id"], catalog)
+            c = cards[p["entity_id"]]
+            self.assertEqual((c["map"], c["mode"]), ("summoners_rift", "standard_balance"))
+            self.assertFalse(c["current_admission"])
+            self.assertEqual(tuple(c[k] for k in ("source_id", "source_locator", "source_patch")),
+                             tuple(p[k] for k in ("source_id", "source_locator", "source_patch")))
+            return c[p["section"]][p["field"]]
+        old = {tuple(sorted((x["producer"], x["consumer"]))) for x in r["relations"]}
+        for block in ("family_expansion", "card_link_expansion"):
+            for f in r[block]["families"]:
+                old.update(tuple(sorted((a["entity_id"], b["entity_id"])))
+                           for a in f["producers"] for b in f["consumers"]
+                           if a["entity_id"] != b["entity_id"])
+        pairs, directed, family_ids = set(old), set(), set()
+        by_context = {}
+        m = exp["metrics"]
+        for f in exp["families"]:
+            self.assertNotIn(f["id"], family_ids)
+            family_ids.add(f["id"])
+            self.assertIn(f["context"], {"same_owner", "allied_distinct_owners", "opposing"})
+            for k in ("documented_component_boundary", "ordering_question", "stacking_question",
+                      "limit_question", "exception_question"):
+                self.assertTrue(f[k].strip())
+            self.assertIsNone(f["actual_result"])
+            self.assertFalse(f["current_admission"])
+            n = 0
+            for a in f["producers"]:
+                resolve(a)
+                for b in f["consumers"]:
+                    resolve(b)
+                    if a["entity_id"] == b["entity_id"]:
+                        continue
+                    key = (f["id"], f["context"], a["entity_id"], a["field"], b["entity_id"], b["field"])
+                    self.assertNotIn(key, directed)
+                    directed.add(key)
+                    pairs.add(tuple(sorted((a["entity_id"], b["entity_id"]))))
+                    n += 1
+            self.assertEqual(n, m["by_family"][f["id"]])
+            by_context[f["context"]] = by_context.get(f["context"], 0) + n
+        self.assertEqual(by_context, m["by_context"])
+        self.assertEqual(len(family_ids), m["families"])
+        self.assertEqual(len(directed), m["directional_context_questions"])
+        self.assertEqual(len(pairs)-len(old), m["new_distinct_component_pairs"])
+        self.assertEqual(len(pairs), m["total_distinct_component_pairs"])
+        exclusions = {tuple(sorted((a,b))) for g in r["purchase_groups"]
+                      for a,b in combinations(g["members"], 2)}
+        self.assertEqual(len(pairs | exclusions), m["total_distinct_pairs_with_reference_or_exclusion"])
+        self.assertEqual(len(pairs | exclusions) + m["unmapped_distinct_pairs"],
+                         r["stats"]["distinct_pair_universe"])
+        keys = set()
+        for e in exp["conditional_examples"]:
+            self.assertNotIn(e["id"], keys)
+            keys.add(e["id"])
+            a,b = [resolve(p) for p in e["references"]]
+            self.assertTrue(all(type(x) in (int,float) and isfinite(x) for x in (a,b)))
+            expected = {"multiply": a*b, "complement_multiply": (1-a)*b, "sum": a+b}[e["operation"]]
+            self.assertAlmostEqual(e["value"], expected)
+            self.assertTrue(e["assumptions"])
+            self.assertIsNone(e["actual_result"])
+            self.assertFalse(e["current_admission"])
+        self.assertEqual(len(keys), m["conditional_examples"])
+        self.assertEqual(len(exp["source_reviews"]), m["source_sections_reviewed"])
+        for e in exp["source_reviews"]:
+            self.assertFalse(e["current_admission"])
+            self.assertTrue(e["locator"].startswith("https://wildrift.leagueoflegends.com/"))
+        self.assertTrue(any(e["patch"] == "7.3g" and e["classification"] == "excluded_mode"
+                            for e in exp["source_reviews"]))
+        self.assertEqual(m["exact_current_pair_admissions"], 0)
