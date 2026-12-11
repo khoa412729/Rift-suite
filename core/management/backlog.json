@@ -865,9 +865,9 @@
     "active_batch": "C1/C2 Master Yi individual research",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "master_yi_reference_reuse_and_publisher_candidate",
+    "status": "master_yi_first_reference_receipt_ci_pass_ledger_integration_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify native candidate CI; integrate staged Riot fields into existing research ledger with native refresh; deepen individual Master Yi before cross-interactions. No client work, no runtime admission.",
+    "next": "Integrate Master Yi staged publisher references with native refresh consistency; execute ordered champion_phase_scope for Yi; reuse existing references across remaining roster. No champion × champion research or new cross-champion links before full roster individual completion/review and explicit reopening.",
     "tested_commit": "82138b04dc410fc94cae49bed3deedb07b09deae",
     "core_ci": 48725422164,
     "acceleration": {
@@ -4519,7 +4519,7 @@
         "map": "Summoner's Rift standard 5v5",
         "target_patch": "7.3h",
         "inherited_patch": "7.3g",
-        "phase": "individual champion first; interactions seeded not accepted"
+        "phase": "individual champion first; existing inter-champion seeds retained only, expansion deferred roster-wide"
       },
       "pins": {
         "pack": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
@@ -5145,6 +5145,81 @@
       ],
       "external_empirical_deferred": true,
       "runtime_activation_allowed": false,
+      "release_admitted": false,
+      "prior_candidate_ci": [
+        {
+          "name": "Core",
+          "id": 48727584263,
+          "head_sha": "117697d7fef40cfca61325cf7db4584418b4a832",
+          "conclusion": "success"
+        },
+        {
+          "name": "Strategy",
+          "id": 48727584299,
+          "head_sha": "117697d7fef40cfca61325cf7db4584418b4a832",
+          "conclusion": "success"
+        },
+        {
+          "name": "Laboratory",
+          "id": 48727584253,
+          "head_sha": "117697d7fef40cfca61325cf7db4584418b4a832",
+          "conclusion": "success"
+        },
+        {
+          "name": "Yi Lab",
+          "id": 48727584403,
+          "head_sha": "117697d7fef40cfca61325cf7db4584418b4a832",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "champion_phase_scope": {
+      "date": "2026-12-11",
+      "owner_directed": true,
+      "first_champion": "champion:master-yi",
+      "order": [
+        "individual base stats and growth",
+        "individual P/Q/W/E/R parameters, formulas, conditions, timing, limits and exceptions",
+        "intra-champion ability interactions",
+        "champion × item",
+        "champion × rune",
+        "champion × summoner spell",
+        "same-champion multi-component interactions",
+        "bounded documentary QA and acceptance"
+      ],
+      "inter_champion": {
+        "status": "deferred",
+        "reopen_condition": "Full in-scope roster individual knowledge completion and review, then explicit phase reopening",
+        "preserve_existing": true,
+        "expand_existing": false
+      },
+      "existing_yi_interaction_seeds": 11,
+      "baseline_ci": [
+        {
+          "name": "Core",
+          "id": 48727584263,
+          "head_sha": "117697d7fef40cfca61325cf7db4584418b4a832",
+          "conclusion": "success"
+        },
+        {
+          "name": "Strategy",
+          "id": 48727584299,
+          "head_sha": "117697d7fef40cfca61325cf7db4584418b4a832",
+          "conclusion": "success"
+        },
+        {
+          "name": "Laboratory",
+          "id": 48727584253,
+          "head_sha": "117697d7fef40cfca61325cf7db4584418b4a832",
+          "conclusion": "success"
+        },
+        {
+          "name": "Yi Lab",
+          "id": 48727584403,
+          "head_sha": "117697d7fef40cfca61325cf7db4584418b4a832",
+          "conclusion": "success"
+        }
+      ],
       "release_admitted": false
     }
   }

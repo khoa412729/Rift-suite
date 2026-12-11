@@ -19,3 +19,9 @@ Owner authorizes use of publicly accessible community sources for internal Core 
 ## Owner direction 2026-12-10 — primary supplied evidence
 
 Owner direction 2026-12-10: owner-supplied client captures and explicit corrections are the highest-priority reference for the same visible field, version and game/mode scope, ahead of publisher, community and inherited reference values. The owner confirms the supplied December 10 client capture set is the latest patch; record this as owner-confirmed current as of that date (project target 7.3h, numeric patch label not visible). Do not require a redundant patch confirmation for this batch. Use other sources only to fill unshown fields, identify variants, and preserve historical or unresolved contradictions. Priority is not automatic canonical admission or gameplay verification; distinguish tooltip from measured behavior, preserve provenance, rights, protected inputs and release/runtime/scoring gates. Do not extrapolate across modes, unseen fields or later patches.
+
+
+## Champion research sequencing — owner direction 2026-12-11
+
+Owner direction 2026-12-11 — Master Yi first; defer all inter-champion interactions (champion × champion, including ability × other champion/ability, ally/enemy, pair and multi-champion combinations) until individual champion knowledge has been completed and reviewed across the full in-scope roster and the phase is explicitly reopened. Preserve existing Strategist, Laboratory and Yi Lab interactions and tests; do not expand, certify, delete or use them as evidence of coverage. Intra-champion ability interactions and same-champion item/rune/spell/multi-component research remain in scope. Complete the Master Yi individual slice first, then reuse the same method for remaining champions; source-limited and empirical-deferred gaps stay visible. No runtime, scoring, pin, protected data, main or release changes.
+
