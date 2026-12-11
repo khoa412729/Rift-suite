@@ -271,3 +271,89 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
         self.assertFalse(ex["runtime_activation_allowed"])
         self.assertFalse(ex["release_admitted"])
         self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["exception_channel_metrics"],em)
+
+        # A shared channel must come from role-compatible references in one topology,
+        # not a union of unrelated role alternatives.
+        joint=q["joint_role_channel_review"]
+        bridge=joint["bridges"]
+        self.assertEqual(len({v["id"] for v in bridge}),len(bridge))
+        for v in bridge:
+            self.assertIn(v["from"],bounds); self.assertIn(v["to"],bounds)
+            self.assertNotEqual(v["from"],v["to"])
+            self.assertTrue(v["condition"] and v["refs"])
+            for ref in v["refs"]:
+                domain,locator=ref.split(":",1)
+                self.assertIn(locator,merged[domain])
+            self.assertFalse(v["current_admission"])
+        def typed_by_relation(edges,lookup,tag):
+            return {k:{rel:set().union(*(set(tag[ref]) for ref in refs if lookup.get(ref,8)&rel)) for rel in (1,2,4)} for k,refs in edges.items()}
+        da,db,dc=(typed_by_relation(edges,lookup,merged[k]) for edges,lookup,k in zip((a,b,c),(aa,bb,cc),("item_rune","item_spell","rune_spell")))
+        def joint_class(ms,channelsets,relation_sets):
+            ad=classify(ms)
+            cs=Counter(t for ts,_ in channelsets for t in ts)
+            before=event_label(ad,any(n>=2 for n in cs.values()),False)
+            shared=set(); bridges=set()
+            if ad=="explicit_coarse_topology_possible":
+                for top in topologies:
+                    if not all(not m or m&rel for m,rel in zip(ms,top)): continue
+                    sets=[rels.get(rel,set()) for rels,rel in zip(relation_sets,top)]
+                    for j in range(3):
+                        for l in range(j+1,3):
+                            shared.update(sets[j]&sets[l])
+                            for v in bridge:
+                                if (v["from"] in sets[j] and v["to"] in sets[l]) or (v["from"] in sets[l] and v["to"] in sets[j]):
+                                    bridges.add(v["id"])
+            label=("actor_route_conflict" if ad=="no_compatible_coarse_topology_in_explicit_routes" else
+                   "actor_context_untyped" if ad=="untyped_context_needed" else
+                   "joint_role_channel_candidate" if shared else
+                   "cross_channel_bridge_question" if bridges else
+                   "shared_channel_role_mismatch" if before=="shared_channel_candidate" else
+                   "no_joint_channel_or_bridge")
+            return before,label,bridges
+        jc=Counter(); jt=Counter(); ja=Counter(); je=Counter(); jn=Counter(); ju=Counter(); jb=Counter(); jbs={}
+        example_index={(v["item"],v["rune"],v["spell"]):v for v in joint["examples"]}
+        for s in S:
+            sc=Counter()
+            for i in I:
+                for r in R:
+                    ms=(ma.get((i,r),0),mb.get((i,s),0),mc.get((r,s),0))
+                    ne=sum(bool(v) for v in ms)
+                    if ne<2: continue
+                    actor=",".join(map(str,ms))
+                    channelsets=(na.get((i,r),(set(),False)),nb.get((i,s),(set(),False)),nc.get((r,s),(set(),False)))
+                    relsets=(da.get((i,r),{}),db.get((i,s),{}),dc.get((r,s),{}))
+                    before,label,br=joint_class(ms,channelsets,relsets)
+                    sc[label]+=1
+                    jt[before+" -> "+label]+=1
+                    ja[actor+"|"+label]+=1
+                    je[str(ne)+"|"+label]+=1
+                    if before=="no_shared_mapped_channel": jn[label]+=1
+                    if label=="actor_context_untyped": ju[",".join(str(j) for j,m in enumerate(ms) if m&8)]+=1
+                    if label=="cross_channel_bridge_question": jb.update(br)
+                    v=example_index.get((i,r,s))
+                    if v:
+                        self.assertEqual((v["prior_disposition"],v["disposition"]),(before,label))
+                        self.assertEqual(v["refs"],{"item_rune":sorted(a.get((i,r),[])),"item_spell":sorted(b.get((i,s),[])),"rune_spell":sorted(c.get((r,s),[]))})
+                        self.assertTrue(v["boundary"] and v["remaining"])
+                        self.assertIsNone(v["actual_result"]); self.assertFalse(v["current_admission"])
+            jc.update(sc); jbs[s]=dict(sc)
+        jm=joint["metrics"]
+        self.assertEqual(jm["candidate_triples"],sum(jc.values()))
+        self.assertEqual(jm["candidate_triples"],35711)
+        self.assertEqual(jm["actor_signatures_reviewed"],len({k.split("|")[0] for k in ja}))
+        self.assertEqual(jm["dispositions"],dict(jc))
+        self.assertEqual(jm["transitions"],dict(jt))
+        self.assertEqual(jm["by_spell"],jbs)
+        self.assertEqual(jm["edge_count_partition"],dict(je))
+        self.assertEqual(jm["no_shared_review"],dict(jn))
+        self.assertEqual(sum(jn.values()),11374)
+        self.assertEqual(jm["untyped_edge_signatures"],dict(ju))
+        self.assertEqual(jm["bridge_families"],len(bridge))
+        self.assertEqual(jm["bridge_incidence"],dict(jb))
+        self.assertEqual(joint["actor_signature_partition"],dict(ja))
+        self.assertEqual(jm["additional_targeted_contexts"],len(example_index))
+        self.assertEqual(jm["new_verified_triple_results"],0)
+        self.assertEqual(jm["exact_current_admissions"],0)
+        self.assertFalse(joint["runtime_activation_allowed"])
+        self.assertFalse(joint["release_admitted"])
+        self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["joint_role_channel_metrics"],jm)

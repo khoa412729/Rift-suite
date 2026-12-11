@@ -3748,7 +3748,7 @@
         48711004698,
         48711004709
       ],
-      "status": "exception_channel_review_candidate_ci_pending",
+      "status": "joint_role_channel_review_candidate_ci_pending",
       "receipt": "knowledge/item_spell_rune_resolution.json",
       "metrics": {
         "historical_triples": 81900,
@@ -3823,7 +3823,7 @@
         "exact_current_admissions": 0,
         "new_verified_triple_results": 0
       },
-      "next": "Residual no-shared-channel and actor limitation review; then multi-component composition and consolidated Combat QA.",
+      "next": "Bounded residual disposition and multi-component composition guards, then consolidated Combat QA.",
       "acceptance": "Exact partition, targeted references, no inferred outcome, four exact CI pass.",
       "actor_topology_metrics": {
         "candidate_triples": 35711,
@@ -4080,6 +4080,152 @@
         "new_verified_triple_results": 0,
         "exact_current_admissions": 0,
         "additional_targeted_contexts": 9
+      },
+      "joint_role_channel_metrics": {
+        "candidate_triples": 35711,
+        "actor_signatures_reviewed": 453,
+        "dispositions": {
+          "joint_role_channel_candidate": 19602,
+          "cross_channel_bridge_question": 9004,
+          "actor_context_untyped": 1998,
+          "no_joint_channel_or_bridge": 4371,
+          "actor_route_conflict": 726,
+          "shared_channel_role_mismatch": 10
+        },
+        "transitions": {
+          "shared_channel_candidate -> joint_role_channel_candidate": 19602,
+          "no_shared_mapped_channel -> cross_channel_bridge_question": 7003,
+          "shared_channel_candidate -> cross_channel_bridge_question": 2001,
+          "actor_context_untyped -> actor_context_untyped": 1998,
+          "no_shared_mapped_channel -> no_joint_channel_or_bridge": 4371,
+          "actor_route_conflict -> actor_route_conflict": 726,
+          "shared_channel_candidate -> shared_channel_role_mismatch": 10
+        },
+        "by_spell": {
+          "spell:barrier": {
+            "joint_role_channel_candidate": 2294,
+            "cross_channel_bridge_question": 999,
+            "actor_context_untyped": 292,
+            "no_joint_channel_or_bridge": 306,
+            "actor_route_conflict": 101
+          },
+          "spell:cleanse": {
+            "no_joint_channel_or_bridge": 861,
+            "joint_role_channel_candidate": 786,
+            "actor_context_untyped": 121,
+            "cross_channel_bridge_question": 402,
+            "actor_route_conflict": 31,
+            "shared_channel_role_mismatch": 5
+          },
+          "spell:exhaust": {
+            "joint_role_channel_candidate": 2220,
+            "cross_channel_bridge_question": 1360,
+            "no_joint_channel_or_bridge": 442,
+            "actor_context_untyped": 289,
+            "actor_route_conflict": 170,
+            "shared_channel_role_mismatch": 1
+          },
+          "spell:flash": {
+            "cross_channel_bridge_question": 761,
+            "no_joint_channel_or_bridge": 644,
+            "actor_context_untyped": 163,
+            "joint_role_channel_candidate": 1233,
+            "actor_route_conflict": 39
+          },
+          "spell:ghost": {
+            "cross_channel_bridge_question": 544,
+            "no_joint_channel_or_bridge": 573,
+            "actor_context_untyped": 132,
+            "joint_role_channel_candidate": 1052,
+            "actor_route_conflict": 14,
+            "shared_channel_role_mismatch": 2
+          },
+          "spell:heal": {
+            "joint_role_channel_candidate": 1932,
+            "cross_channel_bridge_question": 1245,
+            "no_joint_channel_or_bridge": 636,
+            "actor_context_untyped": 266,
+            "actor_route_conflict": 75,
+            "shared_channel_role_mismatch": 2
+          },
+          "spell:ignite": {
+            "joint_role_channel_candidate": 3658,
+            "actor_route_conflict": 277,
+            "cross_channel_bridge_question": 1214,
+            "actor_context_untyped": 321,
+            "no_joint_channel_or_bridge": 236
+          },
+          "spell:smite": {
+            "joint_role_channel_candidate": 5685,
+            "cross_channel_bridge_question": 2086,
+            "actor_context_untyped": 351,
+            "no_joint_channel_or_bridge": 242,
+            "actor_route_conflict": 15
+          },
+          "spell:teleport": {
+            "no_joint_channel_or_bridge": 431,
+            "cross_channel_bridge_question": 393,
+            "joint_role_channel_candidate": 742,
+            "actor_context_untyped": 63,
+            "actor_route_conflict": 4
+          }
+        },
+        "edge_count_partition": {
+          "2|joint_role_channel_candidate": 11992,
+          "2|cross_channel_bridge_question": 8395,
+          "2|actor_context_untyped": 943,
+          "2|no_joint_channel_or_bridge": 4346,
+          "3|cross_channel_bridge_question": 609,
+          "3|actor_context_untyped": 1055,
+          "3|joint_role_channel_candidate": 7610,
+          "3|actor_route_conflict": 726,
+          "3|no_joint_channel_or_bridge": 25,
+          "3|shared_channel_role_mismatch": 8,
+          "2|shared_channel_role_mismatch": 2
+        },
+        "no_shared_review": {
+          "cross_channel_bridge_question": 7003,
+          "no_joint_channel_or_bridge": 4371
+        },
+        "untyped_edge_signatures": {
+          "0": 1650,
+          "1": 43,
+          "0,1": 305
+        },
+        "bridge_families": 28,
+        "bridge_incidence": {
+          "shield_to_health": 378,
+          "shield_to_stat": 1444,
+          "stat_to_shield": 1444,
+          "heal_to_health": 337,
+          "heal_to_stat": 1212,
+          "health_to_heal": 337,
+          "stat_to_heal": 1212,
+          "damage_to_health": 801,
+          "health_to_damage": 801,
+          "stat_to_damage": 1981,
+          "combat_to_damage": 561,
+          "damage_to_combat": 561,
+          "mana_to_stat": 719,
+          "attack_to_damage": 1915,
+          "mana_to_heal": 517,
+          "control_to_movement": 84,
+          "control_to_shield": 347,
+          "heal_to_shield": 116,
+          "cast_to_relocation": 260,
+          "damage_to_kill": 626,
+          "kill_to_cooldown": 91,
+          "cast_to_cooldown": 18,
+          "kill_to_stat": 619,
+          "damage_to_heal": 668,
+          "cast_to_movement": 843,
+          "movement_to_attack": 1501,
+          "kill_to_economy": 12
+        },
+        "additional_targeted_contexts": 15,
+        "exact_current_admissions": 0,
+        "new_verified_triple_results": 0,
+        "external_reads": 0
       }
     }
   }
