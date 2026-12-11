@@ -2440,6 +2440,73 @@
         },
         "ci": "candidate_pending",
         "next": "Review named shared-root gaps and unmapped item identities only when a concrete source path exists; preserve source-limited/empirical deferred questions. Investigate Laboratory failure without altering gates."
+      },
+      "material_family_review": {
+        "baseline": "16cf51b33f154406784369a7509545e283ed2f72",
+        "receipt": "knowledge/item_pair_resolution.json#material_family_review",
+        "metrics": {
+          "prior_shared_rule_pairs": 4222,
+          "role_topology": {
+            "same_role_only": 3410,
+            "complementary_role_candidate": 812
+          },
+          "complementary_root_incidence": {
+            "temporal_event_expansion:combat_clock": 123,
+            "temporal_event_expansion:mobility_state": 80,
+            "temporal_event_expansion:ally_chain_clock": 30,
+            "temporal_event_expansion:cooldown_event_recovery": 408,
+            "temporal_event_expansion:counter_classes": 28,
+            "scaling_context_expansion:vamp_and_shield_suppression": 21,
+            "temporal_event_expansion:slow_and_cc_roles": 29,
+            "temporal_event_expansion:mana_event_windows": 52,
+            "scaling_context_expansion:ally_buff_routing": 17,
+            "root_rule_expansion:heal_scope": 26,
+            "root_rule_expansion:armor_personal_vs_shared": 8,
+            "root_rule_expansion:mr_personal_vs_shared": 5,
+            "scaling_context_expansion:mana_conversion": 17,
+            "relations:stat_scaling": 3,
+            "temporal_event_expansion:secondary_target_events": 3
+          },
+          "root_count": 15,
+          "prior_unmapped_identities": 11,
+          "identity_routes_added": 11,
+          "unrouted_identities": 0,
+          "ordinary_stat_inputs": 7,
+          "support_economy_routes": 3,
+          "cc_buff_routes": 1,
+          "new_special_pair_links": 0,
+          "exact_current_pair_admissions": 0,
+          "documentary_questions": 7,
+          "external_distinct_pages_used": 14
+        },
+        "prior_ci": [
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48700861378,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite core QA",
+            "id": 48700861484,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48700861416,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48700861392,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "ci": "candidate_pending",
+        "next": "Only concrete complementary-root predicate gaps and new documentary sources; ordinary stat routes need no forced edge. Retain source-limited order and external deferral; after source-bounded item pair closure advance item x rune."
       }
     }
   }

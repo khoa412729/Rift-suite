@@ -15981,5 +15981,425 @@
     "empirical_deferred": true,
     "runtime_activation_allowed": false,
     "release_admitted": false
+  },
+  "material_family_review": {
+    "baseline": "16cf51b33f154406784369a7509545e283ed2f72",
+    "reviewed_at": "2026-12-11",
+    "policy": "Overlay of existing residual classification. Identity roles route ordinary stats through existing pools without expanding Cartesian product or changing historical coverage. Role topology is a research prioritization, not a finding of independence; complementary roles require explicit same event/target/context eligibility. Root incidence overlaps; counts by bucket disjoint. Community numbers remain reference-only with exact displayed header; owner visible fields take priority. No runtime, release or client claim.",
+    "identity_routes": [
+      {
+        "entity_id": "item:amplifying-tome",
+        "kind": "ordinary_stat_input",
+        "existing_pool": "ap_stat",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/amplifying-tome",
+        "source_patch": "7.3h",
+        "field": "ap",
+        "value": 20,
+        "unit": "AP",
+        "scope": "Community item card, displayed patch header only; Global/mode not independently confirmed; no exact-current admission.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:boots-of-speed",
+        "kind": "ordinary_stat_input",
+        "existing_pool": "movement_stat",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/boots-of-speed",
+        "source_patch": "7.3h",
+        "field": "movement_speed_flat",
+        "value": 25,
+        "unit": "movement speed",
+        "scope": "Community item card, displayed patch header only; Global/mode not independently confirmed; no exact-current admission.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:brawler-s-gloves",
+        "kind": "ordinary_stat_input",
+        "existing_pool": "crit_chance",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/brawlers-gloves",
+        "source_patch": "7.3g",
+        "field": "crit_chance",
+        "value": 0.1,
+        "unit": "ratio",
+        "scope": "Community item card, displayed patch header only; Global/mode not independently confirmed; no exact-current admission.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:cloth-armor",
+        "kind": "ordinary_stat_input",
+        "existing_pool": "armor",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/cloth-armor",
+        "source_patch": "7.3h",
+        "field": "armor",
+        "value": 20,
+        "unit": "armor",
+        "scope": "Community item card, displayed patch header only; Global/mode not independently confirmed; no exact-current admission.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:long-sword",
+        "kind": "ordinary_stat_input",
+        "existing_pool": "ad_stat",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/long-sword",
+        "source_patch": "7.3g",
+        "field": "ad",
+        "value": 12,
+        "unit": "AD",
+        "scope": "Community item card, displayed patch header only; Global/mode not independently confirmed; no exact-current admission.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:null-magic-mantle",
+        "kind": "ordinary_stat_input",
+        "existing_pool": "magic_resistance",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/null-magic-mantle",
+        "source_patch": "7.3g",
+        "field": "magic_resistance",
+        "value": 20,
+        "unit": "MR",
+        "scope": "Community item card, displayed patch header only; Global/mode not independently confirmed; no exact-current admission.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:ruby-crystal",
+        "kind": "ordinary_stat_input",
+        "existing_pool": "health_stat",
+        "source_id": "wrstats",
+        "source_locator": "https://wrstats.app/en/items/ruby-crystal",
+        "source_patch": "7.3h",
+        "field": "health",
+        "value": 150,
+        "unit": "HP",
+        "scope": "Community item card, displayed patch header only; Global/mode not independently confirmed; no exact-current admission.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:spectral-sickle",
+        "kind": "support_economy_and_self_heal",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "source_patch": "7.0",
+        "section": "Item Adjustments / Spectral Sickle / Tribute",
+        "finding": "Charge interval 30s, cap 3; eligible champion/structure damage, low-health minion attack, or nearby minion death at full charges; grant 65 gold and 20–80 self-heal; nearest ally receives Tribute credit. Historical 5.0 transform threshold 750 gold; 7.3g community card retains that threshold and reports adaptive 10 AD or 20 AP, not both.",
+        "additional_sources": [
+          {
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0/",
+            "source_patch": "5.0",
+            "section": "Spectral Sickle / Quest"
+          },
+          {
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/spectral-sickle",
+            "source_patch": "7.3g",
+            "section": "Versatile / Tribute / Quest"
+          }
+        ],
+        "related_identities": [
+          "item:black-mist-scythe",
+          "item:relic-shield"
+        ],
+        "remaining": "Charge race, same-team item selection, healing modifiers, nearest-ally ties, current transform and partner rules.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:black-mist-scythe",
+        "kind": "support_economy_and_upgrade",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "source_patch": "7.3f",
+        "section": "Items / Soulcast",
+        "field": "effect.gold_per_minute",
+        "value": 60,
+        "unit": "gold/min",
+        "claim_id": "7.3f-scythe-gpm",
+        "related_identities": [
+          "item:spectral-sickle"
+        ],
+        "additional_sources": [
+          {
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0/",
+            "source_patch": "5.0",
+            "section": "Quest upgrade lineage"
+          }
+        ],
+        "remaining": "Current team exclusivity, partner buff stacking and tick phase not established.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:bulwark-of-the-mountain",
+        "kind": "support_economy_and_upgrade",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "source_patch": "7.3f",
+        "section": "Items / Soulcast",
+        "field": "effect.gold_per_minute",
+        "value": 60,
+        "unit": "gold/min",
+        "claim_id": "7.3f-bulwark-gpm",
+        "related_identities": [
+          "item:relic-shield"
+        ],
+        "additional_sources": [
+          {
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-0/",
+            "source_patch": "5.0",
+            "section": "Quest upgrade lineage"
+          }
+        ],
+        "remaining": "Current team exclusivity, partner buff stacking and tick phase not established.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:yordle-trap",
+        "kind": "cc_trigger_ally_buff_economy",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "source_patch": "7.3",
+        "section": "Item Adjustments / Yordle Trap / Catcher",
+        "facts": {
+          "duration_melee_seconds": 8,
+          "duration_ranged_seconds": 4,
+          "owner_movement_speed": 20,
+          "nearby_ally_and_owner_as_melee": 0.3,
+          "nearby_ally_and_owner_as_ranged": 0.2,
+          "kill_gold": 20,
+          "health": 200,
+          "armor": 20,
+          "magic_resistance": 20
+        },
+        "finding": "Slow OR immobilization of enemy champion triggers owner speed and owner/nearby ally attack-speed buff; inspired ally kill grants owner gold.",
+        "remaining": "Exact refresh, range, repeated owner/ally buff stacking, kill credit and interaction with attack-speed slow/cap. Do not equate with Caitlyn ability or other mode.",
+        "current_admission": false
+      }
+    ],
+    "role_topology_examples": {
+      "same_role_only": [
+        [
+          "item:abyssal-mask",
+          "item:armorcrusher-boots"
+        ],
+        [
+          "item:abyssal-mask",
+          "item:bramble-vest"
+        ],
+        [
+          "item:abyssal-mask",
+          "item:catalyst-of-aeons"
+        ],
+        [
+          "item:abyssal-mask",
+          "item:chain-vest"
+        ],
+        [
+          "item:abyssal-mask",
+          "item:chempunk-chainsword"
+        ]
+      ],
+      "complementary_role_candidate": [
+        [
+          "item:abyssal-mask",
+          "item:bami-s-cinder"
+        ],
+        [
+          "item:abyssal-mask",
+          "item:fated-ashes"
+        ],
+        [
+          "item:abyssal-mask",
+          "item:unending-despair"
+        ],
+        [
+          "item:abyssal-mask",
+          "item:zeke-s-convergence"
+        ],
+        [
+          "item:aether-wisp",
+          "item:ardent-censer"
+        ]
+      ]
+    },
+    "documentary_questions": [
+      {
+        "id": "shield_before_defer",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "source_patch": "7.3",
+        "section": "Death's Dance / Cauterize; Defy",
+        "rule_refs": [
+          "damage_defer",
+          "defy"
+        ],
+        "entities": [
+          "item:death-s-dance",
+          "item:sterak-s-gage",
+          "item:seraph-s-embrace",
+          "item:locket-of-the-iron-solari"
+        ],
+        "status": "documented_partition_conditional_order_source_limited",
+        "finding": "For caller-supplied eligible damage D, historical melee/ranged stored fraction is 0.30/0.12; immediate D*(1-f), stored D*f as true damage over 3 seconds. A qualifying champion death clears remaining storage and initiates heal over 2 seconds equal to 0.9*bonus AD.",
+        "remaining": "Whether D is pre/post shield, mitigation or redirection; tick phase and same-timestamp lethal event. No assumed order.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "lifeline_magic_only",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "source_patch": "7.0",
+        "section": "Maw of Malmortius / Lifeline; equipment mutual exclusivity",
+        "entities": [
+          "item:maw-of-malmortius",
+          "item:sterak-s-gage",
+          "item:mantle-of-the-twelfth-hour",
+          "item:death-s-dance"
+        ],
+        "status": "documented_historical_exclusion_and_damage_class",
+        "finding": "Historical purchase group prevents same-owner Maw/Sterak/Mantle combination; Maw shield in this version absorbs magic damage, not the true damage class of the later Death's Dance stored packet.",
+        "remaining": "Mixed-patch conditional comparison only; no current ownership or activation priority assumed.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "recipient_amplification",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "source_patch": "7.0",
+        "section": "Warmog's Armor / Blessed",
+        "entities": [
+          "item:warmog-s-armor",
+          "item:locket-of-the-iron-solari",
+          "item:redemption",
+          "item:serpent-s-fang"
+        ],
+        "status": "documented_recipient_scope_order_source_limited",
+        "finding": "Historical Blessed amplifies healing/shielding on the wearer by 30%; if caller supplies eligible unmodified heal H, isolated amplified H*1.30. Not source-owner amplification.",
+        "remaining": "Source/recipient combination, wounds or shield suppression order, overheal and threshold eligibility unknown.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "thorns_wounds_separate",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "source_patch": "7.0",
+        "section": "Thornmail / Thorns; Entwine",
+        "entities": [
+          "item:thornmail",
+          "item:bramble-vest",
+          "item:blade-of-the-ruined-king",
+          "item:bloodthirster"
+        ],
+        "status": "documented_historical_predicate_split",
+        "finding": "Reflect magic damage and champion wounds application are separate events; wounds may be triggered by taking attacks or dealing damage to enemy champion. Historical Bramble/Thornmail purchase exclusion applies only to same owner.",
+        "remaining": "Same-hit reflect/wounds/lifesteal order, first hit and proc recursion unknown.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "yordle_ally_as",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "source_patch": "7.3",
+        "section": "Yordle Trap / Catcher",
+        "entities": [
+          "item:yordle-trap",
+          "item:ardent-censer",
+          "item:frozen-heart",
+          "item:guinsoo-s-rageblade"
+        ],
+        "status": "documented_trigger_roles_order_source_limited",
+        "finding": "Catcher triggers from slow or immobilization, not only hard CC. Attack-speed buff affects owner and nearby allies; no extra on-hit payload stated in this effect.",
+        "remaining": "Combining Censer buffs, attack-speed slow and cap, refresh and credited owner; no automatic on-hit.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "support_charge_lineage",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "source_patch": "7.0",
+        "section": "Spectral Sickle; Relic Shield",
+        "entities": [
+          "item:spectral-sickle",
+          "item:relic-shield",
+          "item:black-mist-scythe",
+          "item:bulwark-of-the-mountain"
+        ],
+        "status": "documented_historical_economy_route",
+        "finding": "Tribute shares charge-trigger structure between the two starter items; transformations are separate historical upgrade lineages. Both completed items have 60 gold/minute Soulcast in 7.3f.",
+        "remaining": "Same-team precedence, charge consumption race, partnership allocation and exact 7.3h continuity.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "yun_tal_patch_branch",
+        "source_id": "riot_global",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+        "source_patch": "7.3a",
+        "section": "Yun Tal Wildarrows / Flurry",
+        "entities": [
+          "item:yun-tal-wildarrows"
+        ],
+        "status": "documented_patch_delta_not_full_continuity",
+        "finding": "7.3 attack-speed buff and cooldown changed to 35% and 25 seconds in 7.3a; 7.3b reports a trigger bug fix. Original critical-strike decrement replaces regular decrement in 7.3; later notes do not restate the full decrement logic.",
+        "remaining": "Current tooltip precedence and exact cooldown behavior remain unknown.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "metrics": {
+      "prior_shared_rule_pairs": 4222,
+      "role_topology": {
+        "same_role_only": 3410,
+        "complementary_role_candidate": 812
+      },
+      "complementary_root_incidence": {
+        "temporal_event_expansion:combat_clock": 123,
+        "temporal_event_expansion:mobility_state": 80,
+        "temporal_event_expansion:ally_chain_clock": 30,
+        "temporal_event_expansion:cooldown_event_recovery": 408,
+        "temporal_event_expansion:counter_classes": 28,
+        "scaling_context_expansion:vamp_and_shield_suppression": 21,
+        "temporal_event_expansion:slow_and_cc_roles": 29,
+        "temporal_event_expansion:mana_event_windows": 52,
+        "scaling_context_expansion:ally_buff_routing": 17,
+        "root_rule_expansion:heal_scope": 26,
+        "root_rule_expansion:armor_personal_vs_shared": 8,
+        "root_rule_expansion:mr_personal_vs_shared": 5,
+        "scaling_context_expansion:mana_conversion": 17,
+        "relations:stat_scaling": 3,
+        "temporal_event_expansion:secondary_target_events": 3
+      },
+      "root_count": 15,
+      "prior_unmapped_identities": 11,
+      "identity_routes_added": 11,
+      "unrouted_identities": 0,
+      "ordinary_stat_inputs": 7,
+      "support_economy_routes": 3,
+      "cc_buff_routes": 1,
+      "new_special_pair_links": 0,
+      "exact_current_pair_admissions": 0,
+      "documentary_questions": 7,
+      "external_distinct_pages_used": 14
+    },
+    "scope": {
+      "game": "wild_rift",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global",
+      "target_patch": "7.3h"
+    },
+    "source_limitations": "Seven targeted component cards and one support card; Riot patch notes 7.0, 5.0, 7.3, 7.3a, 7.3b, 7.3f. No bulk capture; no assumed patch continuity. All other unsupported timing/stacking remains source-limited or empirical-deferred.",
+    "empirical_deferred": true,
+    "runtime_activation_allowed": false,
+    "release_admitted": false
   }
 }

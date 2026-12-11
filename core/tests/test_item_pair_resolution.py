@@ -623,3 +623,67 @@ class ItemPairResolutionTests(unittest.TestCase):
         for finding in review["documentary_reconciliation"]:
             self.assertFalse(finding["current_admission"])
             self.assertTrue(finding["source_locator"] and finding["source_patch"] and finding["remaining"])
+
+    def test_material_family_review_routes_and_role_topology(self):
+        r = self.r
+        review = r["material_family_review"]
+        cat = sorted(self.d["item_rift_scope"]["catalog_ids"])
+        roles, pools, covered = {i:{} for i in cat}, {}, set()
+        def add(a,b,tag):
+            if a == b: return
+            roles[a].setdefault(tag,set()).add("P")
+            roles[b].setdefault(tag,set()).add("C")
+            covered.add(tuple(sorted((a,b))))
+        for x in r["relations"]:
+            add(x["producer"],x["consumer"],"relations:"+x["family"])
+        for block in ("family_expansion","card_link_expansion","event_context_expansion"):
+            for f in r[block]["families"]:
+                for a in f["producers"]:
+                    for b in f["consumers"]:
+                        add(a["entity_id"],b["entity_id"],block+":"+f["id"])
+        for block in ("root_rule_expansion","scaling_context_expansion","temporal_event_expansion"):
+            pools.update(r[block]["pools"])
+            for f in r[block]["families"]:
+                for a in pools[f["producer_pool"]]["members"]:
+                    for b in pools[f["consumer_pool"]]["members"]:
+                        add(a,b,block+":"+f["root_rule"])
+        covered.update(tuple(sorted((a,b))) for g in r["purchase_groups"] for a,b in combinations(g["members"],2))
+        counts = {"same_role_only":0,"complementary_role_candidate":0}
+        incidence = {}
+        for a,b in combinations(cat,2):
+            if (a,b) in covered: continue
+            u,v = roles[a],roles[b]
+            shared = u.keys() & v.keys()
+            if not shared: continue
+            complementary = [k for k in shared if ("P" in u[k] and "C" in v[k]) or ("C" in u[k] and "P" in v[k])]
+            counts["complementary_role_candidate" if complementary else "same_role_only"] += 1
+            for k in complementary: incidence[k] = incidence.get(k,0)+1
+        m = review["metrics"]
+        self.assertEqual(counts,m["role_topology"])
+        self.assertEqual(incidence,m["complementary_root_incidence"])
+        self.assertEqual(len(incidence),m["root_count"])
+        self.assertEqual(sum(counts.values()),r["relevance_review"]["metrics"]["residual_by_class"]["shared_rule_unlinked"])
+        missing = {i for i in cat if not roles[i]}
+        routes = review["identity_routes"]
+        self.assertEqual(len(routes),len(missing))
+        self.assertEqual({x["entity_id"] for x in routes},missing)
+        self.assertEqual(m["identity_routes_added"],len(routes))
+        self.assertEqual(m["unrouted_identities"],0)
+        for x in routes:
+            self.assertFalse(x["current_admission"])
+            self.assertTrue(x["source_locator"] and x["source_patch"])
+            if x["kind"] == "ordinary_stat_input":
+                self.assertIn(x["existing_pool"],pools)
+                self.assertGreater(x["value"],0)
+            if "claim_id" in x:
+                c=self.claims[x["claim_id"]]
+                self.assertEqual((c["entity_id"],c["field"],c["value"],c["patch"]),(x["entity_id"],x["field"],x["value"],x["source_patch"]))
+        self.assertEqual(len(review["documentary_questions"]),m["documentary_questions"])
+        for x in review["documentary_questions"]:
+            self.assertTrue(set(x["entities"]) <= set(cat))
+            self.assertTrue(x["source_locator"] and x["remaining"])
+            self.assertFalse(x["current_admission"])
+            self.assertIsNone(x["actual_result"])
+        self.assertEqual(m["new_special_pair_links"],0)
+        self.assertEqual(m["exact_current_pair_admissions"],0)
+        self.assertFalse(review["runtime_activation_allowed"] or review["release_admitted"])
