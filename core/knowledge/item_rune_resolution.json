@@ -5383,5 +5383,1800 @@
     "remaining": "Review material root questions and uncovered high-impact field-specific gaps; no forced special edges or rechecking every generic pair. Resolve source conflict where evidence supports; retain source-limited and empirical deferral.",
     "runtime_activation_allowed": false,
     "current_admission": false
+  },
+  "role_predicate_documentary_review": {
+    "baseline": "b5d6671903b21c7fd6c15e7758f3caef005f5ba0",
+    "scope": "Historical 175 x 52 standard Rift reference projection; exactly residual_routing_review.partition.role_predicate_candidates, excluding targeted and coefficient pairs. No legality or live truth.",
+    "policy": "Every signature inherits ALL applicable directed family conditions and limits. Priority event > role boundary > input is counting only, not a gameplay order or assertion of complete applicability. Existing membership is candidate evidence, not event eligibility. No source absence becomes negative proof. Exceptions override only the named predicate, not the other roles. Reopen affected signature on concrete new same-scope evidence.",
+    "source_index": {
+      "p71": {
+        "patch": "7.1",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1/",
+        "section_scope": "standard rune adjustments",
+        "retrieved": "2026-12-11"
+      },
+      "p72": {
+        "patch": "7.2",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section_scope": "standard item, rune and game mechanics",
+        "retrieved": "2026-12-11"
+      },
+      "p73": {
+        "patch": "7.3",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section_scope": "standard marksman, item and rune adjustments",
+        "retrieved": "2026-12-11"
+      },
+      "owner_nimbus": {
+        "patch": null,
+        "receipt": "knowledge/consumer_demand.json#rune_layout_owner_receipt",
+        "note": "Owner visible summoner-spell trigger; use existing Nimbus receipt, not older numeric patch values."
+      },
+      "combat": {
+        "receipt": "knowledge/consumer_demand.json#combat_resolution.rules"
+      },
+      "rune_index": {
+        "receipt": "knowledge/consumer_demand.json#rune_pair_resolution.component_reference_index"
+      },
+      "pools": {
+        "receipt": "knowledge/item_pair_resolution.json#qa_review"
+      }
+    },
+    "family_reviews": {
+      "attack_counter": {
+        "type": "event",
+        "condition": "Identify independent attack, hit, cast, target and packet; extra delivery is not an independent attack.",
+        "limit": "Extra-hit credit, same-action deduplication and recursion.",
+        "combat_rule_ids": [
+          "dusk_dawn",
+          "rageblade",
+          "runaan_secondary",
+          "lethal_tempo"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 98,
+        "current_admission": false
+      },
+      "as_input": {
+        "type": "input",
+        "condition": "Use supplied eligible bonus AS for scaling or effective AS for frequency; distinct values.",
+        "limit": "Stack snapshot, AS cap and effective frequency.",
+        "combat_rule_ids": [
+          "attack_speed",
+          "lethal_tempo"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 66,
+        "current_admission": false
+      },
+      "as_ally": {
+        "type": "input",
+        "condition": "Apply only an actual buff received by rune owner, not caster-only AS.",
+        "limit": "Recipient eligibility, uptime and snapshot.",
+        "combat_rule_ids": [
+          "lethal_tempo"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "ally",
+        "candidate_pairs": 5,
+        "current_admission": false
+      },
+      "as_slow": {
+        "type": "input",
+        "condition": "Attack-speed slow changes effective rate only as supported; do not subtract from bonus-AS coefficient by analogy.",
+        "limit": "Slow formula, cap, aura stacking.",
+        "combat_rule_ids": [
+          "attack_speed",
+          "lethal_tempo"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "opponent",
+        "candidate_pairs": 5,
+        "current_admission": false
+      },
+      "critical_eligibility": {
+        "type": "event",
+        "condition": "Normal attack crit is not evidence of crit on a separate rune packet; require named eligibility.",
+        "limit": "Rune packet crit exceptions and conversion.",
+        "combat_rule_ids": [
+          "crit_base",
+          "crit_exceptions"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 62,
+        "current_admission": false
+      },
+      "rune_attack_damage_vamp": {
+        "type": "event",
+        "condition": "Only independently classified basic-attack/on-hit eligible damage enters lifesteal basis; separate rune damage and heal.",
+        "limit": "Rune damage classification, shield and overkill basis.",
+        "combat_rule_ids": [
+          "lifesteal"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 32,
+        "current_admission": false
+      },
+      "rune_nonattack_damage_vamp": {
+        "type": "event",
+        "condition": "Require omnivamp-specific eligible damage rather than the lifesteal rule.",
+        "limit": "Proc eligibility, AoE/secondary scaling and shield basis.",
+        "combat_rule_ids": [
+          "lifesteal"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 22,
+        "current_admission": false
+      },
+      "damage_amp": {
+        "type": "event",
+        "condition": "Require each source's damage class, target, duration and condition; percentage modifiers may cover true damage historically.",
+        "limit": "Composition and excluded packets.",
+        "combat_rule_ids": [
+          "true_modifier",
+          "reduction_rework"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 12,
+        "current_admission": false
+      },
+      "magic_packet_defense": {
+        "type": "input",
+        "condition": "Use target MR only for a confirmed magic component; adaptive branch selection supplied separately.",
+        "limit": "Resistance formula/negative MR, adaptive branch, timing.",
+        "combat_rule_ids": [
+          "bloodletter_shred",
+          "mage_pen_distribution"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "opponent",
+        "candidate_pairs": 73,
+        "current_admission": false
+      },
+      "rune_packet_defense": {
+        "type": "event",
+        "condition": "Classify attack block, crit reduction, spell denial, shield absorption and percentage reduction separately.",
+        "limit": "Eligible packets and mitigation order.",
+        "combat_rule_ids": [
+          "spell_shield",
+          "reduction_rework"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "opponent",
+        "candidate_pairs": 60,
+        "current_admission": false
+      },
+      "adaptive_to_item": {
+        "type": "input",
+        "condition": "Choose actual AD/AP branch; feed only corresponding base/bonus/total coefficient.",
+        "limit": "Adaptive selection and stat recalculation; no cross-patch carryforward.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 60,
+        "current_admission": false
+      },
+      "item_ad_ap_to_rune": {
+        "type": "input",
+        "condition": "Only named rune coefficient and matching stat basis; if no matching coefficient, no asserted scaling.",
+        "limit": "Missing coefficient and adaptive basis; stat snapshot.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 83,
+        "current_admission": false
+      },
+      "max_health_to_rune": {
+        "type": "input",
+        "condition": "Distinguish bonus HP from max HP and use actual eligible increase.",
+        "limit": "Missing coefficient or HP classification; snapshots.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 108,
+        "current_admission": false
+      },
+      "rune_health_to_item": {
+        "type": "input",
+        "condition": "Permanent or temporary HP gain contributes only to documented item coefficient with matching basis.",
+        "limit": "Stack growth and recomputation, bonus classification.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 23,
+        "current_admission": false
+      },
+      "enemy_hp_threshold": {
+        "type": "input",
+        "condition": "Test actual target current/max HP ratio; max HP alone does not guarantee threshold transition.",
+        "limit": "Pre/post-hit sampling, strict inequality and threshold crossings.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "opponent",
+        "candidate_pairs": 193,
+        "current_admission": false
+      },
+      "self_threshold": {
+        "type": "input",
+        "condition": "Evaluate rune owner's actual HP, not shield points or max HP alone; shields affect subsequent loss, not direct healing.",
+        "limit": "Pre/post-damage thresholds, shield/restore order and boundary.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 325,
+        "current_admission": false
+      },
+      "mana_growth": {
+        "type": "input",
+        "condition": "Feed actual permanent max-mana delta into documented max-mana conversion; no restoration credit.",
+        "limit": "Cap, mana-less owners, refund/transform timing.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 4,
+        "current_admission": false
+      },
+      "mana_triggers": {
+        "type": "event",
+        "condition": "Separate resource cost, spend, refund, restoration, and permanent cap gain; only named triggers qualify.",
+        "limit": "Charge award/order and cooldown.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 26,
+        "current_admission": false
+      },
+      "heal_amplification": {
+        "type": "event",
+        "condition": "Separate heal, lifesteal, shield conversion and recipient-side amplifiers; require eligibility.",
+        "limit": "Modifier stacking and low-HP sampling.",
+        "combat_rule_ids": [
+          "revitalize",
+          "lifesteal"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 16,
+        "current_admission": false
+      },
+      "rune_heal_power": {
+        "type": "event",
+        "condition": "Apply heal/shield power only to confirmed eligible effect; don't treat all sustain as outgoing heal.",
+        "limit": "Self vs ally, vamp and shield exceptions.",
+        "combat_rule_ids": [
+          "revitalize"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 51,
+        "current_admission": false
+      },
+      "heal_suppression": {
+        "type": "event",
+        "condition": "Apply only active qualifying healing debuff to healing recipient; shield suppression is separate.",
+        "limit": "Application damage, refresh and same-event ordering.",
+        "combat_rule_ids": [
+          "wounds_ignite"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "opponent",
+        "candidate_pairs": 44,
+        "current_admission": false
+      },
+      "shield_suppression": {
+        "type": "event",
+        "condition": "Historical first application affects existing shields; subsequent eligible grants during debuff separate.",
+        "limit": "Coefficient, simultaneous shield priority and refresh.",
+        "combat_rule_ids": [
+          "serpent_first_application"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "opponent",
+        "candidate_pairs": 3,
+        "current_admission": false
+      },
+      "ally_heal_chain": {
+        "type": "event",
+        "condition": "Other-ally healing/shielding is required where stated; same-owner self-heal is not a substitute.",
+        "limit": "Which rune effects qualify, recursive chain order.",
+        "combat_rule_ids": [
+          "helia_ardent"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 5,
+        "current_admission": false
+      },
+      "ally_recipient": {
+        "type": "event",
+        "condition": "Separate caster effect from recipient effect; shield does not itself raise current HP.",
+        "limit": "Amplification owner, recipient targeting and repeat application.",
+        "combat_rule_ids": [
+          "revitalize"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "ally",
+        "candidate_pairs": 12,
+        "current_admission": false
+      },
+      "resistance_input": {
+        "type": "input",
+        "condition": "Use armor/MR independently, with bonus/total basis named; no recursive feedback assumed.",
+        "limit": "Actual coefficients, temporary gains and recalculation.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 104,
+        "current_admission": false
+      },
+      "resistance_damage": {
+        "type": "input",
+        "condition": "Attacker penetration and target shred are distinct; apply only to relevant resistance and damage type.",
+        "limit": "Order, limits, bonus/total bases.",
+        "combat_rule_ids": [
+          "cleaver_stack",
+          "bloodletter_shred",
+          "bonus_armor_pen"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "opponent",
+        "candidate_pairs": 54,
+        "current_admission": false
+      },
+      "cc_source": {
+        "type": "event",
+        "condition": "Only positive eligible movement impairment; slow not automatically immobilization.",
+        "limit": "Rune trigger filters and attribution.",
+        "combat_rule_ids": [
+          "fimbulwinter_impairment"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 22,
+        "current_admission": false
+      },
+      "cc_recipient": {
+        "type": "role_boundary",
+        "condition": "Resolve actor separately: opponent slow/denial may affect rune owner; opponent self-cleanse applies to opponent, not rune owner; ally cleanse requires actual recipient.",
+        "limit": "Spell denial event, slow/tenacity and cleanse ownership.",
+        "combat_rule_ids": [
+          "cleanse_boundary",
+          "spell_shield"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "opponent",
+        "candidate_pairs": 63,
+        "current_admission": false
+      },
+      "mobility": {
+        "type": "input",
+        "condition": "Use actual owner/recipient speed and active conditions; speed is not dash, summoner cast or attack event.",
+        "limit": "Flat/percent composition, caps, combat state, charge integration.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 174,
+        "current_admission": false
+      },
+      "relocation": {
+        "type": "role_boundary",
+        "condition": "Speed-only effects do not establish dash/blink or Hexflash trigger; positive relocation evidence needed.",
+        "limit": "Eligible actual movement actions and special recasts.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 26,
+        "current_admission": false
+      },
+      "ability_haste": {
+        "type": "input",
+        "condition": "General, basic, ultimate and item cooldown channels separate; only matching ability channel can combine.",
+        "limit": "Rune conditional haste, item cooldown and channel composition.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 204,
+        "current_admission": false
+      },
+      "refund_events": {
+        "type": "event",
+        "condition": "Remaining cooldown change requires named trigger and ability type, not any haste stat or item proc.",
+        "limit": "Kill vs assist, cooldown basis, order and limits.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 63,
+        "current_admission": false
+      },
+      "takedown": {
+        "type": "event",
+        "condition": "Match source's champion/epic monster/ward, kill/assist and prior-hit requirements independently.",
+        "limit": "Shared credit, attribution, simultaneous resets and timer.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 67,
+        "current_admission": false
+      },
+      "combat_clock": {
+        "type": "event",
+        "condition": "Independent combat clocks and event counters; ticking damage is not automatically a new cast.",
+        "limit": "Enter/exit, refresh, tick and stack eligibility.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 71,
+        "current_admission": false
+      },
+      "support_economy": {
+        "type": "role_boundary",
+        "condition": "Keep support quest, bonus gold, ward credit and plant credit separate; no multiplier inferred.",
+        "limit": "Eligibility, bounty exclusion and gold award order.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 16,
+        "current_admission": false
+      },
+      "plant_context": {
+        "type": "role_boundary",
+        "condition": "Plant destruction, ally seed drop, pickup and trinket replacement distinct; no support quest interaction inferred.",
+        "limit": "Plant ownership, empowered effect and credit.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 8,
+        "current_admission": false
+      },
+      "owner_magic_pen": {
+        "type": "input",
+        "condition": "Owner penetration applies only to eligible magic packet, never true damage by analogy.",
+        "limit": "Adaptive branch and penetration order.",
+        "combat_rule_ids": [
+          "mage_pen_distribution"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 11,
+        "current_admission": false
+      },
+      "ally_mr_shred": {
+        "type": "input",
+        "condition": "A shared applied target debuff may benefit allies' eligible magic packet; not personal penetration.",
+        "limit": "Application before/after triggering packet and duration.",
+        "combat_rule_ids": [
+          "bloodletter_shred"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "ally",
+        "candidate_pairs": 6,
+        "current_admission": false
+      },
+      "owner_physical_pen": {
+        "type": "input",
+        "condition": "Owner penetration applies only to qualifying physical packet; structure rules separate.",
+        "limit": "Adaptive branch, structure resistances, order.",
+        "combat_rule_ids": [
+          "bonus_armor_pen"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 39,
+        "current_admission": false
+      },
+      "target_physical_defense": {
+        "type": "input",
+        "condition": "Opposing armor relevant only to actual physical damage component; no reduction of true damage by armor.",
+        "limit": "Armor formula, adaptive branch and snapshot.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "opponent",
+        "candidate_pairs": 96,
+        "current_admission": false
+      },
+      "ally_armor_shred": {
+        "type": "input",
+        "condition": "Shared target armor reduction distinct from personal penetration; beneficiary must hit same target.",
+        "limit": "Application hit order and cap.",
+        "combat_rule_ids": [
+          "cleaver_stack"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "ally",
+        "candidate_pairs": 5,
+        "current_admission": false
+      },
+      "receiver_tenacity": {
+        "type": "input",
+        "condition": "Tenacity duration reduction and slow magnitude resistance are different channels.",
+        "limit": "Exact stacking, caps and exclusions.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 21,
+        "current_admission": false
+      },
+      "receiver_cleanse": {
+        "type": "event",
+        "condition": "Self cleanse removes only qualifying existing disables, not damage or every debuff.",
+        "limit": "Suppression, specific item/rune effect eligibility.",
+        "combat_rule_ids": [
+          "cleanse_boundary"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 6,
+        "current_admission": false
+      },
+      "ally_cleanse": {
+        "type": "event",
+        "condition": "Use actual ally recipient and removable disable; don't apply caster tenacity to recipient.",
+        "limit": "Recipient class, immunity, timing.",
+        "combat_rule_ids": [
+          "cleanse_boundary"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "ally",
+        "candidate_pairs": 3,
+        "current_admission": false
+      },
+      "rune_to_cc_consumers": {
+        "type": "event",
+        "condition": "Only documented rune impairment and item trigger match; reactive CC consumers are not CC producers.",
+        "limit": "Plant attribution, slow vs immobilization.",
+        "combat_rule_ids": [
+          "fimbulwinter_impairment"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 6,
+        "current_admission": false
+      },
+      "impairment_shield": {
+        "type": "role_boundary",
+        "condition": "Precursor Winter's Approach is not Fimbulwinter; no shield assigned before transformation.",
+        "limit": "Current transformation and actual shield trigger.",
+        "combat_rule_ids": [
+          "fimbulwinter_impairment"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 2,
+        "current_admission": false
+      },
+      "health_scaling_attack": {
+        "type": "input",
+        "condition": "Item target-HP damage and rune HP threshold share possible state, not coefficient or sampling time.",
+        "limit": "Current/max/bonus target HP, impact ordering.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 12,
+        "current_admission": false
+      },
+      "rune_damage_to_combat_items": {
+        "type": "event",
+        "condition": "Require qualifying champion damage for combat state or stack, not merely any rune effect.",
+        "limit": "Periodic damage, independent counter credit and combat timer.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 55,
+        "current_admission": false
+      },
+      "damage_to_helia": {
+        "type": "event",
+        "condition": "Only qualifying pre-mitigation champion damage can store; self heal cannot consume other-ally trigger.",
+        "limit": "Rune proc storage eligibility, recursion and order.",
+        "combat_rule_ids": [
+          "helia_ardent"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 6,
+        "current_admission": false
+      },
+      "damage_to_wounds": {
+        "type": "event",
+        "condition": "Apply item-specific eligible damage class and target; not every rune damage packet triggers all wounds.",
+        "limit": "Physical/magic/true filters, application and refresh.",
+        "combat_rule_ids": [
+          "wounds_ignite"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 57,
+        "current_admission": false
+      },
+      "rune_amp_item_damage": {
+        "type": "event",
+        "condition": "Check outgoing packet and modifier predicate; self-deferred damage is not outgoing item damage.",
+        "limit": "True/deferred damage, threshold and modifier stacking.",
+        "combat_rule_ids": [
+          "true_modifier",
+          "damage_defer"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 112,
+        "current_admission": false
+      },
+      "deferred_damage_threshold": {
+        "type": "event",
+        "condition": "Separate immediate and stored damage; delayed self damage can change HP only under actual timing.",
+        "limit": "Trigger sample, shields, cleanse and death ordering.",
+        "combat_rule_ids": [
+          "damage_defer",
+          "defy"
+        ],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "same_owner",
+        "candidate_pairs": 5,
+        "current_admission": false
+      },
+      "ally_buff_stat": {
+        "type": "input",
+        "condition": "Only actual recipient's AP/haste enters matching rune coefficient/channel; not extra rune trigger.",
+        "limit": "Recipient, snapshot and adaptive selection.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "ally",
+        "candidate_pairs": 7,
+        "current_admission": false
+      },
+      "recipient_health_sustain": {
+        "type": "input",
+        "condition": "Healing can change actual HP, shielding only prevents HP loss; separate incoming/caster effects.",
+        "limit": "Eligibility, missing HP and timing.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "ally",
+        "candidate_pairs": 24,
+        "current_admission": false
+      },
+      "move_buff_recipient": {
+        "type": "input",
+        "condition": "Only actual ally grant changes recipient speed; owner-only speed excluded.",
+        "limit": "Target, duration and stacking.",
+        "combat_rule_ids": [],
+        "reference_basis": [
+          "effective_item_pool_membership",
+          "rune_component_reference_index"
+        ],
+        "context": "ally",
+        "candidate_pairs": 5,
+        "current_admission": false
+      }
+    },
+    "signature_partition": {
+      "ability_haste+ally_buff_stat": {
+        "count": 3,
+        "disposition": "conditional_input_only"
+      },
+      "ability_haste+ally_cleanse+cc_recipient": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ability_haste+attack_counter+mobility": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ability_haste+attack_counter+refund_events": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ability_haste+attack_counter": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ability_haste+cc_recipient+combat_clock": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ability_haste+cc_recipient+refund_events": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ability_haste+combat_clock": {
+        "count": 3,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ability_haste+mobility+move_buff_recipient": {
+        "count": 1,
+        "disposition": "conditional_input_only"
+      },
+      "ability_haste+mobility+refund_events": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ability_haste+mobility": {
+        "count": 5,
+        "disposition": "conditional_input_only"
+      },
+      "ability_haste+refund_events+takedown": {
+        "count": 3,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ability_haste+refund_events": {
+        "count": 22,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ability_haste+takedown": {
+        "count": 3,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ability_haste": {
+        "count": 154,
+        "disposition": "conditional_input_only"
+      },
+      "adaptive_to_item+deferred_damage_threshold": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "adaptive_to_item+self_threshold": {
+        "count": 5,
+        "disposition": "conditional_input_only"
+      },
+      "adaptive_to_item+takedown": {
+        "count": 4,
+        "disposition": "event_predicate_source_limited"
+      },
+      "adaptive_to_item": {
+        "count": 50,
+        "disposition": "conditional_input_only"
+      },
+      "ally_armor_shred": {
+        "count": 5,
+        "disposition": "conditional_input_only"
+      },
+      "ally_buff_stat+ally_heal_chain+ally_recipient+rune_heal_power": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ally_buff_stat": {
+        "count": 3,
+        "disposition": "conditional_input_only"
+      },
+      "ally_cleanse+cc_recipient": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ally_heal_chain+ally_recipient+rune_heal_power": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ally_heal_chain+owner_magic_pen": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ally_heal_chain": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ally_mr_shred+magic_packet_defense+rune_damage_to_combat_items": {
+        "count": 5,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ally_mr_shred": {
+        "count": 1,
+        "disposition": "conditional_input_only"
+      },
+      "ally_recipient+heal_amplification+recipient_health_sustain+self_threshold": {
+        "count": 3,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ally_recipient+heal_amplification+recipient_health_sustain": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ally_recipient+heal_amplification": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ally_recipient+magic_packet_defense": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ally_recipient+recipient_health_sustain+self_threshold": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ally_recipient+rune_heal_power": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "ally_recipient+self_threshold": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "as_ally+as_input+mobility+rune_heal_power": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "as_ally+as_input+mobility": {
+        "count": 1,
+        "disposition": "conditional_input_only"
+      },
+      "as_ally+as_input+takedown": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "as_ally+as_input": {
+        "count": 2,
+        "disposition": "conditional_input_only"
+      },
+      "as_input+attack_counter+critical_eligibility": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "as_input+attack_counter+mobility": {
+        "count": 3,
+        "disposition": "event_predicate_source_limited"
+      },
+      "as_input+attack_counter": {
+        "count": 4,
+        "disposition": "event_predicate_source_limited"
+      },
+      "as_input+critical_eligibility": {
+        "count": 3,
+        "disposition": "event_predicate_source_limited"
+      },
+      "as_input+mobility": {
+        "count": 7,
+        "disposition": "conditional_input_only"
+      },
+      "as_input+owner_physical_pen": {
+        "count": 1,
+        "disposition": "conditional_input_only"
+      },
+      "as_input+rune_attack_damage_vamp": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "as_input": {
+        "count": 40,
+        "disposition": "conditional_input_only"
+      },
+      "as_slow+target_physical_defense": {
+        "count": 1,
+        "disposition": "conditional_input_only"
+      },
+      "as_slow": {
+        "count": 4,
+        "disposition": "conditional_input_only"
+      },
+      "attack_counter+cc_recipient": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "attack_counter+critical_eligibility+max_health_to_rune": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "attack_counter+critical_eligibility": {
+        "count": 11,
+        "disposition": "event_predicate_source_limited"
+      },
+      "attack_counter+enemy_hp_threshold": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "attack_counter+max_health_to_rune": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "attack_counter+mobility": {
+        "count": 6,
+        "disposition": "event_predicate_source_limited"
+      },
+      "attack_counter+refund_events": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "attack_counter+rune_amp_item_damage": {
+        "count": 4,
+        "disposition": "event_predicate_source_limited"
+      },
+      "attack_counter+rune_attack_damage_vamp": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "attack_counter": {
+        "count": 56,
+        "disposition": "event_predicate_source_limited"
+      },
+      "cc_recipient+cc_source+resistance_damage": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "cc_recipient+cc_source+resistance_input": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "cc_recipient+cc_source+rune_damage_to_combat_items": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "cc_recipient+cc_source": {
+        "count": 7,
+        "disposition": "event_predicate_source_limited"
+      },
+      "cc_recipient+mobility": {
+        "count": 1,
+        "disposition": "role_boundary_only"
+      },
+      "cc_recipient+receiver_cleanse+receiver_tenacity+resistance_input": {
+        "count": 4,
+        "disposition": "event_predicate_source_limited"
+      },
+      "cc_recipient+receiver_cleanse+receiver_tenacity": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "cc_recipient+refund_events": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "cc_recipient+resistance_damage": {
+        "count": 7,
+        "disposition": "role_boundary_only"
+      },
+      "cc_recipient+resistance_input": {
+        "count": 6,
+        "disposition": "role_boundary_only"
+      },
+      "cc_recipient": {
+        "count": 23,
+        "disposition": "role_boundary_only"
+      },
+      "cc_source": {
+        "count": 10,
+        "disposition": "event_predicate_source_limited"
+      },
+      "combat_clock+damage_amp+rune_amp_item_damage": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "combat_clock+damage_amp": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "combat_clock+magic_packet_defense+rune_damage_to_combat_items": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "combat_clock+max_health_to_rune+rune_health_to_item": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "combat_clock+max_health_to_rune+target_physical_defense": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "combat_clock+max_health_to_rune": {
+        "count": 5,
+        "disposition": "event_predicate_source_limited"
+      },
+      "combat_clock+mobility": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "combat_clock+owner_physical_pen": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "combat_clock+refund_events": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "combat_clock+rune_amp_item_damage": {
+        "count": 10,
+        "disposition": "event_predicate_source_limited"
+      },
+      "combat_clock+rune_attack_damage_vamp": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "combat_clock+rune_damage_to_combat_items": {
+        "count": 5,
+        "disposition": "event_predicate_source_limited"
+      },
+      "combat_clock+rune_health_to_item": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "combat_clock+rune_packet_defense": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "combat_clock": {
+        "count": 33,
+        "disposition": "event_predicate_source_limited"
+      },
+      "critical_eligibility+owner_physical_pen": {
+        "count": 4,
+        "disposition": "event_predicate_source_limited"
+      },
+      "critical_eligibility": {
+        "count": 41,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_amp+enemy_hp_threshold+health_scaling_attack+rune_amp_item_damage": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_amp+enemy_hp_threshold": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_amp+rune_amp_item_damage+self_threshold": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_amp+rune_amp_item_damage": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_amp+self_threshold": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_amp": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_to_helia+max_health_to_rune": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_to_helia": {
+        "count": 5,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_to_wounds+enemy_hp_threshold+target_physical_defense": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_to_wounds+enemy_hp_threshold": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_to_wounds+heal_suppression+max_health_to_rune+rune_health_to_item+target_physical_defense": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_to_wounds+heal_suppression+max_health_to_rune": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_to_wounds+heal_suppression+owner_physical_pen": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_to_wounds+heal_suppression+target_physical_defense": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_to_wounds+heal_suppression": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_to_wounds+owner_physical_pen": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_to_wounds+target_physical_defense": {
+        "count": 7,
+        "disposition": "event_predicate_source_limited"
+      },
+      "damage_to_wounds": {
+        "count": 40,
+        "disposition": "event_predicate_source_limited"
+      },
+      "deferred_damage_threshold": {
+        "count": 4,
+        "disposition": "event_predicate_source_limited"
+      },
+      "enemy_hp_threshold+health_scaling_attack+rune_amp_item_damage": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "enemy_hp_threshold+rune_amp_item_damage": {
+        "count": 6,
+        "disposition": "event_predicate_source_limited"
+      },
+      "enemy_hp_threshold+rune_damage_to_combat_items": {
+        "count": 6,
+        "disposition": "event_predicate_source_limited"
+      },
+      "enemy_hp_threshold+rune_packet_defense": {
+        "count": 4,
+        "disposition": "event_predicate_source_limited"
+      },
+      "enemy_hp_threshold+target_physical_defense": {
+        "count": 9,
+        "disposition": "conditional_input_only"
+      },
+      "enemy_hp_threshold": {
+        "count": 160,
+        "disposition": "conditional_input_only"
+      },
+      "heal_amplification+self_threshold": {
+        "count": 3,
+        "disposition": "event_predicate_source_limited"
+      },
+      "heal_amplification": {
+        "count": 8,
+        "disposition": "event_predicate_source_limited"
+      },
+      "heal_suppression+item_ad_ap_to_rune": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "heal_suppression+self_threshold": {
+        "count": 6,
+        "disposition": "event_predicate_source_limited"
+      },
+      "heal_suppression": {
+        "count": 31,
+        "disposition": "event_predicate_source_limited"
+      },
+      "health_scaling_attack+rune_amp_item_damage": {
+        "count": 6,
+        "disposition": "event_predicate_source_limited"
+      },
+      "health_scaling_attack": {
+        "count": 2,
+        "disposition": "conditional_input_only"
+      },
+      "impairment_shield": {
+        "count": 2,
+        "disposition": "role_boundary_only"
+      },
+      "item_ad_ap_to_rune": {
+        "count": 82,
+        "disposition": "conditional_input_only"
+      },
+      "magic_packet_defense+rune_damage_to_combat_items": {
+        "count": 4,
+        "disposition": "event_predicate_source_limited"
+      },
+      "magic_packet_defense+rune_nonattack_damage_vamp": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "magic_packet_defense+rune_packet_defense": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "magic_packet_defense": {
+        "count": 58,
+        "disposition": "conditional_input_only"
+      },
+      "mana_growth+mana_triggers": {
+        "count": 4,
+        "disposition": "event_predicate_source_limited"
+      },
+      "mana_triggers+rune_heal_power": {
+        "count": 4,
+        "disposition": "event_predicate_source_limited"
+      },
+      "mana_triggers": {
+        "count": 18,
+        "disposition": "event_predicate_source_limited"
+      },
+      "max_health_to_rune+owner_physical_pen": {
+        "count": 1,
+        "disposition": "conditional_input_only"
+      },
+      "max_health_to_rune+recipient_health_sustain+rune_heal_power+self_threshold": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "max_health_to_rune+recipient_health_sustain+self_threshold": {
+        "count": 2,
+        "disposition": "conditional_input_only"
+      },
+      "max_health_to_rune+rune_attack_damage_vamp": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "max_health_to_rune+rune_heal_power+self_threshold": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "max_health_to_rune+rune_heal_power": {
+        "count": 3,
+        "disposition": "event_predicate_source_limited"
+      },
+      "max_health_to_rune+rune_health_to_item+target_physical_defense": {
+        "count": 4,
+        "disposition": "conditional_input_only"
+      },
+      "max_health_to_rune+rune_health_to_item": {
+        "count": 4,
+        "disposition": "conditional_input_only"
+      },
+      "max_health_to_rune+self_threshold": {
+        "count": 43,
+        "disposition": "conditional_input_only"
+      },
+      "max_health_to_rune+target_physical_defense": {
+        "count": 4,
+        "disposition": "conditional_input_only"
+      },
+      "max_health_to_rune": {
+        "count": 30,
+        "disposition": "conditional_input_only"
+      },
+      "mobility+move_buff_recipient": {
+        "count": 4,
+        "disposition": "conditional_input_only"
+      },
+      "mobility+receiver_tenacity": {
+        "count": 2,
+        "disposition": "conditional_input_only"
+      },
+      "mobility+refund_events": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "mobility+takedown": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "mobility": {
+        "count": 135,
+        "disposition": "conditional_input_only"
+      },
+      "owner_magic_pen": {
+        "count": 10,
+        "disposition": "conditional_input_only"
+      },
+      "owner_physical_pen+rune_packet_defense": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "owner_physical_pen": {
+        "count": 27,
+        "disposition": "conditional_input_only"
+      },
+      "plant_context+rune_to_cc_consumers+support_economy": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "plant_context+support_economy": {
+        "count": 7,
+        "disposition": "role_boundary_only"
+      },
+      "receiver_tenacity+resistance_input": {
+        "count": 6,
+        "disposition": "conditional_input_only"
+      },
+      "receiver_tenacity": {
+        "count": 7,
+        "disposition": "conditional_input_only"
+      },
+      "recipient_health_sustain+rune_amp_item_damage": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "recipient_health_sustain+rune_heal_power+self_threshold": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "recipient_health_sustain+rune_heal_power": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "recipient_health_sustain+self_threshold": {
+        "count": 10,
+        "disposition": "conditional_input_only"
+      },
+      "recipient_health_sustain": {
+        "count": 1,
+        "disposition": "conditional_input_only"
+      },
+      "refund_events+takedown": {
+        "count": 3,
+        "disposition": "event_predicate_source_limited"
+      },
+      "refund_events": {
+        "count": 25,
+        "disposition": "event_predicate_source_limited"
+      },
+      "relocation": {
+        "count": 26,
+        "disposition": "role_boundary_only"
+      },
+      "resistance_damage": {
+        "count": 45,
+        "disposition": "conditional_input_only"
+      },
+      "resistance_input+rune_to_cc_consumers": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "resistance_input": {
+        "count": 85,
+        "disposition": "conditional_input_only"
+      },
+      "rune_amp_item_damage+rune_packet_defense": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "rune_amp_item_damage+self_threshold": {
+        "count": 5,
+        "disposition": "event_predicate_source_limited"
+      },
+      "rune_amp_item_damage": {
+        "count": 71,
+        "disposition": "event_predicate_source_limited"
+      },
+      "rune_attack_damage_vamp+rune_packet_defense": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "rune_attack_damage_vamp": {
+        "count": 25,
+        "disposition": "event_predicate_source_limited"
+      },
+      "rune_damage_to_combat_items": {
+        "count": 33,
+        "disposition": "event_predicate_source_limited"
+      },
+      "rune_heal_power+self_threshold": {
+        "count": 1,
+        "disposition": "event_predicate_source_limited"
+      },
+      "rune_heal_power": {
+        "count": 33,
+        "disposition": "event_predicate_source_limited"
+      },
+      "rune_health_to_item": {
+        "count": 12,
+        "disposition": "conditional_input_only"
+      },
+      "rune_nonattack_damage_vamp+takedown": {
+        "count": 2,
+        "disposition": "event_predicate_source_limited"
+      },
+      "rune_nonattack_damage_vamp": {
+        "count": 19,
+        "disposition": "event_predicate_source_limited"
+      },
+      "rune_packet_defense+target_physical_defense": {
+        "count": 12,
+        "disposition": "event_predicate_source_limited"
+      },
+      "rune_packet_defense": {
+        "count": 36,
+        "disposition": "event_predicate_source_limited"
+      },
+      "rune_to_cc_consumers": {
+        "count": 4,
+        "disposition": "event_predicate_source_limited"
+      },
+      "self_threshold": {
+        "count": 238,
+        "disposition": "conditional_input_only"
+      },
+      "shield_suppression": {
+        "count": 3,
+        "disposition": "event_predicate_source_limited"
+      },
+      "support_economy": {
+        "count": 8,
+        "disposition": "role_boundary_only"
+      },
+      "takedown": {
+        "count": 49,
+        "disposition": "event_predicate_source_limited"
+      },
+      "target_physical_defense": {
+        "count": 55,
+        "disposition": "conditional_input_only"
+      }
+    },
+    "exception_overlays": [
+      {
+        "id": "locket_repeat",
+        "item": "item:locket-of-the-iron-solari",
+        "runes": [
+          "rune:aery",
+          "rune:revitalize",
+          "rune:nullifying-orb"
+        ],
+        "source": "p72",
+        "section": "Locket of the Iron Solari",
+        "condition": "Historical Locket repeated recipient within 20s receives half Locket shield; do not halve an independent rune shield. Shield alone does not restore HP.",
+        "limit": "Whether rune trigger occurs and order relative to repeat reduction.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "redemption_delayed",
+        "item": "item:redemption",
+        "runes": [
+          "rune:revitalize",
+          "rune:last-stand",
+          "rune:absolute-focus",
+          "rune:first-strike"
+        ],
+        "source": "p72",
+        "section": "Redemption",
+        "condition": "Historical Redemption can be cast while dead and resolves after 2.5s; owner state at cast versus impact and recipient state are distinct.",
+        "limit": "Dead-owner rune eligibility, target threshold snapshot, amp order.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "redemption_battle_zeal",
+        "item": "item:redemption",
+        "runes": [
+          "rune:battle-zeal"
+        ],
+        "source": "p71",
+        "section": "Battle Zeal",
+        "condition": "Historical Battle Zeal is basic-ability damage amplification; item active is not established as a basic ability.",
+        "limit": "No positive amplification of Redemption from that predicate; current scope unknown.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "statikk_secondary",
+        "item": "item:statikk-shiv",
+        "runes": [
+          "rune:brutal",
+          "rune:empowered-attack",
+          "rune:electrocute",
+          "rune:phase-rush",
+          "rune:fleet-footwork"
+        ],
+        "source": "p73",
+        "section": "Statikk Shiv / Energized",
+        "condition": "On-hit can be carried by secondary bounces, but no independent attack/cast credit follows; bonus energized stacks are assigned to basic attacks.",
+        "limit": "Per-rune qualifying delivery, target count and deduplication.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "nimbus_not_item_cast",
+        "item": "item:statikk-shiv",
+        "runes": [
+          "rune:nimbus-cloak"
+        ],
+        "source": "owner_nimbus",
+        "section": "Nimbus Cloak owner tooltip",
+        "condition": "Summoner-spell trigger cannot be replaced by moving, attacking or an energized item discharge.",
+        "limit": "Actual speed-to-charge integration while Nimbus buff active.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "cut_down_attack_scope",
+        "item": "item:riftmaker",
+        "runes": [
+          "rune:coup-de-grace"
+        ],
+        "source": "p72",
+        "section": "Riftmaker / Damage Amplification Mechanic Update",
+        "condition": "Combat ramp and rune modifier must independently qualify; percentage true-damage rule does not establish shared modifier order.",
+        "limit": "Threshold and packet timing.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "riftmaker_battle_zeal",
+        "item": "item:riftmaker",
+        "runes": [
+          "rune:battle-zeal",
+          "rune:axiom-arcanist"
+        ],
+        "source": "p72",
+        "section": "Riftmaker / Damage Amplification Mechanic Update",
+        "condition": "Item combat ramp does not turn item damage into basic or ultimate ability damage; matching rune eligibility still required.",
+        "limit": "Exact predicate and stacking for eligible ability damage.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "death_dance_self_packet",
+        "item": "item:death-s-dance",
+        "runes": [
+          "rune:battle-zeal",
+          "rune:coup-de-grace",
+          "rune:cut-down",
+          "rune:empowerment",
+          "rune:first-strike"
+        ],
+        "source": "combat",
+        "section": "damage_defer / true_modifier",
+        "condition": "Self-directed stored/deferred damage is not outgoing champion damage; no positive outgoing rune amp link based solely on true-damage label.",
+        "limit": "Any separately documented self-damage exception and other legitimate contexts.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "helia_storage",
+        "item": "item:echoes-of-helia",
+        "runes": [
+          "rune:grasp-of-the-undying",
+          "rune:cheap-shot",
+          "rune:empowered-attack",
+          "rune:lethal-tempo",
+          "rune:scorch",
+          "rune:sudden-impact"
+        ],
+        "source": "combat",
+        "section": "helia_ardent",
+        "condition": "Only qualifying champion damage can fill pre-mitigation storage; healing oneself does not satisfy other-ally consume predicate.",
+        "limit": "Rune packet eligibility and storage cap timing.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "precursor",
+        "item": "item:winter-s-approach",
+        "runes": [
+          "rune:ice-overlord",
+          "rune:botanist"
+        ],
+        "source": "combat",
+        "section": "fimbulwinter_impairment",
+        "condition": "Do not attach transformed Fimbulwinter shield to precursor identity; plant slow attribution separate.",
+        "limit": "Transformation availability and actual qualifying impairment.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "yordle_role",
+        "item": "item:yordle-trap",
+        "runes": [
+          "rune:lethal-tempo",
+          "rune:legend-alacrity",
+          "rune:fleet-footwork"
+        ],
+        "source": "p73",
+        "section": "Yordle Trap (see prior role correction)",
+        "condition": "Owner-only speed is not evidence of ally attack-speed grant; require actual recipient AS effect before using ally AS route.",
+        "limit": "Positive same-owner and ally AS evidence; preserve original candidate for audit.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "boots_haste",
+        "item": "item:ionian-boots-of-lucidity",
+        "runes": [
+          "rune:legend-haste",
+          "rune:transcendence",
+          "rune:phase-rush",
+          "rune:axiom-arcanist"
+        ],
+        "source": "p71",
+        "section": "Ionian Boots of Lucidity / rune adjustments",
+        "condition": "Historical boot grants general ability haste; item ability haste was separately named by Ingenious Hunter, not a generic channel.",
+        "limit": "Rune-specific active haste and cooldown basis; no item cooldown reduction inferred.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "ward_plant_credit",
+        "item": "item:yordle-trap",
+        "runes": [
+          "rune:zombie-ward",
+          "rune:botanist",
+          "rune:ixtali-seedjar"
+        ],
+        "source": "p71",
+        "section": "Botanist / Zombie Ward / Ixtali Seedjar",
+        "condition": "Ward takedown, plant destruction and seed pickup are distinct eligibility events; no automatic support-quest credit.",
+        "limit": "Quest award eligibility and plant attribution.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "cut_down_attack_redemption",
+        "item": "item:redemption",
+        "runes": [
+          "rune:cut-down"
+        ],
+        "source": "p71",
+        "section": "Cut Down",
+        "condition": "Historical 7.1 Cut Down is attack-linked against qualifying champion HP; delayed Redemption damage is not shown to be an attack.",
+        "limit": "Later scope, exact packet eligibility and threshold snapshot.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "metrics": {
+      "baseline_candidate_pairs": 2231,
+      "reviewed_pairs": 2231,
+      "distinct_signatures": 182,
+      "families_reviewed": 55,
+      "dispositions": {
+        "conditional_input_only": 1319,
+        "event_predicate_source_limited": 832,
+        "role_boundary_only": 80
+      },
+      "exception_groups": 14,
+      "distinct_exception_pairs": 41,
+      "active_unreviewed_in_bounded_queue": 0,
+      "new_special_pair_links": 0,
+      "new_verified_pair_results": 0,
+      "exact_current_admissions": 0,
+      "public_pages_rechecked": 3
+    },
+    "remaining": "All exact-current applicability and numerical outcomes remain unadmitted; missing event credit, packet classification, modifier composition, cooldown/threshold order, source/recipient filters and patch continuity remain source-limited. Empirical work deferred.",
+    "runtime_activation_allowed": false,
+    "release_admitted": false
   }
 }

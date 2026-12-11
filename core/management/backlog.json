@@ -865,9 +865,9 @@
     "active_batch": "C3/C4 item x rune mechanism research",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "item_rune_residual_routing_candidate_pending",
+    "status": "item_rune_role_predicate_documentary_candidate_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Review material root questions and uncovered high-impact field-specific gaps; no forced special edges or rechecking every generic pair. Resolve source conflict where evidence supports; retain source-limited and empirical deferral.",
+    "next": "Verify exact native CI; review remaining high-impact broad-only/plant routes only if positive documentary evidence identifies a material exception; otherwise close bounded item × rune documentary queue and advance independent ready scope. No client request.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -3135,6 +3135,30 @@
         },
         "state": "candidate_native_ci_pending",
         "next": "Review material root questions and uncovered high-impact field-specific gaps; no forced special edges or rechecking every generic pair. Resolve source conflict where evidence supports; retain source-limited and empirical deferral."
+      },
+      "role_predicate_documentary_review": {
+        "baseline": "b5d6671903b21c7fd6c15e7758f3caef005f5ba0",
+        "receipt": "knowledge/item_rune_resolution.json#role_predicate_documentary_review",
+        "metrics": {
+          "baseline_candidate_pairs": 2231,
+          "reviewed_pairs": 2231,
+          "distinct_signatures": 182,
+          "families_reviewed": 55,
+          "dispositions": {
+            "conditional_input_only": 1319,
+            "event_predicate_source_limited": 832,
+            "role_boundary_only": 80
+          },
+          "exception_groups": 14,
+          "distinct_exception_pairs": 41,
+          "active_unreviewed_in_bounded_queue": 0,
+          "new_special_pair_links": 0,
+          "new_verified_pair_results": 0,
+          "exact_current_admissions": 0,
+          "public_pages_rechecked": 3
+        },
+        "state": "candidate_native_ci_pending",
+        "next": "Verify exact native CI; review remaining high-impact broad-only/plant routes only if positive documentary evidence identifies a material exception; otherwise close bounded item × rune documentary queue and advance independent ready scope. No client request."
       }
     }
   }
