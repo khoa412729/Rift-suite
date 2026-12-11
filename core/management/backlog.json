@@ -3748,7 +3748,7 @@
         48711004698,
         48711004709
       ],
-      "status": "routing_and_targeted_documentary_candidate_ci_pending",
+      "status": "actor_topology_candidate_native_ci_pending",
       "receipt": "knowledge/item_spell_rune_resolution.json",
       "metrics": {
         "historical_triples": 81900,
@@ -3823,8 +3823,68 @@
         "exact_current_admissions": 0,
         "new_verified_triple_results": 0
       },
-      "next": "Review material two/three-edge signatures and actor compatibility, then multi-component composition and consolidated Combat QA before champions.",
-      "acceptance": "Exact partition, targeted references, no inferred outcome, four exact CI pass."
+      "next": "Review material event/recipient predicates and two-edge residuals, then multi-component and Combat QA before champions.",
+      "acceptance": "Exact partition, targeted references, no inferred outcome, four exact CI pass.",
+      "actor_topology_metrics": {
+        "candidate_triples": 35711,
+        "context_signatures": 453,
+        "dispositions": {
+          "explicit_coarse_topology_possible": 32987,
+          "untyped_context_needed": 1998,
+          "no_compatible_coarse_topology_in_explicit_routes": 726
+        },
+        "by_spell": {
+          "spell:barrier": {
+            "explicit_coarse_topology_possible": 3599,
+            "untyped_context_needed": 292,
+            "no_compatible_coarse_topology_in_explicit_routes": 101
+          },
+          "spell:cleanse": {
+            "explicit_coarse_topology_possible": 2054,
+            "untyped_context_needed": 121,
+            "no_compatible_coarse_topology_in_explicit_routes": 31
+          },
+          "spell:exhaust": {
+            "explicit_coarse_topology_possible": 4023,
+            "untyped_context_needed": 289,
+            "no_compatible_coarse_topology_in_explicit_routes": 170
+          },
+          "spell:flash": {
+            "explicit_coarse_topology_possible": 2638,
+            "untyped_context_needed": 163,
+            "no_compatible_coarse_topology_in_explicit_routes": 39
+          },
+          "spell:ghost": {
+            "explicit_coarse_topology_possible": 2171,
+            "untyped_context_needed": 132,
+            "no_compatible_coarse_topology_in_explicit_routes": 14
+          },
+          "spell:heal": {
+            "explicit_coarse_topology_possible": 3815,
+            "untyped_context_needed": 266,
+            "no_compatible_coarse_topology_in_explicit_routes": 75
+          },
+          "spell:ignite": {
+            "explicit_coarse_topology_possible": 5108,
+            "no_compatible_coarse_topology_in_explicit_routes": 277,
+            "untyped_context_needed": 321
+          },
+          "spell:smite": {
+            "explicit_coarse_topology_possible": 8013,
+            "untyped_context_needed": 351,
+            "no_compatible_coarse_topology_in_explicit_routes": 15
+          },
+          "spell:teleport": {
+            "explicit_coarse_topology_possible": 1566,
+            "untyped_context_needed": 63,
+            "no_compatible_coarse_topology_in_explicit_routes": 4
+          }
+        },
+        "possible_coarse_topologies": 11,
+        "conditional_examples": 3,
+        "new_verified_triple_results": 0,
+        "exact_current_admissions": 0
+      }
     }
   }
 }

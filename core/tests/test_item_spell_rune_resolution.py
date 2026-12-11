@@ -73,3 +73,80 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
         self.assertEqual(m["new_verified_triple_results"],0)
         self.assertFalse(q["runtime_activation_allowed"]); self.assertFalse(q["release_admitted"])
         self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["metrics"],m)
+
+        # Independent actor mask recomputation from the same exact edge locators.
+        review=q["actor_topology_review"]
+        bit=lambda v: {"same_owner":1,"ally":2,"opponent":4,"enemy":4}.get(v,8)
+        aa={}
+        for f in ir["role_expansion"]["families"]+x["additional_families"]:
+            aa["role:"+f["id"]]=bit(f.get("context"))
+        for v in ir["findings"]+x["targeted_documentary_boundaries"]:
+            aa["target:"+v["id"]]=bit(v.get("context"))
+        for v in ir["role_predicate_documentary_review"]["exception_overlays"]+ir["documentary_closure"]["broad_exception_overlays"]:
+            aa["overlay:"+v["id"]]=bit(v.get("context"))
+        bb={"role:"+f["id"]:bit(f.get("context")) for f in sp["families"]}
+        for v in sp["targeted_overlays"]+sp["final_documentary_review"]["additional_overlays"]:
+            bb["target:"+v["id"]]=bit(v.get("context"))
+        cc={}
+        for f in rs["rules"]:
+            n=0
+            for context in f["contexts"]: n|=bit(context)
+            cc["rule:"+f["id"]]=n or 8
+        def masks(edges, lookup):
+            out={}
+            for k,refs in edges.items():
+                n=0
+                for ref in refs: n|=lookup.get(ref,8)
+                out[k]=n
+            return out
+        ma,mb,mc=masks(a,aa),masks(b,bb),masks(c,cc)
+        from itertools import product
+        topologies=set()
+        for i,r,s in product(range(3),repeat=3):
+            for teams in product(range(2),repeat=3):
+                def rel(x,y):
+                    return 1 if x==y else 2 if teams[x]==teams[y] else 4
+                topologies.add((rel(i,r),rel(i,s),rel(r,s)))
+        def classify(ms):
+            def fits(unknown):
+                return any(all(not m or bool(m&t) or (unknown and bool(m&8)) for m,t in zip(ms,top)) for top in topologies)
+            return "explicit_coarse_topology_possible" if fits(False) else "untyped_context_needed" if fits(True) else "no_compatible_coarse_topology_in_explicit_routes"
+        sig=Counter()
+        disp=Counter()
+        byspell={}
+        for s in S:
+            sc=Counter()
+            for i in I:
+                for r in R:
+                    ms=(ma.get((i,r),0),mb.get((i,s),0),mc.get((r,s),0))
+                    if sum(bool(v) for v in ms)<2: continue
+                    label=classify(ms)
+                    sig[",".join(map(str,ms))]+=1
+                    sc[label]+=1
+            byspell[s]=dict(sc)
+            disp.update(sc)
+        self.assertEqual(review["signatures"],{k:{"count":n,"disposition":classify(tuple(map(int,k.split(","))))} for k,n in sig.items()})
+        m2=review["metrics"]
+        self.assertEqual(m2["candidate_triples"],sum(sig.values()))
+        self.assertEqual(m2["candidate_triples"],35711)
+        self.assertEqual(m2["context_signatures"],len(sig))
+        self.assertEqual(m2["dispositions"],dict(disp))
+        self.assertEqual(m2["by_spell"],byspell)
+        self.assertEqual(m2["possible_coarse_topologies"],len(topologies))
+        self.assertEqual(classify((1,1,4)),"no_compatible_coarse_topology_in_explicit_routes")
+        self.assertEqual(classify((1,1,8)),"untyped_context_needed")
+        self.assertEqual(classify((1,1,1)),"explicit_coarse_topology_possible")
+        formulas={v["id"]:v for v in rs["conditional_formulas"]}
+        for v in review["examples"]:
+            self.assertIn((v["item"],v["rune"],v["spell"]),seen)
+            claim=formulas[v["formula_id"]]["claims"][0]
+            self.assertEqual((v["claim_id"],v["patch"],v["field"],v["coefficient"]),(claim["id"],claim["patch"],claim["field"],claim["value"]))
+            self.assertAlmostEqual(v["illustrative_result"],v["coefficient"]*(v["item_delta"]+v["rune_delta"]))
+            self.assertIsNone(v["actual_result"])
+            self.assertFalse(v["current_admission"])
+        self.assertEqual(m2["conditional_examples"],len(review["examples"]))
+        self.assertEqual(m2["new_verified_triple_results"],0)
+        self.assertEqual(m2["exact_current_admissions"],0)
+        self.assertFalse(review["runtime_activation_allowed"])
+        self.assertFalse(review["release_admitted"])
+        self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["actor_topology_metrics"],m2)
