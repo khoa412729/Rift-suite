@@ -162,9 +162,12 @@ def attack_window(spec, cfg):
     s = session.snapshot()
     damage = s["summary"]["damage"]
     hits = [x for x in s["trace"] if x["kind"] == "damage" and x.get("source_kind") == "primary_auto"]
-    return {"burst_hp_damage": burst, "hp_damage": damage, "dps": damage*1000/end,
+    result = {"burst_hp_damage": burst, "hp_damage": damage, "dps": damage*1000/end,
             "landed_primary_packets": len(hits), "target_defeated": s["summary"]["targets"]["dummy"] <= 0,
             "input_sha256": digest({**cfg, "actions": actions}), "result_sha256": digest(s)}
+    if cfg.get("procs"):
+        result["conditional_proc_damage"] = {p["name"]: sum(x["actual"] for x in s["trace"] if x["kind"] == "damage" and x["source_kind"] == "synthetic_proc" and x["source"] == p["name"]) for p in cfg["procs"]}
+    return result
 
 def defense(spec, cfg):
     rep = run_scenario({**cfg, "actions": [{"at": 0, "action": "incoming",
@@ -187,8 +190,11 @@ def rank_rows(rows, target):
 
 def optimize(spec):
     spec = request(spec)
-    model = model_inputs()
+    return _optimize(spec, model_inputs())
+
+def _optimize(spec, model, procs_by_item=None):
     items = model["items"]
+    procs_by_item = procs_by_item or {}
     pool = sorted(spec["pool"])
     candidates = []
     excluded = {"historical_conflict": 0, "over_budget": 0}
@@ -208,7 +214,16 @@ def optimize(spec):
         cost, stats, omitted = aggregate(names, items)
         targets = {}
         for label, target in sorted(spec["targets"].items()):
-            targets[label] = attack_window(spec, config(spec, stats, target, model))
+            cfg = config(spec, stats, target, model)
+            procs = [procs_by_item[n] for n in names if n in procs_by_item]
+            if procs:
+                cfg["procs"] = procs
+            targets[label] = attack_window(spec, cfg)
+            if procs:
+                # Item effect is partial; never remove the omission entirely.
+                for n in names:
+                    if n in procs_by_item:
+                        omitted[n] = [x for x in omitted.get(n, []) if x != "item_effect"] + ["remaining_item_effects"]
         d = defense(spec, config(spec, stats, next(iter(spec["targets"].values())), model))
         rows.append({"id": " + ".join(names) or "no_items", "items": list(names),
                      "gold": cost, "modeled_stats": stats, "omitted": omitted,
@@ -234,11 +249,18 @@ def optimize(spec):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("request", type=Path)
+    parser.add_argument("--conditional-core", action="store_true", help="Explicit mixed-version internal sensitivity experiment")
     parser.add_argument("--core-reference", action="store_true", help="Attach documentary references only; do not change simulation")
     args = parser.parse_args()
     try:
         spec = json.loads(args.request.read_text(encoding="utf-8"))
-        report = optimize(spec)
+        if args.conditional_core:
+            if args.core_reference:
+                raise ValueError("conditional experiment already includes Core evidence")
+            from .conditional_core import optimize_core
+            report = optimize_core(spec)
+        else:
+            report = optimize(spec)
         if args.core_reference:
             from .core_reference import query
             report["core_reference"] = query("build", items=spec["pool"])

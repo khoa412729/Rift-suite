@@ -292,11 +292,35 @@ class Proc:
     trigger: str
     damage: Damage
     cooldown_ms: int = 0
+    current_hp_ratio: float | None = None
+    minimum: float = 0
+    monster_cap: float | None = None
+    hp_sample: str = "post_base"
     def __post_init__(self):
         if not isinstance(self.name,str) or not self.name or self.trigger not in ("on_attack","on_hit"):
             raise ValueError("proc identity")
         if not isinstance(self.damage,Damage) or type(self.cooldown_ms) is not int or self.cooldown_ms < 0:
             raise ValueError("proc configuration")
+        if self.hp_sample not in ("pre_base", "post_base"):
+            raise ValueError("proc HP sample")
+        if self.current_hp_ratio is None:
+            if self.minimum != 0 or self.monster_cap is not None or self.hp_sample != "post_base":
+                raise ValueError("HP proc parameters require a ratio")
+        else:
+            if nonnegative(self.current_hp_ratio, "current HP ratio") > 1 or self.damage != Damage():
+                raise ValueError("bounded HP proc requires zero fixed packet and ratio <= 1")
+            nonnegative(self.minimum, "minimum")
+            if self.monster_cap is not None:
+                nonnegative(self.monster_cap, "monster cap")
+
+    def packet(self, target, hp_before):
+        if self.current_hp_ratio is None:
+            return self.damage
+        hp = hp_before if self.hp_sample == "pre_base" else target.hp
+        value = max(self.minimum, hp * self.current_hp_ratio)
+        if target.kind == "monster" and self.monster_cap is not None:
+            value = min(self.monster_cap, value)
+        return Damage(physical=value)
 
 def checkpoint(c):
     """Capture mutable state without copying append-only histories."""
@@ -576,6 +600,7 @@ class Combat:
                 crit=crit_secondary if secondary else crit_primary
                 multiplier=self.policy.crit_multiplier if crit else 1
                 # Base damage first; proc damage in declared order. No recursive proc.
+                hp_before = self.targets[target].hp
                 self._damage(event.time_ms,target,Damage(physical=p["physical"]*multiplier,true=p["true"]),"P" if secondary else "AA",lifesteal_eligible=True,source_kind="secondary_auto" if secondary else "primary_auto")
                 for proc in self.procs:
                     if self.targets[target].hp <= 0:
@@ -585,7 +610,7 @@ class Combat:
                     if event.time_ms < self._proc_ready.get(proc.name,0):
                         continue
                     self._proc_ready[proc.name]=event.time_ms+proc.cooldown_ms
-                    self._damage(event.time_ms,target,proc.damage,proc.name,source_kind="synthetic_proc")
+                    self._damage(event.time_ms,target,proc.packet(self.targets[target], hp_before),proc.name,source_kind="synthetic_proc")
                 for name,(expires,trigger,packet,charges) in sorted(self._ally_hits.items()):
                     if self.targets[target].hp<=0:
                         break

@@ -53,3 +53,5 @@ M5 bounded internal build research: `python -m yilab.build_optimizer examples/bu
 Core documentary integration: `python -m yilab.core_reference summary`, or add `--core-reference` to the build optimizer CLI. Read current checked-out Core in place, with explicit version and source boundaries. No 7.3g model/pin upgrade. See docs/CORE_REFERENCE.md.
 
 Active knowledge: `python -m yilab.core_reference summary`. The old `python -m yilab summary` is a historical 7.3g inventory, not latest knowledge. Three duplicate data projections removed; legacy simulation reads verified inherited sources in place. HTML v0.1 retired. See docs/MIGRATION_CLEANUP.md.
+
+M5 v0.2 research: add `--conditional-core` to the optimizer command to compare explicit mixed-version on-hit assumptions with Core provenance. Not a 7.3h model upgrade. See docs/M5_CONDITIONAL_CORE.md.

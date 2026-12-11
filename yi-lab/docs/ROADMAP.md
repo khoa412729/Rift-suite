@@ -22,3 +22,5 @@ M5 v0.1 internal pilot: bounded static item subset comparisons by budget and syn
 M3/M5 documentary input bridge: full accepted Yi-specific Core receipts and shared reference navigation, owner field priority and conditional formulas available separately from the 7.3g model. See CORE_REFERENCE.md; no runtime admission, model accuracy or release claim.
 
 Migration cleanup: remove duplicated R2 projections, read inherited inputs only when required by historical models; current knowledge lives in Core. Retire Yi Lab HTML until later. See MIGRATION_CLEANUP.md.
+
+M5 v0.2: Core owner static-field overlays and conditional BORK/three historical flat magic on-hit models, two explicit timing/multiplicity policies; legacy default unchanged. Stack effects, other passives, crit, rune/spell, current legality still open. See M5_CONDITIONAL_CORE.md.

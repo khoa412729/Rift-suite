@@ -17,3 +17,5 @@ Each candidate uses isolated SimulationSession with the extended profile, E and 
 Tests cover matched components, budget bounds, deterministic replay, explicit omission, conflict, invalid input, lethal clipping and exact burst boundary. Example is illustrative synthetic conditions, not a recommended build. Next: model named item effects one at a time with admitted versioned parameters and counterexamples; then crit, rune/spell scenario parameters and legal purchase paths; keep unresolved event-order alternatives separate. No client work required for internal software QA. Release and evidence gates unchanged. Rollback: revert this candidate only.
 
 Optional `--core-reference` attaches Core's documentary evidence for the requested item pool without changing any optimizer result. See CORE_REFERENCE.md. This is not a 7.3h model upgrade.
+
+M5 v0.2 optional `--conditional-core` experiment adds separately labeled Core-derived conditional effects and parameter provenance; see M5_CONDITIONAL_CORE.md. Historical default remains unchanged.
