@@ -766,3 +766,47 @@ class ItemPairResolutionTests(unittest.TestCase):
         self.assertEqual(m["new_special_pair_links"],0)
         self.assertEqual(m["exact_current_pair_admissions"],0)
         self.assertFalse(review["runtime_activation_allowed"] or review["release_admitted"])
+
+    def test_static_residual_review_preserves_all_source_limited_signatures(self):
+        r=self.r
+        v=r["static_residual_review"]
+        prev=r["predicate_resolution"]
+        expected={k for k,x in prev["signatures"].items() if x["route"]=="source_limited"}
+        self.assertEqual(set(v["signature_dispositions"]),expected)
+        m=v["metrics"]
+        self.assertEqual(len(expected),m["signatures_reviewed"])
+        self.assertEqual(m["prior_source_limited_pairs"],prev["metrics"]["disjoint_pair_routes"]["source_limited"])
+        counts={"direct_stat_boundary":0,"partial_documentary_source_limited":0}
+        for k,x in v["signature_dispositions"].items():
+            self.assertEqual(x["pair_incidence"],prev["signatures"][k]["distinct_residual_pairs"])
+            self.assertIn(x["finding_ref"],v["findings"])
+            self.assertTrue(x["precise_remaining_question"])
+            self.assertFalse(x["current_admission"])
+            self.assertIsNone(x["actual_result"])
+            counts[x["source_review_status"]]+=1
+        self.assertEqual(counts,m["disjoint_signature_dispositions"])
+        self.assertEqual(sum(m["disjoint_pair_dispositions"].values()),m["prior_source_limited_pairs"])
+        for f in v["findings"].values():
+            self.assertTrue(f["boundary"] and f["remaining"] and f["refs"])
+            self.assertTrue(set(f["refs"])<=set(v["source_index"]))
+        self.assertEqual(len({x["source_locator"] for x in v["source_index"].values()}),m["source_pages_used"])
+        self.assertEqual(len(v["findings"]),m["documentary_findings"])
+        e={x["id"]:x for x in v["conditional_examples"]}
+        for id in ("catalyst_cap","rod_cap"):
+            x=e[id]; i=x["inputs"]
+            self.assertAlmostEqual(x["value"],min(i["cap"],i["eligible_mana_spent"]*i["heal_ratio"]))
+        self.assertEqual(e["rod_damage_restore"]["value"],300*.2)
+        self.assertEqual(e["harmonic_heal"]["value"],300*.3)
+        self.assertEqual(e["harmonic_shield"]["value"],400*.35)
+        self.assertEqual(e["diadem_tick"]["value"],2000*.008)
+        self.assertEqual(e["randuin_physical_crit"]["value"],200*(1-.3))
+        self.assertEqual(len(e),m["conditional_examples"])
+        for x in e.values():
+            self.assertFalse(x["current_admission"])
+            self.assertIsNone(x["actual_result"])
+        self.assertTrue(v["bounded_documentary_queue_reviewed"])
+        self.assertFalse(v["all_possible_sources_exhausted"] or v["all_current_pair_mechanics_verified"])
+        self.assertEqual(m["unreviewed_in_bounded_queue"],0)
+        self.assertEqual(m["new_special_pair_links"],0)
+        self.assertEqual(m["exact_current_pair_admissions"],0)
+        self.assertFalse(v["runtime_activation_allowed"] or v["release_admitted"])

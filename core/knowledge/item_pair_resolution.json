@@ -17649,5 +17649,656 @@
     "empirical_deferred": true,
     "runtime_activation_allowed": false,
     "release_admitted": false
+  },
+  "static_residual_review": {
+    "baseline": "5784dafdac42e7f29081156ce49a9138a479bd35",
+    "reviewed_at": "2026-12-11",
+    "scope": {
+      "game": "wild_rift",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global",
+      "target_patch": "7.3h"
+    },
+    "policy": "Review only the previously source-limited 27 signatures. Direct stat boundary disposes of the specific unsupported bridge, not every possible interaction of the pair. Partial documentary limits preserved and empirical work deferred by owner. Source reads are targeted, not exhaustive; do not claim all possible external sources exhausted. Historical source fields and same-scope owner-supplied evidence priority retained. No canonical value or game result.",
+    "source_index": {
+      "slow": {
+        "source_id": "riot_global",
+        "source_patch": "5.1",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1/",
+        "section": "Gameplay / Slow Resist",
+        "retrieved_at": "2026-12-11",
+        "scope": "standard_balance publisher historical reference"
+      },
+      "groups": {
+        "source_id": "riot_global",
+        "source_patch": "7.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "section": "Equipment Mutual Exclusivity Changes",
+        "retrieved_at": "2026-12-11",
+        "scope": "standard_balance publisher historical reference"
+      },
+      "mage": {
+        "source_id": "riot_global",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Mage Item Adjustments / Riftmaker; Seraph's Embrace; Rabadon's Deathcap; Cryptbloom; Banshee's Veil",
+        "retrieved_at": "2026-12-11",
+        "scope": "standard_balance publisher historical reference"
+      },
+      "cleanse": {
+        "source_id": "riot_global",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Items / Quicksilver Sash; Mercurial Scimitar; Mikael's Blessing",
+        "retrieved_at": "2026-12-11",
+        "scope": "standard_balance publisher historical reference"
+      },
+      "mikael_delta": {
+        "source_id": "riot_global",
+        "source_patch": "7.2c",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2c/",
+        "section": "Items / Mikael's Blessing",
+        "retrieved_at": "2026-12-11",
+        "scope": "standard_balance publisher historical reference"
+      },
+      "marksman": {
+        "source_id": "riot_global",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Marksman Item Adjustments / Muramana; Infinity Edge; Rapid Firecannon; Statikk Shiv; Runaan's Hurricane",
+        "retrieved_at": "2026-12-11",
+        "scope": "standard_balance publisher historical reference"
+      },
+      "support": {
+        "source_id": "riot_global",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Other Item Adjustments / Diadem; Harmonic Echo; Helia; Staff; Censer; Mandate",
+        "retrieved_at": "2026-12-11",
+        "scope": "standard_balance publisher historical reference"
+      },
+      "combat": {
+        "source_id": "riot_global",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Other Item Adjustments / Amaranth's Twinguard; Force of Nature; Sunfire Aegis; Youmuu's Ghostblade; Nashor's Tooth; Dusk and Dawn",
+        "retrieved_at": "2026-12-11",
+        "scope": "standard_balance publisher historical reference"
+      },
+      "vamp": {
+        "source_id": "riot_global",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Battlefield / Lifesteal; Bloodthirster; Forbidden Idol",
+        "retrieved_at": "2026-12-11",
+        "scope": "standard_balance publisher historical reference"
+      },
+      "harmony_delta": {
+        "source_id": "riot_global",
+        "source_patch": "7.3a",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+        "section": "Gameplay Changes / Items / Whispering Circlet; Diadem of Songs",
+        "retrieved_at": "2026-12-11",
+        "scope": "standard_balance publisher historical reference"
+      },
+      "rod_delta": {
+        "source_id": "riot_global",
+        "source_patch": "7.3f",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "section": "Items / Rod of Ages / Eternity; Veteran",
+        "retrieved_at": "2026-12-11",
+        "scope": "standard_balance publisher historical reference"
+      },
+      "randuin_delta": {
+        "source_id": "riot_global",
+        "source_patch": "7.1e",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-1e/",
+        "section": "Item Changes / Randuin's Omen / Resilience",
+        "retrieved_at": "2026-12-11",
+        "scope": "standard_balance publisher historical reference"
+      },
+      "randuin": {
+        "source_id": "wrstats",
+        "source_patch": "7.3h",
+        "source_locator": "https://wrstats.app/en/items/randuins-omen",
+        "section": "Countercurrent; Resilience",
+        "retrieved_at": "2026-12-11",
+        "scope": "displayed community card header; no independent current admission"
+      },
+      "mikael": {
+        "source_id": "wrstats",
+        "source_patch": "7.3h",
+        "source_locator": "https://wrstats.app/en/items/mikaels-blessing",
+        "section": "Purify",
+        "retrieved_at": "2026-12-11",
+        "scope": "displayed community card header; no independent current admission"
+      },
+      "qss": {
+        "source_id": "wrstats",
+        "source_patch": "7.3h",
+        "source_locator": "https://wrstats.app/en/items/quicksilver-sash",
+        "section": "Standard / Quicksilver; Perseverance",
+        "retrieved_at": "2026-12-11",
+        "scope": "displayed community card header; no independent current admission"
+      },
+      "mercurial": {
+        "source_id": "wrstats",
+        "source_patch": "7.3h",
+        "source_locator": "https://wrstats.app/en/items/mercurial-scimitar",
+        "section": "Quicksilver; Perseverance",
+        "retrieved_at": "2026-12-11",
+        "scope": "displayed community card header; no independent current admission"
+      },
+      "catalyst": {
+        "source_id": "wrstats",
+        "source_patch": "7.3h",
+        "source_locator": "https://wrstats.app/en/items/catalyst-of-aeons",
+        "section": "Eternity",
+        "retrieved_at": "2026-12-11",
+        "scope": "displayed community card header; no independent current admission"
+      },
+      "rod": {
+        "source_id": "wrstats",
+        "source_patch": "7.3g",
+        "source_locator": "https://wrstats.app/en/items/rod-of-ages",
+        "section": "Eternity; Veteran",
+        "retrieved_at": "2026-12-11",
+        "scope": "displayed community card header; no independent current admission"
+      },
+      "diadem": {
+        "source_id": "wrstats",
+        "source_patch": "7.3h",
+        "source_locator": "https://wrstats.app/en/items/diadem-of-songs",
+        "section": "Harmony; Diadem",
+        "retrieved_at": "2026-12-11",
+        "scope": "displayed community card header; no independent current admission"
+      },
+      "harmonic": {
+        "source_id": "wrstats",
+        "source_patch": "7.3h",
+        "source_locator": "https://wrstats.app/en/items/harmonic-echo",
+        "section": "Standard / Harmonic Echo",
+        "retrieved_at": "2026-12-11",
+        "scope": "displayed community card header; no independent current admission"
+      }
+    },
+    "findings": {
+      "slow_order": {
+        "refs": [
+          "slow"
+        ],
+        "boundary": "Publisher 5.1 specifies per-instance slow resistance before combining the resulting slow effects. Fear/charm/directional pull slow components are exempt; self-slow handling has named exceptions. No exact final aggregation law supplied.",
+        "remaining": "Whether later changes alter this rule; final magnitude/duration aggregation, caps and concurrent resistance sources."
+      },
+      "cleanse_timing": {
+        "refs": [
+          "cleanse",
+          "qss",
+          "mercurial",
+          "mikael",
+          "mikael_delta"
+        ],
+        "boundary": "Self-cleanse provides 0.25s immunity followed by 1.5s of 30% tenacity and 30% slow resistance in 7.2; community cards add activation restrictions for airborne/knockback. Mikael targets ally, brief immunity 0.2s; 7.2c cooldown 75s. Publisher wording explicitly limits immunity; community wording also limits removal. Retain that distinction instead of merging them.",
+        "remaining": "Same-frame shield consumption versus cleanse, exact removal exceptions, suppression/airborne and already-applied CC."
+      },
+      "spell_denial": {
+        "refs": [
+          "mage",
+          "support",
+          "cleanse"
+        ],
+        "boundary": "Banshee/Verdant Annul blocks next hostile ability; Mandate marks from CC application; neither text establishes whether blocked component credits the attacker or whether secondary item effects are separately shield-eligible. Immunity, duration reduction, magnitude resistance and mark creation are distinct.",
+        "remaining": "Exact blocked-event dispatch, priority between spell shields, mark/immobilization credit and simultaneous activation."
+      },
+      "randuin_packet": {
+        "refs": [
+          "randuin_delta",
+          "randuin",
+          "marksman",
+          "combat"
+        ],
+        "boundary": "Randuin community card limits reduction to physical critical packets; at four Countercurrent stacks the card implies 20% speed and slow resistance. Runaan secondary physical bolt expressly can crit; on-hit payload is separate. Riot 7.1e raises Resilience reduction to 30%.",
+        "remaining": "Actual per-packet classification, physical bolt vs separate magic/true payload, extra-hit crit flag and multiplication order; no general reduction of all attack damage."
+      },
+      "mana_stat": {
+        "refs": [
+          "mage",
+          "marksman",
+          "combat",
+          "support",
+          "harmony_delta",
+          "diadem"
+        ],
+        "boundary": "Muramana's stated conversion is mana-to-AD plus physical Shock; Nashor scales with bonus AP; Riftmaker converts bonus HP to AP; Rabadon amplifies AP, while Diadem's periodic heal uses max mana. Seraph's mana-to-AP is an explicit bridge, not a general property of mana. 7.3a Harmony 0.25% remains distinct from AAA ARAM 7.3g; current community card reports that same 0.25%.",
+        "remaining": "Direct stat channel is documented; other independent effects and explicit intermediary conversion paths may still matter. Conversion inclusion, rounding, amplification order and purchase legality not inferred."
+      },
+      "mana_resource": {
+        "refs": [
+          "catalyst",
+          "rod",
+          "rod_delta",
+          "marksman",
+          "diadem",
+          "groups"
+        ],
+        "boundary": "Catalyst and Rod community cards restore mana from champion damage and heal using mana spent, with per-cast caps of 15 and 25 HP respectively. Rod 7.3f refund wording maps to the damage-taken restoration branch in its 7.3g card; distinct from cost refund in Muramana/Diadem. Historical Eternity purchase group limits same-owner combinations.",
+        "remaining": "Gross versus net spent, restoration order, exact current card interpretation and stacking across different named refunds."
+      },
+      "lifesteal": {
+        "refs": [
+          "vamp"
+        ],
+        "boundary": "Lifesteal applies to eligible attack/on-hit delivery; Bloodthirster transforms excess lifesteal into a capped shield. No standard-Rift source retrieved specifies whether the heal/shield-power stat multiplies lifesteal itself. Do not import AAA ARAM reports or older PC behavior.",
+        "remaining": "Heal/shield power eligibility for lifesteal, post-mitigation basis, overheal-before/after amplification and suppression."
+      },
+      "ally_chain": {
+        "refs": [
+          "mage",
+          "support",
+          "diadem",
+          "harmonic",
+          "vamp"
+        ],
+        "boundary": "Cryptbloom heal requires damage within three seconds of enemy champion death; Diadem has its own recent-ally/combat and per-second predicate; Harmonic community card adds 800-unit range, 30% heal or 35% shield and original-target fallback. Helia stores pre-mitigation damage and consumes on other-ally healing/shielding. None establishes recursive proc credit.",
+        "remaining": "Triggered-versus-active heal eligibility, heal amount basis, healing reduction target, secondary chain recursion and recipient tie-break."
+      },
+      "combat_clock": {
+        "refs": [
+          "combat",
+          "mage",
+          "groups"
+        ],
+        "boundary": "Amaranth uses elapsed champion combat, Force of Nature incoming magic-damage stacks with duration refresh, Riftmaker elapsed champion combat and Sunfire periodic proximity. Historical Immolate purchase group separates Sunfire/Hollow. Do not combine all clocks or old Force of Nature percentage reduction.",
+        "remaining": "First tick, threshold hit timing, clock phase/reset, multiple periodic sources, exact combat exit and damage amplification ordering."
+      },
+      "secondary": {
+        "refs": [
+          "marksman",
+          "combat"
+        ],
+        "boundary": "Rapid Firecannon modifies eligible Energized attack range; Statikk secondary bounces carry on-hit payloads, whereas Luden delivery is triggered by qualifying damaging ability or empowered attack. Dusk and Dawn delivers an additional delayed on-hit rather than a documented new basic attack.",
+        "remaining": "Secondary target selection, extra payload recursion, charge consumption, range-at-impact and actual hit/crit attribution."
+      }
+    },
+    "signature_dispositions": {
+      "relations:stat_scaling|relation:item:muramana|relation:item:nashor-s-tooth": {
+        "finding_ref": "mana_stat",
+        "source_review_status": "direct_stat_boundary",
+        "precise_remaining_question": "No direct cross-stat feed from shared root alone; reopen only for a named intermediary, separate damage/heal modifier, or exact source-backed conversion order.",
+        "pair_incidence": 1,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": false
+      },
+      "relations:stat_scaling|relation:item:muramana|relation:item:riftmaker": {
+        "finding_ref": "mana_stat",
+        "source_review_status": "direct_stat_boundary",
+        "precise_remaining_question": "No direct cross-stat feed from shared root alone; reopen only for a named intermediary, separate damage/heal modifier, or exact source-backed conversion order.",
+        "pair_incidence": 1,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": false
+      },
+      "relations:stat_scaling|relation:item:rabadon-s-deathcap|relation:item:diadem-of-songs": {
+        "finding_ref": "mana_stat",
+        "source_review_status": "direct_stat_boundary",
+        "precise_remaining_question": "No direct cross-stat feed from shared root alone; reopen only for a named intermediary, separate damage/heal modifier, or exact source-backed conversion order.",
+        "pair_incidence": 1,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": false
+      },
+      "root_rule_expansion:heal_scope|heal_shield_power|lifesteal": {
+        "finding_ref": "lifesteal",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Need a standard-mode statement on heal/shield-power applicability to lifesteal; do not infer from generic healing wording.",
+        "pair_incidence": 20,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "scaling_context_expansion:mana_conversion|mana_stat|ap_damage_coeff": {
+        "finding_ref": "mana_stat",
+        "source_review_status": "direct_stat_boundary",
+        "precise_remaining_question": "No direct cross-stat feed from shared root alone; reopen only for a named intermediary, separate damage/heal modifier, or exact source-backed conversion order.",
+        "pair_incidence": 17,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": false
+      },
+      "temporal_event_expansion:ally_chain_clock|ally_heal_chain_source|periodic_ally_heal": {
+        "finding_ref": "ally_chain",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Whether generated healing/shielding is eligible for downstream effect; no universal recursive trigger.",
+        "pair_incidence": 1,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:ally_chain_clock|heal_shield_power|damage_after_heal_chain": {
+        "finding_ref": "ally_chain",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Whether generated healing/shielding is eligible for downstream effect; no universal recursive trigger.",
+        "pair_incidence": 6,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:ally_chain_clock|takedown_effect|periodic_ally_heal": {
+        "finding_ref": "ally_chain",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Require actual healing from credited takedown; no automatic periodic trigger merely because death occurred.",
+        "pair_incidence": 14,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:ally_chain_clock|wounds_extra|damage_after_heal_chain": {
+        "finding_ref": "ally_chain",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Whether reduction acts on the initial heal, copied heal, or later recipient and whether trigger credit survives.",
+        "pair_incidence": 2,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:ally_chain_clock|wounds|damage_after_heal_chain": {
+        "finding_ref": "ally_chain",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Whether reduction acts on the initial heal, copied heal, or later recipient and whether trigger credit survives.",
+        "pair_incidence": 8,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:combat_clock|combat_ramp|combat_ramp": {
+        "finding_ref": "combat_clock",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Need exact timer state or damage-class-specific event for combat_ramp versus combat_ramp; independent clocks are not proof of independent outcomes.",
+        "pair_incidence": 3,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:combat_clock|periodic_enemy_damage|periodic_enemy_damage": {
+        "finding_ref": "combat_clock",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Need exact timer state or damage-class-specific event for periodic_enemy_damage versus periodic_enemy_damage; independent clocks are not proof of independent outcomes.",
+        "pair_incidence": 5,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:combat_clock|resistance_ramp|combat_exit_recovery": {
+        "finding_ref": "combat_clock",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Need exact timer state or damage-class-specific event for resistance_ramp versus combat_exit_recovery; independent clocks are not proof of independent outcomes.",
+        "pair_incidence": 1,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:combat_clock|resistance_ramp|combat_ramp": {
+        "finding_ref": "combat_clock",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Need exact timer state or damage-class-specific event for resistance_ramp versus combat_ramp; independent clocks are not proof of independent outcomes.",
+        "pair_incidence": 3,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:combat_clock|resistance_ramp|periodic_enemy_damage": {
+        "finding_ref": "combat_clock",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Need exact timer state or damage-class-specific event for resistance_ramp versus periodic_enemy_damage; independent clocks are not proof of independent outcomes.",
+        "pair_incidence": 1,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:counter_classes|extra_on_hit|crit_defense": {
+        "finding_ref": "randuin_packet",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Whether the extra payload is a physical crit packet; ordinary attack crit reduction cannot automatically cover magic/true packets.",
+        "pair_incidence": 2,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:counter_classes|extra_on_hit|ordinary_crit_multiplier": {
+        "finding_ref": "randuin_packet",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Whether extra payload itself has crit eligibility and whether ordinary multiplier applies; not inferred from carrier crit.",
+        "pair_incidence": 1,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:mana_event_windows|mana_refund|mana_spend_heal": {
+        "finding_ref": "mana_resource",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Gross or net cost basis and order relative to cost refund; keep damage-taken mana restoration distinct.",
+        "pair_incidence": 2,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:secondary_target_events|secondary_delivery|secondary_delivery": {
+        "finding_ref": "secondary",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "No shared secondary-target rule without an eligible event and target; actual range and recursion still source-limited.",
+        "pair_incidence": 1,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:secondary_target_events|target_range_change|on_hit": {
+        "finding_ref": "secondary",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "No shared secondary-target rule without an eligible event and target; actual range and recursion still source-limited.",
+        "pair_incidence": 2,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:slow_and_cc_roles|slow_delivery|slow_delivery": {
+        "finding_ref": "slow_order",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Per-instance resistance first is documented; final multi-slow calculation and duration not published.",
+        "pair_incidence": 6,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:slow_and_cc_roles|spell_denial|ally_cleanse": {
+        "finding_ref": "cleanse_timing",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Whether an active cleanse can be consumed or trigger immunity when a spell shield blocks the same event; not documented.",
+        "pair_incidence": 3,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:slow_and_cc_roles|spell_denial|cc_mark": {
+        "finding_ref": "spell_denial",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Does a denied ability count as actual applied CC for an item trigger? Not documented.",
+        "pair_incidence": 3,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:slow_and_cc_roles|spell_denial|immobilization_response": {
+        "finding_ref": "spell_denial",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Does a denied ability count as actual applied CC for an item trigger? Not documented.",
+        "pair_incidence": 2,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:slow_and_cc_roles|spell_denial|self_cleanse": {
+        "finding_ref": "cleanse_timing",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Whether an active cleanse can be consumed or trigger immunity when a spell shield blocks the same event; not documented.",
+        "pair_incidence": 6,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:slow_and_cc_roles|spell_denial|slow_resistance": {
+        "finding_ref": "slow_order",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Blocked ability and magnitude reduction are different stages; exact event dispatch and later slow stacking not published.",
+        "pair_incidence": 8,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      },
+      "temporal_event_expansion:slow_and_cc_roles|spell_denial|tenacity_stat": {
+        "finding_ref": "cleanse_timing",
+        "source_review_status": "partial_documentary_source_limited",
+        "precise_remaining_question": "Only a successfully applied eligible status has a duration to reduce; exact status exemptions and block order not established.",
+        "pair_incidence": 7,
+        "current_admission": false,
+        "actual_result": null,
+        "empirical_deferred": true
+      }
+    },
+    "conditional_examples": [
+      {
+        "id": "catalyst_cap",
+        "finding_ref": "mana_resource",
+        "inputs": {
+          "eligible_mana_spent": 100,
+          "heal_ratio": 0.2,
+          "cap": 15
+        },
+        "value": 15,
+        "unit": "HP",
+        "formula": "min(15,100*0.20)",
+        "condition": "Caller supplies eligible spending; community card only, no refund ordering.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "rod_cap",
+        "finding_ref": "mana_resource",
+        "inputs": {
+          "eligible_mana_spent": 200,
+          "heal_ratio": 0.2,
+          "cap": 25
+        },
+        "value": 25,
+        "unit": "HP",
+        "formula": "min(25,200*0.20)",
+        "condition": "7.3g card; gross/net unknown.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "rod_damage_restore",
+        "finding_ref": "mana_resource",
+        "inputs": {
+          "eligible_damage_taken": 300,
+          "restore_ratio": 0.2
+        },
+        "value": 60,
+        "unit": "mana",
+        "formula": "300*0.20",
+        "condition": "7.3f delta + 7.3g card interpretation; caller supplies eligible damage, missing mana cap not modeled.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "harmonic_heal",
+        "finding_ref": "ally_chain",
+        "inputs": {
+          "eligible_heal": 300,
+          "ratio": 0.3
+        },
+        "value": 90,
+        "unit": "HP",
+        "formula": "300*0.30",
+        "condition": "Before unspecified recipient modifiers; actual heal basis caller supplied.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "harmonic_shield",
+        "finding_ref": "ally_chain",
+        "inputs": {
+          "eligible_shield": 400,
+          "ratio": 0.35
+        },
+        "value": 140,
+        "unit": "shield points",
+        "formula": "400*0.35",
+        "condition": "Before unspecified recipient modifiers; no recursive chain.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "diadem_tick",
+        "finding_ref": "mana_stat",
+        "inputs": {
+          "max_mana": 2000,
+          "ratio": 0.008
+        },
+        "value": 16,
+        "unit": "HP per eligible tick",
+        "formula": "2000*0.008",
+        "condition": "No healing amplification or missing-health clamp assumed.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "randuin_physical_crit",
+        "finding_ref": "randuin_packet",
+        "inputs": {
+          "eligible_physical_crit_packet": 200,
+          "reduction": 0.3
+        },
+        "value": 140,
+        "unit": "damage before other unspecified stages",
+        "formula": "200*(1-0.30)",
+        "condition": "7.1e plus 7.3h community scope; supplied packet already classified; no claim of actual order.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "metrics": {
+      "prior_source_limited_pairs": 117,
+      "prior_source_limited_signatures": 27,
+      "signatures_reviewed": 27,
+      "disjoint_signature_dispositions": {
+        "direct_stat_boundary": 4,
+        "partial_documentary_source_limited": 23
+      },
+      "disjoint_pair_dispositions": {
+        "direct_stat_boundary": 20,
+        "partial_documentary_source_limited": 97
+      },
+      "source_pages_used": 16,
+      "documentary_findings": 10,
+      "conditional_examples": 7,
+      "unreviewed_in_bounded_queue": 0,
+      "new_special_pair_links": 0,
+      "exact_current_pair_admissions": 0
+    },
+    "bounded_documentary_queue_reviewed": true,
+    "all_possible_sources_exhausted": false,
+    "all_current_pair_mechanics_verified": false,
+    "source_limitations": [
+      "No source establishes universal lifesteal amplification or final multi-slow aggregation in this search.",
+      "Community card headers not independently verified current shop eligibility. Same upstream publisher translations are not corroboration.",
+      "Source search for novel standard-mode lifesteal order returned no direct rule; mode-mismatched AAA ARAM anecdotes excluded.",
+      "Future concrete documentary evidence may reopen the affected signature without revisiting unrelated pairs."
+    ],
+    "next_ready_scope": "item_x_rune_reference_research; preserve unresolved item-item interactions and all gates",
+    "empirical_deferred": true,
+    "runtime_activation_allowed": false,
+    "release_admitted": false
   }
 }

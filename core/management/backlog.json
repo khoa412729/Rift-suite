@@ -2559,6 +2559,58 @@
         ],
         "ci": "candidate_pending",
         "next": "Verify exact CI, check source-limited role signatures for any remaining concrete documentary path; close bounded item-pair static queue only when none remain, then advance item x rune. Retain all external gates."
+      },
+      "static_residual_review": {
+        "baseline": "5784dafdac42e7f29081156ce49a9138a479bd35",
+        "receipt": "knowledge/item_pair_resolution.json#static_residual_review",
+        "metrics": {
+          "prior_source_limited_pairs": 117,
+          "prior_source_limited_signatures": 27,
+          "signatures_reviewed": 27,
+          "disjoint_signature_dispositions": {
+            "direct_stat_boundary": 4,
+            "partial_documentary_source_limited": 23
+          },
+          "disjoint_pair_dispositions": {
+            "direct_stat_boundary": 20,
+            "partial_documentary_source_limited": 97
+          },
+          "source_pages_used": 16,
+          "documentary_findings": 10,
+          "conditional_examples": 7,
+          "unreviewed_in_bounded_queue": 0,
+          "new_special_pair_links": 0,
+          "exact_current_pair_admissions": 0
+        },
+        "prior_ci": [
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48702295063,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite core QA",
+            "id": 48702294967,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48702295110,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48702294888,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "ci": "candidate_pending",
+        "state": "bounded_static_queue_reviewed_source_limited_and_empirical_deferred",
+        "next": "Verify exact CI; proceed item × rune reference research on existing C3/RC registry. Reopen only affected item pair on concrete new evidence, no client request or gate waiver."
       }
     }
   }
