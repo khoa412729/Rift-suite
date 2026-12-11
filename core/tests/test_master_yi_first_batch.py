@@ -498,3 +498,36 @@ class MasterYiFirstBatchTests(unittest.TestCase):
             self.assertFalse(x[key])
         self.assertEqual(m["exact_current_admissions"], 0)
         self.assertEqual(m["verified_gameplay"], 0)
+
+
+class MasterYiOwnerReconciliationTests(unittest.TestCase):
+    def test_owner_field_routes(self):
+        from collections import Counter
+        x = load("evidence/owner_client_tooltip_intake_2026-12-12_champions.json")
+        q = x["reconciliation"]
+        vals = {(o["slot"], k): v for o in x["observations"] for k, v in o["fields"].items()}
+        rows = {(r["slot"], r["owner_field"]): r for r in q["fields"]}
+        self.assertEqual(set(vals), set(rows))
+        self.assertEqual(len(rows), len(q["fields"]))
+        self.assertEqual(q["metrics"]["visible_field_count"], len(vals))
+        self.assertEqual(q["metrics"]["by_kind"], dict(Counter(r["kind"] for r in rows.values())))
+        claims = {c["id"]: c for c in load("knowledge/research.json")["records"]}
+        for k, r in rows.items():
+            self.assertFalse(r["canonical_admission"])
+            for cid in r["prior_claim_ids"]:
+                c = claims[cid]
+                self.assertEqual(c["entity_id"], "ability:master-yi-" + k[0].lower())
+                if r["kind"] == "numeric":
+                    self.assertEqual(c["value"], vals[k])
+        self.assertFalse(x["runtime_activation_allowed"] or x["release_admitted"])
+
+    def test_residuals_and_pair_inputs(self):
+        x = load("evidence/owner_client_tooltip_intake_2026-12-12_champions.json")["reconciliation"]
+        b = load("management/backlog.json")["active_development"]
+        self.assertEqual({(q["slot"], q["question_index"]): q["residual"] for q in b["master_yi_individual_depth"]["questions"]}, {(q["slot"], q["question_index"]): q["residual"] for q in x["questions"]})
+        self.assertEqual({p["pair"]: p["residual"] for p in b["master_yi_documentary_pairs_item_start"]["pairs"]}, {p["pair"]: p["residual"] for p in x["pairs"]})
+        keys = {r["slot"] + "." + r["owner_field"] for r in x["fields"]}
+        for p in x["pairs"]:
+            self.assertTrue(set(p["owner_inputs"]) <= keys)
+            self.assertIsNone(p["actual_result"])
+        self.assertEqual(x["metrics"], b["master_yi_owner_client_intake_2026_12_12"]["reconciliation_metrics"])

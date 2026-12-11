@@ -296,5 +296,873 @@
   ],
   "external_discovery_status": "Search result locators only; no new external factual rows or full-page review claimed.",
   "runtime_activation_allowed": false,
-  "release_admitted": false
+  "release_admitted": false,
+  "reconciliation": {
+    "schema": 1,
+    "baseline": "f02a7087821893f4a3dc276fb5ca1af5499e42b7",
+    "date": "2026-12-12",
+    "state": "bounded_field_and_intra_pair_documentary_comparison_complete",
+    "metrics": {
+      "visible_field_count": 38,
+      "by_kind": {
+        "rule": 12,
+        "display_only": 3,
+        "numeric": 21,
+        "ambiguous": 1,
+        "owner_only": 1
+      },
+      "individual_questions": 15,
+      "intra_pairs": 10,
+      "full_publisher_sections_reviewed": 2,
+      "new_ledger_claims": 0,
+      "exact_current_admissions": 0,
+      "verified_gameplay": 0
+    },
+    "fields": [
+      {
+        "slot": "P",
+        "owner_field": "attack_ordinal",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-01-20261211"
+        ],
+        "note": "Prior publisher rule lacks count; owner supplies four.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "P",
+        "owner_field": "displayed_physical_damage",
+        "kind": "display_only",
+        "prior_claim_ids": [],
+        "note": "Rounded sample; no inferred base stat.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "P",
+        "owner_field": "displayed_ad_ratio",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-16-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "cooldown_seconds_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "pocket-yi-q-cd",
+          "yi-first-yi-doc-18-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "resource_cost_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "pocket-yi-q-cost"
+        ],
+        "note": "UI cost, resource identity not explicit.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "base_physical_damage_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "pocket-yi-q-base",
+          "yi-first-yi-doc-19-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "ad_ratio",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-11-20261211",
+          "yi-depth-29-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "displayed_rank1_damage",
+        "kind": "display_only",
+        "prior_claim_ids": [],
+        "note": "Rounded sample; no inferred base stat.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "max_enemies",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "pocket-yi-q-targets",
+          "yi-first-yi-doc-06-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "untargetable",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-03-20261211"
+        ],
+        "note": "Not general damage immunity.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "repeat_damage_fraction",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "pocket-yi-q-repeat",
+          "yi-first-yi-doc-07-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "basic_attack_cooldown_reduction_seconds",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "pocket-yi-q-reduction",
+          "yi-first-yi-doc-08-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "bonus_monster_minion_damage_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "pocket-yi-q-bonus-monster-minion",
+          "yi-first-yi-doc-20-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "can_crit",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-09-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "extra_crit_damage_fraction",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "pocket-yi-q-crit",
+          "yi-first-yi-doc-09-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "displayed_cooldown_seconds",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-17-20261211"
+        ],
+        "note": "Displayed rank only; rank invariance not inferred.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "channel_seconds",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-19-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "healing_per_second_base_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-20-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "ap_ratio",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-21-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "damage_reduction_by_rank",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-depth-22-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "opening_seconds",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-12-20261211",
+          "yi-first-yi-doc-15-20261211",
+          "yi-depth-22-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "opening_reduction",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-12-20261211",
+          "yi-depth-22-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "healing_increases_at_low_health",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-depth-22-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "displayed_low_health_healing_limit_percent",
+        "kind": "ambiguous",
+        "prior_claim_ids": [
+          "yi-depth-22-20261211"
+        ],
+        "note": "Existing Pocket interprets as up to double baseline; UI wording alone does not select exact curve or multiplier.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "E",
+        "owner_field": "cooldown_seconds_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-23-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "E",
+        "owner_field": "ready_passive_ad_ratio",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-depth-09-20261211",
+          "yi-depth-25-20261211"
+        ],
+        "note": "Ready wording supported; active retention and AD basis unresolved.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "E",
+        "owner_field": "displayed_passive_ad",
+        "kind": "display_only",
+        "prior_claim_ids": [],
+        "note": "Rounded sample; no inferred base stat.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "E",
+        "owner_field": "active_seconds",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-24-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "E",
+        "owner_field": "bonus_true_damage_base_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "wide3-7.0-ability-master-yi-e-damage-base-by-rank-20261209"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "E",
+        "owner_field": "bonus_ad_ratio",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "wide3-7.0-ability-master-yi-e-damage-bonus-ad-ratio-20261209"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "R",
+        "owner_field": "cooldown_seconds_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-26-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "R",
+        "owner_field": "bonus_movement_speed_by_rank",
+        "kind": "owner_only",
+        "prior_claim_ids": [],
+        "note": "No exact matching typed ledger row; owner documentary value only.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "R",
+        "owner_field": "bonus_attack_speed_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-11-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "R",
+        "owner_field": "active_seconds",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-28-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "R",
+        "owner_field": "slow_immunity",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-02-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "R",
+        "owner_field": "takedown_w_cooldown_reduction",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-14-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "R",
+        "owner_field": "takedown_other_basic_cooldown_reduction",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-14-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "R",
+        "owner_field": "takedown_duration_extension_seconds",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-02-20261211",
+          "yi-depth-28-20261211"
+        ],
+        "note": "Existing duration and extension rules are related but not an independent exact extension-length match; owner states seven seconds; cap/order unknown.",
+        "canonical_admission": false
+      }
+    ],
+    "questions": [
+      {
+        "slot": "P",
+        "question_index": 0,
+        "prior_state": "reference_addressed",
+        "residual": "stack expiry, sequence with secondary stack retention and current scope",
+        "owner_fields": [
+          "attack_ordinal",
+          "displayed_physical_damage",
+          "displayed_ad_ratio"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "P",
+        "question_index": 1,
+        "prior_state": "source_limited",
+        "residual": "exact retarget eligibility and priority",
+        "owner_fields": [
+          "attack_ordinal",
+          "displayed_physical_damage",
+          "displayed_ad_ratio"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "P",
+        "question_index": 2,
+        "prior_state": "source_limited",
+        "residual": "separate on-attack/on-hit/crit/refund and reset ordering",
+        "owner_fields": [
+          "attack_ordinal",
+          "displayed_physical_damage",
+          "displayed_ad_ratio"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "Q",
+        "question_index": 0,
+        "prior_state": "reference_addressed",
+        "residual": "landing, persistent damage and CC exceptions",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "resource_cost_by_rank",
+          "base_physical_damage_by_rank",
+          "ad_ratio",
+          "displayed_rank1_damage",
+          "max_enemies",
+          "untargetable",
+          "repeat_damage_fraction",
+          "basic_attack_cooldown_reduction_seconds",
+          "bonus_monster_minion_damage_by_rank",
+          "can_crit",
+          "extra_crit_damage_fraction"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "Q",
+        "question_index": 1,
+        "prior_state": "source_limited",
+        "residual": "event identity and timing",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "resource_cost_by_rank",
+          "base_physical_damage_by_rank",
+          "ad_ratio",
+          "displayed_rank1_damage",
+          "max_enemies",
+          "untargetable",
+          "repeat_damage_fraction",
+          "basic_attack_cooldown_reduction_seconds",
+          "bonus_monster_minion_damage_by_rank",
+          "can_crit",
+          "extra_crit_damage_fraction"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "Q",
+        "question_index": 2,
+        "prior_state": "reference_addressed",
+        "residual": "exact grouping and hit-time stat sampling",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "resource_cost_by_rank",
+          "base_physical_damage_by_rank",
+          "ad_ratio",
+          "displayed_rank1_damage",
+          "max_enemies",
+          "untargetable",
+          "repeat_damage_fraction",
+          "basic_attack_cooldown_reduction_seconds",
+          "bonus_monster_minion_damage_by_rank",
+          "can_crit",
+          "extra_crit_damage_fraction"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "W",
+        "question_index": 0,
+        "prior_state": "reference_addressed",
+        "residual": "curve and discrete tick phase",
+        "owner_fields": [
+          "displayed_cooldown_seconds",
+          "channel_seconds",
+          "healing_per_second_base_by_rank",
+          "ap_ratio",
+          "damage_reduction_by_rank",
+          "opening_seconds",
+          "opening_reduction",
+          "healing_increases_at_low_health",
+          "displayed_low_health_healing_limit_percent"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "W",
+        "question_index": 1,
+        "prior_state": "reference_addressed",
+        "residual": "turret, true damage and mitigation ordering",
+        "owner_fields": [
+          "displayed_cooldown_seconds",
+          "channel_seconds",
+          "healing_per_second_base_by_rank",
+          "ap_ratio",
+          "damage_reduction_by_rank",
+          "opening_seconds",
+          "opening_reduction",
+          "healing_increases_at_low_health",
+          "displayed_low_health_healing_limit_percent"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "W",
+        "question_index": 2,
+        "prior_state": "source_limited",
+        "residual": "attack reset timing and pause semantics",
+        "owner_fields": [
+          "displayed_cooldown_seconds",
+          "channel_seconds",
+          "healing_per_second_base_by_rank",
+          "ap_ratio",
+          "damage_reduction_by_rank",
+          "opening_seconds",
+          "opening_reduction",
+          "healing_increases_at_low_health",
+          "displayed_low_health_healing_limit_percent"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "E",
+        "question_index": 0,
+        "prior_state": "reference_addressed",
+        "residual": "resource cost, stat accounting and active eligibility",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "ready_passive_ad_ratio",
+          "displayed_passive_ad",
+          "active_seconds",
+          "bonus_true_damage_base_by_rank",
+          "bonus_ad_ratio"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "E",
+        "question_index": 1,
+        "prior_state": "reference_addressed",
+        "residual": "Double Strike/event eligibility, exact cadence",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "ready_passive_ad_ratio",
+          "displayed_passive_ad",
+          "active_seconds",
+          "bonus_true_damage_base_by_rank",
+          "bonus_ad_ratio"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "E",
+        "question_index": 2,
+        "prior_state": "source_limited",
+        "residual": "modifier and cooldown ordering",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "ready_passive_ad_ratio",
+          "displayed_passive_ad",
+          "active_seconds",
+          "bonus_true_damage_base_by_rank",
+          "bonus_ad_ratio"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "R",
+        "question_index": 0,
+        "prior_state": "reference_addressed",
+        "residual": "refresh vs additive extension and exact stat ordering",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "bonus_movement_speed_by_rank",
+          "bonus_attack_speed_by_rank",
+          "active_seconds",
+          "slow_immunity",
+          "takedown_w_cooldown_reduction",
+          "takedown_other_basic_cooldown_reduction",
+          "takedown_duration_extension_seconds"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "R",
+        "question_index": 1,
+        "prior_state": "reference_addressed",
+        "residual": "rank-zero eligibility, remaining-vs-total and rounding",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "bonus_movement_speed_by_rank",
+          "bonus_attack_speed_by_rank",
+          "active_seconds",
+          "slow_immunity",
+          "takedown_w_cooldown_reduction",
+          "takedown_other_basic_cooldown_reduction",
+          "takedown_duration_extension_seconds"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "R",
+        "question_index": 2,
+        "prior_state": "source_limited",
+        "residual": "slow subclass and existing debuff treatment",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "bonus_movement_speed_by_rank",
+          "bonus_attack_speed_by_rank",
+          "active_seconds",
+          "slow_immunity",
+          "takedown_w_cooldown_reduction",
+          "takedown_other_basic_cooldown_reduction",
+          "takedown_duration_extension_seconds"
+        ],
+        "actual_result": null
+      }
+    ],
+    "pairs": [
+      {
+        "pair": "P+Q",
+        "prior_state": "conditional_reference",
+        "owner_inputs": [
+          "P.attack_ordinal",
+          "Q.basic_attack_cooldown_reduction_seconds"
+        ],
+        "residual": "P secondary eligibility, refund at expiry, Q marks vs attack class",
+        "actual_result": null
+      },
+      {
+        "pair": "P+W",
+        "prior_state": "source_limited",
+        "owner_inputs": [
+          "P.attack_ordinal",
+          "W.channel_seconds"
+        ],
+        "residual": "W reset, stack expiration/refresh during channel, interruption boundary",
+        "actual_result": null
+      },
+      {
+        "pair": "P+E",
+        "prior_state": "conditional_reference",
+        "owner_inputs": [
+          "P.displayed_ad_ratio",
+          "E.bonus_true_damage_base_by_rank",
+          "E.bonus_ad_ratio"
+        ],
+        "residual": "Secondary E eligibility, stat sampling, retarget, attack reset and ordering",
+        "actual_result": null
+      },
+      {
+        "pair": "P+R",
+        "prior_state": "conditional_reference",
+        "owner_inputs": [
+          "P.attack_ordinal",
+          "R.bonus_attack_speed_by_rank"
+        ],
+        "residual": "Secondary carry, AS cap, timer reset, expiry",
+        "actual_result": null
+      },
+      {
+        "pair": "Q+W",
+        "prior_state": "source_limited",
+        "owner_inputs": [
+          "Q.untargetable",
+          "W.opening_seconds",
+          "W.opening_reduction"
+        ],
+        "residual": "Cast legality, existing DoT, damage timing, whether guard survives Q initiation",
+        "actual_result": null
+      },
+      {
+        "pair": "Q+E",
+        "prior_state": "source_limited",
+        "owner_inputs": [
+          "Q.base_physical_damage_by_rank",
+          "Q.ad_ratio",
+          "Q.repeat_damage_fraction",
+          "E.bonus_true_damage_base_by_rank"
+        ],
+        "residual": "E activation during Q, E timer during Q, AD passive snapshot, E on-hit eligibility",
+        "actual_result": null
+      },
+      {
+        "pair": "Q+R",
+        "prior_state": "conditional_reference",
+        "owner_inputs": [
+          "Q.basic_attack_cooldown_reduction_seconds",
+          "R.takedown_other_basic_cooldown_reduction"
+        ],
+        "residual": "Cooldown start, remaining-vs-total wording, order, R rank eligibility, Q/R cast during Q",
+        "actual_result": null
+      },
+      {
+        "pair": "W+E",
+        "prior_state": "conditional_reference",
+        "owner_inputs": [
+          "W.channel_seconds",
+          "E.active_seconds"
+        ],
+        "residual": "Pause boundaries, interruption, E cast legality and passive AD state",
+        "actual_result": null
+      },
+      {
+        "pair": "W+R",
+        "prior_state": "conditional_reference",
+        "owner_inputs": [
+          "W.channel_seconds",
+          "R.active_seconds",
+          "R.takedown_w_cooldown_reduction",
+          "R.takedown_duration_extension_seconds"
+        ],
+        "residual": "Pause plus extension ordering, W cooldown start/rounding, R rank eligibility",
+        "actual_result": null
+      },
+      {
+        "pair": "E+R",
+        "prior_state": "conditional_reference",
+        "owner_inputs": [
+          "E.active_seconds",
+          "E.bonus_ad_ratio",
+          "R.bonus_attack_speed_by_rank",
+          "R.takedown_other_basic_cooldown_reduction"
+        ],
+        "residual": "AD basis, active/off-cooldown overlap, R extension/cap, E reset timing",
+        "actual_result": null
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1/",
+        "patch": "5.1",
+        "access": "full_section_reviewed",
+        "result": "E explicitly resets attacks; W can cast between attacks, not explicitly reset. F12–F14 retained.",
+        "retrieved_at": "2026-12-12"
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1b/",
+        "patch": "5.1b",
+        "access": "full_section_reviewed",
+        "result": "Opening W reduction persists after interruption; F15 retained.",
+        "retrieved_at": "2026-12-12"
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-0c/",
+        "patch": "7.0c",
+        "access": "search_excerpt_only",
+        "result": "Existing Q coefficients match; Riot names Guinsoo synergy, not event multiplicity.",
+        "retrieved_at": "2026-12-12"
+      },
+      {
+        "source_id": "wrpocket",
+        "url": "https://wrpocket.app/en/champions/master-yi",
+        "patch": null,
+        "access": "direct_unavailable",
+        "result": "No new claims.",
+        "retrieved_at": "2026-12-12"
+      },
+      {
+        "source_id": "wildriftfire",
+        "url": "https://www.wildriftfire.com/guide/master-yi",
+        "patch": "search label 7.3h",
+        "access": "opened_without_relevant_text",
+        "result": "No new claims.",
+        "retrieved_at": "2026-12-12"
+      },
+      {
+        "source_id": "leagueoflegends_wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/WR%3AMaster_Yi",
+        "patch": null,
+        "access": "discovery_only_registered_robots_blocked",
+        "result": "Dynamic heal lead remains unadmitted.",
+        "retrieved_at": "2026-12-12"
+      },
+      {
+        "source_id": "liquipedia_wr",
+        "url": "https://liquipedia.net/wildrift/Master_Yi",
+        "patch": null,
+        "access": "discovery_only_registered_direct_403",
+        "result": "No bypass or admission.",
+        "retrieved_at": "2026-12-12"
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "patch": "7.3",
+        "access": "direct_unavailable",
+        "result": "Retain existing HP growth and AS references.",
+        "retrieved_at": "2026-12-12"
+      }
+    ],
+    "stats": {
+      "existing_claim_ids": [
+        "7.3-master-yi-as-1",
+        "7.3-master-yi-as-2",
+        "7.3-master-yi-as-3",
+        "7.3-master-yi-as-4",
+        "pocket-yi-health-growth",
+        "yi-depth-01-20261211",
+        "yi-depth-02-20261211",
+        "yi-depth-03-20261211",
+        "yi-depth-04-20261211",
+        "yi-depth-05-20261211",
+        "yi-depth-06-20261211",
+        "yi-depth-07-20261211",
+        "yi-depth-08-20261211"
+      ],
+      "unshown": [
+        "base and growth AD beyond recorded base",
+        "base armor and MR",
+        "mana and growth",
+        "HP/mana regeneration",
+        "attack range and movement speed"
+      ],
+      "new_reference_count": 0
+    },
+    "downstream_review": {
+      "item": "Q basic-attack refund does not establish Guinsoo/Navori secondary eligibility. E bonus AD true packet does not inherit P physical multiplier.",
+      "rune": "No new stack dedup or true-damage eligibility.",
+      "spell": "No new cast-window or damage-order evidence.",
+      "multi_component": "Owner inputs strengthened, no actual event order or loadout selected."
+    },
+    "scope": "Same-field owner preference, patch/region/mode unknown. Historical differences retained; no canonical admission."
+  }
 }

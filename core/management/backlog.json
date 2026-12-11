@@ -902,7 +902,7 @@
     "master_yi_owner_client_intake_2026_12_12": {
       "receipt": "core/evidence/owner_client_tooltip_intake_2026-12-12_champions.json",
       "baseline": "5143bf09ef1c746f1e65b889856f66951955406d",
-      "state": "nine_images_extracted_documentary_reconciliation_ready",
+      "state": "bounded_field_and_intra_pair_documentary_comparison_complete",
       "counts": {
         "files": 9,
         "visually_reviewed": 9,
@@ -914,11 +914,27 @@
         "gameplay_tests": 0,
         "canonical_admissions": 0
       },
-      "next": "Compare field-by-field with existing Yi individual and intra-skill references; propagate only scoped documentary changes to affected item/rune/spell/multi-component questions; continue permitted complementary sources for unshown fields.",
+      "next": "Continue accessible permitted sources for base/growth and named residuals; do not repeatedly reread blocked pages. Separate Yi Lab regression. Next champion after bounded Yi research.",
       "prior_acceptance_preserved": true,
       "external_empirical_deferred": true,
       "runtime_activation_allowed": false,
-      "release_admitted": false
+      "release_admitted": false,
+      "reconciliation_metrics": {
+        "visible_field_count": 38,
+        "by_kind": {
+          "rule": 12,
+          "display_only": 3,
+          "numeric": 21,
+          "ambiguous": 1,
+          "owner_only": 1
+        },
+        "individual_questions": 15,
+        "intra_pairs": 10,
+        "full_publisher_sections_reviewed": 2,
+        "new_ledger_claims": 0,
+        "exact_current_admissions": 0,
+        "verified_gameplay": 0
+      }
     },
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
