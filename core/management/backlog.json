@@ -380,6 +380,10 @@
         {
           "file": "evidence/owner_client_tooltip_intake_2026-12-11_items2.json",
           "check": "Two owner attachments resolve Giày Thường and Giáp Chân Bất Tử; 136 Drive images + 2 direct attachments, 69 named item observations, zero unnamed tooltip candidates. Owner clarification about Tear-derived locked equipment recorded; existing Tear-family limit 1 linked; no universal lock cause inferred."
+        },
+        {
+          "file": "evidence/owner_client_tooltip_intake_2026-12-11_items2.json",
+          "check": "Owner corrected lock causes: Giáp Chân Bất Tử already selected in bottom build row; Tear-derived transformed forms require 700 stacks and automatically upgrade; possession limit 1 remains separate. Per-icon ID mapping pending."
         }
       ],
       "next_action": "C3 standard Summoner's Rift only: review remaining main gameplay sections, classify historical/shop availability and variants, close numeric/trigger/interaction gaps; never import AAA/ARAM/Adventure-only items or values; no patch carry-forward."

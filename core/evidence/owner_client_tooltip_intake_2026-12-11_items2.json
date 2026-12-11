@@ -1166,7 +1166,7 @@
           3,
           4
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1191,7 +1191,7 @@
         ],
         "visible_upgrade_icon_count": 1,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1219,7 +1219,7 @@
           2,
           3
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1243,7 +1243,7 @@
         ],
         "visible_upgrade_icon_count": 3,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1271,7 +1271,7 @@
           2,
           3
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1303,7 +1303,7 @@
         "locked_upgrade_icon_positions_1based": [
           4
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1333,7 +1333,7 @@
         "locked_upgrade_icon_positions_1based": [
           1
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1368,7 +1368,7 @@
           3,
           4
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1391,7 +1391,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1415,7 +1415,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1439,7 +1439,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1465,7 +1465,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1492,7 +1492,7 @@
         "locked_upgrade_icon_positions_1based": [
           3
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1519,7 +1519,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1548,7 +1548,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1583,7 +1583,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1611,7 +1611,7 @@
           "Áo Choàng Kháng Phép (icon candidate)"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1634,7 +1634,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1665,7 +1665,7 @@
         ],
         "visible_upgrade_icon_count": 3,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1698,7 +1698,7 @@
         "locked_upgrade_icon_positions_1based": [
           3
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1729,7 +1729,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1758,7 +1758,7 @@
           "Hồng Ngọc"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1782,7 +1782,7 @@
           "Hồng Ngọc"
         ],
         "visible_upgrade_icon_count": 4,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1806,7 +1806,7 @@
         ],
         "visible_upgrade_icon_count": 2,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1832,7 +1832,7 @@
         "locked_upgrade_icon_positions_1based": [
           4
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1860,7 +1860,7 @@
         ],
         "visible_upgrade_icon_count": 1,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1886,7 +1886,7 @@
         "locked_upgrade_icon_positions_1based": [
           4
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1912,7 +1912,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1937,7 +1937,7 @@
         "locked_upgrade_icon_positions_1based": [
           1
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1967,7 +1967,7 @@
         ],
         "visible_upgrade_icon_count": 2,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -1991,7 +1991,7 @@
         "locked_upgrade_icon_positions_1based": [
           1
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2026,7 +2026,7 @@
         ],
         "visible_upgrade_icon_count": 1,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2050,7 +2050,7 @@
           "Kiếm Dài"
         ],
         "visible_upgrade_icon_count": 4,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2081,7 +2081,7 @@
           "green ring (icon; identity pending)"
         ],
         "visible_upgrade_icon_count": 2,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2109,7 +2109,7 @@
           "Áo Choàng Kháng Phép (icon candidate)"
         ],
         "visible_upgrade_icon_count": 2,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2136,7 +2136,7 @@
           "Giáp Lụa"
         ],
         "visible_upgrade_icon_count": 2,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2160,7 +2160,7 @@
           "Giáp Lụa"
         ],
         "visible_upgrade_icon_count": 2,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2192,7 +2192,7 @@
           "Giáp Lụa"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2214,7 +2214,7 @@
           "Hồng Ngọc"
         ],
         "visible_upgrade_icon_count": 4,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2237,7 +2237,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2261,7 +2261,7 @@
         ],
         "visible_upgrade_icon_count": 2,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2284,7 +2284,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2314,7 +2314,7 @@
           "Giày Thường"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2342,7 +2342,7 @@
           "green ring (icon; identity pending)"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2369,7 +2369,7 @@
           "Dao Găm"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2395,7 +2395,7 @@
           "Hồng Ngọc"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2423,7 +2423,7 @@
           "Hồng Ngọc"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2454,7 +2454,7 @@
           "Sách Cũ"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2479,7 +2479,7 @@
           "Kiếm Dài"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2657,7 +2657,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2692,7 +2692,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2732,7 +2732,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2769,7 +2769,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2799,7 +2799,7 @@
         ],
         "visible_upgrade_icon_count": 1,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2838,7 +2838,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2873,7 +2873,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2903,7 +2903,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2943,7 +2943,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -2978,7 +2978,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -3018,7 +3018,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -3050,7 +3050,7 @@
           "Linh Hồn Lạc Lõng"
         ],
         "visible_upgrade_icon_count": 0,
-        "scope_limit": "Prior unattributed panel matched by parent icon; candidate component names. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
+        "scope_limit": "Prior unattributed panel matched by parent icon; candidate component names. Owner correction: Tear-derived transformed forms unlock by automatic transformation at 700 accumulated stacks, not by family exclusivity. Existing selection may also lock a build-editor icon. Map individual icons before assigning ancestry; do not infer illegality."
       }
     },
     {
@@ -3096,7 +3096,12 @@
         "owner-2026-12-11-16741"
       ],
       "prior_intake_matches": [],
-      "scope_limit": "Combined prior scrolled tooltip with owner attachment. Do not infer shield amplification from the visible healing line; exact 50% boundary unknown. Lock overlay observed, cause unverified."
+      "scope_limit": "Combined prior scrolled tooltip with owner attachment. Do not infer shield amplification from the visible healing line; exact 50% boundary unknown. Lock overlay owner-confirmed to result from this item already occupying a selected build slot.",
+      "build_editor_selection_lock": {
+        "already_selected": true,
+        "source": "explicit owner correction 2026-12-11",
+        "source_file_id": "owner-2026-12-11-16741"
+      }
     }
   ],
   "continuation_batches": [
@@ -3137,6 +3142,11 @@
       "unnamed_tooltip_candidates_resolved": 1,
       "owner_tear_family_lock_clarification": true,
       "scope": "Documentary only. No ledger promotion, runtime changes or raw image redistribution."
+    },
+    {
+      "baseline": "1a35be014a24fe65f006f44bf3ad9dd5c86ab6de",
+      "owner_correction": "Tear 700-stack automatic transformation versus already-selected boot lock; separate possession limit 1.",
+      "scope": "Documentary correction; no runtime, scoring, pins or release changes."
     }
   ],
   "additional_visible_catalog_context": {
@@ -3169,20 +3179,40 @@
       "entity_candidate": "Giáp Chân Bất Tử",
       "status": "complementary_identity_tooltip",
       "locator": "Right tooltip title and adaptive stats, omnivamp, above/below-half-health effects; same red/gold icon as earlier scroll. Lock overlay visible on selected upgrade.",
-      "scope_limit": "Price from earlier Drive panel; last effect line faded, combined with earlier scroll. Lock cause not shown."
+      "scope_limit": "Price from earlier Drive panel; last effect line faded, combined with earlier scroll. Owner confirms lock is due to existing selection in the bottom build row."
     }
   ],
   "owner_lock_clarification": {
     "date": "2026-12-11",
     "source_kind": "explicit_owner_clarification",
-    "owner_statement_summary": "Owner points out that the locked equipment under discussion upgrades from Tear of the Goddess.",
+    "owner_statement_summary": "Owner corrects both lock causes: Giáp Chân Bất Tử is locked in the build editor because it already occupies a selected build slot; Tear-derived transformed items are locked because their precursor must reach 700 stacks before automatic transformation.",
     "prior_evidence": {
       "receipt": "core/evidence/owner_client_tooltip_intake_2026-12-10.json",
       "source_file_id": "1_s6DDkECTG2HT8WvkrVL8wAm28c-zr6y",
       "entity": "Nước Mắt Nữ Thần / Tear of the Goddess",
       "tear_family_limit": 1
     },
-    "interpretation": "Prioritize family exclusivity when checking locked Tear-derived equipment; identify each upgrade by its own source and recipe. Do not treat all lock overlays as proof of Tear ancestry, removal, or game-mode illegality. Giáp Chân Bất Tử visibly locked in new attachment, reason not established. The UI alone does not prove the precise trigger for each locked icon.",
-    "status": "owner clarification recorded; per-icon family mapping and actual lock trigger pending"
+    "interpretation": "Separate three rules: build-editor duplicate selection lock for the observed boot; 700-stack automatic transformation for Tear-family transformed forms, not direct selection/purchase; and the independent existing Tear-family possession limit of one.",
+    "status": "owner-confirmed causes for the two cases; per-icon precursor/result ID mapping pending; no gameplay reproduction",
+    "previous_interpretation_superseded": "Prioritize family exclusivity when checking locked Tear-derived equipment; identify each upgrade by its own source and recipe. Do not treat all lock overlays as proof of Tear ancestry, removal, or game-mode illegality. Giáp Chân Bất Tử visibly locked in new attachment, reason not established. The UI alone does not prove the precise trigger for each locked icon.",
+    "rules": {
+      "observed_boot_selection_lock": {
+        "entity": "Giáp Chân Bất Tử",
+        "cause": "already selected in the displayed build slots",
+        "scope": "observed build editor configuration",
+        "source": "explicit owner correction and attachment 16741.jpg"
+      },
+      "tear_transformation": {
+        "required_accumulated_charge": 700,
+        "automatic": true,
+        "manual_direct_selection": false,
+        "scope": "Tear-derived transformed forms under discussion; exact precursor/result IDs pending recipe mapping",
+        "source": "explicit owner correction"
+      },
+      "tear_family_possession_limit": {
+        "maximum": 1,
+        "source": "prior 2026-12-10 Tear tooltip, distinct from transformation condition"
+      }
+    }
   }
 }
