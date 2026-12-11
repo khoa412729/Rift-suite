@@ -865,9 +865,9 @@
     "active_batch": "C1/C2 Master Yi individual research",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "master_yi_first_reference_receipt_ci_pass_ledger_integration_pending",
+    "status": "master_yi_ledger_integrated_candidate_ci_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Integrate Master Yi staged publisher references with native refresh consistency; execute ordered champion_phase_scope for Yi; reuse existing references across remaining roster. No champion × champion research or new cross-champion links before full roster individual completion/review and explicit reopening.",
+    "next": "Verify exact candidate CI and refresh consistency; deepen individual Master Yi base stats and P/Q/W/E/R numeric/conditional coverage, then intra-champion and same-champion item/rune/spell/multi-component research. Inter-champion interactions remain deferred.",
     "tested_commit": "82138b04dc410fc94cae49bed3deedb07b09deae",
     "core_ci": 48725422164,
     "acceleration": {
@@ -5220,6 +5220,136 @@
           "conclusion": "success"
         }
       ],
+      "release_admitted": false
+    },
+    "master_yi_ledger_integration": {
+      "date": "2026-12-11",
+      "baseline": "3238084b135f350cf8277e9bb4b047e920532213",
+      "ledger_before": 2983,
+      "ledger_after": 3004,
+      "added_claim_ids": [
+        "yi-first-yi-doc-01-20261211",
+        "yi-first-yi-doc-02-20261211",
+        "yi-first-yi-doc-03-20261211",
+        "yi-first-yi-doc-04-20261211",
+        "yi-first-yi-doc-05-20261211",
+        "yi-first-yi-doc-06-20261211",
+        "yi-first-yi-doc-07-20261211",
+        "yi-first-yi-doc-08-20261211",
+        "yi-first-yi-doc-09-20261211",
+        "yi-first-yi-doc-10-20261211",
+        "yi-first-yi-doc-11-20261211",
+        "yi-first-yi-doc-12-20261211",
+        "yi-first-yi-doc-13-20261211",
+        "yi-first-yi-doc-14-20261211",
+        "yi-first-yi-doc-15-20261211",
+        "yi-first-yi-doc-16-20261211",
+        "yi-first-yi-doc-17-20261211",
+        "yi-first-yi-doc-18-20261211",
+        "yi-first-yi-doc-19-20261211",
+        "yi-first-yi-doc-20-20261211",
+        "yi-first-yi-doc-21-20261211"
+      ],
+      "stage_source_mappings": [
+        {
+          "candidate_id": "yi-doc-01",
+          "claim_id": "yi-first-yi-doc-01-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-02",
+          "claim_id": "yi-first-yi-doc-02-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-03",
+          "claim_id": "yi-first-yi-doc-03-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-04",
+          "claim_id": "yi-first-yi-doc-04-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-05",
+          "claim_id": "yi-first-yi-doc-05-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-06",
+          "claim_id": "yi-first-yi-doc-06-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-07",
+          "claim_id": "yi-first-yi-doc-07-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-08",
+          "claim_id": "yi-first-yi-doc-08-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-09",
+          "claim_id": "yi-first-yi-doc-09-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-10",
+          "claim_id": "yi-first-yi-doc-10-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-11",
+          "claim_id": "yi-first-yi-doc-11-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-12",
+          "claim_id": "yi-first-yi-doc-12-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-13",
+          "claim_id": "yi-first-yi-doc-13-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-14",
+          "claim_id": "yi-first-yi-doc-14-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-15",
+          "claim_id": "yi-first-yi-doc-15-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-16",
+          "claim_id": "yi-first-yi-doc-16-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-17",
+          "claim_id": "yi-first-yi-doc-17-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-18",
+          "claim_id": "yi-first-yi-doc-18-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-19",
+          "claim_id": "yi-first-yi-doc-19-20261211"
+        },
+        {
+          "candidate_id": "yi-doc-20",
+          "claim_id": "yi-first-yi-doc-20-20261211"
+        }
+      ],
+      "additional_verified_reference": {
+        "claim_id": "yi-first-yi-doc-21-20261211",
+        "reason": "3.1b publisher also reports new Q base damage series; missing in first receipt."
+      },
+      "source_pages_rechecked": 6,
+      "scope": "historical and undated publisher references, not exact-current admission",
+      "coverage": {
+        "yi_slots_with_reference_before": 2,
+        "after": 5,
+        "yi_slots_with_rule_before": 1,
+        "rule_after": 5,
+        "roster_slots_with_reference_before": 335,
+        "roster_slots_with_reference_after": 338,
+        "roster_slots_with_rule_before": 210,
+        "roster_slots_with_rule_after": 214,
+        "exact_current_admissions": 0
+      },
+      "native_refresh_status": "pending exact CI; host derived reports recomputed per existing code; no native checkout",
       "release_admitted": false
     }
   }

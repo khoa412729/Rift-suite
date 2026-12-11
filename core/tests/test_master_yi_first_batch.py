@@ -41,3 +41,20 @@ class MasterYiFirstBatchTests(unittest.TestCase):
         cases = json.loads((root / "yi-lab/quality/acceptance_matrix.json").read_text())["cases"]
         self.assertEqual(set(x["acceptance_case_ids"]), {r["id"] for r in cases})
         self.assertTrue(x["external_empirical_deferred"])
+
+    def test_integrated_publisher_references(self):
+        from tools.research_lookup import lookup
+        b = load("management/backlog.json")["active_development"]
+        integration = b["master_yi_ledger_integration"]
+        rows = load("knowledge/research.json")["records"]
+        added = rows[integration["ledger_before"]:integration["ledger_after"]]
+        self.assertEqual([r["id"] for r in added], integration["added_claim_ids"])
+        self.assertEqual(len(added), 21)
+        self.assertEqual({r["entity_id"] for r in added if r["field"] == "effect.rule"}, {"ability:master-yi-"+s for s in "pqwer"})
+        for r in added:
+            self.assertEqual(r["source_id"], "riot_global")
+            self.assertNotEqual(r["patch"], "7.3h")
+            self.assertIsNone(lookup(rows, r["entity_id"], r["field"], "7.3h", "global", "ranked")["canonical_value"])
+        self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")
+        self.assertFalse(b["champion_phase_scope"]["inter_champion"]["expand_existing"])
+        self.assertFalse(integration["release_admitted"])

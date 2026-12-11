@@ -51,8 +51,8 @@
       "unresolved_ability_ids": []
     },
     "after": {
-      "nominal_slots_with_any_reference": 335,
-      "nominal_slots_with_effect_rule": 210,
+      "nominal_slots_with_any_reference": 338,
+      "nominal_slots_with_effect_rule": 214,
       "nominal_slots_exact_ranked_global": 0,
       "distinct_subability_ids": [
         "ability:hwei-ee",
