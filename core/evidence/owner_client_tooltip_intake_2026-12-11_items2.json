@@ -14,13 +14,15 @@
   "policy": "Owner-supplied documentary field priority within matching scope only. Read in place, no raw images or personal content. Do not treat blank passive area as proven absence. Group by item identity, retain complementary scrolls/recipes; no runtime, empirical promotion, canonical admission, or source conflict overwrite. Existing 2026-12-10 intake remains historical. No canonical ID mapping or cross-source reconciliation performed yet.",
   "counts": {
     "files": 136,
-    "visually_reviewed": 34,
-    "pending": 102,
-    "distinct_named_items": 32,
+    "visually_reviewed": 71,
+    "pending": 65,
+    "distinct_named_items": 49,
     "complementary_scrolls": 1,
     "unassigned_recipe_panels": 1,
     "gameplay_tests": 0,
-    "canonical_admissions": 0
+    "canonical_admissions": 0,
+    "duplicate_tooltips": 3,
+    "assigned_recipe_panels": 17
   },
   "files": [
     {
@@ -284,259 +286,299 @@
       "name": "Screenshot_2026-12-11-21-53-10-825_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1057576,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Nắm Đấm của Jaurim"
     },
     {
       "id": "1Uv-hinGTAemrOfkK8zcuQz16ZpEzg39d",
       "name": "Screenshot_2026-12-11-21-53-25-177_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1091949,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Tàn Tích Bami"
     },
     {
       "id": "1-AXPkqMGqxa2sJiXmv55E6Az6M05B0iO",
       "name": "Screenshot_2026-12-11-21-53-26-935_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1090004,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Áo Choàng Ám Ảnh"
     },
     {
       "id": "1PuCAK-s8cYbeuUHOzbaAcWyS4dvV-SX3",
       "name": "Screenshot_2026-12-11-21-53-32-183_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1112972,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "duplicate_tooltip_read",
+      "entity_candidate": "Đá Vĩnh Hằng",
+      "note": "Same named item and visible fields; retained as corroborating locator, no separate item."
     },
     {
       "id": "1X4DD1alcfw4jdEt8UxiwSA5siTBqV6tu",
       "name": "Screenshot_2026-12-11-21-53-36-012_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1077500,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Giáp Cai Ngục"
     },
     {
       "id": "1v0h6KF80cc_tijGbmRcN8HUG3lNuHGJw",
       "name": "Screenshot_2026-12-11-21-53-37-704_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1062784,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Khiên Mãnh Sư"
     },
     {
       "id": "1H6sOycDcGMmWOm7w1D92f11PL6xlkbUl",
       "name": "Screenshot_2026-12-11-21-53-39-541_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1115896,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Áo Choàng Gai"
     },
     {
       "id": "1uyCBmy8CvrI54VRJgzx7LmdyIuIK9UFa",
       "name": "Screenshot_2026-12-11-21-53-41-085_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1041497,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Đai Khổng Lồ"
     },
     {
       "id": "1brPmJXPX00oO8EANLlpnLdjpMYoekGM0",
       "name": "Screenshot_2026-12-11-21-53-43-019_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1053388,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "duplicate_tooltip_read",
+      "entity_candidate": "Hỏa Ngọc",
+      "note": "Same named item and visible fields; retained as corroborating locator, no separate item."
     },
     {
       "id": "1aX3AW-klB-LElPYheagq1dlQqXXrgqaY",
       "name": "Screenshot_2026-12-11-21-53-44-495_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1046119,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Áo Choàng Bạc"
     },
     {
       "id": "1jndSbWChURcToodgPjJ_p7sHVzpmmxo9",
       "name": "Screenshot_2026-12-11-21-53-45-853_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1058135,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Đai Thanh Thoát"
     },
     {
       "id": "1hzfGcL1zM7EdXbimeH2UaBBfqTUUNaty",
       "name": "Screenshot_2026-12-11-21-53-47-376_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1042939,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Giáp Lưới"
     },
     {
       "id": "1PMlzsmfyExNi7AIvRnQ0o14zLGCOd-Ll",
       "name": "Screenshot_2026-12-11-21-54-16-259_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1080898,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Giày Phàm Ăn"
     },
     {
       "id": "1Oa8j0squJBd4gP3kFcXUHtcMN_V00r_M",
       "name": "Screenshot_2026-12-11-21-54-17-999_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1042876,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Giày Khai Sáng Ionia"
     },
     {
       "id": "1U8qW9CDeM-rw1VhFSPK2sRtRlliri-d0",
       "name": "Screenshot_2026-12-11-21-54-19-438_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1030481,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Giày Cuồng Nộ"
     },
     {
       "id": "1q6W0paV0TiEdBWOBJUlTylLSGqonNuIx",
       "name": "Screenshot_2026-12-11-21-54-20-735_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1030461,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Giày Thủy Ngân"
     },
     {
       "id": "1vm9KibXBrQC2MLot_aDctjQdkaKb7r4t",
       "name": "Screenshot_2026-12-11-21-54-22-102_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1034238,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Giày Thép Gai"
     },
     {
       "id": "1RmwVZuPCqO1SWCIU7OYX35JcS8vq8n2n",
       "name": "Screenshot_2026-12-11-21-54-23-583_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1092501,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Giày Năng Lượng"
     },
     {
       "id": "1oajGZ-OnLY6yaPm4OyRgu_LaEczUrNUq",
       "name": "Screenshot_2026-12-11-21-54-25-180_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1016152,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Giày Năng Động"
     },
     {
       "id": "16XlkAStrMjHSB7GCxkYTm_gHEqZO2V89",
       "name": "Screenshot_2026-12-11-21-55-30-872_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1077566,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "duplicate_tooltip_read",
+      "entity_candidate": "Giày Phàm Ăn",
+      "note": "Same named item and visible fields; retained as corroborating locator, no separate item."
     },
     {
       "id": "1OJbBCfvUEGCGCp0_jBJRs6YT0Rw0v5gk",
       "name": "Screenshot_2026-12-11-21-56-11-685_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1032135,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Giày Phàm Ăn"
     },
     {
       "id": "1sWVNOFn9cRIlBZcvMurrqjV6PGJrZJC9",
       "name": "Screenshot_2026-12-11-21-56-13-980_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1044004,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Giày Khai Sáng Ionia"
     },
     {
       "id": "1V5bzZWTYr7aBWXH-hLcFGG2N2RBgo6oe",
       "name": "Screenshot_2026-12-11-21-56-16-211_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1036718,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Giày Cuồng Nộ"
     },
     {
       "id": "1IaYZjBocRGTGzgRD1ih704liAdbAbMUg",
       "name": "Screenshot_2026-12-11-21-56-17-640_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1036661,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Giày Thủy Ngân"
     },
     {
       "id": "1tJjtTKz9lKdlyPXa7XTa16rnu1zVEZT9",
       "name": "Screenshot_2026-12-11-21-56-19-232_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1035787,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Giày Thép Gai"
     },
     {
       "id": "1-yMqMnehJrSCbW2fi3IQypkIX7AYYskL",
       "name": "Screenshot_2026-12-11-21-56-20-752_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1035231,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Giày Năng Lượng"
     },
     {
       "id": "1gpPePeUNjDK0eL7X9TNOR5nPt9zjDTHK",
       "name": "Screenshot_2026-12-11-21-56-22-470_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1026804,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Giày Năng Động"
     },
     {
       "id": "1RJ2MkEyHZgpm1VgWxzwn0uYNFKC2xcdc",
       "name": "Screenshot_2026-12-11-21-56-40-922_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1118217,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Dây Chuyền Sự Sống"
     },
     {
       "id": "1CSYLXEKbA8i051rWi-CnxCFMfc1L1StD",
       "name": "Screenshot_2026-12-11-21-56-43-449_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1162530,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Nắm Đấm của Jaurim"
     },
     {
       "id": "1Wfz1HsxjJ-SnGK-RScVeIK9E15z7uh-t",
       "name": "Screenshot_2026-12-11-21-56-45-167_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1142332,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Tàn Tích Bami"
     },
     {
       "id": "18UKcuLXsMhDJLcg3PujDl1xJXrxV3hbs",
       "name": "Screenshot_2026-12-11-21-56-46-961_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1131826,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Áo Choàng Ám Ảnh"
     },
     {
       "id": "16sZwXVDS6uVnoIZ-oqKPNbsGvU3USOSk",
       "name": "Screenshot_2026-12-11-21-56-48-504_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1118567,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Đá Vĩnh Hằng"
     },
     {
       "id": "1YMrVVzZcq0-0FrPI4gBbaSFXtVI6LKhS",
       "name": "Screenshot_2026-12-11-21-56-50-219_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1120012,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Giáp Cai Ngục"
     },
     {
       "id": "1EvZcYDrwRe3GNfHNEmZEq3wNIanWLP0G",
       "name": "Screenshot_2026-12-11-21-56-51-593_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1115545,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Khiên Mãnh Sư"
     },
     {
       "id": "1o8Lx4rPND141Q-5XuZUKFFuylID7yzbf",
       "name": "Screenshot_2026-12-11-21-56-53-241_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1101261,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Áo Choàng Gai"
     },
     {
       "id": "15tYt2BkeH2uCOQzDU0L5VSKpgBrNkeNz",
       "name": "Screenshot_2026-12-11-21-56-54-650_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1141180,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Đai Khổng Lồ"
     },
     {
       "id": "1nof49tFMSGrZSFFW_Xp0a03p9DkfnVnD",
       "name": "Screenshot_2026-12-11-21-56-56-154_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1151877,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Hỏa Ngọc"
     },
     {
       "id": "1aBMpPXBtWpi_L_2cjAiC1zIK0QWWP2IK",
@@ -1283,9 +1325,19 @@
         "cooldown_seconds": 65
       },
       "source_file_ids": [
-        "1LWUI56mg6v2YNGK7fQCMaxCKafiFzN7g"
+        "1LWUI56mg6v2YNGK7fQCMaxCKafiFzN7g",
+        "1RJ2MkEyHZgpm1VgWxzwn0uYNFKC2xcdc"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1RJ2MkEyHZgpm1VgWxzwn0uYNFKC2xcdc",
+        "components_icon_candidates": [
+          "Sách Cũ",
+          "Áo Choàng Kháng Phép (icon candidate)"
+        ],
+        "visible_upgrade_icon_count": 1,
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+      }
     },
     {
       "entity_candidate": "Gậy Quá Khổ",
@@ -1376,9 +1428,19 @@
         "health_restore_cap_per_event": 15
       },
       "source_file_ids": [
-        "13dwhPOYNKVOJqR4wlMR5PRsX9CX42_OV"
+        "13dwhPOYNKVOJqR4wlMR5PRsX9CX42_OV",
+        "1PuCAK-s8cYbeuUHOzbaAcWyS4dvV-SX3",
+        "16sZwXVDS6uVnoIZ-oqKPNbsGvU3USOSk"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "16sZwXVDS6uVnoIZ-oqKPNbsGvU3USOSk",
+        "components_icon_candidates": [
+          "Hồng Ngọc"
+        ],
+        "visible_upgrade_icon_count": 1,
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+      }
     },
     {
       "entity_candidate": "Hỏa Ngọc",
@@ -1390,9 +1452,19 @@
         "ability_haste": 10
       },
       "source_file_ids": [
-        "1oEPUNukscssm6p53hw_owRRVSB1kBL6f"
+        "1oEPUNukscssm6p53hw_owRRVSB1kBL6f",
+        "1brPmJXPX00oO8EANLlpnLdjpMYoekGM0",
+        "1nof49tFMSGrZSFFW_Xp0a03p9DkfnVnD"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1nof49tFMSGrZSFFW_Xp0a03p9DkfnVnD",
+        "components_icon_candidates": [
+          "Hồng Ngọc"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+      }
     },
     {
       "entity_candidate": "Ngọc Hư Vô",
@@ -1540,6 +1612,445 @@
         "1MyQczNLu-WcQTWPzweefCKRQmsPnsGa5"
       ],
       "prior_intake_matches": []
+    },
+    {
+      "entity_candidate": "Nắm Đấm của Jaurim",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "intermediate",
+      "price_gold": 1200,
+      "stats": {
+        "max_health": 200,
+        "attack_damage": 15
+      },
+      "source_file_ids": [
+        "1SFM_bF_z24DHT9WlfeLZ8v16oR8S0HvF",
+        "1CSYLXEKbA8i051rWi-CnxCFMfc1L1StD"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1CSYLXEKbA8i051rWi-CnxCFMfc1L1StD",
+        "components_icon_candidates": [
+          "Hồng Ngọc",
+          "Kiếm Dài"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+      }
+    },
+    {
+      "entity_candidate": "Tàn Tích Bami",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "intermediate",
+      "price_gold": 1200,
+      "stats": {
+        "max_health": 250,
+        "ability_haste": 5
+      },
+      "effect": {
+        "nearby_enemy_magic_damage_per_second_range": [
+          10,
+          20
+        ],
+        "minion_monster_damage_multiplier": 1.15
+      },
+      "source_file_ids": [
+        "1Uv-hinGTAemrOfkK8zcuQz16ZpEzg39d",
+        "1Wfz1HsxjJ-SnGK-RScVeIK9E15z7uh-t"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1Wfz1HsxjJ-SnGK-RScVeIK9E15z7uh-t",
+        "components_icon_candidates": [
+          "Hồng Ngọc",
+          "green ring (icon; identity pending)"
+        ],
+        "visible_upgrade_icon_count": 2,
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+      }
+    },
+    {
+      "entity_candidate": "Áo Choàng Ám Ảnh",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "intermediate",
+      "price_gold": 1100,
+      "stats": {
+        "max_health": 175,
+        "magic_resistance": 20
+      },
+      "effect": {
+        "trigger": "damage received from enemy champion",
+        "health_regeneration_increase_fraction": 1.5,
+        "duration_seconds": 10
+      },
+      "source_file_ids": [
+        "1-AXPkqMGqxa2sJiXmv55E6Az6M05B0iO",
+        "18UKcuLXsMhDJLcg3PujDl1xJXrxV3hbs"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "18UKcuLXsMhDJLcg3PujDl1xJXrxV3hbs",
+        "components_icon_candidates": [
+          "Áo Choàng Kháng Phép (icon candidate)"
+        ],
+        "visible_upgrade_icon_count": 2,
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+      }
+    },
+    {
+      "entity_candidate": "Giáp Cai Ngục",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "intermediate",
+      "price_gold": 1050,
+      "stats": {
+        "armor": 35
+      },
+      "effect": {
+        "trigger": "hit by basic attack",
+        "attacker_attack_speed_reduction_fraction": 0.15,
+        "duration_seconds": 1.5
+      },
+      "source_file_ids": [
+        "1X4DD1alcfw4jdEt8UxiwSA5siTBqV6tu",
+        "1YMrVVzZcq0-0FrPI4gBbaSFXtVI6LKhS"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1YMrVVzZcq0-0FrPI4gBbaSFXtVI6LKhS",
+        "components_icon_candidates": [
+          "Giáp Lụa"
+        ],
+        "visible_upgrade_icon_count": 2,
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+      }
+    },
+    {
+      "entity_candidate": "Khiên Mãnh Sư",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "intermediate",
+      "price_gold": 1000,
+      "stats": {
+        "armor": 20,
+        "max_mana": 150,
+        "ability_haste": 10
+      },
+      "source_file_ids": [
+        "1v0h6KF80cc_tijGbmRcN8HUG3lNuHGJw",
+        "1EvZcYDrwRe3GNfHNEmZEq3wNIanWLP0G"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1EvZcYDrwRe3GNfHNEmZEq3wNIanWLP0G",
+        "components_icon_candidates": [
+          "Giáp Lụa"
+        ],
+        "visible_upgrade_icon_count": 2,
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+      }
+    },
+    {
+      "entity_candidate": "Áo Choàng Gai",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "intermediate",
+      "price_gold": 1000,
+      "stats": {
+        "armor": 30
+      },
+      "effect": {
+        "trigger": "when attacked",
+        "retaliation_magic_damage": {
+          "base": 4,
+          "bonus_armor_ratio": 0.06
+        },
+        "grievous_wounds_fraction": 0.4,
+        "duration_seconds": 3,
+        "grievous_wounds_trigger": "enemy champion hits holder or holder damages that champion"
+      },
+      "source_file_ids": [
+        "1H6sOycDcGMmWOm7w1D92f11PL6xlkbUl",
+        "1o8Lx4rPND141Q-5XuZUKFFuylID7yzbf"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1o8Lx4rPND141Q-5XuZUKFFuylID7yzbf",
+        "components_icon_candidates": [
+          "Giáp Lụa"
+        ],
+        "visible_upgrade_icon_count": 1,
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+      }
+    },
+    {
+      "entity_candidate": "Đai Khổng Lồ",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "intermediate",
+      "price_gold": 1000,
+      "stats": {
+        "max_health": 300
+      },
+      "source_file_ids": [
+        "1uyCBmy8CvrI54VRJgzx7LmdyIuIK9UFa",
+        "15tYt2BkeH2uCOQzDU0L5VSKpgBrNkeNz"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "15tYt2BkeH2uCOQzDU0L5VSKpgBrNkeNz",
+        "components_icon_candidates": [
+          "Hồng Ngọc"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+      }
+    },
+    {
+      "entity_candidate": "Áo Choàng Bạc",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "intermediate",
+      "price_gold": 900,
+      "stats": {
+        "magic_resistance": 40
+      },
+      "source_file_ids": [
+        "1aX3AW-klB-LElPYheagq1dlQqXXrgqaY"
+      ],
+      "prior_intake_matches": []
+    },
+    {
+      "entity_candidate": "Đai Thanh Thoát",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "intermediate",
+      "price_gold": 900,
+      "stats": {
+        "max_health": 150,
+        "move_speed_fraction": 0.04
+      },
+      "source_file_ids": [
+        "1jndSbWChURcToodgPjJ_p7sHVzpmmxo9"
+      ],
+      "prior_intake_matches": []
+    },
+    {
+      "entity_candidate": "Giáp Lưới",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "intermediate",
+      "price_gold": 900,
+      "stats": {
+        "armor": 40
+      },
+      "source_file_ids": [
+        "1hzfGcL1zM7EdXbimeH2UaBBfqTUUNaty"
+      ],
+      "prior_intake_matches": []
+    },
+    {
+      "entity_candidate": "Giày Phàm Ăn",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "boots",
+      "price_gold": 1000,
+      "stats": {
+        "move_speed_flat": 45
+      },
+      "effect": {
+        "adaptive_attack_damage": 12,
+        "adaptive_ability_power": 20,
+        "base_omnivamp_fraction": 0.05,
+        "omnivamp_per_champion_takedown_fraction": 0.005,
+        "additional_omnivamp_cap_fraction": 0.05
+      },
+      "source_file_ids": [
+        "1PMlzsmfyExNi7AIvRnQ0o14zLGCOd-Ll",
+        "16XlkAStrMjHSB7GCxkYTm_gHEqZO2V89",
+        "1OJbBCfvUEGCGCp0_jBJRs6YT0Rw0v5gk"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1OJbBCfvUEGCGCp0_jBJRs6YT0Rw0v5gk",
+        "components_icon_candidates": [
+          "Giày cơ bản"
+        ],
+        "visible_upgrade_icon_count": 1,
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+      }
+    },
+    {
+      "entity_candidate": "Giày Khai Sáng Ionia",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "boots",
+      "price_gold": 1000,
+      "stats": {
+        "mana_regeneration_bonus_fraction": 0.5,
+        "ability_haste": 15,
+        "move_speed_flat": 45
+      },
+      "effect": {
+        "summoner_spell_cooldown_reduction_fraction": 0.15
+      },
+      "source_file_ids": [
+        "1Oa8j0squJBd4gP3kFcXUHtcMN_V00r_M",
+        "1sWVNOFn9cRIlBZcvMurrqjV6PGJrZJC9"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1sWVNOFn9cRIlBZcvMurrqjV6PGJrZJC9",
+        "components_icon_candidates": [
+          "Giày cơ bản",
+          "green ring (icon; identity pending)"
+        ],
+        "visible_upgrade_icon_count": 1,
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+      }
+    },
+    {
+      "entity_candidate": "Giày Cuồng Nộ",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "boots",
+      "price_gold": 1200,
+      "stats": {
+        "attack_speed_fraction": 0.3,
+        "move_speed_flat": 45
+      },
+      "effect": {
+        "health_restored_per_basic_attack_hit": 5
+      },
+      "source_file_ids": [
+        "1U8qW9CDeM-rw1VhFSPK2sRtRlliri-d0",
+        "1V5bzZWTYr7aBWXH-hLcFGG2N2RBgo6oe"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1V5bzZWTYr7aBWXH-hLcFGG2N2RBgo6oe",
+        "components_icon_candidates": [
+          "Giày cơ bản",
+          "Dao Găm"
+        ],
+        "visible_upgrade_icon_count": 1,
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+      }
+    },
+    {
+      "entity_candidate": "Giày Thủy Ngân",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "boots",
+      "price_gold": 1200,
+      "stats": {
+        "max_health": 150,
+        "magic_resistance": 25,
+        "tenacity_fraction": 0.3,
+        "move_speed_flat": 45
+      },
+      "source_file_ids": [
+        "1q6W0paV0TiEdBWOBJUlTylLSGqonNuIx",
+        "1IaYZjBocRGTGzgRD1ih704liAdbAbMUg"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1IaYZjBocRGTGzgRD1ih704liAdbAbMUg",
+        "components_icon_candidates": [
+          "Giày cơ bản",
+          "Hồng Ngọc"
+        ],
+        "visible_upgrade_icon_count": 1,
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+      }
+    },
+    {
+      "entity_candidate": "Giày Thép Gai",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "boots",
+      "price_gold": 1200,
+      "stats": {
+        "max_health": 150,
+        "armor": 25,
+        "move_speed_flat": 45
+      },
+      "effect": {
+        "champion_basic_attack_damage_reduction_fraction": 0.1
+      },
+      "source_file_ids": [
+        "1vm9KibXBrQC2MLot_aDctjQdkaKb7r4t",
+        "1tJjtTKz9lKdlyPXa7XTa16rnu1zVEZT9"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1tJjtTKz9lKdlyPXa7XTa16rnu1zVEZT9",
+        "components_icon_candidates": [
+          "Giày cơ bản",
+          "Hồng Ngọc"
+        ],
+        "visible_upgrade_icon_count": 1,
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+      }
+    },
+    {
+      "entity_candidate": "Giày Năng Lượng",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "boots",
+      "price_gold": 1200,
+      "stats": {
+        "ability_power": 25,
+        "magic_penetration_flat": 8,
+        "mana_regeneration_bonus_fraction": 0.75,
+        "move_speed_flat": 45
+      },
+      "effect": {
+        "manaless_base_health_regeneration_bonus_fraction": 0.5,
+        "bonus_true_damage_to_minions": 18,
+        "trigger": "basic attack or active ability"
+      },
+      "source_file_ids": [
+        "1RmwVZuPCqO1SWCIU7OYX35JcS8vq8n2n",
+        "1-yMqMnehJrSCbW2fi3IQypkIX7AYYskL"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1-yMqMnehJrSCbW2fi3IQypkIX7AYYskL",
+        "components_icon_candidates": [
+          "Giày cơ bản",
+          "Sách Cũ"
+        ],
+        "visible_upgrade_icon_count": 1,
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+      }
+    },
+    {
+      "entity_candidate": "Giày Năng Động",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "boots",
+      "price_gold": 1200,
+      "stats": {
+        "attack_damage": 15,
+        "armor_penetration_flat": 10,
+        "move_speed_flat": 45
+      },
+      "source_file_ids": [
+        "1oajGZ-OnLY6yaPm4OyRgu_LaEczUrNUq",
+        "1gpPePeUNjDK0eL7X9TNOR5nPt9zjDTHK"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1gpPePeUNjDK0eL7X9TNOR5nPt9zjDTHK",
+        "components_icon_candidates": [
+          "Giày cơ bản",
+          "Kiếm Dài"
+        ],
+        "visible_upgrade_icon_count": 1,
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+      }
+    }
+  ],
+  "continuation_batches": [
+    {
+      "baseline": "d472121dd4bb7e7424ca2a4f498ddac42508403b",
+      "reviewed_new": 37,
+      "new_named_items": 17,
+      "duplicate_tooltips": 3,
+      "recipe_panels": 17,
+      "baseline_ci": {
+        "core": "success",
+        "strategy": "success",
+        "laboratory": "success",
+        "yi_lab": "failure"
+      },
+      "scope": "documentary only; no raw images, no runtime changes"
     }
   ]
 }
