@@ -13457,5 +13457,2371 @@
       "Previous generic on-hit pool includes an Ardent effect; this batch treats Ardent as an other-ally-triggered buff, not unconditional personal on-hit. Historical metric retained.",
       "General haste formula is conditional mathematical model, not a new verified item or ability cooldown rule."
     ]
+  },
+  "temporal_event_expansion": {
+    "baseline": "b939f4e592f3373639c105aca21822f27f9a5d41",
+    "policy": "Material event families with positive exact-source membership. Some mixed event pools deliberately express negative boundaries, not a shared proc rule. Historical patch identity and purchase exclusions preserved. No new external source evidence or current pair admission.",
+    "pools": {
+      "attack_counter_events": {
+        "members": {
+          "item:blade-of-the-ruined-king": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "drain_hit_count",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/blade-of-the-ruined-king"
+            }
+          ],
+          "item:fiendhunter-bolts": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-fiendhunter-bolts-effect-rule-20261209"
+            }
+          ],
+          "item:guinsoo-s-rageblade": [
+            {
+              "kind": "ledger",
+              "claim_id": "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209"
+            }
+          ],
+          "item:heartsteel": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "charged_attack_enemy_champion",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/heartsteel"
+            }
+          ],
+          "item:kraken-slayer": [
+            {
+              "kind": "ledger",
+              "claim_id": "accel-7.3-item-kraken-slayer-effect-rule-20261209"
+            }
+          ],
+          "item:phantom-dancer": [
+            {
+              "kind": "ledger",
+              "claim_id": "accel-7.3-item-phantom-dancer-effect-rule-20261209"
+            }
+          ],
+          "item:sundered-sky": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "first_attack_on_enemy_champion",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/sundered-sky"
+            }
+          ],
+          "item:yun-tal-wildarrows": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-yun-tal-wildarrows-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "attack_cd_recovery": {
+        "members": {
+          "item:kircheis-shard": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.3-item-kircheis-shard-effect-rule-20261209"
+            }
+          ],
+          "item:navori-quickblades": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209"
+            }
+          ],
+          "item:yun-tal-wildarrows": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-yun-tal-wildarrows-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "basic_ability_cast_trigger": {
+        "members": {
+          "item:divine-sunderer": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "ability_then_next_attack_trigger",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/divine-sunderer"
+            }
+          ],
+          "item:dusk-and-dawn": [
+            {
+              "kind": "ledger",
+              "claim_id": "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209"
+            }
+          ],
+          "item:essence-reaver": [
+            {
+              "kind": "ledger",
+              "claim_id": "accel-7.3-item-essence-reaver-effect-rule-20261209"
+            }
+          ],
+          "item:fated-ashes": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "damaging_ability_trigger",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/fated-ashes"
+            }
+          ],
+          "item:iceborn-gauntlet": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "ability_then_next_attack_trigger",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/iceborn-gauntlet"
+            }
+          ],
+          "item:lich-bane": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "ability_then_next_attack_trigger",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/lich-bane"
+            }
+          ],
+          "item:luden-s-echo": [
+            {
+              "kind": "ledger",
+              "claim_id": "targeted-7.3-item-luden-s-echo-effect-rule-20261209"
+            }
+          ],
+          "item:rylai-s-crystal-scepter": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "damaging_ability_trigger",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/rylais-crystal-scepter"
+            }
+          ],
+          "item:sheen": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "ability_then_next_attack_trigger",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/sheen"
+            }
+          ],
+          "item:spear-of-shojin": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "ability_damage_enemy_or_monster_trigger",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/spear-of-shojin"
+            }
+          ],
+          "item:trinity-force": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "ability_then_next_attack_trigger",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/trinity-force"
+            }
+          ]
+        }
+      },
+      "energized_items": {
+        "members": {
+          "item:rapid-firecannon": [
+            {
+              "kind": "ledger",
+              "claim_id": "accel-7.3-item-rapid-firecannon-effect-rule-20261209"
+            }
+          ],
+          "item:statikk-shiv": [
+            {
+              "kind": "ledger",
+              "claim_id": "accel-7.3-item-statikk-shiv-effect-rule-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "accel-7.3b-item-statikk-shiv-effect-rule-20261209"
+            }
+          ],
+          "item:stormrazor": [
+            {
+              "kind": "ledger",
+              "claim_id": "accel-7.3-item-stormrazor-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "secondary_delivery": {
+        "members": {
+          "item:luden-s-echo": [
+            {
+              "kind": "ledger",
+              "claim_id": "targeted-7.3-item-luden-s-echo-effect-rule-20261209"
+            }
+          ],
+          "item:statikk-shiv": [
+            {
+              "kind": "ledger",
+              "claim_id": "accel-7.3-item-statikk-shiv-effect-rule-20261209"
+            }
+          ],
+          "item:stormsurge": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-stormsurge-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "target_range_change": {
+        "members": {
+          "item:hexoptics-c44": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-hexoptics-c44-effect-attack-range-bonus-20261209"
+            }
+          ],
+          "item:rapid-firecannon": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-rapid-firecannon-effect-attack-range-ratio-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "accel-7.3-item-rapid-firecannon-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "crit_growth": {
+        "members": {
+          "item:yun-tal-wildarrows": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-yun-tal-wildarrows-effect-crit-per-attack-ranged-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-yun-tal-wildarrows-effect-crit-stack-cap-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-yun-tal-wildarrows-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "takedown_effect": {
+        "members": {
+          "item:cryptbloom": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-cryptbloom-effect-takedown-credit-window-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-cryptbloom-effect-rule-20261209"
+            }
+          ],
+          "item:death-s-dance": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "defy_clears_remaining_storage",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/deaths-dance"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-death-s-dance-effect-takedown-credit-window-20261209"
+            }
+          ],
+          "item:duskblade-of-draktharr": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "champion_takedown_refresh",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/duskblade-of-draktharr"
+            }
+          ],
+          "item:gluttonous-greaves": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-gluttonous-greaves-effect-takedown-omnivamp-per-stack-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-gluttonous-greaves-effect-rule-20261209"
+            }
+          ],
+          "item:hexoptics-c44": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-hexoptics-c44-effect-takedown-credit-window-20261209"
+            }
+          ],
+          "item:immortal-treads": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-immortal-treads-effect-takedown-omnivamp-per-stack-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "parameter-7.2-item-immortal-treads-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "enemy_death_branch": {
+        "members": {
+          "item:stormsurge": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-stormsurge-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "combat_ramp": {
+        "members": {
+          "item:amaranth-s-twinguard": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.3-item-amaranth-s-twinguard-effect-rule-20261209"
+            }
+          ],
+          "item:force-of-nature": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.3-item-force-of-nature-effect-rule-20261209"
+            }
+          ],
+          "item:liandry-s-torment": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-liandry-s-torment-effect-rule-20261209"
+            }
+          ],
+          "item:riftmaker": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-riftmaker-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "periodic_enemy_damage": {
+        "members": {
+          "item:bami-s-cinder": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "period_seconds",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/bamis-cinder"
+            }
+          ],
+          "item:fated-ashes": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "damage_over_duration",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/fated-ashes"
+            }
+          ],
+          "item:liandry-s-torment": [
+            {
+              "kind": "ledger",
+              "claim_id": "wide4-7.0-item-liandry-s-torment-effect-rule-20261209"
+            }
+          ],
+          "item:unending-despair": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.0d-item-unending-despair-effect-rule-20261209"
+            }
+          ],
+          "item:zeke-s-convergence": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-zeke-s-convergence-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "periodic_ally_heal": {
+        "members": {
+          "item:diadem-of-songs": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-diadem-of-songs-effect-rule-20261209"
+            }
+          ],
+          "item:radiant-virtue": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "heal_owner_max_health_per_second_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/radiant-virtue"
+            }
+          ],
+          "item:redemption": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.0-item-redemption-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "combat_exit_recovery": {
+        "members": {
+          "item:armorcrusher-boots": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "out_of_combat_trigger",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/armorcrusher-boots"
+            }
+          ],
+          "item:maw-of-malmortius": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "omnivamp_until_combat_ends",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/maw-of-malmortius"
+            }
+          ],
+          "item:warmog-s-armor": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "no_damage_seconds",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/warmogs-armor"
+            }
+          ],
+          "item:youmuu-s-ghostblade": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-youmuu-s-ghostblade-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "movement_stat": {
+        "members": {
+          "item:aether-wisp": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "movement_speed_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/aether-wisp"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-aether-wisp-stats-movement-speed-bonus-20261209"
+            }
+          ],
+          "item:ardent-censer": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-ardent-censer-stats-movement-speed-bonus-20261209"
+            }
+          ],
+          "item:armorcrusher-boots": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "movement_speed",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/armorcrusher-boots"
+            }
+          ],
+          "item:boots-of-dynamism": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "movement_speed",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/boots-of-dynamism"
+            }
+          ],
+          "item:boots-of-mana": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "movement_speed",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/boots-of-mana"
+            }
+          ],
+          "item:cosmic-drive": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-cosmic-drive-stats-movement-speed-bonus-20261209"
+            }
+          ],
+          "item:dead-man-s-plate": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-dead-man-s-plate-stats-movement-speed-bonus-20261209"
+            }
+          ],
+          "item:fiendhunter-bolts": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-fiendhunter-bolts-stats-movement-speed-bonus-20261209"
+            }
+          ],
+          "item:galeforce": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "movement_speed_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/galeforce"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-galeforce-stats-movement-speed-bonus-20261209"
+            }
+          ],
+          "item:ionian-boots-of-lucidity": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "movement_speed",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/ionian-boots-of-lucidity"
+            }
+          ],
+          "item:lich-bane": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "movement_speed_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/lich-bane"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "7.3f-lich-ms"
+            }
+          ],
+          "item:mercury-s-treads": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "movement_speed",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/mercurys-treads"
+            }
+          ],
+          "item:navori-quickblades": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.1b-item-navori-quickblades-stats-movement-speed-bonus-20261209"
+            }
+          ],
+          "item:phantom-dancer": [
+            {
+              "kind": "ledger",
+              "claim_id": "7.3-pd-ms"
+            }
+          ],
+          "item:rapid-firecannon": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-rapid-firecannon-stats-movement-speed-bonus-20261209"
+            }
+          ],
+          "item:runaan-s-hurricane": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-runaan-s-hurricane-stats-movement-speed-bonus-20261209"
+            }
+          ],
+          "item:shurelya-s-battlesong": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "movement_speed_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/shurelyas-battlesong"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-shurelya-s-battlesong-stats-movement-speed-bonus-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.3-item-shurelya-s-battlesong-stats-movement-speed-bonus-20261209"
+            }
+          ],
+          "item:stormsurge": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-stormsurge-stats-movement-speed-bonus-20261209"
+            }
+          ],
+          "item:winged-moonplate": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "movement_speed_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/winged-moonplate"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-winged-moonplate-stats-movement-speed-bonus-20261209"
+            }
+          ],
+          "item:youmuu-s-ghostblade": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-youmuu-s-ghostblade-stats-movement-speed-bonus-20261209"
+            }
+          ],
+          "item:zeal": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "movement_speed_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/zeal"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-zeal-stats-movement-speed-bonus-20261209"
+            }
+          ]
+        }
+      },
+      "personal_movement_effect": {
+        "members": {
+          "item:armorcrusher-boots": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "out_of_combat_movement_speed_flat",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/armorcrusher-boots"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-armorcrusher-boots-effect-bonus-movement-speed-flat-20261209"
+            }
+          ],
+          "item:cosmic-drive": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-cosmic-drive-effect-bonus-movement-speed-flat-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-cosmic-drive-effect-rule-20261209"
+            }
+          ],
+          "item:crimson-lucidity": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-crimson-lucidity-effect-movement-speed-melee-ratio-20261209"
+            }
+          ],
+          "item:experimental-hexplate": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "movement_speed_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/experimental-hexplate"
+            }
+          ],
+          "item:gunmetal-greaves": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-gunmetal-greaves-effect-movement-speed-melee-ratio-20261209"
+            }
+          ],
+          "item:mantle-of-the-twelfth-hour": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "temporary_movement_speed_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/mantle-of-the-twelfth-hour"
+            }
+          ],
+          "item:phage": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-phage-effect-bonus-movement-speed-flat-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-phage-effect-movement-speed-ranged-flat-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-phage-effect-rule-20261209"
+            }
+          ],
+          "item:phantom-dancer": [
+            {
+              "kind": "ledger",
+              "claim_id": "accel-7.3-item-phantom-dancer-effect-rule-20261209"
+            }
+          ],
+          "item:randuin-s-omen": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "movement_per_stack_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/randuins-omen"
+            }
+          ],
+          "item:stormrazor": [
+            {
+              "kind": "ledger",
+              "claim_id": "accel-7.3-item-stormrazor-effect-rule-20261209"
+            }
+          ],
+          "item:stridebreaker": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "temporary_movement_speed",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/stridebreaker"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-7.2-item-stridebreaker-effect-bonus-movement-speed-flat-20261209"
+            }
+          ],
+          "item:trinity-force": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "valor_on_hit_movement_speed",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/trinity-force"
+            }
+          ],
+          "item:youmuu-s-ghostblade": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-youmuu-s-ghostblade-effect-bonus-movement-speed-flat-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-youmuu-s-ghostblade-effect-movement-speed-ranged-flat-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-youmuu-s-ghostblade-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "ally_movement_effect": {
+        "members": {
+          "item:shurelya-s-battlesong": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "nearby_ally_target",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/shurelyas-battlesong"
+            }
+          ]
+        }
+      },
+      "slow_delivery": {
+        "members": {
+          "item:blade-of-the-ruined-king": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "drain_slow_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/blade-of-the-ruined-king"
+            }
+          ],
+          "item:duskblade-of-draktharr": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "slow_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/duskblade-of-draktharr"
+            }
+          ],
+          "item:iceborn-gauntlet": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "slow_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/iceborn-gauntlet"
+            }
+          ],
+          "item:rylai-s-crystal-scepter": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "slow_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/rylais-crystal-scepter"
+            }
+          ],
+          "item:serylda-s-grudge": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-serylda-s-grudge-effect-rule-20261209"
+            }
+          ],
+          "item:stridebreaker": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "slow_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/stridebreaker"
+            }
+          ],
+          "item:zeke-s-convergence": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-zeke-s-convergence-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "tenacity_stat": {
+        "members": {
+          "item:chainlaced-crushers": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-chainlaced-crushers-stats-tenacity-20261209"
+            }
+          ],
+          "item:mercury-s-treads": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "tenacity_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/mercurys-treads"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-mercury-s-treads-stats-tenacity-20261209"
+            }
+          ],
+          "item:sterak-s-gage": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "tenacity_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/steraks-gage"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "targeted-7.3-item-sterak-s-gage-stats-tenacity-20261209"
+            }
+          ]
+        }
+      },
+      "slow_resistance": {
+        "members": {
+          "item:mercurial-scimitar": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "temporary_slow_resist_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/mercurial-scimitar"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-mercurial-scimitar-effect-slow-resistance-ratio-20261209"
+            }
+          ],
+          "item:quicksilver-sash": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "temporary_slow_resist_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/quicksilver-sash"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-quicksilver-sash-effect-slow-resistance-ratio-20261209"
+            }
+          ],
+          "item:randuin-s-omen": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "slow_resist_per_stack_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/randuins-omen"
+            }
+          ]
+        }
+      },
+      "self_cleanse": {
+        "members": {
+          "item:mercurial-scimitar": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "self_cleanse_target",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/mercurial-scimitar"
+            }
+          ],
+          "item:quicksilver-sash": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "self_cleanse_target",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/quicksilver-sash"
+            }
+          ]
+        }
+      },
+      "ally_cleanse": {
+        "members": {
+          "item:mikael-s-blessing": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "allied_champion_target",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/mikaels-blessing"
+            }
+          ]
+        }
+      },
+      "immobilization_response": {
+        "members": {
+          "item:dawnshroud": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "immobilize_or_be_immobilized_trigger",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/dawnshroud"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-4.0-item-dawnshroud-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "cc_mark": {
+        "members": {
+          "item:imperial-mandate": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.3-item-imperial-mandate-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "spell_denial": {
+        "members": {
+          "item:banshee-s-veil": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-banshee-s-veil-effect-rule-20261209"
+            }
+          ],
+          "item:edge-of-night": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "blocks_next_hostile_ability",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/edge-of-night"
+            }
+          ],
+          "item:verdant-barrier": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-verdant-barrier-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "mana_charge_events": {
+        "members": {
+          "item:archangel-s-staff": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "mana_per_trigger",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/archangels-staff"
+            }
+          ],
+          "item:manamune": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-manamune-effect-rule-20261209"
+            }
+          ],
+          "item:whispering-circlet": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-whispering-circlet-effect-rule-20261209"
+            }
+          ],
+          "item:winter-s-approach": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.3-item-winter-s-approach-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "mana_refund": {
+        "members": {
+          "item:archangel-s-staff": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "mana_refund_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/archangels-staff"
+            }
+          ],
+          "item:diadem-of-songs": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-diadem-of-songs-effect-mana-refund-ratio-20261209"
+            }
+          ],
+          "item:essence-reaver": [
+            {
+              "kind": "ledger",
+              "claim_id": "wide3-7.3-item-essence-reaver-effect-mana-refund-ratio-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "accel-7.3-item-essence-reaver-effect-rule-20261209"
+            }
+          ],
+          "item:manamune": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-manamune-effect-mana-refund-ratio-20261209"
+            }
+          ],
+          "item:muramana": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-muramana-effect-mana-refund-ratio-20261209"
+            }
+          ],
+          "item:rod-of-ages": [
+            {
+              "kind": "ledger",
+              "claim_id": "7.3f-rod-mana-refund"
+            }
+          ],
+          "item:seraph-s-embrace": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "mana_refund_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/seraphs-embrace"
+            }
+          ],
+          "item:whispering-circlet": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-whispering-circlet-effect-mana-refund-ratio-20261209"
+            }
+          ],
+          "item:winter-s-approach": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.3-item-winter-s-approach-effect-mana-refund-ratio-20261209"
+            }
+          ]
+        }
+      },
+      "mana_spend_heal": {
+        "members": {
+          "item:catalyst-of-aeons": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "heal_mana_spent_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/catalyst-of-aeons"
+            }
+          ],
+          "item:rod-of-ages": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "heal_mana_spent_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/rod-of-ages"
+            }
+          ]
+        }
+      },
+      "resistance_ramp": {
+        "members": {
+          "item:amaranth-s-twinguard": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.3-item-amaranth-s-twinguard-effect-rule-20261209"
+            }
+          ],
+          "item:dawnshroud": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "temporary_armor_amp_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/dawnshroud"
+            },
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "temporary_mr_amp_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/dawnshroud"
+            }
+          ],
+          "item:force-of-nature": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.3-item-force-of-nature-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "damage_after_heal_chain": {
+        "members": {
+          "item:ardent-censer": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-ardent-censer-effect-rule-20261209"
+            }
+          ],
+          "item:harmonic-echo": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.3-item-harmonic-echo-effect-rule-20261209"
+            }
+          ],
+          "item:staff-of-flowing-water": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-staff-of-flowing-water-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "ally_heal_chain_source": {
+        "members": {
+          "item:cryptbloom": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-cryptbloom-effect-rule-20261209"
+            }
+          ],
+          "item:diadem-of-songs": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-diadem-of-songs-effect-rule-20261209"
+            }
+          ],
+          "item:harmonic-echo": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.3-item-harmonic-echo-effect-rule-20261209"
+            }
+          ]
+        }
+      }
+    },
+    "root_rules": [
+      {
+        "id": "counter_classes",
+        "claim_ids": [
+          "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+          "accel-7.3-item-phantom-dancer-effect-rule-20261209",
+          "accel-7.3-item-kraken-slayer-effect-rule-20261209",
+          "riftitem-7.3-item-yun-tal-wildarrows-effect-rule-20261209",
+          "riftitem-7.3-item-fiendhunter-bolts-effect-rule-20261209"
+        ],
+        "documented_boundary": "7.3 basic-attack counters are separate from on-hit payloads: Rageblade extra delivery, Phantom Dancer stacks, Kraken third-attack event, Yun Tal permanent crit and Fiendhunter post-ultimate attacks each have distinct predicates.",
+        "unresolved": "Whether the trigger hit advances more than one counter, extra deliveries advance counters, missed attacks count, and counter resets/expiry remain pair-specific. Do not treat all on-hit or secondary events as basic attacks.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "cooldown_event_recovery",
+        "claim_ids": [
+          "breadth2-7.3-item-kircheis-shard-effect-rule-20261209",
+          "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209",
+          "riftitem-7.3-item-yun-tal-wildarrows-effect-rule-20261209"
+        ],
+        "documented_boundary": "Kircheis attacks reduce its own cooldown by a flat second; historical Navori reduces remaining basic ability cooldown by 15%; Yun Tal attacks/critical attacks shorten its own Flurry cooldown. These are not generic item haste.",
+        "unresolved": "Yun Tal crit reduction replacement versus addition, simultaneous reduction order, cooldown floors, first eligible event and current Navori continuity unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "energized_delivery",
+        "claim_ids": [
+          "accel-7.3-item-stormrazor-effect-rule-20261209",
+          "accel-7.3-item-rapid-firecannon-effect-rule-20261209",
+          "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+          "accel-7.3b-item-statikk-shiv-effect-rule-20261209"
+        ],
+        "documented_boundary": "Energized charge from attacks/movement is distinct from payload. Statikk 7.3b adds seven stacks per basic attack; RFC has 35% range bonus capped at 150; Stormrazor speed buff and Statikk bounce have separate effects.",
+        "unresolved": "Shared counter consumption, order, range check and secondary-target counter attribution unknown; patch magnitude changes do not establish charge behavior.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "secondary_target_events",
+        "claim_ids": [
+          "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+          "targeted-7.3-item-luden-s-echo-effect-rule-20261209",
+          "family-7.2-item-stormsurge-effect-rule-20261209",
+          "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209"
+        ],
+        "documented_boundary": "Statikk secondary targets receive on-hit effects; Luden has up to five additional targets and unused-slot bonus; Stormsurge early-death branch redirects damage. A delayed on-hit is not a new basic attack.",
+        "unresolved": "Target selection/ties, duplicate targets, recursive effects, same-time death, primary versus secondary packet attribution and item-specific trigger eligibility unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "death_credit",
+        "claim_ids": [
+          "itembreadth-7.2-item-cryptbloom-effect-rule-20261209",
+          "assetdepth-7.2-item-gluttonous-greaves-effect-rule-20261209",
+          "parameter-7.2-item-immortal-treads-effect-rule-20261209",
+          "family-7.2-item-stormsurge-effect-rule-20261209"
+        ],
+        "documented_boundary": "Cryptbloom requires owner damage within three seconds of champion death; historical boots grant omnivamp through takedown participation. Stormsurge early marked-target death is a separate predicate.",
+        "unresolved": "Kill versus assist attribution, simultaneous death, dead-owner effects, target attribution, refund and whether new healing precedes death's dance tick remain unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "combat_clock",
+        "claim_ids": [
+          "breadth2-7.3-item-amaranth-s-twinguard-effect-rule-20261209",
+          "breadth2-7.3-item-force-of-nature-effect-rule-20261209",
+          "family-7.2-item-riftmaker-effect-rule-20261209",
+          "family-7.2-item-liandry-s-torment-effect-rule-20261209",
+          "breadth2-7.0d-item-unending-despair-effect-rule-20261209",
+          "wide4-7.0-item-liandry-s-torment-effect-rule-20261209"
+        ],
+        "documented_boundary": "Amaranth historical five one-second stacks, Force of Nature four magic-damage stacks with refresh conditions, Riftmaker/Liandry combat ramp and Unending Despair periodic four-second tick have different clocks. Unending Despair 7.0d expressly excludes item haste.",
+        "unresolved": "Combat entry/exit predicate, initial tick phase, maximum-stack hit, stacking damage multipliers and duration refresh remain unknown. No extrapolation of historical Liandry Torment endpoints.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mobility_state",
+        "claim_ids": [
+          "itembreadth-7.3-item-phage-effect-rule-20261209",
+          "itembreadth-7.2-item-cosmic-drive-effect-rule-20261209",
+          "accel-7.3-item-stormrazor-effect-rule-20261209",
+          "riftitem-7.3-item-youmuu-s-ghostblade-effect-rule-20261209",
+          "accel-7.3-item-phantom-dancer-effect-rule-20261209"
+        ],
+        "documented_boundary": "Phage 7.3 nonstacking movement effect (ranged half), Cosmic Drive magic/true-damage speed, Youmuu out-of-combat delay, and Phantom Dancer attack stacks use different events.",
+        "unresolved": "Flat versus percentage speed ordering, movement soft caps, stacking across named effects and charge accumulation from temporary buffs unresolved. Phage nonstacking is not a universal rule.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "slow_and_cc_roles",
+        "claim_ids": [
+          "itembreadth-7.3-item-serylda-s-grudge-effect-rule-20261209",
+          "itembreadth-7.3-item-zeke-s-convergence-effect-rule-20261209",
+          "itemdepth2-4.0-item-dawnshroud-effect-rule-20261209",
+          "assetdepth-7.3-item-imperial-mandate-effect-rule-20261209"
+        ],
+        "documented_boundary": "Serylda 7.3 slow requires an eligible active ability/empowered attack and target below 60% health; Zeke ultimate event may wait for a nearby enemy; Dawnshroud immobilization and Mandate CC mark have distinct predicates.",
+        "unresolved": "A slow is not automatically immobilization. Exact status taxonomy, tenacity exclusions, cleanse effect on marks, trigger order and different-owner credit unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mana_event_windows",
+        "claim_ids": [
+          "itembreadth-7.3-item-manamune-effect-rule-20261209",
+          "breadth2-7.3-item-winter-s-approach-effect-rule-20261209",
+          "riftitem-7.3-item-whispering-circlet-effect-rule-20261209",
+          "accel-7.3-item-essence-reaver-effect-rule-20261209"
+        ],
+        "documented_boundary": "Manamune and Winter 7.3 charge 14 mana, up to three in ten seconds; Circlet two per ten seconds; 700 cap. Essence Reaver refund is a different resource event.",
+        "unresolved": "Rolling versus fixed window, initial phase, refund as charge/spend event, same cast, transforms and same-owner purchase restrictions unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ally_chain_clock",
+        "claim_ids": [
+          "itembreadth-7.2-item-cryptbloom-effect-rule-20261209",
+          "assetdepth-7.3-item-harmonic-echo-effect-rule-20261209",
+          "riftitem-7.3-item-diadem-of-songs-effect-rule-20261209",
+          "riftitem-7.3-item-ardent-censer-effect-rule-20261209",
+          "riftitem-7.3-item-staff-of-flowing-water-effect-rule-20261209"
+        ],
+        "documented_boundary": "Harmonic 7.3 chains heal or shield with fallback to original target; Diadem selects low-health ally on eligible periodic trigger; Staff/Censer require healing or shielding another ally.",
+        "unresolved": "Recursive cross-item healing, self/other owner credit, original-target fallback, periodic timer and duplicate recipient overlap unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      }
+    ],
+    "families": [
+      {
+        "id": "as_attack_counter",
+        "context": "same_owner",
+        "producer_pool": "attack_speed",
+        "consumer_pool": "attack_counter_events",
+        "root_rule": "counter_classes",
+        "question": "Frequency can change count over time only for eligible attacks; cap and windup separate.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "as_buff_counter",
+        "context": "same_owner",
+        "producer_pool": "personal_attack_speed_effect",
+        "consumer_pool": "attack_counter_events",
+        "root_rule": "counter_classes",
+        "question": "Buff window and eligible attack cadence, no extra hit credit.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ally_as_counter",
+        "context": "allied_distinct_owners",
+        "producer_pool": "ally_as_onhit_buff",
+        "consumer_pool": "attack_counter_events",
+        "root_rule": "counter_classes",
+        "question": "Eligible ally receives speed buff, not caster's counter.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "extra_onhit_counter_boundary",
+        "context": "same_owner",
+        "producer_pool": "extra_on_hit",
+        "consumer_pool": "attack_counter_events",
+        "root_rule": "counter_classes",
+        "question": "No independent basic attack credited just because extra on-hit resolves.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "crit_growth_special_branch",
+        "context": "same_owner",
+        "producer_pool": "crit_growth",
+        "consumer_pool": "special_crit",
+        "root_rule": "counter_classes",
+        "question": "Crit chance growth versus guaranteed/reduced multiplier branch.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "crit_growth_ordinary_branch",
+        "context": "same_owner",
+        "producer_pool": "crit_growth",
+        "consumer_pool": "ordinary_crit_multiplier",
+        "root_rule": "counter_classes",
+        "question": "Ordinary eligible crit only, overflow not inferred.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "crit_growth_defense",
+        "context": "opposing",
+        "producer_pool": "crit_growth",
+        "consumer_pool": "crit_defense",
+        "root_rule": "counter_classes",
+        "question": "Defender applies only eligible physical crit reduction.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "as_event_cd",
+        "context": "same_owner",
+        "producer_pool": "attack_speed",
+        "consumer_pool": "attack_cd_recovery",
+        "root_rule": "cooldown_event_recovery",
+        "question": "Attack cadence affects recovery events; no effect on generic item cooldown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "as_buff_event_cd",
+        "context": "same_owner",
+        "producer_pool": "personal_attack_speed_effect",
+        "consumer_pool": "attack_cd_recovery",
+        "root_rule": "cooldown_event_recovery",
+        "question": "Only eligible attacks during buff.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ally_as_event_cd",
+        "context": "allied_distinct_owners",
+        "producer_pool": "ally_as_onhit_buff",
+        "consumer_pool": "attack_cd_recovery",
+        "root_rule": "cooldown_event_recovery",
+        "question": "Recipient's attacks, not buff caster's attacks.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "crit_event_cd",
+        "context": "same_owner",
+        "producer_pool": "crit_chance",
+        "consumer_pool": "attack_cd_recovery",
+        "root_rule": "cooldown_event_recovery",
+        "question": "Yun Tal has explicit crit branch; other members are comparison boundaries, not crit-specific effects.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "haste_recovery",
+        "context": "same_owner",
+        "producer_pool": "ability_haste_stat",
+        "consumer_pool": "attack_cd_recovery",
+        "root_rule": "cooldown_event_recovery",
+        "question": "Navori remaining basic-ability cooldown versus haste; no generic item haste inference for other members.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "recovery_ability_event",
+        "context": "same_owner",
+        "producer_pool": "attack_cd_recovery",
+        "consumer_pool": "basic_ability_cast_trigger",
+        "root_rule": "cooldown_event_recovery",
+        "question": "More casts only if relevant basic cooldown is reduced; no automatic item proc reset.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "energized_attack_speed",
+        "context": "same_owner",
+        "producer_pool": "attack_speed",
+        "consumer_pool": "energized_items",
+        "root_rule": "energized_delivery",
+        "question": "Attack contribution to charge without assuming shared rate or cooldown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "energized_movement_stat",
+        "context": "same_owner",
+        "producer_pool": "movement_stat",
+        "consumer_pool": "energized_items",
+        "root_rule": "energized_delivery",
+        "question": "Distance traveled versus elapsed time; move-speed is not a charge value.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "energized_movement_effect",
+        "context": "same_owner",
+        "producer_pool": "personal_movement_effect",
+        "consumer_pool": "energized_items",
+        "root_rule": "energized_delivery",
+        "question": "Temporary move-speed and actual traveled distance separate.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "energized_ally_speed",
+        "context": "allied_distinct_owners",
+        "producer_pool": "ally_movement_effect",
+        "consumer_pool": "energized_items",
+        "root_rule": "energized_delivery",
+        "question": "Recipient travel, not caster movement, relevant to charge.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "energized_overlap",
+        "context": "same_owner",
+        "producer_pool": "energized_items",
+        "consumer_pool": "energized_items",
+        "root_rule": "energized_delivery",
+        "question": "Shared charge and simultaneous payload consumption unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "range_secondary_delivery",
+        "context": "same_owner",
+        "producer_pool": "target_range_change",
+        "consumer_pool": "secondary_delivery",
+        "root_rule": "secondary_target_events",
+        "question": "Primary attack range does not automatically extend secondary target search.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "range_attack_counter",
+        "context": "same_owner",
+        "producer_pool": "target_range_change",
+        "consumer_pool": "attack_counter_events",
+        "root_rule": "counter_classes",
+        "question": "Eligible target and attack access; no counter credit from increased range alone.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "secondary_onhit",
+        "context": "same_owner",
+        "producer_pool": "secondary_delivery",
+        "consumer_pool": "on_hit",
+        "root_rule": "secondary_target_events",
+        "question": "Statikk explicit on-hit eligibility, other secondary payloads require evidence; no blanket propagation.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "secondary_takedown",
+        "context": "same_owner",
+        "producer_pool": "secondary_delivery",
+        "consumer_pool": "takedown_effect",
+        "root_rule": "death_credit",
+        "question": "Damage credit per target, not each bounce counted as takedown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "secondary_death_branch",
+        "context": "same_owner",
+        "producer_pool": "secondary_delivery",
+        "consumer_pool": "enemy_death_branch",
+        "root_rule": "death_credit",
+        "question": "Mark and secondary-target death branch order.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "takedown_overlap",
+        "context": "same_owner",
+        "producer_pool": "takedown_effect",
+        "consumer_pool": "takedown_effect",
+        "root_rule": "death_credit",
+        "question": "Each documented takedown effect has own trigger and scope; no legality claim.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "takedown_allies",
+        "context": "allied_distinct_owners",
+        "producer_pool": "takedown_effect",
+        "consumer_pool": "takedown_effect",
+        "root_rule": "death_credit",
+        "question": "Separate damage participation of allied owners, not transferred kill credit.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "death_branch_credit",
+        "context": "allied_distinct_owners",
+        "producer_pool": "enemy_death_branch",
+        "consumer_pool": "takedown_effect",
+        "root_rule": "death_credit",
+        "question": "One ally's mark death branch versus another owner's qualifying credit.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "takedown_ally_chain",
+        "context": "same_owner",
+        "producer_pool": "takedown_effect",
+        "consumer_pool": "damage_after_heal_chain",
+        "root_rule": "ally_chain_clock",
+        "question": "Cryptbloom eligible ally heal only may trigger other-ally effects; other takedown effects not assumed to heal allies.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ramp_periodic",
+        "context": "same_owner",
+        "producer_pool": "combat_ramp",
+        "consumer_pool": "periodic_enemy_damage",
+        "root_rule": "combat_clock",
+        "question": "Combat timers and damage tick clocks remain separate.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ramp_resistance",
+        "context": "same_owner",
+        "producer_pool": "resistance_ramp",
+        "consumer_pool": "armor",
+        "root_rule": "combat_clock",
+        "question": "Armor amplification only where item explicitly grants it; Force of Nature MR-only branch excluded from armor inference.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ramp_mr",
+        "context": "same_owner",
+        "producer_pool": "resistance_ramp",
+        "consumer_pool": "magic_resistance",
+        "root_rule": "combat_clock",
+        "question": "Bonus MR versus total MR and flat grant.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "enemy_periodic_ramp",
+        "context": "opposing",
+        "producer_pool": "periodic_enemy_damage",
+        "consumer_pool": "combat_ramp",
+        "root_rule": "combat_clock",
+        "question": "Qualifying combat/magic-damage predicate, not every tick creates stack.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "periodic_heal_wounds",
+        "context": "opposing",
+        "producer_pool": "wounds",
+        "consumer_pool": "periodic_ally_heal",
+        "root_rule": "ally_chain_clock",
+        "question": "Apply healing suppression to actual recipient at each eligible tick.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "periodic_heal_mortal",
+        "context": "opposing",
+        "producer_pool": "wounds_extra",
+        "consumer_pool": "periodic_ally_heal",
+        "root_rule": "ally_chain_clock",
+        "question": "Same recipient and wound duration check.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "periodic_heal_power",
+        "context": "same_owner",
+        "producer_pool": "heal_shield_power",
+        "consumer_pool": "periodic_ally_heal",
+        "root_rule": "ally_chain_clock",
+        "question": "Heal power eligibility and tick snapshot.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "periodic_combat_exit",
+        "context": "opposing",
+        "producer_pool": "periodic_enemy_damage",
+        "consumer_pool": "combat_exit_recovery",
+        "root_rule": "combat_clock",
+        "question": "Tick may affect damage/combat clock only with relevant predicate.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "combat_ramp_exit",
+        "context": "same_owner",
+        "producer_pool": "combat_ramp",
+        "consumer_pool": "combat_exit_recovery",
+        "root_rule": "combat_clock",
+        "question": "Combat exit and no-damage interval not interchangeable.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "movement_stat_buff",
+        "context": "same_owner",
+        "producer_pool": "movement_stat",
+        "consumer_pool": "personal_movement_effect",
+        "root_rule": "mobility_state",
+        "question": "Flat and ratio speed inputs; order/caps unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "movement_ally_stat",
+        "context": "allied_distinct_owners",
+        "producer_pool": "ally_movement_effect",
+        "consumer_pool": "movement_stat",
+        "root_rule": "mobility_state",
+        "question": "Recipient speed pool and timed ally buff.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "movement_ally_personal",
+        "context": "allied_distinct_owners",
+        "producer_pool": "ally_movement_effect",
+        "consumer_pool": "personal_movement_effect",
+        "root_rule": "mobility_state",
+        "question": "Multiple owners, same recipient; separate flat/ratio and nonstacking clause.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "slow_vs_movement_stat",
+        "context": "opposing",
+        "producer_pool": "slow_delivery",
+        "consumer_pool": "movement_stat",
+        "root_rule": "mobility_state",
+        "question": "Target movement speed after eligible slow, caps and ordering unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "slow_vs_movement_buff",
+        "context": "opposing",
+        "producer_pool": "slow_delivery",
+        "consumer_pool": "personal_movement_effect",
+        "root_rule": "mobility_state",
+        "question": "Buff versus slow, not simple subtraction.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "slow_vs_resistance",
+        "context": "opposing",
+        "producer_pool": "slow_delivery",
+        "consumer_pool": "slow_resistance",
+        "root_rule": "slow_and_cc_roles",
+        "question": "Slow magnitude/resistance order; distinguish duration.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "slow_vs_tenacity",
+        "context": "opposing",
+        "producer_pool": "slow_delivery",
+        "consumer_pool": "tenacity_stat",
+        "root_rule": "slow_and_cc_roles",
+        "question": "Duration may depend on CC eligibility; tenacity not slow magnitude.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "slow_vs_self_cleanse",
+        "context": "opposing",
+        "producer_pool": "slow_delivery",
+        "consumer_pool": "self_cleanse",
+        "root_rule": "slow_and_cc_roles",
+        "question": "Removable slow and immunity window only.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "slow_vs_ally_cleanse",
+        "context": "opposing",
+        "producer_pool": "slow_delivery",
+        "consumer_pool": "ally_cleanse",
+        "root_rule": "slow_and_cc_roles",
+        "question": "Actual affected ally must be selected.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "slow_cc_mark",
+        "context": "same_owner",
+        "producer_pool": "slow_delivery",
+        "consumer_pool": "cc_mark",
+        "root_rule": "slow_and_cc_roles",
+        "question": "Mandate CC taxonomy not inferred from generic slow.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "slow_immobilize_boundary",
+        "context": "same_owner",
+        "producer_pool": "slow_delivery",
+        "consumer_pool": "immobilization_response",
+        "root_rule": "slow_and_cc_roles",
+        "question": "Slow alone not evidence of immobilization; negative boundary.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "spell_denial_cc",
+        "context": "opposing",
+        "producer_pool": "spell_denial",
+        "consumer_pool": "slow_delivery",
+        "root_rule": "slow_and_cc_roles",
+        "question": "Hostile ability block only, not universal item slow immunity.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mana_charge_refund",
+        "context": "same_owner",
+        "producer_pool": "mana_refund",
+        "consumer_pool": "mana_charge_events",
+        "root_rule": "mana_event_windows",
+        "question": "Gross spend/refund event ordering, purchase limits.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mana_charge_spend_heal",
+        "context": "same_owner",
+        "producer_pool": "mana_charge_events",
+        "consumer_pool": "mana_spend_heal",
+        "root_rule": "mana_event_windows",
+        "question": "Spend-trigger healing and charge trigger distinct.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mana_charge_ability",
+        "context": "same_owner",
+        "producer_pool": "basic_ability_cast_trigger",
+        "consumer_pool": "mana_charge_events",
+        "root_rule": "mana_event_windows",
+        "question": "Cast does not establish mana expenditure or valid charge.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mana_charge_attack",
+        "context": "same_owner",
+        "producer_pool": "attack_speed",
+        "consumer_pool": "mana_charge_events",
+        "root_rule": "mana_event_windows",
+        "question": "Manamune explicitly includes basic attacks; others need their own predicate.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ally_chain_source_same",
+        "context": "same_owner",
+        "producer_pool": "ally_heal_chain_source",
+        "consumer_pool": "damage_after_heal_chain",
+        "root_rule": "ally_chain_clock",
+        "question": "Separate primary, chained and periodic healing; no recursive credit.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ally_chain_source_distinct",
+        "context": "allied_distinct_owners",
+        "producer_pool": "ally_heal_chain_source",
+        "consumer_pool": "damage_after_heal_chain",
+        "root_rule": "ally_chain_clock",
+        "question": "Other owner's healing does not automatically trigger recipient item.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "periodic_ally_chain",
+        "context": "same_owner",
+        "producer_pool": "periodic_ally_heal",
+        "consumer_pool": "damage_after_heal_chain",
+        "root_rule": "ally_chain_clock",
+        "question": "Periodic heal may trigger other-ally effect only with explicit eligible event.",
+        "actual_result": null,
+        "current_admission": false
+      }
+    ],
+    "conditional_examples": [
+      {
+        "id": "yun_ranged_crit_count",
+        "references": [
+          {
+            "entity_id": "item:yun-tal-wildarrows",
+            "kind": "ledger",
+            "claim_id": "riftitem-7.3-item-yun-tal-wildarrows-effect-crit-stack-cap-20261209"
+          },
+          {
+            "entity_id": "item:yun-tal-wildarrows",
+            "kind": "ledger",
+            "claim_id": "riftitem-7.3-item-yun-tal-wildarrows-effect-crit-per-attack-ranged-20261209"
+          }
+        ],
+        "operation": "ceil_ratio",
+        "value": 125,
+        "units": "eligible ranged attacks",
+        "assumptions": "From zero item-specific permanent crit, fixed 0.2 percentage points per eligible attack, cap 25%; do not infer crit overflow or target eligibility.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "manamune_window_mana",
+        "references": [
+          {
+            "entity_id": "item:manamune",
+            "kind": "ledger",
+            "claim_id": "itembreadth-7.3-item-manamune-effect-mana-per-stack-20261209"
+          },
+          {
+            "entity_id": "item:manamune",
+            "kind": "ledger",
+            "claim_id": "itembreadth-7.3-item-manamune-effect-mana-charge-triggers-20261209"
+          }
+        ],
+        "operation": "multiply",
+        "value": 42,
+        "units": "maximum mana per full eligible window",
+        "assumptions": "Three accepted charges in a documented ten-second window, prior to cap; no phase assumption.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "circlet_window_mana",
+        "references": [
+          {
+            "entity_id": "item:whispering-circlet",
+            "kind": "ledger",
+            "claim_id": "riftitem-7.3-item-whispering-circlet-effect-mana-per-stack-20261209"
+          },
+          {
+            "entity_id": "item:whispering-circlet",
+            "kind": "ledger",
+            "claim_id": "riftitem-7.3-item-whispering-circlet-effect-mana-charge-max-per-window-20261209"
+          }
+        ],
+        "operation": "multiply",
+        "value": 28,
+        "units": "maximum mana per full eligible window",
+        "assumptions": "Two accepted charges before cap.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "manamune_charge_count",
+        "references": [
+          {
+            "entity_id": "item:manamune",
+            "kind": "ledger",
+            "claim_id": "itembreadth-7.3-item-manamune-effect-mana-stack-cap-20261209"
+          },
+          {
+            "entity_id": "item:manamune",
+            "kind": "ledger",
+            "claim_id": "itembreadth-7.3-item-manamune-effect-mana-per-stack-20261209"
+          }
+        ],
+        "operation": "ceil_ratio",
+        "value": 50,
+        "units": "accepted charges",
+        "assumptions": "Start at zero accumulated mana; no time-to-completion estimate.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "circlet_charge_count",
+        "references": [
+          {
+            "entity_id": "item:whispering-circlet",
+            "kind": "ledger",
+            "claim_id": "riftitem-7.3-item-whispering-circlet-effect-mana-stack-cap-20261209"
+          },
+          {
+            "entity_id": "item:whispering-circlet",
+            "kind": "ledger",
+            "claim_id": "riftitem-7.3-item-whispering-circlet-effect-mana-per-stack-20261209"
+          }
+        ],
+        "operation": "ceil_ratio",
+        "value": 50,
+        "units": "accepted charges",
+        "assumptions": "Start at zero accumulated mana; transform order unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "shojin_max_amp",
+        "references": [
+          {
+            "entity_id": "item:spear-of-shojin",
+            "kind": "card",
+            "section": "effect",
+            "field": "damage_amp_per_stack",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/spear-of-shojin"
+          },
+          {
+            "entity_id": "item:spear-of-shojin",
+            "kind": "card",
+            "section": "effect",
+            "field": "stack_cap",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/spear-of-shojin"
+          }
+        ],
+        "operation": "multiply",
+        "value": 0.12,
+        "units": "eligible ability/passive damage amplification ratio",
+        "assumptions": "Assume linear per-stack card reading, four valid stacks; no application to item damage or actual current claim.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "randuin_max_slow_resist",
+        "references": [
+          {
+            "entity_id": "item:randuin-s-omen",
+            "kind": "card",
+            "section": "effect",
+            "field": "slow_resist_per_stack_ratio",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/randuins-omen"
+          },
+          {
+            "entity_id": "item:randuin-s-omen",
+            "kind": "card",
+            "section": "effect",
+            "field": "stack_cap",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/randuins-omen"
+          }
+        ],
+        "operation": "multiply",
+        "value": 0.2,
+        "units": "slow resistance ratio",
+        "assumptions": "Linear documented per-stack reading only; no speed equation.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "rod_full_mana",
+        "references": [
+          {
+            "entity_id": "item:rod-of-ages",
+            "kind": "card",
+            "section": "effect",
+            "field": "mana_per_stack",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/rod-of-ages"
+          },
+          {
+            "entity_id": "item:rod-of-ages",
+            "kind": "card",
+            "section": "effect",
+            "field": "stack_cap",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/rod-of-ages"
+          }
+        ],
+        "operation": "multiply",
+        "value": 400,
+        "units": "bonus maximum mana",
+        "assumptions": "All ten eligible stacks; excludes initial mana.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "rod_full_hp",
+        "references": [
+          {
+            "entity_id": "item:rod-of-ages",
+            "kind": "card",
+            "section": "effect",
+            "field": "health_per_stack",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/rod-of-ages"
+          },
+          {
+            "entity_id": "item:rod-of-ages",
+            "kind": "card",
+            "section": "effect",
+            "field": "stack_cap",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/rod-of-ages"
+          }
+        ],
+        "operation": "multiply",
+        "value": 200,
+        "units": "bonus health",
+        "assumptions": "All ten eligible stacks; no time assumption.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "rod_full_ap",
+        "references": [
+          {
+            "entity_id": "item:rod-of-ages",
+            "kind": "card",
+            "section": "effect",
+            "field": "ap_per_stack",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/rod-of-ages"
+          },
+          {
+            "entity_id": "item:rod-of-ages",
+            "kind": "card",
+            "section": "effect",
+            "field": "stack_cap",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/rod-of-ages"
+          }
+        ],
+        "operation": "multiply",
+        "value": 40,
+        "units": "AP",
+        "assumptions": "All ten eligible stacks; excludes initial AP.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "runaan_bolt_coefficient_sum",
+        "references": [
+          {
+            "entity_id": "item:runaan-s-hurricane",
+            "kind": "ledger",
+            "claim_id": "itembreadth-7.3-item-runaan-s-hurricane-effect-bolt-targets-20261209"
+          },
+          {
+            "entity_id": "item:runaan-s-hurricane",
+            "kind": "ledger",
+            "claim_id": "itembreadth-7.3-item-runaan-s-hurricane-effect-bolt-damage-ratio-20261209"
+          }
+        ],
+        "operation": "multiply",
+        "value": 1.1,
+        "units": "sum of raw bolt coefficients across two eligible targets",
+        "assumptions": "Not single-target damage, separate on-hit and crit branches, no actual target availability.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "rod_stacks_muramana_attack",
+        "references": [
+          {
+            "entity_id": "item:rod-of-ages",
+            "kind": "card",
+            "section": "effect",
+            "field": "mana_per_stack",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/rod-of-ages"
+          },
+          {
+            "entity_id": "item:rod-of-ages",
+            "kind": "card",
+            "section": "effect",
+            "field": "stack_cap",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/rod-of-ages"
+          },
+          {
+            "entity_id": "item:muramana",
+            "kind": "ledger",
+            "claim_id": "itembreadth-7.3-item-muramana-effect-on-hit-max-mana-ratio-20261209"
+          }
+        ],
+        "operation": "multiply",
+        "value": 6,
+        "units": "raw attack damage contribution",
+        "assumptions": "Only extra mana from ten Rod stacks; assumes eligible max mana and historical coefficient.",
+        "actual_result": null,
+        "current_admission": false
+      }
+    ],
+    "metrics": {
+      "new_pools": 30,
+      "root_rules": 10,
+      "mechanism_families": 55,
+      "directional_context_links": 1850,
+      "by_family": {
+        "as_attack_counter": 157,
+        "as_buff_counter": 37,
+        "ally_as_counter": 8,
+        "extra_onhit_counter_boundary": 23,
+        "crit_growth_special_branch": 2,
+        "crit_growth_ordinary_branch": 1,
+        "crit_growth_defense": 1,
+        "as_event_cd": 57,
+        "as_buff_event_cd": 14,
+        "ally_as_event_cd": 3,
+        "crit_event_cd": 21,
+        "haste_recovery": 147,
+        "recovery_ability_event": 33,
+        "energized_attack_speed": 59,
+        "energized_movement_stat": 62,
+        "energized_movement_effect": 38,
+        "energized_ally_speed": 3,
+        "energized_overlap": 6,
+        "range_secondary_delivery": 6,
+        "range_attack_counter": 16,
+        "secondary_onhit": 12,
+        "secondary_takedown": 18,
+        "secondary_death_branch": 2,
+        "takedown_overlap": 30,
+        "takedown_allies": 30,
+        "death_branch_credit": 6,
+        "takedown_ally_chain": 18,
+        "ramp_periodic": 19,
+        "ramp_resistance": 59,
+        "ramp_mr": 47,
+        "enemy_periodic_ramp": 19,
+        "periodic_heal_wounds": 12,
+        "periodic_heal_mortal": 3,
+        "periodic_heal_power": 19,
+        "periodic_combat_exit": 20,
+        "combat_ramp_exit": 16,
+        "movement_stat_buff": 269,
+        "movement_ally_stat": 20,
+        "movement_ally_personal": 13,
+        "slow_vs_movement_stat": 147,
+        "slow_vs_movement_buff": 90,
+        "slow_vs_resistance": 21,
+        "slow_vs_tenacity": 21,
+        "slow_vs_self_cleanse": 14,
+        "slow_vs_ally_cleanse": 7,
+        "slow_cc_mark": 7,
+        "slow_immobilize_boundary": 7,
+        "spell_denial_cc": 21,
+        "mana_charge_refund": 32,
+        "mana_charge_spend_heal": 8,
+        "mana_charge_ability": 44,
+        "mana_charge_attack": 80,
+        "ally_chain_source_same": 8,
+        "ally_chain_source_distinct": 8,
+        "periodic_ally_chain": 9
+      },
+      "by_context": {
+        "same_owner": 1383,
+        "allied_distinct_owners": 91,
+        "opposing": 376
+      },
+      "new_distinct_component_pairs": 910,
+      "new_distinct_pairs_with_reference_or_exclusion": 905,
+      "total_distinct_component_pairs": 3656,
+      "total_distinct_pairs_with_reference_or_exclusion": 3670,
+      "unmapped_distinct_pairs": 11555,
+      "conditional_examples": 12,
+      "unique_new_pool_entities": 86,
+      "exact_current_pair_admissions": 0
+    },
+    "measurement": {
+      "external_source_reads": 0,
+      "net_new_verified_fields": 0,
+      "provider_tokens": null,
+      "elapsed_time": null
+    },
+    "scope_limits": [
+      "Do not infer a slow is immobilization.",
+      "No generic item haste for Unending Despair 7.0d or on-attack item cooldown effects.",
+      "Force of Nature 7.3 MR grant is not armor amplification.",
+      "Liandry 7.0 periodic endpoints are not a current interpolation.",
+      "Yun Tal crit cooldown reduction replacement/addition remains unknown."
+    ]
   }
 }

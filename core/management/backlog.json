@@ -865,9 +865,9 @@
     "active_batch": "C3/C4 item x item documentary mechanism families",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "scaling_context_expansion_candidate_native_ci_pending",
+    "status": "temporal_event_expansion_candidate_native_ci_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact candidate CI; deepen only source-supported event-order/stacking boundaries and residual high-impact effect classes; use shared evidence pools and preserve cross-patch conflicts. Avoid candidate coverage inflation.",
+    "next": "Verify exact CI, then targeted source-backed residual review and material-family closure (unknown versus irrelevant, no forced exhaustive pairing). Prioritize high-impact unresolved ordering/stacking and owner evidence; do not count new links as resolved mechanics.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -2059,7 +2059,7 @@
       }
     },
     "item_pair_resolution": {
-      "baseline": "33b98a8cf127fb9628d0db2bb54d9078ab94c22d",
+      "baseline": "b939f4e592f3373639c105aca21822f27f9a5d41",
       "receipt": "knowledge/item_pair_resolution.json",
       "stats": {
         "catalog_identities": 175,
@@ -2070,7 +2070,7 @@
         "distinct_component_pairs": 45,
         "current_pair_admissions": 0
       },
-      "state": "scaling_context_expansion_candidate_native_ci_pending",
+      "state": "temporal_event_expansion_candidate_native_ci_pending",
       "owner_direction": "2026-12-11 item x item before item x rune",
       "rollback": "Revert this candidate only; no protected values or runtime changes.",
       "family_metrics": {
@@ -2111,7 +2111,7 @@
         "run_id": 48616763991,
         "reason": "Fimbulwinter source name not joined to pinned catalog; removed from projected members, retained in unmapped source list. No gate weakened."
       },
-      "next": "Verify exact candidate CI; deepen only source-supported event-order/stacking boundaries and residual high-impact effect classes; use shared evidence pools and preserve cross-patch conflicts. Avoid candidate coverage inflation.",
+      "next": "Verify exact CI, then targeted source-backed residual review and material-family closure (unknown versus irrelevant, no forced exhaustive pairing). Prioritize high-impact unresolved ordering/stacking and owner evidence; do not count new links as resolved mechanics.",
       "depth_metrics": {
         "new_documentary_boundaries": 12,
         "conditional_coefficient_links": 6,
@@ -2120,29 +2120,29 @@
         "new_exact_current_admissions": 0
       },
       "previous_candidate": {
-        "commit": "33b98a8cf127fb9628d0db2bb54d9078ab94c22d",
+        "commit": "b939f4e592f3373639c105aca21822f27f9a5d41",
         "ci": [
           {
-            "name": "Suite Yi Lab QA",
-            "id": 48698952186,
+            "name": "Suite core QA",
+            "id": 48699598283,
             "status": "completed",
             "conclusion": "success"
           },
           {
-            "name": "Suite core QA",
-            "id": 48698952251,
+            "name": "Suite Yi Lab QA",
+            "id": 48699598298,
             "status": "completed",
             "conclusion": "success"
           },
           {
             "name": "Suite laboratory QA",
-            "id": 48698952180,
+            "id": 48699598309,
             "status": "completed",
             "conclusion": "success"
           },
           {
             "name": "Suite strategy QA",
-            "id": 48698952185,
+            "id": 48699598295,
             "status": "completed",
             "conclusion": "success"
           }
@@ -2340,6 +2340,82 @@
         "unmapped_distinct_pairs": 12460,
         "conditional_examples": 16,
         "unique_new_pool_entities": 136,
+        "exact_current_pair_admissions": 0
+      },
+      "temporal_event_metrics": {
+        "new_pools": 30,
+        "root_rules": 10,
+        "mechanism_families": 55,
+        "directional_context_links": 1850,
+        "by_family": {
+          "as_attack_counter": 157,
+          "as_buff_counter": 37,
+          "ally_as_counter": 8,
+          "extra_onhit_counter_boundary": 23,
+          "crit_growth_special_branch": 2,
+          "crit_growth_ordinary_branch": 1,
+          "crit_growth_defense": 1,
+          "as_event_cd": 57,
+          "as_buff_event_cd": 14,
+          "ally_as_event_cd": 3,
+          "crit_event_cd": 21,
+          "haste_recovery": 147,
+          "recovery_ability_event": 33,
+          "energized_attack_speed": 59,
+          "energized_movement_stat": 62,
+          "energized_movement_effect": 38,
+          "energized_ally_speed": 3,
+          "energized_overlap": 6,
+          "range_secondary_delivery": 6,
+          "range_attack_counter": 16,
+          "secondary_onhit": 12,
+          "secondary_takedown": 18,
+          "secondary_death_branch": 2,
+          "takedown_overlap": 30,
+          "takedown_allies": 30,
+          "death_branch_credit": 6,
+          "takedown_ally_chain": 18,
+          "ramp_periodic": 19,
+          "ramp_resistance": 59,
+          "ramp_mr": 47,
+          "enemy_periodic_ramp": 19,
+          "periodic_heal_wounds": 12,
+          "periodic_heal_mortal": 3,
+          "periodic_heal_power": 19,
+          "periodic_combat_exit": 20,
+          "combat_ramp_exit": 16,
+          "movement_stat_buff": 269,
+          "movement_ally_stat": 20,
+          "movement_ally_personal": 13,
+          "slow_vs_movement_stat": 147,
+          "slow_vs_movement_buff": 90,
+          "slow_vs_resistance": 21,
+          "slow_vs_tenacity": 21,
+          "slow_vs_self_cleanse": 14,
+          "slow_vs_ally_cleanse": 7,
+          "slow_cc_mark": 7,
+          "slow_immobilize_boundary": 7,
+          "spell_denial_cc": 21,
+          "mana_charge_refund": 32,
+          "mana_charge_spend_heal": 8,
+          "mana_charge_ability": 44,
+          "mana_charge_attack": 80,
+          "ally_chain_source_same": 8,
+          "ally_chain_source_distinct": 8,
+          "periodic_ally_chain": 9
+        },
+        "by_context": {
+          "same_owner": 1383,
+          "allied_distinct_owners": 91,
+          "opposing": 376
+        },
+        "new_distinct_component_pairs": 910,
+        "new_distinct_pairs_with_reference_or_exclusion": 905,
+        "total_distinct_component_pairs": 3656,
+        "total_distinct_pairs_with_reference_or_exclusion": 3670,
+        "unmapped_distinct_pairs": 11555,
+        "conditional_examples": 12,
+        "unique_new_pool_entities": 86,
         "exact_current_pair_admissions": 0
       }
     }
