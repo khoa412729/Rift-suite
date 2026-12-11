@@ -214,3 +214,31 @@ class MasterYiFirstBatchTests(unittest.TestCase):
         self.assertEqual(x["metrics"]["unreviewed_in_catalog"], 0)
         self.assertFalse(x["acceptance"]["all_current_mechanics_verified"])
         self.assertFalse(x["runtime_activation_allowed"] or x["release_admitted"])
+
+    def test_yi_item_documentary_qa_scope(self):
+        b = load("management/backlog.json")["active_development"]
+        x = b["master_yi_item_documentary_qa"]
+        d = b["master_yi_item_role_depth"]
+        e = b["master_yi_item_exception_depth"]
+        z = b["master_yi_item_residual_review"]
+        cat = set(load("knowledge/consumer_demand.json")["item_rift_scope"]["catalog_ids"])
+        deep = {r["item_id"] for r in d["targeted_depth"] + d["owner_depth"] + e["case_review"]}
+        residual = {r["item_id"] for r in z["rows"]}
+        self.assertFalse(deep & residual)
+        self.assertEqual(deep | residual, cat)
+        extra = {r["item_id"] for r in d["noncatalog_candidates"]}
+        findings = x["findings"]
+        self.assertEqual(len(findings), len({r["item_id"] for r in findings}))
+        self.assertEqual({r["item_id"] for r in findings if not r["catalog_member"]}, extra)
+        for r in findings:
+            self.assertEqual(r["catalog_member"], r["item_id"] in cat)
+            self.assertTrue(r["finding"] and r["residual"])
+            self.assertTrue(set(r["sources"]) <= x["source_index"].keys())
+            self.assertIsNone(r["actual_result"])
+            self.assertFalse(r["current_admission"])
+        self.assertEqual({r["slot"] for r in x["yi_addendum"]["findings"]}, set("PQWER"))
+        self.assertEqual(x["source_index"]["yi"]["patch"], "unknown")
+        self.assertEqual(x["source_index"]["wikiYi"]["kind"], "search_excerpt_discovery_only")
+        self.assertEqual(x["metrics"]["unreviewed_catalog"], 0)
+        self.assertFalse(x["runtime_activation_allowed"] or x["release_admitted"])
+        self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")

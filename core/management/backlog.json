@@ -13807,6 +13807,353 @@
       "external_empirical_deferred": true,
       "runtime_activation_allowed": false,
       "release_admitted": false
+    },
+    "master_yi_item_documentary_qa": {
+      "date": "2026-12-11",
+      "baseline": "87ad675d458cf5122f609986c8e480cce65b893b",
+      "prior_ci": [
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48734089672,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "87ad675d458cf5122f609986c8e480cce65b893b"
+        },
+        {
+          "name": "Suite core QA",
+          "id": 48734089811,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "87ad675d458cf5122f609986c8e480cce65b893b"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48734089695,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "87ad675d458cf5122f609986c8e480cce65b893b"
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48734089689,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "87ad675d458cf5122f609986c8e480cce65b893b"
+        }
+      ],
+      "scope": "Bounded Yi × equipment documentary QA and targeted accessible source follow-up. Exact source patch labels only, no client or runtime. Standard Summoner's Rift; two noncatalog candidates kept separate.",
+      "source_index": {
+        "p73": {
+          "id": "riot_global",
+          "locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "patch": "7.3",
+          "kind": "publisher",
+          "scope": "standard balance sections; historical",
+          "retrieved_at": "2026-12-11"
+        },
+        "p70c": {
+          "id": "riot_global",
+          "locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0c/",
+          "patch": "7.0c",
+          "kind": "publisher",
+          "scope": "champion changes; historical",
+          "retrieved_at": "2026-12-11"
+        },
+        "p60": {
+          "id": "riot_global",
+          "locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-6-0/",
+          "patch": "6.0",
+          "kind": "publisher",
+          "scope": "standard item section; historical",
+          "retrieved_at": "2026-12-11"
+        },
+        "p72": {
+          "id": "riot_global",
+          "locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-2/",
+          "patch": "7.2",
+          "kind": "publisher",
+          "scope": "standard item section; historical",
+          "retrieved_at": "2026-12-11"
+        },
+        "p44": {
+          "id": "riot_global",
+          "locator": "https://wildrift.leagueoflegends.com/id-id/news/game-updates/wild-rift-patch-notes-4-4/",
+          "patch": "4.4",
+          "kind": "publisher",
+          "scope": "standard item section; historical",
+          "retrieved_at": "2026-12-11"
+        },
+        "p44a": {
+          "id": "riot_global",
+          "locator": "https://wildrift.leagueoflegends.com/vi-vn/news/game-updates/wild-rift-patch-notes-4-4a/",
+          "patch": "4.4a",
+          "kind": "publisher",
+          "scope": "standard item section; historical",
+          "retrieved_at": "2026-12-11"
+        },
+        "yi": {
+          "id": "riftpatchnotes",
+          "locator": "https://www.riftpatchnotes.com/champion/master-yi?jump=ability-alpha-strike",
+          "patch": "unknown",
+          "kind": "community_reference_only",
+          "scope": "Wild Rift champion details, unversioned kit; history and CN aggregate separate; upstream unresolved for details",
+          "retrieved_at": "2026-12-11"
+        },
+        "runaan": {
+          "id": "riftpatchnotes",
+          "locator": "https://www.riftpatchnotes.com/item/runaans-hurricane",
+          "patch": "6.2",
+          "kind": "community_reference_only",
+          "scope": "Historical Yordle variant ranged purchase restriction; not current 7.3 identity proof",
+          "retrieved_at": "2026-12-11"
+        },
+        "runaanCard": {
+          "id": "wrstats",
+          "locator": "https://wrstats.app/en/items/runaans-hurricane",
+          "patch": "not_selected",
+          "kind": "community_reference_only",
+          "scope": "Direct item page; ranged restriction not stated in retrieved text; omission not proof",
+          "retrieved_at": "2026-12-11"
+        },
+        "deadman": {
+          "id": "wrstats",
+          "locator": "https://wrstats.app/en/items/dead-mans-plate",
+          "patch": "7.3h",
+          "kind": "community_reference_only",
+          "scope": "Site header, standard item reference; not client verification",
+          "retrieved_at": "2026-12-11"
+        },
+        "wikiYi": {
+          "id": "liquipedia_wr",
+          "locator": "https://liquipedia.net/wildrift/Master_Yi",
+          "patch": "unknown",
+          "kind": "search_excerpt_discovery_only",
+          "scope": "No full page read; no independence claim",
+          "retrieved_at": "2026-12-11"
+        },
+        "wikiRunaan": {
+          "id": "liquipedia_wr",
+          "locator": "https://liquipedia.net/wildrift/Runaan%27s_Hurricane",
+          "patch": "unknown",
+          "kind": "search_excerpt_discovery_only",
+          "scope": "No full page read; no current purchase confirmation",
+          "retrieved_at": "2026-12-11"
+        }
+      },
+      "findings": [
+        {
+          "item_id": "item:yordle-trap",
+          "sources": [
+            "p60",
+            "p72",
+            "p73"
+          ],
+          "section": "Yordle Trap / Catcher",
+          "finding": "Confirmed exact item-to-Catcher identity in named publisher sections (not a separate Yordle Catcher item). 7.3 replaces historical displacement/mark/gold mechanism with slow OR immobilization on enemy champion: melee 8s inspiration, flat MS 20, AS 30% for owner and nearby allies; eligible ally kill including owner grants owner 20 gold. Native R self immunity is not outgoing slow. Item-generated outgoing slow may be candidate only with established owner credit. No implicit P/Q/E trigger.",
+          "residual": "Eligible slow source attribution, reapplication, nearby range, kill versus assist, AS cap and overlap; no 7.3h continuity assumed.",
+          "supersedes": "residual Yordle Trap identity ambiguity; 7.2 movement coefficient historical only",
+          "catalog_member": true,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:dead-man-s-plate",
+          "sources": [
+            "deadman",
+            "p73"
+          ],
+          "section": "Momentum / Crushing Blow",
+          "finding": "7.3h site card reports movement charge cap 100, up to 40 flat MS, attack consumes charge, magic hit up to 100, max-stack melee hit slows 75% for 1s. Publisher 7.3 confirms base MS change only. R may affect movement, but no assumed Q blink charge, P secondary charge consumption or outgoing slow timing.",
+          "residual": "Charge acquisition/decay while movement impaired or Q untargetable, same-hit sample, slow attribution, R final movement cap, exact current continuity.",
+          "supersedes": "Prior stat-only Dead Man review lacked independent effect reference",
+          "catalog_member": true,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:death-s-dance",
+          "sources": [
+            "p73"
+          ],
+          "section": "Defy / Cauterize",
+          "finding": "Historical 7.3 Defy requires owner damage to champion within preceding 3s followed by death; clears remaining stored debt and heals 90% bonus AD over 2s. Separate R takedown eligibility and W mitigation. With accepted bonus AD 100, source-local heal total 90, not assumed discrete ticks or healing order.",
+          "residual": "Damage credit and death event order versus deferred tick, R reset, W guard, shield/heal multipliers; actual basis of damage stored.",
+          "catalog_member": true,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:mantle-of-the-twelfth-hour",
+          "sources": [
+            "p73"
+          ],
+          "section": "Lifeline",
+          "finding": "7.3 publisher explicitly uses bonus HP in heal coefficient, plus bonus armor/MR. Falling below 30% triggers temporary bonus HP and 5s heal; no exact level interpolation. Prior 7.3g card omitted HP basis qualifier; retain conflict and prefer source-local publisher wording, no selected current cooldown. W cannot retroactively prevent an accepted threshold trigger.",
+          "residual": "Whether temporary HP enters own healing basis, same-event threshold and W heal order, ticking, cooldown conflict.",
+          "catalog_member": true,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:guinsoo-s-rageblade",
+          "sources": [
+            "p70c",
+            "p73"
+          ],
+          "section": "Master Yi / Alpha Strike; Rageblade / Wrath and Seething Strike",
+          "finding": "Riot 7.0c explicitly names unusual Yi–Guinsoo synergy as reason for Q cooldown/damage changes. 7.3 names separate magic on-hit and full-stack extra delivery. Direct historical synergy evidence, not confirmation of exact P, E or Q-refund mechanism. No carry-forward across rework.",
+          "residual": "Extra delivery vs P/on-attack counter, Q refund identity, E eligibility and full-stack trigger phase.",
+          "catalog_member": true,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:runaan-s-hurricane",
+          "sources": [
+            "p73",
+            "runaan",
+            "runaanCard",
+            "wikiRunaan"
+          ],
+          "section": "Wind's Fury / purchase restriction",
+          "finding": "Historical community 6.2 Yordle form explicitly ranged-only; wiki excerpt describes ranged-only for named item but unversioned. 7.3 Riot bolt description and direct card do not confirm purchase restriction for current Yi. Keep likely melee exclusion documentary candidate, not verified legal or illegal; do not grant bolts or assume item purchasable.",
+          "residual": "Exact standard 7.3h purchase classification; historical variant not assumed same as 7.3 item.",
+          "catalog_member": true,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:frozen-heart",
+          "sources": [
+            "p73",
+            "yi",
+            "wikiYi"
+          ],
+          "section": "Winter's Caress / Highlander",
+          "finding": "Riftpatchnotes direct Wild Rift ability details explicitly list cripple (attack-speed slow) immunity and removal alongside movement slow. Community candidate supports R suppressing qualifying AS reductions while active; Riot 7.3 Frozen Heart specifies 25% AS loss aura, but classification/exception not separately confirmed. No current actual result selected.",
+          "residual": "Aura category and refresh on R start/end, existing stacks, cap/order, community details unversioned.",
+          "catalog_member": true,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:warden-s-mail",
+          "sources": [
+            "yi"
+          ],
+          "section": "Highlander; prior single-item Cold Steel card",
+          "finding": "Same unversioned cripple immunity candidate as Frozen Heart; card's on-received-attack AS debuff remains separate, no current exact block result.",
+          "residual": "Qualifying attack, debuff refresh, R immunity classification and application.",
+          "catalog_member": true,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:harmonic-echo",
+          "sources": [
+            "p73"
+          ],
+          "section": "Harmonic Echo",
+          "finding": "Clarify publisher text explicitly excludes self as chained recipient. This alone does not unambiguously settle whether W self-healing is an eligible initial heal. Prior categorical W cannot start chain is narrowed to no positive W-only trigger admission; retain trigger ambiguity. Other-ally Staff/Censer explicit trigger differs.",
+          "residual": "Self-heal trigger eligibility, fallback target when no other eligible ally, chain recursion and attribution.",
+          "catalog_member": true,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:fimbulwinter",
+          "sources": [
+            "p73"
+          ],
+          "section": "Frozen Colossus / Awe",
+          "finding": "Separate standard publisher candidate, outside 175. Historical 7.3 owner max-mana conversion to health 15%; impairment of enemy movement triggers shield for 3s, melee base 120+.045*max mana, >1 nearby enemy champion increases by 80%, ICD 8s. At supplied mana 1500 shield 187.5 or 337.5 if multiple-enemy condition accepted. Native R immunity alone is not outgoing impairment.",
+          "residual": "Nearby radius, item-provided slow/impairment credit, timer/reapply, identity/upgrade and current shop scope.",
+          "catalog_member": false,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:mejai-s-soulstealer",
+          "sources": [
+            "p44",
+            "p44a"
+          ],
+          "section": "Mejai's Soulstealer / Glory and Fear",
+          "finding": "Historical 4.4 melee kill +3 and assist +2 Glory, max30, death -10; +5 AP per accepted stack and MS threshold at 10. 4.4a changes base stats/price, no proof of continuity. R takedown credit must not substitute for kill vs assist. For one kill plus two assists accepted from zero, +7 stacks and +35 AP; W reference AP contribution conditional on actual AP and matching patch, no coexistence claim.",
+          "residual": "Present identity/purchase and version continuity, death floor/trigger order, R and item credit.",
+          "catalog_member": false,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:vampiric-scepter",
+          "sources": [
+            "p73"
+          ],
+          "section": "Lifesteal",
+          "finding": "Riot explicitly replaced former vamp with lifesteal for named items; only basic attacks, on-hit damage and ability classified as basic attack eligible. W direct heal and Q generic spell damage not automatically lifesteal. Earlier card conflict retained, 7.3 publisher scope preferred.",
+          "residual": "P secondary/E true on-hit and Q exact class, damage basis and current tooltip continuity.",
+          "catalog_member": true,
+          "current_admission": false,
+          "actual_result": null
+        }
+      ],
+      "yi_addendum": {
+        "source": "yi",
+        "scope": "Additional minimal source-local candidates from an accessible community detail page; not ledger or exact-current admission; prior wiki snippets are discovery, not independent confirmation",
+        "findings": [
+          {
+            "slot": "P",
+            "finding": "Secondary strike described as on-hit and on-attack, crit-eligible; target retarget after lethal primary. Four-second stacks; conditional predicate strengthens P × item paths, but item-specific exceptions and exact stack carry remain unresolved."
+          },
+          {
+            "slot": "Q",
+            "finding": "Marks after first on same target described as immediate damage, first mark after reappearance; distinct event timing and one-second on-hit attack refund. No blanket Q mark on-hit effect or all marks same event inferred."
+          },
+          {
+            "slot": "W",
+            "finding": "Community page describes half-second heal ticks with multiplier 1+missing_HP_fraction, reset attack timer, pause E/R active durations; turret mitigation halved. Conditional lower-bound tick 20+.125AP at rank1 multiplied by caller-supplied health fraction, not actual curve admission; native true damage exception remains unknown."
+          },
+          {
+            "slot": "E",
+            "finding": "Community page specifies active OR ready 8% total AD passive and attack on-hit true damage; preserve old off-cooldown-only interpretation conflict and avoid recursive AD solving without exact bucket semantics."
+          },
+          {
+            "slot": "R",
+            "finding": "Explicit slow and cripple immunity/cleanse, seven-second active extension on eligible takedown, current cooldown reduction wording; compare historical publisher wording, no actual rounding or exact R rank-zero behavior."
+          }
+        ],
+        "reopen": "New accessible source provides concrete reference support for formerly source-limited clauses; update documentary candidates while keeping original 15 residual dispositions and 10 pair routes as history."
+      },
+      "metrics": {
+        "historical_catalog": 175,
+        "prior_targeted": 52,
+        "residual_reviewed": 123,
+        "unreviewed_catalog": 0,
+        "followup_cases": 12,
+        "followup_catalog_cases": 10,
+        "noncatalog_cases": 2,
+        "new_specific_catalog_followups": 6,
+        "yi_slots_additional_reference_candidates": 5,
+        "distinct_review_locators": 12,
+        "full_or_text_page_locators": 10,
+        "discovery_only_locators": 2,
+        "ledger_added": 0,
+        "current_admissions": 0,
+        "verified_gameplay": 0
+      },
+      "acceptance": {
+        "state": "bounded_documentary_acceptance_candidate",
+        "catalog_complete": true,
+        "scope": "Existing 175 historic identities and 2 separately reviewed candidates; all prior targeted and remaining receipts linked; new source followups dispositioned; no exhaustive all-sources or live correctness claim",
+        "native_qa": "pending exact candidate CI",
+        "reopen": "new permitted source addressing named event/identity conflict; no routine external empirical work; source-limited fields not blocking next documentary phase after native CI",
+        "remaining": "R cripple vs specific AS slow, Runaan purchase, W/Q/P event identity and timing, proc multiplicity, actual current scope and ordering; no selected gameplay results",
+        "next": "Yi × rune after technical acceptance"
+      },
+      "external_empirical_deferred": true,
+      "runtime_activation_allowed": false,
+      "release_admitted": false
     }
   }
 }
