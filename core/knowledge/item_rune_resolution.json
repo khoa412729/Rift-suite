@@ -4162,5 +4162,1226 @@
     "remaining": "Refine broad and unlinked residuals by exact role/field; source-limited and no-special-edge not equivalent to independence. Review concrete owner-priority source conflicts. Native CI pending.",
     "current_admission": false,
     "runtime_activation_allowed": false
+  },
+  "residual_routing_review": {
+    "baseline": "955fbcf3483bc2323c14f4ac774e047331ca5b5e",
+    "policy": "Disjoint research routing classification, not completed documentary review or gameplay independence. Targeted > positive stat > effective role > broad prior > special plant > no mapped specific link. Last three categories mean no supported specific route in this bounded index; unknown not absence. Positive stat and material roles can overlap; counts disjoint only in partition.",
+    "corrections": [
+      {
+        "id": "attack_counter",
+        "remove_explicit": [
+          "item:wit-s-end"
+        ],
+        "reason": "40 magic on-hit is a damage payload, not additional attack/counter delivery."
+      },
+      {
+        "id": "rune_attack_damage_vamp",
+        "remove_explicit": [
+          "item:wit-s-end"
+        ],
+        "reason": "7.3 Wit's End on-hit and AS/tenacity not a positive vamp source."
+      },
+      {
+        "id": "magic_packet_defense",
+        "replace_pool_ids": [
+          "magic_resistance"
+        ],
+        "remove_explicit": [
+          "item:wit-s-end",
+          "item:sunfire-aegis"
+        ],
+        "reason": "Opposing MR is distinct from owner penetration and shared target shred; magic damage item is not a defensive stat."
+      },
+      {
+        "id": "cc_source",
+        "replace_pool_ids": [
+          "slow_delivery"
+        ],
+        "remove_explicit": [
+          "item:yordle-trap"
+        ],
+        "reason": "Yordle Trap consumes slow/immobilization, does not itself establish delivery. Marks/reactive triggers not CC sources."
+      },
+      {
+        "id": "cc_recipient",
+        "replace_pool_ids": [
+          "slow_delivery",
+          "self_cleanse",
+          "ally_cleanse",
+          "spell_denial"
+        ],
+        "remove_explicit": [
+          "item:wit-s-end"
+        ],
+        "reason": "Separate opposing slow from self/ally tenacity and cleanse; Wit's End tenacity is receiver stat."
+      },
+      {
+        "id": "enemy_hp_threshold",
+        "replace_pool_ids": [
+          "health_stat"
+        ],
+        "reason": "Target max-health input distinct from item damage coefficients belonging to attacker."
+      }
+    ],
+    "additional_families": [
+      {
+        "id": "owner_magic_pen",
+        "context": "same_owner",
+        "pool_ids": [
+          "flat_magic_pen",
+          "percent_magic_pen"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:aery",
+          "rune:arcane-comet",
+          "rune:scorch",
+          "rune:electrocute",
+          "rune:chain-assault"
+        ],
+        "boundary": "Only if selected packet is magic; no assumption all listed adaptive damage is magic.",
+        "root": "magic_packet",
+        "current_admission": false
+      },
+      {
+        "id": "ally_mr_shred",
+        "context": "ally",
+        "pool_ids": [
+          "mr_shred",
+          "target_magic_amp"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:aery",
+          "rune:arcane-comet",
+          "rune:scorch",
+          "rune:electrocute",
+          "rune:chain-assault"
+        ],
+        "boundary": "Target debuff/amp must be applied by eligible source; separate beneficiary and current packet.",
+        "root": "magic_packet",
+        "current_admission": false
+      },
+      {
+        "id": "owner_physical_pen",
+        "context": "same_owner",
+        "pool_ids": [
+          "flat_armor_pen",
+          "percent_armor_pen"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:brutal",
+          "rune:empowered-attack",
+          "rune:tyrant",
+          "rune:lethal-tempo",
+          "rune:demolish",
+          "rune:grasp-of-the-undying"
+        ],
+        "boundary": "Physical damage branch only, turret armor rules separately; adaptive branches not assumed.",
+        "root": "physical_packet",
+        "current_admission": false
+      },
+      {
+        "id": "target_physical_defense",
+        "context": "opponent",
+        "pool_ids": [
+          "armor"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:brutal",
+          "rune:empowered-attack",
+          "rune:tyrant",
+          "rune:lethal-tempo",
+          "rune:grasp-of-the-undying"
+        ],
+        "boundary": "Opposing armor only affects eligible physical packet, not all rune damage.",
+        "root": "physical_packet",
+        "current_admission": false
+      },
+      {
+        "id": "ally_armor_shred",
+        "context": "ally",
+        "pool_ids": [
+          "armor_shred"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:brutal",
+          "rune:empowered-attack",
+          "rune:tyrant",
+          "rune:lethal-tempo",
+          "rune:grasp-of-the-undying"
+        ],
+        "boundary": "Shared reduction distinct from personal penetration; application hit order unresolved.",
+        "root": "physical_packet",
+        "current_admission": false
+      },
+      {
+        "id": "receiver_tenacity",
+        "context": "same_owner",
+        "pool_ids": [
+          "tenacity_stat",
+          "slow_resistance"
+        ],
+        "explicit_items": [
+          "item:wit-s-end"
+        ],
+        "runes": [
+          "rune:perseverance",
+          "rune:unshakeable",
+          "rune:phase-rush"
+        ],
+        "boundary": "Tenacity and slow resistance distinct; formula/order unresolved.",
+        "root": "cc",
+        "current_admission": false
+      },
+      {
+        "id": "receiver_cleanse",
+        "context": "same_owner",
+        "pool_ids": [
+          "self_cleanse"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:perseverance",
+          "rune:unshakeable",
+          "rune:phase-rush"
+        ],
+        "boundary": "Remove eligible disables, no automatic damage or debuff removal.",
+        "root": "cc",
+        "current_admission": false
+      },
+      {
+        "id": "ally_cleanse",
+        "context": "ally",
+        "pool_ids": [
+          "ally_cleanse"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:perseverance",
+          "rune:unshakeable",
+          "rune:phase-rush"
+        ],
+        "boundary": "Ally cleanse versus own tenacity/slow resistance; exact eligibility.",
+        "root": "cc",
+        "current_admission": false
+      },
+      {
+        "id": "rune_to_cc_consumers",
+        "context": "same_owner",
+        "pool_ids": [
+          "cc_mark",
+          "immobilization_response",
+          "cc_haste"
+        ],
+        "explicit_items": [
+          "item:yordle-trap"
+        ],
+        "runes": [
+          "rune:ice-overlord",
+          "rune:botanist"
+        ],
+        "boundary": "Only positive rune movement impairment qualifies; separate slow, immobilization, and plant attribution.",
+        "root": "cc",
+        "current_admission": false
+      },
+      {
+        "id": "impairment_shield",
+        "context": "same_owner",
+        "pool_ids": [],
+        "explicit_items": [
+          "item:winter-s-approach"
+        ],
+        "runes": [
+          "rune:ice-overlord",
+          "rune:botanist"
+        ],
+        "boundary": "Winter's Approach transformation lineage only: Fimbulwinter shield not automatically assigned to precursor.",
+        "root": "cc",
+        "current_admission": false
+      },
+      {
+        "id": "health_scaling_attack",
+        "context": "same_owner",
+        "pool_ids": [
+          "health_damage_target_current",
+          "health_damage_target_max",
+          "health_damage_target_bonus"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:cut-down",
+          "rune:coup-de-grace",
+          "rune:dark-harvest",
+          "rune:tyrant"
+        ],
+        "boundary": "Owner item damage and rune threshold may use same target state but do not share coefficient or snapshot.",
+        "root": "threshold",
+        "current_admission": false
+      },
+      {
+        "id": "rune_damage_to_combat_items",
+        "context": "same_owner",
+        "pool_ids": [
+          "periodic_enemy_damage",
+          "combat_ramp",
+          "target_magic_amp"
+        ],
+        "explicit_items": [
+          "item:sunfire-aegis"
+        ],
+        "runes": [
+          "rune:aery",
+          "rune:arcane-comet",
+          "rune:electrocute",
+          "rune:chain-assault",
+          "rune:scorch",
+          "rune:cheap-shot",
+          "rune:dark-harvest"
+        ],
+        "boundary": "Separate damage event from independent attack/cast. No automatic combat state or stack credit.",
+        "root": "event",
+        "current_admission": false
+      },
+      {
+        "id": "damage_to_helia",
+        "context": "same_owner",
+        "pool_ids": [],
+        "explicit_items": [
+          "item:echoes-of-helia"
+        ],
+        "runes": [
+          "rune:aery",
+          "rune:arcane-comet",
+          "rune:brutal",
+          "rune:chain-assault",
+          "rune:cheap-shot",
+          "rune:dark-harvest",
+          "rune:electrocute",
+          "rune:empowered-attack",
+          "rune:grasp-of-the-undying",
+          "rune:lethal-tempo",
+          "rune:scorch",
+          "rune:sudden-impact",
+          "rune:tyrant"
+        ],
+        "boundary": "Pre-mitigation storage requires qualifying champion damage; rune packet eligibility and ordering unresolved.",
+        "root": "sustain",
+        "current_admission": false
+      },
+      {
+        "id": "damage_to_wounds",
+        "context": "same_owner",
+        "pool_ids": [
+          "wounds",
+          "wounds_extra"
+        ],
+        "explicit_items": [
+          "item:executioner-s-calling"
+        ],
+        "runes": [
+          "rune:aery",
+          "rune:arcane-comet",
+          "rune:brutal",
+          "rune:chain-assault",
+          "rune:cheap-shot",
+          "rune:dark-harvest",
+          "rune:electrocute",
+          "rune:empowered-attack",
+          "rune:grasp-of-the-undying",
+          "rune:lethal-tempo",
+          "rune:scorch",
+          "rune:sudden-impact",
+          "rune:tyrant"
+        ],
+        "boundary": "Check item-specific damage type/predicate; no blanket wound application from true damage.",
+        "root": "sustain",
+        "current_admission": false
+      },
+      {
+        "id": "rune_amp_item_damage",
+        "context": "same_owner",
+        "pool_ids": [
+          "on_hit",
+          "true_damage_packet",
+          "periodic_enemy_damage",
+          "secondary_delivery",
+          "health_damage_target_current",
+          "health_damage_target_max"
+        ],
+        "explicit_items": [
+          "item:sunfire-aegis",
+          "item:wit-s-end"
+        ],
+        "runes": [
+          "rune:battle-zeal",
+          "rune:coup-de-grace",
+          "rune:cut-down",
+          "rune:empowerment",
+          "rune:last-stand",
+          "rune:first-strike"
+        ],
+        "boundary": "Check exact qualifying packet and percent modifier; do not assume all modifiers cover true/deferred damage.",
+        "root": "amp",
+        "current_admission": false
+      },
+      {
+        "id": "deferred_damage_threshold",
+        "context": "same_owner",
+        "pool_ids": [],
+        "explicit_items": [
+          "item:death-s-dance"
+        ],
+        "runes": [
+          "rune:absolute-focus",
+          "rune:last-stand",
+          "rune:nullifying-orb",
+          "rune:revitalize",
+          "rune:second-wind",
+          "rune:bone-plating"
+        ],
+        "boundary": "Storage and delayed true damage distinct from immediate damage; threshold/shield sampling unresolved.",
+        "root": "threshold",
+        "current_admission": false
+      },
+      {
+        "id": "ally_buff_stat",
+        "context": "ally",
+        "pool_ids": [
+          "ally_ap_haste_buff"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:aery",
+          "rune:guardian",
+          "rune:font-of-life",
+          "rune:brutal",
+          "rune:chain-assault",
+          "rune:tyrant",
+          "rune:legend-haste",
+          "rune:transcendence",
+          "rune:phase-rush"
+        ],
+        "boundary": "Other-ally grant can alter recipient stat input, not establish proc eligibility.",
+        "root": "stat",
+        "current_admission": false
+      },
+      {
+        "id": "recipient_health_sustain",
+        "context": "ally",
+        "pool_ids": [
+          "periodic_ally_heal",
+          "ally_protection"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:absolute-focus",
+          "rune:last-stand",
+          "rune:revitalize",
+          "rune:second-wind",
+          "rune:nullifying-orb"
+        ],
+        "boundary": "Recipient HP can cross threshold only if actual healing/absorption changes state; no automatic timing.",
+        "root": "threshold",
+        "current_admission": false
+      },
+      {
+        "id": "move_buff_recipient",
+        "context": "ally",
+        "pool_ids": [
+          "ally_movement_effect"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:celerity",
+          "rune:phase-rush",
+          "rune:fleet-footwork",
+          "rune:nimbus-cloak",
+          "rune:relentless-hunter"
+        ],
+        "boundary": "Caster and recipient buffs separate; Yordle owner speed is not an ally grant. Retain recipient check.",
+        "root": "movement",
+        "current_admission": false
+      }
+    ],
+    "prior_root_reviews": [
+      {
+        "id": "attack_counter",
+        "disposition": "source_limited",
+        "remaining": "attack/on-hit/cast credit and recursion",
+        "boundary": "Distinct attack/hit/cast counters; extra packets do not automatically advance counters; source-limited credit.",
+        "current_admission": false
+      },
+      {
+        "id": "as_input",
+        "disposition": "conditional_stat",
+        "remaining": "AS input versus frequency and cap",
+        "boundary": "Separate attack frequency from bonus-AS damage term and cap; conditional shared stat only.",
+        "current_admission": false
+      },
+      {
+        "id": "as_ally",
+        "disposition": "conditional_stat",
+        "remaining": "recipient AS input only",
+        "boundary": "Buff recipient AS may be input, not extra rune trigger; recipient class and snapshot.",
+        "current_admission": false
+      },
+      {
+        "id": "as_slow",
+        "disposition": "source_limited",
+        "remaining": "effective vs bonus AS and stacking",
+        "boundary": "Effective AS versus bonus-AS stat; aura range, stacking and cap unresolved.",
+        "current_admission": false
+      },
+      {
+        "id": "critical_eligibility",
+        "disposition": "source_limited",
+        "remaining": "eligible rune damage and special crit",
+        "boundary": "No crit eligibility inferred for rune packet from triggering attack crit.",
+        "current_admission": false
+      },
+      {
+        "id": "rune_attack_damage_vamp",
+        "disposition": "source_limited",
+        "remaining": "damage class and healing basis",
+        "boundary": "Attack/on-hit classification, shield/overkill and separate packet eligibility.",
+        "current_admission": false
+      },
+      {
+        "id": "rune_nonattack_damage_vamp",
+        "disposition": "source_limited",
+        "remaining": "omnivamp eligibility",
+        "boundary": "Omnivamp damage basis and rune proc eligibility not established by damage alone.",
+        "current_admission": false
+      },
+      {
+        "id": "damage_amp",
+        "disposition": "source_limited",
+        "remaining": "packet qualification and composition",
+        "boundary": "Qualifying packet, ultimate-only vs general modifier, additive/multiplicative, true-damage exceptions.",
+        "current_admission": false
+      },
+      {
+        "id": "magic_packet_defense",
+        "disposition": "conditional_stat",
+        "remaining": "opposing magic resistance only",
+        "boundary": "Apply resistance only if rune damage component is magic; damage-class and shred ownership must be confirmed.",
+        "current_admission": false
+      },
+      {
+        "id": "rune_packet_defense",
+        "disposition": "source_limited",
+        "remaining": "block, shield and spell denial distinct",
+        "boundary": "Flat block, spell denial and absorption are separate; no inferred packet ordering.",
+        "current_admission": false
+      },
+      {
+        "id": "adaptive_to_item",
+        "disposition": "conditional_stat",
+        "remaining": "eligible stat basis and adaptive choice",
+        "boundary": "Use selected final AP/AD input and matching basis; not both adaptive alternatives.",
+        "current_admission": false
+      },
+      {
+        "id": "item_ad_ap_to_rune",
+        "disposition": "conditional_stat",
+        "remaining": "coefficient field and selected stat",
+        "boundary": "Only documented coefficient terms; no automatic selection of adaptive damage type.",
+        "current_admission": false
+      },
+      {
+        "id": "max_health_to_rune",
+        "disposition": "conditional_stat",
+        "remaining": "max vs bonus HP and snapshot",
+        "boundary": "Explicit max/bonus health coefficient required; no arbitrary max HP substitute.",
+        "current_admission": false
+      },
+      {
+        "id": "rune_health_to_item",
+        "disposition": "conditional_stat",
+        "remaining": "eligible health delta",
+        "boundary": "External health gain is conditional input; preserve classification and snapshot.",
+        "current_admission": false
+      },
+      {
+        "id": "enemy_hp_threshold",
+        "disposition": "conditional_stat",
+        "remaining": "target max HP and ratio only",
+        "boundary": "Target HP pool versus ratio threshold; no first-hit order.",
+        "current_admission": false
+      },
+      {
+        "id": "self_threshold",
+        "disposition": "source_limited",
+        "remaining": "health sampling and same-hit shield",
+        "boundary": "Health before/after damage, triggering shield and restoration; no automatic order.",
+        "current_admission": false
+      },
+      {
+        "id": "mana_growth",
+        "disposition": "conditional_stat",
+        "remaining": "max mana delta",
+        "boundary": "Permanent max mana delta can feed eligible coefficient; mana restoration separate.",
+        "current_admission": false
+      },
+      {
+        "id": "mana_triggers",
+        "disposition": "source_limited",
+        "remaining": "spend vs restore vs charge",
+        "boundary": "Cost/spend versus restore versus hit; no shared charge credit.",
+        "current_admission": false
+      },
+      {
+        "id": "heal_amplification",
+        "disposition": "source_limited",
+        "remaining": "stacking and recipient threshold",
+        "boundary": "Check source/recipient, heal vs shield, missing health clamp; not assume stacking composition.",
+        "current_admission": false
+      },
+      {
+        "id": "rune_heal_power",
+        "disposition": "source_limited",
+        "remaining": "effect eligibility and modifier basis",
+        "boundary": "Heal/shield power candidate only if effect class eligible.",
+        "current_admission": false
+      },
+      {
+        "id": "heal_suppression",
+        "disposition": "source_limited",
+        "remaining": "application predicate and heal order",
+        "boundary": "Healing reduction vs shield suppression; actual application and duration, same-event order.",
+        "current_admission": false
+      },
+      {
+        "id": "shield_suppression",
+        "disposition": "source_limited",
+        "remaining": "existing/new shield and timing",
+        "boundary": "Existing shield and new shield are separate under documented first application rule.",
+        "current_admission": false
+      },
+      {
+        "id": "ally_heal_chain",
+        "disposition": "source_limited",
+        "remaining": "other-ally credit and recursion",
+        "boundary": "Qualifying other-ally effect, no recursive proc assumption; Harmonic and Staff are not damage payloads.",
+        "current_admission": false
+      },
+      {
+        "id": "ally_recipient",
+        "disposition": "source_limited",
+        "remaining": "caster vs recipient",
+        "boundary": "Recipient vs caster amplification and shield/heal attribution; no cross-owner assumed stacking.",
+        "current_admission": false
+      },
+      {
+        "id": "resistance_input",
+        "disposition": "conditional_stat",
+        "remaining": "armor/MR separate",
+        "boundary": "Armor/MR separate, no recursive percentage calculation.",
+        "current_admission": false
+      },
+      {
+        "id": "resistance_damage",
+        "disposition": "source_limited",
+        "remaining": "shred and penetration order",
+        "boundary": "Target reduction vs attacker penetration; bonus/total basis and order unresolved.",
+        "current_admission": false
+      },
+      {
+        "id": "cc_source",
+        "disposition": "source_limited",
+        "remaining": "slow vs immobilization",
+        "boundary": "Impairment vs immobilization; plant attribution and damage timing not inferred.",
+        "current_admission": false
+      },
+      {
+        "id": "cc_recipient",
+        "disposition": "source_limited",
+        "remaining": "opposing slow and denial",
+        "boundary": "Slow resistance vs tenacity vs cleanse; do not remove all debuffs by analogy.",
+        "current_admission": false
+      },
+      {
+        "id": "mobility",
+        "disposition": "source_limited",
+        "remaining": "caps and conditional movement state",
+        "boundary": "Speed stat, out-of-combat and toward-partner conditions; no movement charge rate without source.",
+        "current_admission": false
+      },
+      {
+        "id": "relocation",
+        "disposition": "source_limited",
+        "remaining": "movement speed is not relocation",
+        "boundary": "Speed alone is not dash/blink; exact item relocation predicate must be supported; candidate only.",
+        "current_admission": false
+      },
+      {
+        "id": "ability_haste",
+        "disposition": "conditional_stat",
+        "remaining": "ability/ultimate channels distinct",
+        "boundary": "Distinct haste channels; generic haste not item cooldown reduction.",
+        "current_admission": false
+      },
+      {
+        "id": "refund_events",
+        "disposition": "source_limited",
+        "remaining": "refund basis and trigger",
+        "boundary": "Remaining vs initial cooldown, ability vs item, triggering hit and kill/assist.",
+        "current_admission": false
+      },
+      {
+        "id": "takedown",
+        "disposition": "source_limited",
+        "remaining": "kill/assist credit and clock",
+        "boundary": "Kill vs assist vs epic monster, credit and cooldown; no universal takedown semantics.",
+        "current_admission": false
+      },
+      {
+        "id": "combat_clock",
+        "disposition": "source_limited",
+        "remaining": "combat entry vs tick/cast",
+        "boundary": "Separate enter/exit, timer and per-event credit; tick not independent cast.",
+        "current_admission": false
+      },
+      {
+        "id": "support_economy",
+        "disposition": "separate_documented_predicates",
+        "remaining": "quest versus rune gold not interchangeable",
+        "boundary": "Separate gold channels, quest eligible credit and ward/plant attribution; no special economy multiplier inferred.",
+        "current_admission": false
+      },
+      {
+        "id": "plant_context",
+        "disposition": "separate_documented_predicates",
+        "remaining": "plant and trinket events distinct from quest",
+        "boundary": "Plant and trinket routes separate from support quest; no item haste or gold interaction without evidence.",
+        "current_admission": false
+      }
+    ],
+    "stat_coefficient_groups": [
+      {
+        "pool": "ap_stat",
+        "field": "damage.ap_ratio",
+        "runes": [
+          "rune:aery",
+          "rune:arcane-comet",
+          "rune:brutal",
+          "rune:chain-assault",
+          "rune:dark-harvest",
+          "rune:electrocute",
+          "rune:tyrant"
+        ],
+        "claim_ids": [
+          "7.3b-electrocute-ap",
+          "family-7.2-rune-electrocute-damage-ap-ratio-20261209",
+          "family-7.2-rune-dark-harvest-damage-ap-ratio-20261209",
+          "family-7.2-rune-aery-damage-ap-ratio-20261209",
+          "family-7.2-rune-arcane-comet-damage-ap-ratio-20261209",
+          "family-7.2-rune-brutal-damage-ap-ratio-20261209",
+          "breadth2-6.3d-rune-electrocute-damage-ap-ratio-20261209",
+          "runes1-6.3a-chain-assault-damage-ap_ratio-20261209",
+          "runes1-6.3a-tyrant-damage-ap_ratio-20261209",
+          "runes1-7.2-chain-assault-damage-ap_ratio-20261209",
+          "runes1-7.2-tyrant-damage-ap_ratio-20261209",
+          "runes2-7.1-rune-aery-damage-ap_ratio-20261209",
+          "runes2-6.3a-rune-dark-harvest-damage-ap_ratio-20261209",
+          "runes2-5.1-rune-arcane-comet-damage-ap_ratio-20261209",
+          "runes2-6.0-rune-arcane-comet-damage-ap_ratio-20261209"
+        ],
+        "boundary": "Conditional stat input only, supplied eligible delta and matching scope/basis; not a pair-specific proc.",
+        "current_admission": false
+      },
+      {
+        "pool": "ap_stat",
+        "field": "shield.ap_ratio",
+        "runes": [
+          "rune:aery",
+          "rune:guardian",
+          "rune:nullifying-orb"
+        ],
+        "claim_ids": [
+          "7.3b-aery-ap",
+          "family-7.2-rune-aery-shield-ap-ratio-20261209",
+          "breadth-3.2-rune-nullifying-orb-shield-ap-ratio-20261209",
+          "runes1-7.2-guardian-shield-ap_ratio-20261209",
+          "runes2-7.1-rune-guardian-shield-ap_ratio-20261209",
+          "runes2-7.1-rune-aery-shield-ap_ratio-20261209",
+          "runes6-3.3b-nullifying-orb-shield-ap-ratio-20261209"
+        ],
+        "boundary": "Conditional stat input only, supplied eligible delta and matching scope/basis; not a pair-specific proc.",
+        "current_admission": false
+      },
+      {
+        "pool": "ap_stat",
+        "field": "healing.ally_owner_ap_ratio",
+        "runes": [
+          "rune:font-of-life"
+        ],
+        "claim_ids": [
+          "runes5-7.1-font-of-life-healing-ally-owner-ap-ratio-20261209",
+          "runes5-7.2-font-of-life-healing-ally-owner-ap-ratio-20261209"
+        ],
+        "boundary": "Conditional stat input only, supplied eligible delta and matching scope/basis; not a pair-specific proc.",
+        "current_admission": false
+      },
+      {
+        "pool": "ad_stat",
+        "field": "damage.bonus_ad_ratio",
+        "runes": [
+          "rune:aery",
+          "rune:arcane-comet",
+          "rune:brutal",
+          "rune:chain-assault",
+          "rune:dark-harvest",
+          "rune:electrocute",
+          "rune:tyrant"
+        ],
+        "claim_ids": [
+          "7.3b-electrocute-bad",
+          "family-7.2-rune-electrocute-damage-bonus-ad-ratio-20261209",
+          "family-7.2-rune-dark-harvest-damage-bonus-ad-ratio-20261209",
+          "family-7.2-rune-aery-damage-bonus-ad-ratio-20261209",
+          "family-7.2-rune-arcane-comet-damage-bonus-ad-ratio-20261209",
+          "family-7.2-rune-brutal-damage-bonus-ad-ratio-20261209",
+          "breadth2-6.3d-rune-electrocute-damage-bonus-ad-ratio-20261209",
+          "runes1-6.3a-chain-assault-damage-bonus_ad_ratio-20261209",
+          "runes1-6.3a-tyrant-damage-bonus_ad_ratio-20261209",
+          "runes1-7.2-chain-assault-damage-bonus_ad_ratio-20261209",
+          "runes1-7.2-tyrant-damage-bonus_ad_ratio-20261209",
+          "runes2-7.1-rune-aery-damage-bonus_ad_ratio-20261209",
+          "runes2-6.3a-rune-dark-harvest-damage-bonus_ad_ratio-20261209",
+          "runes2-5.1-rune-arcane-comet-damage-bonus_ad_ratio-20261209",
+          "runes2-6.0-rune-arcane-comet-damage-bonus_ad_ratio-20261209",
+          "runes6-7.1-brutal-damage-bonus-ad-ratio-20261209"
+        ],
+        "boundary": "Conditional stat input only, supplied eligible delta and matching scope/basis; not a pair-specific proc.",
+        "current_admission": false
+      },
+      {
+        "pool": "health_stat",
+        "field": "damage.melee_max_health_ratio",
+        "runes": [
+          "rune:demolish"
+        ],
+        "claim_ids": [
+          "7.3-demolish-melee-ratio"
+        ],
+        "boundary": "Conditional stat input only, supplied eligible delta and matching scope/basis; not a pair-specific proc.",
+        "current_admission": false
+      },
+      {
+        "pool": "health_stat",
+        "field": "damage.ranged_max_health_ratio",
+        "runes": [
+          "rune:demolish"
+        ],
+        "claim_ids": [
+          "7.3-demolish-ranged-ratio"
+        ],
+        "boundary": "Conditional stat input only, supplied eligible delta and matching scope/basis; not a pair-specific proc.",
+        "current_admission": false
+      },
+      {
+        "pool": "health_stat",
+        "field": "shield.bonus_health_ratio",
+        "runes": [
+          "rune:guardian"
+        ],
+        "claim_ids": [
+          "runes5-7.1-guardian-shield-bonus-health-ratio-20261209",
+          "runes5-7.2-guardian-shield-bonus-health-ratio-20261209"
+        ],
+        "boundary": "Conditional stat input only, supplied eligible delta and matching scope/basis; not a pair-specific proc.",
+        "current_admission": false
+      },
+      {
+        "pool": "health_stat",
+        "field": "shield.max_health_ratio",
+        "runes": [
+          "rune:courage-of-the-colossus"
+        ],
+        "claim_ids": [
+          "runes5-4.3-courage-of-the-colossus-shield-max-health-ratio-20261209"
+        ],
+        "boundary": "Conditional stat input only, supplied eligible delta and matching scope/basis; not a pair-specific proc.",
+        "current_admission": false
+      },
+      {
+        "pool": "health_stat",
+        "field": "healing.ally_owner_max_health_ratio",
+        "runes": [
+          "rune:font-of-life"
+        ],
+        "claim_ids": [
+          "runes5-7.1-font-of-life-healing-ally-owner-max-health-ratio-20261209",
+          "runes5-7.2-font-of-life-healing-ally-owner-max-health-ratio-20261209"
+        ],
+        "boundary": "Conditional stat input only, supplied eligible delta and matching scope/basis; not a pair-specific proc.",
+        "current_admission": false
+      }
+    ],
+    "targeted_documentary_boundaries": [
+      {
+        "id": "statikk_tempo",
+        "item": "item:statikk-shiv",
+        "rune": "rune:lethal-tempo",
+        "context": "same_owner",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Statikk Shiv / Lethal Tempo",
+        "boundary": "Secondary bounces apply on-hit; basic champion attacks grant Tempo stacks. Do not infer each bounce is a basic attack.",
+        "remaining": "Secondary stack credit and per-attack deduplication.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "bloodthirster_revitalize",
+        "item": "item:bloodthirster",
+        "rune": "rune:revitalize",
+        "context": "same_owner",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Bloodthirster / Lifesteal",
+        "boundary": "Ichorshield converts excess healing specifically from lifesteal into a shield, not all sources of healing.",
+        "remaining": "Amplification order, over-heal measurement, shield cap interaction.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "bloodthirster_fleet",
+        "item": "item:bloodthirster",
+        "rune": "rune:fleet-footwork",
+        "context": "same_owner",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Bloodthirster / Lifesteal",
+        "boundary": "Fleet healing is a separate rune channel; it cannot be routed as lifesteal overheal just because an attack triggered it.",
+        "remaining": "Whether any eligible lifesteal on same attack contributes, ordering.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "essence_manaflow",
+        "item": "item:essence-reaver",
+        "rune": "rune:manaflow-band",
+        "context": "same_owner",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Essence Reaver / Spellblade",
+        "boundary": "Mana restoration is damage-based and not maximum mana growth or mana-cost refund.",
+        "remaining": "Actual Spellblade damage basis and independent Manaflow hit eligibility.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "winter_manaflow",
+        "item": "item:winter-s-approach",
+        "rune": "rune:manaflow-band",
+        "context": "same_owner",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Winter's Approach / Awe",
+        "boundary": "Max mana is a bonus-health input, and mana-spend refund is separate.",
+        "remaining": "Rune mana eligibility, snapshot, charge timing and transformed identity.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "death_dance_last",
+        "item": "item:death-s-dance",
+        "rune": "rune:last-stand",
+        "context": "same_owner",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Death's Dance / Cauterize",
+        "boundary": "Immediate damage and delayed true damage are distinct; missing-health modifier does not establish damage sampling time.",
+        "remaining": "Threshold sampling and true damage modifier eligibility.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "death_dance_triumph",
+        "item": "item:death-s-dance",
+        "rune": "rune:triumph",
+        "context": "same_owner",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Death's Dance / Defy",
+        "boundary": "Defy requires death of champion damaged in prior three seconds; separate from rune takedown predicate.",
+        "remaining": "Same-event heal order, kill/assist credit and lethal tick race.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "collector_dark",
+        "item": "item:the-collector",
+        "rune": "rune:dark-harvest",
+        "context": "same_owner",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "The Collector / Death and Taxes",
+        "boundary": "Execute threshold grows from eligible executes, not automatically from every takedown.",
+        "remaining": "Dark Harvest threshold and execute event credit/order.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "serylda_cheap",
+        "item": "item:serylda-s-grudge",
+        "rune": "rune:cheap-shot",
+        "context": "same_owner",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Serylda's Grudge / Icy",
+        "boundary": "Slow requires qualifying active ability or empowered attack against enemy under 60% current HP.",
+        "remaining": "Whether same hit satisfies Cheap Shot, exact CC sampling.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "diadem_guardian",
+        "item": "item:diadem-of-songs",
+        "rune": "rune:guardian",
+        "context": "same_owner",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Diadem / Guardian",
+        "boundary": "Recent healing or shielding a qualifying ally and combat state are separate from periodic lowest-health heal.",
+        "remaining": "Rune shield eligibility, recent-window refresh and target selection.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "censer_tempo_ally",
+        "item": "item:ardent-censer",
+        "rune": "rune:lethal-tempo",
+        "context": "ally",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Ardent Censer / Censer",
+        "boundary": "Recipient receives 30% bonus attack speed during buff, conditional input to max-stack Tempo damage.",
+        "remaining": "AS stat basis, uptime and cap; extra magic packet not automatic Tempo stack.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "staff_guardian_ally",
+        "item": "item:staff-of-flowing-water",
+        "rune": "rune:guardian",
+        "context": "ally",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Staff of Flowing Waters / Rapids",
+        "boundary": "Recipient AP grant is 40 while active; Guardian raw shield can accept eligible AP input under its separate reference.",
+        "remaining": "Recipient versus caster and shield snapshot; patch coexistence not proven.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "bork_cheap",
+        "item": "item:blade-of-the-ruined-king",
+        "rune": "rune:cheap-shot",
+        "context": "same_owner",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Blade of the Ruined King / Drain",
+        "boundary": "Three hits on same champion trigger slow; distinct damage/impairment events.",
+        "remaining": "Whether triggering damage also qualifies Cheap Shot, lockout.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "bork_battle",
+        "item": "item:blade-of-the-ruined-king",
+        "rune": "rune:battle-zeal",
+        "context": "same_owner",
+        "source_patch": "7.3h",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+        "section": "BORK / Ruined Strike",
+        "boundary": "Separate current-health coefficient from rune percentage amplification; melee 9% published delta.",
+        "remaining": "Eligible damage class, actual current-health sampling and modifier order.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "conditional_examples": [
+      {
+        "id": "chain_bonus_ad",
+        "item": "item:long-sword",
+        "rune": "rune:chain-assault",
+        "claim_id": "runes1-7.2-chain-assault-damage-bonus_ad_ratio-20261209",
+        "source_patch": "7.2",
+        "input": 40,
+        "coefficient": 0.03,
+        "result": 1.2,
+        "condition": "Caller supplied eligible raw coefficient input and assumes source scope coexistence; for Tempo input is base packet times supplied bonus AS delta. No actual ordering, caps, or gameplay result.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "chain_ap",
+        "item": "item:rabadon-s-deathcap",
+        "rune": "rune:chain-assault",
+        "claim_id": "runes1-7.2-chain-assault-damage-ap_ratio-20261209",
+        "source_patch": "7.2",
+        "input": 100,
+        "coefficient": 0.015,
+        "result": 1.5,
+        "condition": "Caller supplied eligible raw coefficient input and assumes source scope coexistence; for Tempo input is base packet times supplied bonus AS delta. No actual ordering, caps, or gameplay result.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "tyrant_bonus_ad",
+        "item": "item:long-sword",
+        "rune": "rune:tyrant",
+        "claim_id": "runes1-7.2-tyrant-damage-bonus_ad_ratio-20261209",
+        "source_patch": "7.2",
+        "input": 40,
+        "coefficient": 0.06,
+        "result": 2.4,
+        "condition": "Caller supplied eligible raw coefficient input and assumes source scope coexistence; for Tempo input is base packet times supplied bonus AS delta. No actual ordering, caps, or gameplay result.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "tyrant_ap",
+        "item": "item:rabadon-s-deathcap",
+        "rune": "rune:tyrant",
+        "claim_id": "runes1-7.2-tyrant-damage-ap_ratio-20261209",
+        "source_patch": "7.2",
+        "input": 100,
+        "coefficient": 0.03,
+        "result": 3,
+        "condition": "Caller supplied eligible raw coefficient input and assumes source scope coexistence; for Tempo input is base packet times supplied bonus AS delta. No actual ordering, caps, or gameplay result.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "defy_bonus_ad",
+        "item": "item:death-s-dance",
+        "rune": "rune:conqueror",
+        "claim_id": "riftitem-7.3-item-death-s-dance-effect-defy-heal-bonus-ad-ratio-20261209",
+        "source_patch": "7.3",
+        "input": 30,
+        "coefficient": 0.9,
+        "result": 27,
+        "condition": "Caller supplied eligible raw coefficient input and assumes source scope coexistence; for Tempo input is base packet times supplied bonus AS delta. No actual ordering, caps, or gameplay result.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "diadem_mana",
+        "item": "item:diadem-of-songs",
+        "rune": "rune:manaflow-band",
+        "claim_id": "riftitem-7.3-item-diadem-of-songs-effect-diadem-heal-max-mana-ratio-20261209",
+        "source_patch": "7.3",
+        "input": 300,
+        "coefficient": 0.008,
+        "result": 2.4,
+        "condition": "Caller supplied eligible raw coefficient input and assumes source scope coexistence; for Tempo input is base packet times supplied bonus AS delta. No actual ordering, caps, or gameplay result.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "seraph_mana_ap",
+        "item": "item:seraph-s-embrace",
+        "rune": "rune:manaflow-band",
+        "claim_id": "assetdepth-7.2-item-seraph-s-embrace-effect-ap-max-mana-ratio-20261209",
+        "source_patch": "7.2",
+        "input": 300,
+        "coefficient": 0.02,
+        "result": 6,
+        "condition": "Caller supplied eligible raw coefficient input and assumes source scope coexistence; for Tempo input is base packet times supplied bonus AS delta. No actual ordering, caps, or gameplay result.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "seraph_mana_shield",
+        "item": "item:seraph-s-embrace",
+        "rune": "rune:manaflow-band",
+        "claim_id": "assetdepth-7.2-item-seraph-s-embrace-effect-shield-max-mana-ratio-20261209",
+        "source_patch": "7.2",
+        "input": 300,
+        "coefficient": 0.2,
+        "result": 60,
+        "condition": "Caller supplied eligible raw coefficient input and assumes source scope coexistence; for Tempo input is base packet times supplied bonus AS delta. No actual ordering, caps, or gameplay result.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "tempo_ally_censer_melee",
+        "item": "item:ardent-censer",
+        "rune": "rune:lethal-tempo",
+        "claim_id": "7.3-lethal-melee-scaling",
+        "source_patch": "7.3",
+        "input": 9,
+        "coefficient": 1,
+        "result": 9,
+        "condition": "Caller supplied eligible raw coefficient input and assumes source scope coexistence; for Tempo input is base packet times supplied bonus AS delta. No actual ordering, caps, or gameplay result.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "tempo_ally_censer_ranged",
+        "item": "item:ardent-censer",
+        "rune": "rune:lethal-tempo",
+        "claim_id": "7.3-lethal-ranged-scaling",
+        "source_patch": "7.3",
+        "input": 7.199999999999999,
+        "coefficient": 0.67,
+        "result": 4.824,
+        "condition": "Caller supplied eligible raw coefficient input and assumes source scope coexistence; for Tempo input is base packet times supplied bonus AS delta. No actual ordering, caps, or gameplay result.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "staff_guardian_ally",
+        "item": "item:staff-of-flowing-water",
+        "rune": "rune:guardian",
+        "claim_id": "runes1-7.2-guardian-shield-ap_ratio-20261209",
+        "source_patch": "7.2",
+        "input": 40,
+        "coefficient": 0.15,
+        "result": 6,
+        "condition": "Caller supplied eligible raw coefficient input and assumes source scope coexistence; for Tempo input is base packet times supplied bonus AS delta. No actual ordering, caps, or gameplay result.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "metrics": {
+      "historical_pairs": 9100,
+      "previous_initial_routes": 3783,
+      "previous_role_candidates": 2798,
+      "role_corrections": 6,
+      "new_role_families": 19,
+      "reviewed_prior_role_families": 36,
+      "effective_role_candidate_pairs": 3043,
+      "effective_directed_context_keys": 3286,
+      "prior_role_pairs_removed": 21,
+      "role_pairs_added": 266,
+      "positive_stat_candidate_pairs": 992,
+      "stat_coefficient_groups": 9,
+      "targeted_findings_added": 14,
+      "claim_bound_examples_added": 11,
+      "partition": {
+        "targeted": 49,
+        "conditional_stat_inputs": 979,
+        "role_predicate_candidates": 2231,
+        "broad_only_no_specific_link": 1524,
+        "special_plant_context": 332,
+        "no_specific_link_in_reviewed_sources": 3985
+      },
+      "unclassified_routing_pairs": 0,
+      "exact_current_admissions": 0,
+      "new_verified_pair_results": 0,
+      "public_pages_read": 3
+    },
+    "remaining": "Review material root questions and uncovered high-impact field-specific gaps; no forced special edges or rechecking every generic pair. Resolve source conflict where evidence supports; retain source-limited and empirical deferral.",
+    "runtime_activation_allowed": false,
+    "current_admission": false
   }
 }

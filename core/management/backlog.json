@@ -865,9 +865,9 @@
     "active_batch": "C3/C4 item x rune mechanism research",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "item_rune_role_expansion_candidate_pending",
+    "status": "item_rune_residual_routing_candidate_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Refine broad and unlinked residuals by exact role/field; source-limited and no-special-edge not equivalent to independence. Review concrete owner-priority source conflicts. Native CI pending.",
+    "next": "Review material root questions and uncovered high-impact field-specific gaps; no forced special edges or rechecking every generic pair. Resolve source conflict where evidence supports; retain source-limited and empirical deferral.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -3101,6 +3101,40 @@
         },
         "state": "candidate_native_ci_pending",
         "next": "Refine broad and unlinked residuals by exact role/field; source-limited and no-special-edge not equivalent to independence. Review concrete owner-priority source conflicts. Native CI pending."
+      },
+      "residual_routing_review": {
+        "baseline": "955fbcf3483bc2323c14f4ac774e047331ca5b5e",
+        "receipt": "knowledge/item_rune_resolution.json#residual_routing_review",
+        "metrics": {
+          "historical_pairs": 9100,
+          "previous_initial_routes": 3783,
+          "previous_role_candidates": 2798,
+          "role_corrections": 6,
+          "new_role_families": 19,
+          "reviewed_prior_role_families": 36,
+          "effective_role_candidate_pairs": 3043,
+          "effective_directed_context_keys": 3286,
+          "prior_role_pairs_removed": 21,
+          "role_pairs_added": 266,
+          "positive_stat_candidate_pairs": 992,
+          "stat_coefficient_groups": 9,
+          "targeted_findings_added": 14,
+          "claim_bound_examples_added": 11,
+          "partition": {
+            "targeted": 49,
+            "conditional_stat_inputs": 979,
+            "role_predicate_candidates": 2231,
+            "broad_only_no_specific_link": 1524,
+            "special_plant_context": 332,
+            "no_specific_link_in_reviewed_sources": 3985
+          },
+          "unclassified_routing_pairs": 0,
+          "exact_current_admissions": 0,
+          "new_verified_pair_results": 0,
+          "public_pages_read": 3
+        },
+        "state": "candidate_native_ci_pending",
+        "next": "Review material root questions and uncovered high-impact field-specific gaps; no forced special edges or rechecking every generic pair. Resolve source conflict where evidence supports; retain source-limited and empirical deferral."
       }
     }
   }
