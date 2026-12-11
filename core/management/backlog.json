@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3/C4 bounded non-champion documentary acceptance",
+    "active_batch": "C1/C2 Master Yi individual research",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "bounded_nonchampion_documentary_technical_pass_whole_core_partial",
+    "status": "master_yi_reference_reuse_and_publisher_candidate",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Proceed to C1/C2 roster-wide champion identity/mechanism and C4 component parameter research under existing roadmap; retain source-limited non-champion residuals, then system/map/economy and C5/C6. No client work or release activation.",
+    "next": "Verify native candidate CI; integrate staged Riot fields into existing research ledger with native refresh; deepen individual Master Yi before cross-interactions. No client work, no runtime admission.",
     "tested_commit": "82138b04dc410fc94cae49bed3deedb07b09deae",
     "core_ci": 48725422164,
     "acceleration": {
@@ -4509,6 +4509,643 @@
         "Historical R2 and current candidate denominators differ; 7.3g derived reports do not establish 7.3h coverage.",
         "No native local run; compare from Core-first baseline reports only core paths plus root AGENTS and active plan changed."
       ]
+    },
+    "master_yi_first_batch": {
+      "schema": 1,
+      "baseline": "17395e352f04bf3660b75388fed2fbf398a25d07",
+      "date": "2026-12-11",
+      "scope": {
+        "game": "Wild Rift",
+        "map": "Summoner's Rift standard 5v5",
+        "target_patch": "7.3h",
+        "inherited_patch": "7.3g",
+        "phase": "individual champion first; interactions seeded not accepted"
+      },
+      "pins": {
+        "pack": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+        "knowledge": "d598bc6e42be09d8cea9180dc71e65e4395b72d9"
+      },
+      "source_refs": [
+        {
+          "path": "yi-lab/data/catalog.json",
+          "blob": "f45ba07ed94751d0e3ec2d44d7785af4b482ea33"
+        },
+        {
+          "path": "yi-lab/data/champion_metadata.json",
+          "blob": "dccf26b6700eeb7c47168fac63ef4f70593ac789"
+        },
+        {
+          "path": "yi-lab/data/yi_stats.json",
+          "blob": "bfaa054b064b797022a76604f9cfa865e7720f23"
+        },
+        {
+          "path": "strategy/v1c/research/claims.json",
+          "blob": "073c9864ea3b1e2b36cabdf42dd239095210d19e"
+        },
+        {
+          "path": "strategy/v1c/qa/mechanism_engine_manifest.json",
+          "blob": "fb91d445c5ed4aa4554c1895ffa3fad03bbe1dc2"
+        },
+        {
+          "path": "yi-lab/quality/acceptance_matrix.json",
+          "blob": "97d83b1723e9f2fb1a06825babe620056e7f8050"
+        },
+        {
+          "path": "yi-lab/quality/debt.json",
+          "blob": "824934d7ff33e0786af762d2f9909fc184fc5b15"
+        }
+      ],
+      "slots": [
+        {
+          "slot": "P",
+          "entity_id": "ability:master-yi-p",
+          "name": "Double Strike",
+          "inherited_component_keys": [
+            "Double Strike secondary hit"
+          ],
+          "core_existing_claim_ids": [],
+          "review_candidate_ids": [
+            "yi-doc-01"
+          ],
+          "formula_helpers": [
+            "p_raw"
+          ],
+          "questions": [
+            "Exact attack-count threshold and expiry clock",
+            "Lethal-primary retarget radius/priority",
+            "Crit, on-hit/on-attack, stack/refund per strike"
+          ],
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "Q",
+          "entity_id": "ability:master-yi-q",
+          "name": "Alpha Strike",
+          "inherited_component_keys": [
+            "Alpha Strike primary mark",
+            "Alpha Strike single-target maximum"
+          ],
+          "core_existing_claim_ids": [
+            "pocket-yi-q-cd",
+            "pocket-yi-q-base",
+            "pocket-yi-q-bonus-monster-minion",
+            "pocket-yi-q-cost",
+            "pocket-yi-q-reduction",
+            "pocket-yi-q-targets",
+            "pocket-yi-q-repeat",
+            "pocket-yi-q-crit",
+            "wide3-4.2a-ability-master-yi-q-cooldown-by-rank-20261209"
+          ],
+          "review_candidate_ids": [
+            "yi-doc-03",
+            "yi-doc-04",
+            "yi-doc-05",
+            "yi-doc-06",
+            "yi-doc-07",
+            "yi-doc-08",
+            "yi-doc-09",
+            "yi-doc-10",
+            "yi-doc-11",
+            "yi-doc-18",
+            "yi-doc-19",
+            "yi-doc-20"
+          ],
+          "formula_helpers": [
+            "q_raw",
+            "q_documented"
+          ],
+          "questions": [
+            "Target selection, landing, untargetability versus persistent effects",
+            "Attack refund on secondary/phantom hit; cast/haste ordering",
+            "Crit, repeated marks and PvE bonus grouping; AD snapshot"
+          ],
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "W",
+          "entity_id": "ability:master-yi-w",
+          "name": "Meditate",
+          "inherited_component_keys": [
+            "Meditate minimum heal per tick"
+          ],
+          "core_existing_claim_ids": [],
+          "review_candidate_ids": [
+            "yi-doc-12",
+            "yi-doc-15"
+          ],
+          "formula_helpers": [
+            "w_minimum_tick",
+            "w_scaled_tick"
+          ],
+          "questions": [
+            "Missing-health curve and tick boundaries",
+            "Later mitigation, turret and damage classes",
+            "Cadence, interruption, E/R timers and resource"
+          ],
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "E",
+          "entity_id": "ability:master-yi-e",
+          "name": "Wuju Style",
+          "inherited_component_keys": [
+            "Wuju Style bonus on-hit"
+          ],
+          "core_existing_claim_ids": [
+            "wide3-7.0-ability-master-yi-e-effect-rule-20261209",
+            "wide3-7.0-ability-master-yi-e-damage-base-by-rank-20261209",
+            "wide3-7.0-ability-master-yi-e-damage-bonus-ad-ratio-20261209"
+          ],
+          "review_candidate_ids": [
+            "yi-doc-13",
+            "yi-doc-16",
+            "yi-doc-17"
+          ],
+          "formula_helpers": [
+            "e_raw",
+            "e_passive_ad"
+          ],
+          "questions": [
+            "Passive 8% AD basis, availability and cost",
+            "Reset versus hit/proc and Double Strike",
+            "True-damage modifiers and cooldown start"
+          ],
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "R",
+          "entity_id": "ability:master-yi-r",
+          "name": "Highlander",
+          "inherited_component_keys": [],
+          "core_existing_claim_ids": [],
+          "review_candidate_ids": [
+            "yi-doc-02",
+            "yi-doc-14"
+          ],
+          "formula_helpers": [
+            "r_attack_speed_bonus",
+            "r_move_speed_bonus"
+          ],
+          "questions": [
+            "Rank speed coefficients, refresh/additive extension",
+            "Learned/unlearned R cooldown reduction and rounding",
+            "Slow immunity versus attack-speed slow and other CC"
+          ],
+          "exact_current_admitted": false
+        }
+      ],
+      "source_review": [
+        {
+          "id": "yi-doc-01",
+          "entity_id": "ability:master-yi-p",
+          "slot": "P",
+          "patch": "unknown",
+          "region": "unspecified",
+          "mode": "unspecified",
+          "field": "double_attack",
+          "value": "Qualifying consecutive basic attacks cause two strikes.",
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/master-yi/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-02",
+          "entity_id": "ability:master-yi-r",
+          "slot": "R",
+          "patch": "unknown",
+          "region": "unspecified",
+          "mode": "unspecified",
+          "field": "active_and_passive",
+          "value": "Temporary movement/attack speed and slow immunity; champion takedowns extend active duration and passively reduce other ability cooldowns.",
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/champions/master-yi/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-03",
+          "entity_id": "ability:master-yi-q",
+          "slot": "Q",
+          "patch": "3.1",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "effect.rule",
+          "value": "Untargetable attack sequence; physical damage, repeat if no alternative target.",
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-04",
+          "entity_id": "ability:master-yi-q",
+          "slot": "Q",
+          "patch": "3.1",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "damage.base_by_rank",
+          "value": [
+            25,
+            70,
+            115,
+            160
+          ],
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-05",
+          "entity_id": "ability:master-yi-q",
+          "slot": "Q",
+          "patch": "3.1",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "damage.attack_damage_ratio",
+          "value": 1,
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-06",
+          "entity_id": "ability:master-yi-q",
+          "slot": "Q",
+          "patch": "3.1",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "effect.target_cap",
+          "value": 4,
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-07",
+          "entity_id": "ability:master-yi-q",
+          "slot": "Q",
+          "patch": "3.1",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "damage.repeat_target_ratio",
+          "value": 0.25,
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-08",
+          "entity_id": "ability:master-yi-q",
+          "slot": "Q",
+          "patch": "3.1",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "cooldown.reduction_per_attack",
+          "value": 1,
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-09",
+          "entity_id": "ability:master-yi-q",
+          "slot": "Q",
+          "patch": "3.1",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "damage.extra_crit_ratio",
+          "value": 0.6,
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-10",
+          "entity_id": "ability:master-yi-q",
+          "slot": "Q",
+          "patch": "3.1",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "damage.bonus_monster_minion_by_rank",
+          "value": [
+            90,
+            125,
+            160,
+            195
+          ],
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-11",
+          "entity_id": "ability:master-yi-q",
+          "slot": "Q",
+          "patch": "3.1b",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "damage.attack_damage_ratio",
+          "value": 0.6,
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1b/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-12",
+          "entity_id": "ability:master-yi-w",
+          "slot": "W",
+          "patch": "5.1",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "cast_and_initial_guard",
+          "value": "Can cast between attacks; opening 0.5s mitigation 90%.",
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-13",
+          "entity_id": "ability:master-yi-e",
+          "slot": "E",
+          "patch": "5.1",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "attack_reset",
+          "value": "Activation resets attacks.",
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-14",
+          "entity_id": "ability:master-yi-r",
+          "slot": "R",
+          "patch": "5.1",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "takedown_reduction",
+          "value": "90% cooldown reduction for W; 70% for other basic abilities.",
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-15",
+          "entity_id": "ability:master-yi-w",
+          "slot": "W",
+          "patch": "5.1b",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "guard_persistence",
+          "value": "Opening half-second mitigation persists if interrupted.",
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1b/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-16",
+          "entity_id": "ability:master-yi-e",
+          "slot": "E",
+          "patch": "5.1b",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "damage.base_by_rank",
+          "value": [
+            40,
+            45,
+            50,
+            55
+          ],
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1b/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-17",
+          "entity_id": "ability:master-yi-e",
+          "slot": "E",
+          "patch": "5.1b",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "damage.bonus_ad_ratio",
+          "value": 0.25,
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1b/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-18",
+          "entity_id": "ability:master-yi-q",
+          "slot": "Q",
+          "patch": "7.0c",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "cooldown.by_rank",
+          "value": [
+            17,
+            16,
+            15,
+            14
+          ],
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0c/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-19",
+          "entity_id": "ability:master-yi-q",
+          "slot": "Q",
+          "patch": "7.0c",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "damage.base_by_rank",
+          "value": [
+            20,
+            60,
+            100,
+            140
+          ],
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0c/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        },
+        {
+          "id": "yi-doc-20",
+          "entity_id": "ability:master-yi-q",
+          "slot": "Q",
+          "patch": "7.0c",
+          "region": "global",
+          "mode": "standard_balance",
+          "field": "damage.bonus_monster_minion_by_rank",
+          "value": [
+            105,
+            135,
+            165,
+            195
+          ],
+          "source_id": "riot_global",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0c/",
+          "retrieved_at": "2026-12-11",
+          "state": "reference_candidate_not_ledger_admitted"
+        }
+      ],
+      "excluded_mode": [
+        {
+          "patch": "7.2c",
+          "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2c/",
+          "reason": "AAA ARAM Q/W AP changes; no standard-map transfer"
+        }
+      ],
+      "stat_review": {
+        "source": "R2 stats.Master Yi and growth; Yi Lab stats.json",
+        "stat_keys": [
+          "hp",
+          "ad",
+          "armor",
+          "mr",
+          "mana",
+          "hpRegen",
+          "manaRegen",
+          "ms"
+        ],
+        "attack_speed_core_claim_ids": [
+          "7.3-master-yi-as-1",
+          "7.3-master-yi-as-2",
+          "7.3-master-yi-as-3",
+          "7.3-master-yi-as-4"
+        ],
+        "growth_policy": "yi-lab/yilab/stats.py#inherited_stat; sum inherited growth weights, not linear per level",
+        "limitations": "inherited, not exact-current; no new canonical stat selection"
+      },
+      "strategy_claim_ids": [
+        "review-73g-master-yi-delivery",
+        "review-73g-depth-f-yi-meditate",
+        "review-73g-depth-f-yi-alpha",
+        "review-73g-depth-f-yi-alpha-cooldown",
+        "review-73g-depth-f-yi-highlander"
+      ],
+      "interaction_seed_ids": [
+        "1c-mech-attack-denial-master-yi-nilah",
+        "1c-mech-attack-denial-master-yi-teemo",
+        "1c-mech-retaliation-master-yi-rammus",
+        "1c-mech-attack-slow-master-yi-malphite",
+        "1c-mech-attack-support-nami-master-yi",
+        "1c-mech-sunlight-attack-leona-master-yi",
+        "1c-mech-attack-protection-master-yi-braum",
+        "1c-mech-attack-protection-master-yi-sona",
+        "1c-mech-attack-protection-master-yi-orianna",
+        "1c-mech-attack-denial-master-yi-jax",
+        "1c-mech-attack-denial-master-yi-shen"
+      ],
+      "debt_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "acceptance_case_ids": [
+        "B01.stats.stat_hp.1",
+        "B01.stats.stat_hp.2",
+        "B01.stats.stat_ad.1",
+        "B01.stats.stat_ad.2",
+        "B02.passive.primary_until_double.1",
+        "B02.passive.secondary_hits.1",
+        "B02.passive.secondary_hits.2",
+        "B02.q_refund.q_refund_ms.1",
+        "B02.q_refund.q_refund_ms.2",
+        "B02.q_refund.q_refund_ms.3",
+        "B02.e_reset.e_reset_hit_interval_ms.1",
+        "B02.r_reset.q_takedown_refund_ms.1",
+        "B02.r_reset.q_takedown_refund_ms.2",
+        "B02.r_reset.w_takedown_refund_ms.1",
+        "B02.r_reset.w_takedown_refund_ms.2",
+        "B02.r_reset.e_takedown_refund_ms.1",
+        "B02.r_reset.e_takedown_refund_ms.2",
+        "B03.w_guard.incoming_hp_damage.1",
+        "B03.w_guard.incoming_hp_damage.2",
+        "B03.w_guard.incoming_hp_damage.3",
+        "B03.w_guard.incoming_hp_damage.4",
+        "B03.w_heal.w_tick_hp.1",
+        "B03.w_heal.w_tick_hp.2",
+        "B03.w_heal.w_tick_hp.3",
+        "B03.w_heal.w_tick_hp.4",
+        "B03.w_turret_true.incoming_hp_damage.1",
+        "B03.w_turret_true.incoming_hp_damage.2",
+        "B03.w_turret_true.incoming_hp_damage.3",
+        "B04.proc_order.damage_sequence.1",
+        "B04.proc_order.damage_sequence.2",
+        "B04.proc_order.damage_sequence.3",
+        "B04.timing.windup_ms.1",
+        "B04.timing.windup_ms.2",
+        "B04.timing.natural_recovery_ms.1",
+        "B04.timing.natural_recovery_ms.2",
+        "B04.effects.shield_damage.1",
+        "B04.effects.shield_damage.2",
+        "B04.effects.healing.1",
+        "B04.effects.damage.1"
+      ],
+      "conditional_formulas": [
+        {
+          "id": "q-repeat",
+          "source": "yi-lab/yilab/mechanics.py#q_raw",
+          "rule": "For caller-allocated noncritical marks, raw primary * (1+0.25*(marks-1)); one through four; maximum is alternative total, not extra component.",
+          "limitations": "Mixed historical Q fields; exclude PvE bonus and external procs; not current formula admission."
+        },
+        {
+          "id": "e-raw",
+          "source": "yi-lab/yilab/mechanics.py#e_raw",
+          "rule": "7.0 rank base + .25 bonus AD per eligible attack true-damage component.",
+          "limitations": "Cannot assert eligibility on a phantom/secondary hit."
+        },
+        {
+          "id": "w-min",
+          "source": "yi-lab/yilab/mechanics.py#w_minimum_tick",
+          "rule": "Legacy rank base + .125 AP per lower-bound heal tick.",
+          "limitations": "Do not assume missing-health curve."
+        }
+      ],
+      "metrics": {
+        "inherited_slots": 5,
+        "inherited_components": 5,
+        "stats_families": 8,
+        "existing_core_ability_claims": 12,
+        "existing_core_slots_with_reference": 2,
+        "existing_core_slots_with_rule": 1,
+        "reviewed_slots": 5,
+        "publisher_candidate_fields": 20,
+        "publisher_source_pages": 6,
+        "strategy_claims": 5,
+        "interaction_seeds": 11,
+        "named_question_groups": 15,
+        "ledger_added": 0,
+        "exact_current_admissions": 0
+      },
+      "limitations": [
+        "Source findings are staged in this existing backlog receipt; ledger integration and native derived refresh remain pending after failed large write.",
+        "No owner Yi capture found in reviewed intake; no claim of absence from all sources.",
+        "R2 and Yi Lab share upstream. 7.0c Q values match three Pocket references of different scope; not independent confirmation.",
+        "No simulated or client result promoted."
+      ],
+      "external_empirical_deferred": true,
+      "runtime_activation_allowed": false,
+      "release_admitted": false
     }
   }
 }

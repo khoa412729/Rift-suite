@@ -1,0 +1,43 @@
+import json
+import unittest
+from pathlib import Path
+from tools.check_research_batch import load
+from tools.r2_local_reader import read_originals
+
+class MasterYiFirstBatchTests(unittest.TestCase):
+    def test_reuse_and_documentary_boundaries(self):
+        x = load("management/backlog.json")["active_development"]["master_yi_first_batch"]
+        root = Path(__file__).resolve().parents[2]
+        k, p = read_originals(root / "laboratory", load("baseline/r2_manifest.json"))
+        yi = next(c for c in k["champions"] if c["name"] == "Master Yi")
+        cat = json.loads((root / "yi-lab/data/catalog.json").read_text())["yi"]
+        stats = json.loads((root / "yi-lab/data/yi_stats.json").read_text())
+        self.assertEqual(cat, yi)
+        self.assertEqual(stats["stats"], p["stats"]["Master Yi"])
+        self.assertEqual(stats["growth"], p["growth"])
+        self.assertEqual({s["slot"] for s in x["slots"]}, set("PQWER"))
+        rows = {r["id"]: r for r in load("knowledge/research.json")["records"]}
+        candidates = {r["id"]: r for r in x["source_review"]}
+        self.assertEqual(len(candidates), 20)
+        for s in x["slots"]:
+            a = next(a for a in yi["abilities"] if a["slot"] == s["slot"])
+            self.assertEqual(s["name"], a["name"])
+            self.assertEqual(s["inherited_component_keys"], [c["key"] for c in a["scaling"]["components"]])
+            self.assertTrue(all(rows[i]["entity_id"] == s["entity_id"] for i in s["core_existing_claim_ids"]))
+            self.assertTrue(s["review_candidate_ids"])
+            self.assertTrue(all(candidates[i]["entity_id"] == s["entity_id"] for i in s["review_candidate_ids"]))
+            self.assertFalse(s["exact_current_admitted"])
+        self.assertTrue(all(r["mode"] != "aaa_aram" and r["patch"] != "7.3h" for r in candidates.values()))
+        self.assertTrue(all(r["state"] == "reference_candidate_not_ledger_admitted" for r in candidates.values()))
+        self.assertFalse(x["runtime_activation_allowed"])
+        self.assertFalse(x["release_admitted"])
+        self.assertEqual(x["metrics"]["ledger_added"], 0)
+
+    def test_existing_strategy_and_acceptance_pointers(self):
+        x = load("management/backlog.json")["active_development"]["master_yi_first_batch"]
+        root = Path(__file__).resolve().parents[2]
+        claims = json.loads((root / "strategy/v1c/research/claims.json").read_text())["claims"]
+        self.assertEqual(set(x["strategy_claim_ids"]), {r["id"] for r in claims if r["champion"] == "Master Yi"})
+        cases = json.loads((root / "yi-lab/quality/acceptance_matrix.json").read_text())["cases"]
+        self.assertEqual(set(x["acceptance_case_ids"]), {r["id"] for r in cases})
+        self.assertTrue(x["external_empirical_deferred"])
