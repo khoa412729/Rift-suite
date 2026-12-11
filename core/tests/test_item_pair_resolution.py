@@ -745,6 +745,18 @@ class ItemPairResolutionTests(unittest.TestCase):
         self.assertEqual(kinds,m["signature_routes"])
         self.assertEqual(pair_kinds,m["disjoint_pair_routes"])
         self.assertEqual(sum(pair_kinds.values()),m["candidate_pairs"])
+        # Independently recompute the final residual partition from exact pair membership.
+        final = r["static_residual_review"]
+        final_kinds = {"direct_stat_boundary":0,"partial_documentary_source_limited":0}
+        for ids in pair_signatures.values():
+            pending = ids & final["signature_dispositions"].keys()
+            if not pending:
+                continue
+            routes = {final["signature_dispositions"][i]["source_review_status"] for i in pending}
+            kind = "partial_documentary_source_limited" if "partial_documentary_source_limited" in routes else "direct_stat_boundary"
+            final_kinds[kind] += 1
+        self.assertEqual(final_kinds, final["metrics"]["disjoint_pair_dispositions"])
+        self.assertEqual(sum(final_kinds.values()), 117)
         fields = []
         for d in review["patch_deltas"]:
             self.assertFalse(d["current_admission"])
@@ -810,3 +822,84 @@ class ItemPairResolutionTests(unittest.TestCase):
         self.assertEqual(m["new_special_pair_links"],0)
         self.assertEqual(m["exact_current_pair_admissions"],0)
         self.assertFalse(v["runtime_activation_allowed"] or v["release_admitted"])
+
+    def test_qa_review_owner_pointer_and_corrected_reference_membership(self):
+        r = self.r
+        q = r["qa_review"]
+        m = q["metrics"]
+        catalog = set(self.d["item_rift_scope"]["catalog_ids"])
+        self.assertEqual(len(catalog),m["historical_catalog_identities"])
+        self.assertEqual(len(catalog)*(len(catalog)-1)//2,m["historical_unordered_distinct_pairs"])
+        self.assertEqual(m["historical_covered_pairs"]+m["historical_residual_pairs"],m["historical_unordered_distinct_pairs"])
+        self.assertEqual(m["prior_final_pair_partition"],r["static_residual_review"]["metrics"]["disjoint_pair_dispositions"])
+        intake = load("evidence/owner_client_tooltip_intake_2026-12-10.json")
+        files = {f["id"]: f for folder in intake["folders"] if folder["name"]=="Items" for f in folder["files"]}
+        attachments = {f["sha256"]: f for f in intake["direct_owner_attachments"]}
+        aliases = intake["reconciliation"]["identity_aliases"]
+        pools = {k:set(v["members"]) for block in ("root_rule_expansion","scaling_context_expansion","temporal_event_expansion") for k,v in r[block]["pools"].items()}
+        original = {k:set(v) for k,v in pools.items()}
+        seen = set()
+        touched = set()
+        for x in q["owner_documentary_precedence"]:
+            entity, field = x["entity_id"], x["field"]
+            self.assertIn(entity,catalog)
+            self.assertNotIn((entity,field),seen)
+            seen.add((entity,field))
+            if x["source_kind"]=="owner_tooltip":
+                sample=files[x["file_id"]]["sample"]
+                self.assertEqual(aliases[sample["entity_candidate"]]["entity_id"],entity)
+                value=sample["facts"][field]
+            else:
+                sample=attachments[x["attachment_sha256"]]
+                self.assertEqual(sample["entity_id"],entity)
+                value=sample["facts"][field]
+            self.assertEqual(value,x["preferred_value"])
+            self.assertFalse(x["current_admission"])
+            if "pool" in x:
+                pools[x["pool"]].add(entity)
+                touched.add(x["pool"])
+        self.assertEqual(len(seen),m["owner_field_precedence_records"])
+        self.assertEqual(sum("pool" in x for x in q["owner_documentary_precedence"]),7)
+        self.assertEqual(next(x["preferred_value"] for x in q["owner_documentary_precedence"] if x["entity_id"]=="item:tear-of-the-goddess" and x["field"]=="mana_charge_gain"),5)
+        ops = {"add_reference_membership":0,"exclude_from_target_reference_membership":0}
+        for x in q["pool_membership_repairs"]:
+            pool,entity=x["pool"],x["entity_id"]
+            self.assertIn(entity,catalog)
+            touched.add(pool)
+            self.assertTrue(x["sources"] and x["boundary"])
+            self.assertFalse(x["current_admission"])
+            for src in x["sources"]:
+                self.assertTrue(src["source_locator"] and src["source_patch"] and src["section"])
+            ops[x["operation"]]+=1
+            if x["operation"]=="add_reference_membership":
+                self.assertNotIn(entity,original[pool])
+                pools[pool].add(entity)
+            else:
+                self.assertIn(entity,original[pool])
+                pools[pool].remove(entity)
+        self.assertEqual(ops["add_reference_membership"],m["pool_additions"])
+        self.assertEqual(ops["exclude_from_target_reference_membership"],m["pool_exclusions"])
+        self.assertEqual(sum(ops.values()),m["pool_membership_repairs"])
+        self.assertEqual({k:len(pools[k]) for k in touched},m["affected_pool_effective_sizes"])
+        self.assertIn("item:gunmetal-greaves",pools["lifesteal"])
+        self.assertIn("item:nashor-s-tooth",pools["on_hit"])
+        self.assertNotIn("item:tear-of-the-goddess",pools["ability_haste_stat"])
+        self.assertNotIn("item:redemption",pools["periodic_ally_heal"])
+        self.assertNotIn("item:redemption",pools["health_stat"])
+        self.assertNotIn("item:bloodthirster",pools["personal_attack_speed_effect"])
+        self.assertIn("item:tear-of-the-goddess",original["ability_haste_stat"])
+        self.assertIn("item:redemption",original["periodic_ally_heal"])
+        roles=q["event_role_boundaries"]
+        self.assertIsNone(roles["ardent_censer"]["generic_onhit_propagation"])
+        self.assertFalse(roles["harmonic_echo"]["damage_payload"] or roles["staff_of_flowing_water"]["damage_payload"])
+        self.assertFalse(roles["essence_reaver"]["mana_cost_refund"])
+        self.assertIsNone(roles["tear"]["attack_trigger"])
+        findings={x["id"]:x for x in q["semantic_findings"]}
+        self.assertEqual(len(findings),m["findings"])
+        self.assertEqual(sum(x["severity"]=="high" for x in findings.values()),m["high_severity_findings"])
+        self.assertEqual(findings["luden_target_count_conflict"]["conditional_target_counts"],[4,5])
+        self.assertTrue(all(not x["current_admission"] and x["remaining"] for x in findings.values()))
+        self.assertFalse(q["acceptance"]["all_historical_references_semantically_verified"] or q["acceptance"]["all_current_pair_mechanics_verified"])
+        self.assertEqual(m["new_special_pair_links"],0)
+        self.assertEqual(m["exact_current_pair_admissions"],0)
+        self.assertFalse(q["runtime_activation_allowed"] or q["release_admitted"])

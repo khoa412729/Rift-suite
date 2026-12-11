@@ -2611,6 +2611,72 @@
         "ci": "candidate_pending",
         "state": "bounded_static_queue_reviewed_source_limited_and_empirical_deferred",
         "next": "Verify exact CI; proceed item × rune reference research on existing C3/RC registry. Reopen only affected item pair on concrete new evidence, no client request or gate waiver."
+      },
+      "qa_review": {
+        "baseline": "f16dfc636e9fdbb0ad8eb26e0f74413cb2214a00",
+        "receipt": "knowledge/item_pair_resolution.json#qa_review",
+        "metrics": {
+          "historical_catalog_identities": 175,
+          "historical_unordered_distinct_pairs": 15225,
+          "historical_covered_pairs": 3670,
+          "historical_residual_pairs": 11555,
+          "prior_final_pair_partition": {
+            "direct_stat_boundary": 20,
+            "partial_documentary_source_limited": 97
+          },
+          "owner_field_precedence_records": 39,
+          "owner_basic_stat_routes": 7,
+          "pool_membership_repairs": 6,
+          "pool_additions": 2,
+          "pool_exclusions": 4,
+          "findings": 11,
+          "high_severity_findings": 7,
+          "affected_pool_effective_sizes": {
+            "ability_haste_stat": 48,
+            "ad_stat": 46,
+            "ap_stat": 45,
+            "armor": 21,
+            "crit_chance": 8,
+            "health_stat": 62,
+            "lifesteal": 5,
+            "magic_resistance": 17,
+            "movement_stat": 22,
+            "on_hit": 5,
+            "periodic_ally_heal": 2,
+            "personal_attack_speed_effect": 4
+          },
+          "new_special_pair_links": 0,
+          "exact_current_pair_admissions": 0
+        },
+        "prior_ci": [
+          {
+            "name": "Suite laboratory QA",
+            "id": 48703118351,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite core QA",
+            "id": 48703043644,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48703043624,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48703043667,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "ci": "candidate_pending",
+        "state": "targeted_semantic_repairs_candidate",
+        "next": "Verify exact four native QA workflows. Reopen affected item-pair question only on material documentary evidence; carry QA correction overlay and named unresolved predicates into item x rune research. No runtime/scoring/pin/release changes."
       }
     }
   }

@@ -18300,5 +18300,934 @@
     "empirical_deferred": true,
     "runtime_activation_allowed": false,
     "release_admitted": false
+  },
+  "qa_review": {
+    "baseline": "f16dfc636e9fdbb0ad8eb26e0f74413cb2214a00",
+    "reviewed_at": "2026-12-11",
+    "scope": {
+      "game": "wild_rift",
+      "map": "summoners_rift",
+      "mode": "standard_balance",
+      "region": "global",
+      "target_patch": "7.3h"
+    },
+    "policy": "Correction overlay for target-oriented reference research only. Historical pools and all prior metrics are immutable snapshots. Apply exclusions/additions and owner stat routing to target research membership; never auto-expand corrected pools into pair links or assume exact-current legality. Use owner evidence for exact visible compatible fields, retain source-specific historical contradictions. Mixed pool labels are discovery roles, not interchangeable predicates. Source review bounded to named defects.",
+    "owner_documentary_precedence": [
+      {
+        "entity_id": "item:amplifying-tome",
+        "field": "ability_power",
+        "preferred_value": 20,
+        "pool": "ap_stat",
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1E_nt2RNG1fIpK_5OpbIDIGhMbExKLnje",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "historical_route_ref": "material_family_review.identity_routes",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:boots-of-speed",
+        "field": "movement_speed",
+        "preferred_value": 25,
+        "pool": "movement_stat",
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1xh5RSQQOUUX3Kad5cwRo7ijAbDX2EWiU",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "historical_route_ref": "material_family_review.identity_routes",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:brawler-s-gloves",
+        "field": "critical_strike_chance",
+        "preferred_value": 0.1,
+        "pool": "crit_chance",
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1CXjwTVMaHBjXmA0_GAicRJ5mFBAJZnY-",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "historical_route_ref": "material_family_review.identity_routes",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:cloth-armor",
+        "field": "armor",
+        "preferred_value": 20,
+        "pool": "armor",
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1pkaphSI3Plj0p8iPf5x9WcvYISC0NLNO",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "historical_route_ref": "material_family_review.identity_routes",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:long-sword",
+        "field": "attack_damage",
+        "preferred_value": 12,
+        "pool": "ad_stat",
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1pzGjQaqSn8mLx33Hj-0FyThkJLaaPt5q",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "historical_route_ref": "material_family_review.identity_routes",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:null-magic-mantle",
+        "field": "magic_resistance",
+        "preferred_value": 20,
+        "pool": "magic_resistance",
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1Gy4jy8e23z5sUueXl3MMbMoIdrnvFySW",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "historical_route_ref": "material_family_review.identity_routes",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:ruby-crystal",
+        "field": "max_health",
+        "preferred_value": 150,
+        "pool": "health_stat",
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1rN0B4AyfqsVOyVBamSiCudi5LWsObA1A",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "historical_route_ref": "material_family_review.identity_routes",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:dagger",
+        "field": "attack_speed_bonus",
+        "preferred_value": 0.12,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1pcqh9uvjnfum0UjfKvGO0BNGYmAQAX2U",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:tear-of-the-goddess",
+        "field": "max_mana",
+        "preferred_value": 200,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1_s6DDkECTG2HT8WvkrVL8wAm28c-zr6y",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:tear-of-the-goddess",
+        "field": "mana_spent_refund_fraction",
+        "preferred_value": 0.1,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1_s6DDkECTG2HT8WvkrVL8wAm28c-zr6y",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:tear-of-the-goddess",
+        "field": "mana_charge_gain",
+        "preferred_value": 5,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1_s6DDkECTG2HT8WvkrVL8wAm28c-zr6y",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:tear-of-the-goddess",
+        "field": "mana_charge_cap",
+        "preferred_value": 700,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1_s6DDkECTG2HT8WvkrVL8wAm28c-zr6y",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:tear-of-the-goddess",
+        "field": "activation_limit",
+        "preferred_value": 3,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1_s6DDkECTG2HT8WvkrVL8wAm28c-zr6y",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:tear-of-the-goddess",
+        "field": "activation_window_seconds",
+        "preferred_value": 10,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1_s6DDkECTG2HT8WvkrVL8wAm28c-zr6y",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:tear-of-the-goddess",
+        "field": "tear_family_limit",
+        "preferred_value": 1,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1_s6DDkECTG2HT8WvkrVL8wAm28c-zr6y",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:spectral-sickle",
+        "field": "team_duplicate_active_limit",
+        "preferred_value": 1,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1WSnC20pnhSMlGQYNVe9S8VfEsB6YCPUN",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:spectral-sickle",
+        "field": "quest_gold",
+        "preferred_value": 750,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1zdhhetsZY711kJgexFp5e1t6ILNPO0H2",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:spectral-sickle",
+        "field": "partner_selection",
+        "preferred_value": "ally with most Tribute stacks",
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1zdhhetsZY711kJgexFp5e1t6ILNPO0H2",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:spectral-sickle",
+        "field": "adaptive_ad",
+        "preferred_value": 10,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1WSnC20pnhSMlGQYNVe9S8VfEsB6YCPUN",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:spectral-sickle",
+        "field": "adaptive_ap",
+        "preferred_value": 20,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1WSnC20pnhSMlGQYNVe9S8VfEsB6YCPUN",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:relic-shield",
+        "field": "team_duplicate_active_limit",
+        "preferred_value": 1,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1Vaf48VAmkmrRR5gT9Z4yGyvP-J-A6fwr",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:relic-shield",
+        "field": "quest_gold",
+        "preferred_value": 750,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1cnXuU39AmtKuh48ycOh-MbvnuQEUbxxB",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:relic-shield",
+        "field": "partner_selection",
+        "preferred_value": "ally with most Tribute stacks",
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1cnXuU39AmtKuh48ycOh-MbvnuQEUbxxB",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:black-mist-scythe",
+        "field": "upgrade_only",
+        "preferred_value": true,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1dvJNTpucJd7jYmH6gbcxpxRP3tkBRK6-",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:black-mist-scythe",
+        "field": "build_editor_addable",
+        "preferred_value": false,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1dvJNTpucJd7jYmH6gbcxpxRP3tkBRK6-",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:black-mist-scythe",
+        "field": "gold_per_interval",
+        "preferred_value": 60,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1dvJNTpucJd7jYmH6gbcxpxRP3tkBRK6-",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:black-mist-scythe",
+        "field": "growth_ad_ap_mutually_exclusive_adaptive",
+        "preferred_value": true,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1dvJNTpucJd7jYmH6gbcxpxRP3tkBRK6-",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:black-mist-scythe",
+        "field": "partner_speed_requires_moving_toward_partner",
+        "preferred_value": true,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1pL6-z6rJX_ouEC4pE_ZKqgZmTqP4UVXO",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:bulwark-of-the-mountain",
+        "field": "upgrade_only",
+        "preferred_value": true,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1nWzDcUwsVxryqNr7LZPnhE9GqinjBvpN",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:bulwark-of-the-mountain",
+        "field": "build_editor_addable",
+        "preferred_value": false,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1nWzDcUwsVxryqNr7LZPnhE9GqinjBvpN",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:bulwark-of-the-mountain",
+        "field": "gold_per_interval",
+        "preferred_value": 60,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1nWzDcUwsVxryqNr7LZPnhE9GqinjBvpN",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:bulwark-of-the-mountain",
+        "field": "growth_ad_ap_mutually_exclusive_adaptive",
+        "preferred_value": true,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1nWzDcUwsVxryqNr7LZPnhE9GqinjBvpN",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:bulwark-of-the-mountain",
+        "field": "partner_speed_requires_moving_toward_partner",
+        "preferred_value": true,
+        "source_kind": "owner_tooltip",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "file_id": "1orBnqquw668oqcfjYziamSDahgkOkTmf",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "standard_build_editor_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:blade-of-the-ruined-king",
+        "field": "effect.target_current_health_ratio_melee",
+        "preferred_value": 0.09,
+        "source_kind": "owner_attachment",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "attachment_sha256": "037ca854d61ff89c6d4e9310a68aafeb68db00b824a046a7c6de3b748a8f68c8",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "build_editor_standard_item_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:blade-of-the-ruined-king",
+        "field": "effect.target_current_health_ratio_ranged",
+        "preferred_value": 0.06,
+        "source_kind": "owner_attachment",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "attachment_sha256": "037ca854d61ff89c6d4e9310a68aafeb68db00b824a046a7c6de3b748a8f68c8",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "build_editor_standard_item_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:blade-of-the-ruined-king",
+        "field": "stats.lifesteal",
+        "preferred_value": 0.12,
+        "source_kind": "owner_attachment",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "attachment_sha256": "037ca854d61ff89c6d4e9310a68aafeb68db00b824a046a7c6de3b748a8f68c8",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "build_editor_standard_item_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:blade-of-the-ruined-king",
+        "field": "effect.on_hit_minimum",
+        "preferred_value": 15,
+        "source_kind": "owner_attachment",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "attachment_sha256": "037ca854d61ff89c6d4e9310a68aafeb68db00b824a046a7c6de3b748a8f68c8",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "build_editor_standard_item_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:blade-of-the-ruined-king",
+        "field": "effect.on_hit_monster_cap",
+        "preferred_value": 100,
+        "source_kind": "owner_attachment",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "attachment_sha256": "037ca854d61ff89c6d4e9310a68aafeb68db00b824a046a7c6de3b748a8f68c8",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "build_editor_standard_item_candidate",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:blade-of-the-ruined-king",
+        "field": "effect.trigger_hits",
+        "preferred_value": 3,
+        "source_kind": "owner_attachment",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "attachment_sha256": "037ca854d61ff89c6d4e9310a68aafeb68db00b824a046a7c6de3b748a8f68c8",
+        "owner_confirmed_current_as_of": "2026-12-10",
+        "scope": "build_editor_standard_item_candidate",
+        "current_admission": false
+      }
+    ],
+    "pool_membership_repairs": [
+      {
+        "pool": "lifesteal",
+        "entity_id": "item:gunmetal-greaves",
+        "operation": "add_reference_membership",
+        "field": "stats.lifesteal",
+        "value": 0.05,
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Item Adjustments / Gunmetal Greaves / Base Stats; Battlefield / Lifesteal",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard_balance historical publisher"
+          },
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/gunmetal-greaves",
+            "section": "Standard / Base Stats",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard community card displayed patch; current shop and upstream independence not independently verified"
+          }
+        ],
+        "boundary": "Lifesteal is distinct from the fixed five HP Blessed Blade on-hit heal in 7.3g. Do not conflate their eligibility or amplification.",
+        "current_admission": false
+      },
+      {
+        "pool": "on_hit",
+        "entity_id": "item:nashor-s-tooth",
+        "operation": "add_reference_membership",
+        "field": "effect.gnaw",
+        "value": {
+          "base_magic_damage": 15,
+          "bonus_ap_ratio": 0.2
+        },
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Item Adjustments / Nashor's Tooth / Gnaw",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard_balance historical publisher"
+          }
+        ],
+        "boundary": "Documented on-hit magic damage. Extra delivery eligibility and actual crit flag remain separate.",
+        "current_admission": false
+      },
+      {
+        "pool": "ability_haste_stat",
+        "entity_id": "item:tear-of-the-goddess",
+        "operation": "exclude_from_target_reference_membership",
+        "field": "stats.ability_haste",
+        "value": 0,
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Item Adjustments / Tear of the Goddess / Base Stats",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard_balance historical publisher"
+          }
+        ],
+        "boundary": "Publisher explicitly removes five ability haste; keep 7.2 historical pointer, do not use as a target-patch haste input.",
+        "current_admission": false
+      },
+      {
+        "pool": "health_stat",
+        "entity_id": "item:redemption",
+        "operation": "exclude_from_target_reference_membership",
+        "field": "stats.health",
+        "value": 0,
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Item Adjustments / Salvation / Base Stats",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard_balance historical publisher"
+          },
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/redemption",
+            "section": "Standard / Base Stats; 7.3 change history",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard community card displayed patch; current shop and upstream independence not independently verified"
+          }
+        ],
+        "boundary": "Current community standard card and 7.3 change history identify the zero-health branch; publisher English heading Salvation is ambiguous, so preserve scoped source identity rather than treating every Redemption variant alike.",
+        "current_admission": false
+      },
+      {
+        "pool": "periodic_ally_heal",
+        "entity_id": "item:redemption",
+        "operation": "exclude_from_target_reference_membership",
+        "field": "effect.periodic_heal",
+        "value": null,
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.2",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+            "section": "Item Adjustments / Redemption / Intervention",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard_balance historical publisher"
+          },
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/redemption",
+            "section": "Standard / Intervention",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard community card displayed patch; current shop and upstream independence not independently verified"
+          }
+        ],
+        "boundary": "Standard form has a manual delayed area activation, not the 7.0 historical periodic Salvation form. Keep historical reference but no periodic link for target standard form.",
+        "current_admission": false
+      },
+      {
+        "pool": "personal_attack_speed_effect",
+        "entity_id": "item:bloodthirster",
+        "operation": "exclude_from_target_reference_membership",
+        "field": "effect.attack_speed_granted",
+        "value": null,
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Marksman Item Adjustments / Bloodthirster / Ichorshield",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard_balance historical publisher"
+          },
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/bloodthirster",
+            "section": "Standard / Base Stats and Ichorshield",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard community card displayed patch; current shop and upstream independence not independently verified"
+          }
+        ],
+        "boundary": "4.4b membership is historical only; reworked 7.3 effect is overheal shield. Card omission alone does not prove universal absence, but no target continuity for historical attack-speed trigger.",
+        "current_admission": false
+      }
+    ],
+    "semantic_findings": [
+      {
+        "id": "owner_precedence",
+        "severity": "high",
+        "finding": "Seven ordinary stat routes cited community cards although compatible owner evidence is available. Prefer owner fields above. Starter support duplicates are team-limited to one active instance; transformed items are upgrade-only; partner selection uses most Tribute stacks. Do not convert team-active limit into a purchase ban or infer simultaneous stacking.",
+        "references": [
+          "material_family_review.identity_routes",
+          "static_residual_review.findings.mana_resource",
+          "owner_documentary_precedence"
+        ],
+        "remaining": "Exact precedence when multiple support items exist and event races; build editor is not ranked legality.",
+        "current_admission": false
+      },
+      {
+        "id": "lifesteal_membership",
+        "severity": "high",
+        "finding": "Original shared lifesteal pool misses Gunmetal Greaves; target research pool adds publisher 5% and separates fixed on-hit healing. Nashor's Tooth also absent from generic on-hit pool despite explicit Gnaw text.",
+        "references": [
+          "pool_membership_repairs",
+          "root_rule_expansion.pools.lifesteal",
+          "root_rule_expansion.pools.on_hit"
+        ],
+        "remaining": "No automatic extra-hit or heal/shield-power eligibility.",
+        "current_admission": false
+      },
+      {
+        "id": "stale_pool_members",
+        "severity": "high",
+        "finding": "Remove four stale roles from target-oriented research pool projection, not historical storage. Tear haste explicitly removed; Redemption health and periodic-heal forms are version-specific; old Bloodthirster attack speed lacks reworked continuity.",
+        "references": [
+          "pool_membership_repairs"
+        ],
+        "remaining": "Current game behavior and remaining historical pool roles not universally audited.",
+        "current_admission": false
+      },
+      {
+        "id": "luden_target_count_conflict",
+        "severity": "high",
+        "finding": "7.3 publisher states up to five nearby targets in addition to primary; 7.3h community card states four. 7.3f announces coefficients, not a target cap. Later coefficient is assigned to each unused secondary slot on primary by the community card, not automatically to every secondary hit. Historical wording and card conflict retained.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Item Adjustments / Luden's Echo / Echo",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard_balance historical publisher"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3f",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+            "section": "Items / Luden's Echo / Discordic Echo",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard_balance historical publisher"
+          },
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/ludens-echo",
+            "section": "Standard / Echo",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard community card displayed patch; current shop and upstream independence not independently verified"
+          }
+        ],
+        "conditional_target_counts": [
+          4,
+          5
+        ],
+        "references": [
+          "predicate_resolution.patch_deltas",
+          "predicate_resolution.conditional_examples.luden_later_packet"
+        ],
+        "remaining": "Target cap and distribution across versions, actual target selection and same-event order. No selected current cap.",
+        "current_admission": false
+      },
+      {
+        "id": "ardent_event_routing",
+        "severity": "high",
+        "finding": "Censer's 7.3 publisher buff grants damage on basic attacks after healing or shielding another allied champion, not an unconditional on-hit effect on every attack payload. 7.3g attack speed 25%. Use caster/recipient buff state and exact event predicate; hold propagation to additional on-hit delivery as unknown.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Other Item Adjustments / Ardent Censer",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard_balance historical publisher"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3g",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+            "section": "Items / Ardent Censer",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard_balance historical publisher"
+          }
+        ],
+        "references": [
+          "root_rule_expansion.pools.on_hit",
+          "scaling_context_expansion.pools.ally_as_onhit_buff"
+        ],
+        "remaining": "Extra-delivery eligibility, different casters and refresh not established.",
+        "current_admission": false
+      },
+      {
+        "id": "ally_chain_mislabel",
+        "severity": "medium",
+        "finding": "The pool label damage_after_heal_chain is broad historical grouping, not evidence of damage from each member. Staff gives AP/haste, Harmonic copies healing/shielding, Censer grants conditional attack damage. Keep these three distinct typed payloads.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Other Item Adjustments / Staff of Flowing Waters; Harmonic Echo; Ardent Censer",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard_balance historical publisher"
+          }
+        ],
+        "references": [
+          "temporal_event_expansion.pools.damage_after_heal_chain"
+        ],
+        "remaining": "Cross-proc order and recursion.",
+        "current_admission": false
+      },
+      {
+        "id": "mana_refund_mislabel",
+        "severity": "high",
+        "finding": "Mixed mana_refund pool contains distinct sources: Essence Reaver restores mana from Spellblade damage, Rod restores based on incoming damage under scoped card, cost refunds are separate. Tear owner tooltip charges from mana expenditure and refunds 10%; no completed-item 14-mana or attack trigger copied to Tear. Treat role membership as event-discovery only.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Marksman Item Adjustments / Essence Reaver; Manamune; Muramana",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard_balance historical publisher"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3f",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+            "section": "Items / Rod of Ages / Eternity",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard_balance historical publisher"
+          }
+        ],
+        "references": [
+          "temporal_event_expansion.pools.mana_refund",
+          "static_residual_review.findings.mana_resource",
+          "owner_documentary_precedence"
+        ],
+        "remaining": "Gross/net spend, actual refund accounting and same-event trigger sequence.",
+        "current_admission": false
+      },
+      {
+        "id": "duskblade_takedown_scope",
+        "severity": "medium",
+        "finding": "7.0 removes kill invisibility Nightfall, not all takedown effects. 7.3h community standard card reports Nightstalker cooldown refresh on takedown. Keep candidate takedown role with scoped payload, do not infer invisibility.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.0",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+            "section": "Duskblade of Draktharr / Nightfall",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard_balance historical publisher"
+          },
+          {
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/duskblade-of-draktharr",
+            "section": "Standard / Nightstalker",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard community card displayed patch; current shop and upstream independence not independently verified"
+          }
+        ],
+        "references": [
+          "temporal_event_expansion.pools.takedown_effect"
+        ],
+        "remaining": "Current refresh timing and exact kill/assist credit.",
+        "current_admission": false
+      },
+      {
+        "id": "slow_resist_order",
+        "severity": "check",
+        "finding": "5.1 explicitly calculates slow resistance per individual applied slow before final aggregation. No full stacking equation. Confirmed prior wording; no change to current continuity.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "5.1",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1/",
+            "section": "Gameplay / Slow Resist",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard_balance historical publisher"
+          }
+        ],
+        "references": [
+          "static_residual_review.findings.slow_order"
+        ],
+        "remaining": "Current cap, multiple resistance source stacking and final magnitude.",
+        "current_admission": false
+      },
+      {
+        "id": "purchase_exclusion_scope",
+        "severity": "check",
+        "finding": "7.0 eight groups and members match published list subject to documented unmapped identities. Shieldbow and Dusk and Dawn are not named in that old list; don't infer current exclusion from passive name alone. Owner Tear family limit is a current documentary field, not entire shop admission.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.0",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+            "section": "Equipment Mutual Exclusivity Changes",
+            "retrieved_at": "2026-12-11",
+            "scope": "standard_balance historical publisher"
+          }
+        ],
+        "references": [
+          "purchase_groups",
+          "owner_documentary_precedence"
+        ],
+        "remaining": "Current groups for reworked items and upgrades.",
+        "current_admission": false
+      },
+      {
+        "id": "metric_semantics",
+        "severity": "high",
+        "finding": "15,225 is unordered distinct inherited identity pairs, not all self-copy, direction, ownership or current shop scenarios. 1,369 repeated context-key associations are multiple references, not automatically redundant evidence. Final 20/97 must be independently recomputed by pair/signature set, not only sum checked.",
+        "references": [
+          "relevance_review.metrics",
+          "static_residual_review.metrics"
+        ],
+        "remaining": "No gameplay or canonical admission; full semantic audit of every individual historical reference remains outside this bounded QA.",
+        "current_admission": false
+      }
+    ],
+    "event_role_boundaries": {
+      "ardent_censer": {
+        "entity_id": "item:ardent-censer",
+        "event": "eligible_basic_attack_during_other_ally_triggered_buff",
+        "generic_onhit_propagation": null
+      },
+      "harmonic_echo": {
+        "entity_id": "item:harmonic-echo",
+        "event": "ally_heal_or_shield_copy",
+        "damage_payload": false
+      },
+      "staff_of_flowing_water": {
+        "entity_id": "item:staff-of-flowing-water",
+        "event": "other_ally_heal_or_shield_ap_and_haste_buff",
+        "damage_payload": false
+      },
+      "essence_reaver": {
+        "entity_id": "item:essence-reaver",
+        "event": "spellblade_damage_based_mana_restore",
+        "mana_cost_refund": false
+      },
+      "rod_of_ages": {
+        "entity_id": "item:rod-of-ages",
+        "event": "incoming_champion_damage_mana_restore_community_scoped",
+        "mana_cost_refund": null
+      },
+      "tear": {
+        "entity_id": "item:tear-of-the-goddess",
+        "event": "owner_documentary_mana_spend_charge",
+        "attack_trigger": null
+      },
+      "gunmetal": {
+        "entity_id": "item:gunmetal-greaves",
+        "event": "lifesteal_and_separate_fixed_on_hit_heal",
+        "fixed_on_hit_heal": 5,
+        "lifesteal_ratio": 0.05
+      }
+    },
+    "metrics": {
+      "historical_catalog_identities": 175,
+      "historical_unordered_distinct_pairs": 15225,
+      "historical_covered_pairs": 3670,
+      "historical_residual_pairs": 11555,
+      "prior_final_pair_partition": {
+        "direct_stat_boundary": 20,
+        "partial_documentary_source_limited": 97
+      },
+      "owner_field_precedence_records": 39,
+      "owner_basic_stat_routes": 7,
+      "pool_membership_repairs": 6,
+      "pool_additions": 2,
+      "pool_exclusions": 4,
+      "findings": 11,
+      "high_severity_findings": 7,
+      "affected_pool_effective_sizes": {
+        "ability_haste_stat": 48,
+        "ad_stat": 46,
+        "ap_stat": 45,
+        "armor": 21,
+        "crit_chance": 8,
+        "health_stat": 62,
+        "lifesteal": 5,
+        "magic_resistance": 17,
+        "movement_stat": 22,
+        "on_hit": 5,
+        "periodic_ally_heal": 2,
+        "personal_attack_speed_effect": 4
+      },
+      "new_special_pair_links": 0,
+      "exact_current_pair_admissions": 0
+    },
+    "acceptance": {
+      "historical_conservation_retested": true,
+      "exact_final_partition_test_added": true,
+      "owner_pointer_test_added": true,
+      "corrected_pool_projection_test_added": true,
+      "source_review": "targeted independent read of named publisher/card statements and existing owner receipt",
+      "all_historical_references_semantically_verified": false,
+      "all_current_pair_mechanics_verified": false,
+      "live_client_required_for_remaining": true,
+      "native_ci": "pending_candidate"
+    },
+    "empirical_deferred": true,
+    "runtime_activation_allowed": false,
+    "release_admitted": false
   }
 }
