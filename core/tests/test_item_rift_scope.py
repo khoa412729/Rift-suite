@@ -217,3 +217,43 @@ class ItemRiftScopeTests(unittest.TestCase):
         self.assertEqual(ev("mejai",stacks=30)["result"]["stack_ap"],150)
         self.assertEqual(ev("experimental_hexplate",ranged=True)["result"]["overdrive_as"],.2)
         self.assertTrue(d["interaction_policy"]["event_reference"]["no_simulated_proc_counts_admitted"])
+
+    def test_items2_interaction_impact_routes_and_boundaries(self):
+        from tools.item_rift_scope import owner_items2_documentary, current_receipt
+        intake = load("evidence/owner_client_tooltip_intake_2026-12-11_items2.json")
+        qa = intake["interaction_impact_qa"]
+        obs = {x["identity_candidate"]["entity_id"]: x for x in intake["observations"]}
+        self.assertEqual(set(qa["identity_routes"]), set(obs))
+        expected = {(eid, c["observation_pointer"]): c for eid, item in obs.items()
+                    for c in item["ledger_field_comparison"]
+                    if c["reference_claim_ids_differ"] or not c["reference_claim_ids_agree"]}
+        routes = {(x["entity_id"], x["pointer"]): x for x in qa["field_routes"]}
+        self.assertEqual(len(routes), len(qa["field_routes"]))
+        self.assertEqual(set(routes), set(expected))
+        self.assertEqual(len(routes), 100)
+        for key, row in routes.items():
+            eid, pointer = key
+            val = obs[eid]
+            for part in pointer.split("."):
+                val = val[part]
+            self.assertEqual(row["owner_value"], val)
+            self.assertEqual(row["historical_claim_ids"], expected[key]["reference_claim_ids_differ"])
+        self.assertEqual(len(qa["conditional_rules"]), 43)
+        for row in qa["conditional_rules"]:
+            i = int(row["source_pointer"].split("/")[-1])
+            self.assertEqual(intake["observations"][i]["identity_candidate"]["entity_id"], row["entity_id"])
+            self.assertFalse(row["current_admission"])
+            self.assertIsNone(row["actual_result"])
+        self.assertEqual(qa["tear_rule"]["stacks_required"], 700)
+        self.assertEqual(qa["tear_rule"]["transformation"], "automatic")
+        self.assertFalse(qa["runtime_activation_allowed"])
+        self.assertFalse(qa["release_admitted"])
+        records = load("knowledge/research.json")["records"]
+        receipt = current_receipt(load("knowledge/consumer_demand.json"))
+        row = owner_items2_documentary(intake, records, receipt, "item:seeker-s-armguard")["rows"][0]
+        self.assertEqual(row["effect"]["cooldown_seconds"], 150)
+        self.assertTrue(row["interaction_impact"]["conditional_rules"])
+        self.assertFalse(row["interaction_impact"]["current_admission"])
+        row = owner_items2_documentary(intake, records, receipt, "item:zhonya-s-hourglass", "effect.cooldown")["rows"][0]
+        self.assertEqual(row["interaction_impact"]["field_routes"][0]["owner_value"], 90)
+        self.assertEqual(row["interaction_impact"]["conditional_rules"], [])
