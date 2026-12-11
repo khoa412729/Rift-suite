@@ -7928,6 +7928,474 @@
         "current_loadout_legal": null,
         "current_result": null,
         "current_admission": false
+      },
+      {
+        "id": "physical_pen",
+        "title": "Shared armor reduction and personal penetration",
+        "components": [
+          {
+            "instance_id": "physical_pen_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:black-cleaver"
+          },
+          {
+            "instance_id": "physical_pen_2",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:terminus"
+          },
+          {
+            "instance_id": "physical_pen_3",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:mortal-reminder"
+          },
+          {
+            "instance_id": "physical_pen_4",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:brutal"
+          },
+          {
+            "instance_id": "physical_pen_5",
+            "owner": "C",
+            "team": "beta",
+            "domain": "spell",
+            "entity_id": "spell:exhaust"
+          }
+        ],
+        "combat_rule_refs": [
+          "cleaver_stack",
+          "terminus_stacks",
+          "true_modifier",
+          "exhaust"
+        ],
+        "rune_spell_formula_refs": [],
+        "condition": "Distinguish target armor reduction, attacker penetration, physical packet eligibility and pre/post stack snapshot; no inferred order or Exhaust applicability to each packet.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [
+            {
+              "group": "armor_pen_or_shred",
+              "instances": [
+                "physical_pen_2",
+                "physical_pen_3"
+              ]
+            }
+          ],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "crit_packets",
+        "title": "Crit and secondary packets",
+        "components": [
+          {
+            "instance_id": "crit_packets_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:infinity-edge"
+          },
+          {
+            "instance_id": "crit_packets_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:runaan-s-hurricane"
+          },
+          {
+            "instance_id": "crit_packets_3",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:lethal-tempo"
+          },
+          {
+            "instance_id": "crit_packets_4",
+            "owner": "C",
+            "team": "beta",
+            "domain": "item",
+            "entity_id": "item:randuin-s-omen"
+          },
+          {
+            "instance_id": "crit_packets_5",
+            "owner": "C",
+            "team": "beta",
+            "domain": "spell",
+            "entity_id": "spell:barrier"
+          }
+        ],
+        "combat_rule_refs": [
+          "crit_base",
+          "runaan_secondary",
+          "lethal_tempo",
+          "barrier"
+        ],
+        "rune_spell_formula_refs": [],
+        "condition": "Separate critical eligibility and mitigation per packet, target, actual attack counter and shield absorption. Do not copy main-hit crit state to every emitted component or apply a champion exception.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "spellblade_chain",
+        "title": "Delayed Spellblade delivery and healing",
+        "components": [
+          {
+            "instance_id": "spellblade_chain_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:dusk-and-dawn"
+          },
+          {
+            "instance_id": "spellblade_chain_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:guinsoo-s-rageblade"
+          },
+          {
+            "instance_id": "spellblade_chain_3",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:revitalize"
+          },
+          {
+            "instance_id": "spellblade_chain_4",
+            "owner": "C",
+            "team": "beta",
+            "domain": "spell",
+            "entity_id": "spell:ignite"
+          },
+          {
+            "instance_id": "spellblade_chain_5",
+            "owner": "C",
+            "team": "beta",
+            "domain": "item",
+            "entity_id": "item:mortal-reminder"
+          }
+        ],
+        "combat_rule_refs": [
+          "dusk_dawn",
+          "rageblade",
+          "spellblade_heal",
+          "wounds_ignite",
+          "revitalize"
+        ],
+        "rune_spell_formula_refs": [],
+        "condition": "The cast, primed attack, delayed delivery and heal are separate events. Require actual recipient, wounds duration, eligibility and cooldown; do not infer recursive extra on-hit or heal doubling.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "stack_clocks",
+        "title": "Independent counters and decay",
+        "components": [
+          {
+            "instance_id": "stack_clocks_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:guinsoo-s-rageblade"
+          },
+          {
+            "instance_id": "stack_clocks_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:kraken-slayer"
+          },
+          {
+            "instance_id": "stack_clocks_3",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:lethal-tempo"
+          },
+          {
+            "instance_id": "stack_clocks_4",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:conqueror"
+          },
+          {
+            "instance_id": "stack_clocks_5",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:ghost"
+          }
+        ],
+        "combat_rule_refs": [
+          "stack_decay",
+          "rageblade",
+          "lethal_tempo",
+          "attack_speed"
+        ],
+        "rune_spell_formula_refs": [],
+        "condition": "Historical decay interval is not current trigger timing. Track stack state by source and owner; a spell cast or movement event does not establish attack credit; no shared reset or counter advancement.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "spell_denial_layers",
+        "title": "Spell denial versus absorption and control",
+        "components": [
+          {
+            "instance_id": "spell_denial_layers_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:banshee-s-veil"
+          },
+          {
+            "instance_id": "spell_denial_layers_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:sterak-s-gage"
+          },
+          {
+            "instance_id": "spell_denial_layers_3",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:guardian"
+          },
+          {
+            "instance_id": "spell_denial_layers_4",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:barrier"
+          },
+          {
+            "instance_id": "spell_denial_layers_5",
+            "owner": "C",
+            "team": "beta",
+            "domain": "spell",
+            "entity_id": "spell:exhaust"
+          }
+        ],
+        "combat_rule_refs": [
+          "spell_shield",
+          "lifeline_shield_break",
+          "barrier",
+          "exhaust"
+        ],
+        "rune_spell_formula_refs": [],
+        "condition": "Spell denial is distinct from numeric absorption and threshold-triggered shields. Require a qualifying enemy ability; do not infer that Exhaust is blocked or that denial consumes Barrier. Threshold, order and control outcome remain unknown.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "delayed_area",
+        "title": "Delayed area, healing and target classes",
+        "components": [
+          {
+            "instance_id": "delayed_area_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:redemption"
+          },
+          {
+            "instance_id": "delayed_area_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:revitalize"
+          },
+          {
+            "instance_id": "delayed_area_3",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:heal"
+          },
+          {
+            "instance_id": "delayed_area_4",
+            "owner": "C",
+            "team": "beta",
+            "domain": "spell",
+            "entity_id": "spell:ignite"
+          },
+          {
+            "instance_id": "delayed_area_5",
+            "owner": "C",
+            "team": "beta",
+            "domain": "item",
+            "entity_id": "item:mortal-reminder"
+          }
+        ],
+        "combat_rule_refs": [
+          "redemption_delayed",
+          "revitalize",
+          "wounds_ignite",
+          "true_modifier"
+        ],
+        "rune_spell_formula_refs": [],
+        "condition": "Separate cast and impact, living/dead caster permission, allied healing versus opposing true damage, HP snapshot and individual wound status. No guaranteed heal/damage chronology or modifier composition.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "damage_reduction_layers",
+        "title": "Damage modifiers and deferred damage",
+        "components": [
+          {
+            "instance_id": "damage_reduction_layers_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:death-s-dance"
+          },
+          {
+            "instance_id": "damage_reduction_layers_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:bone-plating"
+          },
+          {
+            "instance_id": "damage_reduction_layers_3",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:barrier"
+          },
+          {
+            "instance_id": "damage_reduction_layers_4",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:exhaust"
+          },
+          {
+            "instance_id": "damage_reduction_layers_5",
+            "owner": "C",
+            "team": "beta",
+            "domain": "spell",
+            "entity_id": "spell:ignite"
+          }
+        ],
+        "combat_rule_refs": [
+          "reduction_rework",
+          "damage_defer",
+          "true_modifier",
+          "barrier",
+          "exhaust",
+          "defy"
+        ],
+        "rune_spell_formula_refs": [],
+        "condition": "A/B allied and C opposing. Exhaust targets the actual damage source, Bone Plating has its own trigger, Barrier absorbs eligible damage, Death's Dance stores eligible physical/magic damage; no common multiplier or assumed same-timestamp order.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "current_health_sampling",
+        "title": "Current health coefficient and secondary attack",
+        "components": [
+          {
+            "instance_id": "current_health_sampling_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:blade-of-the-ruined-king"
+          },
+          {
+            "instance_id": "current_health_sampling_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:guinsoo-s-rageblade"
+          },
+          {
+            "instance_id": "current_health_sampling_3",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:lethal-tempo"
+          },
+          {
+            "instance_id": "current_health_sampling_4",
+            "owner": "C",
+            "team": "beta",
+            "domain": "spell",
+            "entity_id": "spell:barrier"
+          },
+          {
+            "instance_id": "current_health_sampling_5",
+            "owner": "C",
+            "team": "beta",
+            "domain": "item",
+            "entity_id": "item:randuin-s-omen"
+          }
+        ],
+        "combat_rule_refs": [
+          "bork_delta",
+          "rageblade",
+          "lethal_tempo",
+          "barrier",
+          "lifesteal"
+        ],
+        "rune_spell_formula_refs": [],
+        "condition": "Historical melee 9% coefficient requires supplied target current HP at the eligible sample; keep main hit, repeated on-hit, shields and health-loss/lifesteal basis separate. No pre/post hit snapshot chosen.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
       }
     ],
     "arithmetic": [
@@ -8035,10 +8503,10 @@
       }
     ],
     "metrics": {
-      "scenarios": 13,
-      "component_instances": 65,
+      "scenarios": 21,
+      "component_instances": 105,
       "minimum_components": 4,
-      "historical_purchase_conflict_scenarios": 1,
+      "historical_purchase_conflict_scenarios": 2,
       "declared_rune_exclusion_scenarios": 1,
       "duplicate_spell_occurrence_scenarios": 1,
       "arithmetic_examples": 6,
@@ -8046,8 +8514,670 @@
       "verified_multi_component_results": 0
     },
     "remaining": [
-      "Expand source-bound multi-component exceptions and review all existing Combat Resolution rules/hypotheses against composition constraints; maintain historical and empirical gates.",
-      "No selected current multi-component formula, event ordering, loadout legality or verified result."
+      "Consolidated Combat Resolution crosswalk records all existing rule/hypothesis dispositions; exact current order, eligibility, composition, loadout legality and actual results remain unadmitted."
+    ],
+    "runtime_activation_allowed": false,
+    "release_admitted": false
+  },
+  "consolidated_combat_review": {
+    "baseline": "0097c7929ce2a543797835f2043434b8e4e0e32a",
+    "prior_ci": [
+      48715588749,
+      48715588831,
+      48715588783,
+      48715588744
+    ],
+    "policy": "Bounded static crosswalk over all existing Combat Resolution rule and hypothesis IDs. Scenario links are conditional questions, not positive current results. Champion exceptions deferred; catalog gap not silently joined; no selected total order or runtime activation.",
+    "rule_reviews": [
+      {
+        "rule_id": "crit_base",
+        "family": "attack",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "scenario_refs": [
+          "crit_packets"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Ability-specific crit coefficients, crit chance overflow, special crits and on-hit crit eligibility.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "attack_speed",
+        "family": "attack",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "scenario_refs": [
+          "attack_delivery",
+          "movement_clocks",
+          "rune_conflict",
+          "stack_clocks"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Override cap, slow stacking, attack windup and reset timing.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "rageblade",
+        "family": "attack",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "scenario_refs": [
+          "attack_delivery",
+          "spellblade_chain",
+          "stack_clocks",
+          "current_health_sampling"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Whether the extra hit advances Kraken, Lethal Tempo, Yi passive or BORK Drain counters; first full-stack hit timing.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "dusk_dawn",
+        "family": "attack",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "scenario_refs": [
+          "spellblade_chain"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Delay, snapshot, recursion, shared cooldown and interaction with Rageblade.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "lethal_tempo",
+        "family": "attack",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "scenario_refs": [
+          "attack_delivery",
+          "rune_conflict",
+          "crit_packets",
+          "stack_clocks",
+          "current_health_sampling"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Same-hit stack credit, damage sampling before/after attack, current cap override.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "lifesteal",
+        "family": "sustain",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "scenario_refs": [
+          "attack_delivery",
+          "current_health_sampling"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Shielded damage, overkill, secondary targets, true damage exceptions, healing modifier order.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "damage_defer",
+        "family": "damage",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "scenario_refs": [
+          "defer_defense",
+          "damage_reduction_layers"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Exact storage basis relative to shield absorption, reduction, redirection and incoming damage event.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "defy",
+        "family": "damage",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "scenario_refs": [
+          "defer_defense",
+          "damage_reduction_layers"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Same-timestamp lethal tick versus death, healing suppression and amplification.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "true_modifier",
+        "family": "damage",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "scenario_refs": [
+          "defer_defense",
+          "resistance",
+          "physical_pen",
+          "delayed_area",
+          "damage_reduction_layers"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Exhaust, flat blocks, deferred true damage, stacking of multiple modifiers.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "purchase_groups",
+        "family": "stacking",
+        "source_patch": "7.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "scenario_refs": [
+          "purchase_conflict"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Current membership, upgrades, duplicate debuffs from different players and skill-based shred.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "cleaver_stack",
+        "family": "resistance",
+        "source_patch": "7.1g",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1g/",
+        "scenario_refs": [
+          "physical_pen"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Whether first hit benefits from new stack; combine with other owners and champion armor shred.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "wounds_ignite",
+        "family": "sustain",
+        "source_patch": "2.4",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4/",
+        "scenario_refs": [
+          "heal_chain",
+          "wounds_multi",
+          "spellblade_chain",
+          "delayed_area"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Strongest-only or stacking with item wounds; effect refresh; damage/heal at same timestamp.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "revitalize",
+        "family": "sustain",
+        "source_patch": "4.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-3/",
+        "scenario_refs": [
+          "shield_layers",
+          "heal_chain",
+          "wounds_multi",
+          "spellblade_chain",
+          "delayed_area"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Sampling recipient health, multiplicative/additive stacking with item power, self-vs-ally distinctions.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "barrier",
+        "family": "sustain",
+        "source_patch": "6.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+        "scenario_refs": [
+          "shield_layers",
+          "defer_defense",
+          "repeat_spell",
+          "crit_packets",
+          "spell_denial_layers",
+          "damage_reduction_layers",
+          "current_health_sampling"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Typed shield consumption priority, anti-shield debuff application and damage deferral.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "jax_dodge",
+        "family": "attack",
+        "source_patch": "6.1b",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-1b/",
+        "scenario_refs": [],
+        "disposition": "champion_phase_deferred",
+        "remaining": "Champion-specific dodge and per-component eligibility deferred to champion phase.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "exhaust",
+        "family": "damage",
+        "source_patch": "6.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+        "scenario_refs": [
+          "defer_defense",
+          "control_removal",
+          "physical_pen",
+          "spell_denial_layers",
+          "damage_reduction_layers"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Current damage modifier and eligibility for true damage, periodic damage and damage from triggered items.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "bork_delta",
+        "family": "attack",
+        "source_patch": "7.3h",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+        "scenario_refs": [
+          "rune_conflict",
+          "current_health_sampling"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Current health snapshot before base hit or after it; extra-hit sampling and monster cap.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "reduction_rework",
+        "family": "damage",
+        "source_patch": "5.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-5-0/",
+        "scenario_refs": [
+          "damage_reduction_layers"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Recover exact formula; distinguish modifier eligibility from order and flat block.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "stack_decay",
+        "family": "stacking",
+        "source_patch": "5.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-5-0/",
+        "scenario_refs": [
+          "stack_clocks"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Do not assume 7.3 rework retained expiry trigger, counter logic or decay.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "bloodletter_shred",
+        "family": "resistance",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "scenario_refs": [
+          "resistance"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "First-hit effect, per-source cooldown, multiple owners, MR penetration order.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "mage_pen_distribution",
+        "family": "resistance",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "scenario_refs": [
+          "resistance"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Current values, shop eligibility, percentage/flat order and ability-specific shred.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "spell_shield",
+        "family": "sustain",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "scenario_refs": [
+          "spell_denial_layers"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Multi-part spell, on-hit ability, debuff and item proc eligibility.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "spellblade_heal",
+        "family": "sustain",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "scenario_refs": [
+          "spellblade_chain"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Heal/shield modifiers, damage denial, secondary on-hit and proc eligibility.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "lifeline_shield_break",
+        "family": "stacking",
+        "source_patch": "5.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-5-0/",
+        "scenario_refs": [
+          "repeat_spell",
+          "spell_denial_layers"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "No shield precedence or same-hit activation inferred.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "smite_damage_class",
+        "family": "damage",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "scenario_refs": [
+          "stat_smite",
+          "purchase_conflict",
+          "economy_credit"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Do not use champion damage eligibility or general lifesteal; preserve subsequent patch deltas.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "bonus_armor_pen",
+        "family": "resistance",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "scenario_refs": [],
+        "disposition": "champion_phase_deferred",
+        "remaining": "Champion-specific bonus armor penetration; generic base/bonus split remains a hypothesis.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "terminus_stacks",
+        "family": "resistance",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "scenario_refs": [
+          "physical_pen"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Alternation, trigger hit sampling and other penetration sources.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "zyra_pen_inheritance",
+        "family": "resistance",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "scenario_refs": [],
+        "disposition": "champion_phase_deferred",
+        "remaining": "Champion-specific summoned object inheritance deferred.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "crit_exceptions",
+        "family": "attack",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "scenario_refs": [],
+        "disposition": "champion_phase_deferred",
+        "remaining": "Champion-specific critical multipliers deferred.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "kraken_yunara",
+        "family": "attack",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "scenario_refs": [],
+        "disposition": "champion_phase_deferred",
+        "remaining": "Named champion secondary-hit exception deferred; do not transfer to generic attacks.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "runaan_secondary",
+        "family": "attack",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "scenario_refs": [
+          "attack_delivery",
+          "crit_packets"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Per-item eligibility, recursion and snapshot.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "force_of_nature",
+        "family": "damage",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "scenario_refs": [
+          "resistance"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Whether the final triggering hit uses the new MR.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "serpent_first_application",
+        "family": "sustain",
+        "source_patch": "3.4",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-4/",
+        "scenario_refs": [
+          "shield_layers"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Current coefficient, simultaneous suppression, shield priority and reapplication.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "helia_ardent",
+        "family": "sustain",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "scenario_refs": [
+          "heal_chain"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Summoner Heal eligibility, recursion, whether either effect precedes the other.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "fimbulwinter_impairment",
+        "family": "sustain",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "scenario_refs": [],
+        "disposition": "catalog_identity_limited",
+        "remaining": "Fimbulwinter not in the pinned 175 item identities; do not substitute Winter's Approach. Source-limited current trigger and shield composition remain explicit.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "redemption_delayed",
+        "family": "damage",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "scenario_refs": [
+          "delayed_area"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Cast versus impact snapshot and modifier eligibility, heal/damage order.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "cleanse_boundary",
+        "family": "stacking",
+        "source_patch": "6.0",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+        "scenario_refs": [
+          "control_removal"
+        ],
+        "disposition": "scenario_linked_source_limited",
+        "remaining": "Current immunity duration conflict and suppression/debuff exceptions.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "hypothesis_reviews": [
+      {
+        "hypothesis_id": "armor_order",
+        "family": "resistance",
+        "scenario_refs": [
+          "physical_pen"
+        ],
+        "remaining": "Confirm negative resistance, combining multiple percentage modifiers, ally-visible shred, first-hit stack timing and cap; no PC carry-forward.",
+        "selected_formula": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "hypothesis_id": "mr_order",
+        "family": "resistance",
+        "scenario_refs": [
+          "resistance"
+        ],
+        "remaining": "Verify flat and percentage MR reductions, personal penetration and effects of negative MR.",
+        "selected_formula": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "hypothesis_id": "damage_order",
+        "family": "damage",
+        "scenario_refs": [
+          "defer_defense",
+          "damage_reduction_layers"
+        ],
+        "remaining": "No universal total order or stacking law established.",
+        "selected_formula": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "hypothesis_id": "shield_heal_order",
+        "family": "sustain",
+        "scenario_refs": [
+          "shield_layers",
+          "heal_chain",
+          "delayed_area"
+        ],
+        "remaining": "Recipient/source modifier precedence, eligible shield order, overheal, debuff timing.",
+        "selected_formula": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "hypothesis_id": "proc_dispatch",
+        "family": "attack",
+        "scenario_refs": [
+          "attack_delivery",
+          "spellblade_chain",
+          "stack_clocks",
+          "crit_packets"
+        ],
+        "remaining": "Per-source counters, internal cooldowns, recursive proc suppression, denial/expiry order.",
+        "selected_formula": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "hypothesis_id": "lifeline_priority",
+        "family": "stacking",
+        "scenario_refs": [
+          "spell_denial_layers",
+          "repeat_spell"
+        ],
+        "remaining": "Current purchase eligibility, competing thresholds, lethal hit and existing shield.",
+        "selected_formula": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "hypothesis_id": "bonus_pen_order",
+        "family": "resistance",
+        "scenario_refs": [
+          "physical_pen"
+        ],
+        "remaining": "Shared reduction allocation, cap and total/bonus penetration order.",
+        "selected_formula": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "hypothesis_id": "lifesteal_basis",
+        "family": "sustain",
+        "scenario_refs": [
+          "attack_delivery",
+          "current_health_sampling"
+        ],
+        "remaining": "Overkill, true damage eligibility, stacking and recipient limits.",
+        "selected_formula": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "hypothesis_id": "ally_proc_chain",
+        "family": "sustain",
+        "scenario_refs": [
+          "heal_chain",
+          "spellblade_chain"
+        ],
+        "remaining": "Compare self only, ally, full storage, zero storage and repeated heal.",
+        "selected_formula": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "hypothesis_id": "summoner_cc_interaction",
+        "family": "stacking",
+        "scenario_refs": [
+          "control_removal",
+          "spell_denial_layers"
+        ],
+        "remaining": "Exact current spell debuffs, exceptions and impairment eligibility.",
+        "selected_formula": null,
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "metrics": {
+      "rules_reviewed": 37,
+      "hypotheses_reviewed": 10,
+      "rule_dispositions": {
+        "scenario_linked_source_limited": 31,
+        "champion_phase_deferred": 5,
+        "catalog_identity_limited": 1
+      },
+      "unclassified_rules": 0,
+      "unlinked_hypotheses": 0,
+      "new_scenarios": 8,
+      "total_scenarios": 21,
+      "exact_current_admissions": 0,
+      "new_verified_results": 0
+    },
+    "remaining": [
+      "Exact resistance and damage resolution order, modifier composition and event snapshots are source-limited; no PC transfer or synthetic gameplay claims.",
+      "Champion-dependent rules deferred to champion phase; Fimbulwinter identity and current legality remain open. No external empirical work."
     ],
     "runtime_activation_allowed": false,
     "release_admitted": false

@@ -478,3 +478,56 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
         self.assertEqual(m["verified_multi_component_results"],0)
         self.assertFalse(q["runtime_activation_allowed"]); self.assertFalse(q["release_admitted"])
         self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["multi_component_metrics"],m)
+
+    def test_consolidated_combat_crosswalk(self):
+        t=load("knowledge/item_spell_rune_resolution.json")
+        c=load("knowledge/consumer_demand.json")["combat_resolution"]
+        q=t["consolidated_combat_review"]
+        s={v["id"]:v for v in t["multi_component_review"]["scenarios"]}
+        rules={v["id"]:v for v in c["rules"]}
+        hypotheses={v["id"]:v for v in c["hypotheses"]}
+        reviews={v["rule_id"]:v for v in q["rule_reviews"]}
+        hr={v["hypothesis_id"]:v for v in q["hypothesis_reviews"]}
+        self.assertEqual(len(reviews),len(q["rule_reviews"]))
+        self.assertEqual(len(hr),len(q["hypothesis_reviews"]))
+        self.assertEqual(set(reviews),set(rules))
+        self.assertEqual(set(hr),set(hypotheses))
+        for k,v in reviews.items():
+            r=rules[k]
+            self.assertEqual((v["family"],v["source_patch"],v["source_locator"]),(r["family"],r["source_patch"],r["source_locator"]))
+            self.assertEqual(set(v["scenario_refs"]),{n for n,x in s.items() if k in x["combat_rule_refs"]})
+            if v["disposition"]=="scenario_linked_source_limited":
+                self.assertTrue(v["scenario_refs"])
+                self.assertEqual(v["remaining"],r["open_question"])
+            elif v["disposition"]=="champion_phase_deferred":
+                self.assertFalse(v["scenario_refs"])
+                self.assertTrue(any(e.startswith("ability:") for e in r["entities"]))
+            elif v["disposition"]=="catalog_identity_limited":
+                self.assertFalse(v["scenario_refs"])
+                self.assertIn("Fimbulwinter",v["remaining"])
+                self.assertNotIn("item:fimbulwinter",load("knowledge/consumer_demand.json")["item_rift_scope"]["catalog_ids"])
+            else:
+                self.fail("Unclassified Combat Resolution rule")
+            self.assertTrue(v["remaining"])
+            self.assertFalse(v["current_admission"])
+            self.assertIsNone(v["actual_result"])
+        for k,v in hr.items():
+            self.assertEqual(v["family"],hypotheses[k]["family"])
+            self.assertEqual(v["remaining"],hypotheses[k]["open_question"])
+            self.assertTrue(v["scenario_refs"] and set(v["scenario_refs"])<=set(s))
+            self.assertIsNone(v["selected_formula"])
+            self.assertIsNone(v["actual_result"])
+            self.assertFalse(v["current_admission"])
+        m=q["metrics"]
+        self.assertEqual(m["rules_reviewed"],len(rules))
+        self.assertEqual(m["hypotheses_reviewed"],len(hypotheses))
+        self.assertEqual(m["rule_dispositions"],dict(Counter(v["disposition"] for v in reviews.values())))
+        self.assertEqual(m["unclassified_rules"],0)
+        self.assertEqual(m["unlinked_hypotheses"],0)
+        self.assertEqual(m["total_scenarios"],len(s))
+        self.assertEqual(m["new_scenarios"],len(s)-13)
+        self.assertEqual(m["exact_current_admissions"],0)
+        self.assertEqual(m["new_verified_results"],0)
+        self.assertFalse(q["runtime_activation_allowed"])
+        self.assertFalse(q["release_admitted"])
+        self.assertEqual(load("management/backlog.json")["active_development"]["combat_resolution"]["consolidated_review_metrics"],m)

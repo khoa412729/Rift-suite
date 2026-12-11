@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3/C4 item x rune mechanism research",
+    "active_batch": "C3/C4 consolidated Combat Resolution",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "item_spell_documentary_closure_candidate_pending",
+    "status": "consolidated_combat_candidate_ci_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact CI for final documentary checkpoint; if all pass, close bounded item × spell research. Preserve open source-limited conflicts and external gates; next independent ready Core scope requires roadmap review.",
+    "next": "Verify exact candidate CI; advance champion phase after bounded static acceptance, no runtime or release admission.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -1064,7 +1064,7 @@
       "reference_rules": 37,
       "hypotheses": 10,
       "conditional_scenarios": 12,
-      "status": "candidate_native_ci_pending",
+      "status": "consolidated_static_crosswalk_candidate_ci_pending",
       "current_rules_admitted": 0,
       "prior_ci": [
         {
@@ -1091,7 +1091,23 @@
           "status": "completed",
           "conclusion": "success"
         }
-      ]
+      ],
+      "consolidated_review_metrics": {
+        "rules_reviewed": 37,
+        "hypotheses_reviewed": 10,
+        "rule_dispositions": {
+          "scenario_linked_source_limited": 31,
+          "champion_phase_deferred": 5,
+          "catalog_identity_limited": 1
+        },
+        "unclassified_rules": 0,
+        "unlinked_hypotheses": 0,
+        "new_scenarios": 8,
+        "total_scenarios": 21,
+        "exact_current_admissions": 0,
+        "new_verified_results": 0
+      },
+      "consolidated_review_receipt": "knowledge/item_spell_rune_resolution.json#consolidated_combat_review"
     },
     "spell_pair_resolution": {
       "baseline": "aedc50e3a36279cfbcd9a19898700da1bdd92cfa",
@@ -3748,7 +3764,7 @@
         48711004698,
         48711004709
       ],
-      "status": "bounded_triple_route_closure_multi_component_candidate_ci_pending",
+      "status": "bounded_triple_prior_ci_pass_consolidated_combat_candidate_pending",
       "receipt": "knowledge/item_spell_rune_resolution.json",
       "metrics": {
         "historical_triples": 81900,
@@ -3823,7 +3839,7 @@
         "exact_current_admissions": 0,
         "new_verified_triple_results": 0
       },
-      "next": "Expand multi-component source-backed boundaries and consolidated Combat Resolution QA; no champions until bounded review acceptance.",
+      "next": "Verify consolidated Combat Resolution candidate native CI; after technical acceptance move to champion knowledge, preserve all source-limited and empirical questions.",
       "acceptance": "Exact partition, targeted references, no inferred outcome, four exact CI pass.",
       "actor_topology_metrics": {
         "candidate_triples": 35711,
@@ -4250,10 +4266,10 @@
         "new_unique_supported_fields": 0
       },
       "multi_component_metrics": {
-        "scenarios": 13,
-        "component_instances": 65,
+        "scenarios": 21,
+        "component_instances": 105,
         "minimum_components": 4,
-        "historical_purchase_conflict_scenarios": 1,
+        "historical_purchase_conflict_scenarios": 2,
         "declared_rune_exclusion_scenarios": 1,
         "duplicate_spell_occurrence_scenarios": 1,
         "arithmetic_examples": 6,
