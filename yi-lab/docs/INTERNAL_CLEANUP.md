@@ -49,3 +49,18 @@ Final disposition for the reviewed scope:
 - LIMIT: source-level review and targeted consumer checks, not a whole-repository dynamic call graph, exhaustive semantic equivalence proof, or zero-redundancy certificate. No blanket deletion of undocumented external consumers. The isolated Core subprocess is retained; avoid merging runtime/patch contracts merely because their outputs look alike.
 
 Native tests required on candidate. New tests check exact default candidate identity/order, filtered report equality, aggregation counts and pinned read routing. No local execution through connector. Rollback: revert candidate commit only. No changes outside yi-lab, pins, numerical model, scoring or release gates.
+
+## Bounded cleanup acceptance — 2026-12-11
+
+Exact implementation checkpoint: `513401f81e2e87c83957c2902d97191cec9176af`. Yi Lab technical cleanup **PASS (reviewed scope)**. Suite-wide four-workflow checkpoint: **PENDING** at readback.
+
+| Workflow | Exact run | Observed result |
+|---|---|---|
+| Suite Yi Lab QA | [48790382337](https://github.com/khoa412729/Rift-suite/actions/runs/48790382337) | SUCCESS |
+| Suite core QA | [48790382339](https://github.com/khoa412729/Rift-suite/actions/runs/48790382339) | SUCCESS |
+| Suite laboratory QA | [48790382399](https://github.com/khoa412729/Rift-suite/actions/runs/48790382399) | SUCCESS |
+| Suite strategy QA | [48790382378](https://github.com/khoa412729/Rift-suite/actions/runs/48790382378) | IN_PROGRESS |
+
+Verified Yi Lab job steps: original R2 pin integrity, native unit test discovery, historical inventory, candidate quality report, client intake and review, both scenario examples, calibration, initial acceptance checklist, champion research, capability mapping and mechanism fixtures. All completed successfully. The candidate quality report permits existing blockers; strict release remains BLOCKED. No real client verification, source admission, new patch model, or release certification.
+
+Disposition: close the Yi-only redundancy implementation batch within the reviewed scope; retain historical models, adapters, compatibility and evidence with explicit ownership. Do not repeat speculative broad cleanup or delete protected history. Reopen only for a concrete duplicate, regression or separately authorized model migration. Do not certify Suite-wide four-workflow PASS until the outstanding exact Strategy workflow completes successfully; a failure requires investigation before further implementation. The receipt is documentation-only, not a new tested implementation checkpoint. No local test execution was performed. Next product work: bounded Yi-only model extension with Core provenance, keeping unresolved mechanics and version boundaries explicit.
