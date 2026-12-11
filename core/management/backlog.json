@@ -4269,7 +4269,7 @@
         "scenarios": 21,
         "component_instances": 105,
         "minimum_components": 4,
-        "historical_purchase_conflict_scenarios": 2,
+        "historical_purchase_conflict_scenarios": 1,
         "declared_rune_exclusion_scenarios": 1,
         "duplicate_spell_occurrence_scenarios": 1,
         "arithmetic_examples": 6,

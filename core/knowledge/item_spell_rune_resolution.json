@@ -7949,7 +7949,7 @@
           },
           {
             "instance_id": "physical_pen_3",
-            "owner": "B",
+            "owner": "D",
             "team": "alpha",
             "domain": "item",
             "entity_id": "item:mortal-reminder"
@@ -7976,17 +7976,9 @@
           "exhaust"
         ],
         "rune_spell_formula_refs": [],
-        "condition": "Distinguish target armor reduction, attacker penetration, physical packet eligibility and pre/post stack snapshot; no inferred order or Exhaust applicability to each packet.",
+        "condition": "A/B/D are allies; C is opposing. A supplies target armor reduction; B and D have distinct personal penetration sources. Do not combine B's Terminus and D's Mortal Reminder penetration or interpret a historically excluded same-owner combination as legal. Require actual attack source, eligible physical packet and pre/post stack snapshot; no inferred order or Exhaust applicability to each packet.",
         "structural_guards": {
-          "historical_purchase_conflicts": [
-            {
-              "group": "armor_pen_or_shred",
-              "instances": [
-                "physical_pen_2",
-                "physical_pen_3"
-              ]
-            }
-          ],
+          "historical_purchase_conflicts": [],
           "declared_rune_exclusions": [],
           "duplicate_same_owner_spell_occurrences": []
         },
@@ -8506,7 +8498,7 @@
       "scenarios": 21,
       "component_instances": 105,
       "minimum_components": 4,
-      "historical_purchase_conflict_scenarios": 2,
+      "historical_purchase_conflict_scenarios": 1,
       "declared_rune_exclusion_scenarios": 1,
       "duplicate_spell_occurrence_scenarios": 1,
       "arithmetic_examples": 6,

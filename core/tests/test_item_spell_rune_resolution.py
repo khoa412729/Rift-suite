@@ -531,3 +531,8 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
         self.assertFalse(q["runtime_activation_allowed"])
         self.assertFalse(q["release_admitted"])
         self.assertEqual(load("management/backlog.json")["active_development"]["combat_resolution"]["consolidated_review_metrics"],m)
+
+        physical=s["physical_pen"]
+        owners={v["entity_id"]:v["owner"] for v in physical["components"]}
+        self.assertEqual(len({owners["item:black-cleaver"],owners["item:terminus"],owners["item:mortal-reminder"]}),3)
+        self.assertFalse(physical["structural_guards"]["historical_purchase_conflicts"])
