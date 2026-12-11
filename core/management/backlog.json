@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3/C4 item x rune documentary preparation",
+    "active_batch": "C3/C4 item x rune mechanism research",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "item_rune_prepared_candidate_native_ci_pending",
+    "status": "item_rune_ir1_ir2_targeted_candidate_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Start IR1/IR2 by concrete root role predicates, not per-pair research. Verify candidate CI; preserve 97 prior source-limited item-pair cases and reopen only on material evidence.",
+    "next": "Review positive roles and material residuals beyond the targeted findings, then IR3/IR4. No claim all 3783 candidates reviewed.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -3054,7 +3054,29 @@
           "conclusion": "success"
         }
       ],
-      "next": "Start IR1/IR2 by concrete root role predicates, not per-pair research. Verify candidate CI; preserve 97 prior source-limited item-pair cases and reopen only on material evidence."
+      "next": "Start IR1/IR2 by concrete root role predicates, not per-pair research. Verify candidate CI; preserve 97 prior source-limited item-pair cases and reopen only on material evidence.",
+      "ir1_ir2": {
+        "baseline": "21896c2885ff3b632228d9f5a33afd5aa06e78cf",
+        "receipt": "knowledge/item_rune_resolution.json",
+        "metrics": {
+          "item_identities": 175,
+          "rune_identities": 52,
+          "items_catalog_candidate_refs": 175,
+          "runes_component_ref_index": 52,
+          "initial_routed_pairs": 3783,
+          "unrouted_pairs": 5317,
+          "targeted_context_findings": 36,
+          "distinct_targeted_pairs": 35,
+          "conditional_component_findings": 17,
+          "source_limited_findings": 19,
+          "conditional_examples": 20,
+          "distinct_public_pages_reviewed": 3,
+          "exact_current_admissions": 0,
+          "fully_verified_pair_results": 0
+        },
+        "state": "targeted_candidate_native_ci_pending",
+        "next": "Review positive roles and material residuals beyond the targeted findings, then IR3/IR4. No claim all 3783 candidates reviewed."
+      }
     }
   }
 }

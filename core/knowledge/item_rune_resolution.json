@@ -1,0 +1,2908 @@
+{
+  "schema": 1,
+  "baseline": "21896c2885ff3b632228d9f5a33afd5aa06e78cf",
+  "scope": {
+    "game": "wild_rift",
+    "map": "summoners_rift",
+    "mode": "standard_balance",
+    "region": "global",
+    "target_patch": "7.3h"
+  },
+  "policy": "Targeted IR1/IR2 receipt. Existing identity/candidate pointers are not verified shop legality. Source-limited event questions preserved. Historical coefficients and caller-conditioned arithmetic never establish coexistence, live result, or blanket proc applicability. Do not overwrite initial routing counts.",
+  "source_index": {
+    "p72": {
+      "patch": "7.2",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+    },
+    "p73": {
+      "patch": "7.3",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+    },
+    "p73h": {
+      "patch": "7.3h",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+    },
+    "owner_mana": {
+      "patch": null,
+      "receipt": "knowledge/consumer_demand.json#rune_manaflow_owner_ui_receipt"
+    },
+    "existing_rune": {
+      "patch": null,
+      "receipt": "knowledge/consumer_demand.json#rune_pair_resolution.conditional_formulas"
+    },
+    "item_qa": {
+      "patch": null,
+      "receipt": "knowledge/item_pair_resolution.json#qa_review"
+    }
+  },
+  "identity_projection": {
+    "items": [
+      {
+        "entity_id": "item:abyssal-mask",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:aether-wisp",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:amaranth-s-twinguard",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:amplifying-tome",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": true,
+        "owner_fields": [
+          "ability_power"
+        ],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:archangel-s-staff",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:ardent-censer",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:armorcrusher-boots",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:armored-advance",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:b-f-sword",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:bami-s-cinder",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:bandleglass-mirror",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:banshee-s-veil",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:berserker-s-greaves",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:black-cleaver",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:black-mist-scythe",
+        "availability_candidate": true,
+        "initial_route": false,
+        "material_route": true,
+        "owner_fields": [
+          "upgrade_only",
+          "build_editor_addable",
+          "gold_per_interval",
+          "growth_ad_ap_mutually_exclusive_adaptive",
+          "partner_speed_requires_moving_toward_partner"
+        ],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:blackfire-torch",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:blade-of-the-ruined-king",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [
+          "effect.target_current_health_ratio_melee",
+          "effect.target_current_health_ratio_ranged",
+          "stats.lifesteal",
+          "effect.on_hit_minimum",
+          "effect.on_hit_monster_cap",
+          "effect.trigger_hits"
+        ],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:blasting-wand",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:bloodletter-s-curse",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:bloodthirster",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:boots-of-dynamism",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:boots-of-mana",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:boots-of-speed",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": true,
+        "owner_fields": [
+          "movement_speed"
+        ],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:bramble-vest",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:brawler-s-gloves",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": true,
+        "owner_fields": [
+          "critical_strike_chance"
+        ],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:bulwark-of-the-mountain",
+        "availability_candidate": true,
+        "initial_route": false,
+        "material_route": true,
+        "owner_fields": [
+          "upgrade_only",
+          "build_editor_addable",
+          "gold_per_interval",
+          "growth_ad_ap_mutually_exclusive_adaptive",
+          "partner_speed_requires_moving_toward_partner"
+        ],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:catalyst-of-aeons",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:caulfield-s-warhammer",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:chain-vest",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:chainlaced-crushers",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:chempunk-chainsword",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:cloth-armor",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": true,
+        "owner_fields": [
+          "armor"
+        ],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:cosmic-drive",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:crimson-lucidity",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:cryptbloom",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:dagger",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [
+          "attack_speed_bonus"
+        ],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:dawnshroud",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:dead-man-s-plate",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:death-s-dance",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:diadem-of-songs",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:divine-sunderer",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:dusk-and-dawn",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:duskblade-of-draktharr",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:echoes-of-helia",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:eclipse",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:edge-of-night",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:essence-reaver",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:executioner-s-calling",
+        "availability_candidate": true,
+        "initial_route": false,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:experimental-hexplate",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:fated-ashes",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:fiendhunter-bolts",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:fiendish-codex",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:forbidden-idol",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:force-of-nature",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:frozen-heart",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:galeforce",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:gargoyle-stoneplate",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:giant-s-belt",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:glacial-shroud",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:gluttonous-greaves",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:goredrinker",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:guardian-angel",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:guinsoo-s-rageblade",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:gunmetal-greaves",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:harmonic-echo",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:haunting-guise",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:hearthbound-axe",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:heartsteel",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:hexdrinker",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:hexoptics-c44",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:hextech-alternator",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:hextech-rocketbelt",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:hollow-radiance",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:horizon-focus",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:hullbreaker",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:iceborn-gauntlet",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:immortal-shieldbow",
+        "availability_candidate": true,
+        "initial_route": false,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:immortal-treads",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:imperial-mandate",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:infinity-edge",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:infinity-orb",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:ionian-boots-of-lucidity",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:jaurim-s-fist",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:kaenic-rookern",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:kindlegem",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:kircheis-shard",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:knight-s-vow",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:kraken-slayer",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:last-whisper",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:liandry-s-torment",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:lich-bane",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:locket-of-the-iron-solari",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:long-sword",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": true,
+        "owner_fields": [
+          "attack_damage"
+        ],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:lord-dominik-s-regard",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:lost-chapter",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:luden-s-echo",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:malignance",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:manamune",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:mantle-of-the-twelfth-hour",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:maw-of-malmortius",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:mercurial-scimitar",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:mercury-s-treads",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:mikael-s-blessing",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:morellonomicon",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:mortal-reminder",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:muramana",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:nashor-s-tooth",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:navori-quickblades",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:needlessly-large-rod",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:negatron-cloak",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:noonquiver",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:null-magic-mantle",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": true,
+        "owner_fields": [
+          "magic_resistance"
+        ],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:oblivion-orb",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:oceanid-s-trident",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:overlord-s-bloodmail",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:phage",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:phantom-dancer",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:pickaxe",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:plated-steelcaps",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:quicksilver-sash",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:rabadon-s-deathcap",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:radiant-virtue",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:randuin-s-omen",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:rapid-firecannon",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:recurve-bow",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:redemption",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:relic-shield",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [
+          "team_duplicate_active_limit",
+          "quest_gold",
+          "partner_selection"
+        ],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:riftmaker",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:ring-of-revelation",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:rod-of-ages",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:ruby-crystal",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": true,
+        "owner_fields": [
+          "max_health"
+        ],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:runaan-s-hurricane",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:rylai-s-crystal-scepter",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:seeker-s-armguard",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:seraph-s-embrace",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:serpent-s-fang",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:serrated-dirk",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:serylda-s-grudge",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:sheen",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:shurelya-s-battlesong",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:spear-of-shojin",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:spectral-sickle",
+        "availability_candidate": true,
+        "initial_route": false,
+        "material_route": true,
+        "owner_fields": [
+          "team_duplicate_active_limit",
+          "quest_gold",
+          "partner_selection",
+          "adaptive_ad",
+          "adaptive_ap"
+        ],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:spectre-s-cowl",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:spellslinger-s-shoes",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:staff-of-flowing-water",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:statikk-shiv",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:sterak-s-gage",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:stormrazor",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:stormsurge",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:stridebreaker",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:sundered-sky",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:sunfire-aegis",
+        "availability_candidate": true,
+        "initial_route": false,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:tear-of-the-goddess",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [
+          "max_mana",
+          "mana_spent_refund_fraction",
+          "mana_charge_gain",
+          "mana_charge_cap",
+          "activation_limit",
+          "activation_window_seconds",
+          "tear_family_limit"
+        ],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:terminus",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:the-collector",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:thornmail",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:titanic-hydra",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:trinity-force",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:unending-despair",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:vampiric-scepter",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:verdant-barrier",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:void-amethyst",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:void-staff",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:warden-s-mail",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:warmog-s-armor",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:whispering-circlet",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:winged-moonplate",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:winter-s-approach",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:wit-s-end",
+        "availability_candidate": true,
+        "initial_route": false,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:yordle-trap",
+        "availability_candidate": true,
+        "initial_route": false,
+        "material_route": true,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:youmuu-s-ghostblade",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:yun-tal-wildarrows",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:zeal",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:zeke-s-convergence",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      },
+      {
+        "entity_id": "item:zhonya-s-hourglass",
+        "availability_candidate": true,
+        "initial_route": true,
+        "material_route": false,
+        "owner_fields": [],
+        "current_shop_legal": null
+      }
+    ],
+    "runes": [
+      {
+        "entity_id": "rune:absolute-focus",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "adaptive",
+          "threshold",
+          "own_threshold"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:aery",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "damage",
+          "shield",
+          "multi_event",
+          "ally_shield"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:arcane-comet",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "damage",
+          "multi_event"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:axiom-arcanist",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "amp",
+          "haste",
+          "takedown",
+          "cooldown_refund"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:battle-zeal",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "amp",
+          "multi_event"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:bone-plating",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "defense",
+          "damage_reactive"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:botanist",
+        "initial_route": false,
+        "existing_reference_index": true,
+        "component_tags": [
+          "plant_vision"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:brutal",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "attack",
+          "damage"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:celerity",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "speed",
+          "speed_amp"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:chain-assault",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "damage",
+          "multi_event"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:cheap-shot",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "damage",
+          "cc_trigger"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:conqueror",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "adaptive",
+          "multi_event",
+          "heal",
+          "damage_vamp"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:coup-de-grace",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "amp",
+          "threshold",
+          "enemy_threshold"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:courage-of-the-colossus",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "shield",
+          "cc_trigger"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:cut-down",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "attack",
+          "amp",
+          "threshold",
+          "enemy_threshold"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:dark-harvest",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "damage",
+          "takedown",
+          "multi_event",
+          "threshold",
+          "enemy_threshold"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:demolish",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "attack",
+          "turret"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:electrocute",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "damage",
+          "multi_event"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:empowered-attack",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "attack",
+          "damage"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:empowerment",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "attack",
+          "damage",
+          "amp",
+          "multi_event"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:eyeball-collector",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "adaptive",
+          "takedown"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:first-strike",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "damage",
+          "threshold"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:fleet-footwork",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "attack",
+          "as",
+          "heal",
+          "speed",
+          "resource",
+          "charge"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:font-of-life",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "heal",
+          "ally_heal"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:gathering-storm",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "adaptive"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:grasp-of-the-undying",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "attack",
+          "damage",
+          "heal",
+          "health"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:guardian",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "shield",
+          "ally_shield",
+          "damage_reactive"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:hextech-flashtraption",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "relocation"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:hubris",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "adaptive",
+          "takedown"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:ice-overlord",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "damage",
+          "defense",
+          "cc",
+          "cc_trigger",
+          "resist",
+          "resist_scale",
+          "slow"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:ixtali-seedjar",
+        "initial_route": false,
+        "existing_reference_index": true,
+        "component_tags": [
+          "plant_vision"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:last-stand",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "amp",
+          "threshold",
+          "own_threshold"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:legend-alacrity",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "attack",
+          "as",
+          "takedown"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:legend-bloodline",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "heal",
+          "takedown",
+          "damage_vamp"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:legend-haste",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "haste",
+          "takedown"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:lethal-tempo",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "attack",
+          "damage",
+          "as",
+          "multi_event"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:manaflow-band",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "resource"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:nimbus-cloak",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "speed"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:nullifying-orb",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "shield",
+          "threshold",
+          "damage_reactive",
+          "own_threshold"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:overgrowth",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "health"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:perseverance",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "defense",
+          "cc_trigger",
+          "resist",
+          "tenacity"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:phase-rush",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "speed",
+          "haste",
+          "multi_event",
+          "slow_resist"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:relentless-hunter",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "speed",
+          "takedown"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:revitalize",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "sustain_amp",
+          "threshold",
+          "own_threshold"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:scorch",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "damage"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:second-wind",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "heal",
+          "threshold",
+          "damage_reactive",
+          "own_threshold"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:sudden-impact",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "damage",
+          "relocation"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:transcendence",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "haste",
+          "cooldown_refund"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:triumph",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "heal",
+          "speed",
+          "resource",
+          "takedown"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:tyrant",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "attack",
+          "damage",
+          "threshold",
+          "enemy_threshold"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:unshakeable",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "defense",
+          "resist",
+          "slow_resist"
+        ],
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:zombie-ward",
+        "initial_route": true,
+        "existing_reference_index": true,
+        "component_tags": [
+          "adaptive",
+          "plant_vision"
+        ],
+        "current_admission": false
+      }
+    ],
+    "unrouted_items": [
+      "item:black-mist-scythe",
+      "item:bulwark-of-the-mountain",
+      "item:executioner-s-calling",
+      "item:immortal-shieldbow",
+      "item:spectral-sickle",
+      "item:sunfire-aegis",
+      "item:wit-s-end",
+      "item:yordle-trap"
+    ],
+    "unrouted_runes": [
+      "rune:botanist",
+      "rune:ixtali-seedjar"
+    ]
+  },
+  "findings": [
+    {
+      "id": "rageblade_lethal",
+      "item": "item:guinsoo-s-rageblade",
+      "rune": "rune:lethal-tempo",
+      "context": "same_owner",
+      "family": "attack_delivery",
+      "refs": [
+        "p73"
+      ],
+      "section": "Guinsoo / Lethal Tempo",
+      "boundary": "Rageblade grants an additional on-hit every third basic attack at full stacks; Tempo requires champion basic attacks. Extra on-hit is not evidence of an independent basic attack.",
+      "remaining": "Whether extra delivery credits Tempo; full-stack hit timing and AS sampling.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "dusk_lethal",
+      "item": "item:dusk-and-dawn",
+      "rune": "rune:lethal-tempo",
+      "context": "same_owner",
+      "family": "attack_delivery",
+      "refs": [
+        "p73"
+      ],
+      "section": "Dusk and Dawn / Lethal Tempo",
+      "boundary": "Delayed on-hit and champion basic-attack trigger remain distinct.",
+      "remaining": "Extra hit stack credit, delay and snapshot.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "runaan_lethal",
+      "item": "item:runaan-s-hurricane",
+      "rune": "rune:lethal-tempo",
+      "context": "same_owner",
+      "family": "attack_delivery",
+      "refs": [
+        "p73"
+      ],
+      "section": "Runaan's Hurricane / Lethal Tempo",
+      "boundary": "Secondary bolts can carry on-hit; do not count as separate basic attacks without evidence.",
+      "remaining": "Secondary champion credit and stack deduplication.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "rageblade_brutal",
+      "item": "item:guinsoo-s-rageblade",
+      "rune": "rune:brutal",
+      "context": "same_owner",
+      "family": "attack_delivery",
+      "refs": [
+        "p73",
+        "p72"
+      ],
+      "section": "Guinsoo / Brutal",
+      "boundary": "Brutal has an attack-linked damage component; Rageblade repeats on-hit, not all attack-triggered effects.",
+      "remaining": "Brutal repeat eligibility and recursion.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "rageblade_empowered",
+      "item": "item:guinsoo-s-rageblade",
+      "rune": "rune:empowered-attack",
+      "context": "same_owner",
+      "family": "attack_delivery",
+      "refs": [
+        "p73",
+        "p72"
+      ],
+      "section": "Guinsoo / Empowered Attack",
+      "boundary": "Additional on-hit does not establish consumption or duplication of an empowered-attack proc.",
+      "remaining": "Consumption, extra delivery and cooldown.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "bork_lethal",
+      "item": "item:blade-of-the-ruined-king",
+      "rune": "rune:lethal-tempo",
+      "context": "same_owner",
+      "family": "attack_delivery",
+      "refs": [
+        "p73",
+        "p73h"
+      ],
+      "section": "Blade of the Ruined King / Lethal Tempo",
+      "boundary": "7.3h announces melee on-hit coefficient 9%; this is target-current-HP damage, not Tempo's AS coefficient.",
+      "remaining": "Per-hit HP sampling, attack frequency, same-event Drain and Tempo credit.",
+      "disposition": "conditional_component",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "bork_alacrity",
+      "item": "item:blade-of-the-ruined-king",
+      "rune": "rune:legend-alacrity",
+      "context": "same_owner",
+      "family": "attack_delivery",
+      "refs": [
+        "p72",
+        "p73h"
+      ],
+      "section": "BORK / Legend: Alacrity",
+      "boundary": "Attack speed affects delivery frequency rather than the current-HP coefficient directly.",
+      "remaining": "Actual AS ratio, cap and per-hit HP path.",
+      "disposition": "conditional_component",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "rageblade_alacrity",
+      "item": "item:guinsoo-s-rageblade",
+      "rune": "rune:legend-alacrity",
+      "context": "same_owner",
+      "family": "attack_delivery",
+      "refs": [
+        "p72",
+        "p73"
+      ],
+      "section": "Guinsoo / Legend: Alacrity",
+      "boundary": "Two AS sources have distinct stack predicates; use only caller-supplied shared stat basis.",
+      "remaining": "Stack composition, cap and attack schedule.",
+      "disposition": "conditional_component",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "frozen_lethal",
+      "item": "item:frozen-heart",
+      "rune": "rune:lethal-tempo",
+      "context": "opponent",
+      "family": "attack_delivery",
+      "refs": [
+        "p73",
+        "item_qa"
+      ],
+      "section": "Lethal Tempo / attack speed slow",
+      "boundary": "Attack-speed reduction is not automatically a reduction of bonus AS used by Tempo's damage scaling.",
+      "remaining": "Effective versus bonus AS and cap order.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "lifesteal_brutal",
+      "item": "item:bloodthirster",
+      "rune": "rune:brutal",
+      "context": "same_owner",
+      "family": "heal_shield",
+      "refs": [
+        "p73",
+        "p72"
+      ],
+      "section": "Lifesteal / Brutal",
+      "boundary": "Lifesteal covers qualifying attack/on-hit classes; association with an attack alone is insufficient to classify separate rune damage.",
+      "remaining": "Brutal packet class, shields, overkill.",
+      "disposition": "source_limited",
+      "initial_route": false,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "lifesteal_lethal",
+      "item": "item:blade-of-the-ruined-king",
+      "rune": "rune:lethal-tempo",
+      "context": "same_owner",
+      "family": "heal_shield",
+      "refs": [
+        "p73"
+      ],
+      "section": "Lifesteal / Lethal Tempo",
+      "boundary": "Tempo bonus adaptive packet is separate from the attack that triggers it.",
+      "remaining": "Whether its extra packet is a lifesteal-eligible on-hit.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "gunmetal_fleet",
+      "item": "item:gunmetal-greaves",
+      "rune": "rune:fleet-footwork",
+      "context": "same_owner",
+      "family": "heal_shield",
+      "refs": [
+        "item_qa",
+        "p73"
+      ],
+      "section": "Gunmetal Greaves / Fleet Footwork",
+      "boundary": "Fixed on-hit heal, lifesteal and Fleet heal are separate effect channels.",
+      "remaining": "Same-hit heal order and modifier eligibility.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "riftmaker_cut",
+      "item": "item:riftmaker",
+      "rune": "rune:cut-down",
+      "context": "same_owner",
+      "family": "damage_amp_threshold",
+      "refs": [
+        "p72"
+      ],
+      "section": "Riftmaker / Cut Down / Damage Amplification",
+      "boundary": "Percentage item/rune damage modifiers may affect true damage under the 7.2 rule; both predicates must be met.",
+      "remaining": "Additive or multiplicative composition, exceptions and patch continuity.",
+      "disposition": "conditional_component",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "riftmaker_empower",
+      "item": "item:riftmaker",
+      "rune": "rune:empowerment",
+      "context": "same_owner",
+      "family": "damage_amp_threshold",
+      "refs": [
+        "p72"
+      ],
+      "section": "Riftmaker / Empowerment",
+      "boundary": "Separate two conditional percentage modifiers and qualifying damage packets.",
+      "remaining": "Composition and trigger timing.",
+      "disposition": "conditional_component",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "riftmaker_conqueror",
+      "item": "item:riftmaker",
+      "rune": "rune:conqueror",
+      "context": "same_owner",
+      "family": "heal_shield",
+      "refs": [
+        "p72",
+        "p73"
+      ],
+      "section": "Riftmaker / Conqueror",
+      "boundary": "Do not equate omnivamp, rune sustain and heal amplification.",
+      "remaining": "Eligible damage basis, activation and stacking.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "revitalize_censer",
+      "item": "item:ardent-censer",
+      "rune": "rune:revitalize",
+      "context": "same_owner",
+      "family": "heal_shield",
+      "refs": [
+        "p73",
+        "existing_rune"
+      ],
+      "section": "Ardent Censer / Revitalize",
+      "boundary": "Item power and rune amplification are separate modifiers.",
+      "remaining": "Additive versus multiplicative, low-HP sampling and recipient modifier.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "revitalize_wounds",
+      "item": "item:mortal-reminder",
+      "rune": "rune:revitalize",
+      "context": "opponent",
+      "family": "heal_shield",
+      "refs": [
+        "existing_rune",
+        "item_qa"
+      ],
+      "section": "Revitalize / wounds",
+      "boundary": "Amplification and healing reduction are distinct; do not apply healing reduction to shields by analogy.",
+      "remaining": "Exact wound coefficient, ordering and recipient state.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "helia_aery",
+      "item": "item:echoes-of-helia",
+      "rune": "rune:aery",
+      "context": "same_owner",
+      "family": "heal_shield",
+      "refs": [
+        "p73",
+        "existing_rune"
+      ],
+      "section": "Echoes of Helia / Aery",
+      "boundary": "Other-ally shield could be a candidate consumption event; damaging branch and shield branch are separate.",
+      "remaining": "Rune-event eligibility, recursion, travel and shield arrival timing.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "helia_guardian",
+      "item": "item:echoes-of-helia",
+      "rune": "rune:guardian",
+      "context": "same_owner",
+      "family": "heal_shield",
+      "refs": [
+        "p73",
+        "p72"
+      ],
+      "section": "Echoes of Helia / Guardian",
+      "boundary": "Only other-ally healing/shielding is documented for Helia consumption.",
+      "remaining": "Guardian owner/recipient branch and same-event consumption.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "censer_font",
+      "item": "item:ardent-censer",
+      "rune": "rune:font-of-life",
+      "context": "same_owner",
+      "family": "heal_shield",
+      "refs": [
+        "p73",
+        "p72"
+      ],
+      "section": "Ardent Censer / Font of Life",
+      "boundary": "Font ally healing is candidate for other-ally trigger.",
+      "remaining": "Credit attribution, proc eligibility, refresh and recursion.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "staff_aery",
+      "item": "item:staff-of-flowing-water",
+      "rune": "rune:aery",
+      "context": "same_owner",
+      "family": "heal_shield",
+      "refs": [
+        "p73",
+        "existing_rune"
+      ],
+      "section": "Staff / Aery",
+      "boundary": "Staff buffs AP and ability haste; no damage packet from that buff itself.",
+      "remaining": "Rune shield eligibility and AP sampling before/after buff.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "seraph_manaflow",
+      "item": "item:seraph-s-embrace",
+      "rune": "rune:manaflow-band",
+      "context": "same_owner",
+      "family": "mana",
+      "refs": [
+        "p72",
+        "owner_mana"
+      ],
+      "section": "Seraph / Manaflow Band",
+      "boundary": "Max mana gain can feed documented max-mana AP and shield coefficients if the source scopes coexist.",
+      "remaining": "Current coefficients, current mana, shield snapshot and resource-less exception.",
+      "disposition": "conditional_component",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "diadem_manaflow",
+      "item": "item:diadem-of-songs",
+      "rune": "rune:manaflow-band",
+      "context": "same_owner",
+      "family": "mana",
+      "refs": [
+        "p73",
+        "owner_mana"
+      ],
+      "section": "Diadem / Manaflow Band",
+      "boundary": "Max mana scaling is distinct from mana restoration and refund.",
+      "remaining": "Current conversion, percentage-point interpretation, target selection and refund sequence.",
+      "disposition": "conditional_component",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "tear_manaflow",
+      "item": "item:tear-of-the-goddess",
+      "rune": "rune:manaflow-band",
+      "context": "same_owner",
+      "family": "mana",
+      "refs": [
+        "owner_mana",
+        "item_qa"
+      ],
+      "section": "Owner tooltip references",
+      "boundary": "Manaflow hit trigger and Tear spend trigger are not identical predicates.",
+      "remaining": "Shared event credit, charge cooldown, current mana.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "hp_demolish",
+      "item": "item:warmog-s-armor",
+      "rune": "rune:demolish",
+      "context": "same_owner",
+      "family": "health_scaling",
+      "refs": [
+        "p73"
+      ],
+      "section": "Demolish",
+      "boundary": "Documented raw structure-damage coefficient accepts max HP, separate from champion damage.",
+      "remaining": "Actual item health and turret mitigation; three-hit counter credit.",
+      "disposition": "conditional_component",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "hp_guardian",
+      "item": "item:warmog-s-armor",
+      "rune": "rune:guardian",
+      "context": "same_owner",
+      "family": "health_scaling",
+      "refs": [
+        "p72"
+      ],
+      "section": "Guardian",
+      "boundary": "Shield coefficient accepts bonus health, not all max health by default.",
+      "remaining": "Current coefficient and shield snapshot.",
+      "disposition": "conditional_component",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "hp_grasp",
+      "item": "item:heartsteel",
+      "rune": "rune:grasp-of-the-undying",
+      "context": "same_owner",
+      "family": "health_scaling",
+      "refs": [
+        "p72",
+        "existing_rune"
+      ],
+      "section": "Grasp / health inputs",
+      "boundary": "Health granted by one effect can be an input to another only if eligible max-health classification established.",
+      "remaining": "Order of permanent gains, current ratios and same attack trigger.",
+      "disposition": "conditional_component",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "armor_ice",
+      "item": "item:thornmail",
+      "rune": "rune:ice-overlord",
+      "context": "same_owner",
+      "family": "resistance_defense",
+      "refs": [
+        "p72",
+        "existing_rune"
+      ],
+      "section": "Ice Overlord",
+      "boundary": "External bonus resistance is a candidate input; no recursive self-scaling assumption.",
+      "remaining": "Exact armor/MR channel and snapshot, source continuity.",
+      "disposition": "conditional_component",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "ap_guardian",
+      "item": "item:rabadon-s-deathcap",
+      "rune": "rune:guardian",
+      "context": "same_owner",
+      "family": "adaptive_stats",
+      "refs": [
+        "p72"
+      ],
+      "section": "Rabadon / Guardian",
+      "boundary": "AP is a shield input; use supplied final AP delta, not assume ordering of AP multipliers.",
+      "remaining": "Current AP multiplier and snapshot.",
+      "disposition": "conditional_component",
+      "initial_route": false,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "ap_font",
+      "item": "item:rabadon-s-deathcap",
+      "rune": "rune:font-of-life",
+      "context": "same_owner",
+      "family": "adaptive_stats",
+      "refs": [
+        "p72"
+      ],
+      "section": "Rabadon / Font of Life",
+      "boundary": "AP is a raw ally-heal input; independent of heal power.",
+      "remaining": "Current AP and eligibility, actual healing cap.",
+      "disposition": "conditional_component",
+      "initial_route": false,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "ad_brutal",
+      "item": "item:long-sword",
+      "rune": "rune:brutal",
+      "context": "same_owner",
+      "family": "adaptive_stats",
+      "refs": [
+        "p72"
+      ],
+      "section": "Brutal",
+      "boundary": "Bonus AD and AP are separate published coefficients.",
+      "remaining": "Item AD classification and adaptive damage selection.",
+      "disposition": "conditional_component",
+      "initial_route": false,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "ap_brutal",
+      "item": "item:amplifying-tome",
+      "rune": "rune:brutal",
+      "context": "same_owner",
+      "family": "adaptive_stats",
+      "refs": [
+        "p72"
+      ],
+      "section": "Brutal",
+      "boundary": "AP contribution is separate from bonus AD.",
+      "remaining": "Current coefficient and damage classification.",
+      "disposition": "conditional_component",
+      "initial_route": false,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "hp_rift_grasp",
+      "item": "item:riftmaker",
+      "rune": "rune:grasp-of-the-undying",
+      "context": "same_owner",
+      "family": "health_scaling",
+      "refs": [
+        "p72",
+        "existing_rune"
+      ],
+      "section": "Riftmaker / Grasp",
+      "boundary": "Riftmaker converts bonus health to AP in 7.2; Grasp health gains require confirmed bonus-health classification.",
+      "remaining": "Order of health gain/AP conversion and current coefficient.",
+      "disposition": "conditional_component",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "bork_bone",
+      "item": "item:blade-of-the-ruined-king",
+      "rune": "rune:bone-plating",
+      "context": "opponent",
+      "family": "resistance_defense",
+      "refs": [
+        "p73h",
+        "existing_rune"
+      ],
+      "section": "BORK / Bone Plating",
+      "boundary": "Separate attack and additional damage packet; do not infer number of block charges consumed.",
+      "remaining": "Packet order, threshold, eligible block events.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "serpent_guardian",
+      "item": "item:serpent-s-fang",
+      "rune": "rune:guardian",
+      "context": "opponent",
+      "family": "heal_shield",
+      "refs": [
+        "item_qa",
+        "p72"
+      ],
+      "section": "Shield suppression / Guardian",
+      "boundary": "Shield suppression is separate from healing reduction.",
+      "remaining": "First application order and existing shield reduction.",
+      "disposition": "source_limited",
+      "initial_route": true,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "hp_font",
+      "item": "item:warmog-s-armor",
+      "rune": "rune:font-of-life",
+      "context": "same_owner",
+      "family": "health_scaling",
+      "refs": [
+        "p72"
+      ],
+      "section": "Font of Life",
+      "boundary": "Raw ally-heal coefficient uses owner max health; actual item contribution must be supplied.",
+      "remaining": "Current coefficient, recipient eligibility and missing-health clamp.",
+      "disposition": "conditional_component",
+      "initial_route": false,
+      "current_admission": false,
+      "actual_result": null
+    }
+  ],
+  "conditional_examples": [
+    {
+      "id": "tempo_melee_32as",
+      "finding": "rageblade_lethal",
+      "source": "p73",
+      "condition": "max-stack melee base packet 30; supplied additional eligible bonus AS 32 percentage points",
+      "value": 9.6,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "tempo_ranged_32as",
+      "finding": "rageblade_lethal",
+      "source": "p73",
+      "condition": "max-stack ranged base packet 24; supplied additional eligible bonus AS 32 percentage points",
+      "value": 5.1456,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "bork_melee_2000hp",
+      "finding": "bork_lethal",
+      "source": "p73h",
+      "condition": "eligible melee hit, target current HP 2000, coefficient 9%, before mitigation and minimum/caps",
+      "value": 180,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "bork_melee_delta",
+      "finding": "bork_lethal",
+      "source": "p73h",
+      "condition": "same supplied 2000 current HP; compare announced 8% and 9% only",
+      "value": 20,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "alacrity_rageblade",
+      "finding": "rageblade_alacrity",
+      "source": "p72",
+      "condition": "if 18% Alacrity and 4*8% Rageblade share additive basis and coexist",
+      "value": 0.5,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "rift_cut_add",
+      "finding": "riftmaker_cut",
+      "source": "p72",
+      "condition": "200 qualifying raw damage; full 8% Riftmaker, 6.57% Cut Down; additive alternative",
+      "value": 229.14,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "rift_cut_mult",
+      "finding": "riftmaker_cut",
+      "source": "p72",
+      "condition": "same hypothetical inputs; multiplicative alternative, not selected",
+      "value": 230.1912,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "seraph_mana_ap",
+      "finding": "seraph_manaflow",
+      "source": "p72",
+      "condition": "supplied eligible +300 max mana; 2% AP coefficient",
+      "value": 6,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "seraph_mana_shield",
+      "finding": "seraph_manaflow",
+      "source": "p72",
+      "condition": "supplied eligible +300 max mana; 20% shield coefficient",
+      "value": 60,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "diadem_mana_tick",
+      "finding": "diadem_manaflow",
+      "source": "p73",
+      "condition": "supplied eligible +300 max mana; 0.8% raw tick coefficient",
+      "value": 2.4,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "demolish_melee_hp",
+      "finding": "hp_demolish",
+      "source": "p73",
+      "condition": "supplied eligible +500 maximum HP; melee coefficient 28%",
+      "value": 140,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "demolish_ranged_hp",
+      "finding": "hp_demolish",
+      "source": "p73",
+      "condition": "supplied eligible +500 maximum HP; ranged coefficient 20%",
+      "value": 100,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "guardian_hp",
+      "finding": "hp_guardian",
+      "source": "p72",
+      "condition": "supplied eligible +500 bonus HP; shield coefficient 6%",
+      "value": 30,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "guardian_ap",
+      "finding": "ap_guardian",
+      "source": "p72",
+      "condition": "supplied eligible +100 final AP; shield coefficient 15%",
+      "value": 15,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "font_hp",
+      "finding": "hp_font",
+      "source": "p72",
+      "condition": "supplied eligible +500 max HP; Font raw ally heal coefficient 1.5%; separate from Guardian",
+      "value": 7.5,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "font_ap",
+      "finding": "ap_font",
+      "source": "p72",
+      "condition": "supplied eligible +100 final AP; raw ally heal coefficient 5%",
+      "value": 5,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "brutal_ad",
+      "finding": "ad_brutal",
+      "source": "p72",
+      "condition": "supplied eligible +12 bonus AD; damage coefficient 6%",
+      "value": 0.72,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "brutal_ap",
+      "finding": "ap_brutal",
+      "source": "p72",
+      "condition": "supplied eligible +20 AP; damage coefficient 3%",
+      "value": 0.6,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "rift_hp",
+      "finding": "hp_rift_grasp",
+      "source": "p72",
+      "condition": "supplied eligible +100 bonus HP; AP conversion 2%",
+      "value": 2,
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "id": "ice_resist",
+      "finding": "armor_ice",
+      "source": "p72",
+      "condition": "supplied eligible +20 external resistance; sensitivity of a 75% term; no assumption of cross-channel mapping",
+      "value": 15,
+      "current_admission": false,
+      "actual_result": null
+    }
+  ],
+  "metrics": {
+    "item_identities": 175,
+    "rune_identities": 52,
+    "items_catalog_candidate_refs": 175,
+    "runes_component_ref_index": 52,
+    "initial_routed_pairs": 3783,
+    "unrouted_pairs": 5317,
+    "targeted_context_findings": 36,
+    "distinct_targeted_pairs": 35,
+    "conditional_component_findings": 17,
+    "source_limited_findings": 19,
+    "conditional_examples": 20,
+    "distinct_public_pages_reviewed": 3,
+    "exact_current_admissions": 0,
+    "fully_verified_pair_results": 0
+  },
+  "remaining": "Review positive roles and material residuals beyond the targeted findings, then IR3/IR4. No claim all 3783 candidates reviewed.",
+  "empirical_deferred": true,
+  "runtime_activation_allowed": false,
+  "release_admitted": false
+}
