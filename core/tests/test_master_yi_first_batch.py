@@ -185,3 +185,32 @@ class MasterYiFirstBatchTests(unittest.TestCase):
         self.assertEqual(set(g["magic_only_pools"] + g["generic_pools"]), set(next(z for z in prev["groups"] if z["id"] == "magic_item_damage")["pools"]))
         self.assertFalse(x["runtime_activation_allowed"] or x["release_admitted"])
         self.assertTrue(x["external_empirical_deferred"])
+
+    def test_yi_item_residual_catalog_partition(self):
+        b = load("management/backlog.json")["active_development"]
+        x = b["master_yi_item_residual_review"]
+        prev = b["master_yi_item_role_depth"]
+        exception = b["master_yi_item_exception_depth"]
+        cat = set(load("knowledge/consumer_demand.json")["item_rift_scope"]["catalog_ids"])
+        targeted = {r["item_id"] for r in prev["targeted_depth"] + prev["owner_depth"] + exception["case_review"]}
+        residual = x["rows"]
+        residual_ids = {r["item_id"] for r in residual}
+        self.assertEqual(len(residual_ids), len(residual))
+        self.assertFalse(targeted & residual_ids)
+        self.assertEqual(targeted | residual_ids, cat)
+        ledger = load("knowledge/research.json")["records"]
+        roles = {r["item_id"]: set(r["groups"]) for r in prev["identity_routes"]}
+        for r in residual:
+            expected = {z["id"] for z in ledger if z["entity_id"] == r["item_id"] and z["field"] == "effect.rule"}
+            self.assertEqual(set(r["rule_claim_ids"]), expected)
+            self.assertEqual(set(r["groups"]), roles[r["item_id"]])
+            self.assertTrue(r["finding"] and r["residual"])
+            if expected:
+                self.assertEqual(r["disposition"], "effect_rule_reviewed")
+            self.assertFalse(r["current_admission"])
+            self.assertIsNone(r["actual_result"])
+        from collections import Counter
+        self.assertEqual(dict(Counter(r["disposition"] for r in residual)), x["metrics"]["partition_counts"])
+        self.assertEqual(x["metrics"]["unreviewed_in_catalog"], 0)
+        self.assertFalse(x["acceptance"]["all_current_mechanics_verified"])
+        self.assertFalse(x["runtime_activation_allowed"] or x["release_admitted"])

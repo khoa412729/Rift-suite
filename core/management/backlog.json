@@ -11202,6 +11202,2611 @@
         "prior_identity_failure_resolved": "test_yi_item_role_depth passed on failed candidate ee2d5b1; only case-sensitive assertion failed",
         "runtime_changes": false
       }
+    },
+    "master_yi_item_residual_review": {
+      "date": "2026-12-11",
+      "baseline": "65f4da6543c4a8a080cb0d3c9937a46be67ab4bc",
+      "prior_ci": [
+        {
+          "name": "Suite core QA",
+          "id": 48733108906,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "65f4da6543c4a8a080cb0d3c9937a46be67ab4bc"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48733108922,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "65f4da6543c4a8a080cb0d3c9937a46be67ab4bc"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48733108869,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "65f4da6543c4a8a080cb0d3c9937a46be67ab4bc"
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48733108818,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "65f4da6543c4a8a080cb0d3c9937a46be67ab4bc"
+        }
+      ],
+      "scope": "Review all remaining 123 historical catalog identities against existing source-local effect rules, cards, owner references and positive roles. Same-owner Yi and generic item target/recipient interface only; no inter-champion expansion.",
+      "policy": "No forced special pair or proof of absence from omitted fields. All effect.rule records retained in named review; historical contradictions and exact residuals remain. No fresh source pages accessed; bounded source reuse only, not exhaustive external research.",
+      "rows": [
+        {
+          "item_id": "item:aether-wisp",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "ap",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/aether-wisp",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles ap, mobility_cc use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:amaranth-s-twinguard",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "health_defense",
+            "temporal"
+          ],
+          "rule_claim_ids": [
+            "breadth2-7.3-item-amaranth-s-twinguard-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "W guard and combat resistance ramp are separate; five accepted combat seconds/stack events reach historical max; do not infer W/Q preserve combat or max-stack hit order.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:amplifying-tome",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "ap"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "owner_capture_refs": [
+            "1E_nt2RNG1fIpK_5OpbIDIGhMbExKLnje"
+          ],
+          "finding": "Positive roles ap use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:archangel-s-staff",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "ap",
+            "cooldown",
+            "mana"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/archangels-staff",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "7.3h card AWE AP from max mana, refund and charge distinct; W rate depends on actual AP; Q repeated marks not mana-spend events; transform and family purchase gate.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:armorcrusher-boots",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ad",
+            "physical_offense",
+            "health_defense",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [
+            "assetdepth-7.2-item-armorcrusher-boots-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/armorcrusher-boots",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "P/Q physical penetration independent of E true damage; out-of-combat flat MS and R percentage MS separate; exact exit delay unknown.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:armored-advance",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "health_defense",
+            "target_defense"
+          ],
+          "rule_claim_ids": [
+            "parameter-7.2-item-armored-advance-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Incoming champion physical shield and champion basic attack reduction are distinct; defender's P/Q/E packet classification and W order unresolved.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:b-f-sword",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "ad"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/b-f-sword",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles ad use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:bami-s-cinder",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "cooldown",
+            "health_defense",
+            "temporal"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/bamis-cinder",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Periodic nearby damage, not an attack event; Q untargetable state and W channel do not establish tick continuation or combat phase.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:bandleglass-mirror",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "ap",
+            "cooldown"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/bandleglass-mirror",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles ap, cooldown use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:banshee-s-veil",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [
+            "family-7.2-item-banshee-s-veil-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "finding": "Annul blocks eligible hostile ability, not every attack; Q untargetability/W guard independent; do not assume shield consumed by E true component.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:berserker-s-greaves",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "attack_frequency"
+          ],
+          "rule_claim_ids": [
+            "core-c2c3-7.3g-berserker-s-greaves-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Historical Blessed Blade heal 5 per accepted hit; P secondary and Q ability mark not automatically accepted; no heal cadence inferred.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:blackfire-torch",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap"
+          ],
+          "rule_claim_ids": [
+            "family-7.2-item-blackfire-torch-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "finding": "Eligible damaging ability can burn; Q multi-mark and E empowered attack need separate classification. AP amplification may alter W rate only via actual AP bucket; R cast alone no damage.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:blasting-wand",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "ap"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/blasting-wand",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles ap use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:bloodletter-s-curse",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "magic_item_damage",
+            "health_defense"
+          ],
+          "rule_claim_ids": [
+            "family-7.2-item-bloodletter-s-curse-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "finding": "Magic ability/passive damage required in 7.2; native P/Q physical, E true do not by themselves establish magic trigger. Magic item payload needs eligible ability/passive classification.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:boots-of-dynamism",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "ad",
+            "physical_offense",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/boots-of-dynamism",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Only stat card; inherited effect pointer not proof of independent effect. Do not import Armorcrusher out-of-combat movement passive.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:boots-of-mana",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "ap",
+            "magic_item_damage",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/boots-of-mana",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Manaless regeneration branch not applicable to mana-using Yi under documented condition. Extra minion true damage only for qualifying attack/active ability; no per-Q-mark cadence.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:boots-of-speed",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "owner_capture_refs": [
+            "1xh5RSQQOUUX3Kad5cwRo7ijAbDX2EWiU"
+          ],
+          "finding": "Positive roles mobility_cc use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:bramble-vest",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "health_defense",
+            "debuff_delivery"
+          ],
+          "rule_claim_ids": [
+            "itemdepth2-2.4-item-bramble-vest-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/bramble-vest",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Reflect/wounds on eligible incoming attack; Yi attacking defender may receive wounds affecting W; no reflect on each Q mark or E component.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:brawler-s-gloves",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "critical"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "owner_capture_refs": [
+            "1CXjwTVMaHBjXmA0_GAicRJ5mFBAJZnY-"
+          ],
+          "finding": "Positive roles critical use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:catalyst-of-aeons",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "health_defense",
+            "healing",
+            "mana"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_limited_effect_semantics",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/catalyst-of-aeons",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Champion damage mana return and eligible mana-spend heal distinct; W heal is a separate ability component. Card 20% spend, cap15; 60 accepted mana ->12 heal before other modifiers.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:caulfield-s-warhammer",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "ad",
+            "cooldown"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/caulfields-warhammer",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles ad, cooldown use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:chain-vest",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "health_defense"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/chain-vest",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles health_defense use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:chainlaced-crushers",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "health_defense",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [
+            "parameter-7.2-item-chainlaced-crushers-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Magic-only shield against champion magic damage, not E true damage; W reduction and shield sampling independent.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:chempunk-chainsword",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ad",
+            "cooldown",
+            "health_defense",
+            "debuff_delivery"
+          ],
+          "rule_claim_ids": [
+            "breadth-4.4-item-chempunk-chainsword-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/chempunk-chainsword",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Historical physical damage wounds, P/Q vs E true; W affected only by eligible incoming wounds, not owner's outgoing debuff.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:cloth-armor",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "health_defense"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "owner_capture_refs": [
+            "1pkaphSI3Plj0p8iPf5x9WcvYISC0NLNO"
+          ],
+          "finding": "Positive roles health_defense use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:cosmic-drive",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "cooldown",
+            "health_defense",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [
+            "itembreadth-7.2-item-cosmic-drive-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "7.2 magic or true champion damage triggers MS; eligible E true hit may qualify, native Q physical alone not; R final MS/caps separate.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:crimson-lucidity",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "cooldown",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [
+            "assetdepth-7.2-item-crimson-lucidity-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Ability damage, other-ally support and summoner casts distinct; W self-heal not ally trigger, Q repeated marks not automatically separate four-second triggers.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:cryptbloom",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "cooldown",
+            "magic_item_damage",
+            "healing",
+            "temporal",
+            "other_ally"
+          ],
+          "rule_claim_ids": [
+            "itembreadth-7.2-item-cryptbloom-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Death within owner damage window can heal allies; R takedown eligibility independent of item death predicate, W self-heal separate.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:dagger",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "attack_frequency"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "owner_capture_refs": [
+            "1pcqh9uvjnfum0UjfKvGO0BNGYmAQAX2U"
+          ],
+          "finding": "Positive roles attack_frequency use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:dawnshroud",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "magic_item_damage",
+            "health_defense",
+            "temporal"
+          ],
+          "rule_claim_ids": [
+            "itemdepth2-4.0-item-dawnshroud-effect-rule-20261209",
+            "itemdepth2-6.3-item-dawnshroud-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/dawnshroud",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Immobilization trigger not ordinary slow; R slow immunity not hard CC immunity; incoming immobilization may interrupt W; preserve 4.0 vs 6.3 terms.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:dead-man-s-plate",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "7.3 movement stat and historical purchase group only; no Momentum proc, charge cadence, or R stacking assumed from inherited effect pointer.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:diadem-of-songs",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "health_defense",
+            "healing",
+            "mana",
+            "other_ally"
+          ],
+          "rule_claim_ids": [
+            "riftitem-7.3-item-diadem-of-songs-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Combat/recent ally gate and lowest-health ally target; W self-heal does not establish recent-other-ally condition; mana-based periodic heal distinct.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:duskblade-of-draktharr",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "ad",
+            "cooldown",
+            "physical_offense",
+            "debuff_delivery",
+            "temporal"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/duskblade-of-draktharr",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "First champion attack, slow and takedown refresh distinct; E reset does not bypass ICD, Q spell marks not automatically first attack; R kill credit separate.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:echoes-of-helia",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "cooldown",
+            "health_defense",
+            "other_ally"
+          ],
+          "rule_claim_ids": [
+            "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "finding": "Store eligible pre-mitigation champion damage; W self-heal alone cannot consume other-ally trigger. R death credit does not imply Helia consumption.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:eclipse",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ad",
+            "cooldown",
+            "magic_item_damage",
+            "health_defense"
+          ],
+          "rule_claim_ids": [
+            "breadth-6.0-item-eclipse-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/eclipse",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Shield uses historical bonus AD branch; do not infer two-hit threshold from magnitude-only 6.0 statement or count Q marks separately; W order unknown.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:edge-of-night",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "ad",
+            "physical_offense",
+            "health_defense",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_limited_effect_semantics",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/edge-of-night",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "35s spell shield card; Q untargetability, W guard and hostile ability block distinct; exact attack/ability exceptions unknown.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:fated-ashes",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "ap",
+            "spellblade",
+            "temporal"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/fated-ashes",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Card reports 5/15 and history 15/45 over 3s; retain unresolved amount/tick conflict. Q/E qualifying ability and refresh per mark not inferred.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:fiendish-codex",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "ap",
+            "cooldown"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/fiendish-codex",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles ap, cooldown use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:forbidden-idol",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "cooldown",
+            "healing"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/forbidden-idol",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "7.3 heal/shield-power reference; W self-heal eligibility must be independently supported, no automatic scaling or ally trigger.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:force-of-nature",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "health_defense",
+            "temporal"
+          ],
+          "rule_claim_ids": [
+            "family-7.2-item-force-of-nature-effect-rule-20261209",
+            "breadth2-7.3-item-force-of-nature-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "7.3 full-stack MR/MS replaces old 7.2 reduction; enemy magic damage gate and outgoing damage refresh distinct; W guard not same stat layer.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:galeforce",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ad",
+            "attack_frequency",
+            "critical",
+            "magic_item_damage",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [
+            "assetdepth-7.2-item-galeforce-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/galeforce",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Item dash/projectiles separate from Q reposition and E attack; cannot presume activation during Q/W or three primary attack events.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:giant-s-belt",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "health_defense"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/giants-belt",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles health_defense use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:glacial-shroud",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "cooldown",
+            "health_defense",
+            "mana"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/glacial-shroud",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles cooldown, health_defense, mana use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:gluttonous-greaves",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "healing",
+            "temporal"
+          ],
+          "rule_claim_ids": [
+            "assetdepth-7.2-item-gluttonous-greaves-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Takedown participation may grant omnivamp; R takedown condition checked independently. Adaptive AD/AP exclusive; W direct heal not damage vamp.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:goredrinker",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ad",
+            "cooldown",
+            "health_defense",
+            "healing"
+          ],
+          "rule_claim_ids": [
+            "assetdepth-7.2-item-goredrinker-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/goredrinker",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Area slash and per-target heal separate from W; preserve total-vs-base AD conflict and missing-health basis; no multiplicity from Q marks.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:gunmetal-greaves",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "attack_frequency",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [
+            "core-c2c3-7.3g-gunmetal-greaves-rule-20261209",
+            "assetdepth-7.2-item-gunmetal-greaves-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "On-hit heal and champion speed trigger separate, 7.3g heal 5; no P secondary eligibility or R MS stacking assumption.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:harmonic-echo",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "cooldown",
+            "health_defense",
+            "other_ally"
+          ],
+          "rule_claim_ids": [
+            "wide4-7.0-item-harmonic-echo-effect-rule-20261209",
+            "assetdepth-7.3-item-harmonic-echo-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "7.3 other-ally heal/shield chain excludes owner trigger; W self-heal cannot start it, fallback original recipient only under documented gate.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:haunting-guise",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "health_defense"
+          ],
+          "rule_claim_ids": [
+            "breadth2-7.2-item-haunting-guise-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Champion combat ramp; raw modifier applies only eligible damage. No E true amp or Q/W clock result by default.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:hearthbound-axe",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "ad",
+            "attack_frequency"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/hearthbound-axe",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "AD/AS positive role; inherited effect pointer does not establish current proc; no extra attack or Q refund.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:heartsteel",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "damage_delivery",
+            "cooldown",
+            "magic_item_damage",
+            "health_defense"
+          ],
+          "rule_claim_ids": [
+            "breadth-5.0-item-heartsteel-effect-rule-20261209",
+            "breadth-6.0-item-heartsteel-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/heartsteel",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Per-target charge gate separate from P/Q hit count; 5.0 formula and 6.0 changed damage remain scoped. HP gain affects later W health fraction only with accepted state.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:hexdrinker",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ad",
+            "health_defense"
+          ],
+          "rule_claim_ids": [
+            "itemdepth2-4.4-item-hexdrinker-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/hexdrinker",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "4.4 Lifeline removal retained; do not carry obsolete shield into W defense or infer current absence from one historical delta.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:hexoptics-c44",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ad",
+            "critical",
+            "damage_delivery",
+            "temporal"
+          ],
+          "rule_claim_ids": [
+            "itembreadth-7.3-item-hexoptics-c44-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "finding": "Attack distance and death participation separately; do not apply 550-unit endpoint to melee Yi or interpolate; temporary range not Q cast range.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:hextech-alternator",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "health_defense"
+          ],
+          "rule_claim_ids": [
+            "breadth-4.4-item-hextech-alternator-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Ability/empowered hit and item ICD; E empowered attack possible only under accepted classification; no proc for every Q mark.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:hextech-rocketbelt",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "cooldown",
+            "magic_item_damage",
+            "health_defense"
+          ],
+          "rule_claim_ids": [
+            "assetdepth-7.2-item-hextech-rocketbelt-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/hextech-rocketbelt",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Active dash and magic missiles distinct; same-target additional missile reduction not Q repeat modifier; W/Q activation legality unknown.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:hollow-radiance",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "cooldown",
+            "magic_item_damage",
+            "health_defense"
+          ],
+          "rule_claim_ids": [
+            "itemdepth2-7.0-item-hollow-radiance-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "finding": "Periodic combat burn and slain-unit burst are distinct; R takedown and item kill gate not interchangeable; Q marks not burn clock.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:horizon-focus",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "ap",
+            "cooldown"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/horizon-focus",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "600-distance damage/reveal threshold and 1200 focus reveal separate; Q origin/landing and first-hit amplification not established.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:hullbreaker",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ad",
+            "health_defense"
+          ],
+          "rule_claim_ids": [
+            "itemdepth2-3.1-item-hullbreaker-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Historical isolation and structure/minion effects are separate from damage against champions; Q relocation may alter proximity but no live eligibility inferred.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:iceborn-gauntlet",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "spellblade",
+            "cooldown",
+            "health_defense",
+            "mana",
+            "debuff_delivery"
+          ],
+          "rule_claim_ids": [
+            "family-3.2a-item-iceborn-gauntlet-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/iceborn-gauntlet",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Historical Spellblade armor coefficient; base/total AD basis and current magnitude not selected. Q/W/E/R cast arming and next attack separate.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:immortal-treads",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "healing",
+            "temporal"
+          ],
+          "rule_claim_ids": [
+            "parameter-7.2-item-immortal-treads-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Health threshold damage vs heal/shield branch and takedown omnivamp distinct; W missing-health function not threshold interpolation.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:imperial-mandate",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "cooldown",
+            "debuff_delivery"
+          ],
+          "rule_claim_ids": [
+            "assetdepth-7.3-item-imperial-mandate-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Apply eligible CC, not simply damage; no native Yi CC assumed from R slow immunity or Q. Item-applied slow interface separate; no CC-only haste on arbitrary ability.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:infinity-orb",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "magic_item_damage"
+          ],
+          "rule_claim_ids": [
+            "targeted-7.3-item-infinity-orb-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/infinity-orb",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "7.3 changes low-HP threshold only; cannot infer Q special crit or E true damage uses Inevitable Demise; exact eligible magic packet required.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:ionian-boots-of-lucidity",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "cooldown",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/ionian-boots-of-lucidity",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "15% summoner-spell cooldown modifier distinct from Q/W/E/R haste and Q flat refund; community crosscheck scope, no ability application.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:jaurim-s-fist",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "ad",
+            "health_defense"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/jaurims-fist",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "HP stat discrepancy across sources; no passive/stack inference from inherited placeholder; W health fraction conditional.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:kaenic-rookern",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "health_defense"
+          ],
+          "rule_claim_ids": [
+            "itemdepth2-6.0-item-kaenic-rookern-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Magic shield after no magic damage window; Q untargetability does not itself prove shield recharge; W guard, E true packet and magic shield separate.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:kindlegem",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "cooldown",
+            "health_defense"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/kindlegem",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles cooldown, health_defense use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:kircheis-shard",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "attack_frequency",
+            "cooldown"
+          ],
+          "rule_claim_ids": [
+            "breadth2-7.3-item-kircheis-shard-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Damage proc and own cooldown recovery per attack; Q refund is different clock; no P secondary recovery without explicit event identity.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:knight-s-vow",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "cooldown",
+            "health_defense"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/knights-vow",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Pledged ally, redirect and heal from ally damage separate; W self-heal/mitigation and redirect ordering unknown; generic item interface only.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:last-whisper",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "ad",
+            "physical_offense"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/last-whisper",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles ad, physical_offense use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:locket-of-the-iron-solari",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "cooldown",
+            "health_defense",
+            "other_ally"
+          ],
+          "rule_claim_ids": [
+            "assetdepth-7.2-item-locket-of-the-iron-solari-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/locket-of-the-iron-solari",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Group shield owner/recipient and prior-20s reduction per recipient; W self-heal independent, no cast while Q/W established.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:long-sword",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "ad"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "owner_capture_refs": [
+            "1pzGjQaqSn8mLx33Hj-0FyThkJLaaPt5q"
+          ],
+          "finding": "Positive roles ad use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:lord-dominik-s-regard",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ad",
+            "critical",
+            "physical_offense",
+            "magic_item_damage"
+          ],
+          "rule_claim_ids": [
+            "itemdepth2-7.1-item-lord-dominik-s-regard-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "finding": "Historical bonus-HP damage-amp endpoint; no interpolation or true E amp without classification; personal armor pen distinct.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:lost-chapter",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "ap",
+            "cooldown",
+            "mana"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/lost-chapter",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Level-up max mana restoration over 3s distinct from spend/refund and Q cooldown; no tick schedule assumed.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:luden-s-echo",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "damage_delivery",
+            "spellblade",
+            "cooldown",
+            "mana"
+          ],
+          "rule_claim_ids": [
+            "targeted-7.3-item-luden-s-echo-effect-rule-20261209",
+            "assetdepth-7.2-item-luden-s-echo-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Eligible ability/empowered attack then ICD; unused-slot bonus distinct from Q repeat marks. No extra Echo per mark, E classification unresolved.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:malignance",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap"
+          ],
+          "rule_claim_ids": [
+            "breadth-6.1-item-malignance-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Requires damaging ultimate; R is self-buff, so cast alone does not establish burn. R haste stat is independent; post-R attack/ability damage not automatically ultimate damage.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:manamune",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ad",
+            "cooldown",
+            "mana"
+          ],
+          "rule_claim_ids": [
+            "itembreadth-7.3-item-manamune-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "7.3 mana charge 14 up to three/10s, AWE 2% max mana AD, refund 15%; separate accepted attack/spend events, no P/Q duplicates, transform not extra purchased item.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:mantle-of-the-twelfth-hour",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "cooldown",
+            "health_defense",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/mantle-of-the-twelfth-hour",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Health threshold, temporary HP/tenacity/MS and heal; W crossing threshold may change state but exact event order unknown. Card/publisher cooldown and HP basis conflict retained.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:maw-of-malmortius",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ad",
+            "cooldown",
+            "health_defense",
+            "healing"
+          ],
+          "rule_claim_ids": [
+            "family-7.2-item-maw-of-malmortius-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/maw-of-malmortius",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Lifeline cooldown historical 75s; threshold and magic shield classification not established by delta; W mitigation and shield order separate.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:mercurial-scimitar",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ad",
+            "health_defense",
+            "healing",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [
+            "assetdepth-7.2-item-mercurial-scimitar-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/mercurial-scimitar",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Self cleanse and post-immunity tenacity separate; R slow immunity not universal cleanse; no undo of already interrupted W.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:mercury-s-treads",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "health_defense",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/mercurys-treads",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "7.1 removed Dissolve and 7.2c tenacity increase; no old passive carried forward, R slow immunity distinct from tenacity and W interruption.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:mikael-s-blessing",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "cooldown",
+            "health_defense",
+            "healing",
+            "other_ally"
+          ],
+          "rule_claim_ids": [
+            "assetdepth-7.2-item-mikael-s-blessing-effect-rule-20261209",
+            "assetdepth-7.2c-item-mikael-s-blessing-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/mikaels-blessing",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Recipient cleanse and heal separate; suppression/airborne immunity exclusions not complete removal taxonomy; W own healing not item heal.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:morellonomicon",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "health_defense"
+          ],
+          "rule_claim_ids": [
+            "breadth2-2.4-item-morellonomicon-effect-rule-20261209",
+            "breadth2-4.4-item-morellonomicon-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Historical magic damage wounds, P/Q physical and E true alone do not satisfy; item magic packet and owner attribution independent.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:needlessly-large-rod",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "ap"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/needlessly-large-rod",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles ap use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:negatron-cloak",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "health_defense"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/negatron-cloak",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles health_defense use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:noonquiver",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "ad",
+            "critical"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/noonquiver",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "AD/crit positive role; inherited effect pointer does not establish current proc; no Q special crit multiplier inferred.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:null-magic-mantle",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "health_defense"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "owner_capture_refs": [
+            "1Gy4jy8e23z5sUueXl3MMbMoIdrnvFySW"
+          ],
+          "finding": "Positive roles health_defense use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:oblivion-orb",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "health_defense",
+            "debuff_delivery"
+          ],
+          "rule_claim_ids": [
+            "breadth2-2.4-item-oblivion-orb-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/oblivion-orb",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Historical magic damage wounds predicate; native P/Q/E packets not magic; no automatic proc from physical Q marks.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:oceanid-s-trident",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "health_defense"
+          ],
+          "rule_claim_ids": [
+            "breadth-4.4-item-oceanid-s-trident-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Ability-damage shield suppression distinct from healing suppression. Q multi-target vs single-target classification and E empowered delivery unresolved.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:overlord-s-bloodmail",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ad",
+            "health_defense"
+          ],
+          "rule_claim_ids": [
+            "breadth2-7.0d-item-overlord-s-bloodmail-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Bonus HP AD conversion and missing-HP AD amp distinct; may change P/Q total AD and E bonus AD only through actual bucket; W heal changes HP state not fixed AD.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:phage",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [
+            "itembreadth-7.3-item-phage-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Basic attack hit MS nonstacking; P secondary/Q marks and R final speed order not established.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:pickaxe",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "ad"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/pickaxe",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles ad use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:radiant-virtue",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "cooldown",
+            "health_defense",
+            "other_ally"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/radiant-virtue",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Ultimate cast trigger fits R cast category; temporary health, periodic self/ally heal, duration distinct from R extension. W heal and HP snapshot/order unknown.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:recurve-bow",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "attack_frequency",
+            "damage_delivery"
+          ],
+          "rule_claim_ids": [
+            "target6-4.4-item-recurve-bow-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/recurve-bow",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Historical physical on-hit separate from P physical/E true. No carry-forward of 4.4 passive or per-secondary duplication.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:ring-of-revelation",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "cooldown"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "owner_capture_refs": [
+            "1-_j2IcWRFOio8w5n0qXgyN9vSAsMyp-J"
+          ],
+          "finding": "Positive roles cooldown use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:rod-of-ages",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "ap",
+            "health_defense",
+            "healing",
+            "mana"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/rod-of-ages",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Time stacks, mana return and mana-spend heal separate; W baseline AP only from eligible actual stack, not all nominal AP at purchase.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:ruby-crystal",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "health_defense"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "stat_only_candidate_not_absence_proof",
+          "owner_capture_refs": [
+            "1rN0B4AyfqsVOyVBamSiCudi5LWsObA1A"
+          ],
+          "finding": "Positive roles health_defense use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:rylai-s-crystal-scepter",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "ap",
+            "spellblade",
+            "health_defense",
+            "debuff_delivery"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/rylais-crystal-scepter",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Damaging ability/empowered attack slow card; Q mark and E attack eligibility/refresh separate; R slow immunity is owner's state, not outgoing debuff.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:seeker-s-armguard",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "health_defense"
+          ],
+          "rule_claim_ids": [
+            "assetdepth-7.2-item-seeker-s-armguard-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "finding": "Stasis disables actions; unlike Q targetability and W guard, no cast while Q/W or timer pause established.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:seraph-s-embrace",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "cooldown",
+            "health_defense",
+            "mana"
+          ],
+          "rule_claim_ids": [
+            "assetdepth-7.2-item-seraph-s-embrace-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/seraphs-embrace",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Max mana conversion to AP and shield; W rate only from eligible actual AP, not direct conversion of mana to healing; shield timing separate.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:serrated-dirk",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "ad",
+            "physical_offense"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_limited_effect_semantics",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/serrated-dirk",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles ad, physical_offense use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:sheen",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "spellblade",
+            "cooldown"
+          ],
+          "rule_claim_ids": [
+            "wide3-7.0-item-sheen-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/sheen",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Historical purchase exclusion; separate next-attack trigger evidence in community card; no co-ownership of Spellblade variants assumed; no per-Q-mark consumption.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:shurelya-s-battlesong",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "cooldown",
+            "mobility_cc",
+            "other_ally"
+          ],
+          "rule_claim_ids": [
+            "assetdepth-7.2-item-shurelya-s-battlesong-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/shurelyas-battlesong",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Group speed active and R movement buff distinct; no final speed stacking or cast while W/Q assumed.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:spectre-s-cowl",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "health_defense"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_limited_effect_semantics",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/spectres-cowl",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Champion damage triggers regen modifier; no conversion of W direct heal to regen or refresh per Q mark.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:sterak-s-gage",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "health_defense",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [
+            "family-7.2-item-sterak-s-gage-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/steraks-gage",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Historical Lifeline cooldown change not current threshold; W guard and shield overflow/timing independent.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:stormsurge",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "damage_delivery",
+            "mobility_cc",
+            "temporal"
+          ],
+          "rule_claim_ids": [
+            "family-7.2-item-stormsurge-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "finding": "Damage threshold over interval, delayed mark and early-death redirection; Q marks/E/item damage credit must be established; R kill credit separate.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:stridebreaker",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ad",
+            "attack_frequency",
+            "magic_item_damage",
+            "health_defense",
+            "mobility_cc",
+            "debuff_delivery"
+          ],
+          "rule_claim_ids": [
+            "itemdepth2-7.2-item-stridebreaker-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/stridebreaker",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Active dash physical damage/slow vs passive physical-damage MS; native E true alone not physical; Q/W item activation and R movement separate.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:sundered-sky",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ad",
+            "critical",
+            "damage_delivery",
+            "cooldown",
+            "health_defense"
+          ],
+          "rule_claim_ids": [
+            "breadth-6.0-item-sundered-sky-effect-rule-20261209",
+            "riftitem-5.2-item-sundered-sky-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/sundered-sky",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Historical forced crit and per-target cooldown, base AD/missing HP heal distinct from W; Q special crit and P secondary not automatically eligible.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:thornmail",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "magic_item_damage",
+            "health_defense",
+            "debuff_delivery"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/thornmail",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "7.3h card attack thorns and distinct champion damage wounds; no blanket Q/E eligibility; when Yi target of wounds W heal affected only under actual debuff.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:titanic-hydra",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ad",
+            "health_defense"
+          ],
+          "rule_claim_ids": [
+            "breadth-5.0-item-titanic-hydra-effect-rule-20261209",
+            "breadth2-7.0d-item-titanic-hydra-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Historical on-hit/cone delivery separate; 7.0d Colossus AD passive removed, no carry-forward. Cone not new attack or Q refund.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:trinity-force",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ad",
+            "attack_frequency",
+            "spellblade",
+            "cooldown",
+            "health_defense",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [
+            "breadth2-7.1b-item-trinity-force-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/trinity-force",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "7.1b Valor takedown speed removed; Spellblade and attack speed routed separately; no obsolete synergy with R extension.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:unending-despair",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "health_defense",
+            "temporal"
+          ],
+          "rule_claim_ids": [
+            "breadth2-7.0d-item-unending-despair-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Combat tick every four seconds, item haste expressly excluded in 7.0d; heal from eligible damage dealt, not W direct heal; no extra tick from Q or P.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:vampiric-scepter",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "ad",
+            "healing"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/vampiric-scepter",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "7.3 publisher lifesteal replacement vs older card physical vamp label; preserve conflict and require damage eligibility, W self-heal not lifesteal.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:verdant-barrier",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "ap",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [
+            "family-7.2-item-verdant-barrier-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "finding": "Next eligible hostile ability shield, separate from Q untargetability and W guard; no E true packet consumption inferred.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:void-amethyst",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "ap",
+            "magic_item_damage"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/void-amethyst",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles ap, magic_item_damage use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:void-staff",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "ap",
+            "magic_item_damage"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/void-staff",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles ap, magic_item_damage use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:warden-s-mail",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "health_defense",
+            "target_defense"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_limited_effect_semantics",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/wardens-mail",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "Incoming attack AS slow, exact qualifying attack class and refresh unresolved; R slow subclass interaction not established.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:warmog-s-armor",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "cooldown",
+            "health_defense"
+          ],
+          "rule_claim_ids": [
+            "breadth-6.0-item-warmog-s-armor-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/warmogs-armor",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": true
+          },
+          "finding": "6.0 regeneration rate historical, combat exit and threshold unknown; W heal and passive regeneration are different resource events.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:whispering-circlet",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "health_defense",
+            "healing",
+            "mana",
+            "other_ally"
+          ],
+          "rule_claim_ids": [
+            "riftitem-7.3-item-whispering-circlet-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "finding": "Mana-spend charge and refund, two events/10s, cap and transformation to Diadem distinct; no Q repeated-mark charge or W other-ally heal assumed.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:winged-moonplate",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "health_defense",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/winged-moonplate",
+            "source_patch": "7.3h",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles health_defense, mobility_cc use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:winter-s-approach",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "health_defense",
+            "mana"
+          ],
+          "rule_claim_ids": [
+            "breadth2-7.3-item-winter-s-approach-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "Charge and max mana-to-HP conversion separate; distinct Fimbulwinter candidate not automatic alias; W heal health-state relation conditional.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:yordle-trap",
+          "disposition": "card_or_field_reviewed",
+          "groups": [
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "7.2 movement coefficient and 7.3h stat card; existing inherited effect pointer does not establish target/credit semantics; distinguish Yordle Catcher event reference, do not alias automatically.",
+          "residual": "Scope/field continuity and unresolved predicate or timing preserved; no absence inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:youmuu-s-ghostblade",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "health_defense",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [
+            "wide5-2.1-item-youmuu-s-ghostblade-effect-rule-20261209",
+            "riftitem-7.3-item-youmuu-s-ghostblade-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "7.3 combat exit 3s and melee flat MS 30, Spectral Haste removed; do not combine old Momentum/attack behavior with R speed.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:zeal",
+          "disposition": "shared_stat_role_reviewed",
+          "groups": [
+            "attack_frequency",
+            "critical",
+            "mobility_cc"
+          ],
+          "rule_claim_ids": [],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "card_pointer": {
+            "source_locator": "https://wrstats.app/en/items/zeal",
+            "source_patch": "7.3g",
+            "section": "knowledge/item_single_static_closure.json#additional_references",
+            "has_effect_fields": false
+          },
+          "finding": "Positive roles attack_frequency, critical, mobility_cc use the existing group rules and exact positive pool/owner references; no independent Yi-specific proc established by reviewed source fields.",
+          "residual": "Only positive stat/component role established; no evidence of extra Yi-specific event or proven passive absence; reopen on named new effect evidence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:zeke-s-convergence",
+          "disposition": "effect_rule_reviewed",
+          "groups": [
+            "cooldown",
+            "health_defense",
+            "debuff_delivery",
+            "temporal"
+          ],
+          "rule_claim_ids": [
+            "itembreadth-7.3-item-zeke-s-convergence-effect-rule-20261209"
+          ],
+          "single_item_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "single_effect_reference_disposition": "source_terms_available_not_complete",
+          "stat_card_pointer": "knowledge/item_single_static_closure.json#gap_counter_policy.stat_card_reviews",
+          "finding": "R cast directly matches ultimate-cast category, then nearby enemy gate/wait up to five seconds; aura timer independent of R extension or W channel.",
+          "residual": "Exact-current applicability, event multiplicity, sampling and ordering where not specifically established above.",
+          "current_admission": false,
+          "actual_result": null
+        }
+      ],
+      "noncatalog_policy": "Fimbulwinter and Mejai remain separate source-limited identities outside 175 catalog; no alias or current legality inferred.",
+      "metrics": {
+        "historical_catalog": 175,
+        "previous_targeted": 52,
+        "remaining_reviewed": 123,
+        "partition_counts": {
+          "shared_stat_role_reviewed": 28,
+          "effect_rule_reviewed": 68,
+          "card_or_field_reviewed": 27
+        },
+        "unreviewed_in_catalog": 0,
+        "noncatalog_candidates": 2,
+        "actual_pair_results": 0,
+        "current_admissions": 0,
+        "ledger_added": 0,
+        "external_source_reads": 0
+      },
+      "acceptance": {
+        "catalog_partition": "52 prior targeted identities plus 123 reviewed here; distinct, disjoint, complete historical catalog",
+        "documentary_queue_state": "bounded_catalog_review_candidate",
+        "native_qa": "pending",
+        "all_possible_sources_exhausted": false,
+        "all_current_mechanics_verified": false,
+        "remaining": "Check specialized card/publisher source gaps with concrete accessible path; audit prior targeted numeric semantics, generic role exceptions, two noncatalog candidates, then bounded technical acceptance. No client requirement."
+      },
+      "external_empirical_deferred": true,
+      "runtime_activation_allowed": false,
+      "release_admitted": false
     }
   }
 }
