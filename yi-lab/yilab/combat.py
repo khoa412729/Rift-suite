@@ -3,12 +3,7 @@ from copy import deepcopy
 from dataclasses import dataclass, field, fields
 from math import ceil, isfinite, prod
 from functools import wraps
-from .mechanics import YiState, UnsupportedMechanic, nonnegative, r_attack_speed_bonus
-
-def finite(value, name):
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value):
-        raise ValueError(name)
-    return value
+from .mechanics import YiState, UnsupportedMechanic, finite, nonnegative, r_attack_speed_bonus
 
 def resistance_multiplier(resistance):
     r = finite(resistance, "resistance")

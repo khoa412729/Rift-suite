@@ -1,13 +1,13 @@
 """Bounded, offline M5 research optimizer. No current legality or game oracle."""
 import argparse
-import hashlib
 import json
 from itertools import combinations
 from math import ceil, isfinite
 from pathlib import Path
 
 from .mechanics import PATCH
-from .scenario import SimulationSession, canonical, run_scenario
+from .scenario import SimulationSession, run_scenario
+from .serialization import canonical, digest
 from .historical_r2 import PIN, load_items, model_inputs, stat_value
 
 DOCUMENTARY_BASELINE = "a48bcf0c22c7a74b3be2553db8097364c6d6c096"
@@ -32,10 +32,6 @@ LIMITATIONS = [
     "Defensive probe is a separate fixed incoming packet without W or item passives.",
     "Ranking is only within the supplied pool, budgets and scenario projection; no global optimum.",
 ]
-
-def digest(value):
-    return hashlib.sha256(canonical(value).encode()).hexdigest()
-
 
 def number(value, name, lo=0, hi=1000000):
     if type(value) not in (int, float) or not isfinite(value) or not lo <= value <= hi:

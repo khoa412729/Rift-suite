@@ -80,8 +80,7 @@ def load_catalog():
     return project_catalog(*verify_sources())
 
 def load_metadata():
-    pack, knowledge = verify_sources()
-    return project_metadata(project_catalog(pack, knowledge), knowledge)
+    return load_inventory()[1]
 
 def load_inventory():
     pack, knowledge = verify_sources()

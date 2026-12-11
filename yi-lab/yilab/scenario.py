@@ -1,6 +1,5 @@
 """Replayable, isolated, patch-pinned scenario entrypoint, not a client oracle."""
 import argparse
-import hashlib
 import json
 from copy import deepcopy
 from dataclasses import fields
@@ -8,11 +7,9 @@ from pathlib import Path
 from .combat import Combat, Damage, Modifiers, Policy, Proc, Target
 from .mechanics import YiState, PATCH
 from .timing import TimedCombat, transaction
+from .serialization import canonical, digest
 
 PROFILES={"legacy":(False,False),"documented":(True,False),"extended":(True,True)}
-
-def canonical(value):
-    return json.dumps(value,sort_keys=True,separators=(",",":"),allow_nan=False,ensure_ascii=False)
 
 def keys(obj,required,optional=()):
     if not isinstance(obj,dict) or not set(required)<=set(obj) or not set(obj)<=set(required)|set(optional):
@@ -162,9 +159,9 @@ def run_scenario(spec):
     name=spec["profile"]
     result=session.snapshot()
     return {"schema":1,"game":"Wild Rift","patch":PATCH,"mode":"ranked","profile":name,
-            "input_sha256":hashlib.sha256(canonical(spec).encode()).hexdigest(),
+            "input_sha256":digest(spec),
             "status":"scenario_model","client_verified":False,"result":result,
-            "result_sha256":hashlib.sha256(canonical(result).encode()).hexdigest()}
+            "result_sha256":digest(result)}
 
 def main():
     p=argparse.ArgumentParser()

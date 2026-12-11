@@ -14,8 +14,13 @@ SLOTS = ("P", "Q", "W", "E", "R")
 class UnsupportedMechanic(ValueError):
     pass
 
+def finite(value, name):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value):
+        raise ValueError(name)
+    return value
+
 def nonnegative(value, name):
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value) or value < 0:
+    if finite(value, name) < 0:
         raise ValueError(name)
     return value
 
