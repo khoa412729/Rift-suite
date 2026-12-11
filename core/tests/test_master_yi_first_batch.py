@@ -531,3 +531,25 @@ class MasterYiOwnerReconciliationTests(unittest.TestCase):
             self.assertTrue(set(p["owner_inputs"]) <= keys)
             self.assertIsNone(p["actual_result"])
         self.assertEqual(x["metrics"], b["master_yi_owner_client_intake_2026_12_12"]["reconciliation_metrics"])
+
+
+class MasterYiStatDepthTests(unittest.TestCase):
+    def test_conditional_checkpoints_and_source_boundaries(self):
+        x = load("evidence/owner_client_tooltip_intake_2026-12-12_champions.json")["stat_depth_followup"]
+        root = Path(__file__).resolve().parents[2]
+        _, pack = read_originals(root / "laboratory", load("baseline/r2_manifest.json"))
+        stats = pack["stats"]["Master Yi"]
+        claims = {r["id"]: r for r in load("knowledge/research.json")["records"]}
+        a, ratio, bonus, growth = [claims[i]["value"] for i in x["conditional_model"]["as_claim_ids"]]
+        for row in x["conditional_model"]["checkpoints"]:
+            level = row["level"]
+            g = sum(pack["growth"][:level])
+            self.assertAlmostEqual(g, sum(0.7 + 0.04*k for k in range(1,level)))
+            self.assertAlmostEqual(g, row["growth_weight"])
+            self.assertAlmostEqual(stats["hp"][0]+stats["hp"][1]*g, row["health"])
+            self.assertAlmostEqual(a+ratio*(bonus+growth*g), row["attack_speed"], places=6)
+        self.assertEqual(x["metrics"]["exact_current_admissions"], 0)
+        self.assertEqual(x["metrics"]["new_ledger_claims"], 0)
+        self.assertEqual(len(x["r2_read_in_place"]["differences"]), 2)
+        self.assertTrue(all(r["admission"] == "receipt_only" for r in x["historical_new_reference_candidates"]))
+        self.assertEqual(x["metrics"], load("management/backlog.json")["active_development"]["master_yi_owner_client_intake_2026_12_12"]["stat_depth_metrics"])

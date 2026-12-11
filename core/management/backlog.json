@@ -906,7 +906,7 @@
     "master_yi_owner_client_intake_2026_12_12": {
       "receipt": "core/evidence/owner_client_tooltip_intake_2026-12-12_champions.json",
       "baseline": "5143bf09ef1c746f1e65b889856f66951955406d",
-      "state": "bounded_field_and_intra_pair_documentary_comparison_complete",
+      "state": "bounded_owner_reconciliation_and_stat_reference_followup_complete",
       "counts": {
         "files": 9,
         "visually_reviewed": 9,
@@ -918,7 +918,7 @@
         "gameplay_tests": 0,
         "canonical_admissions": 0
       },
-      "next": "Continue accessible permitted sources for base/growth and named residuals; do not repeatedly reread blocked pages. Separate Yi Lab regression. Next champion after bounded Yi research.",
+      "next": "Review newly accessible registered mechanic sources only on concrete residual paths; no repeat blocked reads. Resolve Yi Lab helper compatibility separately without silent pin updates; proceed next champion when bounded documentary paths exhausted.",
       "prior_acceptance_preserved": true,
       "external_empirical_deferred": true,
       "runtime_activation_allowed": false,
@@ -935,6 +935,17 @@
         "individual_questions": 15,
         "intra_pairs": 10,
         "full_publisher_sections_reviewed": 2,
+        "new_ledger_claims": 0,
+        "exact_current_admissions": 0,
+        "verified_gameplay": 0
+      },
+      "stat_depth_metrics": {
+        "level1_fields_matched": 8,
+        "level15_exact": 5,
+        "level15_rounded": 3,
+        "display_discrepancies": 2,
+        "conditional_checkpoints": 6,
+        "new_historical_reference_candidates": 3,
         "new_ledger_claims": 0,
         "exact_current_admissions": 0,
         "verified_gameplay": 0

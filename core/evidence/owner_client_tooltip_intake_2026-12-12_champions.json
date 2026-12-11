@@ -1164,5 +1164,216 @@
       "multi_component": "Owner inputs strengthened, no actual event order or loadout selected."
     },
     "scope": "Same-field owner preference, patch/region/mode unknown. Historical differences retained; no canonical admission."
+  },
+  "stat_depth_followup": {
+    "schema": 1,
+    "date": "2026-12-12",
+    "baseline": "4a6d6ffe56e8e875d64760c4d25e891d9b896039",
+    "scope": "Individual Yi stat source comparison, no exact-current admission; no copied source tables or new runtime.",
+    "source_reviews": [
+      {
+        "source_id": "wildriftfire",
+        "url": "https://www.wildriftfire.com/guide/master-yi",
+        "locator": "Level 1 Master Yi Stats; ability sections",
+        "source_patch": "site label 7.3h",
+        "access": "indexed excerpt reviewed; direct page did not expose content",
+        "result": "Eight R2 level-one stat fields agree; displayed AS 0.82 differs from Riot formula. W and R costs agree with existing Pocket references; W opening guard and E reset also agree with historical Riot. No zero E cost inference.",
+        "rights": "restricted; comparison only, no table replication or ledger ingestion"
+      },
+      {
+        "source_id": "wrpocket",
+        "url": "https://wrpocket.app/champions/master-yi",
+        "locator": "Analysis > Where the stats sit, Lv15 nothing equipped; patch history",
+        "source_patch": "page patch history includes 7.3; exact stat snapshot patch unspecified",
+        "access": "indexed table excerpt reviewed; direct open unavailable",
+        "result": "Five exact endpoints; two regen endpoints and AS match rounded derived figures; displayed AD 105 differs from raw inherited 104.4 and nearest integer 104. No rounding policy inferred.",
+        "rights": "unresolved; bounded comparison, no raw table export"
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3/",
+        "locator": "Attack Speed system explanation; Master Yi base stats",
+        "source_patch": "7.3",
+        "access": "indexed publisher section reviewed",
+        "result": "Per-level AS bonus is weighted by 0.7+0.04*level; AD growth is base AD, not bonus AD. Existing four Yi AS claims and HP growth reference retained."
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-closed-beta-patch-notes/",
+        "locator": "Master Yi [Nerf] > Base Stats",
+        "source_patch": "closed beta",
+        "access": "indexed publisher section reviewed",
+        "result": "Historical AD growth 3.6 replaces 4.55; matches R2 coefficient, no current continuity inference."
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-1-1/",
+        "locator": "Mana adjustments > Base mana adjustments > Master Yi",
+        "source_patch": "1.1",
+        "access": "indexed publisher section reviewed",
+        "result": "Historical base mana regeneration 12 replaces 15; agrees with R2 display value, source does not state interval in cited line."
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-2-4a/",
+        "locator": "Master Yi > Highlander",
+        "source_patch": "2.4a",
+        "access": "indexed publisher section reviewed",
+        "result": "Historical movement speed rank ratios 35/45/55% match owner R table; no current continuity inference."
+      },
+      {
+        "source_id": null,
+        "url": "https://wildriftcore.com/en/champions/master-yi/",
+        "locator": "Stats per level; stated wiki data July 9 2026",
+        "source_patch": "site label 7.3f, underlying data predates 7.3",
+        "access": "discovery excerpt only; unregistered source",
+        "result": "Do not adopt linear interpolation or label as updated data: HP growth still 120; AS growth 2.2% conflicts with Riot 1.8%. No source admission or raw data ingestion."
+      }
+    ],
+    "historical_new_reference_candidates": [
+      {
+        "field": "stats.attack_damage_growth",
+        "value": 3.6,
+        "patch": "closed beta",
+        "source_review_index": 3,
+        "admission": "receipt_only"
+      },
+      {
+        "field": "stats.base_mana_regeneration",
+        "value": 12,
+        "patch": "1.1",
+        "source_review_index": 4,
+        "admission": "receipt_only",
+        "unit_limit": "interval unspecified in source line"
+      },
+      {
+        "field": "R.bonus_movement_speed_by_rank",
+        "value": [
+          0.35,
+          0.45,
+          0.55
+        ],
+        "patch": "2.4a",
+        "source_review_index": 5,
+        "admission": "receipt_only"
+      }
+    ],
+    "r2_read_in_place": {
+      "pack_blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+      "stat_path": "stats.Master Yi",
+      "growth_path": "growth",
+      "level1_exact_matches": [
+        "hp",
+        "hpRegen",
+        "mana",
+        "manaRegen",
+        "armor",
+        "mr",
+        "ms",
+        "ad"
+      ],
+      "level15_exact_matches": [
+        "hp",
+        "armor",
+        "mr",
+        "ms",
+        "mana"
+      ],
+      "level15_rounded_matches": [
+        "hpRegen",
+        "manaRegen",
+        "attack_speed"
+      ],
+      "differences": [
+        {
+          "field": "attack_speed",
+          "level": 1,
+          "source_display": 0.82,
+          "derived": 0.80122,
+          "disposition": "do not select provider display over historical Riot formula"
+        },
+        {
+          "field": "ad",
+          "level": 15,
+          "source_display": 105,
+          "derived": 104.4,
+          "disposition": "unresolved rounding or provider model difference"
+        }
+      ]
+    },
+    "conditional_model": {
+      "as_claim_ids": [
+        "7.3-master-yi-as-1",
+        "7.3-master-yi-as-2",
+        "7.3-master-yi-as-3",
+        "7.3-master-yi-as-4"
+      ],
+      "hp_claim_ids": [
+        "yi-depth-01-20261211",
+        "yi-depth-05-20261211"
+      ],
+      "formula": "G(L)=sum_{k=2..L}(0.7+0.04*(k-1)); inherited weights use current level before increment. AS=base+ratio*(base_bonus+per_level*G+external_bonus), clamp only under documented 7.3 cap and eligible context; checkpoints use no external bonus. HP checkpoints use R2 weighted stat growth; publisher AS statement does not independently establish every stat growth schedule.",
+      "checkpoints": [
+        {
+          "level": 1,
+          "growth_weight": 0,
+          "health": 630,
+          "attack_speed": 0.80122
+        },
+        {
+          "level": 2,
+          "growth_weight": 0.74,
+          "health": 726.2,
+          "attack_speed": 0.810264
+        },
+        {
+          "level": 5,
+          "growth_weight": 3.2,
+          "health": 1046,
+          "attack_speed": 0.84033
+        },
+        {
+          "level": 9,
+          "growth_weight": 7.04,
+          "health": 1545.2,
+          "attack_speed": 0.887263
+        },
+        {
+          "level": 13,
+          "growth_weight": 11.52,
+          "health": 2127.6,
+          "attack_speed": 0.942017
+        },
+        {
+          "level": 15,
+          "growth_weight": 14,
+          "health": 2450,
+          "attack_speed": 0.972328
+        }
+      ],
+      "ad_boundary": "Base AD growth must not be included in bonus AD for E. Ready E passive AD basis and active retention remain separate unresolved rules.",
+      "conditions": "Unmodified historical stat scenario; no items/runes/abilities; no actual in-game test or runtime selection."
+    },
+    "remaining": [
+      "Attack range 175 discovery only, registered permitted source not established",
+      "HP/mana regen growth and base mana/MR/armor currently inherited plus endpoint crosscheck, not independent exact growth proof",
+      "Exact rounding and stat sampling, E AD state, W reset/timer pauses, P secondary eligibility unresolved"
+    ],
+    "metrics": {
+      "level1_fields_matched": 8,
+      "level15_exact": 5,
+      "level15_rounded": 3,
+      "display_discrepancies": 2,
+      "conditional_checkpoints": 6,
+      "new_historical_reference_candidates": 3,
+      "new_ledger_claims": 0,
+      "exact_current_admissions": 0,
+      "verified_gameplay": 0
+    },
+    "ci_blocker": {
+      "baseline": "4a6d6ffe56e8e875d64760c4d25e891d9b896039",
+      "run_id": 48849103395,
+      "observed": "Yi Lab fails closed because Core helper tools/item_rift_scope.py revision changed. Requires explicit adapter compatibility review before repinning; no pin update or gate weakening here."
+    }
   }
 }
