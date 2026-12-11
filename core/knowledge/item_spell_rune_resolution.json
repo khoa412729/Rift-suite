@@ -9173,5 +9173,761 @@
     ],
     "runtime_activation_allowed": false,
     "release_admitted": false
+  },
+  "multi_component_depth": {
+    "baseline": "363c819e48f9347390113aed28cb68468a006e42",
+    "prior_ci": [
+      48716585816,
+      48716585822,
+      48716585785,
+      48716585810
+    ],
+    "policy": "Owner corrected scope: keep multi-component active before champions. Generalize only documented boundaries with actual role and predicate constraints; links are not proof of co-activation. Historical source rechecks are not new current facts. No extrapolation from 21 scenarios to all compositions. No new engine.",
+    "sources": {
+      "p52c": {
+        "patch": "5.2c",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-2c/",
+        "section": "Item Changes / Immortal Shieldbow / Lifeline and Ardent Censer",
+        "source_id": "riot_global",
+        "mode": "standard_gameplay_section",
+        "retrieved_at": "2026-12-11",
+        "upstream": "riot",
+        "fields": {
+          "shieldbow_hp_threshold": 0.35,
+          "shieldbow_advance_shield": true,
+          "shieldbow_duration": 5,
+          "shieldbow_cooldown": 90,
+          "shieldbow_shield_endpoints": [
+            250,
+            550
+          ],
+          "censer_other_ally_only": true
+        },
+        "current_admission": false
+      },
+      "p60": {
+        "patch": "6.0",
+        "url": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-6-0/",
+        "section": "Interface and Controls / Cooldown Optimization for Switching Active Item",
+        "source_id": "riot_global",
+        "mode": "standard_gameplay_section",
+        "retrieved_at": "2026-12-11",
+        "upstream": "riot",
+        "fields": {
+          "active_switch_remaining_cap_seconds": 20,
+          "ready_switch_penalty_seconds": 0
+        },
+        "current_admission": false
+      },
+      "p72": {
+        "patch": "7.2",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Mage item updates / Seraph's Embrace, Rabadon's Deathcap, Luden's Echo",
+        "source_id": "riot_global",
+        "mode": "standard_gameplay_section",
+        "retrieved_at": "2026-12-11",
+        "upstream": "riot",
+        "fields": {
+          "seraph_mana_ap_ratio": 0.02,
+          "seraph_mana_shield_ratio": 0.2,
+          "rabadon_ap_amplification": 0.3,
+          "luden_fixed_cooldown_seconds": 10,
+          "luden_movement_cast_charge_removed": true
+        },
+        "current_admission": false
+      },
+      "p73": {
+        "patch": "7.3",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Support item adjustments / Harmonic Echo, Imperial Mandate, Zeke's Convergence",
+        "source_id": "riot_global",
+        "mode": "standard_gameplay_section",
+        "retrieved_at": "2026-12-11",
+        "upstream": "riot",
+        "fields": {
+          "harmonic_heal_ratio": 0.3,
+          "harmonic_shield_ratio": 0.35,
+          "harmonic_fallback_original_target": true,
+          "harmonic_excludes_caster": true,
+          "mandate_cc_ability_haste": 20,
+          "mandate_mark_seconds": 4,
+          "mandate_damage_taken_amp": 0.07,
+          "zeke_ultimate_haste": 10,
+          "zeke_wait_max_seconds": 5
+        },
+        "current_admission": false
+      }
+    },
+    "excluded_sources": [
+      {
+        "patch": "7.3a",
+        "url": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3a/",
+        "section": "Arena Augment Adjustments / Ethereal Weapon",
+        "reason": "Per-ability per-target one-second cooldown is an Arena augment, not standard Rift."
+      }
+    ],
+    "families": [
+      {
+        "id": "stat_conversion",
+        "item_roots": [
+          "mana_conversion",
+          "ap_conversion",
+          "ad_basis",
+          "health_basis",
+          "enemy_health_basis"
+        ],
+        "item_rune_roles": [
+          "adaptive_to_item",
+          "item_ad_ap_to_rune",
+          "max_health_to_rune",
+          "rune_health_to_item",
+          "mana_growth",
+          "health_scaling_attack"
+        ],
+        "item_spell_roles": [
+          "smite_raw_stat",
+          "smite_stat_conversion",
+          "smite_ally_stats"
+        ],
+        "rune_spell_rules": [
+          "smite_adaptive_burn",
+          "smite_resist_burn",
+          "smite_health_burn",
+          "rune_smite_health_threshold"
+        ],
+        "scenario_refs": [
+          "stat_smite",
+          "current_health_sampling"
+        ],
+        "source_refs": [
+          "p72"
+        ],
+        "requires": [
+          "Owner, stat basis, conversion source, eligible final delta and snapshot must match.",
+          "Base/bonus/total, max/current/missing, adaptive choice and actual recipient are distinct."
+        ],
+        "prohibits": "Do not multiply the same converted stat twice or feed a result back into its own source. No selected live evaluation order.",
+        "composition": "Positive terms can compose only if compatible scope and final stat contribution are supplied.",
+        "disposition": "documentary_boundary_with_source_limited_questions",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "counter_dispatch",
+        "item_roots": [
+          "event_class",
+          "counter_classes",
+          "attack_frequency",
+          "crit_eligible_packet"
+        ],
+        "item_rune_roles": [
+          "attack_counter",
+          "as_input",
+          "as_ally",
+          "as_slow",
+          "critical_eligibility"
+        ],
+        "item_spell_roles": [
+          "smite_damage_proc",
+          "spell_ability_boundary"
+        ],
+        "rune_spell_rules": [
+          "smite_attack_boundary",
+          "ignite_attack_boundary",
+          "attack_basic_modifier_scope",
+          "spell_damage_proc",
+          "spell_trigger_specific"
+        ],
+        "scenario_refs": [
+          "attack_delivery",
+          "crit_packets",
+          "stack_clocks"
+        ],
+        "source_refs": [],
+        "requires": [
+          "One action may emit several packets; identity of attack, on-hit, cast, periodic and secondary hit is separate.",
+          "Counter key includes effect source, owner, qualifying target and event class; attack rate does not prove trigger count."
+        ],
+        "prohibits": "No repeated counter credit or crit propagation without named evidence; cap override and same-hit sampling remain open.",
+        "composition": "Check actual packet eligibility before incrementing any counter.",
+        "disposition": "documentary_boundary_with_source_limited_questions",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "secondary_dispatch",
+        "item_roots": [
+          "secondary_target_events",
+          "energized_delivery"
+        ],
+        "item_rune_roles": [
+          "rune_damage_to_combat_items",
+          "rune_attack_damage_vamp",
+          "rune_nonattack_damage_vamp"
+        ],
+        "item_spell_roles": [
+          "smite_damage_proc",
+          "relocation_item"
+        ],
+        "rune_spell_rules": [
+          "relocation_damage",
+          "relocation_charge",
+          "charge_speed",
+          "flash_proc_boundary",
+          "teleport_proc_boundary"
+        ],
+        "scenario_refs": [
+          "spellblade_chain",
+          "attack_delivery",
+          "crit_packets"
+        ],
+        "source_refs": [
+          "p72"
+        ],
+        "requires": [
+          "Secondary target set, payload, originating action and recursion boundary must be distinct.",
+          "Luden 7.2 fixed 10s replaced movement/cast charging for that item; do not carry older charge into the same version."
+        ],
+        "prohibits": "No global energized charge rule; no inferred repeat of secondary or delayed procs.",
+        "composition": "Distinguish item-specific charge clock and per-target delivery.",
+        "disposition": "documentary_boundary_with_source_limited_questions",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "resistance",
+        "item_roots": [
+          "armor_personal_vs_shared",
+          "mr_personal_vs_shared",
+          "shred_cap"
+        ],
+        "item_rune_roles": [
+          "magic_packet_defense",
+          "owner_magic_pen",
+          "ally_mr_shred",
+          "owner_physical_pen",
+          "target_physical_defense",
+          "ally_armor_shred",
+          "resistance_damage",
+          "resistance_input"
+        ],
+        "item_spell_roles": [
+          "defense_packet",
+          "exhaust_outgoing"
+        ],
+        "rune_spell_rules": [
+          "damage_modifier",
+          "exhaust_rune_damage"
+        ],
+        "scenario_refs": [
+          "physical_pen",
+          "resistance"
+        ],
+        "source_refs": [],
+        "requires": [
+          "Target shared reduction and attacker personal penetration have different owners; evaluate only eligible packet damage class.",
+          "Each stack has independent effect, cap and expiry; do not assign all teammates' personal penetration to one hit."
+        ],
+        "prohibits": "Exact mixed flat/percentage order, negative resistance and stack application hit are not selected.",
+        "composition": "Historical bounded stack caps are not a universal mixed-source stacking law.",
+        "disposition": "documentary_boundary_with_source_limited_questions",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "damage_pipeline",
+        "item_roots": [
+          "damage_modifiers",
+          "damage_amplification_roles"
+        ],
+        "item_rune_roles": [
+          "damage_amp",
+          "rune_packet_defense",
+          "rune_amp_item_damage",
+          "deferred_damage_threshold",
+          "enemy_hp_threshold"
+        ],
+        "item_spell_roles": [
+          "spell_damage_amp",
+          "exhaust_outgoing",
+          "defense_packet",
+          "ignite_absorb"
+        ],
+        "rune_spell_rules": [
+          "damage_modifier",
+          "exhaust_rune_damage",
+          "incoming_damage",
+          "rune_vs_barrier",
+          "ignite_target_threshold"
+        ],
+        "scenario_refs": [
+          "defer_defense",
+          "damage_reduction_layers",
+          "current_health_sampling"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "requires": [
+          "Track attacker, target, damage class, modifier owner and whether the original or deferred packet is being considered.",
+          "Pre-mitigation, post-mitigation, absorbed and actual HP loss cannot be interchangeable."
+        ],
+        "prohibits": "Historical item/rune percentage rule is not proof of Exhaust scope; no selected universal order or combined formula.",
+        "composition": "For eligible Death's Dance storage, conserve immediate plus deferred amount at the supplied storage basis.",
+        "disposition": "documentary_boundary_with_source_limited_questions",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "shield_pipeline",
+        "item_roots": [
+          "vamp_and_shield_suppression"
+        ],
+        "item_rune_roles": [
+          "self_threshold",
+          "shield_suppression",
+          "rune_heal_power",
+          "heal_amplification",
+          "ally_recipient",
+          "recipient_health_sustain"
+        ],
+        "item_spell_roles": [
+          "personal_shield",
+          "shield_counter",
+          "heal_received",
+          "ignite_absorb"
+        ],
+        "rune_spell_rules": [
+          "shield_amp",
+          "shield_overlap",
+          "shield_threshold",
+          "damage_vs_shield",
+          "heal_shield_same_recipient",
+          "barrier_sustain_same_recipient"
+        ],
+        "scenario_refs": [
+          "shield_layers",
+          "spell_denial_layers",
+          "repeat_spell"
+        ],
+        "source_refs": [
+          "p52c",
+          "p73"
+        ],
+        "requires": [
+          "Distinguish existing versus newly granted shield, source and recipient, type, trigger threshold, expiry and suppression window.",
+          "5.2c Shieldbow historical trigger specifically grants an advance shield; do not extend this timing to all Lifeline sources."
+        ],
+        "prohibits": "No generic shield consumption order, same-hit priority, global stacking or current Shieldbow threshold asserted.",
+        "composition": "Use separately supplied eligible capacity only; spell denial is not numerical absorption.",
+        "disposition": "documentary_boundary_with_source_limited_questions",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "heal_chain",
+        "item_roots": [
+          "ally_event",
+          "heal_scope",
+          "ally_buff_routing",
+          "ally_chain_clock"
+        ],
+        "item_rune_roles": [
+          "heal_amplification",
+          "rune_heal_power",
+          "heal_suppression",
+          "ally_heal_chain",
+          "ally_recipient",
+          "damage_to_helia",
+          "damage_to_wounds",
+          "ally_buff_stat",
+          "recipient_health_sustain"
+        ],
+        "item_spell_roles": [
+          "heal_shield_caster",
+          "heal_other_ally",
+          "heal_received",
+          "heal_wounds",
+          "ignite_wounds_owner",
+          "ignite_wounds_ally",
+          "ignite_sustain"
+        ],
+        "rune_spell_rules": [
+          "heal_amp",
+          "heal_amp_ally",
+          "heal_overlap",
+          "ally_heal_overlap",
+          "heal_threshold",
+          "ally_threshold",
+          "wounds",
+          "heal_proc_boundary",
+          "heal_missing_hp",
+          "exhaust_hp_sustain"
+        ],
+        "scenario_refs": [
+          "heal_chain",
+          "wounds_multi",
+          "delayed_area",
+          "spellblade_chain"
+        ],
+        "source_refs": [
+          "p52c",
+          "p73"
+        ],
+        "requires": [
+          "Source and recipient modifiers, actual other-ally event, stored damage, missing HP and heal versus shield are separate.",
+          "Harmonic 7.3 has distinct heal/shield fractions and a fallback if another eligible ally is absent."
+        ],
+        "prohibits": "No assumption that a chain output triggers Helia, Censer, Staff or itself; no inferred equal raw/effective heal basis.",
+        "composition": "Cap effective restoration by supplied missing HP after each independently eligible event.",
+        "disposition": "documentary_boundary_with_source_limited_questions",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "cooldown_clocks",
+        "item_roots": [
+          "haste_buckets",
+          "cooldown_event_recovery"
+        ],
+        "item_rune_roles": [
+          "ability_haste",
+          "refund_events"
+        ],
+        "item_spell_roles": [
+          "crimson_spell_cast",
+          "ionian_scope",
+          "spell_ability_boundary",
+          "relocation_item"
+        ],
+        "rune_spell_rules": [
+          "spell_haste_boundary",
+          "axiom_spell_scope",
+          "hexflash_replacement"
+        ],
+        "scenario_refs": [
+          "movement_clocks",
+          "control_removal"
+        ],
+        "source_refs": [
+          "p60",
+          "p72",
+          "p73"
+        ],
+        "requires": [
+          "Cooldown identity, ability class, spell, active item, remaining time, charges and accepted trigger must match.",
+          "6.0 active enchantment switch inherits remaining cooldown capped at 20s; this is not spell haste or ordinary refund."
+        ],
+        "prohibits": "No universal cooldown conversion, reset, duration stacking or live inheritance claim.",
+        "composition": "Use named cooldown bucket and explicit trigger; never apply ability haste automatically to summoner or active item.",
+        "disposition": "documentary_boundary_with_source_limited_questions",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "timed_state",
+        "item_roots": [
+          "combat_clock",
+          "mobility_state"
+        ],
+        "item_rune_roles": [
+          "combat_clock",
+          "mobility",
+          "relocation",
+          "move_buff_recipient"
+        ],
+        "item_spell_roles": [
+          "smite_jungle_speed",
+          "smite_speed_recipient",
+          "move_owner",
+          "move_ally",
+          "move_enemy",
+          "relocation_item"
+        ],
+        "rune_spell_rules": [
+          "nimbus_cast",
+          "speed_stack",
+          "ally_speed",
+          "enemy_slow",
+          "relocation_combat",
+          "first_strike_combat_entry",
+          "ghost_hexflash_channel"
+        ],
+        "scenario_refs": [
+          "movement_clocks",
+          "stack_clocks"
+        ],
+        "source_refs": [],
+        "requires": [
+          "Track enter/exit combat, owner/recipient, movement vs relocation, active duration and separate source clocks.",
+          "Actual movement state and event trigger must coexist; source-specific attack speed clocks are not movement speed."
+        ],
+        "prohibits": "No generic speed cap, refresh, additive speed or energized-charge rate.",
+        "composition": "Use only eligible source-specific buff at supplied time.",
+        "disposition": "documentary_boundary_with_source_limited_questions",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "control_channel",
+        "item_roots": [
+          "slow_and_cc_roles"
+        ],
+        "item_rune_roles": [
+          "cc_source",
+          "cc_recipient",
+          "receiver_tenacity",
+          "receiver_cleanse",
+          "ally_cleanse",
+          "rune_to_cc_consumers",
+          "impairment_shield"
+        ],
+        "item_spell_roles": [
+          "cleanse_self",
+          "cleanse_ally",
+          "cleanse_enemy_cc",
+          "exhaust_receiver",
+          "exhaust_cc_consumer"
+        ],
+        "rune_spell_rules": [
+          "slow_proc",
+          "cleanse_cc",
+          "cleanse_rune_debuff",
+          "cleanse_movement_boundary",
+          "slow_immobilization_boundary",
+          "teleport_interrupt",
+          "hexflash_channel_interrupt",
+          "flash_ice_zone_exit"
+        ],
+        "scenario_refs": [
+          "control_removal",
+          "spell_denial_layers"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "requires": [
+          "Source-applied disable, receiver stat, removal, immunity, debuff and channel interrupt have different predicates.",
+          "Mandate 7.3 CC ability haste and target mark are distinct; Zeke's delayed branch requires its named ultimate and nearby enemy condition."
+        ],
+        "prohibits": "No automatic slow-to-immobilize conversion or Cleanse removal of Ignite/wounds/Exhaust damage modifier; Fimbulwinter identity remains limited.",
+        "composition": "Do not treat reactive CC consumer as CC producer.",
+        "disposition": "documentary_boundary_with_source_limited_questions",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "resource_charge",
+        "item_roots": [
+          "mana_event_windows"
+        ],
+        "item_rune_roles": [
+          "mana_triggers",
+          "mana_growth"
+        ],
+        "item_spell_roles": [
+          "smite_raw_stat",
+          "smite_damage_proc",
+          "smite_sustain"
+        ],
+        "rune_spell_rules": [
+          "smite_adaptive_burn",
+          "smite_vamp",
+          "smite_attack_boundary"
+        ],
+        "scenario_refs": [
+          "stat_smite",
+          "economy_credit"
+        ],
+        "source_refs": [],
+        "requires": [
+          "Resource maximum, current resource, spending, refund, regeneration, hit and charge-window counters are distinct.",
+          "Separate conversion output from mana expenditure and Smite burn from direct cast."
+        ],
+        "prohibits": "No common mana counter, cost/refund sequence or resource-less eligibility inferred.",
+        "composition": "Only charge a documented event within its own cap and time window.",
+        "disposition": "documentary_boundary_with_source_limited_questions",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "credit_objects",
+        "item_roots": [
+          "death_credit"
+        ],
+        "item_rune_roles": [
+          "takedown",
+          "support_economy",
+          "plant_context",
+          "combat_clock"
+        ],
+        "item_spell_roles": [
+          "smite_kill_economy",
+          "spell_kill_credit",
+          "support_jungle_bounty",
+          "teleport_objects"
+        ],
+        "rune_spell_rules": [
+          "spell_takedown",
+          "ghost_takedown",
+          "smite_unit_reward",
+          "smite_burn_monster_takedown",
+          "teleport_ward_target"
+        ],
+        "scenario_refs": [
+          "economy_credit",
+          "movement_clocks"
+        ],
+        "source_refs": [],
+        "requires": [
+          "Credit recipient, victim class, prior damage, participation, nearby death, plant/ward ownership and event time must be explicit.",
+          "Camp kill, champion takedown, quest reward, bounty conversion and valid Teleport object are independent."
+        ],
+        "prohibits": "No shared award, automatic reset or teleport target permission from co-occurrence.",
+        "composition": "Use each source's named credit condition; no current legality inferred.",
+        "disposition": "documentary_boundary_with_source_limited_questions",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "residual": {
+      "item_roots": [],
+      "item_rune_roles": [],
+      "item_spell_roles": [],
+      "rune_spell_rules": [
+        "exhaust_reactive_defense",
+        "flash_guardian_range",
+        "ignite_overgrowth_fraction",
+        "ignite_own_hp_threshold"
+      ]
+    },
+    "conditional_examples": [
+      {
+        "id": "harmonic_heal_fallback",
+        "family": "heal_chain",
+        "source": "p73",
+        "field": "harmonic_heal_ratio",
+        "kind": "product",
+        "input": 200,
+        "coefficient": 0.3,
+        "result": 60,
+        "condition": "Supplied eligible basis 200; no other eligible ally in range; extra raw heal to original recipient, not actual effective healing.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "harmonic_shield_other",
+        "family": "shield_pipeline",
+        "source": "p73",
+        "field": "harmonic_shield_ratio",
+        "kind": "product",
+        "input": 400,
+        "coefficient": 0.35,
+        "result": 140,
+        "condition": "Supplied eligible shield basis 400; separate eligible ally; raw additional shield before any suppression.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "enchant_switch_long",
+        "family": "cooldown_clocks",
+        "source": "p60",
+        "field": "active_switch_remaining_cap_seconds",
+        "kind": "cap",
+        "input": 45,
+        "coefficient": 20,
+        "result": 20,
+        "condition": "6.0 active enchantment switch with 45 seconds remaining; not an actual current switch or spell cooldown.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "enchant_switch_short",
+        "family": "cooldown_clocks",
+        "source": "p60",
+        "field": "active_switch_remaining_cap_seconds",
+        "kind": "cap",
+        "input": 8,
+        "coefficient": 20,
+        "result": 8,
+        "condition": "6.0 active enchantment switch with 8 seconds remaining.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "seraph_to_ap",
+        "family": "stat_conversion",
+        "source": "p72",
+        "field": "seraph_mana_ap_ratio",
+        "kind": "product",
+        "input": 300,
+        "coefficient": 0.02,
+        "result": 6,
+        "condition": "Caller supplies eligible nonoverlapping max mana delta; no adaptive conversion or AP amplification assumed.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "seraph_to_shield",
+        "family": "stat_conversion",
+        "source": "p72",
+        "field": "seraph_mana_shield_ratio",
+        "kind": "product",
+        "input": 300,
+        "coefficient": 0.2,
+        "result": 60,
+        "condition": "Caller supplies eligible max mana delta; no current shield priority, suppression or activation asserted.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "mandate_mark_window",
+        "family": "control_channel",
+        "source": "p73",
+        "field": "mandate_damage_taken_amp",
+        "kind": "product",
+        "input": 500,
+        "coefficient": 0.07,
+        "result": 35,
+        "condition": "Supplied eligible damage basis 500 while named mark is active; raw additional term only, no true-damage or ordering assumption.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "metrics": {
+      "families": 12,
+      "reference_coverage": {
+        "item_roots": {
+          "linked": 28,
+          "total": 28
+        },
+        "item_rune_roles": {
+          "linked": 55,
+          "total": 55
+        },
+        "item_spell_roles": {
+          "linked": 36,
+          "total": 36
+        },
+        "rune_spell_rules": {
+          "linked": 59,
+          "total": 63
+        }
+      },
+      "existing_scenarios_linked": 19,
+      "source_pages_rechecked": 4,
+      "excluded_mode_pages": 1,
+      "conditional_arithmetic": 7,
+      "unique_new_supported_fields": null,
+      "exact_current_admissions": 0,
+      "verified_results": 0
+    },
+    "remaining": [
+      "Review residual role/rule coverage and specific cross-family interfaces; retain actor/recipient and event/clock limitations.",
+      "Check source-limited cross-family precedence, nonrecursive dispatch, multiple owners, and complete-loadout constraints before bounded documentary closure.",
+      "No current gameplay result, no champion phase until further multi-component review."
+    ],
+    "runtime_activation_allowed": false,
+    "release_admitted": false
   }
 }

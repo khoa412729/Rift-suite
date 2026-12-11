@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3/C4 consolidated Combat Resolution",
+    "active_batch": "C3/C4 multi-component generalization",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "consolidated_combat_candidate_ci_pending",
+    "status": "multi_component_depth_candidate_ci_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact candidate CI; advance champion phase after bounded static acceptance, no runtime or release admission.",
+    "next": "Verify exact CI; continue multi-component depth and material cross-family interfaces, not champions.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -3764,7 +3764,7 @@
         48711004698,
         48711004709
       ],
-      "status": "bounded_triple_prior_ci_pass_consolidated_combat_candidate_pending",
+      "status": "multi_component_depth_candidate_ci_pending",
       "receipt": "knowledge/item_spell_rune_resolution.json",
       "metrics": {
         "historical_triples": 81900,
@@ -3839,7 +3839,7 @@
         "exact_current_admissions": 0,
         "new_verified_triple_results": 0
       },
-      "next": "Verify consolidated Combat Resolution candidate native CI; after technical acceptance move to champion knowledge, preserve all source-limited and empirical questions.",
+      "next": "Continue residual role/rule and cross-family interface review before champion phase.",
       "acceptance": "Exact partition, targeted references, no inferred outcome, four exact CI pass.",
       "actor_topology_metrics": {
         "candidate_triples": 35711,
@@ -4275,6 +4275,34 @@
         "arithmetic_examples": 6,
         "exact_current_admissions": 0,
         "verified_multi_component_results": 0
+      },
+      "multi_component_depth_metrics": {
+        "families": 12,
+        "reference_coverage": {
+          "item_roots": {
+            "linked": 28,
+            "total": 28
+          },
+          "item_rune_roles": {
+            "linked": 55,
+            "total": 55
+          },
+          "item_spell_roles": {
+            "linked": 36,
+            "total": 36
+          },
+          "rune_spell_rules": {
+            "linked": 59,
+            "total": 63
+          }
+        },
+        "existing_scenarios_linked": 19,
+        "source_pages_rechecked": 4,
+        "excluded_mode_pages": 1,
+        "conditional_arithmetic": 7,
+        "unique_new_supported_fields": null,
+        "exact_current_admissions": 0,
+        "verified_results": 0
       }
     }
   }

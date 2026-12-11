@@ -536,3 +536,62 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
         owners={v["entity_id"]:v["owner"] for v in physical["components"]}
         self.assertEqual(len({owners["item:black-cleaver"],owners["item:terminus"],owners["item:mortal-reminder"]}),3)
         self.assertFalse(physical["structural_guards"]["historical_purchase_conflicts"])
+
+    def test_multi_component_depth(self):
+        t=load("knowledge/item_spell_rune_resolution.json")
+        q=t["multi_component_depth"]
+        p=load("knowledge/item_pair_resolution.json")
+        ir=load("knowledge/item_rune_resolution.json")
+        sp=load("knowledge/item_spell_resolution.json")
+        rs=load("knowledge/rune_spell_resolution.json")
+        catalog={
+            "item_roots":{v["id"] for k in ("root_rule_expansion","scaling_context_expansion","temporal_event_expansion") for v in p[k]["root_rules"]},
+            "item_rune_roles":{v["id"] for v in ir["role_expansion"]["families"]+ir["residual_routing_review"]["additional_families"]},
+            "item_spell_roles":{v["id"] for v in sp["families"]},
+            "rune_spell_rules":{v["id"] for v in rs["rules"]},
+            "scenario_refs":{v["id"] for v in t["multi_component_review"]["scenarios"]},
+            "source_refs":set(q["sources"])}
+        linked={k:set() for k in catalog}
+        fam={v["id"]:v for v in q["families"]}
+        self.assertEqual(len(fam),len(q["families"]))
+        for v in fam.values():
+            for k,universe in catalog.items():
+                self.assertEqual(len(set(v[k])),len(v[k]))
+                self.assertTrue(set(v[k])<=universe)
+                linked[k].update(v[k])
+            self.assertTrue(v["item_roots"] and v["requires"] and v["prohibits"] and v["composition"])
+            self.assertFalse(v["current_admission"])
+            self.assertIsNone(v["actual_result"])
+        m=q["metrics"]
+        for k in ("item_roots","item_rune_roles","item_spell_roles","rune_spell_rules"):
+            self.assertEqual(set(q["residual"][k]),catalog[k]-linked[k])
+            self.assertEqual(m["reference_coverage"][k],{"linked":len(linked[k]),"total":len(catalog[k])})
+        self.assertEqual(m["families"],len(fam))
+        self.assertEqual(m["existing_scenarios_linked"],len(linked["scenario_refs"]))
+        self.assertEqual(m["source_pages_rechecked"],len(q["sources"]))
+        self.assertEqual(m["excluded_mode_pages"],len(q["excluded_sources"]))
+        for src in q["sources"].values():
+            self.assertEqual(src["source_id"],"riot_global")
+            self.assertEqual(src["mode"],"standard_gameplay_section")
+            self.assertFalse(src["current_admission"])
+            self.assertTrue(src["url"] and src["section"] and src["fields"])
+        self.assertEqual(q["sources"]["p52c"]["fields"]["shieldbow_advance_shield"],True)
+        self.assertEqual(q["sources"]["p72"]["fields"]["luden_movement_cast_charge_removed"],True)
+        self.assertEqual(q["sources"]["p73"]["fields"]["harmonic_fallback_original_target"],True)
+        for v in q["conditional_examples"]:
+            self.assertIn(v["family"],fam)
+            self.assertIn(v["source"],fam[v["family"]]["source_refs"])
+            self.assertEqual(v["coefficient"],q["sources"][v["source"]]["fields"][v["field"]])
+            self.assertGreaterEqual(v["input"],0)
+            expected=v["input"]*v["coefficient"] if v["kind"]=="product" else min(v["input"],v["coefficient"])
+            self.assertIn(v["kind"],("product","cap"))
+            self.assertAlmostEqual(v["result"],expected)
+            self.assertTrue(v["condition"])
+            self.assertFalse(v["current_admission"])
+            self.assertIsNone(v["actual_result"])
+        self.assertEqual(m["conditional_arithmetic"],len(q["conditional_examples"]))
+        self.assertEqual(m["exact_current_admissions"],0)
+        self.assertEqual(m["verified_results"],0)
+        self.assertFalse(q["runtime_activation_allowed"])
+        self.assertFalse(q["release_admitted"])
+        self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["multi_component_depth_metrics"],m)
