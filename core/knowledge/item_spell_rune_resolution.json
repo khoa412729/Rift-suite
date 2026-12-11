@@ -6731,5 +6731,1325 @@
     ],
     "runtime_activation_allowed": false,
     "release_admitted": false
+  },
+  "bounded_documentary_closure": {
+    "baseline": "34d9535ee32e7c8683f2977817fa5f0f6ad2fe0d",
+    "prior_ci": [
+      {
+        "name": "Suite Yi Lab QA",
+        "id": 48714885249,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite core QA",
+        "id": 48714885253,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite laboratory QA",
+        "id": 48714885225,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite strategy QA",
+        "id": 48714885256,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "policy": "Close only the bounded route and reference review, not exhaustive triple research or verified outcomes. Individually recheck the 10 shared-channel role mismatches and all 25 three-edge no-bridge triples; compact policy for 4346 two-edge no-bridge cases and remaining joint/bridge candidates. Untyped roles and explicit conflicts preserved, no inferred legal coexistence or impossibility. One/no-edge residuals are not independently proven; no forced third edge. Reopen on named material evidence or explicit owner request.",
+    "groups": [
+      {
+        "id": "phase_barrier",
+        "rune": "rune:phase-rush",
+        "spell": "spell:barrier",
+        "disposition": "no_joint_channel_or_bridge",
+        "items": [
+          "item:ardent-censer"
+        ],
+        "condition": "Ardent movement stat, personal Barrier and basic ability cooldown reduction address distinct events. Barrier alone does not grant other-ally Ardent buff or Phase Rush attack credit.",
+        "refs": [
+          "item_rune:role:mobility",
+          "item_spell:target:barrier_ardent",
+          "rune_spell:rule:spell_haste_boundary"
+        ],
+        "remaining": "No positive shared event in reviewed references; reopen if a named eligible source/target or timing is documented.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "harvest_cleanse",
+        "rune": "rune:dark-harvest",
+        "spell": "spell:cleanse",
+        "disposition": "no_joint_channel_or_bridge",
+        "items": [
+          "item:catalyst-of-aeons",
+          "item:diadem-of-songs",
+          "item:dusk-and-dawn",
+          "item:rod-of-ages",
+          "item:spear-of-shojin",
+          "item:trinity-force",
+          "item:whispering-circlet",
+          "item:winter-s-approach"
+        ],
+        "condition": "Target HP threshold and rune damage coefficient are independent of spell/ability and cleanse predicates. Cleanse does not undo souls or resolved damage. Distinct caster/target context.",
+        "refs": [
+          "item_rune:role:enemy_hp_threshold",
+          "item_spell:role:spell_ability_boundary",
+          "rune_spell:rule:cleanse_rune_debuff"
+        ],
+        "remaining": "No positive shared event in reviewed references; reopen if a named eligible source/target or timing is documented.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "harvest_cleanse_mismatch",
+        "rune": "rune:dark-harvest",
+        "spell": "spell:cleanse",
+        "disposition": "shared_channel_role_mismatch",
+        "items": [
+          "item:divine-sunderer",
+          "item:iceborn-gauntlet",
+          "item:rylai-s-crystal-scepter"
+        ],
+        "condition": "A damage/stat route or item slow route may have a different actor from the enemy HP threshold route. No transfer of ability-hit/slow eligibility to a rune mark or automatic Cleanse removal.",
+        "refs": [
+          "item_rune:role:enemy_hp_threshold",
+          "item_spell:role:spell_ability_boundary",
+          "rune_spell:rule:cleanse_rune_debuff"
+        ],
+        "remaining": "No positive shared event in reviewed references; reopen if a named eligible source/target or timing is documented.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "catcher_cleanse_alacrity",
+        "rune": "rune:legend-alacrity",
+        "spell": "spell:cleanse",
+        "disposition": "shared_channel_role_mismatch",
+        "items": [
+          "item:yordle-trap"
+        ],
+        "condition": "Catcher consumes qualifying slow or immobilization; not itself proof of an enemy slow. Owner/ally attack-speed buff is not the opposing control-removal event.",
+        "refs": [
+          "item_rune:overlay:yordle_role",
+          "item_spell:role:cleanse_enemy_cc"
+        ],
+        "remaining": "No positive shared event in reviewed references; reopen if a named eligible source/target or timing is documented.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "catcher_cleanse_tempo",
+        "rune": "rune:lethal-tempo",
+        "spell": "spell:cleanse",
+        "disposition": "shared_channel_role_mismatch",
+        "items": [
+          "item:yordle-trap"
+        ],
+        "condition": "Actual AS recipient and champion attack counter are separate from enemy Cleanse; no attack credit from removing control.",
+        "refs": [
+          "item_rune:overlay:yordle_role",
+          "item_spell:role:cleanse_enemy_cc"
+        ],
+        "remaining": "No positive shared event in reviewed references; reopen if a named eligible source/target or timing is documented.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "relocation_exhaust",
+        "rune": "rune:sudden-impact",
+        "spell": "spell:exhaust",
+        "disposition": "no_joint_channel_or_bridge",
+        "items": [
+          "item:randuin-s-omen",
+          "item:stridebreaker"
+        ],
+        "condition": "Generic speed effect or slow response does not establish a qualifying dash/blink. Exhaust damage reduction and Sudden Impact subsequent damage need independent eligibility.",
+        "refs": [
+          "item_rune:role:relocation",
+          "item_spell:role:move_enemy",
+          "rune_spell:rule:exhaust_rune_damage"
+        ],
+        "remaining": "No positive shared event in reviewed references; reopen if a named eligible source/target or timing is documented.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "redemption_phase_exhaust",
+        "rune": "rune:phase-rush",
+        "spell": "spell:exhaust",
+        "disposition": "shared_channel_role_mismatch",
+        "items": [
+          "item:redemption"
+        ],
+        "condition": "Own ability haste, enemy outgoing reduction and enemy slow are different actor/event routes. No shared haste or damage modifier inferred.",
+        "refs": [
+          "item_rune:role:ability_haste",
+          "item_spell:role:exhaust_outgoing",
+          "rune_spell:rule:enemy_slow"
+        ],
+        "remaining": "No positive shared event in reviewed references; reopen if a named eligible source/target or timing is documented.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "harvest_ghost",
+        "rune": "rune:dark-harvest",
+        "spell": "spell:ghost",
+        "disposition": "no_joint_channel_or_bridge",
+        "items": [
+          "item:chainlaced-crushers",
+          "item:mercury-s-treads",
+          "item:stridebreaker",
+          "item:zeke-s-convergence"
+        ],
+        "condition": "Opposing target HP or slow response is separate from the Ghost caster's qualifying takedown. No rune reward, timer extension or shared trigger inferred from movement.",
+        "refs": [
+          "item_rune:role:enemy_hp_threshold",
+          "item_spell:role:move_enemy",
+          "rune_spell:rule:ghost_takedown"
+        ],
+        "remaining": "No positive shared event in reviewed references; reopen if a named eligible source/target or timing is documented.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "harvest_ghost_mismatch",
+        "rune": "rune:dark-harvest",
+        "spell": "spell:ghost",
+        "disposition": "shared_channel_role_mismatch",
+        "items": [
+          "item:iceborn-gauntlet",
+          "item:rylai-s-crystal-scepter"
+        ],
+        "condition": "Ability-cast boundary is owner-scoped; opposing movement route and Ghost takedown are not the same event. Do not transfer cooldown/counter credit across roles.",
+        "refs": [
+          "item_rune:role:enemy_hp_threshold",
+          "item_spell:role:spell_ability_boundary",
+          "rune_spell:rule:ghost_takedown"
+        ],
+        "remaining": "No positive shared event in reviewed references; reopen if a named eligible source/target or timing is documented.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "hunter_heal",
+        "rune": "rune:relentless-hunter",
+        "spell": "spell:heal",
+        "disposition": "no_joint_channel_or_bridge",
+        "items": [
+          "item:cryptbloom",
+          "item:immortal-treads"
+        ],
+        "condition": "Item takedown rewards and rune progression require their own death credit. Heal's self/ally movement grant is not a takedown. Recipient and timing remain separate.",
+        "refs": [
+          "item_rune:role:takedown",
+          "rune_spell:rule:speed_stack",
+          "rune_spell:rule:ally_speed"
+        ],
+        "remaining": "No positive shared event in reviewed references; reopen if a named eligible source/target or timing is documented.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "harvest_heal",
+        "rune": "rune:dark-harvest",
+        "spell": "spell:heal",
+        "disposition": "no_joint_channel_or_bridge",
+        "items": [
+          "item:duskblade-of-draktharr",
+          "item:stormsurge"
+        ],
+        "condition": "Item death event, Heal actual recipient HP, and Dark Harvest threshold are separate. A heal is not a hostile hit or death credit; no same-timestamp order inferred.",
+        "refs": [
+          "item_rune:role:takedown",
+          "rune_spell:rule:heal_threshold"
+        ],
+        "remaining": "No positive shared event in reviewed references; reopen if a named eligible source/target or timing is documented.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "phase_heal",
+        "rune": "rune:phase-rush",
+        "spell": "spell:heal",
+        "disposition": "shared_channel_role_mismatch",
+        "items": [
+          "item:knight-s-vow",
+          "item:locket-of-the-iron-solari"
+        ],
+        "condition": "Item and rune own ability-haste route does not establish spell haste. Allied item recipient and Heal speed recipient require exact assignment; do not merge owner-only cooldown with ally role.",
+        "refs": [
+          "item_rune:role:ability_haste",
+          "item_spell:role:heal_received",
+          "rune_spell:rule:spell_haste_boundary"
+        ],
+        "remaining": "No positive shared event in reviewed references; reopen if a named eligible source/target or timing is documented.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "bloodline_heal",
+        "rune": "rune:legend-bloodline",
+        "spell": "spell:heal",
+        "disposition": "no_joint_channel_or_bridge",
+        "items": [
+          "item:stormsurge"
+        ],
+        "condition": "Death-trigger and self/ally Heal/Legend sustain are distinct; Heal is not vamp or a death event.",
+        "refs": [
+          "item_rune:role:takedown",
+          "item_spell:role:move_owner",
+          "rune_spell:rule:heal_overlap"
+        ],
+        "remaining": "No positive shared event in reviewed references; reopen if a named eligible source/target or timing is documented.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "grasp_heal",
+        "rune": "rune:grasp-of-the-undying",
+        "spell": "spell:heal",
+        "disposition": "no_joint_channel_or_bridge",
+        "items": [
+          "item:youmuu-s-ghostblade"
+        ],
+        "condition": "Out-of-combat speed, attack/combat state and independent healing require separate predicates; Heal does not establish combat-entry/Grasp attack.",
+        "refs": [
+          "item_rune:role:combat_clock",
+          "item_spell:role:move_owner",
+          "rune_spell:rule:heal_overlap"
+        ],
+        "remaining": "No positive shared event in reviewed references; reopen if a named eligible source/target or timing is documented.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "phase_teleport_objects",
+        "rune": "rune:phase-rush",
+        "spell": "spell:teleport",
+        "disposition": "no_joint_channel_or_bridge",
+        "items": [
+          "item:black-mist-scythe",
+          "item:bulwark-of-the-mountain",
+          "item:yordle-trap"
+        ],
+        "condition": "Movement and ability cooldown are distinct from legal Teleport target. Item-generated object or support quest does not supply target validity or rune attack credit.",
+        "refs": [
+          "item_rune:role:mobility",
+          "item_spell:role:teleport_objects",
+          "rune_spell:rule:spell_haste_boundary"
+        ],
+        "remaining": "No positive shared event in reviewed references; reopen if a named eligible source/target or timing is documented.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "phase_teleport_relocation",
+        "rune": "rune:phase-rush",
+        "spell": "spell:teleport",
+        "disposition": "no_joint_channel_or_bridge",
+        "items": [
+          "item:galeforce"
+        ],
+        "condition": "Item dash, successful Teleport and basic ability cooldown are distinct; no common charge, channel or Phase Rush attack count inferred.",
+        "refs": [
+          "item_rune:role:mobility",
+          "item_spell:role:relocation_item",
+          "rune_spell:rule:spell_haste_boundary"
+        ],
+        "remaining": "No positive shared event in reviewed references; reopen if a named eligible source/target or timing is documented.",
+        "actual_result": null,
+        "current_admission": false
+      }
+    ],
+    "source_rechecks": [
+      {
+        "id": "wrstats_exhaust_recheck",
+        "source_id": "wrstats",
+        "url": "https://wrstats.app/en/spells/exhaust",
+        "section": "Slow and Damage Reduction; page header 7.3g",
+        "patch": "7.3g",
+        "region": "unspecified",
+        "mode": "unspecified",
+        "retrieved_at": "2026-12-11",
+        "upstream_identity": "wrstats_card_unverified_upstream",
+        "evidence_kind": "community_reference",
+        "verification_status": "source_specific_crosscheck",
+        "finding": "Card confirms 35% initial slow, 40% outgoing damage reduction and 2.5 s duration. Does not specify eligible true/deferred damage or stacking. Not a new current fact."
+      },
+      {
+        "id": "riot_damage_scope_recheck",
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Damage Amplification Mechanic Update",
+        "patch": "7.2",
+        "region": "Global publisher EN-US",
+        "mode": "standard section",
+        "retrieved_at": "2026-12-11",
+        "upstream_identity": "riot",
+        "evidence_kind": "publisher_reference",
+        "verification_status": "historical_crosscheck",
+        "finding": "Explicit rule names percentage modifiers from items and runes, not a blanket expansion of summoner-spell reduction. Exact Exhaust eligibility and stacking remain unknown."
+      },
+      {
+        "id": "riot_support_heal_recheck",
+        "source_id": "riot_global",
+        "url": "https://support.riotgames.com/en-us/wild-rift/gameplay/spells/",
+        "section": "Heal / Ignite / Exhaust; dated 2024-09-24",
+        "patch": "unspecified (2024-09-24)",
+        "region": "unspecified",
+        "mode": "unspecified",
+        "retrieved_at": "2026-12-11",
+        "upstream_identity": "riot",
+        "evidence_kind": "publisher_support_reference",
+        "verification_status": "historical_crosscheck",
+        "finding": "Heal has a reduced repeat-heal effect on recently affected recipients; Ignite healing reduction listed as 50%, conflicting with separate historical 60% reference. Does not define multiple wounds composition or exact repeat factor; no current selection."
+      },
+      {
+        "id": "liquipedia_wounds_unavailable",
+        "source_id": "liquipedia_wr",
+        "url": "https://liquipedia.net/wildrift/Grievous_Wounds",
+        "section": "direct page inaccessible",
+        "patch": "unknown",
+        "region": "unknown",
+        "mode": "unknown",
+        "retrieved_at": "2026-12-11",
+        "upstream_identity": "liquipedia",
+        "evidence_kind": "failed_access",
+        "verification_status": "not_reviewed",
+        "finding": "Direct page unavailable; search excerpt not treated as full-page evidence or a stacking rule. No bypass."
+      }
+    ],
+    "metrics": {
+      "historical_triples": 81900,
+      "bounded_candidate_reviewed": 35711,
+      "coarse_actor_signatures": 453,
+      "priority_residuals_individually_rechecked": 35,
+      "priority_residual_groups": 16,
+      "priority_mismatch": 10,
+      "priority_three_edge_no_bridge": 25,
+      "two_edge_no_bridge": 4346,
+      "joint_channel_or_bridge_questions": 28606,
+      "actor_context_limited": 1998,
+      "actor_conflict_limited": 726,
+      "one_edge": 31066,
+      "no_edge": 15123,
+      "unclassified_routing_triples": 0,
+      "active_unreviewed_bounded_route_queue": 0,
+      "exact_current_admissions": 0,
+      "new_verified_triple_results": 0,
+      "source_pages_successfully_rechecked": 3,
+      "source_access_failures": 1,
+      "new_unique_supported_fields": 0
+    },
+    "dispositions": {
+      "joint_or_bridge": "Conditional question routing only; all event eligibility, direction, patch, order and magnitude require independent evidence.",
+      "actor_untyped": "Stat and untyped exception references cannot establish owner/recipient; retain required context as unknown.",
+      "actor_conflict": "Coarse alternatives conflict in one assignment; separate actors or episodes may exist.",
+      "two_edge_no_bridge": "No mapped shared channel or bridge under reviewed corpus; no evidence of special dependency, not proof of independence.",
+      "one_or_zero_edge": "Prior routing residual only, not per-triple exhaustive documentary search."
+    },
+    "remaining": [
+      "Exact current legality, actual event order, stacking, proc eligibility and empirical outcomes remain unadmitted.",
+      "Multi-component composition and consolidated Combat Resolution QA before champion expansion."
+    ],
+    "runtime_activation_allowed": false,
+    "release_admitted": false
+  },
+  "multi_component_review": {
+    "baseline": "34d9535ee32e7c8683f2977817fa5f0f6ad2fe0d",
+    "policy": "Reuse existing pair/triple and Combat Resolution records; no new engine or full Cartesian build catalog. Instance identity includes owner/team and event occurrence; historical purchase exclusion and declared rune structure are separate from current legality, effect stacking and cross-owner application. Every scenario preserves source predicates, exact stat basis, actor, event identity and unresolved order. Caller-conditioned arithmetic is not synthetic gameplay or actual outcome. Champion-specific routes deferred.",
+    "scenarios": [
+      {
+        "id": "stat_smite",
+        "title": "Eligible stat inputs",
+        "components": [
+          {
+            "instance_id": "stat_smite_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:muramana"
+          },
+          {
+            "instance_id": "stat_smite_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:rabadon-s-deathcap"
+          },
+          {
+            "instance_id": "stat_smite_3",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:conqueror"
+          },
+          {
+            "instance_id": "stat_smite_4",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:gathering-storm"
+          },
+          {
+            "instance_id": "stat_smite_5",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:smite"
+          }
+        ],
+        "combat_rule_refs": [
+          "smite_damage_class"
+        ],
+        "rune_spell_formula_refs": [
+          "smite_ap",
+          "smite_bonus_ad"
+        ],
+        "condition": "Compute only supplied nonoverlapping eligible final stat deltas for one coefficient. No recursive conversion, adaptive double count, base/bonus conflation or actual direct cast increase.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "shield_layers",
+        "title": "Shield layers and suppression",
+        "components": [
+          {
+            "instance_id": "shield_layers_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:locket-of-the-iron-solari"
+          },
+          {
+            "instance_id": "shield_layers_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:guardian"
+          },
+          {
+            "instance_id": "shield_layers_3",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:revitalize"
+          },
+          {
+            "instance_id": "shield_layers_4",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:barrier"
+          },
+          {
+            "instance_id": "shield_layers_5",
+            "owner": "C",
+            "team": "beta",
+            "domain": "item",
+            "entity_id": "item:serpent-s-fang"
+          }
+        ],
+        "combat_rule_refs": [
+          "barrier",
+          "serpent_first_application",
+          "revitalize"
+        ],
+        "rune_spell_formula_refs": [
+          "shield_overlap_separate_pools"
+        ],
+        "condition": "A and B are allied, C opposing. Distinct shield source/recipient, first application versus later gain, typed layer and expiry. No common reduction factor or consumption order inferred.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "heal_chain",
+        "title": "Healing and allied proc chain",
+        "components": [
+          {
+            "instance_id": "heal_chain_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:ardent-censer"
+          },
+          {
+            "instance_id": "heal_chain_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:echoes-of-helia"
+          },
+          {
+            "instance_id": "heal_chain_3",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:revitalize"
+          },
+          {
+            "instance_id": "heal_chain_4",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:heal"
+          },
+          {
+            "instance_id": "heal_chain_5",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:heal"
+          },
+          {
+            "instance_id": "heal_chain_6",
+            "owner": "C",
+            "team": "beta",
+            "domain": "spell",
+            "entity_id": "spell:ignite"
+          }
+        ],
+        "combat_rule_refs": [
+          "helia_ardent",
+          "wounds_ignite",
+          "revitalize"
+        ],
+        "rune_spell_formula_refs": [
+          "heal_sequential_clamp",
+          "heal_repeat_amp"
+        ],
+        "condition": "A and B allied, C opposing. Heal self versus other-ally, missing HP before each event, repeat mark, active wounds, pre-mitigation storage and nonrecursive consumption. No guaranteed spell-source proc or simultaneous order.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "wounds_multi",
+        "title": "Multiple healing reductions",
+        "components": [
+          {
+            "instance_id": "wounds_multi_1",
+            "owner": "C",
+            "team": "beta",
+            "domain": "item",
+            "entity_id": "item:morellonomicon"
+          },
+          {
+            "instance_id": "wounds_multi_2",
+            "owner": "D",
+            "team": "beta",
+            "domain": "item",
+            "entity_id": "item:executioner-s-calling"
+          },
+          {
+            "instance_id": "wounds_multi_3",
+            "owner": "C",
+            "team": "beta",
+            "domain": "spell",
+            "entity_id": "spell:ignite"
+          },
+          {
+            "instance_id": "wounds_multi_4",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:revitalize"
+          },
+          {
+            "instance_id": "wounds_multi_5",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:heal"
+          }
+        ],
+        "combat_rule_refs": [
+          "wounds_ignite",
+          "revitalize"
+        ],
+        "rune_spell_formula_refs": [
+          "ignite_wounds_clamp"
+        ],
+        "condition": "C/D opposing B. Each wound has independent target, application and duration. Strongest-only, stacking and refresh unselected; no wounds-to-shield transfer.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "defer_defense",
+        "title": "Damage deferral and thresholds",
+        "components": [
+          {
+            "instance_id": "defer_defense_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:death-s-dance"
+          },
+          {
+            "instance_id": "defer_defense_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:last-stand"
+          },
+          {
+            "instance_id": "defer_defense_3",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:barrier"
+          },
+          {
+            "instance_id": "defer_defense_4",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:exhaust"
+          },
+          {
+            "instance_id": "defer_defense_5",
+            "owner": "C",
+            "team": "beta",
+            "domain": "item",
+            "entity_id": "item:riftmaker"
+          },
+          {
+            "instance_id": "defer_defense_6",
+            "owner": "C",
+            "team": "beta",
+            "domain": "spell",
+            "entity_id": "spell:ignite"
+          }
+        ],
+        "combat_rule_refs": [
+          "damage_defer",
+          "defy",
+          "true_modifier",
+          "barrier",
+          "exhaust"
+        ],
+        "rune_spell_formula_refs": [],
+        "condition": "A/B allied, C opposing. Distinguish incoming physical/magic storage, self-directed true ticks, outgoing reduction, shield and HP threshold. Do not store Ignite on the historical physical/magic predicate or infer Exhaust coverage.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "attack_delivery",
+        "title": "Multiple attack and on-hit effects",
+        "components": [
+          {
+            "instance_id": "attack_delivery_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:guinsoo-s-rageblade"
+          },
+          {
+            "instance_id": "attack_delivery_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:runaan-s-hurricane"
+          },
+          {
+            "instance_id": "attack_delivery_3",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:lethal-tempo"
+          },
+          {
+            "instance_id": "attack_delivery_4",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:legend-alacrity"
+          },
+          {
+            "instance_id": "attack_delivery_5",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:flash"
+          }
+        ],
+        "combat_rule_refs": [
+          "rageblade",
+          "runaan_secondary",
+          "lethal_tempo",
+          "attack_speed",
+          "lifesteal"
+        ],
+        "rune_spell_formula_refs": [],
+        "condition": "One eligible basic attack is not automatically one per emitted secondary packet. Distinguish counter credit, crit and on-hit eligibility, cap, target and snapshot. Flash not an attack.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "movement_clocks",
+        "title": "Movement and cooldown clocks",
+        "components": [
+          {
+            "instance_id": "movement_clocks_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:crimson-lucidity"
+          },
+          {
+            "instance_id": "movement_clocks_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:youmuu-s-ghostblade"
+          },
+          {
+            "instance_id": "movement_clocks_3",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:nimbus-cloak"
+          },
+          {
+            "instance_id": "movement_clocks_4",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:celerity"
+          },
+          {
+            "instance_id": "movement_clocks_5",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:ghost"
+          }
+        ],
+        "combat_rule_refs": [
+          "attack_speed"
+        ],
+        "rune_spell_formula_refs": [
+          "celerity_spell_speed",
+          "ghost_extension_historical"
+        ],
+        "condition": "Separate base, flat, percent, combat-state, spell-cast trigger, takedown extension, cooldown basis and movement cap. No additive speed formula selected; attack speed is a separate clock.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "purchase_conflict",
+        "title": "Historical item purchase exclusions",
+        "components": [
+          {
+            "instance_id": "purchase_conflict_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:muramana"
+          },
+          {
+            "instance_id": "purchase_conflict_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:seraph-s-embrace"
+          },
+          {
+            "instance_id": "purchase_conflict_3",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:manaflow-band"
+          },
+          {
+            "instance_id": "purchase_conflict_4",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:smite"
+          }
+        ],
+        "combat_rule_refs": [
+          "purchase_groups",
+          "smite_damage_class"
+        ],
+        "rune_spell_formula_refs": [
+          "smite_bonus_ad"
+        ],
+        "condition": "Historical same-owner mana-stack exclusion is a purchase guard, not verified current legality or effect stacking. Do not calculate a legal current build from a contradictory historical loadout.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [
+            {
+              "group": "mana_stack",
+              "instances": [
+                "purchase_conflict_1",
+                "purchase_conflict_2"
+              ]
+            }
+          ],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "rune_conflict",
+        "title": "Declared rune selection exclusion",
+        "components": [
+          {
+            "instance_id": "rune_conflict_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:blade-of-the-ruined-king"
+          },
+          {
+            "instance_id": "rune_conflict_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:lethal-tempo"
+          },
+          {
+            "instance_id": "rune_conflict_3",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:conqueror"
+          },
+          {
+            "instance_id": "rune_conflict_4",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:ghost"
+          }
+        ],
+        "combat_rule_refs": [
+          "lethal_tempo",
+          "attack_speed",
+          "bork_delta"
+        ],
+        "rune_spell_formula_refs": [
+          "ghost_extension_historical"
+        ],
+        "condition": "Existing rune structural declaration excludes same-owner pair. This is not current client legality; different owners are independent. No joint same-owner outcome.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [
+            [
+              "rune_conflict_2",
+              "rune_conflict_3"
+            ]
+          ],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "control_removal",
+        "title": "Multi-actor cleanse and control",
+        "components": [
+          {
+            "instance_id": "control_removal_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:quicksilver-sash"
+          },
+          {
+            "instance_id": "control_removal_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:perseverance"
+          },
+          {
+            "instance_id": "control_removal_3",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:cleanse"
+          },
+          {
+            "instance_id": "control_removal_4",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:mikael-s-blessing"
+          },
+          {
+            "instance_id": "control_removal_5",
+            "owner": "C",
+            "team": "beta",
+            "domain": "spell",
+            "entity_id": "spell:exhaust"
+          }
+        ],
+        "combat_rule_refs": [
+          "cleanse_boundary",
+          "exhaust"
+        ],
+        "rune_spell_formula_refs": [
+          "exhaust_slow_resist"
+        ],
+        "condition": "A/B allied, C opposing. Control removal, immunity, tenacity, slow resistance and outgoing reduction are separate. No duration addition or automatic removal of all debuffs.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "economy_credit",
+        "title": "Unit death and independent counters",
+        "components": [
+          {
+            "instance_id": "economy_credit_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:relic-shield"
+          },
+          {
+            "instance_id": "economy_credit_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:overgrowth"
+          },
+          {
+            "instance_id": "economy_credit_3",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:first-strike"
+          },
+          {
+            "instance_id": "economy_credit_4",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:smite"
+          },
+          {
+            "instance_id": "economy_credit_5",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:heal"
+          }
+        ],
+        "combat_rule_refs": [
+          "smite_damage_class"
+        ],
+        "rune_spell_formula_refs": [
+          "smite_hp"
+        ],
+        "condition": "Camp death, nearby death, support quest, gold, conservation, champion/epic takedown, first-strike reward and charges distinct. No actual co-equip legality or shared reward credit.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "repeat_spell",
+        "title": "Duplicate identity versus event instance",
+        "components": [
+          {
+            "instance_id": "repeat_spell_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:locket-of-the-iron-solari"
+          },
+          {
+            "instance_id": "repeat_spell_2",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:guardian"
+          },
+          {
+            "instance_id": "repeat_spell_3",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:barrier"
+          },
+          {
+            "instance_id": "repeat_spell_4",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:barrier"
+          },
+          {
+            "instance_id": "repeat_spell_5",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:barrier"
+          }
+        ],
+        "combat_rule_refs": [
+          "barrier",
+          "lifeline_shield_break"
+        ],
+        "rune_spell_formula_refs": [
+          "shield_overlap_separate_pools"
+        ],
+        "condition": "Two occurrences of Barrier for A are not proof of two selectable slots or two independent simultaneous pools. Repeated legal casts and distinct B's own shield are different actor/time contexts.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": [
+            [
+              "repeat_spell_3",
+              "repeat_spell_4"
+            ]
+          ]
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "resistance",
+        "title": "Shared reduction and personal penetration",
+        "components": [
+          {
+            "instance_id": "resistance_1",
+            "owner": "A",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:bloodletter-s-curse"
+          },
+          {
+            "instance_id": "resistance_2",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "item",
+            "entity_id": "item:cryptbloom"
+          },
+          {
+            "instance_id": "resistance_3",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "rune",
+            "entity_id": "rune:arcane-comet"
+          },
+          {
+            "instance_id": "resistance_4",
+            "owner": "C",
+            "team": "beta",
+            "domain": "item",
+            "entity_id": "item:force-of-nature"
+          },
+          {
+            "instance_id": "resistance_5",
+            "owner": "B",
+            "team": "alpha",
+            "domain": "spell",
+            "entity_id": "spell:ignite"
+          }
+        ],
+        "combat_rule_refs": [
+          "bloodletter_shred",
+          "mage_pen_distribution",
+          "force_of_nature",
+          "true_modifier"
+        ],
+        "rune_spell_formula_refs": [],
+        "condition": "A/B allied, C opposing. Target reduction benefits eligible allies; personal penetration belongs to attacker and only eligible damage class. True damage not automatically mitigated by resistance; no four-stage order or first-hit snapshot selected.",
+        "structural_guards": {
+          "historical_purchase_conflicts": [],
+          "declared_rune_exclusions": [],
+          "duplicate_same_owner_spell_occurrences": []
+        },
+        "current_loadout_legal": null,
+        "current_result": null,
+        "current_admission": false
+      }
+    ],
+    "arithmetic": [
+      {
+        "id": "eligible_ap_sum",
+        "scenario": "stat_smite",
+        "kind": "linear_delta",
+        "formula_ref": "smite_ap",
+        "coefficient": 0.12,
+        "inputs": [
+          40,
+          20,
+          15
+        ],
+        "result": 9,
+        "condition": "Caller supplies final disjoint eligible AP deltas in historical coefficient scope; not raw item/rune amounts or actual Smite output.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "three_heals_clamp",
+        "scenario": "heal_chain",
+        "kind": "sequential_clamp",
+        "missing_hp": 100,
+        "inputs": [
+          60,
+          60,
+          25
+        ],
+        "per_event": [
+          60,
+          40,
+          0
+        ],
+        "result": 100,
+        "formula_ref": "heal_sequential_clamp",
+        "condition": "Three already eligible nonnegative healed amounts, no intervening damage. Caller order, not actual game event priority.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "three_shield_pools",
+        "scenario": "shield_layers",
+        "kind": "shield_capacity",
+        "damage": 300,
+        "inputs": [
+          120,
+          80,
+          50
+        ],
+        "result": 50,
+        "formula_ref": "shield_overlap_separate_pools",
+        "condition": "Only additive eligible surviving pools overlapping on one recipient, no mitigation or expiry. Does not choose real absorption order or stacking.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "wounds_alternatives",
+        "scenario": "wounds_multi",
+        "kind": "reduction_alternatives",
+        "raw": 100,
+        "inputs": [
+          0.6,
+          0.5
+        ],
+        "result": {
+          "strongest": 40,
+          "multiplicative": 20,
+          "additive_capped": 0
+        },
+        "selected": null,
+        "condition": "Pure comparison with caller-supplied ratios; no assertion those ratios are current item/spell values or that any branch is game rule.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "amp_reduction_alternatives",
+        "scenario": "defer_defense",
+        "kind": "amp_reduction_alternatives",
+        "raw": 100,
+        "amp": 0.08,
+        "reduction": 0.4,
+        "result": {
+          "multiplicative": 64.8,
+          "additive": 68
+        },
+        "selected": null,
+        "condition": "Caller-supplied eligible modifiers; alternatives only. True/deferred damage coverage and actual order not established.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "defer_conservation",
+        "scenario": "defer_defense",
+        "kind": "defer_partition",
+        "damage": 200,
+        "ratio": 0.3,
+        "result": {
+          "immediate": 140,
+          "stored": 60
+        },
+        "condition": "Historical physical/magic storage ratio example conditional on supplied eligible input; no selected pre/post-mitigation or shield basis.",
+        "actual_result": null,
+        "current_admission": false
+      }
+    ],
+    "metrics": {
+      "scenarios": 13,
+      "component_instances": 65,
+      "minimum_components": 4,
+      "historical_purchase_conflict_scenarios": 1,
+      "declared_rune_exclusion_scenarios": 1,
+      "duplicate_spell_occurrence_scenarios": 1,
+      "arithmetic_examples": 6,
+      "exact_current_admissions": 0,
+      "verified_multi_component_results": 0
+    },
+    "remaining": [
+      "Expand source-bound multi-component exceptions and review all existing Combat Resolution rules/hypotheses against composition constraints; maintain historical and empirical gates.",
+      "No selected current multi-component formula, event ordering, loadout legality or verified result."
+    ],
+    "runtime_activation_allowed": false,
+    "release_admitted": false
   }
 }

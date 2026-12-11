@@ -3748,7 +3748,7 @@
         48711004698,
         48711004709
       ],
-      "status": "joint_role_channel_review_candidate_ci_pending",
+      "status": "bounded_triple_route_closure_multi_component_candidate_ci_pending",
       "receipt": "knowledge/item_spell_rune_resolution.json",
       "metrics": {
         "historical_triples": 81900,
@@ -3823,7 +3823,7 @@
         "exact_current_admissions": 0,
         "new_verified_triple_results": 0
       },
-      "next": "Bounded residual disposition and multi-component composition guards, then consolidated Combat QA.",
+      "next": "Expand multi-component source-backed boundaries and consolidated Combat Resolution QA; no champions until bounded review acceptance.",
       "acceptance": "Exact partition, targeted references, no inferred outcome, four exact CI pass.",
       "actor_topology_metrics": {
         "candidate_triples": 35711,
@@ -4226,6 +4226,39 @@
         "exact_current_admissions": 0,
         "new_verified_triple_results": 0,
         "external_reads": 0
+      },
+      "bounded_closure_metrics": {
+        "historical_triples": 81900,
+        "bounded_candidate_reviewed": 35711,
+        "coarse_actor_signatures": 453,
+        "priority_residuals_individually_rechecked": 35,
+        "priority_residual_groups": 16,
+        "priority_mismatch": 10,
+        "priority_three_edge_no_bridge": 25,
+        "two_edge_no_bridge": 4346,
+        "joint_channel_or_bridge_questions": 28606,
+        "actor_context_limited": 1998,
+        "actor_conflict_limited": 726,
+        "one_edge": 31066,
+        "no_edge": 15123,
+        "unclassified_routing_triples": 0,
+        "active_unreviewed_bounded_route_queue": 0,
+        "exact_current_admissions": 0,
+        "new_verified_triple_results": 0,
+        "source_pages_successfully_rechecked": 3,
+        "source_access_failures": 1,
+        "new_unique_supported_fields": 0
+      },
+      "multi_component_metrics": {
+        "scenarios": 13,
+        "component_instances": 65,
+        "minimum_components": 4,
+        "historical_purchase_conflict_scenarios": 1,
+        "declared_rune_exclusion_scenarios": 1,
+        "duplicate_spell_occurrence_scenarios": 1,
+        "arithmetic_examples": 6,
+        "exact_current_admissions": 0,
+        "verified_multi_component_results": 0
       }
     }
   }

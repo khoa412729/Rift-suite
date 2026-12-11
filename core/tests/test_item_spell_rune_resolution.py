@@ -311,6 +311,7 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
                    "no_joint_channel_or_bridge")
             return before,label,bridges
         jc=Counter(); jt=Counter(); ja=Counter(); je=Counter(); jn=Counter(); ju=Counter(); jb=Counter(); jbs={}
+        strict_residual=set()
         example_index={(v["item"],v["rune"],v["spell"]):v for v in joint["examples"]}
         for s in S:
             sc=Counter()
@@ -323,6 +324,7 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
                     channelsets=(na.get((i,r),(set(),False)),nb.get((i,s),(set(),False)),nc.get((r,s),(set(),False)))
                     relsets=(da.get((i,r),{}),db.get((i,s),{}),dc.get((r,s),{}))
                     before,label,br=joint_class(ms,channelsets,relsets)
+                    if label=="shared_channel_role_mismatch" or (label=="no_joint_channel_or_bridge" and ne==3): strict_residual.add((i,r,s,label))
                     sc[label]+=1
                     jt[before+" -> "+label]+=1
                     ja[actor+"|"+label]+=1
@@ -357,3 +359,122 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
         self.assertFalse(joint["runtime_activation_allowed"])
         self.assertFalse(joint["release_admitted"])
         self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["joint_role_channel_metrics"],jm)
+
+        closure=q["bounded_documentary_closure"]
+        keys=set()
+        for g in closure["groups"]:
+            self.assertTrue(g["condition"] and g["remaining"] and g["refs"])
+            self.assertIsNone(g["actual_result"]); self.assertFalse(g["current_admission"])
+            for ref in g["refs"]:
+                domain,locator=ref.split(":",1)
+                self.assertIn(locator,merged[domain])
+            for i in g["items"]:
+                k=(i,g["rune"],g["spell"],g["disposition"])
+                self.assertNotIn(k,keys); keys.add(k)
+        self.assertEqual(keys,strict_residual)
+        cm=closure["metrics"]
+        self.assertEqual(cm["priority_residuals_individually_rechecked"],len(keys))
+        self.assertEqual(len(keys),35)
+        self.assertEqual(cm["priority_residual_groups"],len(closure["groups"]))
+        self.assertEqual(cm["priority_mismatch"],sum(v[-1]=="shared_channel_role_mismatch" for v in keys))
+        self.assertEqual(cm["priority_three_edge_no_bridge"],sum(v[-1]=="no_joint_channel_or_bridge" for v in keys))
+        self.assertEqual(cm["two_edge_no_bridge"],je["2|no_joint_channel_or_bridge"])
+        self.assertEqual(cm["joint_channel_or_bridge_questions"],jc["joint_role_channel_candidate"]+jc["cross_channel_bridge_question"])
+        self.assertEqual(cm["actor_context_limited"],jc["actor_context_untyped"])
+        self.assertEqual(cm["actor_conflict_limited"],jc["actor_route_conflict"])
+        self.assertEqual(cm["bounded_candidate_reviewed"],sum(jc.values()))
+        self.assertEqual(cm["coarse_actor_signatures"],jm["actor_signatures_reviewed"])
+        self.assertEqual(cm["one_edge"],m["partition"]["one_edge_only"])
+        self.assertEqual(cm["no_edge"],m["partition"]["no_positive_route"])
+        self.assertEqual(cm["historical_triples"],cm["bounded_candidate_reviewed"]+cm["one_edge"]+cm["no_edge"])
+        self.assertEqual(cm["unclassified_routing_triples"],0)
+        self.assertEqual(cm["active_unreviewed_bounded_route_queue"],0)
+        self.assertEqual(cm["exact_current_admissions"],0)
+        self.assertEqual(cm["new_verified_triple_results"],0)
+        self.assertEqual(cm["source_access_failures"],sum(v["verification_status"]=="not_reviewed" for v in closure["source_rechecks"]))
+        self.assertEqual(cm["source_pages_successfully_rechecked"],len(closure["source_rechecks"])-cm["source_access_failures"])
+        self.assertFalse(closure["runtime_activation_allowed"]); self.assertFalse(closure["release_admitted"])
+        self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["bounded_closure_metrics"],cm)
+
+    def test_multi_component_guards(self):
+        q=load("knowledge/item_spell_rune_resolution.json")["multi_component_review"]
+        p=load("knowledge/item_pair_resolution.json")
+        d=load("knowledge/consumer_demand.json")
+        rs=load("knowledge/rune_spell_resolution.json")
+        cats={"item":set(d["item_rift_scope"]["catalog_ids"]),"rune":set(d["rune_pair_resolution"]["catalog"]),"spell":set(d["spell_pair_resolution"]["catalog"])}
+        from itertools import combinations
+        rune_pair={tuple(sorted(v["entities"])):v["same_owner_declared_possible"] for v in d["rune_pair_resolution"]["pairs"]}
+        spell_pair={tuple(sorted(v["entities"])) for v in d["spell_pair_resolution"]["pairs"]}
+        purchase={v["id"]:set(v["members"]) for v in p["purchase_groups"]}
+        combat={v["id"] for v in d["combat_resolution"]["rules"]}
+        formulas={v["id"]:v for v in rs["conditional_formulas"]}
+        scenarios={v["id"]:v for v in q["scenarios"]}
+        self.assertEqual(len(scenarios),len(q["scenarios"]))
+        for v in scenarios.values():
+            parts=v["components"]
+            self.assertGreaterEqual(len(parts),4)
+            self.assertEqual(len({x["instance_id"] for x in parts}),len(parts))
+            self.assertEqual(len({(x["owner"],x["team"]) for x in parts}),len({x["owner"] for x in parts}))
+            self.assertEqual({x["domain"] for x in parts},{"item","rune","spell"})
+            for x in parts: self.assertIn(x["entity_id"],cats[x["domain"]])
+            self.assertTrue(set(v["combat_rule_refs"])<=combat and v["combat_rule_refs"])
+            self.assertTrue(set(v["rune_spell_formula_refs"])<=set(formulas))
+            actual={"historical_purchase_conflicts":[],"declared_rune_exclusions":[],"duplicate_same_owner_spell_occurrences":[]}
+            for a,b in combinations(parts,2):
+                if a["owner"]!=b["owner"] or a["domain"]!=b["domain"]: continue
+                entities=tuple(sorted((a["entity_id"],b["entity_id"])))
+                inst=[a["instance_id"],b["instance_id"]]
+                if a["domain"]=="item":
+                    for group,members in purchase.items():
+                        if entities[0]!=entities[1] and set(entities)<=members: actual["historical_purchase_conflicts"].append({"group":group,"instances":inst})
+                elif a["domain"]=="rune":
+                    self.assertIn(entities,rune_pair)
+                    if rune_pair[entities] is False: actual["declared_rune_exclusions"].append(inst)
+                else:
+                    self.assertIn(entities,spell_pair)
+                    if entities[0]==entities[1]: actual["duplicate_same_owner_spell_occurrences"].append(inst)
+            self.assertEqual(v["structural_guards"],actual)
+            self.assertTrue(v["condition"])
+            self.assertIsNone(v["current_loadout_legal"]); self.assertIsNone(v["current_result"]); self.assertFalse(v["current_admission"])
+        self.assertTrue(scenarios["purchase_conflict"]["structural_guards"]["historical_purchase_conflicts"])
+        self.assertTrue(scenarios["rune_conflict"]["structural_guards"]["declared_rune_exclusions"])
+        self.assertEqual(len(scenarios["repeat_spell"]["structural_guards"]["duplicate_same_owner_spell_occurrences"]),1)
+        for v in q["arithmetic"]:
+            self.assertIn(v["scenario"],scenarios)
+            self.assertTrue(v["condition"]); self.assertIsNone(v["actual_result"]); self.assertFalse(v["current_admission"])
+            if "formula_ref" in v: self.assertIn(v["formula_ref"],formulas)
+            k=v["kind"]
+            if k=="linear_delta":
+                self.assertEqual(v["coefficient"],formulas[v["formula_ref"]]["claims"][0]["value"])
+                self.assertAlmostEqual(v["result"],sum(v["inputs"])*v["coefficient"])
+            elif k=="sequential_clamp":
+                rem=v["missing_hp"]; amounts=[]
+                for a in v["inputs"]:
+                    applied=min(rem,a); amounts.append(applied); rem-=applied
+                self.assertEqual(v["per_event"],amounts); self.assertEqual(v["result"],sum(amounts))
+            elif k=="shield_capacity":
+                self.assertEqual(v["result"],max(0,v["damage"]-sum(v["inputs"])))
+            elif k=="reduction_alternatives":
+                import math
+                expected={"strongest":v["raw"]*(1-max(v["inputs"])),"multiplicative":v["raw"]*math.prod(1-r for r in v["inputs"]),"additive_capped":v["raw"]*max(0,1-sum(v["inputs"]))}
+                for name,num in expected.items(): self.assertAlmostEqual(v["result"][name],num)
+                self.assertIsNone(v["selected"])
+            elif k=="amp_reduction_alternatives":
+                self.assertAlmostEqual(v["result"]["multiplicative"],v["raw"]*(1+v["amp"])*(1-v["reduction"]))
+                self.assertAlmostEqual(v["result"]["additive"],v["raw"]*(1+v["amp"]-v["reduction"]))
+                self.assertIsNone(v["selected"])
+            elif k=="defer_partition":
+                self.assertAlmostEqual(v["result"]["stored"],v["damage"]*v["ratio"])
+                self.assertAlmostEqual(v["result"]["immediate"]+v["result"]["stored"],v["damage"])
+            else: self.fail("Unexpected arithmetic kind")
+        m=q["metrics"]
+        self.assertEqual(m["scenarios"],len(scenarios))
+        self.assertEqual(m["component_instances"],sum(len(v["components"]) for v in scenarios.values()))
+        self.assertEqual(m["minimum_components"],min(len(v["components"]) for v in scenarios.values()))
+        for metric,key in (("historical_purchase_conflict_scenarios","historical_purchase_conflicts"),("declared_rune_exclusion_scenarios","declared_rune_exclusions"),("duplicate_spell_occurrence_scenarios","duplicate_same_owner_spell_occurrences")):
+            self.assertEqual(m[metric],sum(bool(v["structural_guards"][key]) for v in scenarios.values()))
+        self.assertEqual(m["arithmetic_examples"],len(q["arithmetic"]))
+        self.assertEqual(m["exact_current_admissions"],0)
+        self.assertEqual(m["verified_multi_component_results"],0)
+        self.assertFalse(q["runtime_activation_allowed"]); self.assertFalse(q["release_admitted"])
+        self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["multi_component_metrics"],m)
