@@ -11191,7 +11191,17 @@
       ],
       "external_empirical_deferred": true,
       "runtime_activation_allowed": false,
-      "release_admitted": false
+      "release_admitted": false,
+      "qa_repair": {
+        "baseline": "ee2d5b1428ef95c6d45c83e6a0eb3a947ec009f9",
+        "run": 48732954778,
+        "job": 149806406191,
+        "tests": 337,
+        "failure": "test_yi_item_exception_depth case-sensitive match on Physical",
+        "fix": "normalize text case before checking physical; exact identity and semantic assertion retained",
+        "prior_identity_failure_resolved": "test_yi_item_role_depth passed on failed candidate ee2d5b1; only case-sensitive assertion failed",
+        "runtime_changes": false
+      }
     }
   }
 }

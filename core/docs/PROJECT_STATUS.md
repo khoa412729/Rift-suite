@@ -480,3 +480,7 @@ Baseline 6b8906beebcbb3f77228f1e1302d486a0f1fad2f; prior exact CI observed [{"na
 
 ## Yi item exact-identity link repair — 2026-12-11
 Core run 48732342448/job 149804449328 failed one of 336 tests at test_yi_item_role_depth; broad single-item receipt contributed 3 nonmatching supplemental claim links. Removed only incorrect references from Yi routing: [{"item_id":"item:wit-s-end","claim_id":"7.3-wits-as","actual_entity":"item:wits-end"},{"item_id":"item:wit-s-end","claim_id":"7.3-wits-onhit","actual_entity":"item:wits-end"},{"item_id":"item:wit-s-end","claim_id":"7.3-wits-tenacity","actual_entity":"item:wits-end"}]. All 175 identity routes retain evidence; exact entity assertion unchanged; all new targeted case links match entity in host check. Earlier receipts, runtime and ledger unchanged; no CI pass claim until repaired candidate tested. Revert repair only.
+
+
+## Yi item QA case-normalization repair — 2026-12-11
+Core 48732954778/job 149806406191: 337 tests, one failure, only case-sensitive 'physical' versus ledger 'Physical'; exact identity test passed. Normalize case in new assertion while preserving exact identity, physical damage type and all original checks. No runtime or ledger edit. Native repaired SHA CI pending.

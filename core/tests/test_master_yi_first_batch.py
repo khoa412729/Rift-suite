@@ -179,7 +179,7 @@ class MasterYiFirstBatchTests(unittest.TestCase):
         self.assertEqual(len(deep), x["metrics"]["unique_items_with_targeted_depth"])
         self.assertTrue({r["item_id"] for r in old} <= deep)
         correction = next(r for r in x["corrections"] if r["id"] == "kraken_item_damage_type")
-        self.assertIn("physical", rows[correction["claim_ids"][0]]["value"]["effect"])
+        self.assertIn("physical", rows[correction["claim_ids"][0]]["value"]["effect"].lower())
         self.assertIn("physical", correction["corrected"])
         g = next(r for r in x["corrections"] if r["id"] == "magic_item_group_precision")
         self.assertEqual(set(g["magic_only_pools"] + g["generic_pools"]), set(next(z for z in prev["groups"] if z["id"] == "magic_item_damage")["pools"]))
