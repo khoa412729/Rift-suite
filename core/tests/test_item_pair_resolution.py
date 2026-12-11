@@ -101,3 +101,30 @@ class ItemPairResolutionTests(unittest.TestCase):
         self.assertEqual(r["stats"]["historical_exclusion_pairs"], 49)
         self.assertEqual(m["new_current_verified_fields"], 0)
 
+    def test_documentary_depth_and_conditional_coefficient_links(self):
+        from math import prod
+        r = self.r["documentary_depth"]
+        catalog = set(self.d["item_rift_scope"]["catalog_ids"])
+        keys = set()
+        for x in r["boundaries"] + r["conditional_coefficients"]:
+            self.assertNotIn(x["id"], keys)
+            keys.add(x["id"])
+            self.assertFalse(x["current_admission"])
+            self.assertIsNone(x["actual_pair_result"])
+            self.assertTrue(all(k in self.claims for k in x["claim_ids"]))
+        for x in r["boundaries"]:
+            self.assertTrue(set(x["entities"]) <= catalog)
+            self.assertTrue(x["remaining"].strip())
+            self.assertTrue(x["source_locator"].startswith(
+                "https://wildrift.leagueoflegends.com/en-us/news/game-updates/"))
+        for x in r["conditional_coefficients"]:
+            self.assertEqual(x["operation"], "multiply")
+            self.assertTrue(x["conditions"].strip())
+            values = [self.claims[k]["value"] for k in x["claim_ids"]]
+            self.assertTrue(all(type(v) in (int, float) for v in values))
+            self.assertAlmostEqual(x["coefficient"], prod(values))
+            self.assertEqual(len({self.claims[k]["entity_id"] for k in x["claim_ids"]}), 2)
+        self.assertEqual(r["metrics"]["new_documentary_boundaries"], len(r["boundaries"]))
+        self.assertEqual(r["metrics"]["conditional_coefficient_links"], len(r["conditional_coefficients"]))
+        self.assertEqual(r["metrics"]["new_exact_current_admissions"], 0)
+

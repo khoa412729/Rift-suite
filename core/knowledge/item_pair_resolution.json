@@ -1962,5 +1962,356 @@
       "provider_tokens": null,
       "latency": null
     }
+  },
+  "documentary_depth": {
+    "baseline": "94df10da887f96a9e4946b333d00db2cea44c90e",
+    "policy": "Boundaries from explicitly documented component conditions; arithmetic derives sensitivity of one component to another under caller assumptions. This does not establish exact-current pair outcomes or source continuity. No duplicate raw game catalog, no client tests.",
+    "boundaries": [
+      {
+        "id": "lifesteal_onhit_eligibility",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Battlefield / Lifesteal",
+        "entities": [
+          "item:blade-of-the-ruined-king",
+          "item:bloodthirster",
+          "item:mercurial-scimitar",
+          "item:vampiric-scepter",
+          "item:gunmetal-greaves",
+          "item:nashor-s-tooth",
+          "item:wit-s-end",
+          "item:terminus"
+        ],
+        "finding": "Lifesteal eligibility explicitly includes basic attacks, on-hit damage and skills classified as basic attacks. It does not cover arbitrary ability damage.",
+        "remaining": "Eligible damage basis after mitigation and shielding, true-damage exceptions, stacking and overheal accounting not established.",
+        "claim_ids": [
+          "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209",
+          "accel-7.3-item-bloodthirster-effect-rule-20261209",
+          "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209",
+          "accel-7.3-item-wit-s-end-effect-rule-20261209",
+          "7.3-terminus-onhit"
+        ],
+        "classification": "documented_historical_component_boundary",
+        "actual_pair_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "shadow_not_juxtaposition",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Terminus",
+        "entities": [
+          "item:terminus",
+          "item:guinsoo-s-rageblade",
+          "item:dusk-and-dawn",
+          "item:runaan-s-hurricane",
+          "item:statikk-shiv"
+        ],
+        "finding": "Shadow is magic on-hit damage; Juxtaposition grants resistance or personal penetration. Extra delivery of Shadow alone is not proof of additional Juxtaposition stacks.",
+        "remaining": "Alternation, attack event credit, per-target and same-hit order remain unknown.",
+        "claim_ids": [
+          "7.3-terminus-onhit",
+          "7.3-terminus-pen",
+          "7.3-terminus-stacks",
+          "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209"
+        ],
+        "classification": "documented_historical_component_boundary",
+        "actual_pair_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "energized_charge_separate",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Energized items / Statikk Shiv",
+        "entities": [
+          "item:statikk-shiv",
+          "item:stormrazor",
+          "item:rapid-firecannon"
+        ],
+        "finding": "ElectroShock adds five Energized stacks per basic attack; secondary lightning delivers on-hit separately. The other two items use Energized triggers.",
+        "remaining": "No confirmation that a charge counter is shared, that all effects consume the same charge or that secondary hits add charges.",
+        "claim_ids": [
+          "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+          "accel-7.3-item-stormrazor-effect-rule-20261209",
+          "accel-7.3-item-rapid-firecannon-effect-rule-20261209"
+        ],
+        "classification": "documented_historical_component_boundary",
+        "actual_pair_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "spellblade_self_heal",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Dusk and Dawn / Spellblade; Ardent Censer; Staff of Flowing Waters; Echoes of Helia",
+        "entities": [
+          "item:dusk-and-dawn",
+          "item:ardent-censer",
+          "item:staff-of-flowing-water",
+          "item:echoes-of-helia"
+        ],
+        "finding": "The Dusk and Dawn Spellblade heal is directed at its owner. By itself it fails the documented other-ally recipient condition for Censer, Rapids and Helia consumption.",
+        "remaining": "Separate linked ally-heal effects and actual proc recursion remain unverified.",
+        "claim_ids": [
+          "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+          "riftitem-7.3-item-ardent-censer-effect-rule-20261209",
+          "riftitem-7.3-item-staff-of-flowing-water-effect-rule-20261209",
+          "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209"
+        ],
+        "classification": "documented_historical_component_boundary",
+        "actual_pair_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "helia_premitigation",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Echoes of Helia / Soul Siphon",
+        "entities": [
+          "item:echoes-of-helia",
+          "item:bloodletter-s-curse",
+          "item:terminus"
+        ],
+        "finding": "Storage is based on damage before mitigation rather than health loss. A resistance change alone cannot be assumed to change this input if pre-mitigation damage is held fixed.",
+        "remaining": "Whether an amplifier is upstream of the stored basis and whether each generated event qualifies remain unknown.",
+        "claim_ids": [
+          "itembreadth-7.3-item-echoes-of-helia-effect-damage-storage-ratio-20261209",
+          "itembreadth-7.3-item-echoes-of-helia-effect-storage-cap-range-20261209"
+        ],
+        "classification": "documented_historical_component_boundary",
+        "actual_pair_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "harmonic_chain_branch",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Harmonic Echo",
+        "entities": [
+          "item:harmonic-echo",
+          "item:echoes-of-helia",
+          "item:ardent-censer",
+          "item:staff-of-flowing-water"
+        ],
+        "finding": "Harmonic branches into a secondary recipient or the original recipient when another ally is unavailable; heal and shield branches have different ratios.",
+        "remaining": "Whether chain output triggers other items, exact range and recipient selection tie-break remain unknown.",
+        "claim_ids": [
+          "assetdepth-7.3-item-harmonic-echo-effect-chain-heal-ratio-20261209",
+          "assetdepth-7.3-item-harmonic-echo-effect-chain-shield-ratio-20261209"
+        ],
+        "classification": "documented_historical_component_boundary",
+        "actual_pair_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "fiendhunter_branch",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Fiendhunter Bolts / Opening Barrage",
+        "entities": [
+          "item:fiendhunter-bolts",
+          "item:infinity-edge",
+          "item:runaan-s-hurricane"
+        ],
+        "finding": "The guaranteed-crit multiplier and alternative true-damage output when an attack would already crit are distinct branches; do not apply both automatically.",
+        "remaining": "Exact true-damage base, normal crit sampling and secondary bolt inheritance remain unknown.",
+        "claim_ids": [
+          "riftitem-7.3-item-fiendhunter-bolts-effect-guaranteed-crit-damage-multiplier-20261209",
+          "riftitem-7.3-item-fiendhunter-bolts-effect-bonus-true-damage-if-crit-ratio-20261209"
+        ],
+        "classification": "documented_historical_component_boundary",
+        "actual_pair_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "shieldbow_threshold",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Immortal Shieldbow / Lifeline",
+        "entities": [
+          "item:immortal-shieldbow",
+          "item:death-s-dance"
+        ],
+        "finding": "Shieldbow uses a prospective damage event crossing below 35% health; three-second shield and 70-second cooldown are announced. Separate its trigger from Death's Dance damage partitioning.",
+        "remaining": "The input damage stage for the prospective threshold, equality/overkill handling and later continuity remain unknown.",
+        "claim_ids": [
+          "core-c2c3-7.3-death-s-dance-rule-20261209"
+        ],
+        "classification": "documented_historical_component_boundary",
+        "actual_pair_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "shieldbow_magnitude_update",
+        "source_patch": "7.3g",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+        "section": "Immortal Shieldbow / Life Line",
+        "entities": [
+          "item:immortal-shieldbow",
+          "item:death-s-dance"
+        ],
+        "finding": "7.3g revises the level-dependent melee and ranged shield endpoints, not the complete activation rule.",
+        "remaining": "Do not interpolate levels or infer updated threshold/order from the magnitude change.",
+        "claim_ids": [
+          "7.3g-shieldbow-melee",
+          "7.3g-shieldbow-ranged"
+        ],
+        "classification": "documented_historical_component_boundary",
+        "actual_pair_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mage_shared_vs_personal",
+        "source_patch": "7.2",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "All Tier 3 Mage Items / Void Staff / Cryptbloom / Bloodletter's Curse",
+        "entities": [
+          "item:bloodletter-s-curse",
+          "item:void-staff",
+          "item:cryptbloom",
+          "item:spellslinger-s-shoes"
+        ],
+        "finding": "Bloodletter applies target MR reduction benefiting team damage; the other named stats are personal penetration. General mage-item penetration was removed in this patch.",
+        "remaining": "Do not infer additive stacking, global order, current purchase legality or first-hit benefit.",
+        "claim_ids": [
+          "family-7.2-item-bloodletter-s-curse-effect-rule-20261209",
+          "itembreadth-7.2-item-void-staff-stats-magic-penetration-ratio-20261209",
+          "itembreadth-7.2-item-cryptbloom-stats-magic-penetration-ratio-20261209"
+        ],
+        "classification": "documented_historical_component_boundary",
+        "actual_pair_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "rod_mana_health_delta",
+        "source_patch": "7.3f",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "section": "Rod of Ages / Eternity / Veteran",
+        "entities": [
+          "item:rod-of-ages",
+          "item:muramana",
+          "item:diadem-of-songs"
+        ],
+        "finding": "A Veteran stack adds 40 mana and 20 health in the published delta; mana refund becomes 20%. These are potential stat inputs, not evidence of coexistence or refund stacking.",
+        "remaining": "Stack cap, current purchase compatibility, exact current secondary formulas and refund composition remain unverified.",
+        "claim_ids": [
+          "7.3f-rod-mana-stack",
+          "7.3f-rod-hp-stack",
+          "7.3f-rod-mana-refund"
+        ],
+        "classification": "documented_historical_component_boundary",
+        "actual_pair_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "lich_luden_coefficients",
+        "source_patch": "7.3f",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "section": "Lich Bane / Luden's Echo",
+        "entities": [
+          "item:lich-bane",
+          "item:luden-s-echo",
+          "item:rabadon-s-deathcap"
+        ],
+        "finding": "Lich Bane AP coefficient was raised to 0.5; Luden first and secondary projectile coefficients were updated separately. Do not treat both as the same damage event or refresh a historical rule without its patch delta.",
+        "remaining": "AP sampling, eligibility and independent cooldowns remain conditional.",
+        "claim_ids": [
+          "7.3f-lich-ap",
+          "accel-7.3f-item-luden-s-echo-effect-first-projectile-damage-20261209",
+          "accel-7.3f-item-luden-s-echo-effect-secondary-projectile-damage-20261209"
+        ],
+        "classification": "documented_historical_component_boundary",
+        "actual_pair_result": null,
+        "current_admission": false
+      }
+    ],
+    "conditional_coefficients": [
+      {
+        "id": "rod_to_muramana_ad",
+        "claim_ids": [
+          "7.3f-rod-mana-stack",
+          "itembreadth-7.3-item-muramana-effect-ad-max-mana-ratio-20261209"
+        ],
+        "operation": "multiply",
+        "coefficient": 0.8,
+        "unit": "AD per eligible Veteran stack",
+        "conditions": "Assume both items coexist and the 7.3 Muramana coefficient remains applicable to the 7.3f mana gain; no other stat modifiers.",
+        "actual_pair_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "rod_to_muramana_attack",
+        "claim_ids": [
+          "7.3f-rod-mana-stack",
+          "itembreadth-7.3-item-muramana-effect-on-hit-max-mana-ratio-20261209"
+        ],
+        "operation": "multiply",
+        "coefficient": 0.6,
+        "unit": "raw physical damage per eligible on-hit per Veteran stack",
+        "conditions": "Same mixed-patch coexistence and maximum-mana assumptions; no mitigation or proc count.",
+        "actual_pair_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "rod_to_muramana_ability_melee",
+        "claim_ids": [
+          "7.3f-rod-mana-stack",
+          "itembreadth-7.3-item-muramana-effect-ability-max-mana-ratio-melee-20261209"
+        ],
+        "operation": "multiply",
+        "coefficient": 1.4000000000000001,
+        "unit": "raw physical damage per eligible melee ability event per Veteran stack",
+        "conditions": "Same mixed-patch coexistence and maximum-mana assumptions; no repeated ability credit.",
+        "actual_pair_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "rod_to_muramana_ability_ranged",
+        "claim_ids": [
+          "7.3f-rod-mana-stack",
+          "itembreadth-7.3-item-muramana-effect-ability-max-mana-ratio-ranged-20261209"
+        ],
+        "operation": "multiply",
+        "coefficient": 1.2,
+        "unit": "raw physical damage per eligible ranged ability event per Veteran stack",
+        "conditions": "Same mixed-patch coexistence and maximum-mana assumptions; no repeated ability credit.",
+        "actual_pair_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "rod_to_diadem_heal",
+        "claim_ids": [
+          "7.3f-rod-mana-stack",
+          "riftitem-7.3-item-diadem-of-songs-effect-diadem-heal-max-mana-ratio-20261209"
+        ],
+        "operation": "multiply",
+        "coefficient": 0.32,
+        "unit": "raw heal per eligible tick per Veteran stack",
+        "conditions": "Assume both items coexist, the 7.3 Diadem max-mana coefficient still applies and target/tick is eligible; no modifiers.",
+        "actual_pair_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "staff_to_rabadon_increment",
+        "claim_ids": [
+          "riftitem-7.3-item-staff-of-flowing-water-effect-rapids-bonus-ap-20261209",
+          "assetdepth-7.2-item-rabadon-s-deathcap-effect-ap-amp-ratio-20261209"
+        ],
+        "operation": "multiply",
+        "coefficient": 12,
+        "unit": "additional AP amplification term per eligible Rapids buff",
+        "conditions": "Assume Rapids AP is received by the Deathcap owner and is in the eligible amplified AP pool; only added amplification term, not total buff.",
+        "actual_pair_result": null,
+        "current_admission": false
+      }
+    ],
+    "metrics": {
+      "new_documentary_boundaries": 12,
+      "conditional_coefficient_links": 6,
+      "source_pages_reviewed_in_depth": 4,
+      "actual_source_read_attempts": null,
+      "new_exact_current_admissions": 0
+    }
   }
 }
