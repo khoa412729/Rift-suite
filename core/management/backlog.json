@@ -6713,6 +6713,3849 @@
       "external_empirical_deferred": true,
       "runtime_activation_allowed": false,
       "release_admitted": false
+    },
+    "master_yi_item_role_depth": {
+      "date": "2026-12-11",
+      "baseline": "182db0d42dfe2edf40ef9e70cbd41e9b6f8b7062",
+      "prior_ci": [
+        {
+          "name": "Suite laboratory QA",
+          "id": 48731512073,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "182db0d42dfe2edf40ef9e70cbd41e9b6f8b7062"
+        },
+        {
+          "name": "Suite core QA",
+          "id": 48731512447,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "182db0d42dfe2edf40ef9e70cbd41e9b6f8b7062"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48731512463,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "182db0d42dfe2edf40ef9e70cbd41e9b6f8b7062"
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48731512276,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "182db0d42dfe2edf40ef9e70cbd41e9b6f8b7062"
+        }
+      ],
+      "scope": "Yi × equipment; standard Summoner's Rift, 7.3h target; documentary role routing only; same-owner plus generic item recipient/target interfaces, no inter-champion skills",
+      "policy": "Positive membership in existing exact-identity pools or explicitly supported single/owner reference. Group links do not imply all listed skill slots trigger an item, coexistence, shop legality, or no other effects. No forced links to all 875 slot-item combinations. Preserve prior 25 targeted links and 177 candidate denominator separately.",
+      "pool_paths": [
+        "knowledge/item_pair_resolution.json#root_rule_expansion.pools",
+        "knowledge/item_pair_resolution.json#scaling_context_expansion.pools",
+        "knowledge/item_pair_resolution.json#temporal_event_expansion.pools"
+      ],
+      "groups": [
+        {
+          "id": "ad",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "context": "same_owner",
+          "rule": "Separate total, base, bonus and converted AD. P and Q total AD; E bonus AD. Off-cooldown E passive and item conversion order remain unresolved.",
+          "pools": [
+            "ad_stat",
+            "max_mana_to_ad"
+          ]
+        },
+        {
+          "id": "ap",
+          "slots": [
+            "W"
+          ],
+          "context": "same_owner",
+          "rule": "W per-second reference scales with eligible AP; no Q AP scaling from excluded mode; item AP effects remain separate.",
+          "pools": [
+            "ap_stat",
+            "max_mana_to_ap",
+            "ap_amplifier"
+          ]
+        },
+        {
+          "id": "attack_frequency",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "R"
+          ],
+          "context": "same_owner",
+          "rule": "AS changes eligible attack opportunities, not E packet size, P counter threshold, or Q refund eligibility; ordinary cap conditional on applicable ratio and bonus buckets.",
+          "pools": [
+            "attack_speed",
+            "personal_attack_speed_effect",
+            "ally_as_onhit_buff"
+          ]
+        },
+        {
+          "id": "critical",
+          "slots": [
+            "P",
+            "Q"
+          ],
+          "context": "same_owner",
+          "rule": "Ordinary attack crit, P secondary crit and Q special crit are separate predicates; no blanket crit modifier on Q or E.",
+          "pools": [
+            "crit_chance",
+            "ordinary_crit_multiplier",
+            "special_crit",
+            "crit_growth"
+          ]
+        },
+        {
+          "id": "damage_delivery",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "R"
+          ],
+          "context": "same_owner",
+          "rule": "Differentiate attack, ability mark, empowered attack, separate on-hit, secondary target, delayed payload, counter and damage credit. No recursive trigger or new attack inferred.",
+          "pools": [
+            "on_hit",
+            "extra_on_hit",
+            "true_damage_packet",
+            "documented_magic_onhit",
+            "attack_counter_events",
+            "secondary_delivery",
+            "target_range_change",
+            "energized_items"
+          ]
+        },
+        {
+          "id": "spellblade",
+          "slots": [
+            "P",
+            "Q",
+            "W",
+            "E",
+            "R"
+          ],
+          "context": "same_owner",
+          "rule": "Eligible cast may arm next eligible attack; W channel, Q untargetability and E reset do not establish hit or trigger order; ICD per item.",
+          "pools": [
+            "basic_ability_cast_trigger"
+          ]
+        },
+        {
+          "id": "cooldown",
+          "slots": [
+            "Q",
+            "W",
+            "E",
+            "R"
+          ],
+          "context": "same_owner",
+          "rule": "General/basic/ultimate/CC-only haste and attack refund distinct; no item cooldown haste by default. Q flat refund, R takedown reduction and Navori proportional refund order unresolved.",
+          "pools": [
+            "ability_haste_stat",
+            "ultimate_haste",
+            "basic_haste",
+            "cc_haste",
+            "attack_cd_recovery"
+          ]
+        },
+        {
+          "id": "physical_offense",
+          "slots": [
+            "P",
+            "Q"
+          ],
+          "context": "same_owner",
+          "rule": "Armor reduction/penetration applies to eligible physical packets; E true damage unaffected by armor alone. First-hit and shred order unknown.",
+          "pools": [
+            "flat_armor_pen",
+            "percent_armor_pen",
+            "armor_shred"
+          ]
+        },
+        {
+          "id": "magic_item_damage",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "context": "same_owner",
+          "rule": "Magic item packets are not Yi native physical/true packets; apply magic penetration/amp only to separately eligible magic damage.",
+          "pools": [
+            "flat_magic_pen",
+            "percent_magic_pen",
+            "mr_shred",
+            "target_magic_amp",
+            "ap_damage_coeff",
+            "bonus_ad_damage_coeff",
+            "total_ad_damage_coeff",
+            "health_damage_bonus",
+            "health_damage_own_max",
+            "health_damage_target_max",
+            "health_damage_target_current",
+            "health_damage_target_bonus",
+            "max_mana_to_damage"
+          ]
+        },
+        {
+          "id": "health_defense",
+          "slots": [
+            "W"
+          ],
+          "context": "same_owner",
+          "rule": "HP, armor, MR, self shield, bonus AD defense and healing change survivability separately; W missing-health curve, mitigation and shield ordering unresolved.",
+          "pools": [
+            "health_stat",
+            "armor",
+            "magic_resistance",
+            "self_shield",
+            "health_shield_max",
+            "health_shield_bonus",
+            "max_mana_to_shield",
+            "bonus_ad_defense_coeff",
+            "health_heal_own_max",
+            "resistance_ramp",
+            "combat_exit_recovery"
+          ]
+        },
+        {
+          "id": "healing",
+          "slots": [
+            "P",
+            "W",
+            "Q",
+            "E"
+          ],
+          "context": "same_owner",
+          "rule": "Lifesteal, omnivamp, self heal, direct item heal and heal/shield modifiers use distinct eligible damage or resource bases; do not treat W self-heal as other-ally trigger.",
+          "pools": [
+            "lifesteal",
+            "omnivamp",
+            "heal_shield_power",
+            "ap_heal_coeff",
+            "total_ad_heal_coeff",
+            "mana_spend_heal"
+          ]
+        },
+        {
+          "id": "mana",
+          "slots": [
+            "Q",
+            "W",
+            "E",
+            "R"
+          ],
+          "context": "same_owner",
+          "rule": "Mana charge, spend, refund and max mana conversion are distinct; no E cost assumption, no charge per Q mark absent evidence.",
+          "pools": [
+            "mana_stat",
+            "mana_charge_events",
+            "mana_refund"
+          ]
+        },
+        {
+          "id": "mobility_cc",
+          "slots": [
+            "Q",
+            "R",
+            "W"
+          ],
+          "context": "same_owner",
+          "rule": "R slow immunity is not general hard-CC immunity. Q untargetability is not cleanse. W interruption, tenacity, self cleanse and spell shield separate; no final movement speed stacking assumed.",
+          "pools": [
+            "movement_stat",
+            "personal_movement_effect",
+            "tenacity_stat",
+            "slow_resistance",
+            "self_cleanse",
+            "spell_denial"
+          ]
+        },
+        {
+          "id": "debuff_delivery",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "context": "same_owner",
+          "rule": "Target-specific slow/mark/wounds/shield suppression predicate must be met; E true damage does not satisfy physical-only trigger without another eligible packet.",
+          "pools": [
+            "wounds",
+            "wounds_extra",
+            "shield_suppression",
+            "slow_delivery",
+            "cc_mark"
+          ]
+        },
+        {
+          "id": "damage_amp",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "context": "same_owner",
+          "rule": "Personal percentage modifier and target magic amplification different; true damage eligibility per named rule; no global amp stack.",
+          "pools": [
+            "true_modifier",
+            "personal_combat_amp"
+          ]
+        },
+        {
+          "id": "temporal",
+          "slots": [
+            "P",
+            "Q",
+            "W",
+            "E",
+            "R"
+          ],
+          "context": "same_owner",
+          "rule": "Separate combat clock, periodic damage, death branch, takedown credit and R refresh; item kill/assist conditions not interchangeable.",
+          "pools": [
+            "takedown_effect",
+            "enemy_death_branch",
+            "combat_ramp",
+            "periodic_enemy_damage",
+            "immobilization_response"
+          ]
+        },
+        {
+          "id": "other_ally",
+          "slots": [
+            "W"
+          ],
+          "context": "other_ally_item_interface_only",
+          "rule": "W heals self; no other-ally credit by W alone. Separate owner/recipient when item explicitly delivers ally heal/shield or buff; not a champion × champion study.",
+          "pools": [
+            "other_ally_effect",
+            "ally_protection",
+            "ally_ap_haste_buff",
+            "ally_movement_effect",
+            "ally_cleanse",
+            "periodic_ally_heal",
+            "damage_after_heal_chain",
+            "ally_heal_chain_source",
+            "max_mana_to_ally_heal",
+            "max_mana_to_heal_shield_power"
+          ]
+        },
+        {
+          "id": "target_defense",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "R"
+          ],
+          "context": "opponent_item_interface_only",
+          "rule": "Enemy AS slow/crit/basic attack defense affects only eligible incoming packet or stat; R slow subclass and E true damage exclusions remain distinct; no other champion skill expanded.",
+          "pools": [
+            "attack_speed_slow",
+            "crit_defense",
+            "basic_attack_defense"
+          ]
+        }
+      ],
+      "identity_routes": [
+        {
+          "item_id": "item:abyssal-mask",
+          "pools": [
+            "magic_resistance",
+            "health_stat",
+            "target_magic_amp"
+          ],
+          "groups": [
+            "magic_item_damage",
+            "health_defense"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:aether-wisp",
+          "pools": [
+            "ap_stat",
+            "movement_stat"
+          ],
+          "groups": [
+            "ap",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:amaranth-s-twinguard",
+          "pools": [
+            "health_stat",
+            "combat_ramp",
+            "resistance_ramp"
+          ],
+          "groups": [
+            "health_defense",
+            "temporal"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:amplifying-tome",
+          "pools": [],
+          "groups": [
+            "ap"
+          ],
+          "supplement": "Owner AP field; 20 AP => +5 baseline W heal per second under Pocket coefficient, no curve/tick.",
+          "supplement_claim_ids": [
+            "itembreadth-7.3-item-amplifying-tome-price-20261209"
+          ],
+          "owner_capture_refs": [
+            "1E_nt2RNG1fIpK_5OpbIDIGhMbExKLnje"
+          ],
+          "prior_targeted": false,
+          "state": "owner_documentary_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:archangel-s-staff",
+          "pools": [
+            "mana_stat",
+            "ap_stat",
+            "ability_haste_stat",
+            "max_mana_to_ap",
+            "mana_charge_events",
+            "mana_refund"
+          ],
+          "groups": [
+            "ap",
+            "cooldown",
+            "mana"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:ardent-censer",
+          "pools": [
+            "on_hit",
+            "heal_shield_power",
+            "other_ally_effect",
+            "ap_stat",
+            "ally_as_onhit_buff",
+            "movement_stat",
+            "damage_after_heal_chain"
+          ],
+          "groups": [
+            "ap",
+            "attack_frequency",
+            "damage_delivery",
+            "healing",
+            "mobility_cc",
+            "other_ally"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:armorcrusher-boots",
+          "pools": [
+            "flat_armor_pen",
+            "percent_armor_pen",
+            "ad_stat",
+            "combat_exit_recovery",
+            "movement_stat",
+            "personal_movement_effect"
+          ],
+          "groups": [
+            "ad",
+            "physical_offense",
+            "health_defense",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:armored-advance",
+          "pools": [
+            "armor",
+            "basic_attack_defense",
+            "health_stat",
+            "health_shield_max"
+          ],
+          "groups": [
+            "health_defense",
+            "target_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:b-f-sword",
+          "pools": [
+            "ad_stat"
+          ],
+          "groups": [
+            "ad"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:bami-s-cinder",
+          "pools": [
+            "health_stat",
+            "ability_haste_stat",
+            "periodic_enemy_damage"
+          ],
+          "groups": [
+            "cooldown",
+            "health_defense",
+            "temporal"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:bandleglass-mirror",
+          "pools": [
+            "ap_stat",
+            "ability_haste_stat"
+          ],
+          "groups": [
+            "ap",
+            "cooldown"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:banshee-s-veil",
+          "pools": [
+            "ap_stat",
+            "spell_denial"
+          ],
+          "groups": [
+            "ap",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:berserker-s-greaves",
+          "pools": [
+            "attack_speed"
+          ],
+          "groups": [
+            "attack_frequency"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:black-cleaver",
+          "pools": [
+            "armor_shred"
+          ],
+          "groups": [
+            "physical_offense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:black-mist-scythe",
+          "pools": [],
+          "groups": [
+            "ad",
+            "ap",
+            "cooldown",
+            "mobility_cc"
+          ],
+          "supplement": "Owner upgrade-only, adaptive branch exclusive; no simultaneous AD/AP growth, no direct shop claim.",
+          "supplement_claim_ids": [
+            "7.3f-scythe-gpm"
+          ],
+          "owner_capture_refs": [
+            "1dvJNTpucJd7jYmH6gbcxpxRP3tkBRK6-",
+            "1pL6-z6rJX_ouEC4pE_ZKqgZmTqP4UVXO"
+          ],
+          "prior_targeted": false,
+          "state": "owner_documentary_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:blackfire-torch",
+          "pools": [
+            "ap_stat"
+          ],
+          "groups": [
+            "ap"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:blade-of-the-ruined-king",
+          "pools": [
+            "attack_speed",
+            "lifesteal",
+            "on_hit",
+            "ad_stat",
+            "health_damage_target_current",
+            "attack_counter_events",
+            "slow_delivery"
+          ],
+          "groups": [
+            "ad",
+            "attack_frequency",
+            "damage_delivery",
+            "magic_item_damage",
+            "healing",
+            "debuff_delivery"
+          ],
+          "owner_capture_refs": [
+            "037ca854d61ff89c6d4e9310a68aafeb68db00b824a046a7c6de3b748a8f68c8"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:blasting-wand",
+          "pools": [
+            "ap_stat"
+          ],
+          "groups": [
+            "ap"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:bloodletter-s-curse",
+          "pools": [
+            "mr_shred",
+            "health_stat",
+            "ap_stat"
+          ],
+          "groups": [
+            "ap",
+            "magic_item_damage",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:bloodthirster",
+          "pools": [
+            "personal_attack_speed_effect",
+            "lifesteal",
+            "ad_stat"
+          ],
+          "groups": [
+            "ad",
+            "attack_frequency",
+            "healing"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:boots-of-dynamism",
+          "pools": [
+            "flat_armor_pen",
+            "ad_stat",
+            "movement_stat"
+          ],
+          "groups": [
+            "ad",
+            "physical_offense",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:boots-of-mana",
+          "pools": [
+            "flat_magic_pen",
+            "ap_stat",
+            "movement_stat"
+          ],
+          "groups": [
+            "ap",
+            "magic_item_damage",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:boots-of-speed",
+          "pools": [],
+          "groups": [
+            "mobility_cc"
+          ],
+          "supplement": "Owner flat MS +25; no final R speed calculation.",
+          "supplement_claim_ids": [
+            "itembreadth-7.2-item-boots-of-speed-price-20261209"
+          ],
+          "owner_capture_refs": [
+            "1xh5RSQQOUUX3Kad5cwRo7ijAbDX2EWiU"
+          ],
+          "prior_targeted": false,
+          "state": "owner_documentary_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:bramble-vest",
+          "pools": [
+            "armor",
+            "wounds"
+          ],
+          "groups": [
+            "health_defense",
+            "debuff_delivery"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:brawler-s-gloves",
+          "pools": [],
+          "groups": [
+            "critical"
+          ],
+          "supplement": "Owner crit chance .10; P/Q eligibility separate.",
+          "supplement_claim_ids": [
+            "itembreadth-7.3-item-brawler-s-gloves-price-20261209"
+          ],
+          "owner_capture_refs": [
+            "1CXjwTVMaHBjXmA0_GAicRJ5mFBAJZnY-"
+          ],
+          "prior_targeted": false,
+          "state": "owner_documentary_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:bulwark-of-the-mountain",
+          "pools": [],
+          "groups": [
+            "health_defense",
+            "ad",
+            "ap",
+            "cooldown",
+            "mobility_cc"
+          ],
+          "supplement": "Owner upgrade-only and adaptive interval growth; partner movement distinct from R speed.",
+          "supplement_claim_ids": [
+            "7.3f-bulwark-gpm"
+          ],
+          "owner_capture_refs": [
+            "1nWzDcUwsVxryqNr7LZPnhE9GqinjBvpN",
+            "1orBnqquw668oqcfjYziamSDahgkOkTmf"
+          ],
+          "prior_targeted": false,
+          "state": "owner_documentary_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:catalyst-of-aeons",
+          "pools": [
+            "health_stat",
+            "mana_stat",
+            "mana_spend_heal"
+          ],
+          "groups": [
+            "health_defense",
+            "healing",
+            "mana"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:caulfield-s-warhammer",
+          "pools": [
+            "ad_stat",
+            "ability_haste_stat"
+          ],
+          "groups": [
+            "ad",
+            "cooldown"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:chain-vest",
+          "pools": [
+            "armor"
+          ],
+          "groups": [
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:chainlaced-crushers",
+          "pools": [
+            "magic_resistance",
+            "health_stat",
+            "health_shield_max",
+            "tenacity_stat"
+          ],
+          "groups": [
+            "health_defense",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:chempunk-chainsword",
+          "pools": [
+            "wounds",
+            "health_stat",
+            "ad_stat",
+            "ability_haste_stat"
+          ],
+          "groups": [
+            "ad",
+            "cooldown",
+            "health_defense",
+            "debuff_delivery"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:cloth-armor",
+          "pools": [],
+          "groups": [
+            "health_defense"
+          ],
+          "supplement": "Owner armor +20; W guard and physical mitigation order not selected.",
+          "supplement_claim_ids": [
+            "itembreadth-7.3-item-cloth-armor-price-20261209"
+          ],
+          "owner_capture_refs": [
+            "1pkaphSI3Plj0p8iPf5x9WcvYISC0NLNO"
+          ],
+          "prior_targeted": false,
+          "state": "owner_documentary_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:cosmic-drive",
+          "pools": [
+            "health_stat",
+            "ap_stat",
+            "ability_haste_stat",
+            "movement_stat",
+            "personal_movement_effect"
+          ],
+          "groups": [
+            "ap",
+            "cooldown",
+            "health_defense",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:crimson-lucidity",
+          "pools": [
+            "ability_haste_stat",
+            "personal_movement_effect"
+          ],
+          "groups": [
+            "cooldown",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:cryptbloom",
+          "pools": [
+            "percent_magic_pen",
+            "ability_haste_stat",
+            "ap_heal_coeff",
+            "takedown_effect",
+            "ally_heal_chain_source"
+          ],
+          "groups": [
+            "cooldown",
+            "magic_item_damage",
+            "healing",
+            "temporal",
+            "other_ally"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:dagger",
+          "pools": [
+            "attack_speed"
+          ],
+          "groups": [
+            "attack_frequency"
+          ],
+          "owner_capture_refs": [
+            "1pcqh9uvjnfum0UjfKvGO0BNGYmAQAX2U"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:dawnshroud",
+          "pools": [
+            "armor",
+            "magic_resistance",
+            "health_stat",
+            "health_damage_bonus",
+            "immobilization_response",
+            "resistance_ramp"
+          ],
+          "groups": [
+            "magic_item_damage",
+            "health_defense",
+            "temporal"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:dead-man-s-plate",
+          "pools": [
+            "movement_stat"
+          ],
+          "groups": [
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:death-s-dance",
+          "pools": [
+            "armor",
+            "true_damage_packet",
+            "ad_stat",
+            "ability_haste_stat",
+            "bonus_ad_defense_coeff",
+            "takedown_effect"
+          ],
+          "groups": [
+            "ad",
+            "damage_delivery",
+            "cooldown",
+            "health_defense",
+            "temporal"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:diadem-of-songs",
+          "pools": [
+            "heal_shield_power",
+            "health_stat",
+            "mana_stat",
+            "max_mana_to_ally_heal",
+            "max_mana_to_heal_shield_power",
+            "periodic_ally_heal",
+            "mana_refund",
+            "ally_heal_chain_source"
+          ],
+          "groups": [
+            "health_defense",
+            "healing",
+            "mana",
+            "other_ally"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:divine-sunderer",
+          "pools": [
+            "health_stat",
+            "ad_stat",
+            "ability_haste_stat",
+            "health_damage_target_max",
+            "basic_ability_cast_trigger"
+          ],
+          "groups": [
+            "ad",
+            "spellblade",
+            "cooldown",
+            "magic_item_damage",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:dusk-and-dawn",
+          "pools": [
+            "attack_speed",
+            "extra_on_hit",
+            "health_stat",
+            "ap_stat",
+            "ap_damage_coeff",
+            "basic_ability_cast_trigger"
+          ],
+          "groups": [
+            "ap",
+            "attack_frequency",
+            "damage_delivery",
+            "spellblade",
+            "magic_item_damage",
+            "health_defense"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:duskblade-of-draktharr",
+          "pools": [
+            "flat_armor_pen",
+            "ad_stat",
+            "ability_haste_stat",
+            "takedown_effect",
+            "slow_delivery"
+          ],
+          "groups": [
+            "ad",
+            "cooldown",
+            "physical_offense",
+            "debuff_delivery",
+            "temporal"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:echoes-of-helia",
+          "pools": [
+            "other_ally_effect",
+            "health_stat",
+            "ap_stat",
+            "ability_haste_stat"
+          ],
+          "groups": [
+            "ap",
+            "cooldown",
+            "health_defense",
+            "other_ally"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:eclipse",
+          "pools": [
+            "self_shield",
+            "ad_stat",
+            "ability_haste_stat",
+            "bonus_ad_defense_coeff",
+            "health_damage_target_max"
+          ],
+          "groups": [
+            "ad",
+            "cooldown",
+            "magic_item_damage",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:edge-of-night",
+          "pools": [
+            "flat_armor_pen",
+            "health_stat",
+            "ad_stat",
+            "spell_denial"
+          ],
+          "groups": [
+            "ad",
+            "physical_offense",
+            "health_defense",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:essence-reaver",
+          "pools": [
+            "ad_stat",
+            "basic_ability_cast_trigger",
+            "mana_refund"
+          ],
+          "groups": [
+            "ad",
+            "spellblade",
+            "mana"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:executioner-s-calling",
+          "pools": [],
+          "groups": [
+            "debuff_delivery"
+          ],
+          "supplement": "Historical 2.4 physical damage wounds predicate; native E true packet alone not enough; no current coefficient inferred.",
+          "supplement_claim_ids": [
+            "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209",
+            "riftitem-7.3-item-executioner-s-calling-price-20261209"
+          ],
+          "owner_capture_refs": [],
+          "prior_targeted": false,
+          "state": "historical_single_item_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:experimental-hexplate",
+          "pools": [
+            "attack_speed",
+            "personal_attack_speed_effect",
+            "health_stat",
+            "ad_stat",
+            "ultimate_haste",
+            "personal_movement_effect"
+          ],
+          "groups": [
+            "ad",
+            "attack_frequency",
+            "cooldown",
+            "health_defense",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:fated-ashes",
+          "pools": [
+            "ap_stat",
+            "basic_ability_cast_trigger",
+            "periodic_enemy_damage"
+          ],
+          "groups": [
+            "ap",
+            "spellblade",
+            "temporal"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:fiendhunter-bolts",
+          "pools": [
+            "attack_speed",
+            "personal_attack_speed_effect",
+            "crit_chance",
+            "special_crit",
+            "ultimate_haste",
+            "attack_counter_events",
+            "movement_stat"
+          ],
+          "groups": [
+            "attack_frequency",
+            "critical",
+            "damage_delivery",
+            "cooldown",
+            "mobility_cc"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:fiendish-codex",
+          "pools": [
+            "ap_stat",
+            "ability_haste_stat"
+          ],
+          "groups": [
+            "ap",
+            "cooldown"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:forbidden-idol",
+          "pools": [
+            "heal_shield_power",
+            "ability_haste_stat"
+          ],
+          "groups": [
+            "cooldown",
+            "healing"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:force-of-nature",
+          "pools": [
+            "health_stat",
+            "combat_ramp",
+            "resistance_ramp"
+          ],
+          "groups": [
+            "health_defense",
+            "temporal"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:frozen-heart",
+          "pools": [
+            "armor",
+            "attack_speed_slow",
+            "mana_stat",
+            "ability_haste_stat"
+          ],
+          "groups": [
+            "cooldown",
+            "health_defense",
+            "mana",
+            "target_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:galeforce",
+          "pools": [
+            "attack_speed",
+            "crit_chance",
+            "ad_stat",
+            "bonus_ad_damage_coeff",
+            "movement_stat"
+          ],
+          "groups": [
+            "ad",
+            "attack_frequency",
+            "critical",
+            "magic_item_damage",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:gargoyle-stoneplate",
+          "pools": [
+            "armor",
+            "magic_resistance",
+            "self_shield",
+            "health_stat",
+            "ability_haste_stat",
+            "health_shield_bonus"
+          ],
+          "groups": [
+            "cooldown",
+            "health_defense"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:giant-s-belt",
+          "pools": [
+            "health_stat"
+          ],
+          "groups": [
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:glacial-shroud",
+          "pools": [
+            "armor",
+            "mana_stat",
+            "ability_haste_stat"
+          ],
+          "groups": [
+            "cooldown",
+            "health_defense",
+            "mana"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:gluttonous-greaves",
+          "pools": [
+            "omnivamp",
+            "takedown_effect"
+          ],
+          "groups": [
+            "healing",
+            "temporal"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:goredrinker",
+          "pools": [
+            "health_stat",
+            "ad_stat",
+            "ability_haste_stat",
+            "total_ad_heal_coeff",
+            "omnivamp"
+          ],
+          "groups": [
+            "ad",
+            "cooldown",
+            "health_defense",
+            "healing"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:guardian-angel",
+          "pools": [
+            "armor",
+            "ad_stat"
+          ],
+          "groups": [
+            "ad",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:guinsoo-s-rageblade",
+          "pools": [
+            "extra_on_hit",
+            "attack_counter_events"
+          ],
+          "groups": [
+            "damage_delivery"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:gunmetal-greaves",
+          "pools": [
+            "attack_speed",
+            "personal_movement_effect"
+          ],
+          "groups": [
+            "attack_frequency",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:harmonic-echo",
+          "pools": [
+            "health_stat",
+            "ap_stat",
+            "ability_haste_stat",
+            "damage_after_heal_chain",
+            "ally_heal_chain_source"
+          ],
+          "groups": [
+            "ap",
+            "cooldown",
+            "health_defense",
+            "other_ally"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:haunting-guise",
+          "pools": [
+            "health_stat"
+          ],
+          "groups": [
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:hearthbound-axe",
+          "pools": [
+            "attack_speed",
+            "ad_stat"
+          ],
+          "groups": [
+            "ad",
+            "attack_frequency"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:heartsteel",
+          "pools": [
+            "health_stat",
+            "ability_haste_stat",
+            "health_damage_own_max",
+            "attack_counter_events"
+          ],
+          "groups": [
+            "damage_delivery",
+            "cooldown",
+            "magic_item_damage",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:hexdrinker",
+          "pools": [
+            "magic_resistance",
+            "ad_stat"
+          ],
+          "groups": [
+            "ad",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:hexoptics-c44",
+          "pools": [
+            "crit_chance",
+            "ad_stat",
+            "target_range_change",
+            "takedown_effect"
+          ],
+          "groups": [
+            "ad",
+            "critical",
+            "damage_delivery",
+            "temporal"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:hextech-alternator",
+          "pools": [
+            "health_stat",
+            "ap_stat"
+          ],
+          "groups": [
+            "ap",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:hextech-rocketbelt",
+          "pools": [
+            "health_stat",
+            "ap_stat",
+            "ability_haste_stat",
+            "ap_damage_coeff"
+          ],
+          "groups": [
+            "ap",
+            "cooldown",
+            "magic_item_damage",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:hollow-radiance",
+          "pools": [
+            "magic_resistance",
+            "health_stat",
+            "ability_haste_stat",
+            "health_damage_bonus"
+          ],
+          "groups": [
+            "cooldown",
+            "magic_item_damage",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:horizon-focus",
+          "pools": [
+            "ap_stat",
+            "ability_haste_stat"
+          ],
+          "groups": [
+            "ap",
+            "cooldown"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:hullbreaker",
+          "pools": [
+            "health_stat",
+            "ad_stat"
+          ],
+          "groups": [
+            "ad",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:iceborn-gauntlet",
+          "pools": [
+            "armor",
+            "health_stat",
+            "mana_stat",
+            "ability_haste_stat",
+            "basic_ability_cast_trigger",
+            "slow_delivery"
+          ],
+          "groups": [
+            "spellblade",
+            "cooldown",
+            "health_defense",
+            "mana",
+            "debuff_delivery"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:immortal-shieldbow",
+          "pools": [],
+          "groups": [
+            "health_defense",
+            "critical"
+          ],
+          "supplement": "Historical melee shield range, crit/Lifeline trigger and W guard order unselected; no interpolation.",
+          "supplement_claim_ids": [
+            "7.3g-shieldbow-melee",
+            "7.3g-shieldbow-ranged",
+            "core-c2c3-7.3g-immortal-shieldbow-rule-20261209",
+            "wide5-4.2a-item-immortal-shieldbow-effect-rule-20261209",
+            "wide5-4.4b-item-immortal-shieldbow-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "prior_targeted": true,
+          "state": "historical_single_item_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:immortal-treads",
+          "pools": [
+            "omnivamp",
+            "takedown_effect"
+          ],
+          "groups": [
+            "healing",
+            "temporal"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:imperial-mandate",
+          "pools": [
+            "ap_stat",
+            "cc_haste",
+            "cc_mark"
+          ],
+          "groups": [
+            "ap",
+            "cooldown",
+            "debuff_delivery"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:infinity-edge",
+          "pools": [
+            "ordinary_crit_multiplier",
+            "ad_stat"
+          ],
+          "groups": [
+            "ad",
+            "critical"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:infinity-orb",
+          "pools": [
+            "flat_magic_pen",
+            "ap_stat"
+          ],
+          "groups": [
+            "ap",
+            "magic_item_damage"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:ionian-boots-of-lucidity",
+          "pools": [
+            "ability_haste_stat",
+            "movement_stat"
+          ],
+          "groups": [
+            "cooldown",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:jaurim-s-fist",
+          "pools": [
+            "health_stat",
+            "ad_stat"
+          ],
+          "groups": [
+            "ad",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:kaenic-rookern",
+          "pools": [
+            "magic_resistance",
+            "health_stat",
+            "health_shield_max"
+          ],
+          "groups": [
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:kindlegem",
+          "pools": [
+            "health_stat",
+            "ability_haste_stat"
+          ],
+          "groups": [
+            "cooldown",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:kircheis-shard",
+          "pools": [
+            "attack_speed",
+            "attack_cd_recovery"
+          ],
+          "groups": [
+            "attack_frequency",
+            "cooldown"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:knight-s-vow",
+          "pools": [
+            "armor",
+            "health_stat",
+            "ability_haste_stat"
+          ],
+          "groups": [
+            "cooldown",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:kraken-slayer",
+          "pools": [
+            "attack_counter_events"
+          ],
+          "groups": [
+            "damage_delivery"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:last-whisper",
+          "pools": [
+            "percent_armor_pen",
+            "ad_stat"
+          ],
+          "groups": [
+            "ad",
+            "physical_offense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:liandry-s-torment",
+          "pools": [
+            "health_stat",
+            "ap_stat",
+            "health_damage_target_max",
+            "personal_combat_amp",
+            "combat_ramp",
+            "periodic_enemy_damage"
+          ],
+          "groups": [
+            "ap",
+            "magic_item_damage",
+            "health_defense",
+            "damage_amp",
+            "temporal"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:lich-bane",
+          "pools": [
+            "ap_stat",
+            "ability_haste_stat",
+            "ap_damage_coeff",
+            "basic_ability_cast_trigger",
+            "movement_stat"
+          ],
+          "groups": [
+            "ap",
+            "spellblade",
+            "cooldown",
+            "magic_item_damage",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:locket-of-the-iron-solari",
+          "pools": [
+            "armor",
+            "magic_resistance",
+            "ally_protection",
+            "health_stat",
+            "ability_haste_stat"
+          ],
+          "groups": [
+            "cooldown",
+            "health_defense",
+            "other_ally"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:long-sword",
+          "pools": [],
+          "groups": [
+            "ad"
+          ],
+          "supplement": "Owner 12 AD; with supplied eligible total/bonus AD change of 12, P aggregate +18, Q primary +7.2, E +3 per eligible hit; no E passive recomputation.",
+          "supplement_claim_ids": [
+            "itembreadth-7.3-item-long-sword-price-20261209"
+          ],
+          "owner_capture_refs": [
+            "1pzGjQaqSn8mLx33Hj-0FyThkJLaaPt5q"
+          ],
+          "prior_targeted": false,
+          "state": "owner_documentary_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:lord-dominik-s-regard",
+          "pools": [
+            "percent_armor_pen",
+            "crit_chance",
+            "ad_stat",
+            "health_damage_target_bonus"
+          ],
+          "groups": [
+            "ad",
+            "critical",
+            "physical_offense",
+            "magic_item_damage"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:lost-chapter",
+          "pools": [
+            "mana_stat",
+            "ap_stat",
+            "ability_haste_stat"
+          ],
+          "groups": [
+            "ap",
+            "cooldown",
+            "mana"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:luden-s-echo",
+          "pools": [
+            "mana_stat",
+            "ap_stat",
+            "ability_haste_stat",
+            "basic_ability_cast_trigger",
+            "secondary_delivery"
+          ],
+          "groups": [
+            "ap",
+            "damage_delivery",
+            "spellblade",
+            "cooldown",
+            "mana"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:malignance",
+          "pools": [
+            "ap_stat"
+          ],
+          "groups": [
+            "ap"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:manamune",
+          "pools": [
+            "mana_stat",
+            "ad_stat",
+            "ability_haste_stat",
+            "max_mana_to_ad",
+            "mana_charge_events",
+            "mana_refund"
+          ],
+          "groups": [
+            "ad",
+            "cooldown",
+            "mana"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:mantle-of-the-twelfth-hour",
+          "pools": [
+            "health_stat",
+            "ability_haste_stat",
+            "personal_movement_effect"
+          ],
+          "groups": [
+            "cooldown",
+            "health_defense",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:maw-of-malmortius",
+          "pools": [
+            "magic_resistance",
+            "self_shield",
+            "ad_stat",
+            "ability_haste_stat",
+            "omnivamp",
+            "combat_exit_recovery"
+          ],
+          "groups": [
+            "ad",
+            "cooldown",
+            "health_defense",
+            "healing"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:mercurial-scimitar",
+          "pools": [
+            "magic_resistance",
+            "lifesteal",
+            "ad_stat",
+            "slow_resistance",
+            "self_cleanse"
+          ],
+          "groups": [
+            "ad",
+            "health_defense",
+            "healing",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:mercury-s-treads",
+          "pools": [
+            "magic_resistance",
+            "health_stat",
+            "movement_stat",
+            "tenacity_stat"
+          ],
+          "groups": [
+            "health_defense",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:mikael-s-blessing",
+          "pools": [
+            "heal_shield_power",
+            "ally_protection",
+            "health_stat",
+            "ability_haste_stat",
+            "ally_cleanse"
+          ],
+          "groups": [
+            "cooldown",
+            "health_defense",
+            "healing",
+            "other_ally"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:morellonomicon",
+          "pools": [
+            "health_stat",
+            "ap_stat"
+          ],
+          "groups": [
+            "ap",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:mortal-reminder",
+          "pools": [
+            "percent_armor_pen",
+            "ad_stat",
+            "wounds_extra"
+          ],
+          "groups": [
+            "ad",
+            "physical_offense",
+            "debuff_delivery"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:muramana",
+          "pools": [
+            "ad_stat",
+            "ability_haste_stat",
+            "max_mana_to_ad",
+            "max_mana_to_damage",
+            "mana_refund"
+          ],
+          "groups": [
+            "ad",
+            "cooldown",
+            "magic_item_damage",
+            "mana"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:nashor-s-tooth",
+          "pools": [
+            "attack_speed",
+            "ap_stat"
+          ],
+          "groups": [
+            "ap",
+            "attack_frequency"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:navori-quickblades",
+          "pools": [
+            "attack_speed",
+            "attack_cd_recovery",
+            "movement_stat"
+          ],
+          "groups": [
+            "attack_frequency",
+            "cooldown",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:needlessly-large-rod",
+          "pools": [
+            "ap_stat"
+          ],
+          "groups": [
+            "ap"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:negatron-cloak",
+          "pools": [
+            "magic_resistance"
+          ],
+          "groups": [
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:noonquiver",
+          "pools": [
+            "crit_chance",
+            "ad_stat"
+          ],
+          "groups": [
+            "ad",
+            "critical"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:null-magic-mantle",
+          "pools": [],
+          "groups": [
+            "health_defense"
+          ],
+          "supplement": "Owner MR +20; no W mitigation stack equation selected.",
+          "supplement_claim_ids": [
+            "itembreadth-7.3-item-null-magic-mantle-price-20261209"
+          ],
+          "owner_capture_refs": [
+            "1Gy4jy8e23z5sUueXl3MMbMoIdrnvFySW"
+          ],
+          "prior_targeted": false,
+          "state": "owner_documentary_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:oblivion-orb",
+          "pools": [
+            "wounds",
+            "health_stat",
+            "ap_stat"
+          ],
+          "groups": [
+            "ap",
+            "health_defense",
+            "debuff_delivery"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:oceanid-s-trident",
+          "pools": [
+            "health_stat",
+            "ap_stat"
+          ],
+          "groups": [
+            "ap",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:overlord-s-bloodmail",
+          "pools": [
+            "health_stat",
+            "ad_stat"
+          ],
+          "groups": [
+            "ad",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:phage",
+          "pools": [
+            "personal_movement_effect"
+          ],
+          "groups": [
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:phantom-dancer",
+          "pools": [
+            "personal_attack_speed_effect",
+            "attack_counter_events",
+            "movement_stat",
+            "personal_movement_effect"
+          ],
+          "groups": [
+            "attack_frequency",
+            "damage_delivery",
+            "mobility_cc"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:pickaxe",
+          "pools": [
+            "ad_stat"
+          ],
+          "groups": [
+            "ad"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:plated-steelcaps",
+          "pools": [
+            "armor",
+            "basic_attack_defense"
+          ],
+          "groups": [
+            "health_defense",
+            "target_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:quicksilver-sash",
+          "pools": [
+            "magic_resistance",
+            "slow_resistance",
+            "self_cleanse"
+          ],
+          "groups": [
+            "health_defense",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:rabadon-s-deathcap",
+          "pools": [
+            "ap_stat",
+            "ap_amplifier"
+          ],
+          "groups": [
+            "ap"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:radiant-virtue",
+          "pools": [
+            "armor",
+            "magic_resistance",
+            "ally_protection",
+            "health_stat",
+            "ability_haste_stat",
+            "health_heal_own_max",
+            "periodic_ally_heal"
+          ],
+          "groups": [
+            "cooldown",
+            "health_defense",
+            "other_ally"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:randuin-s-omen",
+          "pools": [
+            "armor",
+            "crit_defense",
+            "health_stat",
+            "personal_movement_effect",
+            "slow_resistance"
+          ],
+          "groups": [
+            "health_defense",
+            "mobility_cc",
+            "target_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:rapid-firecannon",
+          "pools": [
+            "attack_speed",
+            "crit_chance",
+            "energized_items",
+            "target_range_change",
+            "movement_stat"
+          ],
+          "groups": [
+            "attack_frequency",
+            "critical",
+            "damage_delivery",
+            "mobility_cc"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:recurve-bow",
+          "pools": [
+            "attack_speed",
+            "on_hit"
+          ],
+          "groups": [
+            "attack_frequency",
+            "damage_delivery"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:redemption",
+          "pools": [
+            "heal_shield_power",
+            "ally_protection",
+            "true_damage_packet",
+            "health_stat",
+            "ap_stat",
+            "ability_haste_stat",
+            "health_damage_target_max",
+            "periodic_ally_heal"
+          ],
+          "groups": [
+            "ap",
+            "damage_delivery",
+            "cooldown",
+            "magic_item_damage",
+            "health_defense",
+            "healing",
+            "other_ally"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:relic-shield",
+          "pools": [
+            "health_stat"
+          ],
+          "groups": [
+            "health_defense"
+          ],
+          "owner_capture_refs": [
+            "1Vaf48VAmkmrRR5gT9Z4yGyvP-J-A6fwr",
+            "1DGjH87DnTKdJ0iskjx85JRKWwvV-G4qn",
+            "1DN4aAbz1L-OGTHXGsRBsl7BEF5QYrDSN",
+            "1cnXuU39AmtKuh48ycOh-MbvnuQEUbxxB"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:riftmaker",
+          "pools": [
+            "true_modifier",
+            "health_stat",
+            "ap_stat",
+            "personal_combat_amp",
+            "combat_ramp"
+          ],
+          "groups": [
+            "ap",
+            "health_defense",
+            "damage_amp",
+            "temporal"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:ring-of-revelation",
+          "pools": [
+            "ability_haste_stat"
+          ],
+          "groups": [
+            "cooldown"
+          ],
+          "owner_capture_refs": [
+            "1-_j2IcWRFOio8w5n0qXgyN9vSAsMyp-J"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:rod-of-ages",
+          "pools": [
+            "health_stat",
+            "mana_stat",
+            "ap_stat",
+            "mana_refund",
+            "mana_spend_heal"
+          ],
+          "groups": [
+            "ap",
+            "health_defense",
+            "healing",
+            "mana"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:ruby-crystal",
+          "pools": [],
+          "groups": [
+            "health_defense"
+          ],
+          "supplement": "Owner health +150; W missing-health curve unresolved.",
+          "supplement_claim_ids": [
+            "itembreadth-7.3-item-ruby-crystal-price-20261209"
+          ],
+          "owner_capture_refs": [
+            "1rN0B4AyfqsVOyVBamSiCudi5LWsObA1A"
+          ],
+          "prior_targeted": false,
+          "state": "owner_documentary_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:runaan-s-hurricane",
+          "pools": [
+            "attack_speed",
+            "extra_on_hit",
+            "movement_stat"
+          ],
+          "groups": [
+            "attack_frequency",
+            "damage_delivery",
+            "mobility_cc"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:rylai-s-crystal-scepter",
+          "pools": [
+            "health_stat",
+            "ap_stat",
+            "basic_ability_cast_trigger",
+            "slow_delivery"
+          ],
+          "groups": [
+            "ap",
+            "spellblade",
+            "health_defense",
+            "debuff_delivery"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:seeker-s-armguard",
+          "pools": [
+            "armor",
+            "ap_stat"
+          ],
+          "groups": [
+            "ap",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:seraph-s-embrace",
+          "pools": [
+            "self_shield",
+            "mana_stat",
+            "ap_stat",
+            "ability_haste_stat",
+            "max_mana_to_ap",
+            "max_mana_to_shield",
+            "mana_refund"
+          ],
+          "groups": [
+            "ap",
+            "cooldown",
+            "health_defense",
+            "mana"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:serpent-s-fang",
+          "pools": [
+            "ad_stat",
+            "shield_suppression"
+          ],
+          "groups": [
+            "ad",
+            "debuff_delivery"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:serrated-dirk",
+          "pools": [
+            "flat_armor_pen",
+            "ad_stat"
+          ],
+          "groups": [
+            "ad",
+            "physical_offense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:serylda-s-grudge",
+          "pools": [
+            "percent_armor_pen",
+            "ad_stat",
+            "slow_delivery"
+          ],
+          "groups": [
+            "ad",
+            "physical_offense",
+            "debuff_delivery"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:sheen",
+          "pools": [
+            "ability_haste_stat",
+            "basic_ability_cast_trigger"
+          ],
+          "groups": [
+            "spellblade",
+            "cooldown"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:shurelya-s-battlesong",
+          "pools": [
+            "ap_stat",
+            "ability_haste_stat",
+            "movement_stat",
+            "ally_movement_effect"
+          ],
+          "groups": [
+            "ap",
+            "cooldown",
+            "mobility_cc",
+            "other_ally"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:spear-of-shojin",
+          "pools": [
+            "health_stat",
+            "ad_stat",
+            "basic_haste",
+            "basic_ability_cast_trigger"
+          ],
+          "groups": [
+            "ad",
+            "spellblade",
+            "cooldown",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:spectral-sickle",
+          "pools": [],
+          "groups": [
+            "ad",
+            "ap",
+            "other_ally"
+          ],
+          "supplement": "Owner adaptive stat and tribute with nearby ally, qualifying champion/structure damage; Q marks and P secondary charge multiplicity unproven.",
+          "supplement_claim_ids": [
+            "itemdepth2-3.4-item-spectral-sickle-effect-gold-per-trigger-20261209",
+            "itemdepth2-3.4-item-spectral-sickle-effect-rule-20261209",
+            "itemdepth2-3.4-item-spectral-sickle-price-20261209",
+            "itemdepth2-4.3-item-spectral-sickle-effect-charge-recharge-20261209",
+            "itemdepth2-4.3-item-spectral-sickle-effect-gold-per-trigger-20261209",
+            "itemdepth2-4.3-item-spectral-sickle-effect-heal-range-20261209",
+            "itemdepth2-4.3-item-spectral-sickle-effect-max-charges-20261209",
+            "itemdepth2-4.3-item-spectral-sickle-effect-quest-gold-20261209",
+            "itemdepth2-4.3-item-spectral-sickle-effect-rule-20261209",
+            "itemdepth2-4.3-item-spectral-sickle-price-20261209"
+          ],
+          "owner_capture_refs": [
+            "1WSnC20pnhSMlGQYNVe9S8VfEsB6YCPUN",
+            "15DES2GsBtRPkiPfdLTE63kPiEeDSxfqf",
+            "1K4_v_7UBuu9BerWZIhkESIuoLh2_vA0J",
+            "1zdhhetsZY711kJgexFp5e1t6ILNPO0H2"
+          ],
+          "prior_targeted": false,
+          "state": "owner_documentary_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:spectre-s-cowl",
+          "pools": [
+            "magic_resistance",
+            "health_stat"
+          ],
+          "groups": [
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:spellslinger-s-shoes",
+          "pools": [
+            "flat_magic_pen",
+            "percent_magic_pen",
+            "ap_stat"
+          ],
+          "groups": [
+            "ap",
+            "magic_item_damage"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:staff-of-flowing-water",
+          "pools": [
+            "heal_shield_power",
+            "ability_haste_stat",
+            "ally_ap_haste_buff",
+            "damage_after_heal_chain"
+          ],
+          "groups": [
+            "cooldown",
+            "healing",
+            "other_ally"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:statikk-shiv",
+          "pools": [
+            "energized_items",
+            "secondary_delivery"
+          ],
+          "groups": [
+            "damage_delivery"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:sterak-s-gage",
+          "pools": [
+            "self_shield",
+            "health_stat",
+            "health_shield_bonus",
+            "tenacity_stat"
+          ],
+          "groups": [
+            "health_defense",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:stormrazor",
+          "pools": [
+            "energized_items",
+            "personal_movement_effect"
+          ],
+          "groups": [
+            "damage_delivery",
+            "mobility_cc"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:stormsurge",
+          "pools": [
+            "ap_stat",
+            "secondary_delivery",
+            "enemy_death_branch",
+            "movement_stat"
+          ],
+          "groups": [
+            "ap",
+            "damage_delivery",
+            "mobility_cc",
+            "temporal"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:stridebreaker",
+          "pools": [
+            "attack_speed",
+            "health_stat",
+            "ad_stat",
+            "total_ad_damage_coeff",
+            "personal_movement_effect",
+            "slow_delivery"
+          ],
+          "groups": [
+            "ad",
+            "attack_frequency",
+            "magic_item_damage",
+            "health_defense",
+            "mobility_cc",
+            "debuff_delivery"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:sundered-sky",
+          "pools": [
+            "special_crit",
+            "health_stat",
+            "ad_stat",
+            "ability_haste_stat",
+            "attack_counter_events"
+          ],
+          "groups": [
+            "ad",
+            "critical",
+            "damage_delivery",
+            "cooldown",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:sunfire-aegis",
+          "pools": [],
+          "groups": [
+            "temporal",
+            "magic_item_damage"
+          ],
+          "supplement": "7.3 combat-start periodic burn, old attack Flametouch removed; no P or Q mark as separate periodic tick.",
+          "supplement_claim_ids": [
+            "itemdepth2-7.0-item-sunfire-aegis-effect-purchase-exclusivity-20261209",
+            "riftitem-7.3-item-sunfire-aegis-effect-immolate-damage-20261209",
+            "riftitem-7.3-item-sunfire-aegis-effect-immolate-minion-multiplier-range-20261209",
+            "riftitem-7.3-item-sunfire-aegis-effect-immolate-monster-multiplier-20261209",
+            "targeted-7.3-item-sunfire-aegis-effect-rule-20261209",
+            "wide5-2.2a-item-sunfire-aegis-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "prior_targeted": false,
+          "state": "historical_single_item_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:tear-of-the-goddess",
+          "pools": [
+            "mana_stat",
+            "ability_haste_stat"
+          ],
+          "groups": [
+            "cooldown",
+            "mana"
+          ],
+          "owner_capture_refs": [
+            "1_s6DDkECTG2HT8WvkrVL8wAm28c-zr6y"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:terminus",
+          "pools": [
+            "percent_armor_pen",
+            "percent_magic_pen",
+            "attack_speed",
+            "on_hit",
+            "ad_stat",
+            "documented_magic_onhit"
+          ],
+          "groups": [
+            "ad",
+            "attack_frequency",
+            "damage_delivery",
+            "physical_offense",
+            "magic_item_damage"
+          ],
+          "prior_targeted": true,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:the-collector",
+          "pools": [
+            "ad_stat"
+          ],
+          "groups": [
+            "ad"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:thornmail",
+          "pools": [
+            "armor",
+            "wounds",
+            "health_stat",
+            "health_damage_bonus"
+          ],
+          "groups": [
+            "magic_item_damage",
+            "health_defense",
+            "debuff_delivery"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:titanic-hydra",
+          "pools": [
+            "health_stat",
+            "ad_stat"
+          ],
+          "groups": [
+            "ad",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:trinity-force",
+          "pools": [
+            "attack_speed",
+            "health_stat",
+            "ad_stat",
+            "ability_haste_stat",
+            "basic_ability_cast_trigger",
+            "personal_movement_effect"
+          ],
+          "groups": [
+            "ad",
+            "attack_frequency",
+            "spellblade",
+            "cooldown",
+            "health_defense",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:unending-despair",
+          "pools": [
+            "health_stat",
+            "periodic_enemy_damage"
+          ],
+          "groups": [
+            "health_defense",
+            "temporal"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:vampiric-scepter",
+          "pools": [
+            "lifesteal",
+            "ad_stat"
+          ],
+          "groups": [
+            "ad",
+            "healing"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:verdant-barrier",
+          "pools": [
+            "ap_stat",
+            "spell_denial"
+          ],
+          "groups": [
+            "ap",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:void-amethyst",
+          "pools": [
+            "percent_magic_pen",
+            "ap_stat"
+          ],
+          "groups": [
+            "ap",
+            "magic_item_damage"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:void-staff",
+          "pools": [
+            "percent_magic_pen",
+            "ap_stat"
+          ],
+          "groups": [
+            "ap",
+            "magic_item_damage"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:warden-s-mail",
+          "pools": [
+            "armor",
+            "attack_speed_slow"
+          ],
+          "groups": [
+            "health_defense",
+            "target_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:warmog-s-armor",
+          "pools": [
+            "health_stat",
+            "ability_haste_stat",
+            "health_heal_own_max",
+            "combat_exit_recovery"
+          ],
+          "groups": [
+            "cooldown",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:whispering-circlet",
+          "pools": [
+            "heal_shield_power",
+            "health_stat",
+            "mana_stat",
+            "max_mana_to_heal_shield_power",
+            "mana_charge_events",
+            "mana_refund"
+          ],
+          "groups": [
+            "health_defense",
+            "healing",
+            "mana",
+            "other_ally"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:winged-moonplate",
+          "pools": [
+            "health_stat",
+            "movement_stat"
+          ],
+          "groups": [
+            "health_defense",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:winter-s-approach",
+          "pools": [
+            "health_stat",
+            "mana_charge_events",
+            "mana_refund"
+          ],
+          "groups": [
+            "health_defense",
+            "mana"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:wit-s-end",
+          "pools": [],
+          "groups": [
+            "damage_delivery",
+            "attack_frequency",
+            "mobility_cc"
+          ],
+          "supplement": "7.3 on-hit magic and AS/tenacity fields; no undocumented heal or secondary eligibility.",
+          "supplement_claim_ids": [
+            "7.3-wits-as",
+            "7.3-wits-onhit",
+            "7.3-wits-tenacity",
+            "accel-7.3-item-wit-s-end-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "prior_targeted": true,
+          "state": "historical_single_item_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:yordle-trap",
+          "pools": [],
+          "groups": [
+            "mobility_cc"
+          ],
+          "supplement": "Only historical movement coefficient; trap target/credit and exact trigger remain source-limited.",
+          "supplement_claim_ids": [
+            "itembreadth-7.2-item-yordle-trap-effect-movement-speed-ratio-20261209",
+            "itembreadth-7.2-item-yordle-trap-price-20261209"
+          ],
+          "owner_capture_refs": [],
+          "prior_targeted": false,
+          "state": "historical_single_item_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:youmuu-s-ghostblade",
+          "pools": [
+            "combat_exit_recovery",
+            "movement_stat",
+            "personal_movement_effect"
+          ],
+          "groups": [
+            "health_defense",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:yun-tal-wildarrows",
+          "pools": [
+            "attack_speed",
+            "personal_attack_speed_effect",
+            "ad_stat",
+            "attack_counter_events",
+            "attack_cd_recovery",
+            "crit_growth"
+          ],
+          "groups": [
+            "ad",
+            "attack_frequency",
+            "critical",
+            "damage_delivery",
+            "cooldown"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:zeal",
+          "pools": [
+            "attack_speed",
+            "crit_chance",
+            "movement_stat"
+          ],
+          "groups": [
+            "attack_frequency",
+            "critical",
+            "mobility_cc"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:zeke-s-convergence",
+          "pools": [
+            "armor",
+            "magic_resistance",
+            "health_stat",
+            "ability_haste_stat",
+            "ultimate_haste",
+            "periodic_enemy_damage",
+            "slow_delivery"
+          ],
+          "groups": [
+            "cooldown",
+            "health_defense",
+            "debuff_delivery",
+            "temporal"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:zhonya-s-hourglass",
+          "pools": [
+            "armor",
+            "ap_stat"
+          ],
+          "groups": [
+            "ap",
+            "health_defense"
+          ],
+          "prior_targeted": false,
+          "state": "reference_role_routed",
+          "current_admission": false,
+          "actual_result": null
+        }
+      ],
+      "noncatalog_candidates": [
+        {
+          "item_id": "item:fimbulwinter",
+          "source_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "patches": [
+            "7.3"
+          ],
+          "state": "noncatalog_candidate_source_limited",
+          "finding": "Keep distinct from Winter's Approach; mana conversion/shield and impairment trigger possible only with separately established scope. Yi R slow immunity is not an outgoing impairment. Do not alias or infer purchase.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:mejai-s-soulstealer",
+          "source_pointer": "knowledge/item_single_review.json#depth_review.integrated_field_pass.rows",
+          "patches": [
+            "4.4",
+            "4.4a"
+          ],
+          "state": "noncatalog_candidate_source_limited",
+          "finding": "Historical publisher candidate, not in pinned 175; takedown/AP role to be reviewed only after identity/scope; do not infer R credit or current shop.",
+          "actual_result": null,
+          "current_admission": false
+        }
+      ],
+      "targeted_depth": [
+        {
+          "item_id": "item:blade-of-the-ruined-king",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "finding": "Separate Ruined Strike on-hit from Drain's champion-hit counter. Owner tooltip 9% melee current HP (min 15; monster max 100) overrides older 7.3 8.5% for same visible field. Drain 3 attack/ability hits, slow 30% for 1.5s, 30s CD. With supplied target HP=1000/700, raw on-hit 90/63; not a same-hit sequence. Q may satisfy ability predicate only if accepted event, not all marks.",
+          "claim_ids": [
+            "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209"
+          ],
+          "owner_capture_refs": [
+            "037ca854d61ff89c6d4e9310a68aafeb68db00b824a046a7c6de3b748a8f68c8"
+          ],
+          "residual": "P secondary eligibility, health sampling before/after primary, per-mark Drain count, monster cap; keep raw on-hit separate from E.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:guinsoo-s-rageblade",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "R"
+          ],
+          "finding": "7.3 four 8% AS stacks; extra on-hit every third attack at max. 4*.08=.32 bonus AS. Not a new primary attack, P stack, Q refund, or E proc by default.",
+          "claim_ids": [
+            "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "residual": "Does trigger attack advance full-stack counter, delayed event, secondary P carry, extra E eligibility?",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:dusk-and-dawn",
+          "slots": [
+            "P",
+            "Q",
+            "W",
+            "E",
+            "R"
+          ],
+          "finding": "7.3 cast arms next attack, Spellblade ICD 1.5s, delayed on-hit distinct. At supplied base AD 100/AP 30/bonus HP 200, raw magic 78 and heal 9, excluding extra on-hit.",
+          "claim_ids": [
+            "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "residual": "E cast reset and item ICD boundary; no W heal/Spellblade heal conflation or recursively armed proc.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:navori-quickblades",
+          "slots": [
+            "P",
+            "Q",
+            "W",
+            "E"
+          ],
+          "finding": "7.1b historical 15% remaining basic cooldown per basic attack. At c=10s and 1s Q refund: .85*(10-1)=7.65 vs .85*10-1=7.5s. 2.4b publisher explicitly notes Yi-Navori synergy but describes an older item version; 7.3 lists stat changes only, not current refund confirmation.",
+          "claim_ids": [
+            "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "residual": "No actual ordering, secondary credit, zero floor, or 7.3h continuity selected.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:spear-of-shojin",
+          "slots": [
+            "Q",
+            "W",
+            "E",
+            "R"
+          ],
+          "finding": "5.0 ultimate-cast basic ability haste modifier for 8s, eligible takedown refresh; R active extension and Shojin buff refresh are distinct clocks.",
+          "claim_ids": [
+            "breadth-5.0-item-spear-of-shojin-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "residual": "No multiplication with ordinary haste or automatic refresh from any item kill.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:experimental-hexplate",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "R"
+          ],
+          "finding": "7.0 ultimate cast gives 50% AS and 20% MS for 8s. Active R duration and item buff duration are distinct; ordinary AS cap may bind. No MS stacking formula inferred.",
+          "claim_ids": [
+            "itembreadth-7.0-item-experimental-hexplate-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "residual": "R duration extension does not establish Hexplate refresh; cast timing and cap overrides unknown.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:fiendhunter-bolts",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "R"
+          ],
+          "finding": "7.3 next three attacks after ultimate within eight seconds, ICD 45s; special forced crit or alternative true damage if already crit. Do not apply to Q marks or E packet by association.",
+          "claim_ids": [
+            "riftitem-7.3-item-fiendhunter-bolts-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "residual": "P secondary consumes charge? ordinary crit versus forced crit branch and target-specific timing.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:yun-tal-wildarrows",
+          "slots": [
+            "P",
+            "Q",
+            "R"
+          ],
+          "finding": "7.3 permanent crit cap 25%, separate attack speed Flurry and attack/crit recovery. P second hit, Q special crit and Flurry event have distinct predicates.",
+          "claim_ids": [
+            "riftitem-7.3-item-yun-tal-wildarrows-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "residual": "Whether crit reduction replaces ordinary reduction; no Q or P phantom event credit.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:the-collector",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "R"
+          ],
+          "finding": "7.3 historical execute starts at 5% max HP, increments .1 percentage point and +25 gold. At n=10 accepted execute increments threshold 6% if linear accumulation and no cap; not live result. R takedown credit separate.",
+          "claim_ids": [
+            "accel-7.3-item-the-collector-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "residual": "Threshold sampling, E and item damage trigger, attribution, simultaneous deaths.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:black-cleaver",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "finding": "7.1g five stack cap 30% target armor reduction; target state distinct from Yi personal penetration. E raw true damage not multiplied by armor shred; Q/P physical packet eligible only under independently established stack rule.",
+          "claim_ids": [
+            "breadth-7.1g-item-black-cleaver-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "residual": "Stack acquisition per Q mark/P secondary and first-hit order.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:sunfire-aegis",
+          "slots": [
+            "P",
+            "Q",
+            "W",
+            "E",
+            "R"
+          ],
+          "finding": "7.3 periodic combat damage, old Flametouch removed. With bonus HP 400, raw tick 26 magic; monster factor 1.30 =>33.8; no repeated tick per Q mark.",
+          "claim_ids": [
+            "targeted-7.3-item-sunfire-aegis-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "residual": "Combat start/end, Q untargetable periodic effects, tick phase, rounding.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:serylda-s-grudge",
+          "slots": [
+            "Q",
+            "E",
+            "R"
+          ],
+          "finding": "7.3 slow eligible damaging active ability or empowered attack below 60% target HP, not an arbitrary true-damage packet. R own slow immunity does not remove Yi's outgoing slow.",
+          "claim_ids": [
+            "itembreadth-7.3-item-serylda-s-grudge-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "residual": "Q per-mark low-health sampling, E empowered attack classification, first-hit threshold.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:wit-s-end",
+          "slots": [
+            "P",
+            "E",
+            "R"
+          ],
+          "finding": "7.3 40 magic on-hit, 50% AS, 20% tenacity. Keep magic packet separate from P physical and E true; no historical healing effect carried forward.",
+          "claim_ids": [
+            "accel-7.3-item-wit-s-end-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "residual": "P secondary on-hit, attack counter, tenacity/hard-CC interruption.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:immortal-shieldbow",
+          "slots": [
+            "P",
+            "W",
+            "R"
+          ],
+          "finding": "7.3g historical melee shield endpoints 380–700; no interpolation or old crit-scaling formula carried forward. W mitigation, shield threshold and Lifeline ordering distinct.",
+          "claim_ids": [
+            "core-c2c3-7.3g-immortal-shieldbow-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "residual": "Threshold, duration, cooldown, shield-before-W and overflow unknown.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:redemption",
+          "slots": [
+            "W",
+            "R"
+          ],
+          "finding": "7.0 periodic-heal reference and 7.2 active-area reference conflict/variant boundary: do not combine; self W, ally area heal and R takedown credit separate.",
+          "claim_ids": [
+            "assetdepth-7.2-item-redemption-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "residual": "Standard Rift identity versus ARAM variant and active/periodic lineage.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:spellslinger-s-shoes",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "finding": "7.2 extra true damage to minions on qualifying attack/active ability; do not extend to champions or monsters or each Q mark automatically.",
+          "claim_ids": [
+            "assetdepth-7.2-item-spellslinger-s-shoes-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "residual": "Minion-target event class and repeated delivery.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:serpent-s-fang",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "W"
+          ],
+          "finding": "Historical enemy shield debuff affects shields, not W direct healing; 3.4 and 4.4 ratios differ, no current selection.",
+          "claim_ids": [
+            "breadth-4.4-item-serpent-s-fang-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "residual": "Damage event, first application, existing shield, historical coefficient conflict.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:executioner-s-calling",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "W"
+          ],
+          "finding": "Historical physical damage applies wounds; separate outgoing P/Q eligible physical event from E true. Enemy item interface wounds affects W heal only when debuff active; no 7.3h coefficient assumed.",
+          "claim_ids": [
+            "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209"
+          ],
+          "owner_capture_refs": [],
+          "residual": "Per-packet eligibility, debuff refresh, W modifier timing.",
+          "actual_result": null,
+          "current_admission": false
+        }
+      ],
+      "owner_depth": [
+        {
+          "item_id": "item:tear-of-the-goddess",
+          "finding": "Owner +200 max mana, 10% spend refund, +5 charge, 3 activations/10s, 700 cap and family limit 1. If an eligible cast spends 60 mana, refund 6; if three accepted charge events in a permitted window, +15 max mana before cap. No charge per Q mark, E cost or same-event refund/charge order inferred.",
+          "owner_capture_refs": [
+            "1_s6DDkECTG2HT8WvkrVL8wAm28c-zr6y"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:relic-shield",
+          "finding": "Owner tribute requires nearby ally; qualifying basic attack/ability damage to champion or structure, charge consumption, minion gold recipient and quest upgrade separated. No P double charge, Q marks multi-credit or jungle gold bypass.",
+          "owner_capture_refs": [
+            "1Vaf48VAmkmrRR5gT9Z4yGyvP-J-A6fwr",
+            "1DGjH87DnTKdJ0iskjx85JRKWwvV-G4qn",
+            "1DN4aAbz1L-OGTHXGsRBsl7BEF5QYrDSN",
+            "1cnXuU39AmtKuh48ycOh-MbvnuQEUbxxB"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:spectral-sickle",
+          "finding": "Owner adaptive branch AD or AP, same tribute predicates; do not credit P/Q multiple times or both AD/AP concurrently.",
+          "owner_capture_refs": [
+            "1WSnC20pnhSMlGQYNVe9S8VfEsB6YCPUN",
+            "15DES2GsBtRPkiPfdLTE63kPiEeDSxfqf",
+            "1K4_v_7UBuu9BerWZIhkESIuoLh2_vA0J",
+            "1zdhhetsZY711kJgexFp5e1t6ILNPO0H2"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:black-mist-scythe",
+          "finding": "Owner upgrade-only, adaptive growth +2 AD or +4 AP per accepted interval, caps 20/40; health growth separate. No direct purchase or simultaneous stat growth.",
+          "owner_capture_refs": [
+            "1dvJNTpucJd7jYmH6gbcxpxRP3tkBRK6-",
+            "1pL6-z6rJX_ouEC4pE_ZKqgZmTqP4UVXO"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "item_id": "item:bulwark-of-the-mountain",
+          "finding": "Owner upgrade-only, +25 HP per interval capped 250, adaptive branch exclusive, movement toward selected partner separate from R buff.",
+          "owner_capture_refs": [
+            "1nWzDcUwsVxryqNr7LZPnhE9GqinjBvpN",
+            "1orBnqquw668oqcfjYziamSDahgkOkTmf"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
+      ],
+      "source_recheck": [
+        {
+          "source_id": "riot_global",
+          "locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4b/",
+          "section": "Master Yi",
+          "patch": "2.4b",
+          "retrieved_at": "2026-12-11",
+          "finding": "Historical direct publisher acknowledgment of Yi/Navori synergy; no present item mechanics inferred."
+        },
+        {
+          "source_id": "riot_global",
+          "locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "section": "Items / Navori Quickblades, Blade of the Ruined King, Guinsoo, At Wit's End",
+          "patch": "7.3",
+          "retrieved_at": "2026-12-11",
+          "finding": "Navori section changes price, AS and movement speed only; confirms separate BORK Drain vs on-hit, Rageblade and Wit's End delivery; owner BORK 9% melee preferred for matching visible field."
+        }
+      ],
+      "metrics": {
+        "historical_catalog": 175,
+        "prior_targeted": 25,
+        "role_routed": 175,
+        "newly_routed": 150,
+        "pool_membership_routed": 160,
+        "supplemented_without_pool": 15,
+        "unrouted": 0,
+        "shared_groups": 18,
+        "existing_pools": 93,
+        "role_links": 475,
+        "separate_noncatalog": 2,
+        "targeted_depth_cases": 18,
+        "owner_cases": 5,
+        "owner_item_identities": 15,
+        "exact_current_admissions": 0,
+        "verified_gameplay_results": 0,
+        "ledger_added": 0
+      },
+      "remaining": [
+        "Deepen residual per-event eligibility for priority items and check exact field/source lineage, not 875 Cartesian rows.",
+        "Review items with specialized effects beyond shared positive roles; two noncatalog candidates remain separate.",
+        "No new client, no current patch verification, no runtime/scoring/pin/protected data/main/release changes."
+      ],
+      "external_empirical_deferred": true,
+      "runtime_activation_allowed": false,
+      "release_admitted": false
     }
   }
 }

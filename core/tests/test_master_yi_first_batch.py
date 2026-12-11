@@ -114,3 +114,46 @@ class MasterYiFirstBatchTests(unittest.TestCase):
         self.assertFalse(x["runtime_activation_allowed"] or x["release_admitted"])
         self.assertTrue(x["external_empirical_deferred"])
         self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")
+
+    def test_yi_item_role_depth(self):
+        b = load("management/backlog.json")["active_development"]
+        x = b["master_yi_item_role_depth"]
+        cat = set(load("knowledge/consumer_demand.json")["item_rift_scope"]["catalog_ids"])
+        item = load("knowledge/item_pair_resolution.json")
+        pools = {k:v["members"] for e in ("root_rule_expansion","scaling_context_expansion","temporal_event_expansion") for k,v in item[e]["pools"].items()}
+        groups = {g["id"]:g for g in x["groups"]}
+        gp = [k for g in groups.values() for k in g["pools"]]
+        self.assertEqual(set(gp), set(pools))
+        self.assertEqual(len(gp), len(set(gp)))
+        rows = x["identity_routes"]
+        self.assertEqual(len(rows), len(cat))
+        self.assertEqual({r["item_id"] for r in rows}, cat)
+        ids = {r["id"]:r["entity_id"] for r in load("knowledge/research.json")["records"]}
+        prior = {r["item_id"] for r in b["master_yi_documentary_pairs_item_start"]["item_start"]["selected_items"]}
+        self.assertEqual({r["item_id"] for r in rows if r["prior_targeted"]}, prior)
+        for r in rows:
+            expected = {k for k,v in pools.items() if r["item_id"] in v}
+            self.assertEqual(set(r["pools"]), expected)
+            self.assertTrue(r["groups"] and set(r["groups"]) <= groups.keys())
+            self.assertTrue({g["id"] for g in groups.values() if expected.intersection(g["pools"])} <= set(r["groups"]))
+            if not expected:
+                self.assertTrue(r["supplement"] and (r["supplement_claim_ids"] or r["owner_capture_refs"]))
+            self.assertTrue(all(ids[i] == r["item_id"] for i in r.get("supplement_claim_ids", [])))
+            self.assertFalse(r["current_admission"])
+            self.assertIsNone(r["actual_result"])
+        extra = {r["item_id"] for r in x["noncatalog_candidates"]}
+        candidates = {r["entity_id"] for r in load("knowledge/item_single_review.json")["depth_review"]["integrated_field_pass"]["rows"]}
+        self.assertEqual(extra, candidates-cat)
+        self.assertEqual(x["metrics"]["role_routed"], len(cat))
+        self.assertEqual(x["metrics"]["unrouted"], 0)
+        self.assertEqual(x["metrics"]["role_links"], sum(len(r["groups"]) for r in rows))
+        for c in x["targeted_depth"]:
+            self.assertTrue(c["residual"] and c["finding"])
+            self.assertTrue(all(ids[i] == c["item_id"] for i in c["claim_ids"]))
+            self.assertFalse(c["current_admission"])
+            self.assertIsNone(c["actual_result"])
+        for c in x["owner_depth"]:
+            self.assertTrue(c["owner_capture_refs"] and c["item_id"] in cat)
+            self.assertFalse(c["current_admission"])
+        self.assertFalse(x["runtime_activation_allowed"] or x["release_admitted"])
+        self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")
