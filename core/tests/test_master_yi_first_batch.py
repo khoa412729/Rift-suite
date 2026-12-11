@@ -273,3 +273,42 @@ class MasterYiFirstBatchTests(unittest.TestCase):
         self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")
         self.assertTrue(x["external_empirical_deferred"])
         self.assertEqual(b["master_yi_item_documentary_qa"]["acceptance"]["verified_commit"], x["baseline"])
+
+    def test_yi_spell_and_multi_component_documentary_review(self):
+        b = load("management/backlog.json")["active_development"]
+        x = b["master_yi_spell_documentary_review"]
+        d = load("knowledge/consumer_demand.json")["spell_pair_resolution"]
+        o = load("evidence/owner_client_tooltip_intake_2026-12-10.json")
+        l = load("knowledge/research.json")["records"]
+        owner = {}
+        for f in next(z for z in o["folders"] if "spell" in z["name"].lower())["files"]:
+            e = f["sample"]
+            i = o["reconciliation"]["identity_aliases"][e["entity_candidate"]]["entity_id"]
+            owner.setdefault(i, set()).add((f["id"], e["entity_candidate"]))
+        self.assertEqual(len(x["rows"]), 9)
+        self.assertEqual({z["spell_id"] for z in x["rows"]}, set(d["catalog"]))
+        for z in x["rows"]:
+            i = z["spell_id"]
+            self.assertEqual({(p["file_id"], p["label"]) for p in z["owner_refs"]}, owner[i])
+            self.assertEqual(set(z["historical_rule_ids"]), {p["id"] for p in l if p["entity_id"] == i and p["field"] == "effect.rule"})
+            self.assertTrue(z["finding"] and z["residual"])
+            self.assertTrue(set(z["slots"]) <= set("PQWER"))
+            self.assertFalse(z["current_admission"])
+            self.assertIsNone(z["actual_result"])
+        self.assertEqual([z["spell_id"] for z in x["rows"] if z["disposition"] == "arena_capture_excluded_standard_unresolved"], ["spell:teleport"])
+        self.assertFalse(x["runtime_activation_allowed"] or x["release_admitted"])
+        self.assertEqual(b["master_yi_rune_documentary_review"]["acceptance"]["verified_commit"], x["baseline"])
+        m = b["master_yi_multi_component_start"]
+        items = {z["item_id"] for z in b["master_yi_item_role_depth"]["identity_routes"]}
+        runes = {z["rune_id"] for z in b["master_yi_rune_documentary_review"]["rows"]}
+        spells = set(d["catalog"]) - {"spell:teleport"}
+        self.assertEqual(len({z["id"] for z in m["scenarios"]}), m["metrics"]["scenarios"])
+        for z in m["scenarios"]:
+            self.assertTrue(z["items"] and set(z["items"]) <= items)
+            self.assertTrue(z["runes"] and set(z["runes"]) <= runes)
+            self.assertTrue(z["spells"] and set(z["spells"]) <= spells)
+            self.assertTrue(z["finding"] and z["residual"] and set(z["slots"]) <= set("PQWER"))
+            self.assertFalse(z["current_admission"])
+            self.assertIsNone(z["actual_result"])
+        self.assertFalse(m["runtime_activation_allowed"] or m["release_admitted"])
+        self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")

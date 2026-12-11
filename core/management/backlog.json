@@ -865,9 +865,9 @@
     "active_batch": "C1/C2 Master Yi individual research",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "master_yi_rune_documentary_review_candidate_native_ci_pending",
+    "status": "master_yi_spell_and_multi_component_start_candidate_native_ci_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify Yi × rune CI, then targeted reference follow-up if actionable; Yi × spell and same-owner multi-component. No inter-champion expansion.",
+    "next": "Verify CI, close bounded Yi × spell if passed, deepen Yi same-owner multi-component family routing and temporal exception review; no other champions.",
     "tested_commit": "82138b04dc410fc94cae49bed3deedb07b09deae",
     "core_ci": 48725422164,
     "acceleration": {
@@ -15670,13 +15670,793 @@
         "new_external_reads": 0
       },
       "acceptance": {
-        "state": "bounded_documentary_review_candidate",
+        "state": "bounded_documentary_technical_accepted",
         "remaining": "P/Q hit dedup, E damage class, thresholds/order, legality and event scope; all residuals preserved",
-        "next": "After exact CI, targeted new source follow-up where plausible; Yi × spell then same-owner multi-component."
+        "next": "After exact CI, targeted new source follow-up where plausible; Yi × spell then same-owner multi-component.",
+        "verified_commit": "e7cbcf7f13ff8b9276da61262c8655f14eff74b7",
+        "verified_ci": [
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48742423900,
+            "head_sha": "e7cbcf7f13ff8b9276da61262c8655f14eff74b7",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite core QA",
+            "id": 48742424123,
+            "head_sha": "e7cbcf7f13ff8b9276da61262c8655f14eff74b7",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48742423855,
+            "head_sha": "e7cbcf7f13ff8b9276da61262c8655f14eff74b7",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48742423869,
+            "head_sha": "e7cbcf7f13ff8b9276da61262c8655f14eff74b7",
+            "conclusion": "success"
+          }
+        ],
+        "source_followup": "Targeted publisher and WR-specific discovery search did not establish P/Q stack multiplicity or current E packet eligibility. Retain source-limited; no repeated broad search."
       },
       "external_empirical_deferred": true,
       "runtime_activation_allowed": false,
       "release_admitted": false
+    },
+    "master_yi_spell_documentary_review": {
+      "date": "2026-12-11",
+      "baseline": "e7cbcf7f13ff8b9276da61262c8655f14eff74b7",
+      "prior_ci": [
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48742423900,
+          "head_sha": "e7cbcf7f13ff8b9276da61262c8655f14eff74b7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite core QA",
+          "id": 48742424123,
+          "head_sha": "e7cbcf7f13ff8b9276da61262c8655f14eff74b7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48742423855,
+          "head_sha": "e7cbcf7f13ff8b9276da61262c8655f14eff74b7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48742423869,
+          "head_sha": "e7cbcf7f13ff8b9276da61262c8655f14eff74b7",
+          "conclusion": "success"
+        }
+      ],
+      "scope": "Nine historical spell identities, eight standard documentary candidates and one Arena capture excluded. No inter-champion ability expansion.",
+      "rows": [
+        {
+          "spell_id": "spell:barrier",
+          "slots": [
+            "Q",
+            "W"
+          ],
+          "finding": "Self shield 120–560 for 2.5s, no level interpolation. Q target denial and W guard separately constrain incoming packets; shield does not itself heal or guarantee channel protection.",
+          "residual": "Cast during Q/W, shield sampling versus W mitigation, shield expiry.",
+          "owner_refs": [
+            {
+              "file_id": "196MGRnCDJwyBFhwEcodzge27OFvyjMn5",
+              "label": "Lá Chắn / Barrier"
+            }
+          ],
+          "historical_rule_ids": [
+            "spells1-6.0-barrier-effect-rule-20261209"
+          ],
+          "disposition": "bounded_standard_documentary_candidate",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "spell_id": "spell:cleanse",
+          "slots": [
+            "Q",
+            "W",
+            "R"
+          ],
+          "finding": "Removes eligible CC and spell debuffs, immunity 0.25s; R slow immunity is not all CC immunity. Q untargetability not cleanse; W interruption may already have occurred.",
+          "residual": "Displacement/suppression exceptions, cleanse during channel/untargetability and immunity ordering.",
+          "owner_refs": [
+            {
+              "file_id": "1xXKxqG_YvN07ky28lCKLbjrSyWxS9Snf",
+              "label": "Thanh Tẩy / Cleanse"
+            }
+          ],
+          "historical_rule_ids": [
+            "breadth-6.0-spell-cleanse-effect-rule-20261209",
+            "spells1-6.0d-cleanse-effect-rule-20261209"
+          ],
+          "disposition": "bounded_standard_documentary_candidate",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "spell_id": "spell:exhaust",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "W",
+            "R"
+          ],
+          "finding": "Own cast applies enemy slow and outgoing damage reduction; incoming enemy cast applies 35% decaying slow and 40% damage reduction for 2.5s. R slow immunity candidate distinct from damage reduction; E true eligibility unknown. Own slow can be candidate outgoing impairment for named item/rune predicates.",
+          "residual": "True damage exclusion, cast during Q/W, slow classification and application timing.",
+          "owner_refs": [
+            {
+              "file_id": "1-KehM9gZWFfBOeoq8wDafd4_cxLKA-Hq",
+              "label": "Exhaust / Kiệt Sức"
+            }
+          ],
+          "historical_rule_ids": [
+            "spells1-3.1-exhaust-effect-rule-20261209",
+            "spells1-6.0-exhaust-effect-rule-20261209"
+          ],
+          "disposition": "bounded_standard_documentary_candidate",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "spell_id": "spell:flash",
+          "slots": [
+            "Q",
+            "W"
+          ],
+          "finding": "Short teleport with 150s cooldown; Q is targeted untargetable movement, not established eligible untargeted dash. Historical 2.5 Flash dash-transfer rule cannot be generalized to Q.",
+          "residual": "Q/W cast availability, channel cancellation, terrain and pending mark destination.",
+          "owner_refs": [
+            {
+              "file_id": "1pM_14x1owjUmpEgaaVkkatdeccvzlLcZ",
+              "label": "Tốc Biến / Flash"
+            }
+          ],
+          "historical_rule_ids": [
+            "spells1-2.5-flash-effect-rule-20261209"
+          ],
+          "disposition": "bounded_standard_documentary_candidate",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "spell_id": "spell:ghost",
+          "slots": [
+            "R"
+          ],
+          "finding": "8s initial duration, decays to 25% movement bonus, accepted takedown extends by 6s and refreshes effect. R extension and Ghost extension independent; no summed percent or common clock.",
+          "residual": "Initial speed, cap, credit, simultaneous expiry and refresh.",
+          "owner_refs": [
+            {
+              "file_id": "174j_pH3BNyk5uMsraAmIO-GGUQM_C0jq",
+              "label": "Tốc Hành / Ghost"
+            }
+          ],
+          "historical_rule_ids": [
+            "spells1-2.2-ghost-effect-rule-20261209"
+          ],
+          "disposition": "bounded_standard_documentary_candidate",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "spell_id": "spell:heal",
+          "slots": [
+            "W",
+            "R"
+          ],
+          "finding": "Self and eligible nearby ally heal 110–400 and 30% movement for 2s; previous Heal multiplier .5 if applicable. W direct healing separate; R movement modifier separate.",
+          "residual": "Cast legality in W/Q, healing penalty window, self/ally threshold and speed cap.",
+          "owner_refs": [
+            {
+              "file_id": "1ljbt71Qn7AH2ZRyKjVAd56GhBoohkYrj",
+              "label": "Hồi Máu / Heal"
+            }
+          ],
+          "historical_rule_ids": [
+            "spells1-3.1-heal-effect-rule-20261209",
+            "spells1-6.0-heal-effect-rule-20261209"
+          ],
+          "disposition": "bounded_standard_documentary_candidate",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "spell_id": "spell:ignite",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "W",
+            "R"
+          ],
+          "finding": "Five-second champion true-damage payload 72–380, wounds 60%, target vision. Incoming wounds may modify W healing, R immunity does not establish debuff immunity. Own lethal Ignite may yield accepted champion takedown, not basic attack or ability hit by itself.",
+          "residual": "Tick cadence, reveal type, healing sample, R credit and cast restrictions.",
+          "owner_refs": [
+            {
+              "file_id": "1yCComF6IC3G05lal7DD3vk05wmoAI1yN",
+              "label": "Thiêu Đốt / Ignite"
+            }
+          ],
+          "historical_rule_ids": [
+            "spells1-3.1-ignite-effect-rule-20261209",
+            "spells1-2.4-ignite-effect-rule-20261209"
+          ],
+          "disposition": "bounded_standard_documentary_candidate",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "spell_id": "spell:smite",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "W",
+            "R"
+          ],
+          "finding": "Monster/minion cast true damage 600/1000/1400 at consumed resource thresholds 8/20. Monster attack burn and healing separate from cast; two charges and 45s charge interval distinct from resource. Upgraded champion cast 40 true damage and 25% speed steal 2s; not P stack or Q refund by default. Ordinary monster incoming multiplier .5; no epic application. Historical Q monster coefficient separate from current Smite, no mixed-patch damage total.",
+          "residual": "Q cast overlap and mark attribution, P/E monster attack credit, burn coefficient base and timing, monster heal, upgrade order and R champion credit.",
+          "owner_refs": [
+            {
+              "file_id": "1mpWLJWAbAjoGdZ8sDvJ8gALm4fli0yiD",
+              "label": "Trừng Phạt / Smite"
+            },
+            {
+              "file_id": "14J1iK77GHMFK8hG4KusDZIwMIaenQrCP",
+              "label": "Trừng Phạt / Smite"
+            },
+            {
+              "file_id": "1gPzvlUPfJX5t-H0P0mmQRnj3zsEA6O9z",
+              "label": "Trừng Phạt / Smite"
+            },
+            {
+              "file_id": "1S16mMOTN6sGBHxzPohp61xJXoLvhERqO",
+              "label": "Trừng Phạt / Smite"
+            },
+            {
+              "file_id": "1118UcDPDMwSZzePA7QbqEa4G8kfZfGyp",
+              "label": "Trừng Phạt / Smite"
+            }
+          ],
+          "historical_rule_ids": [
+            "wide5-3.2-spell-smite-effect-rule-20261209",
+            "spells1-7.3-smite-effect-rule-20261209",
+            "spells1-7.3a-smite-effect-rule-20261209",
+            "spells1-7.3f-smite-effect-rule-20261209",
+            "assetdepth-3.1-spell-smite-effect-rule-20261209"
+          ],
+          "disposition": "bounded_standard_documentary_candidate",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "spell_id": "spell:teleport",
+          "slots": [
+            "Q",
+            "W"
+          ],
+          "finding": "Owner capture displays Arena only; historical 6.2 spell kept separate. No positive standard Rift spell route and no equivalence to equipment enchant. Q/W interactions not assigned current values.",
+          "residual": "Current standard identity and mode legality; excluded source cannot supply numbers.",
+          "owner_refs": [
+            {
+              "file_id": "1j8kqH4F5BAyJEnJIoJ70s9grbqedc-Zf",
+              "label": "Dịch Chuyển / Teleport"
+            }
+          ],
+          "historical_rule_ids": [
+            "spells1-6.2-teleport-effect-rule-20261209"
+          ],
+          "disposition": "arena_capture_excluded_standard_unresolved",
+          "actual_result": null,
+          "current_admission": false
+        }
+      ],
+      "source_review": {
+        "publisher": {
+          "source_id": "riot_global",
+          "locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-3-2b/",
+          "section": "Champion changes / Master Yi / Alpha Strike",
+          "patch": "3.2b",
+          "region": "global",
+          "mode": "standard_balance",
+          "retrieved_at": "2026-12-11",
+          "finding": "Historical Q bonus monster damage changed to 95/125/155/185 by rank; no current continuity or Smite cast overlap established.",
+          "ledger_admitted": false
+        },
+        "discovery": {
+          "locators": [
+            "https://liquipedia.net/wildrift/Master_Yi",
+            "https://wiki.leagueoflegends.com/en-us/WR%3AMaster_Yi",
+            "https://www.wildriftfire.com/guide/master-yi"
+          ],
+          "kind": "search_excerpt_discovery_only",
+          "finding": "No explicit supported Q/Smite or W/Flash cast legality or rune hit multiplicity established; no independence or current verification claim."
+        }
+      },
+      "conditional_examples": [
+        {
+          "id": "ghost",
+          "expression": "8+6=14s",
+          "condition": "one accepted extension before expiry, ignore elapsed time; no actual max duration claim"
+        },
+        {
+          "id": "heal",
+          "expression": "400*.5=200",
+          "condition": "upper endpoint and eligible prior-Heal penalty, before other modifiers"
+        },
+        {
+          "id": "ignite_w",
+          "expression": "100*(1-.6)=40",
+          "condition": "100 eligible pre-wounds W healing with wounds active, no additional modifiers"
+        },
+        {
+          "id": "smite_charges",
+          "expression": "2*1400=2800",
+          "condition": "two independently eligible upgraded monster casts, no simultaneous cast or target HP claim"
+        },
+        {
+          "id": "smite_monster",
+          "expression": "200*.5=100",
+          "condition": "ordinary monster and accepted multiplier, before separately unresolved W order"
+        },
+        {
+          "id": "exhaust",
+          "expression": "200*(1-.4)=120",
+          "condition": "eligible damage packet; no E true damage eligibility inferred"
+        }
+      ],
+      "metrics": {
+        "catalog": 9,
+        "standard_candidates": 8,
+        "mode_excluded": 1,
+        "owner_matched": 9,
+        "slot_links_standard": 25,
+        "unreviewed": 0,
+        "ledger_added": 0,
+        "current_admissions": 0
+      },
+      "external_empirical_deferred": true,
+      "runtime_activation_allowed": false,
+      "release_admitted": false,
+      "acceptance": {
+        "state": "bounded_documentary_candidate",
+        "remaining": "Cast availability, pending event order, exact damage eligibility, target credit and patch continuity"
+      }
+    },
+    "master_yi_multi_component_start": {
+      "date": "2026-12-11",
+      "baseline": "e7cbcf7f13ff8b9276da61262c8655f14eff74b7",
+      "scope": "Initial same-owner Yi-specific event-chain questions over named components. External recipients/attackers only generic actor roles; no other champion skills. Not exhaustive Cartesian coverage, no legality certification.",
+      "references": [
+        "master_yi_item_role_depth",
+        "master_yi_item_exception_depth",
+        "master_yi_item_documentary_qa",
+        "master_yi_rune_documentary_review",
+        "master_yi_spell_documentary_review",
+        "knowledge/item_spell_rune_resolution.json#bounded_nonchampion_acceptance"
+      ],
+      "scenarios": [
+        {
+          "id": "attack_counter",
+          "slots": [
+            "P",
+            "E",
+            "Q",
+            "R"
+          ],
+          "items": [
+            "item:guinsoo-s-rageblade",
+            "item:blade-of-the-ruined-king"
+          ],
+          "runes": [
+            "rune:lethal-tempo"
+          ],
+          "spells": [
+            "spell:smite"
+          ],
+          "finding": "Keep primary, P secondary, extra on-hit delivery, E rider and rune stack separate; monster Smite cannot grant champion-only rune stacks. R AS changes cadence.",
+          "residual": "P secondary and phantom delivery eligibility; champion upgraded Smite is not basic attack.",
+          "state": "conditional_reference_route",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "attack_amp",
+          "slots": [
+            "P",
+            "E"
+          ],
+          "items": [
+            "item:blade-of-the-ruined-king",
+            "item:terminus"
+          ],
+          "runes": [
+            "rune:empowerment"
+          ],
+          "spells": [
+            "spell:exhaust"
+          ],
+          "finding": "Three accepted basic attacks can trigger rune; item physical/on-hit packets and E true remain separate. Incoming Exhaust damage modifier applied only if packet eligible.",
+          "residual": "P counter, shred and true modifier order.",
+          "state": "conditional_reference_route",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "cooldown_refund",
+          "slots": [
+            "P",
+            "Q",
+            "R"
+          ],
+          "items": [
+            "item:navori-quickblades"
+          ],
+          "runes": [
+            "rune:phase-rush",
+            "rune:transcendence"
+          ],
+          "spells": [
+            "spell:flash"
+          ],
+          "finding": "Separate normal haste from Q flat refund, item and rune proportional refunds, R takedown reset; Flash is independent spell clock.",
+          "residual": "Eligibility and order; Phase Rush and Transcendence legality not assumed.",
+          "state": "conditional_reference_route",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "crit",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "items": [
+            "item:infinity-edge",
+            "item:immortal-shieldbow"
+          ],
+          "runes": [
+            "rune:coup-de-grace"
+          ],
+          "spells": [
+            "spell:ignite"
+          ],
+          "finding": "Ordinary attack and Q special crit predicates separate; E and Ignite true packets not automatically crit or amplified.",
+          "residual": "Q crit formula, threshold and true modifier.",
+          "state": "conditional_reference_route",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "takedown",
+          "slots": [
+            "Q",
+            "R",
+            "W"
+          ],
+          "items": [
+            "item:death-s-dance"
+          ],
+          "runes": [
+            "rune:triumph"
+          ],
+          "spells": [
+            "spell:ghost"
+          ],
+          "finding": "Same accepted champion death can route separate owner credits; R reset/extension, Ghost extension, debt clear and heals are independent clocks.",
+          "residual": "Kill vs assist, damage-within-window and healing sample.",
+          "state": "conditional_reference_route",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "movement",
+          "slots": [
+            "Q",
+            "R"
+          ],
+          "items": [
+            "item:dead-man-s-plate"
+          ],
+          "runes": [
+            "rune:celerity",
+            "rune:nimbus-cloak"
+          ],
+          "spells": [
+            "spell:ghost"
+          ],
+          "finding": "Movement bonuses and momentum distance distinct; Q displacement not automatically movement charge; R/Ghost/Nimbus speed cap unknown.",
+          "residual": "Movement bucket, expiry, R slow immunity and charge.",
+          "state": "conditional_reference_route",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "sustain",
+          "slots": [
+            "P",
+            "E",
+            "W"
+          ],
+          "items": [
+            "item:bloodthirster",
+            "item:riftmaker"
+          ],
+          "runes": [
+            "rune:legend-bloodline",
+            "rune:revitalize"
+          ],
+          "spells": [
+            "spell:heal"
+          ],
+          "finding": "Attack lifesteal, omnivamp, direct W and Heal use separate bases; eligible healing modifiers applied once per rule.",
+          "residual": "True/AoE eligibility, full HP cap, previous Heal penalty.",
+          "state": "conditional_reference_route",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "threshold_shield",
+          "slots": [
+            "Q",
+            "W"
+          ],
+          "items": [
+            "item:sterak-s-gage",
+            "item:mantle-of-the-twelfth-hour"
+          ],
+          "runes": [
+            "rune:nullifying-orb"
+          ],
+          "spells": [
+            "spell:barrier"
+          ],
+          "finding": "Incoming accepted damage crosses HP thresholds independently; W mitigation may affect crossing, Barrier active shield no threshold.",
+          "residual": "Lifeline group purchase restriction, shield order and temporary HP; deliberately structural conflict candidate.",
+          "state": "structural_conflict_candidate",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "cc",
+          "slots": [
+            "Q",
+            "W",
+            "R"
+          ],
+          "items": [
+            "item:quicksilver-sash",
+            "item:mercury-s-treads"
+          ],
+          "runes": [
+            "rune:perseverance"
+          ],
+          "spells": [
+            "spell:cleanse"
+          ],
+          "finding": "R slow immunity distinct from cleanse, tenacity and spell denial; incoming hard CC can interrupt W if eligible.",
+          "residual": "Active access, CC exception matrix and Q/W cast legality.",
+          "state": "conditional_reference_route",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "outgoing_impairment",
+          "slots": [
+            "R"
+          ],
+          "items": [
+            "item:dead-man-s-plate",
+            "item:yordle-trap"
+          ],
+          "runes": [
+            "rune:cheap-shot"
+          ],
+          "spells": [
+            "spell:exhaust"
+          ],
+          "finding": "Outgoing impairment may qualify for Catcher or Cheap Shot only with accepted owner/target event; R self immunity not trigger.",
+          "residual": "Item slow, Exhaust credit and same-hit order.",
+          "state": "conditional_reference_route",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "jungle",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "W"
+          ],
+          "items": [
+            "item:blade-of-the-ruined-king"
+          ],
+          "runes": [
+            "rune:legend-alacrity"
+          ],
+          "spells": [
+            "spell:smite"
+          ],
+          "finding": "Monster attack event, Q spell damage, E on-hit and Smite cast/burn separate. Champion-only rune procs not inferred from camp kills.",
+          "residual": "Monster/epic scope, damage cap and burn tick attribution.",
+          "state": "conditional_reference_route",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "resource",
+          "slots": [
+            "P",
+            "Q",
+            "W"
+          ],
+          "items": [
+            "item:muramana"
+          ],
+          "runes": [
+            "rune:manaflow-band"
+          ],
+          "spells": [
+            "spell:smite"
+          ],
+          "finding": "Max mana growth, mana-spend effects, jungle burn and Q cost distinct; no cost per Q mark and no automatic Smite mana trigger.",
+          "residual": "Mana sampling, charge and item formula scope.",
+          "state": "conditional_reference_route",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "ally_heal",
+          "slots": [
+            "W"
+          ],
+          "items": [
+            "item:harmonic-echo",
+            "item:ardent-censer"
+          ],
+          "runes": [
+            "rune:font-of-life"
+          ],
+          "spells": [
+            "spell:heal"
+          ],
+          "finding": "W self heal does not meet explicit other-ally requirement; accepted Heal ally recipient may be independent route. Echo initial self-heal unresolved.",
+          "residual": "Ally target and health exclusions, chain recursion.",
+          "state": "conditional_reference_route",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "cast_vs_damage",
+          "slots": [
+            "R"
+          ],
+          "items": [
+            "item:malignance",
+            "item:experimental-hexplate"
+          ],
+          "runes": [
+            "rune:axiom-arcanist"
+          ],
+          "spells": [
+            "spell:ghost"
+          ],
+          "finding": "R cast may meet cast-only predicate, not damaging-ultimate predicate; R native stats not heal/shield/damage amp. Axiom R remaining cooldown separate.",
+          "residual": "Cast vs damage, active extension vs fresh cast.",
+          "state": "conditional_reference_route",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "relocation",
+          "slots": [
+            "Q"
+          ],
+          "items": [
+            "item:hextech-rocketbelt"
+          ],
+          "runes": [
+            "rune:sudden-impact"
+          ],
+          "spells": [
+            "spell:flash"
+          ],
+          "finding": "Three independent relocation events, only eligible dash/leap/teleport activates rune; Q untargetability not stealth.",
+          "residual": "Activation attribution, item active/boot access, same-hit order.",
+          "state": "conditional_reference_route",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "damage_threshold",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "items": [
+            "item:the-collector"
+          ],
+          "runes": [
+            "rune:dark-harvest"
+          ],
+          "spells": [
+            "spell:ignite"
+          ],
+          "finding": "Low-HP rune gate, item execution and delayed Ignite have independent predicates; do not merge death attribution with R reset.",
+          "residual": "Pre/post hit threshold, execute credit, reset timing.",
+          "state": "conditional_reference_route",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "defensive_packet",
+          "slots": [
+            "Q",
+            "W"
+          ],
+          "items": [
+            "item:death-s-dance"
+          ],
+          "runes": [
+            "rune:bone-plating"
+          ],
+          "spells": [
+            "spell:exhaust"
+          ],
+          "finding": "Damage dealt reduction, W incoming mitigation, bone-plating flat block and item deferred debt distinct. No universal order.",
+          "residual": "True damage bypass, debt basis and trigger grouping.",
+          "state": "conditional_reference_route",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "turret",
+          "slots": [
+            "P",
+            "E",
+            "R"
+          ],
+          "items": [
+            "item:hullbreaker"
+          ],
+          "runes": [
+            "rune:demolish"
+          ],
+          "spells": [
+            "spell:ghost"
+          ],
+          "finding": "Third turret attack requires accepted turret attack identity; R/Ghost mobility not counter; item turret damage distinct.",
+          "residual": "P secondary, E turret damage and item trigger threshold.",
+          "state": "conditional_reference_route",
+          "actual_result": null,
+          "current_admission": false
+        }
+      ],
+      "metrics": {
+        "scenarios": 18,
+        "component_instances": 66,
+        "current_admissions": 0,
+        "verified_results": 0
+      },
+      "external_empirical_deferred": true,
+      "runtime_activation_allowed": false,
+      "release_admitted": false,
+      "acceptance": {
+        "state": "initial_targeted_routes_candidate",
+        "next": "Map material Yi item/rune/spell shared event families with exact identities and bounded topology, deepen ordering exceptions; no blanket triple closure."
+      }
     }
   }
 }
