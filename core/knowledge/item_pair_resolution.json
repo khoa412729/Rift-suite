@@ -9458,5 +9458,4004 @@
       "elapsed_time": null,
       "net_new_verified_fields": 0
     }
+  },
+  "scaling_context_expansion": {
+    "baseline": "33b98a8cf127fb9628d0db2bb54d9078ab94c22d",
+    "policy": "Extend existing root-rule receipt using exact card and ledger references; roles and stat buckets explicit. Source differences preserved. Historical positive membership is not current shop availability or confirmed interaction. Conditional sensitivities are mathematical examples, not gameplay evidence. No new data copies.",
+    "pools": {
+      "health_stat": {
+        "members": {
+          "item:abyssal-mask": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-abyssal-mask-stats-health-20261209"
+            }
+          ],
+          "item:amaranth-s-twinguard": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.3-item-amaranth-s-twinguard-stats-health-20261209"
+            }
+          ],
+          "item:armored-advance": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-armored-advance-stats-health-20261209"
+            }
+          ],
+          "item:bami-s-cinder": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/bamis-cinder"
+            }
+          ],
+          "item:bloodletter-s-curse": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-bloodletter-s-curse-stats-health-20261209"
+            }
+          ],
+          "item:catalyst-of-aeons": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/catalyst-of-aeons"
+            }
+          ],
+          "item:chainlaced-crushers": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-chainlaced-crushers-stats-health-20261209"
+            }
+          ],
+          "item:chempunk-chainsword": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/chempunk-chainsword"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "wide5-4.4b-item-chempunk-chainsword-stats-health-20261209"
+            }
+          ],
+          "item:cosmic-drive": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-cosmic-drive-stats-health-20261209"
+            }
+          ],
+          "item:dawnshroud": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/dawnshroud"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-4.0-item-dawnshroud-stats-health-20261209"
+            }
+          ],
+          "item:diadem-of-songs": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-diadem-of-songs-stats-health-20261209"
+            }
+          ],
+          "item:divine-sunderer": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/divine-sunderer"
+            }
+          ],
+          "item:dusk-and-dawn": [
+            {
+              "kind": "ledger",
+              "claim_id": "targeted-7.3-item-dusk-and-dawn-stats-health-20261209"
+            }
+          ],
+          "item:echoes-of-helia": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-echoes-of-helia-stats-health-20261209"
+            }
+          ],
+          "item:edge-of-night": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/edge-of-night"
+            }
+          ],
+          "item:experimental-hexplate": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/experimental-hexplate"
+            }
+          ],
+          "item:force-of-nature": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.3-item-force-of-nature-stats-health-20261209"
+            }
+          ],
+          "item:gargoyle-stoneplate": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/gargoyle-stoneplate"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-gargoyle-stoneplate-stats-health-20261209"
+            }
+          ],
+          "item:giant-s-belt": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/giants-belt"
+            }
+          ],
+          "item:goredrinker": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/goredrinker"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-goredrinker-stats-health-20261209"
+            }
+          ],
+          "item:harmonic-echo": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.3-item-harmonic-echo-stats-health-20261209"
+            }
+          ],
+          "item:haunting-guise": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.2-item-haunting-guise-stats-health-20261209"
+            }
+          ],
+          "item:heartsteel": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/heartsteel"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "breadth-5.0-item-heartsteel-stats-health-20261209"
+            }
+          ],
+          "item:hextech-alternator": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth-4.4-item-hextech-alternator-stats-health-20261209"
+            }
+          ],
+          "item:hextech-rocketbelt": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/hextech-rocketbelt"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "7.3f-rocketbelt-hp"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-hextech-rocketbelt-stats-health-20261209"
+            }
+          ],
+          "item:hollow-radiance": [
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-7.0-item-hollow-radiance-stats-health-20261209"
+            }
+          ],
+          "item:hullbreaker": [
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-3.1-item-hullbreaker-stats-health-20261209"
+            }
+          ],
+          "item:iceborn-gauntlet": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/iceborn-gauntlet"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-3.2a-item-iceborn-gauntlet-stats-health-20261209"
+            }
+          ],
+          "item:jaurim-s-fist": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/jaurims-fist"
+            }
+          ],
+          "item:kaenic-rookern": [
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-6.0-item-kaenic-rookern-stats-health-20261209"
+            }
+          ],
+          "item:kindlegem": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/kindlegem"
+            }
+          ],
+          "item:knight-s-vow": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/knights-vow"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-knight-s-vow-stats-health-20261209"
+            }
+          ],
+          "item:liandry-s-torment": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-liandry-s-torment-stats-health-20261209"
+            }
+          ],
+          "item:locket-of-the-iron-solari": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/locket-of-the-iron-solari"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "7.3b-locket-health"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-locket-of-the-iron-solari-stats-health-20261209"
+            }
+          ],
+          "item:mantle-of-the-twelfth-hour": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/mantle-of-the-twelfth-hour"
+            }
+          ],
+          "item:mercury-s-treads": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/mercurys-treads"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-mercury-s-treads-stats-health-20261209"
+            }
+          ],
+          "item:mikael-s-blessing": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/mikaels-blessing"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-mikael-s-blessing-stats-health-20261209"
+            }
+          ],
+          "item:morellonomicon": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-morellonomicon-stats-health-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "wide5-4.4b-item-morellonomicon-stats-health-20261209"
+            }
+          ],
+          "item:oblivion-orb": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/oblivion-orb"
+            }
+          ],
+          "item:oceanid-s-trident": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth-4.4-item-oceanid-s-trident-stats-health-20261209"
+            }
+          ],
+          "item:overlord-s-bloodmail": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.0d-item-overlord-s-bloodmail-stats-health-20261209"
+            }
+          ],
+          "item:radiant-virtue": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/radiant-virtue"
+            }
+          ],
+          "item:randuin-s-omen": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/randuins-omen"
+            }
+          ],
+          "item:redemption": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-redemption-stats-health-20261209"
+            }
+          ],
+          "item:relic-shield": [
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-3.4-item-relic-shield-stats-health-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-4.3-item-relic-shield-stats-health-20261209"
+            }
+          ],
+          "item:riftmaker": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-riftmaker-stats-health-20261209"
+            }
+          ],
+          "item:rod-of-ages": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/rod-of-ages"
+            }
+          ],
+          "item:rylai-s-crystal-scepter": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/rylais-crystal-scepter"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-rylai-s-crystal-scepter-stats-health-20261209"
+            }
+          ],
+          "item:spear-of-shojin": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/spear-of-shojin"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "breadth-5.0-item-spear-of-shojin-stats-health-20261209"
+            }
+          ],
+          "item:spectre-s-cowl": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/spectres-cowl"
+            }
+          ],
+          "item:sterak-s-gage": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/steraks-gage"
+            }
+          ],
+          "item:stridebreaker": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/stridebreaker"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-7.2-item-stridebreaker-stats-health-20261209"
+            }
+          ],
+          "item:sundered-sky": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/sundered-sky"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-5.2-item-sundered-sky-stats-health-20261209"
+            }
+          ],
+          "item:thornmail": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/thornmail"
+            }
+          ],
+          "item:titanic-hydra": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth-5.0-item-titanic-hydra-stats-health-20261209"
+            }
+          ],
+          "item:trinity-force": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/trinity-force"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.1b-item-trinity-force-stats-health-20261209"
+            }
+          ],
+          "item:unending-despair": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.0d-item-unending-despair-stats-health-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.2e-item-unending-despair-stats-health-20261209"
+            }
+          ],
+          "item:warmog-s-armor": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/warmogs-armor"
+            }
+          ],
+          "item:whispering-circlet": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-whispering-circlet-stats-health-20261209"
+            }
+          ],
+          "item:winged-moonplate": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "health",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/winged-moonplate"
+            }
+          ],
+          "item:winter-s-approach": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.3-item-winter-s-approach-stats-health-20261209"
+            }
+          ],
+          "item:zeke-s-convergence": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-zeke-s-convergence-stats-health-20261209"
+            }
+          ]
+        }
+      },
+      "mana_stat": {
+        "members": {
+          "item:archangel-s-staff": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "mana",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/archangels-staff"
+            }
+          ],
+          "item:catalyst-of-aeons": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "mana",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/catalyst-of-aeons"
+            }
+          ],
+          "item:diadem-of-songs": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-diadem-of-songs-stats-mana-20261209"
+            }
+          ],
+          "item:frozen-heart": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "mana",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/frozen-heart"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.2-item-frozen-heart-stats-mana-20261209"
+            }
+          ],
+          "item:glacial-shroud": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "mana",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/glacial-shroud"
+            }
+          ],
+          "item:iceborn-gauntlet": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "mana",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/iceborn-gauntlet"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-3.2a-item-iceborn-gauntlet-stats-mana-20261209"
+            }
+          ],
+          "item:lost-chapter": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "mana",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/lost-chapter"
+            }
+          ],
+          "item:luden-s-echo": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-luden-s-echo-stats-mana-20261209"
+            }
+          ],
+          "item:manamune": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-manamune-stats-mana-20261209"
+            }
+          ],
+          "item:rod-of-ages": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "mana",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/rod-of-ages"
+            }
+          ],
+          "item:seraph-s-embrace": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "mana",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/seraphs-embrace"
+            }
+          ],
+          "item:tear-of-the-goddess": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-tear-of-the-goddess-stats-mana-20261209"
+            }
+          ],
+          "item:whispering-circlet": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-whispering-circlet-stats-mana-20261209"
+            }
+          ]
+        }
+      },
+      "ap_stat": {
+        "members": {
+          "item:aether-wisp": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/aether-wisp"
+            }
+          ],
+          "item:archangel-s-staff": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/archangels-staff"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-archangel-s-staff-stats-ability-power-20261209"
+            }
+          ],
+          "item:ardent-censer": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-ardent-censer-stats-ability-power-20261209"
+            }
+          ],
+          "item:bandleglass-mirror": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/bandleglass-mirror"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-bandleglass-mirror-stats-ability-power-20261209"
+            }
+          ],
+          "item:banshee-s-veil": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-banshee-s-veil-stats-ability-power-20261209"
+            }
+          ],
+          "item:blackfire-torch": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-blackfire-torch-stats-ability-power-20261209"
+            }
+          ],
+          "item:blasting-wand": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/blasting-wand"
+            }
+          ],
+          "item:bloodletter-s-curse": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-bloodletter-s-curse-stats-ability-power-20261209"
+            }
+          ],
+          "item:boots-of-mana": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/boots-of-mana"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-boots-of-mana-stats-ability-power-20261209"
+            }
+          ],
+          "item:cosmic-drive": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-cosmic-drive-stats-ability-power-20261209"
+            }
+          ],
+          "item:dusk-and-dawn": [
+            {
+              "kind": "ledger",
+              "claim_id": "targeted-7.3-item-dusk-and-dawn-stats-ability-power-20261209"
+            }
+          ],
+          "item:echoes-of-helia": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-echoes-of-helia-stats-ability-power-20261209"
+            }
+          ],
+          "item:fated-ashes": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/fated-ashes"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "7.3h-fated-ashes-ap"
+            }
+          ],
+          "item:fiendish-codex": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/fiendish-codex"
+            }
+          ],
+          "item:harmonic-echo": [
+            {
+              "kind": "ledger",
+              "claim_id": "7.3g-harmonic-ap"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.3-item-harmonic-echo-stats-ability-power-20261209"
+            }
+          ],
+          "item:hextech-alternator": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth-4.4-item-hextech-alternator-stats-ability-power-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "breadth-7.2-item-hextech-alternator-stats-ability-power-20261209"
+            }
+          ],
+          "item:hextech-rocketbelt": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/hextech-rocketbelt"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-hextech-rocketbelt-stats-ability-power-20261209"
+            }
+          ],
+          "item:horizon-focus": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/horizon-focus"
+            }
+          ],
+          "item:imperial-mandate": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.3-item-imperial-mandate-stats-ability-power-20261209"
+            }
+          ],
+          "item:infinity-orb": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/infinity-orb"
+            }
+          ],
+          "item:liandry-s-torment": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-liandry-s-torment-stats-ability-power-20261209"
+            }
+          ],
+          "item:lich-bane": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/lich-bane"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-lich-bane-stats-ability-power-20261209"
+            }
+          ],
+          "item:lost-chapter": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/lost-chapter"
+            }
+          ],
+          "item:luden-s-echo": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-luden-s-echo-stats-ability-power-20261209"
+            }
+          ],
+          "item:malignance": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-malignance-stats-ability-power-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "breadth-6.1-item-malignance-stats-ability-power-20261209"
+            }
+          ],
+          "item:morellonomicon": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-3.5-item-morellonomicon-stats-ability-power-20261209"
+            }
+          ],
+          "item:nashor-s-tooth": [
+            {
+              "kind": "ledger",
+              "claim_id": "targeted-7.3-item-nashor-s-tooth-stats-ability-power-20261209"
+            }
+          ],
+          "item:needlessly-large-rod": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/needlessly-large-rod"
+            }
+          ],
+          "item:oblivion-orb": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/oblivion-orb"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-2.4-item-oblivion-orb-stats-ability-power-20261209"
+            }
+          ],
+          "item:oceanid-s-trident": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-oceanid-s-trident-stats-ability-power-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "breadth-4.4-item-oceanid-s-trident-stats-ability-power-20261209"
+            }
+          ],
+          "item:rabadon-s-deathcap": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-rabadon-s-deathcap-stats-ability-power-20261209"
+            }
+          ],
+          "item:redemption": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/redemption"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-redemption-stats-ability-power-20261209"
+            }
+          ],
+          "item:riftmaker": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-riftmaker-stats-ability-power-20261209"
+            }
+          ],
+          "item:rod-of-ages": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/rod-of-ages"
+            }
+          ],
+          "item:rylai-s-crystal-scepter": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/rylais-crystal-scepter"
+            }
+          ],
+          "item:seeker-s-armguard": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-seeker-s-armguard-stats-ability-power-20261209"
+            }
+          ],
+          "item:seraph-s-embrace": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/seraphs-embrace"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-seraph-s-embrace-stats-ability-power-20261209"
+            }
+          ],
+          "item:shurelya-s-battlesong": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/shurelyas-battlesong"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-shurelya-s-battlesong-stats-ability-power-20261209"
+            }
+          ],
+          "item:spellslinger-s-shoes": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-spellslinger-s-shoes-stats-ability-power-20261209"
+            }
+          ],
+          "item:stormsurge": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-stormsurge-stats-ability-power-20261209"
+            }
+          ],
+          "item:verdant-barrier": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-verdant-barrier-stats-ability-power-20261209"
+            }
+          ],
+          "item:void-amethyst": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/void-amethyst"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-void-amethyst-stats-ability-power-20261209"
+            }
+          ],
+          "item:void-staff": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/void-staff"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-void-staff-stats-ability-power-20261209"
+            }
+          ],
+          "item:zhonya-s-hourglass": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ap",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/zhonyas-hourglass"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-zhonya-s-hourglass-stats-ability-power-20261209"
+            }
+          ]
+        }
+      },
+      "ad_stat": {
+        "members": {
+          "item:armorcrusher-boots": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/armorcrusher-boots"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-armorcrusher-boots-stats-attack-damage-20261209"
+            }
+          ],
+          "item:b-f-sword": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/b-f-sword"
+            }
+          ],
+          "item:blade-of-the-ruined-king": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/blade-of-the-ruined-king"
+            }
+          ],
+          "item:bloodthirster": [
+            {
+              "kind": "ledger",
+              "claim_id": "7.3-bloodthirster-ad"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "wide5-4.4b-item-bloodthirster-stats-attack_damage-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "wide5-4.2a-item-bloodthirster-stats-attack_damage-20261209"
+            }
+          ],
+          "item:boots-of-dynamism": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/boots-of-dynamism"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-boots-of-dynamism-stats-attack-damage-20261209"
+            }
+          ],
+          "item:caulfield-s-warhammer": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/caulfields-warhammer"
+            }
+          ],
+          "item:chempunk-chainsword": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/chempunk-chainsword"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "wide5-4.4b-item-chempunk-chainsword-stats-attack_damage-20261209"
+            }
+          ],
+          "item:death-s-dance": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/deaths-dance"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-death-s-dance-stats-attack-damage-20261209"
+            }
+          ],
+          "item:divine-sunderer": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/divine-sunderer"
+            }
+          ],
+          "item:duskblade-of-draktharr": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/duskblade-of-draktharr"
+            }
+          ],
+          "item:eclipse": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/eclipse"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "7.3f-eclipse-ad"
+            }
+          ],
+          "item:edge-of-night": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/edge-of-night"
+            }
+          ],
+          "item:essence-reaver": [
+            {
+              "kind": "ledger",
+              "claim_id": "7.3d-essence-ad"
+            }
+          ],
+          "item:experimental-hexplate": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/experimental-hexplate"
+            }
+          ],
+          "item:galeforce": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/galeforce"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-galeforce-stats-attack-damage-20261209"
+            }
+          ],
+          "item:goredrinker": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/goredrinker"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "7.3f-goredrinker-ad"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-goredrinker-stats-attack-damage-20261209"
+            }
+          ],
+          "item:guardian-angel": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/guardian-angel"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-guardian-angel-stats-attack-damage-20261209"
+            }
+          ],
+          "item:hearthbound-axe": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/hearthbound-axe"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-hearthbound-axe-stats-attack-damage-20261209"
+            }
+          ],
+          "item:hexdrinker": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/hexdrinker"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-4.4-item-hexdrinker-stats-attack-damage-20261209"
+            }
+          ],
+          "item:hexoptics-c44": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-hexoptics-c44-stats-attack-damage-20261209"
+            }
+          ],
+          "item:hullbreaker": [
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-3.1-item-hullbreaker-stats-attack-damage-20261209"
+            }
+          ],
+          "item:infinity-edge": [
+            {
+              "kind": "ledger",
+              "claim_id": "7.3-infinity-ad"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "breadth-7.1g-item-infinity-edge-stats-attack-damage-20261209"
+            }
+          ],
+          "item:jaurim-s-fist": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/jaurims-fist"
+            }
+          ],
+          "item:last-whisper": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/last-whisper"
+            }
+          ],
+          "item:lord-dominik-s-regard": [
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-7.1-item-lord-dominik-s-regard-stats-attack-damage-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-7.2b-item-lord-dominik-s-regard-stats-attack-damage-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-7.3-item-lord-dominik-s-regard-stats-attack-damage-20261209"
+            }
+          ],
+          "item:manamune": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-manamune-stats-attack-damage-20261209"
+            }
+          ],
+          "item:maw-of-malmortius": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/maw-of-malmortius"
+            }
+          ],
+          "item:mercurial-scimitar": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/mercurial-scimitar"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-mercurial-scimitar-stats-attack-damage-20261209"
+            }
+          ],
+          "item:mortal-reminder": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-mortal-reminder-stats-attack-damage-20261209"
+            }
+          ],
+          "item:muramana": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-muramana-stats-attack-damage-20261209"
+            }
+          ],
+          "item:noonquiver": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/noonquiver"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-noonquiver-stats-attack-damage-20261209"
+            }
+          ],
+          "item:overlord-s-bloodmail": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.0d-item-overlord-s-bloodmail-stats-attack-damage-20261209"
+            }
+          ],
+          "item:pickaxe": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/pickaxe"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.3-item-pickaxe-stats-attack-damage-20261209"
+            }
+          ],
+          "item:serpent-s-fang": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth-3.4-item-serpent-s-fang-stats-attack-damage-20261209"
+            }
+          ],
+          "item:serrated-dirk": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/serrated-dirk"
+            }
+          ],
+          "item:serylda-s-grudge": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-serylda-s-grudge-stats-attack-damage-20261209"
+            }
+          ],
+          "item:spear-of-shojin": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/spear-of-shojin"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "breadth-5.0-item-spear-of-shojin-stats-attack-damage-20261209"
+            }
+          ],
+          "item:stridebreaker": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/stridebreaker"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-7.2-item-stridebreaker-stats-attack-damage-20261209"
+            }
+          ],
+          "item:sundered-sky": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/sundered-sky"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-5.2-item-sundered-sky-stats-attack-damage-20261209"
+            }
+          ],
+          "item:terminus": [
+            {
+              "kind": "ledger",
+              "claim_id": "7.3-terminus-ad"
+            }
+          ],
+          "item:the-collector": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-the-collector-stats-attack-damage-20261209"
+            }
+          ],
+          "item:titanic-hydra": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth2-7.0d-item-titanic-hydra-stats-attack-damage-20261209"
+            }
+          ],
+          "item:trinity-force": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/trinity-force"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "targeted-7.3-item-trinity-force-stats-attack-damage-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "wide5-4.4b-item-trinity-force-stats-attack_damage-20261209"
+            }
+          ],
+          "item:vampiric-scepter": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ad",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/vampiric-scepter"
+            }
+          ],
+          "item:yun-tal-wildarrows": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-yun-tal-wildarrows-stats-attack-damage-20261209"
+            }
+          ]
+        }
+      },
+      "ability_haste_stat": {
+        "members": {
+          "item:archangel-s-staff": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/archangels-staff"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-archangel-s-staff-stats-ability-haste-20261209"
+            }
+          ],
+          "item:bami-s-cinder": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/bamis-cinder"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-bami-s-cinder-stats-ability-haste-20261209"
+            }
+          ],
+          "item:bandleglass-mirror": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/bandleglass-mirror"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-bandleglass-mirror-stats-ability-haste-20261209"
+            }
+          ],
+          "item:caulfield-s-warhammer": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/caulfields-warhammer"
+            }
+          ],
+          "item:chempunk-chainsword": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/chempunk-chainsword"
+            }
+          ],
+          "item:cosmic-drive": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-cosmic-drive-stats-ability-haste-20261209"
+            }
+          ],
+          "item:crimson-lucidity": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-crimson-lucidity-stats-ability-haste-20261209"
+            }
+          ],
+          "item:cryptbloom": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-cryptbloom-stats-ability-haste-20261209"
+            }
+          ],
+          "item:death-s-dance": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/deaths-dance"
+            }
+          ],
+          "item:divine-sunderer": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/divine-sunderer"
+            }
+          ],
+          "item:duskblade-of-draktharr": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/duskblade-of-draktharr"
+            }
+          ],
+          "item:echoes-of-helia": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-echoes-of-helia-stats-ability-haste-20261209"
+            }
+          ],
+          "item:eclipse": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/eclipse"
+            }
+          ],
+          "item:fiendish-codex": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/fiendish-codex"
+            }
+          ],
+          "item:forbidden-idol": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-forbidden-idol-stats-ability-haste-20261209"
+            }
+          ],
+          "item:frozen-heart": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/frozen-heart"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.2-item-frozen-heart-stats-ability-haste-20261209"
+            }
+          ],
+          "item:gargoyle-stoneplate": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/gargoyle-stoneplate"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-gargoyle-stoneplate-stats-ability-haste-20261209"
+            }
+          ],
+          "item:glacial-shroud": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/glacial-shroud"
+            }
+          ],
+          "item:goredrinker": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/goredrinker"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-goredrinker-stats-ability-haste-20261209"
+            }
+          ],
+          "item:harmonic-echo": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.3-item-harmonic-echo-stats-ability-haste-20261209"
+            }
+          ],
+          "item:heartsteel": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/heartsteel"
+            }
+          ],
+          "item:hextech-rocketbelt": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/hextech-rocketbelt"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-hextech-rocketbelt-stats-ability-haste-20261209"
+            }
+          ],
+          "item:hollow-radiance": [
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-7.0-item-hollow-radiance-stats-ability-haste-20261209"
+            }
+          ],
+          "item:horizon-focus": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/horizon-focus"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-horizon-focus-stats-ability-haste-20261209"
+            }
+          ],
+          "item:iceborn-gauntlet": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/iceborn-gauntlet"
+            }
+          ],
+          "item:ionian-boots-of-lucidity": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/ionian-boots-of-lucidity"
+            }
+          ],
+          "item:kindlegem": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/kindlegem"
+            }
+          ],
+          "item:knight-s-vow": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/knights-vow"
+            }
+          ],
+          "item:lich-bane": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/lich-bane"
+            }
+          ],
+          "item:locket-of-the-iron-solari": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/locket-of-the-iron-solari"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-locket-of-the-iron-solari-stats-ability-haste-20261209"
+            }
+          ],
+          "item:lost-chapter": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/lost-chapter"
+            }
+          ],
+          "item:luden-s-echo": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-luden-s-echo-stats-ability-haste-20261209"
+            }
+          ],
+          "item:manamune": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-manamune-stats-ability-haste-20261209"
+            }
+          ],
+          "item:mantle-of-the-twelfth-hour": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/mantle-of-the-twelfth-hour"
+            }
+          ],
+          "item:maw-of-malmortius": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/maw-of-malmortius"
+            }
+          ],
+          "item:mikael-s-blessing": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/mikaels-blessing"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-mikael-s-blessing-stats-ability-haste-20261209"
+            }
+          ],
+          "item:muramana": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-muramana-stats-ability-haste-20261209"
+            }
+          ],
+          "item:radiant-virtue": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/radiant-virtue"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-radiant-virtue-stats-ability-haste-20261209"
+            }
+          ],
+          "item:redemption": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/redemption"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-redemption-stats-ability-haste-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.0-item-redemption-stats-ability-haste-20261209"
+            }
+          ],
+          "item:ring-of-revelation": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-ring-of-revelation-stats-ability-haste-20261209"
+            }
+          ],
+          "item:seraph-s-embrace": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/seraphs-embrace"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-seraph-s-embrace-stats-ability-haste-20261209"
+            }
+          ],
+          "item:sheen": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/sheen"
+            }
+          ],
+          "item:shurelya-s-battlesong": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/shurelyas-battlesong"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-shurelya-s-battlesong-stats-ability-haste-20261209"
+            }
+          ],
+          "item:staff-of-flowing-water": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-staff-of-flowing-water-stats-ability-haste-20261209"
+            }
+          ],
+          "item:sundered-sky": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/sundered-sky"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-5.2-item-sundered-sky-stats-ability-haste-20261209"
+            }
+          ],
+          "item:tear-of-the-goddess": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-tear-of-the-goddess-stats-ability-haste-20261209"
+            }
+          ],
+          "item:trinity-force": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/trinity-force"
+            }
+          ],
+          "item:warmog-s-armor": [
+            {
+              "kind": "card",
+              "section": "stats",
+              "field": "ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/warmogs-armor"
+            }
+          ],
+          "item:zeke-s-convergence": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-zeke-s-convergence-stats-ability-haste-20261209"
+            }
+          ]
+        }
+      },
+      "max_mana_to_ad": {
+        "members": {
+          "item:manamune": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-manamune-effect-ad-max-mana-ratio-20261209"
+            }
+          ],
+          "item:muramana": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-muramana-effect-ad-max-mana-ratio-20261209"
+            }
+          ]
+        }
+      },
+      "max_mana_to_damage": {
+        "members": {
+          "item:muramana": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-muramana-effect-on-hit-max-mana-ratio-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-muramana-effect-ability-max-mana-ratio-melee-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-muramana-effect-ability-max-mana-ratio-ranged-20261209"
+            }
+          ]
+        }
+      },
+      "max_mana_to_ap": {
+        "members": {
+          "item:archangel-s-staff": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "ap_max_mana_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/archangels-staff"
+            }
+          ],
+          "item:seraph-s-embrace": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "ap_max_mana_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/seraphs-embrace"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-seraph-s-embrace-effect-ap-max-mana-ratio-20261209"
+            }
+          ]
+        }
+      },
+      "max_mana_to_shield": {
+        "members": {
+          "item:seraph-s-embrace": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "shield_max_mana_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/seraphs-embrace"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-seraph-s-embrace-effect-shield-max-mana-ratio-20261209"
+            }
+          ]
+        }
+      },
+      "max_mana_to_ally_heal": {
+        "members": {
+          "item:diadem-of-songs": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-diadem-of-songs-effect-diadem-heal-max-mana-ratio-20261209"
+            }
+          ]
+        }
+      },
+      "max_mana_to_heal_shield_power": {
+        "members": {
+          "item:diadem-of-songs": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-diadem-of-songs-effect-harmony-mana-ratio-20261209"
+            }
+          ],
+          "item:whispering-circlet": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-whispering-circlet-effect-harmony-mana-ratio-20261209"
+            }
+          ]
+        }
+      },
+      "ap_amplifier": {
+        "members": {
+          "item:rabadon-s-deathcap": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-rabadon-s-deathcap-effect-ap-amp-ratio-20261209"
+            }
+          ]
+        }
+      },
+      "ap_damage_coeff": {
+        "members": {
+          "item:dusk-and-dawn": [
+            {
+              "kind": "ledger",
+              "claim_id": "targeted-7.3-item-dusk-and-dawn-effect-spellblade-ap-ratio-20261209"
+            }
+          ],
+          "item:hextech-rocketbelt": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "damage_ap_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/hextech-rocketbelt"
+            }
+          ],
+          "item:lich-bane": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "spellblade_ap_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/lich-bane"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "7.3f-lich-ap"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-lich-bane-effect-spellblade-ap-ratio-20261209"
+            }
+          ]
+        }
+      },
+      "ap_heal_coeff": {
+        "members": {
+          "item:cryptbloom": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.2-item-cryptbloom-effect-heal-ap-ratio-20261209"
+            }
+          ]
+        }
+      },
+      "bonus_ad_damage_coeff": {
+        "members": {
+          "item:galeforce": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "damage_bonus_ad_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/galeforce"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-galeforce-effect-active-damage-bonus-ad-ratio-20261209"
+            }
+          ]
+        }
+      },
+      "bonus_ad_defense_coeff": {
+        "members": {
+          "item:death-s-dance": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "defy_heal_bonus_ad_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/deaths-dance"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-death-s-dance-effect-defy-heal-bonus-ad-ratio-20261209"
+            }
+          ],
+          "item:eclipse": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "shield_melee_bonus_ad_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/eclipse"
+            },
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "shield_ranged_bonus_ad_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/eclipse"
+            }
+          ]
+        }
+      },
+      "total_ad_damage_coeff": {
+        "members": {
+          "item:stridebreaker": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "active_ad_damage_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/stridebreaker"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-7.2-item-stridebreaker-effect-active-damage-total-ad-ratio-20261209"
+            }
+          ]
+        }
+      },
+      "total_ad_heal_coeff": {
+        "members": {
+          "item:goredrinker": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-goredrinker-effect-heal-total-ad-ratio-20261209"
+            }
+          ]
+        }
+      },
+      "health_shield_max": {
+        "members": {
+          "item:armored-advance": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-armored-advance-effect-shield-max-health-ratio-20261209"
+            }
+          ],
+          "item:chainlaced-crushers": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-chainlaced-crushers-effect-shield-max-health-ratio-20261209"
+            }
+          ],
+          "item:kaenic-rookern": [
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-6.0-item-kaenic-rookern-effect-shield-max-health-ratio-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-7.2c-item-kaenic-rookern-effect-shield-max-health-ratio-20261209"
+            }
+          ]
+        }
+      },
+      "health_shield_bonus": {
+        "members": {
+          "item:gargoyle-stoneplate": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "shield_bonus_health_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/gargoyle-stoneplate"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-gargoyle-stoneplate-effect-shield-bonus-health-ratio-20261209"
+            }
+          ],
+          "item:sterak-s-gage": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "shield_bonus_health_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/steraks-gage"
+            }
+          ]
+        }
+      },
+      "health_damage_bonus": {
+        "members": {
+          "item:dawnshroud": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "damage_bonus_health_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/dawnshroud"
+            }
+          ],
+          "item:hollow-radiance": [
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-7.0-item-hollow-radiance-effect-immolate-bonus-health-ratio-20261209"
+            }
+          ],
+          "item:thornmail": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "thorns_bonus_health_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/thornmail"
+            }
+          ]
+        }
+      },
+      "health_damage_own_max": {
+        "members": {
+          "item:heartsteel": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "own_max_health_damage_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/heartsteel"
+            }
+          ]
+        }
+      },
+      "health_heal_own_max": {
+        "members": {
+          "item:radiant-virtue": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "heal_owner_max_health_per_second_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/radiant-virtue"
+            }
+          ],
+          "item:warmog-s-armor": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "regen_max_health_per_second",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/warmogs-armor"
+            }
+          ]
+        }
+      },
+      "health_damage_target_max": {
+        "members": {
+          "item:divine-sunderer": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "damage_target_max_health_melee_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/divine-sunderer"
+            },
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "damage_target_max_health_ranged_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/divine-sunderer"
+            }
+          ],
+          "item:eclipse": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "damage_target_max_health_melee_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/eclipse"
+            },
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "damage_target_max_health_ranged_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/eclipse"
+            }
+          ],
+          "item:liandry-s-torment": [
+            {
+              "kind": "ledger",
+              "claim_id": "wide4-7.0-item-liandry-s-torment-effect-rule-20261209"
+            }
+          ],
+          "item:redemption": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "enemy_champion_max_health_true_damage_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/redemption"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-redemption-effect-target-max-health-true-damage-ratio-20261209"
+            }
+          ]
+        }
+      },
+      "health_damage_target_current": {
+        "members": {
+          "item:blade-of-the-ruined-king": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "current_health_ratio_melee",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/blade-of-the-ruined-king"
+            },
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "current_health_ratio_ranged",
+              "source_id": "wrstats",
+              "source_patch": "7.3h",
+              "source_locator": "https://wrstats.app/en/items/blade-of-the-ruined-king"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "7.3-bork-melee"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "7.3-bork-ranged"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "7.3h-bork-melee"
+            }
+          ]
+        }
+      },
+      "health_damage_target_bonus": {
+        "members": {
+          "item:lord-dominik-s-regard": [
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-7.1-item-lord-dominik-s-regard-effect-giant-slayer-max-amp-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "itemdepth2-7.1-item-lord-dominik-s-regard-effect-giant-slayer-cap-bonus-health-20261209"
+            }
+          ]
+        }
+      },
+      "ally_ap_haste_buff": {
+        "members": {
+          "item:staff-of-flowing-water": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-staff-of-flowing-water-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "ally_as_onhit_buff": {
+        "members": {
+          "item:ardent-censer": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-ardent-censer-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "personal_combat_amp": {
+        "members": {
+          "item:liandry-s-torment": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-liandry-s-torment-effect-rule-20261209"
+            }
+          ],
+          "item:riftmaker": [
+            {
+              "kind": "ledger",
+              "claim_id": "family-7.2-item-riftmaker-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "target_magic_amp": {
+        "members": {
+          "item:abyssal-mask": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-abyssal-mask-effect-rule-20261209"
+            }
+          ]
+        }
+      },
+      "documented_magic_onhit": {
+        "members": {
+          "item:terminus": [
+            {
+              "kind": "ledger",
+              "claim_id": "7.3-terminus-onhit"
+            }
+          ]
+        }
+      },
+      "ultimate_haste": {
+        "members": {
+          "item:experimental-hexplate": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "ultimate_ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/experimental-hexplate"
+            }
+          ],
+          "item:fiendhunter-bolts": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-fiendhunter-bolts-effect-ultimate-haste-20261209"
+            }
+          ],
+          "item:zeke-s-convergence": [
+            {
+              "kind": "ledger",
+              "claim_id": "itembreadth-7.3-item-zeke-s-convergence-effect-ultimate-haste-20261209"
+            }
+          ]
+        }
+      },
+      "basic_haste": {
+        "members": {
+          "item:spear-of-shojin": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "basic_ability_haste",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/spear-of-shojin"
+            }
+          ]
+        }
+      },
+      "cc_haste": {
+        "members": {
+          "item:imperial-mandate": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.3-item-imperial-mandate-effect-cc-ability-haste-20261209"
+            }
+          ]
+        }
+      },
+      "omnivamp": {
+        "members": {
+          "item:gluttonous-greaves": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-gluttonous-greaves-stats-omnivamp-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-gluttonous-greaves-effect-omnivamp-cap-20261209"
+            }
+          ],
+          "item:goredrinker": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "passive_omnivamp_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/goredrinker"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-goredrinker-stats-omnivamp-20261209"
+            }
+          ],
+          "item:immortal-treads": [
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-immortal-treads-stats-omnivamp-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "assetdepth-7.2-item-immortal-treads-effect-omnivamp-cap-20261209"
+            }
+          ],
+          "item:maw-of-malmortius": [
+            {
+              "kind": "card",
+              "section": "effect",
+              "field": "omnivamp_ratio",
+              "source_id": "wrstats",
+              "source_patch": "7.3g",
+              "source_locator": "https://wrstats.app/en/items/maw-of-malmortius"
+            }
+          ]
+        }
+      },
+      "wounds_extra": {
+        "members": {
+          "item:mortal-reminder": [
+            {
+              "kind": "ledger",
+              "claim_id": "riftitem-7.3-item-mortal-reminder-effect-grievous-wounds-ratio-20261209"
+            }
+          ]
+        }
+      },
+      "shield_suppression": {
+        "members": {
+          "item:serpent-s-fang": [
+            {
+              "kind": "ledger",
+              "claim_id": "breadth-3.4-item-serpent-s-fang-effect-rule-20261209"
+            },
+            {
+              "kind": "ledger",
+              "claim_id": "breadth-4.4-item-serpent-s-fang-effect-rule-20261209"
+            }
+          ]
+        }
+      }
+    },
+    "root_rules": [
+      {
+        "id": "mana_conversion",
+        "claim_ids": [
+          "itembreadth-7.3-item-muramana-effect-rule-20261209",
+          "itembreadth-7.3-item-muramana-effect-ad-max-mana-ratio-20261209",
+          "assetdepth-7.2-item-seraph-s-embrace-effect-ap-max-mana-ratio-20261209",
+          "riftitem-7.3-item-diadem-of-songs-effect-rule-20261209",
+          "riftitem-7.3-item-whispering-circlet-effect-rule-20261209"
+        ],
+        "documented_boundary": "Max mana feeds distinct AD, AP, damage, healing and heal/shield-power terms. A mana refund is not maximum mana. Tear family purchase limits and transform states remain separate.",
+        "unresolved": "Snapshot at trigger vs impact, charge/upgrade order, eligible recipients and exact current coefficients unknown.",
+        "conditional_formula": "delta_output = eligible_delta_max_mana * source_coefficient",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ap_conversion",
+        "claim_ids": [
+          "family-7.2-item-rabadon-s-deathcap-effect-rule-20261209",
+          "7.3f-lich-ap",
+          "itembreadth-7.2-item-cryptbloom-effect-heal-ap-ratio-20261209"
+        ],
+        "documented_boundary": "Rabadon 7.2 historical amplification is 30%; Spellblade AP term and heal AP term are separate output types.",
+        "unresolved": "No recursive multiplication, no assumption AP-derived effects always inherit amplification; base versus final AP and rounding unknown.",
+        "conditional_formula": "delta_output = eligible_delta_ap * coefficient; rabadon_increment = eligible_delta_ap * 0.30",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ad_basis",
+        "claim_ids": [
+          "assetdepth-7.2-item-goredrinker-effect-active-damage-total-ad-ratio-20261209",
+          "assetdepth-7.2-item-goredrinker-effect-heal-total-ad-ratio-20261209",
+          "assetdepth-7.2-item-galeforce-effect-active-damage-bonus-ad-ratio-20261209",
+          "riftitem-7.3-item-death-s-dance-effect-defy-heal-bonus-ad-ratio-20261209"
+        ],
+        "documented_boundary": "Total AD, base AD and bonus AD differ. Goredrinker 7.2 total-AD damage reference conflicts with the card's base-AD field; retain both without selecting a current value.",
+        "unresolved": "Which Goredrinker basis is current, whether converted AD enters bonus bucket, per-target healing and event ordering.",
+        "conditional_formula": "delta_output = coefficient * delta_of_named_AD_bucket",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "health_basis",
+        "claim_ids": [
+          "assetdepth-7.2-item-gargoyle-stoneplate-effect-shield-bonus-health-ratio-20261209",
+          "itemdepth2-7.2c-item-kaenic-rookern-effect-shield-max-health-ratio-20261209",
+          "itemdepth2-7.0-item-hollow-radiance-effect-immolate-bonus-health-ratio-20261209"
+        ],
+        "documented_boundary": "Own bonus health and max health are distinct. Additional item health contributes only under eligible stat-bucket assumptions.",
+        "unresolved": "Temporary health, snapshot, level and shield decay do not follow from coefficient alone.",
+        "conditional_formula": "delta_output = eligible_delta_health * coefficient",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "enemy_health_basis",
+        "claim_ids": [
+          "7.3h-bork-melee",
+          "itemdepth2-7.1-item-lord-dominik-s-regard-effect-rule-20261209",
+          "wide4-7.0-item-liandry-s-torment-effect-rule-20261209"
+        ],
+        "documented_boundary": "Current target HP, target maximum HP and target bonus HP are separate bases. Historical Giant Slayer cap is not a known interpolation curve.",
+        "unresolved": "No extrapolation between endpoints; BORK same-hit current-health snapshot, target caps and trigger eligibility unresolved.",
+        "conditional_formula": "delta_raw_term = eligible_target_health_delta * coefficient only for documented linear term",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ally_buff_routing",
+        "claim_ids": [
+          "riftitem-7.3-item-staff-of-flowing-water-effect-rule-20261209",
+          "riftitem-7.3-item-ardent-censer-effect-rule-20261209"
+        ],
+        "documented_boundary": "Both Staff and Censer require heal/shield of another allied champion; caster and recipient gain distinct buffs. The historical 7.3 Staff buff is 40 AP and 15 haste, Censer has attack speed and magic on-hit.",
+        "unresolved": "Recipient/caster expiry, reapplication from different casters, buff stacking and secondary proc eligibility unresolved.",
+        "conditional_formula": null,
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "damage_amplification_roles",
+        "claim_ids": [
+          "family-7.2-item-riftmaker-effect-rule-20261209",
+          "family-7.2-item-liandry-s-torment-effect-rule-20261209",
+          "itembreadth-7.3-item-abyssal-mask-effect-rule-20261209"
+        ],
+        "documented_boundary": "Personal combat amp and target magic damage taken amp have different owners. Historical combat timers and aura requirements are separate.",
+        "unresolved": "Exact stacking equation, snapshot, conversion to true damage and target aura coverage unresolved.",
+        "conditional_formula": null,
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "haste_buckets",
+        "claim_ids": [
+          "riftitem-7.3-item-staff-of-flowing-water-effect-rule-20261209",
+          "itembreadth-7.3-item-zeke-s-convergence-effect-ultimate-haste-20261209",
+          "assetdepth-7.3-item-imperial-mandate-effect-cc-ability-haste-20261209"
+        ],
+        "documented_boundary": "General, basic-only, ultimate-only and CC-ability haste are distinct stat buckets. Item/spell cooldowns are not assumed to use ability haste.",
+        "unresolved": "Specific spell classification, temporary haste sampling and cooldown recalculation unresolved.",
+        "conditional_formula": "conditional remaining model: base_cooldown * 100 / (100 + eligible_haste)",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "vamp_and_shield_suppression",
+        "claim_ids": [
+          "breadth-3.4-item-serpent-s-fang-effect-rule-20261209",
+          "breadth-4.4-item-serpent-s-fang-effect-rule-20261209",
+          "family-7.2-item-riftmaker-effect-rule-20261209"
+        ],
+        "documented_boundary": "Shield suppression and healing suppression affect different resource changes. Serpent historical first application affects existing shields; newer historical scaling differs. Omnivamp is not identical to lifesteal.",
+        "unresolved": "No current shield-reduction coefficient, stacking law or universal omnivamp damage eligibility assumed.",
+        "conditional_formula": null,
+        "actual_result": null,
+        "current_admission": false
+      }
+    ],
+    "families": [
+      {
+        "id": "mana_max_mana_to_ad",
+        "context": "same_owner",
+        "producer_pool": "mana_stat",
+        "consumer_pool": "max_mana_to_ad",
+        "root_rule": "mana_conversion",
+        "question": "AD conversion, transform stage and purchase limit",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mana_max_mana_to_damage",
+        "context": "same_owner",
+        "producer_pool": "mana_stat",
+        "consumer_pool": "max_mana_to_damage",
+        "root_rule": "mana_conversion",
+        "question": "Attack/ability melee/ranged terms and same-target event lock",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mana_max_mana_to_ap",
+        "context": "same_owner",
+        "producer_pool": "mana_stat",
+        "consumer_pool": "max_mana_to_ap",
+        "root_rule": "mana_conversion",
+        "question": "Max mana sample and AP amplification",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mana_max_mana_to_shield",
+        "context": "same_owner",
+        "producer_pool": "mana_stat",
+        "consumer_pool": "max_mana_to_shield",
+        "root_rule": "mana_conversion",
+        "question": "Shield trigger, mana basis and threshold",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mana_max_mana_to_ally_heal",
+        "context": "same_owner",
+        "producer_pool": "mana_stat",
+        "consumer_pool": "max_mana_to_ally_heal",
+        "root_rule": "mana_conversion",
+        "question": "Periodic heal from owner mana and eligible ally",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mana_max_mana_to_heal_shield_power",
+        "context": "same_owner",
+        "producer_pool": "mana_stat",
+        "consumer_pool": "max_mana_to_heal_shield_power",
+        "root_rule": "mana_conversion",
+        "question": "Harmony coefficient, charge cap and refund distinction",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ap_to_amplification",
+        "context": "same_owner",
+        "producer_pool": "ap_stat",
+        "consumer_pool": "ap_amplifier",
+        "root_rule": "ap_conversion",
+        "question": "AP amplification increment without recursive amplification.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ap_to_damage_term",
+        "context": "same_owner",
+        "producer_pool": "ap_stat",
+        "consumer_pool": "ap_damage_coeff",
+        "root_rule": "ap_conversion",
+        "question": "Separate eligible AP damage terms; no common damage class assumed.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ap_to_heal_term",
+        "context": "same_owner",
+        "producer_pool": "ap_stat",
+        "consumer_pool": "ap_heal_coeff",
+        "root_rule": "ap_conversion",
+        "question": "Heal AP coefficient and source eligibility.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "amplified_ap_damage",
+        "context": "same_owner",
+        "producer_pool": "ap_amplifier",
+        "consumer_pool": "ap_damage_coeff",
+        "root_rule": "ap_conversion",
+        "question": "Only final AP scaling under eligible snapshot.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "amplified_ap_heal",
+        "context": "same_owner",
+        "producer_pool": "ap_amplifier",
+        "consumer_pool": "ap_heal_coeff",
+        "root_rule": "ap_conversion",
+        "question": "Only final AP scaling under eligible snapshot.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mana_ap_amplification",
+        "context": "same_owner",
+        "producer_pool": "max_mana_to_ap",
+        "consumer_pool": "ap_amplifier",
+        "root_rule": "ap_conversion",
+        "question": "Conversion to AP before amplification is conditional, not known event order.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mana_ap_damage",
+        "context": "same_owner",
+        "producer_pool": "max_mana_to_ap",
+        "consumer_pool": "ap_damage_coeff",
+        "root_rule": "mana_conversion",
+        "question": "Transitive coefficient only when converted AP enters eligible AP pool.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mana_ad_damage",
+        "context": "same_owner",
+        "producer_pool": "max_mana_to_ad",
+        "consumer_pool": "bonus_ad_damage_coeff",
+        "root_rule": "ad_basis",
+        "question": "Whether mana-converted AD qualifies as bonus AD.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mana_ad_defense",
+        "context": "same_owner",
+        "producer_pool": "max_mana_to_ad",
+        "consumer_pool": "bonus_ad_defense_coeff",
+        "root_rule": "ad_basis",
+        "question": "Converted AD may affect bonus-AD shield/heal if eligible.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ad_bonus_damage",
+        "context": "same_owner",
+        "producer_pool": "ad_stat",
+        "consumer_pool": "bonus_ad_damage_coeff",
+        "root_rule": "ad_basis",
+        "question": "Item AD increment must enter bonus-AD pool.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ad_bonus_defense",
+        "context": "same_owner",
+        "producer_pool": "ad_stat",
+        "consumer_pool": "bonus_ad_defense_coeff",
+        "root_rule": "ad_basis",
+        "question": "Conditional shield/heal coefficient on bonus AD.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ad_total_damage",
+        "context": "same_owner",
+        "producer_pool": "ad_stat",
+        "consumer_pool": "total_ad_damage_coeff",
+        "root_rule": "ad_basis",
+        "question": "Historical total-AD branch only; conflict with base-AD card retained.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ad_total_heal",
+        "context": "same_owner",
+        "producer_pool": "ad_stat",
+        "consumer_pool": "total_ad_heal_coeff",
+        "root_rule": "ad_basis",
+        "question": "Historical total-AD heal term only; missing-health term separate.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "health_health_shield_max",
+        "context": "same_owner",
+        "producer_pool": "health_stat",
+        "consumer_pool": "health_shield_max",
+        "root_rule": "health_basis",
+        "question": "Max HP shield term; stat classification, timing and caps required.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "health_health_shield_bonus",
+        "context": "same_owner",
+        "producer_pool": "health_stat",
+        "consumer_pool": "health_shield_bonus",
+        "root_rule": "health_basis",
+        "question": "Bonus HP shield term; stat classification, timing and caps required.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "health_health_damage_bonus",
+        "context": "same_owner",
+        "producer_pool": "health_stat",
+        "consumer_pool": "health_damage_bonus",
+        "root_rule": "health_basis",
+        "question": "Bonus HP damage term; stat classification, timing and caps required.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "health_health_damage_own_max",
+        "context": "same_owner",
+        "producer_pool": "health_stat",
+        "consumer_pool": "health_damage_own_max",
+        "root_rule": "health_basis",
+        "question": "Owner max HP damage term; stat classification, timing and caps required.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "health_health_heal_own_max",
+        "context": "same_owner",
+        "producer_pool": "health_stat",
+        "consumer_pool": "health_heal_own_max",
+        "root_rule": "health_basis",
+        "question": "Owner max HP regeneration or heal term; stat classification, timing and caps required.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "enemy_health_damage_target_max",
+        "context": "opposing",
+        "producer_pool": "health_stat",
+        "consumer_pool": "health_damage_target_max",
+        "root_rule": "enemy_health_basis",
+        "question": "Target maximum HP term",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "enemy_health_damage_target_current",
+        "context": "opposing",
+        "producer_pool": "health_stat",
+        "consumer_pool": "health_damage_target_current",
+        "root_rule": "enemy_health_basis",
+        "question": "Target current HP sample; max HP gain need not equal current HP gain",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "enemy_health_damage_target_bonus",
+        "context": "opposing",
+        "producer_pool": "health_stat",
+        "consumer_pool": "health_damage_target_bonus",
+        "root_rule": "enemy_health_basis",
+        "question": "Target bonus HP and capped Giant Slayer endpoint, not interpolation",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "staff_ally_ap_damage_coeff",
+        "context": "allied_distinct_owners",
+        "producer_pool": "ally_ap_haste_buff",
+        "consumer_pool": "ap_damage_coeff",
+        "root_rule": "ally_buff_routing",
+        "question": "Recipient Staff AP buff into Damage coefficient only during eligible duration.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "staff_self_ap_damage_coeff",
+        "context": "same_owner",
+        "producer_pool": "ally_ap_haste_buff",
+        "consumer_pool": "ap_damage_coeff",
+        "root_rule": "ally_buff_routing",
+        "question": "Caster Staff AP buff after other-ally trigger into Damage coefficient.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "staff_ally_ap_heal_coeff",
+        "context": "allied_distinct_owners",
+        "producer_pool": "ally_ap_haste_buff",
+        "consumer_pool": "ap_heal_coeff",
+        "root_rule": "ally_buff_routing",
+        "question": "Recipient Staff AP buff into Heal coefficient only during eligible duration.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "staff_self_ap_heal_coeff",
+        "context": "same_owner",
+        "producer_pool": "ally_ap_haste_buff",
+        "consumer_pool": "ap_heal_coeff",
+        "root_rule": "ally_buff_routing",
+        "question": "Caster Staff AP buff after other-ally trigger into Heal coefficient.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "staff_ally_ap_amplifier",
+        "context": "allied_distinct_owners",
+        "producer_pool": "ally_ap_haste_buff",
+        "consumer_pool": "ap_amplifier",
+        "root_rule": "ally_buff_routing",
+        "question": "Recipient Staff AP buff into AP amplification only during eligible duration.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "staff_self_ap_amplifier",
+        "context": "same_owner",
+        "producer_pool": "ally_ap_haste_buff",
+        "consumer_pool": "ap_amplifier",
+        "root_rule": "ally_buff_routing",
+        "question": "Caster Staff AP buff after other-ally trigger into AP amplification.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "censer_ally_attack_speed",
+        "context": "allied_distinct_owners",
+        "producer_pool": "ally_as_onhit_buff",
+        "consumer_pool": "attack_speed",
+        "root_rule": "ally_buff_routing",
+        "question": "Recipient attack frequency; distinct caster and recipient.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "censer_self_attack_speed",
+        "context": "same_owner",
+        "producer_pool": "ally_as_onhit_buff",
+        "consumer_pool": "attack_speed",
+        "root_rule": "ally_buff_routing",
+        "question": "Recipient attack frequency; caster must first trigger other-ally effect.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "censer_ally_extra_on_hit",
+        "context": "allied_distinct_owners",
+        "producer_pool": "ally_as_onhit_buff",
+        "consumer_pool": "extra_on_hit",
+        "root_rule": "ally_buff_routing",
+        "question": "Additional event delivery; distinct caster and recipient.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "censer_self_extra_on_hit",
+        "context": "same_owner",
+        "producer_pool": "ally_as_onhit_buff",
+        "consumer_pool": "extra_on_hit",
+        "root_rule": "ally_buff_routing",
+        "question": "Additional event delivery; caster must first trigger other-ally effect.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "censer_ally_lifesteal",
+        "context": "allied_distinct_owners",
+        "producer_pool": "ally_as_onhit_buff",
+        "consumer_pool": "lifesteal",
+        "root_rule": "ally_buff_routing",
+        "question": "Eligible basic-attack and on-hit healing; distinct caster and recipient.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "censer_self_lifesteal",
+        "context": "same_owner",
+        "producer_pool": "ally_as_onhit_buff",
+        "consumer_pool": "lifesteal",
+        "root_rule": "ally_buff_routing",
+        "question": "Eligible basic-attack and on-hit healing; caster must first trigger other-ally effect.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "magic_aura_ally_onhit",
+        "context": "allied_distinct_owners",
+        "producer_pool": "target_magic_amp",
+        "consumer_pool": "documented_magic_onhit",
+        "root_rule": "damage_amplification_roles",
+        "question": "Aura owner can differ from on-hit damage source; target must be in aura.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "magic_aura_self_onhit",
+        "context": "same_owner",
+        "producer_pool": "target_magic_amp",
+        "consumer_pool": "documented_magic_onhit",
+        "root_rule": "damage_amplification_roles",
+        "question": "Same attacker and aura owner; no claim all packets magic.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "combat_amp_overlap",
+        "context": "same_owner",
+        "producer_pool": "personal_combat_amp",
+        "consumer_pool": "target_magic_amp",
+        "root_rule": "damage_amplification_roles",
+        "question": "Personal modifier versus target magic amp, only same eligible packet.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "combat_amp_onhit",
+        "context": "same_owner",
+        "producer_pool": "personal_combat_amp",
+        "consumer_pool": "documented_magic_onhit",
+        "root_rule": "damage_amplification_roles",
+        "question": "Eligible on-hit packet and combat timer; actual amp application unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "haste_ultimate_haste",
+        "context": "same_owner",
+        "producer_pool": "ability_haste_stat",
+        "consumer_pool": "ultimate_haste",
+        "root_rule": "haste_buckets",
+        "question": "Only relevant ability classification receives specialized haste.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "staff_ally_ultimate_haste",
+        "context": "allied_distinct_owners",
+        "producer_pool": "ally_ap_haste_buff",
+        "consumer_pool": "ultimate_haste",
+        "root_rule": "haste_buckets",
+        "question": "Recipient general haste versus specialized haste; no item cooldown inference.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "haste_basic_haste",
+        "context": "same_owner",
+        "producer_pool": "ability_haste_stat",
+        "consumer_pool": "basic_haste",
+        "root_rule": "haste_buckets",
+        "question": "Only relevant ability classification receives specialized haste.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "staff_ally_basic_haste",
+        "context": "allied_distinct_owners",
+        "producer_pool": "ally_ap_haste_buff",
+        "consumer_pool": "basic_haste",
+        "root_rule": "haste_buckets",
+        "question": "Recipient general haste versus specialized haste; no item cooldown inference.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "haste_cc_haste",
+        "context": "same_owner",
+        "producer_pool": "ability_haste_stat",
+        "consumer_pool": "cc_haste",
+        "root_rule": "haste_buckets",
+        "question": "Only relevant ability classification receives specialized haste.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "staff_ally_cc_haste",
+        "context": "allied_distinct_owners",
+        "producer_pool": "ally_ap_haste_buff",
+        "consumer_pool": "cc_haste",
+        "root_rule": "haste_buckets",
+        "question": "Recipient general haste versus specialized haste; no item cooldown inference.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mortal_lifesteal",
+        "context": "opposing",
+        "producer_pool": "wounds_extra",
+        "consumer_pool": "lifesteal",
+        "root_rule": "vamp_and_shield_suppression",
+        "question": "Mortal Reminder wounds applies to healed recipient only.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mortal_omnivamp",
+        "context": "opposing",
+        "producer_pool": "wounds_extra",
+        "consumer_pool": "omnivamp",
+        "root_rule": "vamp_and_shield_suppression",
+        "question": "Eligible heal only; damage-to-heal base unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "wounds_omnivamp",
+        "context": "opposing",
+        "producer_pool": "wounds",
+        "consumer_pool": "omnivamp",
+        "root_rule": "vamp_and_shield_suppression",
+        "question": "Wounds recipient and actual omnivamp healing; no stacking assumption.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "serpent_health_shield_max",
+        "context": "opposing",
+        "producer_pool": "shield_suppression",
+        "consumer_pool": "health_shield_max",
+        "root_rule": "vamp_and_shield_suppression",
+        "question": "Existing versus new shield and eligible recipient; heal-only components excluded from effect even if item also heals.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "serpent_health_shield_bonus",
+        "context": "opposing",
+        "producer_pool": "shield_suppression",
+        "consumer_pool": "health_shield_bonus",
+        "root_rule": "vamp_and_shield_suppression",
+        "question": "Existing versus new shield and eligible recipient; heal-only components excluded from effect even if item also heals.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "serpent_max_mana_to_shield",
+        "context": "opposing",
+        "producer_pool": "shield_suppression",
+        "consumer_pool": "max_mana_to_shield",
+        "root_rule": "vamp_and_shield_suppression",
+        "question": "Existing versus new shield and eligible recipient; heal-only components excluded from effect even if item also heals.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "serpent_self_shield",
+        "context": "opposing",
+        "producer_pool": "shield_suppression",
+        "consumer_pool": "self_shield",
+        "root_rule": "vamp_and_shield_suppression",
+        "question": "Existing versus new shield and eligible recipient; heal-only components excluded from effect even if item also heals.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "serpent_ally_protection",
+        "context": "opposing",
+        "producer_pool": "shield_suppression",
+        "consumer_pool": "ally_protection",
+        "root_rule": "vamp_and_shield_suppression",
+        "question": "Existing versus new shield and eligible recipient; heal-only components excluded from effect even if item also heals.",
+        "actual_result": null,
+        "current_admission": false
+      }
+    ],
+    "conditional_examples": [
+      {
+        "id": "glacial_muramana_ad",
+        "references": [
+          {
+            "entity_id": "item:glacial-shroud",
+            "kind": "card",
+            "section": "stats",
+            "field": "mana",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/glacial-shroud"
+          },
+          {
+            "entity_id": "item:muramana",
+            "kind": "ledger",
+            "claim_id": "itembreadth-7.3-item-muramana-effect-ad-max-mana-ratio-20261209"
+          }
+        ],
+        "operation": "multiply",
+        "value": 3,
+        "units": "AD",
+        "assumptions": "Mana stat fully enters max mana; historical coefficient only; legal build not asserted.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "frozen_muramana_attack",
+        "references": [
+          {
+            "entity_id": "item:frozen-heart",
+            "kind": "card",
+            "section": "stats",
+            "field": "mana",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/frozen-heart"
+          },
+          {
+            "entity_id": "item:muramana",
+            "kind": "ledger",
+            "claim_id": "itembreadth-7.3-item-muramana-effect-on-hit-max-mana-ratio-20261209"
+          }
+        ],
+        "operation": "multiply",
+        "value": 6,
+        "units": "raw physical damage per eligible attack",
+        "assumptions": "Assumes full 400 max mana increment, no mitigation or additional event credit.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "frozen_muramana_melee",
+        "references": [
+          {
+            "entity_id": "item:frozen-heart",
+            "kind": "card",
+            "section": "stats",
+            "field": "mana",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/frozen-heart"
+          },
+          {
+            "entity_id": "item:muramana",
+            "kind": "ledger",
+            "claim_id": "itembreadth-7.3-item-muramana-effect-ability-max-mana-ratio-melee-20261209"
+          }
+        ],
+        "operation": "multiply",
+        "value": 14.000000000000002,
+        "units": "raw physical damage per eligible ability",
+        "assumptions": "Melee coefficient, event eligibility and snapshot assumed.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "frozen_muramana_ranged",
+        "references": [
+          {
+            "entity_id": "item:frozen-heart",
+            "kind": "card",
+            "section": "stats",
+            "field": "mana",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/frozen-heart"
+          },
+          {
+            "entity_id": "item:muramana",
+            "kind": "ledger",
+            "claim_id": "itembreadth-7.3-item-muramana-effect-ability-max-mana-ratio-ranged-20261209"
+          }
+        ],
+        "operation": "multiply",
+        "value": 12,
+        "units": "raw physical damage per eligible ability",
+        "assumptions": "Ranged branch only.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "lostchapter_diadem_heal",
+        "references": [
+          {
+            "entity_id": "item:lost-chapter",
+            "kind": "card",
+            "section": "stats",
+            "field": "mana",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/lost-chapter"
+          },
+          {
+            "entity_id": "item:diadem-of-songs",
+            "kind": "ledger",
+            "claim_id": "riftitem-7.3-item-diadem-of-songs-effect-diadem-heal-max-mana-ratio-20261209"
+          }
+        ],
+        "operation": "multiply",
+        "value": 1.6,
+        "units": "health per eligible tick",
+        "assumptions": "Owner max mana increment; lowest-health ally, combat and range conditions required.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "frozen_seraph_shield",
+        "references": [
+          {
+            "entity_id": "item:frozen-heart",
+            "kind": "card",
+            "section": "stats",
+            "field": "mana",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/frozen-heart"
+          },
+          {
+            "entity_id": "item:seraph-s-embrace",
+            "kind": "card",
+            "section": "effect",
+            "field": "shield_max_mana_ratio",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/seraphs-embrace"
+          }
+        ],
+        "operation": "multiply",
+        "value": 64,
+        "units": "shield",
+        "assumptions": "Card 7.3g coefficient, no inference of continuity; 7.2 historical shield coefficient differs.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "rod_seraph_ap",
+        "references": [
+          {
+            "entity_id": "item:rod-of-ages",
+            "kind": "card",
+            "section": "stats",
+            "field": "mana",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/rod-of-ages"
+          },
+          {
+            "entity_id": "item:seraph-s-embrace",
+            "kind": "card",
+            "section": "effect",
+            "field": "ap_max_mana_ratio",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/seraphs-embrace"
+          }
+        ],
+        "operation": "multiply",
+        "value": 8,
+        "units": "AP",
+        "assumptions": "Base mana stat only, no Rod stacks, both card values conditional.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "rod_rabadon_ap",
+        "references": [
+          {
+            "entity_id": "item:rod-of-ages",
+            "kind": "card",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/rod-of-ages"
+          },
+          {
+            "entity_id": "item:rabadon-s-deathcap",
+            "kind": "ledger",
+            "claim_id": "assetdepth-7.2-item-rabadon-s-deathcap-effect-ap-amp-ratio-20261209"
+          }
+        ],
+        "operation": "multiply",
+        "value": 15,
+        "units": "incremental AP",
+        "assumptions": "Amplification increment only, not final AP, no Rod stacks.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "needlessly_lich",
+        "references": [
+          {
+            "entity_id": "item:needlessly-large-rod",
+            "kind": "card",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/needlessly-large-rod"
+          },
+          {
+            "entity_id": "item:lich-bane",
+            "kind": "card",
+            "section": "effect",
+            "field": "spellblade_ap_ratio",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/lich-bane"
+          }
+        ],
+        "operation": "multiply",
+        "value": 32.5,
+        "units": "raw Spellblade damage",
+        "assumptions": "Eligible AP and next-attack conditions; no current admission.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "blasting_cryptbloom",
+        "references": [
+          {
+            "entity_id": "item:blasting-wand",
+            "kind": "card",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/blasting-wand"
+          },
+          {
+            "entity_id": "item:cryptbloom",
+            "kind": "ledger",
+            "claim_id": "itembreadth-7.2-item-cryptbloom-effect-heal-ap-ratio-20261209"
+          }
+        ],
+        "operation": "multiply",
+        "value": 8,
+        "units": "raw heal",
+        "assumptions": "Historical coefficient; eligible event only.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "bf_galeforce",
+        "references": [
+          {
+            "entity_id": "item:b-f-sword",
+            "kind": "card",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/b-f-sword"
+          },
+          {
+            "entity_id": "item:galeforce",
+            "kind": "card",
+            "section": "effect",
+            "field": "damage_bonus_ad_ratio",
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/galeforce"
+          }
+        ],
+        "operation": "multiply",
+        "value": 14,
+        "units": "raw coefficient contribution",
+        "assumptions": "If item AD counts as bonus AD; no projectile-count multiplier or target selection inferred.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "bf_defy",
+        "references": [
+          {
+            "entity_id": "item:b-f-sword",
+            "kind": "card",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_patch": "7.3h",
+            "source_locator": "https://wrstats.app/en/items/b-f-sword"
+          },
+          {
+            "entity_id": "item:death-s-dance",
+            "kind": "card",
+            "section": "effect",
+            "field": "defy_heal_bonus_ad_ratio",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/deaths-dance"
+          }
+        ],
+        "operation": "multiply",
+        "value": 36,
+        "units": "raw heal",
+        "assumptions": "If AD enters bonus AD and Defy qualifies; no wound/amplifier assumptions.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "warmog_kaenic",
+        "references": [
+          {
+            "entity_id": "item:warmog-s-armor",
+            "kind": "card",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/warmogs-armor"
+          },
+          {
+            "entity_id": "item:kaenic-rookern",
+            "kind": "ledger",
+            "claim_id": "itemdepth2-7.2c-item-kaenic-rookern-effect-shield-max-health-ratio-20261209"
+          }
+        ],
+        "operation": "multiply",
+        "value": 98.00000000000001,
+        "units": "raw shield",
+        "assumptions": "Assume health added to maximum health, historical Kaenic coefficient only.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "warmog_hollow",
+        "references": [
+          {
+            "entity_id": "item:warmog-s-armor",
+            "kind": "card",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/warmogs-armor"
+          },
+          {
+            "entity_id": "item:hollow-radiance",
+            "kind": "ledger",
+            "claim_id": "itemdepth2-7.0-item-hollow-radiance-effect-immolate-bonus-health-ratio-20261209"
+          }
+        ],
+        "operation": "multiply",
+        "value": 7,
+        "units": "raw damage coefficient contribution",
+        "assumptions": "Assume health counts as bonus health; actual tick, target and patch continuity unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "warmog_divine_target",
+        "references": [
+          {
+            "entity_id": "item:warmog-s-armor",
+            "kind": "card",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/warmogs-armor"
+          },
+          {
+            "entity_id": "item:divine-sunderer",
+            "kind": "card",
+            "section": "effect",
+            "field": "damage_target_max_health_melee_ratio",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/divine-sunderer"
+          }
+        ],
+        "operation": "multiply",
+        "value": 70,
+        "units": "raw melee Spellblade damage",
+        "assumptions": "Opposing owner, target max HP increment only; no heal or actual mitigated damage claim.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "warmog_bork_target",
+        "references": [
+          {
+            "entity_id": "item:warmog-s-armor",
+            "kind": "card",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_patch": "7.3g",
+            "source_locator": "https://wrstats.app/en/items/warmogs-armor"
+          },
+          {
+            "entity_id": "item:blade-of-the-ruined-king",
+            "kind": "ledger",
+            "claim_id": "7.3h-bork-melee"
+          }
+        ],
+        "operation": "multiply",
+        "value": 63,
+        "units": "raw melee on-hit damage",
+        "assumptions": "Only if target current HP also increases by same amount at sampling instant; minimum and monster cap separate.",
+        "actual_result": null,
+        "current_admission": false
+      }
+    ],
+    "metrics": {
+      "new_pools": 37,
+      "root_rules": 9,
+      "mechanism_families": 57,
+      "directional_context_links": 1962,
+      "by_family": {
+        "mana_max_mana_to_ad": 25,
+        "mana_max_mana_to_damage": 13,
+        "mana_max_mana_to_ap": 24,
+        "mana_max_mana_to_shield": 12,
+        "mana_max_mana_to_ally_heal": 12,
+        "mana_max_mana_to_heal_shield_power": 24,
+        "ap_to_amplification": 43,
+        "ap_to_damage_term": 129,
+        "ap_to_heal_term": 44,
+        "amplified_ap_damage": 3,
+        "amplified_ap_heal": 1,
+        "mana_ap_amplification": 2,
+        "mana_ap_damage": 6,
+        "mana_ad_damage": 2,
+        "mana_ad_defense": 4,
+        "ad_bonus_damage": 44,
+        "ad_bonus_defense": 88,
+        "ad_total_damage": 44,
+        "ad_total_heal": 44,
+        "health_health_shield_max": 183,
+        "health_health_shield_bonus": 122,
+        "health_health_damage_bonus": 183,
+        "health_health_damage_own_max": 61,
+        "health_health_heal_own_max": 122,
+        "enemy_health_damage_target_max": 245,
+        "enemy_health_damage_target_current": 62,
+        "enemy_health_damage_target_bonus": 62,
+        "staff_ally_ap_damage_coeff": 3,
+        "staff_self_ap_damage_coeff": 3,
+        "staff_ally_ap_heal_coeff": 1,
+        "staff_self_ap_heal_coeff": 1,
+        "staff_ally_ap_amplifier": 1,
+        "staff_self_ap_amplifier": 1,
+        "censer_ally_attack_speed": 20,
+        "censer_self_attack_speed": 20,
+        "censer_ally_extra_on_hit": 3,
+        "censer_self_extra_on_hit": 3,
+        "censer_ally_lifesteal": 4,
+        "censer_self_lifesteal": 4,
+        "magic_aura_ally_onhit": 1,
+        "magic_aura_self_onhit": 1,
+        "combat_amp_overlap": 2,
+        "combat_amp_onhit": 2,
+        "haste_ultimate_haste": 146,
+        "staff_ally_ultimate_haste": 3,
+        "haste_basic_haste": 49,
+        "staff_ally_basic_haste": 1,
+        "haste_cc_haste": 49,
+        "staff_ally_cc_haste": 1,
+        "mortal_lifesteal": 4,
+        "mortal_omnivamp": 4,
+        "wounds_omnivamp": 16,
+        "serpent_health_shield_max": 3,
+        "serpent_health_shield_bonus": 2,
+        "serpent_max_mana_to_shield": 1,
+        "serpent_self_shield": 5,
+        "serpent_ally_protection": 4
+      },
+      "by_context": {
+        "same_owner": 1516,
+        "opposing": 408,
+        "allied_distinct_owners": 38
+      },
+      "new_distinct_component_pairs": 1099,
+      "new_distinct_pairs_with_reference_or_exclusion": 1090,
+      "total_distinct_component_pairs": 2746,
+      "total_distinct_pairs_with_reference_or_exclusion": 2765,
+      "unmapped_distinct_pairs": 12460,
+      "conditional_examples": 16,
+      "unique_new_pool_entities": 136,
+      "exact_current_pair_admissions": 0
+    },
+    "measurement": {
+      "external_source_reads": 0,
+      "net_new_verified_fields": 0,
+      "provider_tokens": null,
+      "elapsed_time": null
+    },
+    "scope_limits": [
+      "Goredrinker base-AD card versus total-AD historical damage basis unresolved; family is a candidate only.",
+      "Seraph shield 7.2 ledger and 7.3g card coefficients differ; no current selection.",
+      "Previous generic on-hit pool includes an Ardent effect; this batch treats Ardent as an other-ally-triggered buff, not unconditional personal on-hit. Historical metric retained.",
+      "General haste formula is conditional mathematical model, not a new verified item or ability cooldown rule."
+    ]
   }
 }

@@ -378,3 +378,98 @@ class ItemPairResolutionTests(unittest.TestCase):
         self.assertIn("item:guinsoo-s-rageblade", pools["extra_on_hit"]["members"])
         self.assertIn("item:terminus", pools["percent_armor_pen"]["members"])
         self.assertIn("item:terminus", pools["percent_magic_pen"]["members"])
+
+    def test_scaling_context_expansion_source_and_pair_conservation(self):
+        from math import isfinite, prod
+        r = self.r
+        exp = r["scaling_context_expansion"]
+        catalog = set(self.d["item_rift_scope"]["catalog_ids"])
+        cards = {x["entity_id"]: x for x in load("knowledge/item_single_static_closure.json")["additional_references"]}
+        def resolve(entity,p):
+            self.assertIn(entity,catalog)
+            if p["kind"] == "card":
+                c = cards[entity]
+                self.assertEqual((c["map"],c["mode"]),("summoners_rift","standard_balance"))
+                self.assertFalse(c["current_admission"])
+                self.assertEqual(tuple(c[k] for k in ("source_id","source_patch","source_locator")),
+                                 tuple(p[k] for k in ("source_id","source_patch","source_locator")))
+                return c[p["section"]][p["field"]]
+            self.assertEqual(p["kind"],"ledger")
+            c = self.claims[p["claim_id"]]
+            self.assertEqual((c["entity_id"],c["region"],c["mode"]),(entity,"global","standard_balance"))
+            return c["value"]
+        roots = {x["id"]: x for x in exp["root_rules"]}
+        for x in roots.values():
+            self.assertTrue(x["documented_boundary"] and x["unresolved"] and x["claim_ids"])
+            self.assertFalse(x["current_admission"])
+            self.assertIsNone(x["actual_result"])
+            for cid in x["claim_ids"]:
+                self.assertEqual((self.claims[cid]["region"],self.claims[cid]["mode"]),("global","standard_balance"))
+        prior = r["root_rule_expansion"]
+        self.assertFalse(set(prior["pools"]) & set(exp["pools"]))
+        pools = dict(prior["pools"],**exp["pools"])
+        entities = set()
+        for p in exp["pools"].values():
+            self.assertTrue(p["members"])
+            for entity,refs in p["members"].items():
+                entities.add(entity)
+                self.assertTrue(refs)
+                for ref in refs:
+                    v = resolve(entity,ref)
+                    self.assertTrue(v is True or isinstance(v,dict) or (type(v) in (int,float) and isfinite(v) and v > 0))
+        old = {tuple(sorted((x["producer"],x["consumer"]))) for x in r["relations"]}
+        for block in ("family_expansion","card_link_expansion","event_context_expansion"):
+            for f in r[block]["families"]:
+                old.update(tuple(sorted((a["entity_id"],b["entity_id"]))) for a in f["producers"] for b in f["consumers"] if a["entity_id"] != b["entity_id"])
+        for f in prior["families"]:
+            old.update(tuple(sorted((a,b))) for a in pools[f["producer_pool"]]["members"] for b in pools[f["consumer_pool"]]["members"] if a != b)
+        pairs, directed, ids, by_context = set(old),set(),set(),{}
+        m = exp["metrics"]
+        for f in exp["families"]:
+            self.assertNotIn(f["id"],ids)
+            ids.add(f["id"])
+            self.assertIn(f["root_rule"],roots)
+            self.assertIn(f["context"],{"same_owner","allied_distinct_owners","opposing"})
+            self.assertFalse(f["current_admission"])
+            self.assertIsNone(f["actual_result"])
+            self.assertTrue(f["question"])
+            n = 0
+            for a in pools[f["producer_pool"]]["members"]:
+                for b in pools[f["consumer_pool"]]["members"]:
+                    if a == b: continue
+                    k = (f["id"],f["context"],a,b)
+                    self.assertNotIn(k,directed)
+                    directed.add(k)
+                    pairs.add(tuple(sorted((a,b))))
+                    n += 1
+            self.assertEqual(n,m["by_family"][f["id"]])
+            by_context[f["context"]] = by_context.get(f["context"],0)+n
+        ex = {tuple(sorted((a,b))) for g in r["purchase_groups"] for a,b in combinations(g["members"],2)}
+        self.assertEqual(len(roots),m["root_rules"])
+        self.assertEqual(len(exp["pools"]),m["new_pools"])
+        self.assertEqual(len(entities),m["unique_new_pool_entities"])
+        self.assertEqual(len(ids),m["mechanism_families"])
+        self.assertEqual(len(directed),m["directional_context_links"])
+        self.assertEqual(by_context,m["by_context"])
+        self.assertEqual(len(pairs)-len(old),m["new_distinct_component_pairs"])
+        self.assertEqual(len(pairs | ex)-len(old | ex),m["new_distinct_pairs_with_reference_or_exclusion"])
+        self.assertEqual(len(pairs),m["total_distinct_component_pairs"])
+        self.assertEqual(len(pairs | ex),m["total_distinct_pairs_with_reference_or_exclusion"])
+        self.assertEqual(len(pairs | ex)+m["unmapped_distinct_pairs"],r["stats"]["distinct_pair_universe"])
+        keys = set()
+        for e in exp["conditional_examples"]:
+            self.assertNotIn(e["id"],keys)
+            keys.add(e["id"])
+            vals = [resolve(p["entity_id"],p) for p in e["references"]]
+            self.assertTrue(all(type(v) in (int,float) and isfinite(v) for v in vals))
+            self.assertEqual(e["operation"],"multiply")
+            self.assertAlmostEqual(prod(vals),e["value"])
+            self.assertTrue(e["units"] and e["assumptions"])
+            self.assertFalse(e["current_admission"])
+            self.assertIsNone(e["actual_result"])
+        self.assertEqual(len(keys),m["conditional_examples"])
+        self.assertEqual(m["exact_current_pair_admissions"],0)
+        self.assertNotIn("item:ardent-censer",pools["documented_magic_onhit"]["members"])
+        self.assertIn("item:ardent-censer",pools["ally_as_onhit_buff"]["members"])
+        self.assertNotIn("item:fimbulwinter",entities)
+        self.assertTrue(any("Goredrinker" in x for x in exp["scope_limits"]))

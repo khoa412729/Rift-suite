@@ -865,9 +865,9 @@
     "active_batch": "C3/C4 item x item documentary mechanism families",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "root_rule_expansion_candidate_native_ci_pending",
+    "status": "scaling_context_expansion_candidate_native_ci_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact CI; use compact root-rule and shared evidence pools for new event families. Deepen uncovered material rules only when documentary evidence supports them; distinguish candidate links from resolved effects. Track unique fields and actual source attempts.",
+    "next": "Verify exact candidate CI; deepen only source-supported event-order/stacking boundaries and residual high-impact effect classes; use shared evidence pools and preserve cross-patch conflicts. Avoid candidate coverage inflation.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -2059,7 +2059,7 @@
       }
     },
     "item_pair_resolution": {
-      "baseline": "425587160346678f9b424054b8be966ff3836a4e",
+      "baseline": "33b98a8cf127fb9628d0db2bb54d9078ab94c22d",
       "receipt": "knowledge/item_pair_resolution.json",
       "stats": {
         "catalog_identities": 175,
@@ -2070,7 +2070,7 @@
         "distinct_component_pairs": 45,
         "current_pair_admissions": 0
       },
-      "state": "root_rule_expansion_candidate_native_ci_pending",
+      "state": "scaling_context_expansion_candidate_native_ci_pending",
       "owner_direction": "2026-12-11 item x item before item x rune",
       "rollback": "Revert this candidate only; no protected values or runtime changes.",
       "family_metrics": {
@@ -2111,7 +2111,7 @@
         "run_id": 48616763991,
         "reason": "Fimbulwinter source name not joined to pinned catalog; removed from projected members, retained in unmapped source list. No gate weakened."
       },
-      "next": "Verify exact CI; use compact root-rule and shared evidence pools for new event families. Deepen uncovered material rules only when documentary evidence supports them; distinguish candidate links from resolved effects. Track unique fields and actual source attempts.",
+      "next": "Verify exact candidate CI; deepen only source-supported event-order/stacking boundaries and residual high-impact effect classes; use shared evidence pools and preserve cross-patch conflicts. Avoid candidate coverage inflation.",
       "depth_metrics": {
         "new_documentary_boundaries": 12,
         "conditional_coefficient_links": 6,
@@ -2120,29 +2120,29 @@
         "new_exact_current_admissions": 0
       },
       "previous_candidate": {
-        "commit": "425587160346678f9b424054b8be966ff3836a4e",
+        "commit": "33b98a8cf127fb9628d0db2bb54d9078ab94c22d",
         "ci": [
           {
-            "name": "Suite core QA",
-            "id": 48698263437,
+            "name": "Suite Yi Lab QA",
+            "id": 48698952186,
             "status": "completed",
             "conclusion": "success"
           },
           {
-            "name": "Suite Yi Lab QA",
-            "id": 48698263463,
+            "name": "Suite core QA",
+            "id": 48698952251,
             "status": "completed",
             "conclusion": "success"
           },
           {
             "name": "Suite laboratory QA",
-            "id": 48698263471,
+            "id": 48698952180,
             "status": "completed",
             "conclusion": "success"
           },
           {
             "name": "Suite strategy QA",
-            "id": 48698263507,
+            "id": 48698952185,
             "status": "completed",
             "conclusion": "success"
           }
@@ -2263,6 +2263,84 @@
         "unique_pool_entities": 90,
         "unique_source_pointers": 173,
         "current_pair_admissions": 0
+      },
+      "scaling_context_metrics": {
+        "new_pools": 37,
+        "root_rules": 9,
+        "mechanism_families": 57,
+        "directional_context_links": 1962,
+        "by_family": {
+          "mana_max_mana_to_ad": 25,
+          "mana_max_mana_to_damage": 13,
+          "mana_max_mana_to_ap": 24,
+          "mana_max_mana_to_shield": 12,
+          "mana_max_mana_to_ally_heal": 12,
+          "mana_max_mana_to_heal_shield_power": 24,
+          "ap_to_amplification": 43,
+          "ap_to_damage_term": 129,
+          "ap_to_heal_term": 44,
+          "amplified_ap_damage": 3,
+          "amplified_ap_heal": 1,
+          "mana_ap_amplification": 2,
+          "mana_ap_damage": 6,
+          "mana_ad_damage": 2,
+          "mana_ad_defense": 4,
+          "ad_bonus_damage": 44,
+          "ad_bonus_defense": 88,
+          "ad_total_damage": 44,
+          "ad_total_heal": 44,
+          "health_health_shield_max": 183,
+          "health_health_shield_bonus": 122,
+          "health_health_damage_bonus": 183,
+          "health_health_damage_own_max": 61,
+          "health_health_heal_own_max": 122,
+          "enemy_health_damage_target_max": 245,
+          "enemy_health_damage_target_current": 62,
+          "enemy_health_damage_target_bonus": 62,
+          "staff_ally_ap_damage_coeff": 3,
+          "staff_self_ap_damage_coeff": 3,
+          "staff_ally_ap_heal_coeff": 1,
+          "staff_self_ap_heal_coeff": 1,
+          "staff_ally_ap_amplifier": 1,
+          "staff_self_ap_amplifier": 1,
+          "censer_ally_attack_speed": 20,
+          "censer_self_attack_speed": 20,
+          "censer_ally_extra_on_hit": 3,
+          "censer_self_extra_on_hit": 3,
+          "censer_ally_lifesteal": 4,
+          "censer_self_lifesteal": 4,
+          "magic_aura_ally_onhit": 1,
+          "magic_aura_self_onhit": 1,
+          "combat_amp_overlap": 2,
+          "combat_amp_onhit": 2,
+          "haste_ultimate_haste": 146,
+          "staff_ally_ultimate_haste": 3,
+          "haste_basic_haste": 49,
+          "staff_ally_basic_haste": 1,
+          "haste_cc_haste": 49,
+          "staff_ally_cc_haste": 1,
+          "mortal_lifesteal": 4,
+          "mortal_omnivamp": 4,
+          "wounds_omnivamp": 16,
+          "serpent_health_shield_max": 3,
+          "serpent_health_shield_bonus": 2,
+          "serpent_max_mana_to_shield": 1,
+          "serpent_self_shield": 5,
+          "serpent_ally_protection": 4
+        },
+        "by_context": {
+          "same_owner": 1516,
+          "opposing": 408,
+          "allied_distinct_owners": 38
+        },
+        "new_distinct_component_pairs": 1099,
+        "new_distinct_pairs_with_reference_or_exclusion": 1090,
+        "total_distinct_component_pairs": 2746,
+        "total_distinct_pairs_with_reference_or_exclusion": 2765,
+        "unmapped_distinct_pairs": 12460,
+        "conditional_examples": 16,
+        "unique_new_pool_entities": 136,
+        "exact_current_pair_admissions": 0
       }
     }
   }
