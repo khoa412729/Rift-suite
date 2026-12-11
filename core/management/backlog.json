@@ -865,9 +865,9 @@
     "active_batch": "C3/C4 multi-component generalization",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "multi_component_interface_candidate_ci_pending",
+    "status": "multi_component_temporal_candidate_ci_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact CI, continue source-specific multi-owner/complete-loadout and temporal chain boundary review; do not advance champions yet.",
+    "next": "Verify exact CI and review residual multi-owner stacking, source-specific repeated effects, complete selection limitations and final bounded QA; no champion phase yet.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -3764,7 +3764,7 @@
         48711004698,
         48711004709
       ],
-      "status": "multi_component_interface_candidate_ci_pending",
+      "status": "multi_component_temporal_candidate_ci_pending",
       "receipt": "knowledge/item_spell_rune_resolution.json",
       "metrics": {
         "historical_triples": 81900,
@@ -3839,7 +3839,7 @@
         "exact_current_admissions": 0,
         "new_verified_triple_results": 0
       },
-      "next": "Verify exact CI, continue source-specific multi-owner/complete-loadout and temporal chain boundary review; do not advance champions yet.",
+      "next": "Verify exact CI and review residual multi-owner stacking, source-specific repeated effects, complete selection limitations and final bounded QA; no champion phase yet.",
       "acceptance": "Exact partition, targeted references, no inferred outcome, four exact CI pass.",
       "actor_topology_metrics": {
         "candidate_triples": 35711,
@@ -4314,6 +4314,19 @@
         "all_prior_scenarios_addressed": 21,
         "historical_discrepancies_reconciled": 1,
         "additional_source_pages_rechecked": 1,
+        "unique_new_supported_fields": null,
+        "exact_current_admissions": 0,
+        "verified_results": 0
+      },
+      "multi_component_temporal_metrics": {
+        "source_pages_reviewed": 8,
+        "mode_exclusions": 3,
+        "partial_order_chains": 10,
+        "conditional_precedence_edges": 29,
+        "complete_selection_examples": 5,
+        "component_instances": 65,
+        "structurally_negative_examples": 1,
+        "cross_owner_contexts": 3,
         "unique_new_supported_fields": null,
         "exact_current_admissions": 0,
         "verified_results": 0

@@ -661,3 +661,72 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
         self.assertFalse(q["runtime_activation_allowed"])
         self.assertFalse(q["release_admitted"])
         self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["multi_component_interface_metrics"],m)
+
+    def test_multi_component_temporal_review(self):
+        from itertools import combinations
+        t=load("knowledge/item_spell_rune_resolution.json")
+        q=t["multi_component_temporal_review"]
+        d=load("knowledge/consumer_demand.json")
+        p=load("knowledge/item_pair_resolution.json")
+        iface={v["id"] for v in t["multi_component_interface_review"]["interfaces"]}
+        for c in q["chains"]:
+            self.assertTrue(set(c["interfaces"])<=iface)
+            self.assertTrue(c["source_refs"] and set(c["source_refs"])<=set(q["sources"]))
+            nodes={v["id"] for v in c["nodes"]}
+            self.assertEqual(len(nodes),len(c["nodes"]))
+            edges={(v["before"],v["after"]) for v in c["precedence"]}
+            self.assertEqual(len(edges),len(c["precedence"]))
+            self.assertTrue(all(a in nodes and b in nodes and a!=b for a,b in edges))
+            remaining=set(nodes)
+            while remaining:
+                ready={v for v in remaining if not any(b==v and a in remaining for a,b in edges)}
+                self.assertTrue(ready,"Source-local precedence must be acyclic")
+                remaining-=ready
+            self.assertTrue(c["remaining"])
+            self.assertIsNone(c["selected_global_order"])
+            self.assertFalse(c["current_admission"]); self.assertIsNone(c["actual_result"])
+        self.assertEqual(q["sources"]["p73"]["fields"]["luden_cooldown"],9)
+        self.assertEqual(q["sources"]["p73g"]["fields"]["censer_attack_speed"],.25)
+        self.assertTrue(q["sources"]["p72"]["fields"]["active_effects_class_tied"])
+        cats={"items":set(d["item_rift_scope"]["catalog_ids"]),"runes":set(d["rune_pair_resolution"]["catalog"]),"spells":set(d["spell_pair_resolution"]["catalog"])}
+        layout={v["entity_id"]:v for v in d["rune_consumer_layout_reconciliation"]["inventory"]}
+        rp={tuple(sorted(v["entities"])):v["same_owner_declared_possible"] for v in d["rune_pair_resolution"]["pairs"]}
+        examples={v["id"]:v for v in q["loadouts"]}
+        self.assertEqual(len(examples),len(q["loadouts"]))
+        negative=0
+        for v in examples.values():
+            for k,n in (("items",6),("runes",5),("spells",2)):
+                self.assertEqual(len(v[k]),n)
+                self.assertTrue(set(v[k])<=cats[k])
+            g=v["guards"]
+            self.assertEqual(g["historical_purchase_group_conflicts"],[x["id"] for x in p["purchase_groups"] if len(set(v["items"])&set(x["members"]))>1])
+            self.assertEqual(g["historical_duplicate_tier3"],[x for i,x in enumerate(v["items"]) if x in v["items"][:i] and x in q["known_tier3_duplicate_test_identities"]])
+            rs=[layout[x] for x in v["runes"]]
+            primary=rs[1:4]
+            valid=(rs[0]["declared_path"]=="keystone" and all(r["declared_row"]==i+1 and r["declared_path"]==primary[0]["declared_path"] for i,r in enumerate(primary)) and rs[4]["declared_path"] not in ("keystone",primary[0]["declared_path"]) and len(set(v["runes"]))==5)
+            self.assertEqual(g["declared_rune_structure_valid"],valid)
+            self.assertEqual(g["declared_rune_pair_exclusions"],[[i,j] for i,j in combinations(range(5),2) if rp[tuple(sorted((v["runes"][i],v["runes"][j])))] is False])
+            self.assertEqual(g["duplicate_spell_identity"],len(set(v["spells"]))!=2)
+            negative+=bool(g["historical_purchase_group_conflicts"] or g["historical_duplicate_tier3"] or not valid or g["declared_rune_pair_exclusions"] or g["duplicate_spell_identity"])
+            self.assertIsNone(g["current_legal"]); self.assertFalse(v["current_admission"]); self.assertIsNone(v["actual_result"])
+        self.assertTrue(examples["negative"]["guards"]["historical_purchase_group_conflicts"])
+        self.assertTrue(examples["negative"]["guards"]["historical_duplicate_tier3"])
+        self.assertFalse(examples["negative"]["guards"]["declared_rune_structure_valid"])
+        for v in q["cross_owner_contexts"]:
+            self.assertTrue(set(v["loadouts"])<=set(examples))
+            self.assertTrue(set(v["interfaces"])<=iface)
+            self.assertTrue(v["condition"])
+            self.assertIsNone(v["stack_policy"]); self.assertFalse(v["current_admission"]); self.assertIsNone(v["actual_result"])
+        m=q["metrics"]
+        self.assertEqual(m["source_pages_reviewed"],len(q["sources"]))
+        self.assertEqual(m["mode_exclusions"],len(q["mode_exclusions"]))
+        self.assertEqual(m["partial_order_chains"],len(q["chains"]))
+        self.assertEqual(m["conditional_precedence_edges"],sum(len(c["precedence"]) for c in q["chains"]))
+        self.assertEqual(m["complete_selection_examples"],len(examples))
+        self.assertEqual(m["component_instances"],sum(sum(len(v[k]) for k in cats) for v in examples.values()))
+        self.assertEqual(m["structurally_negative_examples"],negative)
+        self.assertEqual(m["cross_owner_contexts"],len(q["cross_owner_contexts"]))
+        self.assertEqual(m["exact_current_admissions"],0)
+        self.assertEqual(m["verified_results"],0)
+        self.assertFalse(q["runtime_activation_allowed"]); self.assertFalse(q["release_admitted"])
+        self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["multi_component_temporal_metrics"],m)

@@ -10503,5 +10503,919 @@
     ],
     "runtime_activation_allowed": false,
     "release_admitted": false
+  },
+  "multi_component_temporal_review": {
+    "baseline": "f9424279d5f27d30e1e2b42e52d248f81bc686f4",
+    "prior_ci": [
+      48720454044,
+      48720454062,
+      48720454074,
+      48720454132
+    ],
+    "policy": "Historical source-specific partial order only; no universal combat schedule. Full selection examples are explicit 6 item/5 rune/2 spell research fixtures, not verified legal build templates. Historical named passive restrictions are per-owner; multiple owners' buffs require positive stacking evidence. Keep existing source receipts and unresolved current scope.",
+    "sources": {
+      "p25": {
+        "patch": "2.5",
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-2-5/",
+        "section": "Items / Tier 3 Items; Energized Items",
+        "fields": {
+          "duplicate_tier3_purchase_prohibited": true,
+          "same_name_passives_nonstacking": true,
+          "named_energized_damage_stacking_exception": true
+        },
+        "scope": "standard gameplay section; historical publisher announcement",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p60": {
+        "patch": "6.0",
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0/",
+        "section": "Interface and Controls / Cooldown Optimization for Switching Active Item",
+        "fields": {
+          "ready_enchant_switch_penalty": 0,
+          "remaining_enchant_switch_cap": 20
+        },
+        "scope": "standard gameplay section; historical publisher announcement",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p70": {
+        "patch": "7.0",
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "section": "Equipment Mutual Exclusivity Changes",
+        "fields": {
+          "historical_purchase_groups": [
+            "mana_stack",
+            "spellblade",
+            "lifeline",
+            "immolate",
+            "eternity",
+            "momentum",
+            "thorns",
+            "armor_pen_or_shred"
+          ]
+        },
+        "scope": "standard gameplay section; historical publisher announcement",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p71": {
+        "patch": "7.1",
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1/",
+        "section": "Rune Adjustments / Guardian",
+        "fields": {
+          "proximity": 350,
+          "targeted_ability_guard_seconds": 2.5,
+          "shield_seconds": 2,
+          "cooldown_endpoints": [
+            40,
+            20
+          ]
+        },
+        "scope": "standard gameplay section; historical publisher announcement",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p72": {
+        "patch": "7.2",
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Item Adjustments / Active Enchantment Item Change / Quicksilver Sash",
+        "fields": {
+          "active_effects_class_tied": true,
+          "quicksilver_immunity": 0.25,
+          "quicksilver_after_tenacity": 0.3,
+          "quicksilver_after_slow_resist": 0.3,
+          "quicksilver_after_duration": 1.5,
+          "quicksilver_cooldown": 60
+        },
+        "scope": "standard gameplay section; historical publisher announcement",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p73": {
+        "patch": "7.3",
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Item Adjustments / Diadem, Helia, Censer, Staff, Harmonic, Zeke, Death's Dance, Luden",
+        "fields": {
+          "diadem_recent_ally_window": 3,
+          "diadem_radius": 800,
+          "diadem_tick_interval": 1,
+          "diadem_max_mana_tick_ratio": 0.008,
+          "helia_storage_ratio": 0.3,
+          "helia_storage_cap_endpoints": [
+            80,
+            250
+          ],
+          "helia_consumes_all": true,
+          "censer_attack_speed": 0.3,
+          "censer_magic_on_attack": 25,
+          "censer_duration": 6,
+          "staff_ap": 40,
+          "staff_haste": 15,
+          "staff_duration": 6,
+          "harmonic_heal_ratio": 0.3,
+          "harmonic_shield_ratio": 0.35,
+          "harmonic_target_lowest_hp_fraction": true,
+          "harmonic_excludes_caster": true,
+          "harmonic_fallback_original": true,
+          "zeke_wait_max": 5,
+          "defy_damage_credit_window": 3,
+          "defy_heal_duration": 2,
+          "defy_bonus_ad_ratio": 0.9,
+          "cauterize_melee": 0.3,
+          "cauterize_ranged": 0.12,
+          "cauterize_duration": 3,
+          "luden_cooldown": 9,
+          "luden_additional_target_cap": 5,
+          "luden_first_base": 75,
+          "luden_first_ap_ratio": 0.08,
+          "luden_unused_base": 20,
+          "luden_unused_ap_ratio": 0.012
+        },
+        "scope": "standard gameplay section; historical publisher announcement",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p73f": {
+        "patch": "7.3f",
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "section": "Items / Luden's Echo; Rod of Ages",
+        "fields": {
+          "luden_first_base": 80,
+          "luden_first_ap_ratio": 0.09,
+          "luden_subsequent_base": 22.5,
+          "luden_subsequent_ap_ratio": 0.014,
+          "rod_mana_refund": 0.2,
+          "rod_health_per_stack": 20,
+          "rod_mana_per_stack": 40
+        },
+        "scope": "standard gameplay section; historical publisher announcement",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p73g": {
+        "patch": "7.3g",
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+        "section": "Item Adjustments / Ardent Censer, Harmonic Echo, Guinsoo; Runes / Absolute Focus (before AAA ARAM)",
+        "fields": {
+          "censer_attack_speed": 0.25,
+          "harmonic_ap": 25,
+          "rageblade_as": 0.25,
+          "absolute_focus_hp_threshold": 0.7,
+          "absolute_focus_ad_endpoints": [
+            2,
+            18
+          ],
+          "absolute_focus_ap_endpoints": [
+            3.3,
+            30
+          ]
+        },
+        "scope": "standard gameplay section; historical publisher announcement",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      }
+    },
+    "mode_exclusions": [
+      {
+        "source": "p70",
+        "section": "Arena / Item System Revamp",
+        "excluded": "one active item purchase rule belongs to Arena, not evidence for standard Rift"
+      },
+      {
+        "source": "p73f",
+        "section": "AAA ARAM / Bug Fixes / Battle Arsenal",
+        "excluded": "simultaneous multi-owner item damage bug fix is mode-specific"
+      },
+      {
+        "source": "p73g",
+        "section": "AAA ARAM / Item Adjustments",
+        "excluded": "Circlet/Diadem mana conversion and Warmog numbers in this section are not standard Rift"
+      }
+    ],
+    "chains": [
+      {
+        "id": "helia_storage_consume",
+        "interfaces": [
+          "damage_to_heal",
+          "recipient_buff_to_stat"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "nodes": [
+          {
+            "id": "e0",
+            "kind": "eligible_champion_damage"
+          },
+          {
+            "id": "e1",
+            "kind": "store_capped_pre_mitigation"
+          },
+          {
+            "id": "e2",
+            "kind": "qualifying_other_ally_heal_or_shield"
+          },
+          {
+            "id": "e3",
+            "kind": "consume_all_storage"
+          },
+          {
+            "id": "e4",
+            "kind": "heal_actual_recipient"
+          }
+        ],
+        "precedence": [
+          {
+            "before": "e0",
+            "after": "e1"
+          },
+          {
+            "before": "e2",
+            "after": "e3"
+          },
+          {
+            "before": "e3",
+            "after": "e4"
+          }
+        ],
+        "remaining": "Storage precedes consumption only for the stored amount being consumed; the damage event and later trigger may be separate. Censer/Staff/Harmonic eligibility for the emitted heal and ordering relative to the original event remain unknown.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "harmonic_branch",
+        "interfaces": [
+          "heal_to_shield",
+          "recipient_buff_to_stat"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "nodes": [
+          {
+            "id": "e0",
+            "kind": "eligible_ally_heal_or_shield"
+          },
+          {
+            "id": "e1",
+            "kind": "choose_other_eligible_ally_or_fallback"
+          },
+          {
+            "id": "e2",
+            "kind": "emit_same_effect_type"
+          }
+        ],
+        "precedence": [
+          {
+            "before": "e0",
+            "after": "e1"
+          },
+          {
+            "before": "e1",
+            "after": "e2"
+          }
+        ],
+        "remaining": "Harmonic uses lowest health fraction and proximity wording, excludes caster; if no other in range, original recipient receives extra. Raw versus effective base, tie-break and recursive eligibility not established.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "diadem_periodic",
+        "interfaces": [
+          "resource_to_conversion",
+          "conversion_to_shield",
+          "damage_to_heal"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "nodes": [
+          {
+            "id": "e0",
+            "kind": "current_combat_or_recent_ally_combat_condition"
+          },
+          {
+            "id": "e1",
+            "kind": "eligible_periodic_tick"
+          },
+          {
+            "id": "e2",
+            "kind": "select_nearby_lowest_health_ally"
+          },
+          {
+            "id": "e3",
+            "kind": "heal"
+          }
+        ],
+        "precedence": [
+          {
+            "before": "e0",
+            "after": "e1"
+          },
+          {
+            "before": "e1",
+            "after": "e2"
+          },
+          {
+            "before": "e2",
+            "after": "e3"
+          }
+        ],
+        "remaining": "Recent qualifying ally heal/shield window is 3 seconds; 800 radius and one-second cadence. Lowest health not silently changed to lowest fraction. No cross-owner recursion or cooldown sharing.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "censer_staff_parallel",
+        "interfaces": [
+          "recipient_buff_to_stat",
+          "stat_to_attack_rate"
+        ],
+        "source_refs": [
+          "p73",
+          "p73g"
+        ],
+        "nodes": [
+          {
+            "id": "e0",
+            "kind": "qualifying_other_ally_heal_or_shield"
+          },
+          {
+            "id": "e1",
+            "kind": "censer_caster_and_recipient_buff"
+          },
+          {
+            "id": "e2",
+            "kind": "staff_caster_and_recipient_buff"
+          },
+          {
+            "id": "e3",
+            "kind": "eligible_later_attack"
+          }
+        ],
+        "precedence": [
+          {
+            "before": "e0",
+            "after": "e1"
+          },
+          {
+            "before": "e0",
+            "after": "e2"
+          },
+          {
+            "before": "e1",
+            "after": "e3"
+          }
+        ],
+        "remaining": "Separate six-second buffs for actual caster and recipient; no order between the two grants or duplicate-owner stacking rule. 7.3g Censer AS delta separate from 7.3 source.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "defer_defy",
+        "interfaces": [
+          "damage_to_shield",
+          "damage_to_credit",
+          "damage_to_heal"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "nodes": [
+          {
+            "id": "e0",
+            "kind": "eligible_physical_or_magic_damage"
+          },
+          {
+            "id": "e1",
+            "kind": "store_eligible_portion"
+          },
+          {
+            "id": "e2",
+            "kind": "later_true_damage_ticks"
+          },
+          {
+            "id": "e3",
+            "kind": "qualifying_recently_damaged_champion_death"
+          },
+          {
+            "id": "e4",
+            "kind": "clear_remaining_storage"
+          },
+          {
+            "id": "e5",
+            "kind": "timed_heal"
+          }
+        ],
+        "precedence": [
+          {
+            "before": "e0",
+            "after": "e1"
+          },
+          {
+            "before": "e1",
+            "after": "e2"
+          },
+          {
+            "before": "e3",
+            "after": "e4"
+          },
+          {
+            "before": "e3",
+            "after": "e5"
+          }
+        ],
+        "remaining": "Storage is 30% melee or 12% ranged in 7.3; Defy checks prior damage within 3s, clears remaining storage, heals over 2s. No order between lethal tick and death credit or between clear/heal at same timestamp; no exact shield/storage precedence.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "luden_version_chain",
+        "interfaces": [
+          "timed_to_secondary",
+          "secondary_to_damage"
+        ],
+        "source_refs": [
+          "p73",
+          "p73f"
+        ],
+        "nodes": [
+          {
+            "id": "e0",
+            "kind": "eligible_damage_ability_or_empowered_attack"
+          },
+          {
+            "id": "e1",
+            "kind": "emit_primary_and_secondary_payloads"
+          },
+          {
+            "id": "e2",
+            "kind": "determine_unused_targets"
+          },
+          {
+            "id": "e3",
+            "kind": "additional_primary_term"
+          }
+        ],
+        "precedence": [
+          {
+            "before": "e0",
+            "after": "e1"
+          },
+          {
+            "before": "e1",
+            "after": "e2"
+          },
+          {
+            "before": "e2",
+            "after": "e3"
+          }
+        ],
+        "remaining": "7.3 has 9s cooldown and up to five additional targets, not the 7.2 10s version. 7.3f changes first/subsequent coefficients; whether subsequent label covers all unused-target compensation is not selected. No per-target counter duplication.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "quicksilver_sequence",
+        "interfaces": [
+          "control_to_clock",
+          "clock_to_movement"
+        ],
+        "source_refs": [
+          "p72"
+        ],
+        "nodes": [
+          {
+            "id": "e0",
+            "kind": "accepted_quicksilver_activation"
+          },
+          {
+            "id": "e1",
+            "kind": "remove_eligible_control"
+          },
+          {
+            "id": "e2",
+            "kind": "immunity_window"
+          },
+          {
+            "id": "e3",
+            "kind": "later_tenacity_slow_resist_window"
+          }
+        ],
+        "precedence": [
+          {
+            "before": "e0",
+            "after": "e1"
+          },
+          {
+            "before": "e0",
+            "after": "e2"
+          },
+          {
+            "before": "e2",
+            "after": "e3"
+          }
+        ],
+        "remaining": "0.25s immunity then 1.5s tenacity and slow resistance in named item version. Removal and immunity may be simultaneous; do not add Cleanse immunity or infer removal of other debuffs.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "guardian_relocation",
+        "interfaces": [
+          "clock_to_movement",
+          "movement_to_defense",
+          "damage_to_shield"
+        ],
+        "source_refs": [
+          "p71"
+        ],
+        "nodes": [
+          {
+            "id": "e0",
+            "kind": "actual_post_relocation_position"
+          },
+          {
+            "id": "e1",
+            "kind": "evaluate_guard_eligibility"
+          },
+          {
+            "id": "e2",
+            "kind": "qualifying_damage_while_guarding"
+          },
+          {
+            "id": "e3",
+            "kind": "two_recipient_shields"
+          }
+        ],
+        "precedence": [
+          {
+            "before": "e0",
+            "after": "e1"
+          },
+          {
+            "before": "e1",
+            "after": "e2"
+          },
+          {
+            "before": "e2",
+            "after": "e3"
+          }
+        ],
+        "remaining": "Proximity or targeted ally ability is historical guard predicate; relocation only changes the input position, not proof of trigger. 350 radius, 2.5s targeted guard, shield 2s. Distinct recipient and cooldown per owner.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "zeke_delayed",
+        "interfaces": [
+          "control_to_damage",
+          "control_to_clock"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "nodes": [
+          {
+            "id": "e0",
+            "kind": "ultimate_cast"
+          },
+          {
+            "id": "e1",
+            "kind": "evaluate_enemy_presence"
+          },
+          {
+            "id": "e2",
+            "kind": "conditional_wait_or_immediate_effect"
+          },
+          {
+            "id": "e3",
+            "kind": "nearby_damage_and_slow"
+          }
+        ],
+        "precedence": [
+          {
+            "before": "e0",
+            "after": "e1"
+          },
+          {
+            "before": "e1",
+            "after": "e2"
+          },
+          {
+            "before": "e2",
+            "after": "e3"
+          }
+        ],
+        "remaining": "If no enemy champion is in range at cast, effect can wait up to 5s or until one enters. Ultimate remains explicit; Flash/Teleport/Exhaust cannot substitute for cast. No assumed tick timing.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "legacy_enchant_scope",
+        "interfaces": [
+          "clock_to_movement"
+        ],
+        "source_refs": [
+          "p60",
+          "p72"
+        ],
+        "nodes": [
+          {
+            "id": "e0",
+            "kind": "old_enchantment_state"
+          },
+          {
+            "id": "e1",
+            "kind": "eligible_historical_switch"
+          },
+          {
+            "id": "e2",
+            "kind": "capped_inherited_remaining_time"
+          }
+        ],
+        "precedence": [
+          {
+            "before": "e0",
+            "after": "e1"
+          },
+          {
+            "before": "e1",
+            "after": "e2"
+          }
+        ],
+        "remaining": "6.0 cap is historical enchantment switching. 7.2 class-tied active item rework prevents automatic transfer of this rule to ordinary active items. No current shared cooldown or slot count selected.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "known_tier3_duplicate_test_identities": [
+      "item:luden-s-echo"
+    ],
+    "loadouts": [
+      {
+        "id": "support",
+        "owner": "A",
+        "team": "alpha",
+        "items": [
+          "item:ionian-boots-of-lucidity",
+          "item:harmonic-echo",
+          "item:echoes-of-helia",
+          "item:ardent-censer",
+          "item:staff-of-flowing-water",
+          "item:diadem-of-songs"
+        ],
+        "runes": [
+          "rune:guardian",
+          "rune:font-of-life",
+          "rune:bone-plating",
+          "rune:revitalize",
+          "rune:manaflow-band"
+        ],
+        "spells": [
+          "spell:heal",
+          "spell:exhaust"
+        ],
+        "guards": {
+          "historical_purchase_group_conflicts": [],
+          "historical_duplicate_tier3": [],
+          "declared_rune_structure_valid": true,
+          "declared_rune_pair_exclusions": [],
+          "duplicate_spell_identity": false,
+          "current_legal": null
+        },
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "carry",
+        "owner": "B",
+        "team": "alpha",
+        "items": [
+          "item:berserker-s-greaves",
+          "item:guinsoo-s-rageblade",
+          "item:runaan-s-hurricane",
+          "item:blade-of-the-ruined-king",
+          "item:infinity-edge",
+          "item:mortal-reminder"
+        ],
+        "runes": [
+          "rune:lethal-tempo",
+          "rune:brutal",
+          "rune:coup-de-grace",
+          "rune:legend-alacrity",
+          "rune:bone-plating"
+        ],
+        "spells": [
+          "spell:flash",
+          "spell:barrier"
+        ],
+        "guards": {
+          "historical_purchase_group_conflicts": [],
+          "historical_duplicate_tier3": [],
+          "declared_rune_structure_valid": true,
+          "declared_rune_pair_exclusions": [],
+          "duplicate_spell_identity": false,
+          "current_legal": null
+        },
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "mage",
+        "owner": "C",
+        "team": "beta",
+        "items": [
+          "item:boots-of-mana",
+          "item:seraph-s-embrace",
+          "item:rabadon-s-deathcap",
+          "item:luden-s-echo",
+          "item:void-staff",
+          "item:zhonya-s-hourglass"
+        ],
+        "runes": [
+          "rune:arcane-comet",
+          "rune:manaflow-band",
+          "rune:absolute-focus",
+          "rune:gathering-storm",
+          "rune:revitalize"
+        ],
+        "spells": [
+          "spell:flash",
+          "spell:ignite"
+        ],
+        "guards": {
+          "historical_purchase_group_conflicts": [],
+          "historical_duplicate_tier3": [],
+          "declared_rune_structure_valid": true,
+          "declared_rune_pair_exclusions": [],
+          "duplicate_spell_identity": false,
+          "current_legal": null
+        },
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "other_support",
+        "owner": "D",
+        "team": "alpha",
+        "items": [
+          "item:ionian-boots-of-lucidity",
+          "item:harmonic-echo",
+          "item:ardent-censer",
+          "item:staff-of-flowing-water",
+          "item:redemption",
+          "item:echoes-of-helia"
+        ],
+        "runes": [
+          "rune:aery",
+          "rune:font-of-life",
+          "rune:second-wind",
+          "rune:revitalize",
+          "rune:manaflow-band"
+        ],
+        "spells": [
+          "spell:heal",
+          "spell:barrier"
+        ],
+        "guards": {
+          "historical_purchase_group_conflicts": [],
+          "historical_duplicate_tier3": [],
+          "declared_rune_structure_valid": true,
+          "declared_rune_pair_exclusions": [],
+          "duplicate_spell_identity": false,
+          "current_legal": null
+        },
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "negative",
+        "owner": "E",
+        "team": "beta",
+        "items": [
+          "item:boots-of-mana",
+          "item:black-cleaver",
+          "item:terminus",
+          "item:luden-s-echo",
+          "item:luden-s-echo",
+          "item:goredrinker"
+        ],
+        "runes": [
+          "rune:guardian",
+          "rune:lethal-tempo",
+          "rune:bone-plating",
+          "rune:revitalize",
+          "rune:manaflow-band"
+        ],
+        "spells": [
+          "spell:flash",
+          "spell:flash"
+        ],
+        "guards": {
+          "historical_purchase_group_conflicts": [
+            "armor_pen_or_shred"
+          ],
+          "historical_duplicate_tier3": [
+            "item:luden-s-echo"
+          ],
+          "declared_rune_structure_valid": false,
+          "declared_rune_pair_exclusions": [
+            [
+              0,
+              1
+            ]
+          ],
+          "duplicate_spell_identity": true,
+          "current_legal": null
+        },
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "cross_owner_contexts": [
+      {
+        "id": "two_supports_one_recipient",
+        "loadouts": [
+          "support",
+          "other_support",
+          "carry"
+        ],
+        "interfaces": [
+          "recipient_buff_to_stat",
+          "heal_to_shield",
+          "damage_to_heal"
+        ],
+        "condition": "A and D independently trigger Censer/Staff/Harmonic/Helia for B. Source/recipient and storage per owner retained; same-named passive purchase restriction is per build and cannot prove either stacking or nonstacking of grants on B.",
+        "stack_policy": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "same_target_distinct_attackers",
+        "loadouts": [
+          "carry",
+          "mage"
+        ],
+        "interfaces": [
+          "resistance_to_damage",
+          "secondary_to_damage",
+          "damage_to_shield"
+        ],
+        "condition": "Distinct personal penetration belongs to distinct attack sources, and incoming packets preserve actual target and damage class. Same timestamp does not merge events or give all owners kill credit.",
+        "stack_policy": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "duplicate_selection_negative",
+        "loadouts": [
+          "negative"
+        ],
+        "interfaces": [],
+        "condition": "Historical purchase guard, duplicate Tier 3 item, inherited rune structure and duplicate spell identity are separate invalid/limited structural flags; no actual current legality asserted.",
+        "stack_policy": null,
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "metrics": {
+      "source_pages_reviewed": 8,
+      "mode_exclusions": 3,
+      "partial_order_chains": 10,
+      "conditional_precedence_edges": 29,
+      "complete_selection_examples": 5,
+      "component_instances": 65,
+      "structurally_negative_examples": 1,
+      "cross_owner_contexts": 3,
+      "unique_new_supported_fields": null,
+      "exact_current_admissions": 0,
+      "verified_results": 0
+    },
+    "remaining": [
+      "Same-recipient duplicate buff stacking, multi-owner debuff refresh, event arbitration, actual active-slot capacity and shop legality remain source-limited; do not import Arena rule.",
+      "Need explicit review of cross-family long-chain residual boundaries and source-specific repeated target restrictions; no universal event order or verified current outcome."
+    ],
+    "runtime_activation_allowed": false,
+    "release_admitted": false
   }
 }
