@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CORE = ROOT / "core"
-REVIEWED_HEAD = "cb1747f41d6a65fc3419f9c8a5ff06532d491cba"
+REVIEWED_HEAD = "872be4baa69f976c60a03810f178a4d4cd29a3ac"
 REFERENCE_TARGET = "7.3h"
 R2_MODEL_PATCH = "7.3g"
 INPUTS = {
@@ -38,7 +38,7 @@ INPUTS = {
 BASELINE_BLOBS = {
     "ledger": "eb8fca45271050612d5efa1b24627c17065cf248",
     "demand": "33ead33fecc7bde6161098264744b24b3f8881aa",
-    "backlog": "decf0ab04306f05e1be306e4ab7ab66e0b6db356",
+    "backlog": "b18493a04899068d22e6b8fde81b726d805aa576",
     "owner": "2dbf47b9b4dfe41b241f0bb015f26f8b3eeef35e",
     "sources": "b23fca4a71fdb966f6af138c2d1c4dd220707097",
     "rights": "1cb43d93eda1883a21a60d46108ad2c404ee36a7",
@@ -55,7 +55,7 @@ BASELINE_BLOBS = {
 HELPERS = {
     "tools/owner_documentary.py": "d94eede32d642a1e63360c3606ac4a473f4c9e9d",
     "tools/owner_utilization.py": "a11672de62761579e02b1875513b76bfba0dddad",
-    "tools/item_rift_scope.py": "657b618ec6aac5c94677abcf377e221395122732",
+    "tools/item_rift_scope.py": "65414152719eb411aa2512bd31dd9e2689227fc2",
     "tools/research_lookup.py": "6f4b6ad230bcf8af4943b56cbe7f682b7547c64f",
     "tools/check_research_batch.py": "f21cda27291009be2f7932af941274ff07f8c1fe",
     "tools/check_knowledge.py": "eb2156ef6096a4b82dfdbaf70bf256387373bf73",
@@ -85,8 +85,17 @@ def query(operation="summary", **kwargs):
         raise ValueError(proc.stderr.strip() or "Core reference query failed")
     return json.loads(proc.stdout)
 
+def verify_helpers():
+    """Fail closed before importing any unreviewed Core helper code."""
+    current = {p: blob((CORE / p).read_bytes()) for p in HELPERS}
+    drift = [p for p in HELPERS if current[p] != HELPERS[p]]
+    if drift:
+        raise ValueError("Core reference helper revision changed; review adapter: " + ", ".join(drift))
+    return current
+
 def _worker(req):
     # Only in isolated worker; never mutate the parent process namespace.
+    helper_blobs = verify_helpers()
     sys.path.insert(0, str(CORE))
     from tools.owner_documentary import project
     from tools.owner_utilization import build, calculate
@@ -106,13 +115,7 @@ def _worker(req):
     # claim a changed file still belongs to REVIEWED_HEAD.
     for key in INPUTS:
         docs[key], blobs[key] = read_source(key)
-    helper_blobs = {p: blob((CORE / p).read_bytes()) for p in HELPERS}
     drift = [k for k in INPUTS if blobs[k] != BASELINE_BLOBS[k]]
-    helper_drift = [p for p in HELPERS if helper_blobs[p] != HELPERS[p]]
-    # Helpers have been imported from the current checkout; do not certify
-    # that unreviewed helper revisions implement the baseline semantics.
-    if helper_drift:
-        raise ValueError("Core reference helper revision changed; review adapter: " + ", ".join(helper_drift))
     ledger = docs["ledger"]["records"]
     active = docs["backlog"]["active_development"]
     if len({r["id"] for r in ledger}) != len(ledger):

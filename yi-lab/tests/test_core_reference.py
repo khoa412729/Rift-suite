@@ -1,5 +1,5 @@
 import unittest
-from yilab.core_reference import query, INPUTS, BASELINE_BLOBS
+from yilab.core_reference import query, INPUTS, BASELINE_BLOBS, HELPERS, CORE, verify_helpers
 from yilab.build_optimizer import optimize
 
 class CoreReferenceTests(unittest.TestCase):
@@ -15,7 +15,14 @@ class CoreReferenceTests(unittest.TestCase):
         self.assertEqual(r["historical_items"], 175)
         self.assertEqual(r["runes"], 52)
         self.assertEqual(r["spells"], 9)
-        self.assertEqual(len(r["yi_sections"]), 14)
+        import json
+        active = json.loads((CORE / INPUTS["backlog"]).read_text(encoding="utf-8"))["active_development"]
+        self.assertEqual(r["yi_sections"], sorted(k for k in active if k.startswith("master_yi_")))
+        required = ["master_yi_documentary_pairs_item_start","master_yi_first_batch","master_yi_individual_depth","master_yi_item_documentary_qa","master_yi_item_exception_depth","master_yi_item_residual_review","master_yi_item_role_depth","master_yi_ledger_integration","master_yi_multi_component_exception_review","master_yi_multi_component_family_review","master_yi_multi_component_start","master_yi_owner_client_intake_2026_12_12","master_yi_rune_documentary_review","master_yi_spell_documentary_review","master_yi_total_documentary_acceptance"]
+        self.assertTrue(set(required) <= set(r["yi_sections"]))
+        intake = query("section", name="master_yi_owner_client_intake_2026_12_12")["result"]["reference"]
+        self.assertEqual(intake["counts"]["visually_reviewed"], 9)
+        self.assertFalse(intake["runtime_activation_allowed"] or intake["release_admitted"])
         self.assertEqual(r["yi_acceptance"]["metrics"]["nominal_triples"], 81900)
         self.assertEqual(r["owner_formula_count"], 56)
         self.assertEqual(r["owner"]["unique_entity_scope_fields"], 1056)
@@ -95,3 +102,33 @@ class CoreReferenceTests(unittest.TestCase):
         self.assertEqual(ref, baseline)
         self.assertEqual(len(evidence["result"]["items"]), 6)
         self.assertFalse(evidence["result"]["applied_to_model"])
+
+
+class ReviewedCoreBoundaryTests(unittest.TestCase):
+    def test_helper_revision_guard_precedes_import(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        self.assertEqual(verify_helpers(), HELPERS)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in HELPERS:
+                p = root / name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes((CORE / name).read_bytes())
+            with patch("yilab.core_reference.CORE", root):
+                self.assertEqual(verify_helpers(), HELPERS)
+                p = root / "tools/item_rift_scope.py"
+                p.write_bytes(p.read_bytes() + b"\n# unreviewed helper change\n")
+                from yilab.core_reference import _worker
+                with self.assertRaisesRegex(ValueError, "helper revision changed.*item_rift_scope"):
+                    _worker({"operation": "summary"})
+
+    def test_conditional_adapter_still_rejects_source_drift(self):
+        from yilab.conditional_core import reviewed
+        ref = query("summary")
+        self.assertIs(reviewed(ref), ref)
+        with self.assertRaisesRegex(ValueError, "documentary inputs changed"):
+            reviewed({**ref, "source_state": "changed_checkout_reference_only"})
+        with self.assertRaisesRegex(ValueError, "documentary inputs changed"):
+            reviewed({**ref, "canonical_admission": True})
