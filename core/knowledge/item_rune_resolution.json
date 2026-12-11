@@ -2698,7 +2698,7 @@
       "boundary": "Raw ally-heal coefficient uses owner max health; actual item contribution must be supplied.",
       "remaining": "Current coefficient, recipient eligibility and missing-health clamp.",
       "disposition": "conditional_component",
-      "initial_route": false,
+      "initial_route": true,
       "current_admission": false,
       "actual_result": null
     }
