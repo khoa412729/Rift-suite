@@ -2161,6 +2161,73 @@ def apply_single_item_static_closure(projection, review, closure):
             "all_source_fields_closed": False, "static_review_limitations": closure["remaining_policy"]}
 
 
+
+def owner_items2_documentary(intake, records, receipt, entity=None, field=None):
+    """Read Items 2 evidence in place; never select it as an exact-scope claim."""
+    if (intake["source_id"] != "client_observations"
+            or intake["counts"]["pending"] != 0
+            or intake["counts"]["canonical_admissions"] != 0
+            or intake["patch"] is not None or intake["mode"] is not None):
+        raise ValueError("Items 2 documentary scope mismatch")
+    locators = {x["id"] for x in intake["files"] + intake["direct_owner_attachments"]}
+    claims = {x["id"]: x for x in records}
+    rows = []
+    seen = set()
+    for item in intake["observations"]:
+        ident = item["identity_candidate"]
+        eid = ident["entity_id"]
+        canonical = receipt["aliases"].get(eid, eid)
+        if canonical in seen or ident["canonical_admission"] is not False:
+            raise ValueError("duplicate or admitted Items 2 identity")
+        seen.add(canonical)
+        if not item["source_file_ids"] or not set(item["source_file_ids"]) <= locators:
+            raise ValueError("missing Items 2 source locator")
+        in_catalog = canonical in receipt["catalog_ids"]
+        if ident["strict_receipt_catalog"] != in_catalog:
+            raise ValueError("Items 2 historical catalog boundary changed; review required")
+        fields = {}
+        for comparison in item["ledger_field_comparison"]:
+            key = comparison["field"]
+            if key in fields:
+                raise ValueError("duplicate Items 2 field")
+            value = item
+            for part in comparison["observation_pointer"].split("."):
+                value = value[part]
+            if type(value) not in (int, float):
+                raise ValueError("non-numeric Items 2 field")
+            for group, equal in (("reference_claim_ids_agree", True),
+                                 ("reference_claim_ids_differ", False)):
+                for cid in comparison[group]:
+                    ref = claims.get(cid)
+                    if (not ref or ref["entity_id"] != eid or ref["field"] != key
+                            or (ref["value"] == value) != equal):
+                        raise ValueError("stale Items 2 reference comparison")
+            resolution = comparison["documentary_resolution"]
+            if resolution["exact_current_admission"] or resolution["gameplay_verified"]:
+                raise ValueError("unsupported Items 2 evidence promotion")
+            fields[key] = {"value": value, "comparison": comparison}
+        if entity is not None and entity not in (eid, canonical):
+            continue
+        if field is not None:
+            fields = {k: v for k, v in fields.items() if k == field}
+        row = {"entity_id": eid, "name_vi": item["entity_candidate"],
+               "historical_strict_catalog_member": in_catalog,
+               "source_file_ids": item["source_file_ids"], "fields": fields,
+               "canonical_value": None, "current_shop_legal": None}
+        if field is None:
+            row.update({k: item[k] for k in ("price_gold", "stats", "effect", "recipe", "scope_limit", "build_editor_selection_lock") if k in item})
+        rows.append(row)
+    if len(seen) != intake["counts"]["distinct_named_items"]:
+        raise ValueError("Items 2 item count mismatch")
+    return {"source_receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items2.json",
+            "source_kind": "owner_supplied_client_tooltip",
+            "capture_date": intake["as_of"], "observed_patch": None,
+            "observed_mode": None, "observed_region": intake["region"],
+            "project_navigation_patch": "7.3h", "scope_compatibility_required": True,
+            "canonical_admission": False, "gameplay_verified": False,
+            "runtime_activation_allowed": False, "rows": rows,
+            "tear_lineage": intake["owner_lock_clarification"]["tear_family_lineage"]}
+
 def main():
     parser = argparse.ArgumentParser()
     choice = parser.add_mutually_exclusive_group(required=True)
@@ -2170,6 +2237,7 @@ def main():
     choice.add_argument("--single-item-profiles", action="store_true", help="Single-item evidence and remaining-gap projection")
     choice.add_argument("--item-gap-counter", action="store_true", help="Count documentary review cells and named issues")
     parser.add_argument("--summary-only", action="store_true", help="Gap counter totals only")
+    parser.add_argument("--owner-items2", action="store_true", help="Separate owner-documentary evidence, not strict or canonical admission")
     parser.add_argument("--patch", required=True)
     parser.add_argument("--field")
     parser.add_argument("--source-root", help="Optional original R2 checkout for pointer-only single-item profiles")
@@ -2179,6 +2247,16 @@ def main():
     records = load("knowledge/research.json")["records"]
     demand = load("knowledge/consumer_demand.json")
     receipt = current_receipt(demand)
+    if a.owner_items2:
+        if (not (a.entity or a.all_catalog) or a.patch != "7.3h"
+                or a.map != "summoners_rift" or a.mode != "standard_balance"
+                or a.source_root or a.summary_only):
+            parser.error("--owner-items2 requires entity or catalog navigation at 7.3h standard Rift; source scope remains unknown")
+        result = owner_items2_documentary(
+            load("evidence/owner_client_tooltip_intake_2026-12-11_items2.json"),
+            records, receipt, a.entity, a.field)
+        print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+        return
     if a.source_root and not (a.single_item_profiles or a.item_gap_counter):
         parser.error("--source-root requires single-item profiles or gap counter")
     if a.summary_only and not a.item_gap_counter:
