@@ -134,7 +134,7 @@ class ReviewedCoreBoundaryTests(unittest.TestCase):
             reviewed({**ref, "canonical_admission": True})
 
     def test_owner_equipment_read_in_place(self):
-        r = self.summary["result"]["owner_equipment"]
+        r = query("summary")["result"]["owner_equipment"]
         self.assertEqual((r["items2"], r["items3"], r["combined_identity_candidates"]), (69, 95, 177))
         b = query("entity", entity_id="item:blade-of-the-ruined-king", field="effect.target_current_health_ratio_melee")["result"]
         self.assertEqual(b["owner_equipment_documentary"]["items3"]["fields"][0]["value"], .09)

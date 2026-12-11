@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CORE = ROOT / "core"
-REVIEWED_HEAD = "872be4baa69f976c60a03810f178a4d4cd29a3ac"
+REVIEWED_HEAD = "9c55fb8ac08f3b04f1a89e052af6b42ea3d8ff93"
 EQUIPMENT_REVIEWED_HEAD = "de7eee71743b62a790117b6342583d2443c25e9a"
 REFERENCE_TARGET = "7.3h"
 R2_MODEL_PATCH = "7.3g"
@@ -41,7 +41,7 @@ INPUTS = {
 BASELINE_BLOBS = {
     "ledger": "eb8fca45271050612d5efa1b24627c17065cf248",
     "demand": "33ead33fecc7bde6161098264744b24b3f8881aa",
-    "backlog": "b18493a04899068d22e6b8fde81b726d805aa576",
+    "backlog": "d927e0ef0ddf6d3e1cdf3c7fc99e0845a510b0b9",
     "owner": "2dbf47b9b4dfe41b241f0bb015f26f8b3eeef35e",
     "owner_items2": "240b5f2f12ea229e4733832f8a93fa8fc19677c8",
     "owner_items3": "8d313421cc74dee7f05239be06f0a03c60285b8c",
