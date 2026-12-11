@@ -10960,15 +10960,15 @@
           },
           {
             "id": "e1",
-            "kind": "emit_primary_and_secondary_payloads"
+            "kind": "determine_eligible_target_set"
           },
           {
             "id": "e2",
-            "kind": "determine_unused_targets"
+            "kind": "derive_unused_target_count"
           },
           {
             "id": "e3",
-            "kind": "additional_primary_term"
+            "kind": "calculate_primary_and_secondary_payloads"
           }
         ],
         "precedence": [
@@ -10985,7 +10985,7 @@
             "after": "e3"
           }
         ],
-        "remaining": "7.3 has 9s cooldown and up to five additional targets, not the 7.2 10s version. 7.3f changes first/subsequent coefficients; whether subsequent label covers all unused-target compensation is not selected. No per-target counter duplication.",
+        "remaining": "7.3 has 9s cooldown and up to five additional targets, not the 7.2 10s version. 7.3f changes first/subsequent coefficients; whether subsequent label covers all unused-target compensation is not selected. No per-target counter duplication. These are logical inputs to calculation, not a claim about projectile or impact ordering.",
         "selected_global_order": null,
         "current_admission": false,
         "actual_result": null
@@ -11414,6 +11414,250 @@
     "remaining": [
       "Same-recipient duplicate buff stacking, multi-owner debuff refresh, event arbitration, actual active-slot capacity and shop legality remain source-limited; do not import Arena rule.",
       "Need explicit review of cross-family long-chain residual boundaries and source-specific repeated target restrictions; no universal event order or verified current outcome."
+    ],
+    "runtime_activation_allowed": false,
+    "release_admitted": false
+  },
+  "multi_owner_repeated_effect_review": {
+    "baseline": "4ccf4d2036742145b5c35f4acb156ec7c109e505",
+    "prior_ci": [
+      {
+        "name": "Suite Yi Lab QA",
+        "id": 48721395176,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite core QA",
+        "id": 48721395012,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite strategy QA",
+        "id": 48721395121,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Suite laboratory QA",
+        "id": 48721395117,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "policy": "Bounded historical source discovery; same upstream mirror and original counted separately as accesses, not corroboration. Developer comment is not an official patch note; no exact patch/mode or current admission. Only minimal independently worded findings, no raw content or runtime.",
+    "sources": {
+      "nov21": {
+        "url": "https://old.reddit.com/r/wildrift/comments/qsnrr3/do_buffs_from_enchanter_items_stack/hkja7yt/?context=3",
+        "thread_date": "2021-11-12",
+        "author_handle": "R0gueFool",
+        "source_kind": "historical developer-comment candidate",
+        "source_patch": null,
+        "mode": null,
+        "mirror_locator": "https://devtrackers.gg/wildrift/p/9ba7a942-do-buffs-from-enchanter-items-stack",
+        "retrieved_at": "2026-12-11",
+        "access": "public original comment read; mirror is same upstream",
+        "rights": "unregistered source; discovery locator and minimal independently expressed factual notes only, no raw redistribution or ledger admission",
+        "author_context_locator": "https://wildrift.leagueoflegends.com/en-us/news/dev/wild-rift-dev-balancing-wild-rift/",
+        "author_context_limit": "Riot's article identifies RogueFool as gameplay team member; Reddit handle attribution is contextual, not cryptographic verification.",
+        "current_admission": false
+      },
+      "dec21": {
+        "url": "https://old.reddit.com/r/wildrift/comments/rc4l0x/question_about_healingshielding_triggers/hnsvz8s/?context=3",
+        "thread_date": "2021-12-09",
+        "author_handle": "R0gueFool",
+        "source_kind": "historical developer-comment candidate",
+        "source_patch": null,
+        "mode": null,
+        "mirror_locator": "https://devtrackers.gg/wildrift/p/c971e9aa-question-about-healing-shielding-triggers",
+        "retrieved_at": "2026-12-11",
+        "access": "public original comment read; mirror is same upstream",
+        "rights": "unregistered source; discovery locator and minimal independently expressed factual notes only, no raw redistribution or ledger admission",
+        "author_context_locator": "https://wildrift.leagueoflegends.com/en-us/news/dev/wild-rift-dev-balancing-wild-rift/",
+        "author_context_limit": "Riot's article identifies RogueFool as gameplay team member; Reddit handle attribution is contextual, not cryptographic verification.",
+        "current_admission": false
+      }
+    },
+    "questions": [
+      {
+        "id": "same_named_support_buff",
+        "entities": [
+          "item:ardent-censer",
+          "item:staff-of-flowing-water"
+        ],
+        "refs": [
+          "nov21",
+          "dec21"
+        ],
+        "existing_interfaces": [
+          "recipient_buff_to_stat",
+          "heal_to_shield"
+        ],
+        "disposition": "historical_candidate_support",
+        "finding": "2021 commentary explicitly rejects duplicate same-name buff magnitude on one recipient and names Staff; multiple caster sources do not establish a double grant. Same-name rule is not proof that every new 7.3 item follows historical behavior.",
+        "remaining": "Current source-specific continuity, exact refresh/overwrite and differing source magnitudes remain unknown.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "cleaver_multi_owner",
+        "entities": [
+          "item:black-cleaver"
+        ],
+        "refs": [
+          "nov21"
+        ],
+        "existing_interfaces": [
+          "resistance_to_damage"
+        ],
+        "disposition": "historical_candidate_support",
+        "finding": "Two Cleaver owners historically accelerate stacking on a common target rather than establish two independent full reduction pools.",
+        "remaining": "7.1g changed stack count/cap; confirm present shared debuff scope, simultaneous hit arbitration, refresh and first-hit timing.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "multi_recipient_grant",
+        "entities": [
+          "item:staff-of-flowing-water",
+          "item:ardent-censer",
+          "item:locket-of-the-iron-solari"
+        ],
+        "refs": [
+          "dec21"
+        ],
+        "existing_interfaces": [
+          "recipient_buff_to_stat",
+          "heal_to_shield"
+        ],
+        "disposition": "historical_candidate_support",
+        "finding": "Area shielding historically supplies multiple recipient trigger events; same named caster buff magnitude remains single despite granting buffs to several allies.",
+        "remaining": "Current item proc eligibility, per-recipient versus per-cast cooldown, exact order and recursion not established.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "legacy_internal_cooldown",
+        "entities": [],
+        "refs": [
+          "dec21"
+        ],
+        "existing_interfaces": [
+          "control_to_clock",
+          "heal_to_shield"
+        ],
+        "disposition": "historical_only_legacy_identity",
+        "finding": "Historical Athene and Hextech Megadrive examples demonstrate that an internal cooldown can constrain multiple grant triggers. No evidence that Helia inherits their ordering or cooldown.",
+        "remaining": "Legacy identities not admitted; modern item-specific predicates needed.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "font_target_selection",
+        "entities": [
+          "rune:font-of-life"
+        ],
+        "refs": [
+          "dec21"
+        ],
+        "existing_interfaces": [
+          "heal_to_shield"
+        ],
+        "disposition": "uncertain_author_statement",
+        "finding": "Author tentatively recalled nearest-target choice; uncertain wording and later rune changes prevent selecting a rule.",
+        "remaining": "Current multi-target mark selection remains unknown.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "wounds_same_recipient",
+        "entities": [
+          "item:mortal-reminder",
+          "spell:ignite"
+        ],
+        "refs": [],
+        "existing_interfaces": [
+          "damage_to_heal"
+        ],
+        "disposition": "source_limited",
+        "finding": "Existing references support distinct application conditions and duration but not combined strength. 2021 positive-buff comment does not establish debuff stacking.",
+        "remaining": "Strongest-only/refresh/overwrite versus other composition; preserve historical magnitude differences.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "same_target_mr_and_damage_amp",
+        "entities": [
+          "item:bloodletter-s-curse",
+          "item:abyssal-mask",
+          "item:imperial-mandate"
+        ],
+        "refs": [],
+        "existing_interfaces": [
+          "resistance_to_damage",
+          "control_to_damage"
+        ],
+        "disposition": "source_limited",
+        "finding": "Shared resistance reduction, aura-based magic damage taken amp and mark-based damage amp are distinct effects; same-name rule is not a composition law.",
+        "remaining": "Multiple owners, first hit, aura/mark overlap and modifier order.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "helia_harmonic_repeat",
+        "entities": [
+          "item:echoes-of-helia",
+          "item:harmonic-echo"
+        ],
+        "refs": [
+          "dec21"
+        ],
+        "existing_interfaces": [
+          "damage_to_heal",
+          "heal_to_shield"
+        ],
+        "disposition": "source_limited",
+        "finding": "Modern Helia consumes stored resource and Harmonic emits a same-type grant. Historic author explicitly expressed uncertainty about Athene recipient choice; no supported transfer to modern Helia.",
+        "remaining": "Simultaneous eligible recipients, chain-trigger eligibility, allocation and recursion guard.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "shield_suppression_multiple",
+        "entities": [
+          "item:serpent-s-fang",
+          "item:oceanid-s-trident"
+        ],
+        "refs": [],
+        "existing_interfaces": [
+          "damage_to_shield"
+        ],
+        "disposition": "source_limited",
+        "finding": "Existing evidence separates first application and later gains; no basis for adding same-target suppression magnitudes across owners.",
+        "remaining": "Actual named debuff priority, overlap and existing/new shield timing.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "metrics": {
+      "questions_reviewed": 9,
+      "dispositions": {
+        "historical_candidate_support": 3,
+        "historical_only_legacy_identity": 1,
+        "uncertain_author_statement": 1,
+        "source_limited": 4
+      },
+      "original_comment_pages": 2,
+      "mirror_pages": 2,
+      "author_context_pages": 1,
+      "independent_comment_authors": 1,
+      "new_historical_candidate_support": 3,
+      "exact_current_admissions": 0,
+      "verified_results": 0
+    },
+    "remaining": [
+      "Exact current stacking and refresh remain limited; named source and target-specific boundaries retained. Continue final bounded multi-component QA and remaining positive source paths; no champion-phase promotion."
     ],
     "runtime_activation_allowed": false,
     "release_admitted": false

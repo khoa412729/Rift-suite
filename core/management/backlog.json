@@ -865,9 +865,9 @@
     "active_batch": "C3/C4 multi-component generalization",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "multi_component_temporal_candidate_ci_pending",
+    "status": "multi_owner_repeated_effect_candidate_ci_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact CI and review residual multi-owner stacking, source-specific repeated effects, complete selection limitations and final bounded QA; no champion phase yet.",
+    "next": "Verify exact CI, final bounded multi-component QA and residual source paths before champion phase.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -3764,7 +3764,7 @@
         48711004698,
         48711004709
       ],
-      "status": "multi_component_temporal_candidate_ci_pending",
+      "status": "multi_owner_repeated_effect_candidate_ci_pending",
       "receipt": "knowledge/item_spell_rune_resolution.json",
       "metrics": {
         "historical_triples": 81900,
@@ -3839,7 +3839,7 @@
         "exact_current_admissions": 0,
         "new_verified_triple_results": 0
       },
-      "next": "Verify exact CI and review residual multi-owner stacking, source-specific repeated effects, complete selection limitations and final bounded QA; no champion phase yet.",
+      "next": "Verify exact CI, final bounded multi-component QA and residual source paths before champion phase.",
       "acceptance": "Exact partition, targeted references, no inferred outcome, four exact CI pass.",
       "actor_topology_metrics": {
         "candidate_triples": 35711,
@@ -4328,6 +4328,22 @@
         "structurally_negative_examples": 1,
         "cross_owner_contexts": 3,
         "unique_new_supported_fields": null,
+        "exact_current_admissions": 0,
+        "verified_results": 0
+      },
+      "multi_owner_repeated_effect_metrics": {
+        "questions_reviewed": 9,
+        "dispositions": {
+          "historical_candidate_support": 3,
+          "historical_only_legacy_identity": 1,
+          "uncertain_author_statement": 1,
+          "source_limited": 4
+        },
+        "original_comment_pages": 2,
+        "mirror_pages": 2,
+        "author_context_pages": 1,
+        "independent_comment_authors": 1,
+        "new_historical_candidate_support": 3,
         "exact_current_admissions": 0,
         "verified_results": 0
       }

@@ -730,3 +730,38 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
         self.assertEqual(m["verified_results"],0)
         self.assertFalse(q["runtime_activation_allowed"]); self.assertFalse(q["release_admitted"])
         self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["multi_component_temporal_metrics"],m)
+
+    def test_multi_owner_repeated_effect_review(self):
+        t=load("knowledge/item_spell_rune_resolution.json")
+        d=load("knowledge/consumer_demand.json")
+        q=t["multi_owner_repeated_effect_review"]
+        ids=set(d["item_rift_scope"]["catalog_ids"])|set(d["rune_pair_resolution"]["catalog"])|set(d["spell_pair_resolution"]["catalog"])
+        interfaces={v["id"] for v in t["multi_component_interface_review"]["interfaces"]}
+        questions={v["id"]:v for v in q["questions"]}
+        self.assertEqual(len(questions),len(q["questions"]))
+        for v in q["sources"].values():
+            self.assertIn("reddit.com/r/wildrift/",v["url"])
+            self.assertTrue(v["mirror_locator"] and v["rights"] and v["author_context_locator"])
+            self.assertIsNone(v["source_patch"]); self.assertIsNone(v["mode"])
+            self.assertFalse(v["current_admission"])
+        for v in questions.values():
+            self.assertTrue(set(v["entities"])<=ids)
+            self.assertTrue(set(v["refs"])<=set(q["sources"]))
+            self.assertTrue(v["existing_interfaces"] and set(v["existing_interfaces"])<=interfaces)
+            self.assertTrue(v["finding"] and v["remaining"])
+            if v["disposition"]=="historical_candidate_support":
+                self.assertTrue(v["refs"] and v["entities"])
+            self.assertFalse(v["current_admission"]); self.assertIsNone(v["actual_result"])
+        m=q["metrics"]
+        self.assertEqual(m["questions_reviewed"],len(questions))
+        self.assertEqual(m["dispositions"],dict(Counter(v["disposition"] for v in questions.values())))
+        self.assertEqual(m["original_comment_pages"],len(q["sources"]))
+        self.assertEqual(m["independent_comment_authors"],len({v["author_handle"] for v in q["sources"].values()}))
+        self.assertEqual(m["new_historical_candidate_support"],m["dispositions"]["historical_candidate_support"])
+        self.assertEqual(m["exact_current_admissions"],0)
+        self.assertEqual(m["verified_results"],0)
+        self.assertFalse(q["runtime_activation_allowed"])
+        self.assertFalse(q["release_admitted"])
+        self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["multi_owner_repeated_effect_metrics"],m)
+        l=next(v for v in t["multi_component_temporal_review"]["chains"] if v["id"]=="luden_version_chain")
+        self.assertEqual(l["nodes"][-1]["kind"],"calculate_primary_and_secondary_payloads")
