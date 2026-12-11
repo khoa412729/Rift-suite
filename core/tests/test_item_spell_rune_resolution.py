@@ -845,3 +845,102 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
         self.assertEqual(m["verified_results"],0)
         self.assertFalse(q["runtime_activation_allowed"]); self.assertFalse(q["release_admitted"])
         self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["multi_component_final_qa_metrics"],m)
+
+    def test_multi_component_residual_source_review(self):
+        t=load("knowledge/item_spell_rune_resolution.json")
+        q=t["multi_component_residual_source_review"]
+        d=load("knowledge/consumer_demand.json")
+        intake=load("evidence/owner_client_tooltip_intake_2026-12-10.json")
+        ledger={v["id"]:v for v in load("knowledge/research.json")["records"]}
+        cats=set(d["item_rift_scope"]["catalog_ids"])|set(d["rune_pair_resolution"]["catalog"])|set(d["spell_pair_resolution"]["catalog"])
+        owner=q["owner_font"]
+        captures={}
+        for folder in intake["folders"]:
+            for im in folder["files"]:
+                sample=im.get("sample")
+                if not sample:
+                    continue
+                for e in sample.get("entities",[sample]):
+                    a=intake["reconciliation"]["identity_aliases"][e["entity_candidate"]]
+                    if a["entity_id"]=="rune:font-of-life":
+                        facts=e["facts"]
+                        captures[im["id"]]=(a["scope"],facts)
+        self.assertEqual({x["capture_id"] for x in owner["capture_records"]},set(captures))
+        for x in owner["capture_records"]:
+            scope,facts=captures[x["capture_id"]]
+            self.assertEqual(x["scope"],scope)
+            self.assertEqual(x["cooldown_s"],facts["cooldown_s"])
+            self.assertEqual(x["does_not_trigger"],facts["does_not_trigger"])
+            self.assertEqual(x["targets"],facts.get("targets"))
+            self.assertEqual(x["ally_max_hp"],facts["ally_heal_own_max_health_ratio"])
+            self.assertEqual(x["ally_ap"],facts["ally_heal_own_ap_ratio"])
+            self.assertEqual(x["melee_multiplier"],facts["melee_heal_multiplier"])
+            self.assertEqual(x["cooldown_s"],owner["preferred_documentary_seconds"])
+        self.assertEqual(owner["historical_seconds"],ledger[owner["historical_cooldown_claim"]]["value"])
+        self.assertNotEqual(owner["historical_seconds"],owner["preferred_documentary_seconds"])
+        self.assertIsNone(owner["canonical_value"])
+        self.assertNotEqual(owner["community_card_seconds"],owner["community_body_seconds"])
+        refs=q["sources"]
+        exceptions={x["id"]:x for x in q["exceptions"]}
+        prior={x["id"]:x for x in t["multi_owner_repeated_effect_review"]["questions"]}
+        earlier={x["id"] for x in t["multi_component_final_bounded_qa"]["exception_rows"]}
+        for x in exceptions.values():
+            self.assertTrue(set(x["entities"])<=cats and x["source_refs"] and set(x["source_refs"])<=set(refs))
+            self.assertTrue(set(x["prior_question_refs"])<=set(prior))
+            self.assertTrue(set(x["prior_exception_refs"])<=earlier)
+            self.assertTrue(x["remaining"] and x["finding"])
+            self.assertFalse(x["current_admission"]); self.assertIsNone(x["actual_result"])
+        for x in refs.values():
+            self.assertTrue(x["url"] and x["section"] and x["limit"])
+            self.assertFalse(x["current_admission"])
+        a=q["active_access"]
+        names=set(a["named_item_ids"])
+        self.assertEqual(len(names),12)
+        self.assertTrue(names<=cats)
+        self.assertEqual(a["announced_simultaneous_access_count"],1)
+        loadouts={v["id"]:v for v in t["multi_component_temporal_review"]["loadouts"]}
+        self.assertEqual({v["loadout_id"] for v in a["previous_loadout_review"]},set(loadouts))
+        for v in a["previous_loadout_review"]:
+            l=loadouts[v["loadout_id"]]
+            ids=[i for i in l["items"] if i in names]
+            self.assertEqual(v["owner"],l["owner"])
+            self.assertEqual(v["matching_named_active_ids"],ids)
+            self.assertEqual(v["more_than_one_named_active"],len(ids)>1)
+            self.assertIsNone(v["current_legal"])
+        n=a["negative_fixture"]
+        self.assertEqual(len(n["items"]),6)
+        self.assertEqual(len(set(n["items"])),6)
+        self.assertTrue(set(n["items"])<=cats)
+        self.assertEqual(n["named_active_items"],[i for i in n["items"] if i in names])
+        self.assertEqual(len(n["named_active_items"]),2)
+        self.assertTrue(n["exceeds_announced_access_if_both_requested"])
+        self.assertIsNone(n["purchase_prohibited"])
+        self.assertIsNone(n["current_legal"])
+        self.assertIsNone(n["actual_result"])
+        self.assertFalse(a["current_admission"])
+        for v in q["patch_73h_claim_links"]:
+            l=ledger[v["claim_id"]]
+            for key in ("entity_id","field","value","patch","mode"):
+                self.assertEqual(v[key],l[key])
+            self.assertEqual(v["patch"],"7.3h")
+            self.assertFalse(v["current_interaction_admitted"])
+        p=q["prior_repeat_dispositions"]
+        self.assertEqual({x["question_id"] for x in p},set(prior))
+        for x in p:
+            self.assertEqual(x["remaining"],prior[x["question_id"]]["remaining"])
+            self.assertEqual(set(x["followup_refs"]),{v["id"] for v in exceptions.values() if x["question_id"] in v["prior_question_refs"]})
+        self.assertTrue(all(not x["used_as_evidence"] for x in q["blocked_sources"]))
+        m=q["metrics"]
+        self.assertEqual(m["external_pages_reviewed"],len(refs))
+        self.assertEqual(m["riot_pages"],sum(x["source_id"]=="riot_global" for x in refs.values()))
+        self.assertEqual(m["community_or_press_pages"],sum(x["source_id"]!="riot_global" for x in refs.values()))
+        self.assertEqual(m["owner_capture_records_reused"],len(captures))
+        self.assertEqual(m["exception_reviews"],len(exceptions))
+        self.assertEqual(m["prior_repeated_questions_dispositioned"],len(p))
+        self.assertEqual(m["active_item_named_identities"],len(names))
+        self.assertEqual(m["prior_complete_selections_active_reviewed"],len(loadouts))
+        self.assertEqual(m["existing_73h_claims_reconciled"],len(q["patch_73h_claim_links"]))
+        self.assertEqual(m["exact_current_interaction_admissions"],0)
+        self.assertEqual(m["verified_gameplay_results"],0)
+        self.assertFalse(q["runtime_activation_allowed"]); self.assertFalse(q["release_admitted"])
+        self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["residual_source_review_metrics"],m)

@@ -12376,5 +12376,573 @@
     ],
     "runtime_activation_allowed": false,
     "release_admitted": false
+  },
+  "multi_component_residual_source_review": {
+    "baseline": "72cf8d6a65ee1bfa2375b3225ea8a7d318e8e03f",
+    "prior_ci": [
+      48723000113,
+      48723000128,
+      48723000117,
+      48723000182
+    ],
+    "policy": "Review named remaining source paths only. Owner captures outrank same-scope historical source fields. No source admission to runtime or ledger, no global order. Source-limited does not mean resolved gameplay. Distinguish current documentary selection from empirical validation.",
+    "sources": {
+      "p71": {
+        "source_id": "riot_global",
+        "patch": "7.1",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1/",
+        "section": "Rune Adjustments / Resolve / Font of Life",
+        "scope": "standard gameplay announcement",
+        "limit": "Version-local announcement; not measured gameplay.",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p72": {
+        "source_id": "riot_global",
+        "patch": "7.2",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Item Adjustments / Active Enchantment Item Change; Oceanid's Trident; Resolve / Font of Life",
+        "scope": "standard gameplay announcement",
+        "limit": "Version-local announcement; not measured gameplay.",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p44": {
+        "source_id": "riot_global",
+        "patch": "4.4",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+        "section": "New Items / Oceanid's Trident / Lethal Weapon; Item Changes / Serpent's Fang",
+        "scope": "standard gameplay announcement",
+        "limit": "Version-local announcement; not measured gameplay.",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p73h": {
+        "source_id": "riot_global",
+        "patch": "7.3h",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+        "section": "Items / Blade of the Ruined King, Fated Ashes; Spells / Teleport (before AAA ARAM)",
+        "scope": "standard gameplay announcement",
+        "limit": "Version-local announcement; not measured gameplay.",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "rework": {
+        "source_id": "riot_global",
+        "patch": "7.2",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/patch-7-2-enchantment-system-rework/",
+        "section": "Enchantment System New Era / Active Items Added",
+        "scope": "standard gameplay announcement",
+        "limit": "Version-local announcement; not measured gameplay.",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "press": {
+        "source_id": "community_reports",
+        "patch": "7.2",
+        "url": "https://www.gamespress.com/pt/SATIATE-YOURSELF-THIS-SUMMER-WITH-WILD-RIFT-PATCH-72-FEAST--Riot-Games",
+        "section": "Gameplay / media alert 2026-06-24",
+        "scope": "general 7.2 gameplay, before Game Modes",
+        "limit": "Explicit one-active-at-a-time access, Riot-branded media alert hosted externally; discovery/reference only, not independent confirmation or exact shop/UI rule.",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "font": {
+        "source_id": "wrstats",
+        "patch": "7.3g site header",
+        "url": "https://wrstats.app/en/runes/font-of-life",
+        "section": "Cooldown card, Healing Link, Change history",
+        "scope": "community rune page",
+        "limit": "Restricted reference only. Card/history 15s versus body 20s; same upstream possible. Owner capture preferred.",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "ocean_wr": {
+        "source_id": "wrstats",
+        "patch": "7.3h site header",
+        "url": "https://wrstats.app/en/items/oceanids-trident",
+        "section": "Lethal Weapon / Change history",
+        "scope": "community item page",
+        "limit": "Restricted reference only; AP wording differs from 4.4 bonus AP; no independent current verification.",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "ocean_pocket": {
+        "source_id": "wrpocket",
+        "patch": null,
+        "url": "https://wrpocket.app/en/items/oceanids-trident",
+        "section": "Effect (not CN builds or simulator)",
+        "scope": "community item page, mode not explicitly labeled",
+        "limit": "Unresolved rights, minimal factual reference only; shared upstream possible.",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "helia": {
+        "source_id": "wrpocket",
+        "patch": null,
+        "url": "https://wrpocket.app/en/items/echoes-of-helia",
+        "section": "Effect / Soul Siphon",
+        "scope": "community item page, mode not explicitly labeled",
+        "limit": "No recursion/eligibility details, no use of simulator or CN statistics.",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "harmonic": {
+        "source_id": "wrpocket",
+        "patch": null,
+        "url": "https://wrpocket.app/en/items/harmonic-echo",
+        "section": "Effect / Harmonic Echo",
+        "scope": "community item page, mode not explicitly labeled",
+        "limit": "No recursive trigger rule; fallback is documented but raw/effective base unknown.",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "wounds": {
+        "source_id": "community_reports",
+        "patch": null,
+        "url": "https://www.reddit.com/r/wildrift/comments/1li54h5/masterlist_of_item_counters_bonus_champion/",
+        "section": "ANTI-HEAL section, historical community post",
+        "scope": "Wild Rift community, patch/mode not independently established",
+        "limit": "Nonstacking asserted, not tested or authoritative. Do not select magnitude, priority or refresh; no raw redistribution.",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      }
+    },
+    "owner_font": {
+      "source_receipt": "core/evidence/owner_client_tooltip_intake_2026-12-10.json",
+      "capture_records": [
+        {
+          "capture_id": "1A1E7V_fBURxm25YaMiYbfv0KCzKXvK3r",
+          "label": "Suối Nguồn Sinh Mệnh / Font of Life",
+          "scope": "standard_build_editor_candidate",
+          "cooldown_s": 20,
+          "targets": [
+            "self",
+            "lowest-health nearby ally champion"
+          ],
+          "does_not_trigger": [
+            "self or nearby ally at full health",
+            "no nearby ally"
+          ],
+          "ally_max_hp": 0.015,
+          "ally_ap": 0.05,
+          "melee_multiplier": 1.3
+        },
+        {
+          "capture_id": "12OFUuqae9o8xyk_vXeRyzNnP41Jd3GAG",
+          "label": "Suối Nguồn Sinh Mệnh / Font of Life",
+          "scope": "standard_build_editor_candidate",
+          "cooldown_s": 20,
+          "targets": null,
+          "does_not_trigger": [
+            "self or nearby ally at full health",
+            "no nearby ally"
+          ],
+          "ally_max_hp": 0.015,
+          "ally_ap": 0.05,
+          "melee_multiplier": 1.3
+        }
+      ],
+      "owner_confirmed_as_of": "2026-12-10",
+      "historical_cooldown_claim": "runes1-7.2-font-of-life-cooldown-20261209",
+      "historical_seconds": 15,
+      "preferred_documentary_seconds": 20,
+      "community_card_seconds": 15,
+      "community_body_seconds": 20,
+      "canonical_value": null
+    },
+    "exceptions": [
+      {
+        "id": "font_target_and_cooldown",
+        "entities": [
+          "rune:font-of-life"
+        ],
+        "source_refs": [
+          "p71",
+          "p72",
+          "font"
+        ],
+        "disposition": "owner_preferred_documentary_conflict",
+        "prior_question_refs": [
+          "font_target_selection"
+        ],
+        "prior_exception_refs": [],
+        "finding": "7.1 announces self and nearby lowest-health ally selection; owner captures explicitly agree and add full-health/no-ally exclusion. 7.2 cooldown delta 20 to 15 conflicts with two owner-confirmed current tooltips showing 20. WRstats internally disagrees. Prefer owner 20 for same visible field, preserve historical 15; no inferred exact gameplay.",
+        "remaining": "Tie-break, HP absolute vs fraction if undocumented, simultaneous targets, proc-chain eligibility and measured cooldown remain unknown.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "font_full_health_vs_support",
+        "entities": [
+          "rune:font-of-life",
+          "item:ardent-censer",
+          "item:staff-of-flowing-water"
+        ],
+        "source_refs": [
+          "p72",
+          "font"
+        ],
+        "disposition": "owner_preferred_named_exception",
+        "prior_question_refs": [
+          "multi_recipient_grant",
+          "helia_harmonic_repeat"
+        ],
+        "prior_exception_refs": [
+          "censer_staff_full_health"
+        ],
+        "finding": "Owner Font of Life exclusion is evaluated before it generates a heal. Censer/Staff full-health exception only applies if a qualifying heal event exists; it cannot force Font of Life to emit a heal. Do not infer eligibility of emitted rune heal or downstream effect.",
+        "remaining": "Actual rune-generated heal triggers, target choice and recursion not established.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "oceanid_first_application",
+        "entities": [
+          "item:oceanid-s-trident",
+          "item:serpent-s-fang"
+        ],
+        "source_refs": [
+          "p44",
+          "p72",
+          "ocean_wr",
+          "ocean_pocket"
+        ],
+        "disposition": "historical_rule_with_candidate_continuity",
+        "prior_question_refs": [
+          "shield_suppression_multiple"
+        ],
+        "prior_exception_refs": [
+          "serpent_existing_shield_guard"
+        ],
+        "finding": "4.4 independently names Lethal Weapon first-application guard and ability-damage condition; later shield gains use three-second debuff. Distinct named effect from Shield Reaver, not evidence of either stacking or shared immunity. Riot historical AP basis says bonus AP; community pages say AP; retain conflict.",
+        "remaining": "Cross-effect overwrite/priority, repeated same effect refresh and AP basis in current scope remain unknown.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "active_access_capacity",
+        "entities": [
+          "item:galeforce",
+          "item:gargoyle-stoneplate",
+          "item:goredrinker",
+          "item:hextech-rocketbelt",
+          "item:locket-of-the-iron-solari",
+          "item:mercurial-scimitar",
+          "item:quicksilver-sash",
+          "item:redemption",
+          "item:seeker-s-armguard",
+          "item:shurelya-s-battlesong",
+          "item:stridebreaker",
+          "item:zhonya-s-hourglass"
+        ],
+        "source_refs": [
+          "rework",
+          "p72",
+          "press"
+        ],
+        "disposition": "published_historical_access_candidate",
+        "prior_question_refs": [],
+        "prior_exception_refs": [],
+        "finding": "Riot 7.2 rework lists 12 named active items, class restrictions; Riot-branded June 24 media alert states one active item accessible at a time in general gameplay. Separate this from Arena purchase exclusion. Do not infer purchase prevention, class-specific eligibility, switching clock or current legality.",
+        "remaining": "Exact shop enforcement, component upgrade, selling/switching, current slot capacity and champion-class rules remain unverified.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "wounds_nonstack_candidate",
+        "entities": [
+          "item:mortal-reminder",
+          "spell:ignite"
+        ],
+        "source_refs": [
+          "wounds"
+        ],
+        "disposition": "historical_community_candidate",
+        "prior_question_refs": [
+          "wounds_same_recipient"
+        ],
+        "prior_exception_refs": [
+          "wounds_overlap"
+        ],
+        "finding": "Accessible community post asserts nonstacking. No verified patch/mode or original measured source. Use only as historical candidate; do not assert strongest-only/refresh or current combined strength.",
+        "remaining": "Current priority, refresh, overlap and Ignite/item-specific strength unknown. Blocked wiki search snippet not used as evidence.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "helia_harmonic_repeat_boundary",
+        "entities": [
+          "item:echoes-of-helia",
+          "item:harmonic-echo"
+        ],
+        "source_refs": [
+          "helia",
+          "harmonic"
+        ],
+        "disposition": "source_limited",
+        "prior_question_refs": [
+          "helia_harmonic_repeat",
+          "legacy_internal_cooldown"
+        ],
+        "prior_exception_refs": [
+          "censer_staff_full_health"
+        ],
+        "finding": "Modern item pages repeat storage/consume-all and same-kind grant/fallback; no source-specific recursive eligibility, raw/effective heal, same-time order or recipient arbitration. Do not transform build popularity or simulator into mechanism evidence.",
+        "remaining": "No additional positive rule from these pages; await new documentary evidence.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "patch_73h_reference_reconciliation",
+        "entities": [
+          "item:blade-of-the-ruined-king",
+          "item:fated-ashes",
+          "spell:teleport"
+        ],
+        "source_refs": [
+          "p73h"
+        ],
+        "disposition": "existing_claims_reconciled",
+        "prior_question_refs": [],
+        "prior_exception_refs": [],
+        "finding": "7.3h standard section confirms existing BORK melee ratio 9%, Fated Ashes price 800 and AP 30, Teleport cooldown 180. No new claim needed. Retain AAA ARAM exclusions.",
+        "remaining": "No current damage packet order, cooldown refund, or exact mode legality inferred.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "active_access": {
+      "source_refs": [
+        "rework",
+        "p72",
+        "press"
+      ],
+      "named_item_ids": [
+        "item:galeforce",
+        "item:gargoyle-stoneplate",
+        "item:goredrinker",
+        "item:hextech-rocketbelt",
+        "item:locket-of-the-iron-solari",
+        "item:mercurial-scimitar",
+        "item:quicksilver-sash",
+        "item:redemption",
+        "item:seeker-s-armguard",
+        "item:shurelya-s-battlesong",
+        "item:stridebreaker",
+        "item:zhonya-s-hourglass"
+      ],
+      "announced_simultaneous_access_count": 1,
+      "previous_loadout_review": [
+        {
+          "loadout_id": "support",
+          "owner": "A",
+          "matching_named_active_ids": [],
+          "more_than_one_named_active": false,
+          "current_legal": null
+        },
+        {
+          "loadout_id": "carry",
+          "owner": "B",
+          "matching_named_active_ids": [],
+          "more_than_one_named_active": false,
+          "current_legal": null
+        },
+        {
+          "loadout_id": "mage",
+          "owner": "C",
+          "matching_named_active_ids": [
+            "item:zhonya-s-hourglass"
+          ],
+          "more_than_one_named_active": false,
+          "current_legal": null
+        },
+        {
+          "loadout_id": "other_support",
+          "owner": "D",
+          "matching_named_active_ids": [
+            "item:redemption"
+          ],
+          "more_than_one_named_active": false,
+          "current_legal": null
+        },
+        {
+          "loadout_id": "negative",
+          "owner": "E",
+          "matching_named_active_ids": [
+            "item:goredrinker"
+          ],
+          "more_than_one_named_active": false,
+          "current_legal": null
+        }
+      ],
+      "negative_fixture": {
+        "base_loadout": "mage",
+        "items": [
+          "item:boots-of-mana",
+          "item:seraph-s-embrace",
+          "item:rabadon-s-deathcap",
+          "item:luden-s-echo",
+          "item:hextech-rocketbelt",
+          "item:zhonya-s-hourglass"
+        ],
+        "named_active_items": [
+          "item:hextech-rocketbelt",
+          "item:zhonya-s-hourglass"
+        ],
+        "exceeds_announced_access_if_both_requested": true,
+        "purchase_prohibited": null,
+        "current_legal": null,
+        "actual_result": null
+      },
+      "same_team_separate_owner_rule": "Capacity predicate is per player; do not combine different owners' active items. No proof of class legality.",
+      "current_admission": false
+    },
+    "patch_73h_claim_links": [
+      {
+        "claim_id": "7.3h-bork-melee",
+        "entity_id": "item:blade-of-the-ruined-king",
+        "field": "effect.target_current_health_ratio_melee",
+        "value": 0.09,
+        "patch": "7.3h",
+        "mode": "standard_balance",
+        "current_interaction_admitted": false
+      },
+      {
+        "claim_id": "7.3h-fated-ashes-price",
+        "entity_id": "item:fated-ashes",
+        "field": "price",
+        "value": 800,
+        "patch": "7.3h",
+        "mode": "standard_balance",
+        "current_interaction_admitted": false
+      },
+      {
+        "claim_id": "7.3h-fated-ashes-ap",
+        "entity_id": "item:fated-ashes",
+        "field": "stats.ability_power",
+        "value": 30,
+        "patch": "7.3h",
+        "mode": "standard_balance",
+        "current_interaction_admitted": false
+      },
+      {
+        "claim_id": "7.3h-teleport-cooldown",
+        "entity_id": "spell:teleport",
+        "field": "cooldown",
+        "value": 180,
+        "patch": "7.3h",
+        "mode": "standard_balance",
+        "current_interaction_admitted": false
+      }
+    ],
+    "prior_repeat_dispositions": [
+      {
+        "question_id": "same_named_support_buff",
+        "followup_refs": [],
+        "state": "retain_prior_bounded_source_limit",
+        "remaining": "Current source-specific continuity, exact refresh/overwrite and differing source magnitudes remain unknown."
+      },
+      {
+        "question_id": "cleaver_multi_owner",
+        "followup_refs": [],
+        "state": "retain_prior_bounded_source_limit",
+        "remaining": "7.1g changed stack count/cap; confirm present shared debuff scope, simultaneous hit arbitration, refresh and first-hit timing."
+      },
+      {
+        "question_id": "multi_recipient_grant",
+        "followup_refs": [
+          "font_full_health_vs_support"
+        ],
+        "state": "conditional_boundary_with_residual",
+        "remaining": "Current item proc eligibility, per-recipient versus per-cast cooldown, exact order and recursion not established."
+      },
+      {
+        "question_id": "legacy_internal_cooldown",
+        "followup_refs": [
+          "helia_harmonic_repeat_boundary"
+        ],
+        "state": "historical_only_no_transfer",
+        "remaining": "Legacy identities not admitted; modern item-specific predicates needed."
+      },
+      {
+        "question_id": "font_target_selection",
+        "followup_refs": [
+          "font_target_and_cooldown"
+        ],
+        "state": "owner_documentary_preferred_with_residual",
+        "remaining": "Current multi-target mark selection remains unknown."
+      },
+      {
+        "question_id": "wounds_same_recipient",
+        "followup_refs": [
+          "wounds_nonstack_candidate"
+        ],
+        "state": "historical_candidate_only",
+        "remaining": "Strongest-only/refresh/overwrite versus other composition; preserve historical magnitude differences."
+      },
+      {
+        "question_id": "same_target_mr_and_damage_amp",
+        "followup_refs": [],
+        "state": "retain_prior_bounded_source_limit",
+        "remaining": "Multiple owners, first hit, aura/mark overlap and modifier order."
+      },
+      {
+        "question_id": "helia_harmonic_repeat",
+        "followup_refs": [
+          "font_full_health_vs_support",
+          "helia_harmonic_repeat_boundary"
+        ],
+        "state": "source_limited_after_named_recheck",
+        "remaining": "Simultaneous eligible recipients, chain-trigger eligibility, allocation and recursion guard."
+      },
+      {
+        "question_id": "shield_suppression_multiple",
+        "followup_refs": [
+          "oceanid_first_application"
+        ],
+        "state": "historical_rule_with_residual",
+        "remaining": "Actual named debuff priority, overlap and existing/new shield timing."
+      }
+    ],
+    "blocked_sources": [
+      {
+        "url": "https://wiki.leagueoflegends.com/en-us/WR%3AIgnite",
+        "status": "registered_robots_blocked_search_discovery_only",
+        "used_as_evidence": false
+      },
+      {
+        "url": "https://www.reddit.com/r/wildrift/comments/z40dqw",
+        "status": "direct_page_unavailable",
+        "used_as_evidence": false
+      }
+    ],
+    "metrics": {
+      "external_pages_reviewed": 12,
+      "riot_pages": 5,
+      "community_or_press_pages": 7,
+      "owner_capture_records_reused": 2,
+      "exception_reviews": 7,
+      "prior_repeated_questions_dispositioned": 9,
+      "active_item_named_identities": 12,
+      "prior_complete_selections_active_reviewed": 5,
+      "conditional_negative_active_access_fixture": 1,
+      "existing_73h_claims_reconciled": 4,
+      "documentary_conflicts_explicit": 2,
+      "unique_new_supported_fields": null,
+      "exact_current_interaction_admissions": 0,
+      "verified_gameplay_results": 0
+    },
+    "host_static_validation": {
+      "errors": 0,
+      "checks": "Exact owner captures and historical claim verified, 12 active item identities, existing loadout membership, negative documentary access example, exception references and existing 7.3h claim values checked."
+    },
+    "remaining": [
+      "Current stacking/refresh and overwrite of different magnitude buffs, debuff priority, same-timestamp arbitration, Helia/Harmonic recursion and current active capacity enforcement remain source-limited; do not repeat without concrete evidence path.",
+      "Font of Life 20s is owner-documentary preferred, not measured cooldown; Oceanid AP basis conflict remains open.",
+      "No new client work. Native QA on candidate pending; do not claim blanket closure or promote champion phase until technical acceptance."
+    ],
+    "runtime_activation_allowed": false,
+    "release_admitted": false
   }
 }
