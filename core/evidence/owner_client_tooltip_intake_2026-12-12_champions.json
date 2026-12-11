@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "as_of": "2026-12-12",
+  "baseline": "5143bf09ef1c746f1e65b889856f66951955406d",
+  "source_id": "client_observations",
+  "kind": "owner_supplied_client_ui_reference_intake",
+  "folder_path": "Rift Suite/Champions",
+  "language": "vi-VN",
+  "patch": null,
+  "region": null,
+  "mode": null,
+  "project_target_patch": "7.3h",
+  "owner_scope": "Owner identifies these screenshots as Master Yi skill information available in client; numeric patch and exact gameplay mode are not visible. Prior owner documentary priority applies; no new patch confirmation inferred.",
+  "policy": "Use visible fields as preferred documentary reference for matching scope; retain historical and community evidence for unshown fields. Public repository: original private Drive URLs/IDs and image bytes intentionally omitted; filenames and byte counts identify originals in owner's folder. No gameplay tests, runtime or canonical admission.",
+  "counts": {
+    "files": 9,
+    "visually_reviewed": 9,
+    "pending": 0,
+    "champions": 1,
+    "slots": 5,
+    "descriptions": 5,
+    "rank_tables": 4,
+    "gameplay_tests": 0,
+    "canonical_admissions": 0
+  },
+  "files": [
+    {
+      "capture_id": "yi-client-1",
+      "name": "Screenshot_2026-12-12-00-00-45-383_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1252104,
+      "panel": "P description",
+      "status": "visually_reviewed"
+    },
+    {
+      "capture_id": "yi-client-2",
+      "name": "Screenshot_2026-12-12-00-00-49-186_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1340532,
+      "panel": "Q description",
+      "status": "visually_reviewed"
+    },
+    {
+      "capture_id": "yi-client-3",
+      "name": "Screenshot_2026-12-12-00-00-51-348_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1287426,
+      "panel": "Q rank table",
+      "status": "visually_reviewed"
+    },
+    {
+      "capture_id": "yi-client-4",
+      "name": "Screenshot_2026-12-12-00-00-55-843_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1305721,
+      "panel": "W description",
+      "status": "visually_reviewed"
+    },
+    {
+      "capture_id": "yi-client-5",
+      "name": "Screenshot_2026-12-12-00-00-57-674_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1270138,
+      "panel": "W rank table",
+      "status": "visually_reviewed"
+    },
+    {
+      "capture_id": "yi-client-6",
+      "name": "Screenshot_2026-12-12-00-00-59-862_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1301110,
+      "panel": "E description",
+      "status": "visually_reviewed"
+    },
+    {
+      "capture_id": "yi-client-7",
+      "name": "Screenshot_2026-12-12-00-01-01-503_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1269612,
+      "panel": "E rank table",
+      "status": "visually_reviewed"
+    },
+    {
+      "capture_id": "yi-client-8",
+      "name": "Screenshot_2026-12-12-00-01-03-375_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1325254,
+      "panel": "R description",
+      "status": "visually_reviewed"
+    },
+    {
+      "capture_id": "yi-client-9",
+      "name": "Screenshot_2026-12-12-00-01-04-998_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1278297,
+      "panel": "R rank table",
+      "status": "visually_reviewed"
+    }
+  ],
+  "observations": [
+    {
+      "entity_id": "ability:master-yi-p",
+      "slot": "P",
+      "name_vi": "Chém Đôi",
+      "capture_ids": [
+        "yi-client-1"
+      ],
+      "fields": {
+        "attack_ordinal": 4,
+        "displayed_physical_damage": 81,
+        "displayed_ad_ratio": 1.5
+      },
+      "interpretation": "Combined double-strike wording; do not infer secondary packet value, stack expiry, target selection, crit or on-hit multiplicity."
+    },
+    {
+      "entity_id": "ability:master-yi-q",
+      "slot": "Q",
+      "name_vi": "Tuyệt Kỹ Alpha",
+      "capture_ids": [
+        "yi-client-2",
+        "yi-client-3"
+      ],
+      "fields": {
+        "cooldown_seconds_by_rank": [
+          17,
+          16,
+          15,
+          14
+        ],
+        "resource_cost_by_rank": [
+          55,
+          60,
+          65,
+          70
+        ],
+        "base_physical_damage_by_rank": [
+          20,
+          60,
+          100,
+          140
+        ],
+        "ad_ratio": 0.6,
+        "displayed_rank1_damage": 53,
+        "max_enemies": 4,
+        "untargetable": true,
+        "repeat_damage_fraction": 0.25,
+        "basic_attack_cooldown_reduction_seconds": 1,
+        "bonus_monster_minion_damage_by_rank": [
+          105,
+          135,
+          165,
+          195
+        ],
+        "can_crit": true,
+        "extra_crit_damage_fraction": 0.6
+      },
+      "interpretation": "Repeat prior target when no other target; resource cost row displayed without explicit resource name. No selected landing, duration, event refund multiplicity, damage grouping, or crit/PvE/repeat ordering."
+    },
+    {
+      "entity_id": "ability:master-yi-w",
+      "slot": "W",
+      "name_vi": "Thiền",
+      "capture_ids": [
+        "yi-client-4",
+        "yi-client-5"
+      ],
+      "fields": {
+        "displayed_cooldown_seconds": 25,
+        "channel_seconds": 4,
+        "healing_per_second_base_by_rank": [
+          40,
+          60,
+          80,
+          100
+        ],
+        "ap_ratio": 0.25,
+        "damage_reduction_by_rank": [
+          0.55,
+          0.6,
+          0.65,
+          0.7
+        ],
+        "opening_seconds": 0.5,
+        "opening_reduction": 0.9,
+        "healing_increases_at_low_health": true,
+        "displayed_low_health_healing_limit_percent": 100
+      },
+      "interpretation": "Tooltip low-health phrase refers to a 100% healing limit; exact multiplier/basis, curve and ticks not established by translation alone. No mana cost row, turret or true-damage exception, attack reset or E/R pause visible."
+    },
+    {
+      "entity_id": "ability:master-yi-e",
+      "slot": "E",
+      "name_vi": "Võ Thuật Wuju",
+      "capture_ids": [
+        "yi-client-6",
+        "yi-client-7"
+      ],
+      "fields": {
+        "cooldown_seconds_by_rank": [
+          17,
+          16,
+          15,
+          14
+        ],
+        "ready_passive_ad_ratio": 0.08,
+        "displayed_passive_ad": 5,
+        "active_seconds": 5,
+        "bonus_true_damage_base_by_rank": [
+          30,
+          35,
+          40,
+          45
+        ],
+        "bonus_ad_ratio": 0.25
+      },
+      "interpretation": "Passive AD when cooldown ready; attacks deal additional true damage while active. No inference of active-period passive retention, no-cost status, cooldown start or event multiplicity."
+    },
+    {
+      "entity_id": "ability:master-yi-r",
+      "slot": "R",
+      "name_vi": "Chiến Binh Sơn Cước",
+      "capture_ids": [
+        "yi-client-8",
+        "yi-client-9"
+      ],
+      "fields": {
+        "cooldown_seconds_by_rank": [
+          70,
+          65,
+          60
+        ],
+        "bonus_movement_speed_by_rank": [
+          0.35,
+          0.45,
+          0.55
+        ],
+        "bonus_attack_speed_by_rank": [
+          0.3,
+          0.6,
+          0.9
+        ],
+        "active_seconds": 7,
+        "slow_immunity": true,
+        "takedown_w_cooldown_reduction": 0.9,
+        "takedown_other_basic_cooldown_reduction": 0.7,
+        "takedown_duration_extension_seconds": 7
+      },
+      "interpretation": "Tooltip describes seven-second additional duration; no timer cap, refresh ordering, remaining-vs-total cooldown basis, rank-zero behavior or cripple exception inferred."
+    }
+  ],
+  "existing_research": {
+    "backlog_path": "core/management/backlog.json",
+    "prior_key": "master_yi_individual_depth",
+    "retained_acceptance_key": "master_yi_total_documentary_acceptance",
+    "affected_questions": {
+      "P": [
+        0,
+        1,
+        2
+      ],
+      "Q": [
+        0,
+        1,
+        2
+      ],
+      "W": [
+        0,
+        1,
+        2
+      ],
+      "E": [
+        0,
+        1,
+        2
+      ],
+      "R": [
+        0,
+        1,
+        2
+      ]
+    },
+    "disposition": "Reopen documentary comparison on new evidence only; prior acceptance remains historical. Existing 15 residuals remain visible; do not mark interaction results resolved. Base stats/growth not shown. No derived ledger or consumer changes in this intake."
+  },
+  "external_discovery": [
+    {
+      "source_id": "riot_global",
+      "url": "https://wildrift.leagueoflegends.com/en-sg/champions/master-yi/",
+      "purpose": "Official unversioned ability identity and announced rules; existing source route."
+    },
+    {
+      "source_id": "liquipedia_wr",
+      "url": "https://liquipedia.net/wildrift/Master_Yi",
+      "purpose": "Discovery leads for stack duration, attack timer reset and W/E/R pause; respect access review, no direct bypass or claim admission."
+    },
+    {
+      "source_id": "leagueoflegends_wiki",
+      "url": "https://wiki.leagueoflegends.com/en-us/WR%3AMaster_Yi",
+      "purpose": "Search discovery for stack expiry and E active passive retention; registered robots-blocked status, no page retrieval or admission."
+    },
+    {
+      "source_id": "wildriftfire",
+      "url": "https://www.wildriftfire.com/guide/master-yi",
+      "purpose": "Site-labeled 7.3h editorial cross-check, not proof of current mechanics."
+    }
+  ],
+  "external_discovery_status": "Search result locators only; no new external factual rows or full-page review claimed.",
+  "runtime_activation_allowed": false,
+  "release_admitted": false
+}

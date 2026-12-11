@@ -895,6 +895,27 @@
     }
   ],
   "active_development": {
+    "master_yi_owner_client_intake_2026_12_12": {
+      "receipt": "core/evidence/owner_client_tooltip_intake_2026-12-12_champions.json",
+      "baseline": "5143bf09ef1c746f1e65b889856f66951955406d",
+      "state": "nine_images_extracted_documentary_reconciliation_ready",
+      "counts": {
+        "files": 9,
+        "visually_reviewed": 9,
+        "pending": 0,
+        "champions": 1,
+        "slots": 5,
+        "descriptions": 5,
+        "rank_tables": 4,
+        "gameplay_tests": 0,
+        "canonical_admissions": 0
+      },
+      "next": "Compare field-by-field with existing Yi individual and intra-skill references; propagate only scoped documentary changes to affected item/rune/spell/multi-component questions; continue permitted complementary sources for unshown fields.",
+      "prior_acceptance_preserved": true,
+      "external_empirical_deferred": true,
+      "runtime_activation_allowed": false,
+      "release_admitted": false
+    },
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
