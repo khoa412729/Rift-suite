@@ -82,3 +82,35 @@ class MasterYiFirstBatchTests(unittest.TestCase):
         self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")
         self.assertFalse(x["release_admitted"])
         self.assertFalse(x["runtime_activation_allowed"])
+
+    def test_documentary_pairs_and_item_start(self):
+        from itertools import combinations
+        b = load("management/backlog.json")["active_development"]
+        x = b["master_yi_documentary_pairs_item_start"]
+        self.assertEqual(x["individual"]["state"], "bounded_documentary_review_closed")
+        self.assertEqual(x["individual"]["residuals_retained"], len(b["master_yi_individual_depth"]["questions"]))
+        self.assertEqual({p["pair"] for p in x["pairs"]}, {"+".join(p) for p in combinations("PQWER", 2)})
+        self.assertEqual(len(x["pairs"]), 10)
+        rows = {r["id"] for r in load("knowledge/research.json")["records"]}
+        for p in x["pairs"]:
+            self.assertTrue(p["event"] and p["analysis"] and p["residual"])
+            self.assertTrue(set(p["prior_refs"]) <= rows)
+            self.assertIsNone(p["actual_result"])
+            self.assertFalse(p["exact_current_admitted"])
+        s = x["item_start"]
+        cat = set(load("knowledge/consumer_demand.json")["item_rift_scope"]["catalog_ids"])
+        rel = {r["id"] for r in load("knowledge/item_pair_resolution.json")["relations"]}
+        self.assertEqual(len(cat), s["historical_catalog_count"])
+        ids = {r["item_id"] for r in s["selected_items"]}
+        self.assertEqual(len(ids), len(s["selected_items"]))
+        self.assertTrue(ids <= cat)
+        self.assertEqual(len(ids) + s["remaining_identity_count"], len(cat))
+        for r in s["selected_items"]:
+            self.assertTrue(set(r["slots"]) <= set("PQWER"))
+            self.assertTrue(set(r["prior_relation_ids"]) <= rel)
+            self.assertTrue(set(r["claim_ids"]) <= rows)
+            self.assertIsNone(r["actual_result"])
+            self.assertFalse(r["exact_current_admitted"])
+        self.assertFalse(x["runtime_activation_allowed"] or x["release_admitted"])
+        self.assertTrue(x["external_empirical_deferred"])
+        self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")

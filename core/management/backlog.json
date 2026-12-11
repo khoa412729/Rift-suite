@@ -5888,6 +5888,831 @@
       "release_admitted": false,
       "runtime_activation_allowed": false,
       "external_empirical_deferred": true
+    },
+    "master_yi_documentary_pairs_item_start": {
+      "date": "2026-12-11",
+      "baseline": "7c523a05b00fac594ec214f22f5f3b0ded1308d1",
+      "prior_ci": "all four exact PR workflows success",
+      "scope": "Master Yi individual documentary closure of existing bounded 15-question queue; all 10 unordered internal ability pairs; initial targeted same-owner Yi × item routes; Wild Rift standard Summoner's Rift, target 7.3h; historical/conditional references only",
+      "individual": {
+        "state": "bounded_documentary_review_closed",
+        "question_count": 15,
+        "reference_addressed": 9,
+        "source_limited": 6,
+        "residuals_retained": 15,
+        "stat_endpoint_families": 8,
+        "slots": 5,
+        "ledger_additions_prior_batches": 50,
+        "all_possible_sources_exhausted": false,
+        "current_mechanics_verified": false,
+        "reopen": "new accessible permitted source or owner evidence addressing a named residual",
+        "question_pointer": "master_yi_individual_depth.questions"
+      },
+      "source_review": [
+        {
+          "locator": "https://liquipedia.net/wildrift/Master_Yi",
+          "retrieved_at": "2026-12-11",
+          "status": "search_excerpt_only_direct_unavailable",
+          "scope": "Wild Rift, version/mode unconfirmed",
+          "use": "discovery only: passive expiry/retarget, Q on-hit refund wording, W pause; not ledger admission"
+        },
+        {
+          "locator": "https://wiki.leagueoflegends.com/en-us/WR%3AMaster_Yi",
+          "retrieved_at": "2026-12-11",
+          "status": "search_excerpt_only_direct_unavailable",
+          "scope": "Wild Rift, version/mode unconfirmed",
+          "use": "discovery only: secondary delivery, crit/stack, W reset/pause, E passive active, R extension; no bypass or ingestion"
+        },
+        {
+          "locator": "https://wiki.leagueoflegends.com/en-us/Master_Yi",
+          "status": "excluded_pc",
+          "use": "Do not import Q on-hit, W stack generation or Q cast/timer rules from PC"
+        }
+      ],
+      "pairs": [
+        {
+          "pair": "P+Q",
+          "event": "Attack land, passive consume and secondary hit, Q cooldown refund",
+          "analysis": "Separate primary attack, secondary attack, Q spell marks; count eligible refund events, not visual hits. For remaining Q cooldown c and n accepted refund events, max(0,c-n seconds), ignoring elapsed time.",
+          "discovery": "Wiki WR search excerpt describes secondary on-hit and stack carry; Liquipedia search excerpt says Q refund on-hit. Neither full page accessible; no proof of exact secondary refund or Q on-hit.",
+          "residual": "P secondary eligibility, refund at expiry, Q marks vs attack class",
+          "state": "conditional_reference",
+          "prior_refs": [
+            "yi-first-yi-doc-08-20261211",
+            "yi-depth-16-20261211"
+          ],
+          "actual_result": null,
+          "exact_current_admitted": false
+        },
+        {
+          "pair": "P+W",
+          "event": "Stack retention, W channel and next attack",
+          "analysis": "Under inherited 4s hold hypothesis, if no eligible refresh and elapsed time >= remaining hold, stacks expire. W's 5.1 immediate cast between attacks does not prove attack reset or stack creation.",
+          "discovery": "WR wiki excerpt says W resets attack timer; PC wiki says W grants stacks, excluded as PC; no WR stack generation established.",
+          "residual": "W reset, stack expiration/refresh during channel, interruption boundary",
+          "state": "source_limited",
+          "prior_refs": [
+            "yi-depth-19-20261211"
+          ],
+          "actual_result": null,
+          "exact_current_admitted": false
+        },
+        {
+          "pair": "P+E",
+          "event": "Double Strike and E true-damage packet",
+          "analysis": "Keep physical primary and secondary separate from E. With caller-established n eligible E hits at rank r, raw E total n*(base_E[r]+0.25*bonusAD) using 7.0 E; never multiply E by P's physical 0.5 without separate rule.",
+          "discovery": "WR wiki excerpt points to separate secondary on-hit and independent crit; E on-hit wording is a compatible candidate, not a verified pair.",
+          "residual": "Secondary E eligibility, stat sampling, retarget, attack reset and ordering",
+          "state": "conditional_reference",
+          "prior_refs": [
+            "yi-depth-16-20261211",
+            "yi-first-yi-doc-13-20261211",
+            "wide3-7.0-ability-master-yi-e-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "exact_current_admitted": false
+        },
+        {
+          "pair": "P+R",
+          "event": "Attack speed and passive threshold",
+          "analysis": "R changes opportunities per second, not independently the stack threshold. With caller-supplied valid attack times, count stacks; conditional secondary carry yields next proc after three primary attacks rather than four if no expiry.",
+          "discovery": "WR wiki search excerpt claims secondary contributes next stack; keep as discovery only; no cap or cadence verification.",
+          "residual": "Secondary carry, AS cap, timer reset, expiry",
+          "state": "conditional_reference",
+          "prior_refs": [
+            "yi-depth-16-20261211",
+            "yi-depth-11-20261211"
+          ],
+          "actual_result": null,
+          "exact_current_admitted": false
+        },
+        {
+          "pair": "Q+W",
+          "event": "Untargetable state, guard and channel",
+          "analysis": "Model Q untargetability and W guard as independent time intervals; 5.1b documents opening guard persistence after interruption, not general invulnerability. A pending hit needs its own delivery eligibility before mitigation.",
+          "discovery": "No WR direct evidence on ability cast during Q, W interruption by Q or targetability during overlapping guard.",
+          "residual": "Cast legality, existing DoT, damage timing, whether guard survives Q initiation",
+          "state": "source_limited",
+          "prior_refs": [
+            "yi-first-yi-doc-03-20261211",
+            "yi-first-yi-doc-12-20261211",
+            "yi-depth-19-20261211"
+          ],
+          "actual_result": null,
+          "exact_current_admitted": false
+        },
+        {
+          "pair": "Q+E",
+          "event": "Ability physical packets versus E attack modifier",
+          "analysis": "For Q marks m=1..4, raw noncrit Q primary*(1+.25*(m-1)) under historical model; E only for separately established eligible attack events. Do not attach E per Q mark.",
+          "discovery": "PC wiki applies on-hit during Q; explicitly excluded. No WR-specific Q/E proc or timer-pause confirmation.",
+          "residual": "E activation during Q, E timer during Q, AD passive snapshot, E on-hit eligibility",
+          "state": "source_limited",
+          "prior_refs": [
+            "yi-first-yi-doc-03-20261211",
+            "yi-depth-25-20261211"
+          ],
+          "actual_result": null,
+          "exact_current_admitted": false
+        },
+        {
+          "pair": "Q+R",
+          "event": "Q refund and takedown reduction",
+          "analysis": "For c>=1s, one eligible attack refund and 70% remaining cooldown reduction yield .3*(c-1) vs max(0,.3*c-1). At c=10s: 2.7 vs 2.0s. Both conditional, neither selected as actual order.",
+          "discovery": "R passive and Q refund are independent references; a Q-caused takedown is not automatically a basic attack refund.",
+          "residual": "Cooldown start, remaining-vs-total wording, order, R rank eligibility, Q/R cast during Q",
+          "state": "conditional_reference",
+          "prior_refs": [
+            "yi-first-yi-doc-08-20261211",
+            "yi-first-yi-doc-14-20261211"
+          ],
+          "actual_result": null,
+          "exact_current_admitted": false
+        },
+        {
+          "pair": "W+E",
+          "event": "Channel versus E timer and basic attack reset",
+          "analysis": "If pause predicate true and E remains active at W start, remaining E time stays constant during eligible channel interval; otherwise subtract elapsed. For 3s remaining and 2s channel: 3s vs 1s. No pause of E cooldown inferred.",
+          "discovery": "WR wiki and Liquipedia search excerpts mention E duration pause; direct full text inaccessible. 5.1 E attack reset is publisher-scoped, W reset is discovery.",
+          "residual": "Pause boundaries, interruption, E cast legality and passive AD state",
+          "state": "conditional_reference",
+          "prior_refs": [
+            "yi-depth-19-20261211",
+            "yi-depth-24-20261211"
+          ],
+          "actual_result": null,
+          "exact_current_admitted": false
+        },
+        {
+          "pair": "W+R",
+          "event": "Channel, R timer and W takedown refund",
+          "analysis": "Separate R active clock and W cooldown clock. Conditional 2s eligible pause leaves 4s R remaining unchanged rather than 2s; W cooldown c -> .1*c if remaining-based takedown predicate applies.",
+          "discovery": "WR wiki and Liquipedia snippets point to R duration pause; no order with takedown extension or W start.",
+          "residual": "Pause plus extension ordering, W cooldown start/rounding, R rank eligibility",
+          "state": "conditional_reference",
+          "prior_refs": [
+            "yi-first-yi-doc-12-20261211",
+            "yi-first-yi-doc-14-20261211",
+            "yi-depth-28-20261211"
+          ],
+          "actual_result": null,
+          "exact_current_admitted": false
+        },
+        {
+          "pair": "E+R",
+          "event": "Attack opportunities, E active and takedown reduction",
+          "analysis": "R AS affects attack opportunities, not E coefficient per eligible hit. Sum eligible hit packets within E window; conditional E cooldown c -> .3*c, not an automatic active-buff refresh.",
+          "discovery": "WR wiki excerpt describes E passive during active and R extension on champion takedown; old source wording differs on E passive state; retain conflict.",
+          "residual": "AD basis, active/off-cooldown overlap, R extension/cap, E reset timing",
+          "state": "conditional_reference",
+          "prior_refs": [
+            "yi-depth-11-20261211",
+            "yi-first-yi-doc-14-20261211",
+            "yi-depth-24-20261211"
+          ],
+          "actual_result": null,
+          "exact_current_admitted": false
+        }
+      ],
+      "item_start": {
+        "catalog_pointer": "knowledge/consumer_demand.json#item_rift_scope.catalog_ids",
+        "historical_catalog_count": 175,
+        "selected_items": [
+          {
+            "item_id": "item:guinsoo-s-rageblade",
+            "slots": [
+              "P",
+              "Q",
+              "E",
+              "R"
+            ],
+            "boundary": "extra on-hit vs attack count; do not grant a P stack, Q refund or E damage automatically; distinguish cap and counter",
+            "prior_relation_ids": [
+              "on_hit|guinsoo-s-rageblade|blade-of-the-ruined-king",
+              "on_hit|guinsoo-s-rageblade|wit-s-end",
+              "on_hit|guinsoo-s-rageblade|nashor-s-tooth",
+              "on_hit|guinsoo-s-rageblade|terminus",
+              "attack_counter|guinsoo-s-rageblade|kraken-slayer",
+              "attack_counter|guinsoo-s-rageblade|phantom-dancer",
+              "crit|guinsoo-s-rageblade|infinity-edge"
+            ],
+            "claim_ids": [
+              "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+              "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209",
+              "accel-7.3-item-wit-s-end-effect-rule-20261209",
+              "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209",
+              "accel-7.3-item-terminus-effect-rule-20261209",
+              "accel-7.3-item-kraken-slayer-effect-rule-20261209",
+              "accel-7.3-item-phantom-dancer-effect-rule-20261209",
+              "accel-7.3-item-infinity-edge-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:blade-of-the-ruined-king",
+            "slots": [
+              "P",
+              "E",
+              "R"
+            ],
+            "boundary": "target current-health on-hit uses each eligible event's health basis; no P secondary or Rageblade duplication assumed",
+            "prior_relation_ids": [
+              "on_hit|guinsoo-s-rageblade|blade-of-the-ruined-king",
+              "on_hit|dusk-and-dawn|blade-of-the-ruined-king",
+              "on_hit|runaan-s-hurricane|blade-of-the-ruined-king",
+              "on_hit|statikk-shiv|blade-of-the-ruined-king",
+              "lifesteal|blade-of-the-ruined-king|bloodthirster"
+            ],
+            "claim_ids": [
+              "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+              "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209",
+              "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+              "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
+              "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+              "accel-7.3-item-bloodthirster-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:wit-s-end",
+            "slots": [
+              "P",
+              "E",
+              "R"
+            ],
+            "boundary": "separate magic on-hit and any heal condition from E true damage and basic physical damage",
+            "prior_relation_ids": [
+              "on_hit|guinsoo-s-rageblade|wit-s-end",
+              "on_hit|dusk-and-dawn|wit-s-end",
+              "on_hit|runaan-s-hurricane|wit-s-end",
+              "on_hit|statikk-shiv|wit-s-end"
+            ],
+            "claim_ids": [
+              "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+              "accel-7.3-item-wit-s-end-effect-rule-20261209",
+              "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+              "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
+              "accel-7.3-item-statikk-shiv-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:nashor-s-tooth",
+            "slots": [
+              "P",
+              "W",
+              "E",
+              "R"
+            ],
+            "boundary": "AP affects W reference rate; separate on-hit magic packet from E and P; no Q eligibility by association",
+            "prior_relation_ids": [
+              "on_hit|guinsoo-s-rageblade|nashor-s-tooth",
+              "on_hit|dusk-and-dawn|nashor-s-tooth",
+              "on_hit|runaan-s-hurricane|nashor-s-tooth",
+              "on_hit|statikk-shiv|nashor-s-tooth",
+              "stat_scaling|rabadon-s-deathcap|nashor-s-tooth"
+            ],
+            "claim_ids": [
+              "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+              "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209",
+              "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+              "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
+              "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+              "family-7.2-item-rabadon-s-deathcap-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:terminus",
+            "slots": [
+              "P",
+              "Q",
+              "E",
+              "R"
+            ],
+            "boundary": "separate attack-driven stack credit and penetration from E true damage; no extra stack per extra delivery",
+            "prior_relation_ids": [
+              "on_hit|guinsoo-s-rageblade|terminus",
+              "on_hit|dusk-and-dawn|terminus",
+              "on_hit|runaan-s-hurricane|terminus",
+              "on_hit|statikk-shiv|terminus",
+              "resistance|bloodletter-s-curse|terminus"
+            ],
+            "claim_ids": [
+              "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+              "accel-7.3-item-terminus-effect-rule-20261209",
+              "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+              "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
+              "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+              "family-7.2-item-bloodletter-s-curse-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:kraken-slayer",
+            "slots": [
+              "P",
+              "Q",
+              "E",
+              "R"
+            ],
+            "boundary": "attack counter and true-damage packet independent of E; no phantom attack credit without explicit evidence",
+            "prior_relation_ids": [
+              "attack_counter|guinsoo-s-rageblade|kraken-slayer",
+              "attack_counter|dusk-and-dawn|kraken-slayer",
+              "attack_counter|runaan-s-hurricane|kraken-slayer",
+              "attack_counter|statikk-shiv|kraken-slayer"
+            ],
+            "claim_ids": [
+              "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+              "accel-7.3-item-kraken-slayer-effect-rule-20261209",
+              "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+              "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
+              "accel-7.3-item-statikk-shiv-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:phantom-dancer",
+            "slots": [
+              "P",
+              "Q",
+              "E",
+              "R"
+            ],
+            "boundary": "attack count vs attack speed and cap; no counter increment from Q marks",
+            "prior_relation_ids": [
+              "attack_counter|guinsoo-s-rageblade|phantom-dancer",
+              "attack_counter|dusk-and-dawn|phantom-dancer",
+              "attack_counter|runaan-s-hurricane|phantom-dancer",
+              "attack_counter|statikk-shiv|phantom-dancer"
+            ],
+            "claim_ids": [
+              "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+              "accel-7.3-item-phantom-dancer-effect-rule-20261209",
+              "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+              "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
+              "accel-7.3-item-statikk-shiv-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:dusk-and-dawn",
+            "slots": [
+              "P",
+              "Q",
+              "W",
+              "E",
+              "R"
+            ],
+            "boundary": "ability activation may arm Spellblade; next eligible delivery and secondary on-hit separate; no recursive E/P/Q credit",
+            "prior_relation_ids": [
+              "on_hit|dusk-and-dawn|blade-of-the-ruined-king",
+              "on_hit|dusk-and-dawn|wit-s-end",
+              "on_hit|dusk-and-dawn|nashor-s-tooth",
+              "on_hit|dusk-and-dawn|terminus",
+              "attack_counter|dusk-and-dawn|kraken-slayer",
+              "attack_counter|dusk-and-dawn|phantom-dancer"
+            ],
+            "claim_ids": [
+              "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+              "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209",
+              "accel-7.3-item-wit-s-end-effect-rule-20261209",
+              "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209",
+              "accel-7.3-item-terminus-effect-rule-20261209",
+              "accel-7.3-item-kraken-slayer-effect-rule-20261209",
+              "accel-7.3-item-phantom-dancer-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:statikk-shiv",
+            "slots": [
+              "P",
+              "Q",
+              "E",
+              "R"
+            ],
+            "boundary": "attack/chain target distinction; chain damage not automatically an attack or Q refund",
+            "prior_relation_ids": [
+              "on_hit|statikk-shiv|blade-of-the-ruined-king",
+              "on_hit|statikk-shiv|wit-s-end",
+              "on_hit|statikk-shiv|nashor-s-tooth",
+              "on_hit|statikk-shiv|terminus",
+              "attack_counter|statikk-shiv|kraken-slayer",
+              "attack_counter|statikk-shiv|phantom-dancer",
+              "energized|statikk-shiv|stormrazor",
+              "energized|statikk-shiv|rapid-firecannon"
+            ],
+            "claim_ids": [
+              "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+              "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209",
+              "accel-7.3-item-wit-s-end-effect-rule-20261209",
+              "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209",
+              "accel-7.3-item-terminus-effect-rule-20261209",
+              "accel-7.3-item-kraken-slayer-effect-rule-20261209",
+              "accel-7.3-item-phantom-dancer-effect-rule-20261209",
+              "accel-7.3-item-stormrazor-effect-rule-20261209",
+              "accel-7.3-item-rapid-firecannon-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:stormrazor",
+            "slots": [
+              "P",
+              "Q",
+              "R"
+            ],
+            "boundary": "energized charge and consumption, slow target effect separate from Yi's R slow immunity",
+            "prior_relation_ids": [
+              "energized|statikk-shiv|stormrazor",
+              "energized|stormrazor|rapid-firecannon"
+            ],
+            "claim_ids": [
+              "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+              "accel-7.3-item-stormrazor-effect-rule-20261209",
+              "accel-7.3-item-rapid-firecannon-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:rapid-firecannon",
+            "slots": [
+              "P",
+              "Q",
+              "R"
+            ],
+            "boundary": "energized range/attack eligibility, historical identity not current legality",
+            "prior_relation_ids": [
+              "energized|statikk-shiv|rapid-firecannon",
+              "energized|stormrazor|rapid-firecannon"
+            ],
+            "claim_ids": [
+              "accel-7.3-item-statikk-shiv-effect-rule-20261209",
+              "accel-7.3-item-rapid-firecannon-effect-rule-20261209",
+              "accel-7.3-item-stormrazor-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:infinity-edge",
+            "slots": [
+              "P",
+              "Q"
+            ],
+            "boundary": "crit-eligible physical packets only; Q special crit formula not ordinary crit without evidence; E true damage excluded from generic physical crit calculation",
+            "prior_relation_ids": [
+              "crit|infinity-edge|runaan-s-hurricane",
+              "crit|infinity-edge|fiendhunter-bolts",
+              "crit|guinsoo-s-rageblade|infinity-edge"
+            ],
+            "claim_ids": [
+              "accel-7.3-item-infinity-edge-effect-rule-20261209",
+              "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
+              "riftitem-7.3-item-fiendhunter-bolts-effect-rule-20261209",
+              "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:bloodthirster",
+            "slots": [
+              "P",
+              "W",
+              "E"
+            ],
+            "boundary": "attack lifesteal vs W self-heal; no automatic heal from E true damage; shield threshold separate",
+            "prior_relation_ids": [
+              "lifesteal|blade-of-the-ruined-king|bloodthirster"
+            ],
+            "claim_ids": [
+              "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209",
+              "accel-7.3-item-bloodthirster-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:death-s-dance",
+            "slots": [
+              "W",
+              "R"
+            ],
+            "boundary": "guard vs damage delay, takedown and remaining debt; no assumption W reduces deferred true packet",
+            "prior_relation_ids": [
+              "shield_defer|death-s-dance|immortal-shieldbow",
+              "shield_defer|death-s-dance|gargoyle-stoneplate"
+            ],
+            "claim_ids": [
+              "core-c2c3-7.3-death-s-dance-rule-20261209",
+              "core-c2c3-7.3g-immortal-shieldbow-rule-20261209",
+              "assetdepth-7.2-item-gargoyle-stoneplate-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:immortal-shieldbow",
+            "slots": [
+              "P",
+              "W",
+              "R"
+            ],
+            "boundary": "shield threshold and mitigation order; attack crit/AS contribution distinct from shield timing",
+            "prior_relation_ids": [
+              "shield_defer|death-s-dance|immortal-shieldbow"
+            ],
+            "claim_ids": [
+              "core-c2c3-7.3-death-s-dance-rule-20261209",
+              "core-c2c3-7.3g-immortal-shieldbow-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:gargoyle-stoneplate",
+            "slots": [
+              "W",
+              "R"
+            ],
+            "boundary": "shield absorption vs guard and owner activation; no general shield-before-W order selected",
+            "prior_relation_ids": [
+              "shield_defer|death-s-dance|gargoyle-stoneplate"
+            ],
+            "claim_ids": [
+              "core-c2c3-7.3-death-s-dance-rule-20261209",
+              "assetdepth-7.2-item-gargoyle-stoneplate-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:riftmaker",
+            "slots": [
+              "P",
+              "Q",
+              "W",
+              "E",
+              "R"
+            ],
+            "boundary": "damage amp and vamp eligibility per packet; E true damage not automatically amplified; W heal separate",
+            "prior_relation_ids": [
+              "damage_amplification|abyssal-mask|riftmaker",
+              "damage_amplification|liandry-s-torment|riftmaker",
+              "stat_scaling|rabadon-s-deathcap|riftmaker"
+            ],
+            "claim_ids": [
+              "itembreadth-7.3-item-abyssal-mask-effect-rule-20261209",
+              "family-7.2-item-riftmaker-effect-rule-20261209",
+              "family-7.2-item-liandry-s-torment-effect-rule-20261209",
+              "family-7.2-item-rabadon-s-deathcap-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:muramana",
+            "slots": [
+              "P",
+              "Q",
+              "E"
+            ],
+            "boundary": "mana-derived AD vs triggered damage and resource cost; spell/attack event class and ICD independent",
+            "prior_relation_ids": [
+              "stat_scaling|muramana|diadem-of-songs"
+            ],
+            "claim_ids": [
+              "itembreadth-7.3-item-muramana-effect-rule-20261209",
+              "riftitem-7.3-item-diadem-of-songs-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:ardent-censer",
+            "slots": [
+              "W",
+              "P",
+              "R"
+            ],
+            "boundary": "W self-heal is not proof of ally-target heal trigger; recipient AS only if separately eligible",
+            "prior_relation_ids": [
+              "ally_heal_chain|echoes-of-helia|ardent-censer",
+              "ally_heal_chain|ardent-censer|staff-of-flowing-water",
+              "ally_heal_chain|cryptbloom|ardent-censer"
+            ],
+            "claim_ids": [
+              "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209",
+              "riftitem-7.3-item-ardent-censer-effect-rule-20261209",
+              "riftitem-7.3-item-staff-of-flowing-water-effect-rule-20261209",
+              "itembreadth-7.2-item-cryptbloom-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:staff-of-flowing-water",
+            "slots": [
+              "W",
+              "Q"
+            ],
+            "boundary": "self-heal is not evidence of ally heal trigger; haste/AP grant recipient separate",
+            "prior_relation_ids": [
+              "ally_heal_chain|echoes-of-helia|staff-of-flowing-water",
+              "ally_heal_chain|ardent-censer|staff-of-flowing-water",
+              "ally_heal_chain|cryptbloom|staff-of-flowing-water"
+            ],
+            "claim_ids": [
+              "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209",
+              "riftitem-7.3-item-staff-of-flowing-water-effect-rule-20261209",
+              "riftitem-7.3-item-ardent-censer-effect-rule-20261209",
+              "itembreadth-7.2-item-cryptbloom-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:runaan-s-hurricane",
+            "slots": [
+              "P",
+              "Q",
+              "E",
+              "R"
+            ],
+            "boundary": "ranged-only or melee restrictions must be verified per patch; no bolt generated for Yi on historical identity alone",
+            "prior_relation_ids": [
+              "on_hit|runaan-s-hurricane|blade-of-the-ruined-king",
+              "on_hit|runaan-s-hurricane|wit-s-end",
+              "on_hit|runaan-s-hurricane|nashor-s-tooth",
+              "on_hit|runaan-s-hurricane|terminus",
+              "attack_counter|runaan-s-hurricane|kraken-slayer",
+              "attack_counter|runaan-s-hurricane|phantom-dancer",
+              "crit|infinity-edge|runaan-s-hurricane"
+            ],
+            "claim_ids": [
+              "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
+              "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209",
+              "accel-7.3-item-wit-s-end-effect-rule-20261209",
+              "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209",
+              "accel-7.3-item-terminus-effect-rule-20261209",
+              "accel-7.3-item-kraken-slayer-effect-rule-20261209",
+              "accel-7.3-item-phantom-dancer-effect-rule-20261209",
+              "accel-7.3-item-infinity-edge-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:fiendhunter-bolts",
+            "slots": [
+              "P",
+              "Q",
+              "E",
+              "R"
+            ],
+            "boundary": "critical and attack-event delivery distinct; no assumption additional projectile qualifies for P/Q/E",
+            "prior_relation_ids": [
+              "crit|infinity-edge|fiendhunter-bolts"
+            ],
+            "claim_ids": [
+              "accel-7.3-item-infinity-edge-effect-rule-20261209",
+              "riftitem-7.3-item-fiendhunter-bolts-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:rabadon-s-deathcap",
+            "slots": [
+              "W"
+            ],
+            "boundary": "AP conversion affects reference W rate if eligible actual AP supplied; no inferred missing-health curve",
+            "prior_relation_ids": [
+              "stat_scaling|rabadon-s-deathcap|riftmaker",
+              "stat_scaling|rabadon-s-deathcap|nashor-s-tooth"
+            ],
+            "claim_ids": [
+              "family-7.2-item-rabadon-s-deathcap-effect-rule-20261209",
+              "family-7.2-item-riftmaker-effect-rule-20261209",
+              "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:abyssal-mask",
+            "slots": [
+              "W",
+              "P",
+              "E"
+            ],
+            "boundary": "magic defense/aura scope vs physical P and true E; W mitigation separate",
+            "prior_relation_ids": [
+              "damage_amplification|abyssal-mask|riftmaker"
+            ],
+            "claim_ids": [
+              "itembreadth-7.3-item-abyssal-mask-effect-rule-20261209",
+              "family-7.2-item-riftmaker-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          },
+          {
+            "item_id": "item:liandry-s-torment",
+            "slots": [
+              "Q",
+              "E"
+            ],
+            "boundary": "ability hit vs proc true damage, DoT reapplication and target ownership; no burn per E attack without source",
+            "prior_relation_ids": [
+              "damage_amplification|liandry-s-torment|riftmaker"
+            ],
+            "claim_ids": [
+              "family-7.2-item-liandry-s-torment-effect-rule-20261209",
+              "family-7.2-item-riftmaker-effect-rule-20261209"
+            ],
+            "state": "conditional_component_route",
+            "actual_result": null,
+            "exact_current_admitted": false
+          }
+        ],
+        "selected_count": 25,
+        "remaining_identity_count": 150,
+        "remaining_policy": "not classified, not independent or irrelevant by absence; next expand exact item field/positive role membership and special cases, distinguish 177 single-item candidates from 175 historical catalog; no current shop admission",
+        "root_reuse": [
+          "item_pair_resolution.json#root_rule_expansion",
+          "item_pair_resolution.json#scaling_context_expansion",
+          "item_pair_resolution.json#temporal_event_expansion",
+          "item_single_static_closure.json#gap_counter_policy"
+        ],
+        "conditional_examples": [
+          {
+            "case": "E eligible hit count",
+            "expression": "n*(base_E+0.25*bonusAD)",
+            "guard": "caller supplies eligible n; no item-generated hit admitted"
+          },
+          {
+            "case": "W AP change",
+            "expression": "0.25*delta_AP per second",
+            "guard": "Pocket unversioned baseline rate and separately eligible actual AP; no tick or missing HP inference"
+          },
+          {
+            "case": "P raw physical AD",
+            "expression": "1.5*delta_totalAD",
+            "guard": "source-local aggregate, noncrit ordinary qualifying double hit; no on-hit added"
+          }
+        ]
+      },
+      "metrics": {
+        "pair_count": 10,
+        "conditional_pairs": 7,
+        "source_limited_pairs": 3,
+        "selected_items": 25,
+        "exact_current_admissions": 0,
+        "actual_results": 0,
+        "ledger_added": 0,
+        "inter_champion_expansion": 0
+      },
+      "external_empirical_deferred": true,
+      "runtime_activation_allowed": false,
+      "release_admitted": false
     }
   }
 }
