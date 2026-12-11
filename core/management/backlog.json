@@ -865,9 +865,9 @@
     "active_batch": "C3/C4 item x rune mechanism research",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "item_spell_plan_ready",
+    "status": "item_spell_directed_documentary_candidate_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Execute IS1–IS4 in coherent batches by shared predicate; prioritize P1, reuse scoped references, avoid forced edges; no client or champion expansion.",
+    "next": "Verify exact CI and QA of item-spell directed routes; review high-impact residual signature/exception scope and source-limited issues before documentary closure. No empirical or champion work.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -3671,7 +3671,37 @@
         "release": false,
         "main_merge": false
       },
-      "next": "Execute IS1–IS4 in coherent batches by shared predicate; prioritize P1, reuse scoped references, avoid forced edges; no client or champion expansion."
+      "next": "Execute IS1–IS4 in coherent batches by shared predicate; prioritize P1, reuse scoped references, avoid forced edges; no client or champion expansion.",
+      "execution": {
+        "baseline": "095aea8813eb72577ffcc8594ce5cca2732c0d7f",
+        "receipt": "knowledge/item_spell_resolution.json",
+        "metrics": {
+          "historical_pairs": 1575,
+          "initial_candidate_pairs": 826,
+          "directed_families": 36,
+          "directed_candidate_pairs": 622,
+          "additional_directed_pairs_outside_initial": 46,
+          "stat_input_pairs": 136,
+          "conditional_examples": 5,
+          "targeted_groups": 30,
+          "targeted_pairs": 46,
+          "role_signatures": 60,
+          "broad_signatures": 16,
+          "partition": {
+            "targeted": 46,
+            "conditional_stat_input": 133,
+            "role_predicate_reviewed": 445,
+            "broad_only_no_specific_link": 250,
+            "no_specific_link_in_reviewed_sources": 701
+          },
+          "unclassified_routing_pairs": 0,
+          "public_pages_reviewed": 5,
+          "exact_current_admissions": 0,
+          "new_verified_pair_results": 0
+        },
+        "state": "candidate_native_ci_pending",
+        "next": "Verify exact CI and QA of item-spell directed routes; review high-impact residual signature/exception scope and source-limited issues before documentary closure. No empirical or champion work."
+      }
     }
   }
 }
