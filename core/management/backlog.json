@@ -865,9 +865,9 @@
     "active_batch": "C1/C2 Master Yi individual research",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "master_yi_multi_component_family_routing_candidate_native_ci_pending",
+    "status": "master_yi_multi_component_exception_review_candidate_native_ci_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact candidate CI; deepen priority bridge and shared-event mechanisms, actor/legality and complete configuration examples.",
+    "next": "Verify exact CI, QA remaining named event/ownership/version guards; close bounded Yi documentary scope when ready, not empirical verification.",
     "tested_commit": "82138b04dc410fc94cae49bed3deedb07b09deae",
     "core_ci": 48725422164,
     "acceleration": {
@@ -16028,8 +16028,36 @@
       "runtime_activation_allowed": false,
       "release_admitted": false,
       "acceptance": {
-        "state": "bounded_documentary_candidate",
-        "remaining": "Cast availability, pending event order, exact damage eligibility, target credit and patch continuity"
+        "state": "bounded_documentary_technical_accepted",
+        "remaining": "Cast availability, pending event order, exact damage eligibility, target credit and patch continuity",
+        "verified_commit": "f0b44706ca439df35b2c42fc8e3b9877f0814475",
+        "verified_ci": [
+          {
+            "name": "Suite strategy QA",
+            "id": 48743735087,
+            "head_sha": "f0b44706ca439df35b2c42fc8e3b9877f0814475",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite core QA",
+            "id": 48743735075,
+            "head_sha": "f0b44706ca439df35b2c42fc8e3b9877f0814475",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48743735130,
+            "head_sha": "f0b44706ca439df35b2c42fc8e3b9877f0814475",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48743735084,
+            "head_sha": "f0b44706ca439df35b2c42fc8e3b9877f0814475",
+            "conclusion": "success"
+          }
+        ],
+        "scope_correction": "See later Yi multi-component exception receipt for standard Teleport; original Arena capture exclusion remains correct."
       }
     },
     "master_yi_multi_component_start": {
@@ -18348,8 +18376,1125 @@
       "runtime_activation_allowed": false,
       "release_admitted": false,
       "acceptance": {
-        "state": "family_routing_candidate",
-        "next": "Resolve named high-impact shared-family and bridge event predicates with actor/legality/temporal QA, not every Cartesian row."
+        "state": "technical_routing_accepted",
+        "next": "Resolve named high-impact shared-family and bridge event predicates with actor/legality/temporal QA, not every Cartesian row.",
+        "verified_commit": "644ac702ea843656769942c1f7e36538d5406f1a",
+        "verified_ci": [
+          {
+            "name": "Suite strategy QA",
+            "id": 48744103507,
+            "head_sha": "644ac702ea843656769942c1f7e36538d5406f1a",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite core QA",
+            "id": 48744103502,
+            "head_sha": "644ac702ea843656769942c1f7e36538d5406f1a",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48744103496,
+            "head_sha": "644ac702ea843656769942c1f7e36538d5406f1a",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48744103526,
+            "head_sha": "644ac702ea843656769942c1f7e36538d5406f1a",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
+    "master_yi_multi_component_exception_review": {
+      "date": "2026-12-11",
+      "baseline": "644ac702ea843656769942c1f7e36538d5406f1a",
+      "prior_ci": [
+        {
+          "name": "Suite strategy QA",
+          "id": 48744103507,
+          "head_sha": "644ac702ea843656769942c1f7e36538d5406f1a",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite core QA",
+          "id": 48744103502,
+          "head_sha": "644ac702ea843656769942c1f7e36538d5406f1a",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48744103496,
+          "head_sha": "644ac702ea843656769942c1f7e36538d5406f1a",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48744103526,
+          "head_sha": "644ac702ea843656769942c1f7e36538d5406f1a",
+          "conclusion": "success"
+        }
+      ],
+      "source_index": {
+        "p73": {
+          "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+          "patch": "7.3",
+          "section": "Items / Guinsoo, BORK, Mortal Reminder, Infinity Edge; standard sections",
+          "review": "Full relevant item sections; historical only.",
+          "source_id": "riot_global",
+          "retrieved_at": "2026-12-11",
+          "region": "global",
+          "mode": "standard_balance"
+        },
+        "p73g": {
+          "url": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3g/",
+          "patch": "7.3g",
+          "section": "Items / Guinsoo, Berserker, Shieldbow; Runes / Absolute Focus",
+          "review": "AS and shield endpoints; Yi damage taken change in AAA ARAM excluded.",
+          "source_id": "riot_global",
+          "retrieved_at": "2026-12-11",
+          "region": "global",
+          "mode": "standard_balance"
+        },
+        "p73h": {
+          "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+          "patch": "7.3h",
+          "section": "Items / Blade of the Ruined King; Spells / Teleport",
+          "review": "Melee BORK 9%, Teleport 180s standard section. No exact current cast window or purchase legality.",
+          "source_id": "riot_global",
+          "retrieved_at": "2026-12-11",
+          "region": "global",
+          "mode": "standard_balance"
+        },
+        "p32b": {
+          "url": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-3-2b/",
+          "patch": "3.2b",
+          "section": "Master Yi / Alpha Strike",
+          "review": "Q monster bonus 95/125/155/185; historical only, confirms previous source pointer.",
+          "source_id": "riot_global",
+          "retrieved_at": "2026-12-11",
+          "region": "global",
+          "mode": "standard_balance"
+        },
+        "p70c": {
+          "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0c/",
+          "patch": "7.0c",
+          "section": "Master Yi",
+          "review": "Publisher search excerpt explicitly names Yi Guinsoo synergy; historical, not exact multiplicity; discovery only this turn.",
+          "source_id": "riot_global",
+          "retrieved_at": "2026-12-11",
+          "region": "global",
+          "mode": "standard_balance"
+        }
+      },
+      "teleport_overlay": {
+        "source": "p73h",
+        "ledger_refs": [
+          "7.3h-teleport-cooldown",
+          "spells1-6.2-teleport-effect-rule-20261209",
+          "spells1-6.2b-teleport-cooldown-20261209"
+        ],
+        "owner_capture_disposition": "arena_capture_excluded",
+        "standard_disposition": "publisher_standard_balance_documentary_candidate",
+        "finding": "7.3h standard Spells section directly changes Teleport cooldown from 150 to 180 seconds. Earlier 6.2 channel/target rules historical only. The Arena capture does not prove standard channel or target details; no current selection legality claim.",
+        "family_ids": [
+          "cooldown",
+          "movement",
+          "cast_active"
+        ],
+        "residual": "Q/W cast/channel interruption, R timers, destination/arrival triggers, current availability and legal spell pairing.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      "scope": "Recheck all 18 targeted Yi scenarios; explicit partial-order questions and actor separation, 7 synthetic full selections; updated nominal routing for publisher-standard Teleport only.",
+      "scenario_depth": [
+        {
+          "scenario_id": "attack_counter",
+          "family_ids": [
+            "attack_dispatch",
+            "attack_cadence",
+            "resource_jungle"
+          ],
+          "precedence": [
+            [
+              "primary",
+              "qualify_counter"
+            ],
+            [
+              "primary",
+              "qualify_onhit"
+            ],
+            [
+              "qualify_counter",
+              "extra_delivery"
+            ],
+            [
+              "qualify_onhit",
+              "packet"
+            ]
+          ],
+          "boundary": "P secondary and Guinsoo extra delivery have independent source event IDs; no additional attack or lethal-tempo stack from on-hit alone. Smite cast not an attack.",
+          "conditional_example": "Guinsoo 7.3 four accepted stacks grant 32% AS; third accepted full-stack basic attack can dispatch one additional on-hit. No combined current damage calculation.",
+          "residual": "P secondary counts and reset, phantom delivery recursion, E packet eligibility.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "scenario_id": "attack_amp",
+          "family_ids": [
+            "attack_dispatch",
+            "damage_threshold"
+          ],
+          "precedence": [
+            [
+              "target_sample",
+              "qualify_attack"
+            ],
+            [
+              "qualify_attack",
+              "counter"
+            ],
+            [
+              "qualify_attack",
+              "packet"
+            ]
+          ],
+          "boundary": "Owned Exhaust affects opponent damage, not Yi attack; incoming Exhaust may affect eligible Yi packet, never assume true damage inclusion.",
+          "conditional_example": "Owner empowerment 3 accepted basic attacks; 8% champion amp only after eligible activation, no same-hit assumption.",
+          "residual": "P secondary counter, first amplification frame and E true damage.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "scenario_id": "cooldown_refund",
+          "family_ids": [
+            "cooldown",
+            "attack_dispatch"
+          ],
+          "precedence": [
+            [
+              "clock_ready",
+              "eligible_hit"
+            ],
+            [
+              "eligible_hit",
+              "flat_refund"
+            ],
+            [
+              "eligible_hit",
+              "percent_refund"
+            ],
+            [
+              "champion_death",
+              "eligible_reset"
+            ]
+          ],
+          "boundary": "Q flat and percentage reduction use Q's remaining clock, not Flash. R basic reset separate. No global order.",
+          "conditional_example": "For c=10, flat1 and 20% refund give 7.2 or 7 seconds; if an independently accepted 70% remaining reset follows, 2.16 or 2.1. Cross-version conditional only.",
+          "residual": "Haste sample, Navori predicate, simultaneous refunds and R reset timing.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "scenario_id": "crit",
+          "family_ids": [
+            "attack_dispatch",
+            "damage_threshold"
+          ],
+          "precedence": [
+            [
+              "crit_eligible",
+              "crit_packet"
+            ],
+            [
+              "hp_sample",
+              "amp_eligible"
+            ]
+          ],
+          "boundary": "Q special crit not ordinary attack multiplier; E and Ignite true packets not crit by association. Separate target HP per packet.",
+          "conditional_example": "Historical 7.3 Infinity Edge ordinary crit 230% gives 230 raw for 100 eligible base; no Q coefficient inference.",
+          "residual": "Q crit interaction and true damage amp.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "scenario_id": "takedown",
+          "family_ids": [
+            "death_credit",
+            "healing",
+            "movement"
+          ],
+          "precedence": [
+            [
+              "death",
+              "credit"
+            ],
+            [
+              "credit",
+              "r_reset"
+            ],
+            [
+              "credit",
+              "ghost_extension"
+            ],
+            [
+              "credit",
+              "defy"
+            ],
+            [
+              "credit",
+              "triumph"
+            ]
+          ],
+          "boundary": "Champion death is one event with independent owner predicates; Ghost extension only while accepted buff active; W and Triumph HP samples separate.",
+          "conditional_example": "One Ghost extension adds 6s to remaining accepted time; Triumph heal 10% of accepted missing HP.",
+          "residual": "Defy damage window, refresh, R cooldown rank and heal sample.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "scenario_id": "movement",
+          "family_ids": [
+            "movement",
+            "cast_active"
+          ],
+          "precedence": [
+            [
+              "spell_cast",
+              "nimbus"
+            ],
+            [
+              "accepted_move",
+              "momentum"
+            ],
+            [
+              "speed_sample",
+              "cap"
+            ]
+          ],
+          "boundary": "R, Ghost, Nimbus and Celerity are separate speed sources; Q displacement does not establish momentum travel distance.",
+          "conditional_example": "No additive/multiplicative selection; owner Nimbus endpoint 10–40% for 3s, spell-specific mapping absent.",
+          "residual": "Cap, slow immunity and charge.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "scenario_id": "sustain",
+          "family_ids": [
+            "healing",
+            "attack_dispatch"
+          ],
+          "precedence": [
+            [
+              "eligible_damage",
+              "vamp"
+            ],
+            [
+              "w_tick",
+              "direct_heal"
+            ],
+            [
+              "heal_cast",
+              "direct_spell_heal"
+            ],
+            [
+              "eligible_heal",
+              "modifiers"
+            ]
+          ],
+          "boundary": "Lifesteal only eligible attack-class/on-hit sources under 7.3; W heal independent. Incoming Ignite is not own spell; no vamp on W.",
+          "conditional_example": "Owner Heal prior-Heal multiplier .5 if applicable. W and vamp never share that penalty automatically.",
+          "residual": "AoE and true vamp, modifiers and HP cap.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "scenario_id": "threshold_shield",
+          "family_ids": [
+            "health_shield",
+            "damage_threshold"
+          ],
+          "precedence": [
+            [
+              "incoming_damage",
+              "hp_sample"
+            ],
+            [
+              "hp_sample",
+              "threshold"
+            ],
+            [
+              "threshold",
+              "shield_candidate"
+            ],
+            [
+              "barrier_cast",
+              "barrier_shield"
+            ]
+          ],
+          "boundary": "Historical 7.0 Lifeline purchase exclusion makes Sterak+Mantle negative same-owner fixture, no numerical composition; Barrier separate active.",
+          "conditional_example": "No combined shield calculation; do not conflate Shieldbow Lifeline label with historical membership not listed.",
+          "residual": "Current purchase legality, shield ordering and temporary HP.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "scenario_id": "cc",
+          "family_ids": [
+            "control",
+            "cast_active"
+          ],
+          "precedence": [
+            [
+              "control_event",
+              "classify_cc"
+            ],
+            [
+              "classify_cc",
+              "cleanse_eligible"
+            ],
+            [
+              "classify_cc",
+              "immunity_eligible"
+            ],
+            [
+              "control_event",
+              "interrupt_check"
+            ]
+          ],
+          "boundary": "R slow immunity is not general immunity; Cleanse and QSS distinct named removals. Q untargetability not cleanse.",
+          "conditional_example": "Owner Cleanse 0.25s immunity; no inferred suppression/displacement removal.",
+          "residual": "Actual active access, W interruption before removal, cleanse exceptions.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "scenario_id": "outgoing_impairment",
+          "family_ids": [
+            "control",
+            "movement"
+          ],
+          "precedence": [
+            [
+              "owned_exhaust",
+              "enemy_slow"
+            ],
+            [
+              "enemy_slow",
+              "eligible_impairment"
+            ],
+            [
+              "eligible_impairment",
+              "candidate_proc"
+            ]
+          ],
+          "boundary": "Owned Exhaust target slow may qualify for Catcher and Cheap Shot only if exact predicate accepted. R self immunity cannot be outgoing slow.",
+          "conditional_example": "No inferred proc count; Dead Man max-stack hit requires eligible melee attack and charge.",
+          "residual": "Slow ownership, item/rune same-hit timing, repeated application.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "scenario_id": "jungle",
+          "family_ids": [
+            "resource_jungle",
+            "attack_dispatch"
+          ],
+          "precedence": [
+            [
+              "target_class",
+              "cast_damage"
+            ],
+            [
+              "target_class",
+              "attack_burn"
+            ],
+            [
+              "resource_count",
+              "upgrade"
+            ],
+            [
+              "charge_ready",
+              "cast_damage"
+            ]
+          ],
+          "boundary": "Direct Smite, equipped attack burn, native Q monster bonus and E attack are separate. Ordinary monster reduction not epic; champion-only rune stack not camp kill.",
+          "conditional_example": "At eligible tier, direct Smite 1400; historical Q 3.2b bonus cannot be added as current fact.",
+          "residual": "Q cast overlap, burn sampling and cap, resource timing.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "scenario_id": "resource",
+          "family_ids": [
+            "resource_jungle",
+            "stat_ad_ap"
+          ],
+          "precedence": [
+            [
+              "accepted_hit",
+              "mana_growth"
+            ],
+            [
+              "mana_growth",
+              "conversion_input"
+            ],
+            [
+              "accepted_stat",
+              "burn_coeff"
+            ]
+          ],
+          "boundary": "Manaflow +30 max mana per accepted hit capped 300; Muramana conversion must use matching scope; Smite burn coefficients distinct from cast.",
+          "conditional_example": "Ten accepted Manaflow hits reach 300 additional max mana, no Q per-mark count assumption.",
+          "residual": "Mana state, conversion timing, bonus AP basis.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "scenario_id": "ally_heal",
+          "family_ids": [
+            "ally_recipient",
+            "healing"
+          ],
+          "precedence": [
+            [
+              "heal_cast",
+              "recipient"
+            ],
+            [
+              "recipient",
+              "eligible_ally_heal"
+            ],
+            [
+              "eligible_ally_heal",
+              "item_buff"
+            ]
+          ],
+          "boundary": "W self-heal alone not other-ally trigger. Heal may have actual ally recipient; Echo self-heal initiation remains unclear.",
+          "conditional_example": "Font of Life requires eligible champion hit and ally/health conditions; W is not hit.",
+          "residual": "Recipient selection, chain recursion and buff stacking.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "scenario_id": "cast_vs_damage",
+          "family_ids": [
+            "cast_active",
+            "cooldown"
+          ],
+          "precedence": [
+            [
+              "r_cast",
+              "cast_predicate"
+            ],
+            [
+              "damage_event",
+              "damage_predicate"
+            ],
+            [
+              "credit",
+              "ultimate_refund"
+            ]
+          ],
+          "boundary": "R cast not damaging ultimate. Experimental Hexplate cast-only predicate separate from Malignance damage; active extension not new cast.",
+          "conditional_example": "Axiom 7% remaining ultimate refund if accepted; no direct native R damage/heal/shield amp.",
+          "residual": "Item exact patch predicate, R rank and clock.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "scenario_id": "relocation",
+          "family_ids": [
+            "movement",
+            "control",
+            "cast_active"
+          ],
+          "precedence": [
+            [
+              "relocation",
+              "classify_relocation"
+            ],
+            [
+              "classify_relocation",
+              "window"
+            ],
+            [
+              "eligible_hit",
+              "proc"
+            ]
+          ],
+          "boundary": "Flash, Q and Rocketbelt are different events; Q untargetability not stealth. No all-relocation trigger inference.",
+          "conditional_example": "Sudden Impact 4s next-hit window only if eligible move accepted.",
+          "residual": "Q move class, Flash during Q/W, item active access.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "scenario_id": "damage_threshold",
+          "family_ids": [
+            "damage_threshold",
+            "death_credit"
+          ],
+          "precedence": [
+            [
+              "hp_sample",
+              "threshold_check"
+            ],
+            [
+              "eligible_damage",
+              "death"
+            ],
+            [
+              "death",
+              "credit"
+            ]
+          ],
+          "boundary": "Dark Harvest low HP, Collector execution and Ignite ticks independent; R reset needs actual accepted champion credit.",
+          "conditional_example": "Dark Harvest cooldown resets to 1s on accepted takedown, no immediate second proc inferred.",
+          "residual": "Lethal threshold pre/post, execute ordering and attribution.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "scenario_id": "defensive_packet",
+          "family_ids": [
+            "health_shield",
+            "healing"
+          ],
+          "precedence": [
+            [
+              "incoming_source",
+              "exhaust_eligibility"
+            ],
+            [
+              "incoming_packet",
+              "guard_eligibility"
+            ],
+            [
+              "incoming_packet",
+              "debt_eligibility"
+            ],
+            [
+              "death",
+              "defy_eligibility"
+            ]
+          ],
+          "boundary": "Incoming Exhaust only if targeted source; W reduction, flat Bone Plating and Death Dance delayed debt are not same bucket. Own Exhaust indirect defense only.",
+          "conditional_example": "No selected order; historical 7.3 melee Death Dance stored physical/magic debt becomes true damage, not universal reduction.",
+          "residual": "Debt base, W true damage exception and flat reduction order.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "scenario_id": "turret",
+          "family_ids": [
+            "attack_dispatch",
+            "attack_cadence"
+          ],
+          "precedence": [
+            [
+              "turret_target",
+              "eligible_attack"
+            ],
+            [
+              "eligible_attack",
+              "counter"
+            ],
+            [
+              "counter",
+              "demolish"
+            ]
+          ],
+          "boundary": "Turret is distinct target; R AS changes opportunities, Ghost speed not count, Hullbreaker separate counter. E eligibility not inferred.",
+          "conditional_example": "Owner Demolish 85+.28*2000=645 raw at eligible melee third turret hit.",
+          "residual": "P secondary turret counter, E rider and item order.",
+          "actor_roles": [
+            "yi_owner",
+            "target_or_external_source_if_named",
+            "actual_recipient_if_named"
+          ],
+          "selected_global_order": null,
+          "current_admission": false,
+          "actual_result": null
+        }
+      ],
+      "loadouts": [
+        {
+          "id": "onhit_jungle",
+          "owner": "Yi",
+          "items": [
+            "item:berserker-s-greaves",
+            "item:blade-of-the-ruined-king",
+            "item:guinsoo-s-rageblade",
+            "item:terminus",
+            "item:wit-s-end",
+            "item:death-s-dance"
+          ],
+          "runes": [
+            "rune:lethal-tempo",
+            "rune:brutal",
+            "rune:coup-de-grace",
+            "rune:legend-alacrity",
+            "rune:sudden-impact"
+          ],
+          "spells": [
+            "spell:smite",
+            "spell:flash"
+          ],
+          "scenario_context_refs": [
+            "attack_counter",
+            "jungle",
+            "takedown",
+            "relocation"
+          ],
+          "guards": {
+            "historical_purchase_conflicts": [],
+            "declared_rune_structure_valid": true,
+            "duplicate_spell_identity": false,
+            "duplicate_item_identity": false,
+            "current_legal": null
+          },
+          "scope": "Synthetic selection reference only; linked scenario contexts are not asserted co-present exact components; no build recommendation.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "id": "crit_duel",
+          "owner": "Yi",
+          "items": [
+            "item:berserker-s-greaves",
+            "item:infinity-edge",
+            "item:immortal-shieldbow",
+            "item:navori-quickblades",
+            "item:phantom-dancer",
+            "item:mortal-reminder"
+          ],
+          "runes": [
+            "rune:empowerment",
+            "rune:triumph",
+            "rune:last-stand",
+            "rune:legend-alacrity",
+            "rune:revitalize"
+          ],
+          "spells": [
+            "spell:ghost",
+            "spell:flash"
+          ],
+          "scenario_context_refs": [
+            "crit",
+            "attack_amp",
+            "cooldown_refund",
+            "takedown"
+          ],
+          "guards": {
+            "historical_purchase_conflicts": [],
+            "declared_rune_structure_valid": true,
+            "duplicate_spell_identity": false,
+            "duplicate_item_identity": false,
+            "current_legal": null
+          },
+          "scope": "Synthetic selection reference only; linked scenario contexts are not asserted co-present exact components; no build recommendation.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "id": "defensive",
+          "owner": "Yi",
+          "items": [
+            "item:mercury-s-treads",
+            "item:blade-of-the-ruined-king",
+            "item:death-s-dance",
+            "item:sterak-s-gage",
+            "item:randuin-s-omen",
+            "item:force-of-nature"
+          ],
+          "runes": [
+            "rune:conqueror",
+            "rune:unshakeable",
+            "rune:bone-plating",
+            "rune:revitalize",
+            "rune:legend-bloodline"
+          ],
+          "spells": [
+            "spell:cleanse",
+            "spell:barrier"
+          ],
+          "scenario_context_refs": [
+            "cc",
+            "threshold_shield",
+            "defensive_packet",
+            "sustain"
+          ],
+          "guards": {
+            "historical_purchase_conflicts": [],
+            "declared_rune_structure_valid": true,
+            "duplicate_spell_identity": false,
+            "duplicate_item_identity": false,
+            "current_legal": null
+          },
+          "scope": "Synthetic selection reference only; linked scenario contexts are not asserted co-present exact components; no build recommendation.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "id": "mobility",
+          "owner": "Yi",
+          "items": [
+            "item:ionian-boots-of-lucidity",
+            "item:blade-of-the-ruined-king",
+            "item:navori-quickblades",
+            "item:dead-man-s-plate",
+            "item:experimental-hexplate",
+            "item:wit-s-end"
+          ],
+          "runes": [
+            "rune:phase-rush",
+            "rune:axiom-arcanist",
+            "rune:transcendence",
+            "rune:nimbus-cloak",
+            "rune:triumph"
+          ],
+          "spells": [
+            "spell:ghost",
+            "spell:flash"
+          ],
+          "scenario_context_refs": [
+            "movement",
+            "cooldown_refund",
+            "cast_vs_damage",
+            "takedown"
+          ],
+          "guards": {
+            "historical_purchase_conflicts": [],
+            "declared_rune_structure_valid": true,
+            "duplicate_spell_identity": false,
+            "duplicate_item_identity": false,
+            "current_legal": null
+          },
+          "scope": "Synthetic selection reference only; linked scenario contexts are not asserted co-present exact components; no build recommendation.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "id": "mana_reference",
+          "owner": "Yi",
+          "items": [
+            "item:boots-of-mana",
+            "item:muramana",
+            "item:lich-bane",
+            "item:rabadon-s-deathcap",
+            "item:riftmaker",
+            "item:zhonya-s-hourglass"
+          ],
+          "runes": [
+            "rune:aery",
+            "rune:manaflow-band",
+            "rune:absolute-focus",
+            "rune:gathering-storm",
+            "rune:revitalize"
+          ],
+          "spells": [
+            "spell:heal",
+            "spell:flash"
+          ],
+          "scenario_context_refs": [
+            "resource",
+            "sustain",
+            "ally_heal",
+            "relocation"
+          ],
+          "guards": {
+            "historical_purchase_conflicts": [],
+            "declared_rune_structure_valid": true,
+            "duplicate_spell_identity": false,
+            "duplicate_item_identity": false,
+            "current_legal": null
+          },
+          "scope": "Synthetic selection reference only; linked scenario contexts are not asserted co-present exact components; no build recommendation.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "id": "teleport_reference",
+          "owner": "Yi",
+          "items": [
+            "item:plated-steelcaps",
+            "item:blade-of-the-ruined-king",
+            "item:hullbreaker",
+            "item:death-s-dance",
+            "item:sterak-s-gage",
+            "item:force-of-nature"
+          ],
+          "runes": [
+            "rune:grasp-of-the-undying",
+            "rune:demolish",
+            "rune:bone-plating",
+            "rune:overgrowth",
+            "rune:triumph"
+          ],
+          "spells": [
+            "spell:teleport",
+            "spell:flash"
+          ],
+          "scenario_context_refs": [
+            "turret",
+            "defensive_packet"
+          ],
+          "guards": {
+            "historical_purchase_conflicts": [],
+            "declared_rune_structure_valid": true,
+            "duplicate_spell_identity": false,
+            "duplicate_item_identity": false,
+            "current_legal": null
+          },
+          "scope": "Synthetic selection reference only; linked scenario contexts are not asserted co-present exact components; no build recommendation.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "id": "negative",
+          "owner": "Yi",
+          "items": [
+            "item:boots-of-mana",
+            "item:sterak-s-gage",
+            "item:mantle-of-the-twelfth-hour",
+            "item:black-cleaver",
+            "item:terminus",
+            "item:luden-s-echo"
+          ],
+          "runes": [
+            "rune:lethal-tempo",
+            "rune:conqueror",
+            "rune:brutal",
+            "rune:legend-alacrity",
+            "rune:revitalize"
+          ],
+          "spells": [
+            "spell:flash",
+            "spell:flash"
+          ],
+          "scenario_context_refs": [
+            "threshold_shield",
+            "attack_counter"
+          ],
+          "guards": {
+            "historical_purchase_conflicts": [
+              "lifeline",
+              "armor_pen_or_shred"
+            ],
+            "declared_rune_structure_valid": false,
+            "duplicate_spell_identity": true,
+            "duplicate_item_identity": false,
+            "current_legal": null
+          },
+          "scope": "Synthetic selection reference only; linked scenario contexts are not asserted co-present exact components; no build recommendation.",
+          "current_admission": false,
+          "actual_result": null
+        }
+      ],
+      "reference_policy": "No global order selected; source-local historical coefficients and owner current fields separate. No new ledger records. No other champion abilities.",
+      "routing_overlay": {
+        "prior_nominal": 72800,
+        "new_spell": "spell:teleport",
+        "family_ids": [
+          "cooldown",
+          "movement",
+          "cast_active"
+        ],
+        "nominal": 81900,
+        "partition": {
+          "shared_family_candidate": 24531,
+          "bridge_question": 34535,
+          "one_edge_only": 19590,
+          "no_mapped_edge": 3244
+        },
+        "by_spell": {
+          "spell:barrier": {
+            "shared_family_candidate": 2368,
+            "bridge_question": 3997,
+            "one_edge_only": 2436,
+            "no_mapped_edge": 299
+          },
+          "spell:cleanse": {
+            "shared_family_candidate": 1059,
+            "bridge_question": 3551,
+            "one_edge_only": 3540,
+            "no_mapped_edge": 950
+          },
+          "spell:exhaust": {
+            "shared_family_candidate": 3372,
+            "bridge_question": 4148,
+            "one_edge_only": 1483,
+            "no_mapped_edge": 97
+          },
+          "spell:flash": {
+            "shared_family_candidate": 1893,
+            "bridge_question": 4380,
+            "one_edge_only": 2508,
+            "no_mapped_edge": 319
+          },
+          "spell:ghost": {
+            "shared_family_candidate": 1693,
+            "bridge_question": 4434,
+            "one_edge_only": 2629,
+            "no_mapped_edge": 344
+          },
+          "spell:heal": {
+            "shared_family_candidate": 3426,
+            "bridge_question": 3540,
+            "one_edge_only": 1976,
+            "no_mapped_edge": 158
+          },
+          "spell:ignite": {
+            "shared_family_candidate": 3845,
+            "bridge_question": 3694,
+            "one_edge_only": 1488,
+            "no_mapped_edge": 73
+          },
+          "spell:smite": {
+            "shared_family_candidate": 5748,
+            "bridge_question": 3352,
+            "one_edge_only": 0,
+            "no_mapped_edge": 0
+          },
+          "spell:teleport": {
+            "shared_family_candidate": 1127,
+            "bridge_question": 3439,
+            "one_edge_only": 3530,
+            "no_mapped_edge": 1004
+          }
+        }
+      },
+      "metrics": {
+        "scenarios": 18,
+        "conditional_precedence_edges": 62,
+        "full_configurations": 7,
+        "component_occurrences": 91,
+        "structural_negative": 1,
+        "source_full_sections": 4,
+        "source_discovery": 1,
+        "ledger_added": 0,
+        "current_admissions": 0,
+        "verified_results": 0
+      },
+      "remaining": [
+        "attack/on-hit multiplicity P and Q marks; no recursive event",
+        "E true packet modifier and vamp eligibility",
+        "cooldown sampling and competing refund order",
+        "shield/heal/deferred damage ordering and threshold",
+        "CC subclass and cast legality",
+        "same-owner actual purchase/selection legality and patch continuity",
+        "Teleport standard channel and target detail"
+      ],
+      "external_empirical_deferred": true,
+      "runtime_activation_allowed": false,
+      "release_admitted": false,
+      "acceptance": {
+        "state": "exception_depth_candidate",
+        "next": "Verify CI, finish bounded documentary acceptance with explicit residuals and correction; only reopen on new named evidence."
       }
     }
   }

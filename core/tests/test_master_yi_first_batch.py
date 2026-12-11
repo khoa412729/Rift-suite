@@ -363,3 +363,70 @@ class MasterYiFirstBatchTests(unittest.TestCase):
         self.assertEqual(set(x["prior_chain_ids"]), {z["id"] for z in old["multi_component_temporal_review"]["chains"]})
         self.assertFalse(x["runtime_activation_allowed"] or x["release_admitted"])
         self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")
+
+    def test_yi_multi_component_exception_review(self):
+        from collections import Counter
+        b = load("management/backlog.json")["active_development"]
+        x = b["master_yi_multi_component_exception_review"]
+        prev = b["master_yi_multi_component_family_review"]
+        d = load("knowledge/consumer_demand.json")
+        purchase = load("knowledge/item_pair_resolution.json")["purchase_groups"]
+        ledger = {z["id"]: z for z in load("knowledge/research.json")["records"]}
+        o = x["teleport_overlay"]
+        self.assertTrue(all(ledger[i]["entity_id"] == "spell:teleport" for i in o["ledger_refs"]))
+        self.assertEqual(ledger["7.3h-teleport-cooldown"]["value"], 180)
+        self.assertEqual(ledger["7.3h-teleport-cooldown"]["mode"], "standard_balance")
+        self.assertEqual(o["owner_capture_disposition"], "arena_capture_excluded")
+        self.assertFalse(o["current_admission"])
+        self.assertEqual({z["scenario_id"] for z in x["scenario_depth"]}, {z["id"] for z in b["master_yi_multi_component_start"]["scenarios"]})
+        self.assertEqual(len(x["scenario_depth"]), x["metrics"]["scenarios"])
+        for z in x["scenario_depth"]:
+            self.assertTrue(set(z["family_ids"]) <= {f["id"] for f in prev["families"]})
+            self.assertTrue(z["boundary"] and z["conditional_example"] and z["residual"] and z["actor_roles"])
+            self.assertTrue(all(len(e)==2 and e[0]!=e[1] for e in z["precedence"]))
+            self.assertIsNone(z["selected_global_order"])
+            self.assertIsNone(z["actual_result"])
+            self.assertFalse(z["current_admission"])
+        self.assertEqual(sum(len(z["precedence"]) for z in x["scenario_depth"]), x["metrics"]["conditional_precedence_edges"])
+        items = {z["item_id"]: set() for z in b["master_yi_item_role_depth"]["identity_routes"]}
+        runes = {z["rune_id"]: set() for z in b["master_yi_rune_documentary_review"]["rows"]}
+        spells = {z["spell_id"]: set() for z in b["master_yi_spell_documentary_review"]["rows"]}
+        for f in prev["families"]:
+            for k, mapping in (("item_ids", items), ("rune_ids", runes), ("spell_ids", spells)):
+                for j in f[k]:
+                    mapping[j].add(f["id"])
+            if f["id"] in o["family_ids"]:
+                spells["spell:teleport"].add(f["id"])
+        overlay = x["routing_overlay"]
+        total = Counter()
+        for sid, fs in spells.items():
+            c = Counter(dict.fromkeys(overlay["partition"], 0))
+            for fi in items.values():
+                for fr in runes.values():
+                    n = sum([bool(fi & fr), bool(fi & fs), bool(fr & fs)])
+                    k = "shared_family_candidate" if fi & fr & fs else "bridge_question" if n >= 2 else "one_edge_only" if n == 1 else "no_mapped_edge"
+                    c[k] += 1
+            self.assertEqual(dict(c), overlay["by_spell"][sid])
+            if sid != "spell:teleport":
+                self.assertEqual(dict(c), prev["metrics"]["by_spell"][sid])
+            total.update(c)
+        self.assertEqual(dict(total), overlay["partition"])
+        self.assertEqual(sum(total.values()), overlay["nominal"])
+        self.assertEqual(overlay["nominal"], len(items)*len(runes)*len(spells))
+        layout = {z["entity_id"]: z for z in d["rune_consumer_layout_reconciliation"]["inventory"]}
+        for z in x["loadouts"]:
+            self.assertEqual((len(z["items"]),len(z["runes"]),len(z["spells"])), (6,5,2))
+            self.assertTrue(set(z["items"]) <= items.keys() and set(z["runes"]) <= runes.keys() and set(z["spells"]) <= spells.keys())
+            g = z["guards"]
+            self.assertEqual(g["historical_purchase_conflicts"], [p["id"] for p in purchase if sum(i in p["members"] for i in z["items"]) > 1])
+            k = [layout[i] for i in z["runes"] if layout[i]["declared_path"]=="keystone"]
+            minor = [layout[i] for i in z["runes"] if layout[i]["declared_path"]!="keystone"]
+            valid = len(k)==1 and len(minor)==4 and any(len([q for q in minor if q["declared_path"]==p])==3 and len({q["declared_row"] for q in minor if q["declared_path"]==p})==3 for p in ("precision","domination","resolve","sorcery"))
+            self.assertEqual(g["declared_rune_structure_valid"], valid)
+            self.assertEqual(g["duplicate_spell_identity"], len(set(z["spells"]))!=2)
+            self.assertIsNone(g["current_legal"])
+            self.assertIsNone(z["actual_result"])
+            self.assertFalse(z["current_admission"])
+        self.assertEqual(x["metrics"]["structural_negative"], sum(not z["guards"]["declared_rune_structure_valid"] or z["guards"]["duplicate_spell_identity"] or bool(z["guards"]["historical_purchase_conflicts"]) for z in x["loadouts"]))
+        self.assertFalse(x["runtime_activation_allowed"] or x["release_admitted"])
+        self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")
