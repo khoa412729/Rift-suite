@@ -5409,7 +5409,7 @@
       },
       "owner_nimbus": {
         "patch": null,
-        "receipt": "knowledge/consumer_demand.json#rune_layout_owner_receipt",
+        "receipt": "knowledge/consumer_demand.json#rune_nimbus_owner_ui_receipt",
         "note": "Owner visible summoner-spell trigger; use existing Nimbus receipt, not older numeric patch values."
       },
       "combat": {
@@ -7022,7 +7022,7 @@
         "actual_result": null
       },
       {
-        "id": "cut_down_attack_scope",
+        "id": "coup_de_grace_riftmaker",
         "item": "item:riftmaker",
         "runes": [
           "rune:coup-de-grace"
@@ -7058,9 +7058,9 @@
           "rune:empowerment",
           "rune:first-strike"
         ],
-        "source": "combat",
-        "section": "damage_defer / true_modifier",
-        "condition": "Self-directed stored/deferred damage is not outgoing champion damage; no positive outgoing rune amp link based solely on true-damage label.",
+        "source": "p73",
+        "section": "Death's Dance / Cauterize",
+        "condition": "7.3 historical storage of incoming physical/magic damage (30% melee, 12% ranged) resolves as self-directed true damage over 3 seconds. Not outgoing champion damage; no positive outgoing rune amp link from the true-damage label.",
         "limit": "Any separately documented self-damage exception and other legitimate contexts.",
         "current_admission": false,
         "actual_result": null
@@ -7090,8 +7090,8 @@
           "rune:ice-overlord",
           "rune:botanist"
         ],
-        "source": "combat",
-        "section": "fimbulwinter_impairment",
+        "source": "p73",
+        "section": "Winter's Approach / Fimbulwinter",
         "condition": "Do not attach transformed Fimbulwinter shield to precursor identity; plant slow attribution separate.",
         "limit": "Transformation availability and actual qualifying impairment.",
         "current_admission": false,
@@ -7106,9 +7106,9 @@
           "rune:fleet-footwork"
         ],
         "source": "p73",
-        "section": "Yordle Trap (see prior role correction)",
-        "condition": "Owner-only speed is not evidence of ally attack-speed grant; require actual recipient AS effect before using ally AS route.",
-        "limit": "Positive same-owner and ally AS evidence; preserve original candidate for audit.",
+        "section": "Yordle Trap / Catcher",
+        "condition": "7.3 historical Catcher: slowing or immobilizing a champion empowers owner for 8/4 seconds (melee/ranged), with owner-only movement speed +20 and a separate 30%/20% bonus AS grant to owner and nearby allies. Use recipient's actual AS; no extra attack event.",
+        "limit": "Exact-current continuity, recipient-specific melee/ranged branch, uptime and snapshot.",
         "current_admission": false,
         "actual_result": null
       },
