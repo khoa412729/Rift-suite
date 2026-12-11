@@ -865,9 +865,9 @@
     "active_batch": "C3/C4 item x rune mechanism research",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "item_rune_documentary_closure_candidate_pending",
+    "status": "item_spell_plan_ready",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact closure candidate CI; if green, close bounded item × rune documentary work and advance item × summoner spell shared-predicate routing; retain existing source-limited and empirical deferral. No client request.",
+    "next": "Execute IS1–IS4 in coherent batches by shared predicate; prioritize P1, reuse scoped references, avoid forced edges; no client or champion expansion.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -2681,7 +2681,7 @@
     },
     "item_rune_preparation": {
       "baseline": "91fcca3fcd95847326f95d9d4970a38440d18054",
-      "state": "prepared_candidate_native_ci_pending",
+      "state": "bounded_documentary_review_ci_pass",
       "scope": {
         "game": "wild_rift",
         "map": "summoners_rift",
@@ -3192,9 +3192,486 @@
           "new_verified_pair_results": 0,
           "exact_current_admissions": 0
         },
-        "state": "candidate_native_ci_pending",
-        "next": "Verify exact closure candidate CI; if green, close bounded item × rune documentary work and advance item × summoner spell shared-predicate routing; retain existing source-limited and empirical deferral. No client request."
+        "state": "bounded_documentary_review_ci_pass",
+        "next": "Verify exact closure candidate CI; if green, close bounded item × rune documentary work and advance item × summoner spell shared-predicate routing; retain existing source-limited and empirical deferral. No client request.",
+        "verified_ci": {
+          "sha": "c40eb6434323ae3bbee20e0762dea489c23516c4",
+          "runs": [
+            {
+              "name": "Suite core QA",
+              "id": 48709031695,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Suite strategy QA",
+              "id": 48709031678,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Suite laboratory QA",
+              "id": 48709031446,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Suite Yi Lab QA",
+              "id": 48709031691,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
       }
+    },
+    "item_spell_preparation": {
+      "baseline": "c40eb6434323ae3bbee20e0762dea489c23516c4",
+      "state": "planning_ready_no_new_mechanics",
+      "scope": {
+        "game": "Wild Rift",
+        "map": "Summoner's Rift standard 5v5",
+        "target_patch": "7.3h",
+        "catalog_basis": "175 historical strict item identities x nine existing spell reference identities, not exact current legal catalog",
+        "exclude": [
+          "champion-specific skills",
+          "ARAM and Adventure variants",
+          "new empirical testing"
+        ]
+      },
+      "inputs": [
+        "knowledge/consumer_demand.json#spell_first_batch",
+        "knowledge/consumer_demand.json#spell_item_depth_followup",
+        "knowledge/consumer_demand.json#spell_pair_resolution",
+        "knowledge/consumer_demand.json#combat_resolution",
+        "knowledge/item_pair_resolution.json#qa_review",
+        "knowledge/item_pair_resolution.json#root_rule_expansion",
+        "knowledge/item_pair_resolution.json#scaling_context_expansion",
+        "knowledge/item_pair_resolution.json#temporal_event_expansion",
+        "knowledge/item_rune_resolution.json#documentary_closure",
+        "knowledge/research.json"
+      ],
+      "policy": "Owner-visible evidence highest priority within same scope; publisher history next, scoped community facts within rights, inherited data last. Route via positive effective memberships, independent actor/recipient/target predicates and exact event/stat channels. Mixed contexts are unresolved routing hypotheses, split into directed predicates during IS1/IS2, not gameplay edges. No inferred independence or universal modifiers.",
+      "routes": [
+        {
+          "id": "summoner_haste",
+          "priority": "P1",
+          "spells": [
+            "spell:barrier",
+            "spell:cleanse",
+            "spell:exhaust",
+            "spell:flash",
+            "spell:ghost",
+            "spell:heal",
+            "spell:ignite",
+            "spell:smite",
+            "spell:teleport"
+          ],
+          "item_pool_ids": [],
+          "explicit_catalog_items": [
+            "item:crimson-lucidity",
+            "item:ionian-boots-of-lucidity"
+          ],
+          "outside_historical_catalog_review": [],
+          "context": "same_owner",
+          "question": "Exact spell haste vs generic ability/item haste; historical boot/upgrade distinction; charges and Teleport cancellation, base vs remaining cooldown.",
+          "item_count": 2,
+          "candidate_incidence": 18,
+          "admission": false
+        },
+        {
+          "id": "smite_scaling",
+          "priority": "P1",
+          "spells": [
+            "spell:smite"
+          ],
+          "item_pool_ids": [
+            "ad_stat",
+            "ap_stat",
+            "armor",
+            "magic_resistance",
+            "health_stat",
+            "ap_amplifier",
+            "max_mana_to_ad",
+            "max_mana_to_ap"
+          ],
+          "explicit_catalog_items": [],
+          "outside_historical_catalog_review": [],
+          "context": "same_owner",
+          "question": "Separate bonus AD/AP/bonus armor/MR/HP burn coefficients and patch revisions; no generic item damage amp or active cast scaling.",
+          "item_count": 136,
+          "candidate_incidence": 136,
+          "admission": false
+        },
+        {
+          "id": "smite_jungle",
+          "priority": "P1",
+          "spells": [
+            "spell:smite"
+          ],
+          "item_pool_ids": [
+            "periodic_enemy_damage",
+            "on_hit",
+            "extra_on_hit",
+            "takedown_effect",
+            "enemy_death_branch",
+            "combat_ramp",
+            "lifesteal",
+            "omnivamp",
+            "wounds",
+            "personal_combat_amp",
+            "true_modifier"
+          ],
+          "explicit_catalog_items": [],
+          "outside_historical_catalog_review": [],
+          "context": "same_owner",
+          "question": "Separate monster/champion cast, burn ticks, non-epic multiplier, healing, conservation gold, charges, on-hit/camp/takedown credit.",
+          "item_count": 33,
+          "candidate_incidence": 33,
+          "admission": false
+        },
+        {
+          "id": "shield_grant",
+          "priority": "P1",
+          "spells": [
+            "spell:barrier"
+          ],
+          "item_pool_ids": [
+            "heal_shield_power",
+            "self_shield",
+            "ally_protection",
+            "other_ally_effect",
+            "health_stat",
+            "health_shield_bonus",
+            "health_shield_max"
+          ],
+          "explicit_catalog_items": [],
+          "outside_historical_catalog_review": [],
+          "context": "same_owner_or_ally",
+          "question": "Personal spell shield vs ally shield effects, incoming vs outgoing amplification, shield layers and Lifeline ordering; HP scaling only with positive coefficient.",
+          "item_count": 69,
+          "candidate_incidence": 69,
+          "admission": false
+        },
+        {
+          "id": "shield_counter",
+          "priority": "P1",
+          "spells": [
+            "spell:barrier"
+          ],
+          "item_pool_ids": [
+            "shield_suppression",
+            "true_damage_packet",
+            "basic_attack_defense",
+            "crit_defense",
+            "spell_denial"
+          ],
+          "explicit_catalog_items": [],
+          "outside_historical_catalog_review": [],
+          "context": "opponent",
+          "question": "Shield suppression vs healing reduction, first application vs new shield, absorbable packets and expiry.",
+          "item_count": 9,
+          "candidate_incidence": 9,
+          "admission": false
+        },
+        {
+          "id": "heal_cast",
+          "priority": "P1",
+          "spells": [
+            "spell:heal"
+          ],
+          "item_pool_ids": [
+            "heal_shield_power",
+            "other_ally_effect",
+            "ally_heal_chain_source",
+            "ally_ap_haste_buff",
+            "ally_as_onhit_buff",
+            "periodic_ally_heal",
+            "damage_after_heal_chain",
+            "combat_exit_recovery",
+            "health_stat"
+          ],
+          "explicit_catalog_items": [],
+          "outside_historical_catalog_review": [],
+          "context": "same_owner_or_ally",
+          "question": "Separate self/allied heal, repeat-recipient penalty, actual restoration, other-ally trigger and movement buff; Helia/Ardent/Staff recursion not inferred.",
+          "item_count": 70,
+          "candidate_incidence": 70,
+          "admission": false
+        },
+        {
+          "id": "heal_counter",
+          "priority": "P1",
+          "spells": [
+            "spell:heal",
+            "spell:smite"
+          ],
+          "item_pool_ids": [
+            "wounds",
+            "wounds_extra",
+            "shield_suppression"
+          ],
+          "explicit_catalog_items": [
+            "item:executioner-s-calling"
+          ],
+          "outside_historical_catalog_review": [],
+          "context": "opponent",
+          "question": "Active healing debuff and actual heal event; shield suppression distinct, spell and jungle heal eligibility.",
+          "item_count": 7,
+          "candidate_incidence": 14,
+          "admission": false
+        },
+        {
+          "id": "ignite_wounds",
+          "priority": "P1",
+          "spells": [
+            "spell:ignite"
+          ],
+          "item_pool_ids": [
+            "wounds",
+            "wounds_extra",
+            "self_cleanse",
+            "ally_cleanse",
+            "spell_denial",
+            "self_shield",
+            "heal_shield_power",
+            "periodic_ally_heal",
+            "combat_exit_recovery",
+            "omnivamp",
+            "lifesteal"
+          ],
+          "explicit_catalog_items": [
+            "item:executioner-s-calling"
+          ],
+          "outside_historical_catalog_review": [],
+          "context": "same_owner_ally_or_opponent",
+          "question": "Ignite damage, healing debuff, vision and cleanse separate; same-owner/ally application, magnitude/refresh and shield absorption.",
+          "item_count": 34,
+          "candidate_incidence": 34,
+          "admission": false
+        },
+        {
+          "id": "spell_damage",
+          "priority": "P1",
+          "spells": [
+            "spell:ignite",
+            "spell:smite",
+            "spell:exhaust"
+          ],
+          "item_pool_ids": [
+            "personal_combat_amp",
+            "true_modifier",
+            "true_damage_packet",
+            "basic_attack_defense",
+            "crit_defense",
+            "armor",
+            "magic_resistance",
+            "damage_after_heal_chain",
+            "periodic_enemy_damage",
+            "spell_denial"
+          ],
+          "explicit_catalog_items": [
+            "item:death-s-dance",
+            "item:riftmaker",
+            "item:guardian-angel"
+          ],
+          "outside_historical_catalog_review": [],
+          "context": "same_owner_ally_or_opponent",
+          "question": "Spell damage vs item/rune modifier scope; true damage, resistance, deferred damage, death and defensive layers; Exhaust slow separate from damage reduction.",
+          "item_count": 45,
+          "candidate_incidence": 135,
+          "admission": false
+        },
+        {
+          "id": "cleanse_cc",
+          "priority": "P1",
+          "spells": [
+            "spell:cleanse",
+            "spell:exhaust"
+          ],
+          "item_pool_ids": [
+            "slow_delivery",
+            "tenacity_stat",
+            "slow_resistance",
+            "self_cleanse",
+            "ally_cleanse",
+            "immobilization_response",
+            "cc_mark",
+            "spell_denial",
+            "cc_haste"
+          ],
+          "explicit_catalog_items": [
+            "item:quicksilver-sash",
+            "item:mercurial-scimitar",
+            "item:mikael-s-blessing",
+            "item:zhonya-s-hourglass"
+          ],
+          "outside_historical_catalog_review": [],
+          "context": "same_owner_ally_or_opponent",
+          "question": "Remove vs prevent; slow magnitude vs duration, spell shields, immunity, stasis and control category; no transfer of item-specific exclusions to Cleanse.",
+          "item_count": 20,
+          "candidate_incidence": 40,
+          "admission": false
+        },
+        {
+          "id": "move_relocate",
+          "priority": "P2",
+          "spells": [
+            "spell:flash",
+            "spell:ghost",
+            "spell:teleport",
+            "spell:heal",
+            "spell:exhaust"
+          ],
+          "item_pool_ids": [
+            "movement_stat",
+            "personal_movement_effect",
+            "ally_movement_effect",
+            "energized_items",
+            "slow_delivery",
+            "slow_resistance",
+            "tenacity_stat",
+            "attack_speed_slow"
+          ],
+          "explicit_catalog_items": [
+            "item:galeforce",
+            "item:hextech-rocketbelt",
+            "item:shurelya-s-battlesong"
+          ],
+          "outside_historical_catalog_review": [],
+          "context": "same_owner_ally_or_opponent",
+          "question": "Actual recipient, speed vs blink/dash/channel, collision, caps, grounded/cast eligibility, direction; no assumed proc or charge rate.",
+          "item_count": 45,
+          "candidate_incidence": 225,
+          "admission": false
+        },
+        {
+          "id": "cast_and_credit",
+          "priority": "P2",
+          "spells": [
+            "spell:flash",
+            "spell:ghost",
+            "spell:teleport",
+            "spell:heal",
+            "spell:barrier",
+            "spell:cleanse",
+            "spell:exhaust",
+            "spell:ignite",
+            "spell:smite"
+          ],
+          "item_pool_ids": [
+            "basic_ability_cast_trigger",
+            "mana_charge_events",
+            "mana_refund",
+            "mana_spend_heal",
+            "attack_cd_recovery",
+            "takedown_effect",
+            "enemy_death_branch",
+            "combat_exit_recovery"
+          ],
+          "explicit_catalog_items": [],
+          "outside_historical_catalog_review": [],
+          "context": "same_owner",
+          "question": "Summoner spell vs ability/item cast, gross mana spend, attack counters; Ghost extension and takedown credits, Teleport channel and refunds.",
+          "item_count": 34,
+          "candidate_incidence": 306,
+          "admission": false
+        },
+        {
+          "id": "teleport_objects",
+          "priority": "P2",
+          "spells": [
+            "spell:teleport"
+          ],
+          "item_pool_ids": [],
+          "explicit_catalog_items": [
+            "item:spectral-sickle",
+            "item:black-mist-scythe",
+            "item:relic-shield",
+            "item:bulwark-of-the-mountain",
+            "item:yordle-trap",
+            "item:zhonya-s-hourglass",
+            "item:guardian-angel"
+          ],
+          "outside_historical_catalog_review": [],
+          "context": "same_owner_or_ally",
+          "question": "Structure/ward/target eligibility, item-generated objects only if explicitly supported; interruption, death, stasis, channel and target disappearance.",
+          "item_count": 7,
+          "candidate_incidence": 7,
+          "admission": false
+        }
+      ],
+      "metrics": {
+        "historical_items": 175,
+        "reference_spells": 9,
+        "historical_pair_universe": 1575,
+        "initial_route_families": 13,
+        "initial_distinct_candidates": 826,
+        "overlapping_family_incidences": 270,
+        "remaining_not_initially_routed": 749,
+        "documentary_pairs_resolved_in_plan": 0,
+        "exact_current_admissions": 0
+      },
+      "stages": [
+        {
+          "id": "IS1",
+          "work": "Validate exact catalog/identity, owner precedence and spell inventory, establish directed positive routes, check boot/active identities and historical variants; triage existing conflicts.",
+          "acceptance": "Reconstruct 1575 universe; verify all nine spell and 175 item dispositions; record actual source pointers, role/context and remaining questions; no implicit availability."
+        },
+        {
+          "id": "IS2",
+          "work": "P1 shared roots: summoner haste, Smite coefficients and jungle economy, Heal/Barrier/antiheal, Ignite/Exhaust damage, Cleanse and item defenses. Address exact source conflicts and build only conditional formulas.",
+          "acceptance": "Named predicates, source patches and matched stat bases; every material unresolved mechanism explicitly source-limited; no imported ability haste or universal true modifier."
+        },
+        {
+          "id": "IS3",
+          "work": "P2 mobility/relocation, Teleport channels and targets, summoner casts vs ability/item attacks and takedown; directed ally/opponent exceptions and negative boundaries only with evidence.",
+          "acceptance": "Distinct event and role keys; no forced pair edges; isolate historical/current identity and cooldown, charge/refund distinctions."
+        },
+        {
+          "id": "IS4",
+          "work": "Residual signature classification, targeted exception review, dedup, source/semantic/metric QA; regression and four exact-SHA CI.",
+          "acceptance": "Disjoint full partition of 1575 historical pairs, zero active unreviewed bounded documentary queue; preserve source-limited and empirical deferral, no gameplay or release claim."
+        }
+      ],
+      "prior_ci": {
+        "sha": "c40eb6434323ae3bbee20e0762dea489c23516c4",
+        "runs": [
+          {
+            "name": "Suite core QA",
+            "id": 48709031695,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48709031678,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48709031446,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48709031691,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "gates": {
+        "runtime_activation": false,
+        "scoring_change": false,
+        "pin_change": false,
+        "canonical_admission": false,
+        "release": false,
+        "main_merge": false
+      },
+      "next": "Execute IS1–IS4 in coherent batches by shared predicate; prioritize P1, reuse scoped references, avoid forced edges; no client or champion expansion."
     }
   }
 }
