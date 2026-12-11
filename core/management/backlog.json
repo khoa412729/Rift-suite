@@ -360,6 +360,10 @@
         {
           "file": "knowledge/consumer_demand.json",
           "check": "item_rift_scope: 183 section-reviewed claims, 769 pending; native CI pending."
+        },
+        {
+          "file": "evidence/owner_client_tooltip_intake_2026-12-11_items2.json",
+          "check": "Items 2 partial intake: 136 indexed; 34 reviewed, 32 unique named items, one complementary scroll, one unassigned recipe panel; 102 pending; no canonical admission or gameplay verification."
         }
       ],
       "next_action": "C3 standard Summoner's Rift only: review remaining main gameplay sections, classify historical/shop availability and variants, close numeric/trigger/interaction gaps; never import AAA/ARAM/Adventure-only items or values; no patch carry-forward."
