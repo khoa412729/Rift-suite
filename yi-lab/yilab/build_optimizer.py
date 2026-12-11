@@ -8,11 +8,8 @@ from pathlib import Path
 
 from .mechanics import PATCH
 from .scenario import SimulationSession, canonical, run_scenario
-from .stats import inherited_stat
+from .historical_r2 import PIN, load_items, model_inputs, stat_value
 
-ROOT = Path(__file__).resolve().parents[1]
-PIN = "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee"
-SOURCE = ROOT.parent / "laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json"
 DOCUMENTARY_BASELINE = "a48bcf0c22c7a74b3be2553db8097364c6d6c096"
 POOLS = {
     "components": ("Long Sword", "Dagger", "Ruby Crystal", "Cloth Armor",
@@ -39,15 +36,6 @@ LIMITATIONS = [
 def digest(value):
     return hashlib.sha256(canonical(value).encode()).hexdigest()
 
-def load_items():
-    raw = SOURCE.read_bytes()
-    git = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
-    if git != PIN:
-        raise ValueError("R2 pin mismatch")
-    data = json.loads(raw)
-    if data["targetPatch"] != PATCH:
-        raise ValueError("R2 patch mismatch")
-    return data["items"]
 
 def number(value, name, lo=0, hi=1000000):
     if type(value) not in (int, float) or not isfinite(value) or not lo <= value <= hi:
@@ -120,12 +108,13 @@ def aggregate(names, items):
             omitted.setdefault(name, []).append("item_effect")
     return cost, stats, omitted
 
-def config(spec, stats, target):
+def config(spec, stats, target, model=None):
+    model = model_inputs() if model is None else model
     level = spec["level"]
     conditions = {"level": level, "unmodified": True}
-    base = lambda name: inherited_stat("stat_" + name, conditions)
-    growth = json.loads((ROOT / "data/yi_stats.json").read_text())["growth"]
-    as_ref = json.loads((ROOT / "data/catalog.json").read_text())["yi"]["attackSpeed"]
+    base = lambda name: stat_value(model["stats"], "stat_" + name, conditions)
+    growth = model["stats"]["growth"]
+    as_ref = model["attack_speed"]
     # Item AS/lifesteal fields in the pinned pack are percentage points.
     speed = as_ref["base"] + as_ref["ratio"] * (as_ref["bonus"] +
             as_ref["growth"] * sum(growth[:level]) + stats["as"]/100)
@@ -198,7 +187,8 @@ def rank_rows(rows, target):
 
 def optimize(spec):
     spec = request(spec)
-    items = load_items()
+    model = model_inputs()
+    items = model["items"]
     pool = sorted(spec["pool"])
     candidates = []
     excluded = {"historical_conflict": 0, "over_budget": 0}
@@ -218,8 +208,8 @@ def optimize(spec):
         cost, stats, omitted = aggregate(names, items)
         targets = {}
         for label, target in sorted(spec["targets"].items()):
-            targets[label] = attack_window(spec, config(spec, stats, target))
-        d = defense(spec, config(spec, stats, next(iter(spec["targets"].values()))))
+            targets[label] = attack_window(spec, config(spec, stats, target, model))
+        d = defense(spec, config(spec, stats, next(iter(spec["targets"].values())), model))
         rows.append({"id": " + ".join(names) or "no_items", "items": list(names),
                      "gold": cost, "modeled_stats": stats, "omitted": omitted,
                      "current_legal": None, "targets": targets, "defense": d})

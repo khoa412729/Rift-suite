@@ -20,3 +20,5 @@ M2.1 research inventory started in parallel with M1 evidence remediation; no rel
 M5 v0.1 internal pilot: bounded static item subset comparisons by budget and synthetic target, using the supported scenario API; see M5_BUILD_OPTIMIZER.md. Named effects, crit, rune/spell integration, full purchase-path optimization and actual accuracy remain open. No M2 expansion or release approval.
 
 M3/M5 documentary input bridge: full accepted Yi-specific Core receipts and shared reference navigation, owner field priority and conditional formulas available separately from the 7.3g model. See CORE_REFERENCE.md; no runtime admission, model accuracy or release claim.
+
+Migration cleanup: remove duplicated R2 projections, read inherited inputs only when required by historical models; current knowledge lives in Core. Retire Yi Lab HTML until later. See MIGRATION_CLEANUP.md.

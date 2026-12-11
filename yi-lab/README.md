@@ -1,10 +1,10 @@
 # Yi Lab — Master Yi Digital Twin
 
-Wild Rift Ranked 7.3g inherited baseline. Separate repository; no changes to Rift projects. Current checkpoint M2.1 research inventory; M1 evidence blocked, partial: inventory, Yi core event model, combat and defensive scenario adapter. Not a verified game simulator.
+Wild Rift Ranked: Core documentary target 7.3h; historical simulation 7.3g. Yi Lab is a Suite module. Current checkpoint M2.1 research inventory; M1 evidence blocked, partial: inventory, Yi core event model, combat and defensive scenario adapter. Not a verified game simulator.
 
 Run with Python 3.11+: `python -m unittest discover -s tests -v`, `python -m yilab summary`, or `python -m yilab export --out interactions.jsonl`. No external dependencies. APIs: `from yilab.mechanics import YiState`, `from yilab.combat import Combat, Target, Policy, Proc, Damage, Modifiers`. Every generated interaction is a research candidate, not proof of interaction or legal loadout.
 
-See quality/debt.json for tracked defects and external evidence blockers. See docs/ROADMAP.md, docs/M1_CORE.md, docs/M1_COMBAT.md, docs/M1_DEFENSE.md and AGENTS.md. Source blobs are recorded in data/catalog.json. The canonical upstream reference is [Rift-suite](https://github.com/khoa412729/Rift-suite), with inherited Laboratory blobs under `laboratory/core/`. Original blob IDs and 7.3g scope are unchanged; the old Rift-Laboratory repository is historical provenance only. Current catalog is inherited, not a claim of full live-patch coverage.
+See quality/debt.json for tracked defects and external evidence blockers. See docs/ROADMAP.md, docs/M1_CORE.md, docs/M1_COMBAT.md, docs/M1_DEFENSE.md and AGENTS.md. Source blobs are declared and verified in yilab/historical_r2.py; no local catalog copy. The canonical upstream reference is [Rift-suite](https://github.com/khoa412729/Rift-suite), with inherited Laboratory blobs under `laboratory/core/`. Original blob IDs and 7.3g scope are unchanged; the old Rift-Laboratory repository is historical provenance only. Current catalog is inherited, not a claim of full live-patch coverage.
 
 Strict gate: `python -m yilab.quality` (BLOCKED=2); candidate reporting: `python -m yilab.quality --allow-blocked`. Evidence registry: quality/evidence.json. `Policy(documented_yi=True)` opts into documented E reset, differentiated R takedown cooldown reduction, and W guard/late mitigation; legacy scenario defaults remain for compatibility. No client verification.
 
@@ -51,3 +51,5 @@ M2.7: explicit `spell_shield`, `directional`/`directional_side`, `periodic_damag
 M5 bounded internal build research: `python -m yilab.build_optimizer examples/build_optimizer.json`. Static stat projections using the pinned 7.3g data and existing scenario API; item effects explicitly omitted, no live legality or game accuracy. See docs/M5_BUILD_OPTIMIZER.md.
 
 Core documentary integration: `python -m yilab.core_reference summary`, or add `--core-reference` to the build optimizer CLI. Read current checked-out Core in place, with explicit version and source boundaries. No 7.3g model/pin upgrade. See docs/CORE_REFERENCE.md.
+
+Active knowledge: `python -m yilab.core_reference summary`. The old `python -m yilab summary` is a historical 7.3g inventory, not latest knowledge. Three duplicate data projections removed; legacy simulation reads verified inherited sources in place. HTML v0.1 retired. See docs/MIGRATION_CLEANUP.md.

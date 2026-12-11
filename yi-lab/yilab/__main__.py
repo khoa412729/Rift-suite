@@ -4,10 +4,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-CATALOG = Path(__file__).resolve().parents[1] / "data" / "catalog.json"
-
-def load_catalog():
-    return json.loads(CATALOG.read_text(encoding="utf-8"))
+from .historical_r2 import load_catalog
 
 def candidates(catalog):
     yi = catalog["champions"]["Master Yi"]
@@ -38,7 +35,7 @@ def summary(catalog):
             "by_status": dict(Counter(r["status"] for r in rows)), "client_verified": 0}
 
 def main():
-    parser = argparse.ArgumentParser(description="Yi Lab research inventory")
+    parser = argparse.ArgumentParser(description="Historical 7.3g research inventory (not current Core knowledge)")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("summary")
     export = sub.add_parser("export")

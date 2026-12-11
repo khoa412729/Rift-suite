@@ -2,11 +2,13 @@
 import argparse
 import json
 from collections import Counter
-from .__main__ import load_catalog,candidates
+from .__main__ import candidates
+from .historical_r2 import load_inventory
 from .client_evidence import ROOT,read_json,require
 
 def load():
-    return load_catalog(),read_json(ROOT/"data/champion_metadata.json"),read_json(ROOT/"data/champion_research.json")
+    catalog, metadata = load_inventory()
+    return catalog, metadata, read_json(ROOT/"data/champion_research.json")
 
 def index(catalog,metadata,research):
     for obj in (metadata,research):
