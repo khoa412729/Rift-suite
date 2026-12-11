@@ -11381,7 +11381,7 @@
           "secondary_to_damage",
           "damage_to_shield"
         ],
-        "condition": "Distinct personal penetration belongs to distinct attack sources, and incoming packets preserve actual target and damage class. Same timestamp does not merge events or give all owners kill credit.",
+        "condition": "B (alpha) and C (beta) are opposing: B can attack C and C can attack B, not the same third enemy champion. Distinct personal penetration follows each packet's attacker. For allied attackers against one shared enemy use physical_pen or resistance scenarios. Same timestamp does not merge events or give all owners kill credit.",
         "stack_policy": null,
         "current_admission": false,
         "actual_result": null
@@ -11658,6 +11658,721 @@
     },
     "remaining": [
       "Exact current stacking and refresh remain limited; named source and target-specific boundaries retained. Continue final bounded multi-component QA and remaining positive source paths; no champion-phase promotion."
+    ],
+    "runtime_activation_allowed": false,
+    "release_admitted": false
+  },
+  "multi_component_final_bounded_qa": {
+    "baseline": "d80279aa7a015a4d43a68d9a519dd41e6e34cdca",
+    "prior_ci": [
+      48721704404,
+      48721704439,
+      48721704407,
+      48721704396
+    ],
+    "policy": "Documentary scope only; source-local conditional rules, no global event ordering or actual game result. Owner-supplied visible fields take precedence. No runtime or ledger admission; source-specific repeated grants, target debuffs, duration refresh, overwrite and clock reduction are distinct. Earlier source receipts preserved.",
+    "sources": {
+      "p21": {
+        "source_id": "riot_global",
+        "patch": "2.1",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-1/",
+        "section": "Items / Redeeming Enchant and Locket Enchant",
+        "scope": "historical standard gameplay section",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p44": {
+        "source_id": "riot_global",
+        "patch": "4.4",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+        "section": "Items / Serpent's Fang; Summoner Spells / Heal",
+        "scope": "historical standard gameplay section",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p70": {
+        "source_id": "riot_global",
+        "patch": "7.0",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "section": "Item Changes / Phantom Dancer",
+        "scope": "historical standard gameplay section",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p71g": {
+        "source_id": "riot_global",
+        "patch": "7.1g",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1g/",
+        "section": "Gameplay Changes / Items / Black Cleaver",
+        "scope": "historical standard gameplay section",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p72": {
+        "source_id": "riot_global",
+        "patch": "7.2",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Active item changes / Locket, Redemption; mage items / Bloodletter; support items / Censer, Staff",
+        "scope": "historical standard gameplay section",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p73": {
+        "source_id": "riot_global",
+        "patch": "7.3",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Item Adjustments / Phage, Force of Nature, Abyssal Mask, Mortal Reminder",
+        "scope": "historical standard gameplay section",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "wrstats": {
+        "source_id": "wrstats",
+        "patch": "7.3h (site header, not independent patch verification)",
+        "url": "https://wrstats.app/en/items/abyssal-mask",
+        "section": "Abyssal Mask / Unmake",
+        "scope": "community item listing; mode not explicit",
+        "retrieved_at": "2026-12-11",
+        "rights": "restricted; minimal factual research note and link only; no ledger or redistribution",
+        "upstream": "unknown/shared tooltip possible",
+        "current_admission": false
+      },
+      "wrpocket": {
+        "source_id": "wrpocket",
+        "patch": null,
+        "url": "https://wrpocket.app/en/items/abyssal-mask",
+        "section": "Effect",
+        "scope": "community item listing; patch/mode not explicit; CN statistics separate",
+        "retrieved_at": "2026-12-11",
+        "rights": "unresolved; minimal reference only",
+        "upstream": "unknown/shared tooltip possible",
+        "current_admission": false
+      }
+    },
+    "exception_rows": [
+      {
+        "id": "locket_recipient_window",
+        "entities": [
+          "item:locket-of-the-iron-solari"
+        ],
+        "source_refs": [
+          "p72"
+        ],
+        "disposition": "recipient_repeat_penalty",
+        "fields": {
+          "window_seconds": 20,
+          "repeat_multiplier": 0.5,
+          "shield_seconds": 2.5,
+          "cooldown_seconds": 60
+        },
+        "finding": "Prior receipt on same target inside window halves later grant; not a shared caster cooldown.",
+        "remaining": "Exact expiry boundary, existing shield consumption and simultaneous grants unselected.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "redemption_version_guard",
+        "entities": [
+          "item:redemption"
+        ],
+        "source_refs": [
+          "p21",
+          "p72"
+        ],
+        "disposition": "legacy_only",
+        "fields": {
+          "legacy_window_seconds": 20,
+          "legacy_repeat_multiplier": 0.5,
+          "active_delay_seconds": 2.5,
+          "active_cooldown_seconds": 60
+        },
+        "finding": "Legacy enchant penalized repeat recipient healing. Reworked active item has delayed heal/damage and dead-caster activation; standard 7.2 text does not repeat that penalty.",
+        "remaining": "Do not infer retained or removed penalty from silence; legacy and nonstandard versions excluded from current selection.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "heal_repeat_recipient",
+        "entities": [
+          "spell:heal"
+        ],
+        "source_refs": [
+          "p44"
+        ],
+        "disposition": "recipient_repeat_penalty",
+        "fields": {
+          "repeat_multiplier": 0.5
+        },
+        "finding": "Historical spell rule halves healing to recently affected recipients.",
+        "remaining": "Exact recent window, interplay with other named heal restrictions and current continuity unselected.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "censer_staff_full_health",
+        "entities": [
+          "item:ardent-censer",
+          "item:staff-of-flowing-water"
+        ],
+        "source_refs": [
+          "p72"
+        ],
+        "disposition": "trigger_exception",
+        "fields": {
+          "full_health_heal_eligible": true
+        },
+        "finding": "Full-health heal can activate named Censer and Staff effects in 7.2; do not require positive effective HP delta for those named triggers.",
+        "remaining": "Current continuity, proc recursion, multi-owner overwrite and Helia/Harmonic eligibility unknown.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "force_of_nature_refresh",
+        "entities": [
+          "item:force-of-nature"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "disposition": "explicit_refresh",
+        "fields": {
+          "stack_cap": 4,
+          "seconds": 7,
+          "bonus_mr": 70,
+          "bonus_move_ratio": 0.06
+        },
+        "finding": "Incoming enemy champion magic damage adds stack; outgoing champion damage refreshes duration. These are distinct directed events; max stacks grant resistance rather than the old reduction.",
+        "remaining": "Same-timestamp pre/post mitigation, individual vs shared stack clocks and current continuity not selected.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "phage_nonstack",
+        "entities": [
+          "item:phage"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "disposition": "explicit_nonstack",
+        "fields": {
+          "duration_seconds": 2,
+          "melee_flat_ms": 20,
+          "ranged_multiplier": 0.5
+        },
+        "finding": "Named attack-hit movement grant cannot accumulate magnitude.",
+        "remaining": "Renewal versus overwrite and cross-item movement composition not selected.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "phantom_dancer_extension_removed",
+        "entities": [
+          "item:phantom-dancer"
+        ],
+        "source_refs": [
+          "p70"
+        ],
+        "disposition": "versioned_nonstack",
+        "fields": {
+          "duration_seconds": 6,
+          "cooldown_seconds": 10,
+          "hit_cooldown_reduction_seconds": 1,
+          "old_crit_extension_seconds": 1,
+          "crit_extension_removed": true
+        },
+        "finding": "7.0 removes the previous critical-hit duration extension; named movement/AS grant remains nonstacking and attacks reduce cooldown.",
+        "remaining": "Do not convert cooldown reduction into buff refresh; newer versions and at-cap behavior not selected.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "cleaver_cap",
+        "entities": [
+          "item:black-cleaver"
+        ],
+        "source_refs": [
+          "p71g"
+        ],
+        "disposition": "bounded_stack",
+        "fields": {
+          "cap": 5,
+          "max_armor_reduction": 0.3,
+          "chase_trigger_stacks": 5
+        },
+        "finding": "7.1g establishes five-stack cap and Chase threshold; historical author comment on shared target stack remains separate.",
+        "remaining": "No combined multi-owner cap, exact first-hit order or expiration selected from these patch notes.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "bloodletter_cap",
+        "entities": [
+          "item:bloodletter-s-curse"
+        ],
+        "source_refs": [
+          "p72"
+        ],
+        "disposition": "bounded_stack",
+        "fields": {
+          "per_stack": 0.075,
+          "cap_ratio": 0.3,
+          "seconds": 6
+        },
+        "finding": "Eligible magic damage from ability/passive reduces target MR up to named cap.",
+        "remaining": "Per-source versus shared cap, stack refresh and first-hit timing not selected.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "abyssal_duplicate_aura",
+        "entities": [
+          "item:abyssal-mask"
+        ],
+        "source_refs": [
+          "p73",
+          "wrstats",
+          "wrpocket"
+        ],
+        "disposition": "community_candidate_nonstack",
+        "fields": {
+          "magic_damage_taken_ratio": 0.12,
+          "community_nonstack": true
+        },
+        "finding": "Riot 7.3 changes to damage-taken amplification; two community listings explicitly exclude duplicate Unmake magnitude. Treat as one candidate field with unknown upstream overlap.",
+        "remaining": "Mode/owner tooltip match, aura priority, combination with Mandate/Bloodletter and exact-current admission remain unselected.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "serpent_existing_shield_guard",
+        "entities": [
+          "item:serpent-s-fang",
+          "item:oceanid-s-trident"
+        ],
+        "source_refs": [
+          "p44"
+        ],
+        "disposition": "first_application_only",
+        "fields": {
+          "seconds": 3,
+          "existing_shield_requires_unaffected": true
+        },
+        "finding": "Historical Serpent rule permits existing-shield reduction only on previously unaffected target; later shield gains are a separate effect.",
+        "remaining": "No automatic repeated existing-shield cut; no inference of strongest-only, refresh magnitude or cross-item priority with Oceanid.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "wounds_overlap",
+        "entities": [
+          "item:mortal-reminder",
+          "spell:ignite"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "disposition": "source_limited",
+        "fields": {
+          "mortal_reminder_ratio": 0.5,
+          "mortal_reminder_seconds": 3
+        },
+        "finding": "Publisher gives one application rule, not combined strength with Ignite.",
+        "remaining": "Same-target overlap, refresh and overwrite unresolved.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "prior_repeat_dispositions": [
+      {
+        "question_id": "same_named_support_buff",
+        "prior_disposition": "historical_candidate_support",
+        "followup_refs": [
+          "censer_staff_full_health"
+        ],
+        "remaining": "Current source-specific continuity, exact refresh/overwrite and differing source magnitudes remain unknown."
+      },
+      {
+        "question_id": "cleaver_multi_owner",
+        "prior_disposition": "historical_candidate_support",
+        "followup_refs": [
+          "cleaver_cap"
+        ],
+        "remaining": "7.1g changed stack count/cap; confirm present shared debuff scope, simultaneous hit arbitration, refresh and first-hit timing."
+      },
+      {
+        "question_id": "multi_recipient_grant",
+        "prior_disposition": "historical_candidate_support",
+        "followup_refs": [
+          "locket_recipient_window",
+          "censer_staff_full_health"
+        ],
+        "remaining": "Current item proc eligibility, per-recipient versus per-cast cooldown, exact order and recursion not established."
+      },
+      {
+        "question_id": "legacy_internal_cooldown",
+        "prior_disposition": "historical_only_legacy_identity",
+        "followup_refs": [
+          "redemption_version_guard"
+        ],
+        "remaining": "Legacy identities not admitted; modern item-specific predicates needed."
+      },
+      {
+        "question_id": "font_target_selection",
+        "prior_disposition": "uncertain_author_statement",
+        "followup_refs": [],
+        "remaining": "Current multi-target mark selection remains unknown."
+      },
+      {
+        "question_id": "wounds_same_recipient",
+        "prior_disposition": "source_limited",
+        "followup_refs": [
+          "wounds_overlap"
+        ],
+        "remaining": "Strongest-only/refresh/overwrite versus other composition; preserve historical magnitude differences."
+      },
+      {
+        "question_id": "same_target_mr_and_damage_amp",
+        "prior_disposition": "source_limited",
+        "followup_refs": [
+          "bloodletter_cap",
+          "abyssal_duplicate_aura"
+        ],
+        "remaining": "Multiple owners, first hit, aura/mark overlap and modifier order."
+      },
+      {
+        "question_id": "helia_harmonic_repeat",
+        "prior_disposition": "source_limited",
+        "followup_refs": [
+          "censer_staff_full_health"
+        ],
+        "remaining": "Simultaneous eligible recipients, chain-trigger eligibility, allocation and recursion guard."
+      },
+      {
+        "question_id": "shield_suppression_multiple",
+        "prior_disposition": "source_limited",
+        "followup_refs": [
+          "serpent_existing_shield_guard"
+        ],
+        "remaining": "Actual named debuff priority, overlap and existing/new shield timing."
+      }
+    ],
+    "joint_cases": [
+      {
+        "id": "support_repeat_grants",
+        "loadouts": [
+          "support",
+          "other_support",
+          "carry"
+        ],
+        "interfaces": [
+          "recipient_buff_to_stat",
+          "heal_to_shield",
+          "damage_to_heal"
+        ],
+        "chains": [
+          "helia_storage_consume",
+          "harmonic_branch",
+          "censer_staff_parallel",
+          "diadem_periodic"
+        ],
+        "rules": [
+          "censer_staff_full_health",
+          "heal_repeat_recipient"
+        ],
+        "actors": {
+          "A": "alpha",
+          "D": "alpha",
+          "B": "alpha"
+        },
+        "events": [
+          {
+            "id": "heal_A_B",
+            "source": "A",
+            "target": "B",
+            "relation": "ally"
+          },
+          {
+            "id": "heal_D_B",
+            "source": "D",
+            "target": "B",
+            "relation": "ally"
+          }
+        ],
+        "boundary": "Two distinct caster events may meet the full-health exception. Do not merge their storage or assume each generated grant qualifies again.",
+        "scenarios": [],
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "opposed_damage_packets",
+        "loadouts": [
+          "carry",
+          "mage"
+        ],
+        "interfaces": [
+          "resistance_to_damage",
+          "secondary_to_damage",
+          "damage_to_shield"
+        ],
+        "chains": [
+          "luden_version_chain"
+        ],
+        "rules": [
+          "wounds_overlap"
+        ],
+        "actors": {
+          "B": "alpha",
+          "C": "beta"
+        },
+        "events": [
+          {
+            "id": "attack_B_C",
+            "source": "B",
+            "target": "C",
+            "relation": "opponent"
+          },
+          {
+            "id": "attack_C_B",
+            "source": "C",
+            "target": "B",
+            "relation": "opponent"
+          }
+        ],
+        "boundary": "Reciprocal targets, not a shared enemy. Personal penetration remains tied to packet source.",
+        "scenarios": [],
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "two_allies_one_enemy",
+        "scenarios": [
+          "physical_pen",
+          "resistance"
+        ],
+        "interfaces": [
+          "resistance_to_damage",
+          "damage_to_credit",
+          "damage_to_shield"
+        ],
+        "chains": [],
+        "rules": [
+          "cleaver_cap",
+          "bloodletter_cap",
+          "force_of_nature_refresh",
+          "abyssal_duplicate_aura"
+        ],
+        "actors": {
+          "A": "alpha",
+          "B": "alpha",
+          "D": "alpha",
+          "C": "beta"
+        },
+        "events": [
+          {
+            "id": "attack_A_C",
+            "source": "A",
+            "target": "C",
+            "relation": "opponent"
+          },
+          {
+            "id": "attack_B_C",
+            "source": "B",
+            "target": "C",
+            "relation": "opponent"
+          },
+          {
+            "id": "attack_D_C",
+            "source": "D",
+            "target": "C",
+            "relation": "opponent"
+          }
+        ],
+        "boundary": "Same victim is valid for allied attackers. Shared target cap versus separate attacker modifiers is unresolved; two alternative physical/magic scenarios are not one combined loadout.",
+        "loadouts": [],
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "recipient_shield_reapplication",
+        "scenarios": [
+          "shield_layers",
+          "repeat_spell"
+        ],
+        "interfaces": [
+          "heal_to_shield",
+          "damage_to_shield",
+          "shield_to_health_state"
+        ],
+        "chains": [],
+        "rules": [
+          "locket_recipient_window",
+          "serpent_existing_shield_guard"
+        ],
+        "actors": {
+          "A": "alpha",
+          "D": "alpha",
+          "B": "alpha",
+          "C": "beta"
+        },
+        "events": [
+          {
+            "id": "grant_A_B",
+            "source": "A",
+            "target": "B",
+            "relation": "ally"
+          },
+          {
+            "id": "grant_D_B",
+            "source": "D",
+            "target": "B",
+            "relation": "ally"
+          },
+          {
+            "id": "damage_C_B",
+            "source": "C",
+            "target": "B",
+            "relation": "opponent"
+          }
+        ],
+        "boundary": "D is a hypothetical second Locket owner; not a claim about existing scenario inventory. Prior recipient event within named 7.2 window halves nominal second shield before any unspecified other modifiers. Keep existing shield, new gain, and incoming damage as separate questions.",
+        "loadouts": [],
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "independent_clocks",
+        "scenarios": [
+          "stack_clocks",
+          "movement_clocks",
+          "damage_reduction_layers"
+        ],
+        "interfaces": [
+          "stat_to_attack_rate",
+          "control_to_clock",
+          "clock_to_movement",
+          "movement_to_defense"
+        ],
+        "chains": [
+          "quicksilver_sequence",
+          "legacy_enchant_scope"
+        ],
+        "rules": [
+          "force_of_nature_refresh",
+          "phage_nonstack",
+          "phantom_dancer_extension_removed"
+        ],
+        "actors": {
+          "A": "alpha",
+          "C": "beta"
+        },
+        "events": [
+          {
+            "id": "damage_C_A",
+            "source": "C",
+            "target": "A",
+            "relation": "opponent"
+          },
+          {
+            "id": "damage_A_C",
+            "source": "A",
+            "target": "C",
+            "relation": "opponent"
+          }
+        ],
+        "boundary": "Separate stack duration, buff magnitude, cooldown decrement and active immunity. Never sum durations or substitute one clock for another.",
+        "loadouts": [],
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "delayed_healing_credit",
+        "scenarios": [
+          "delayed_area",
+          "economy_credit",
+          "wounds_multi"
+        ],
+        "interfaces": [
+          "damage_to_credit",
+          "credit_to_clock",
+          "damage_to_heal",
+          "heal_to_shield"
+        ],
+        "chains": [
+          "defer_defy",
+          "zeke_delayed"
+        ],
+        "rules": [
+          "redemption_version_guard",
+          "heal_repeat_recipient",
+          "wounds_overlap"
+        ],
+        "actors": {
+          "A": "alpha",
+          "B": "alpha",
+          "C": "beta"
+        },
+        "events": [
+          {
+            "id": "heal_A_B",
+            "source": "A",
+            "target": "B",
+            "relation": "ally"
+          },
+          {
+            "id": "damage_A_C",
+            "source": "A",
+            "target": "C",
+            "relation": "opponent"
+          }
+        ],
+        "boundary": "Separate delayed source area, recipient eligibility, damage/kill credit and repeat-heal clocks; no universal precedence or current effect.",
+        "loadouts": [],
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "topology_correction": {
+      "context_id": "same_target_distinct_attackers",
+      "former_issue": "Opposing owners cannot share a third enemy champion in standard two-team topology.",
+      "replacement": "reciprocal opponent events; allied common-target examples separately referenced."
+    },
+    "source_access_limits": [
+      "League of Legends Wiki is registered robots-blocked; search discovery not used as evidence and no direct bypass. Liquipedia prior direct 403 remains. Community sources not independent merely because wording agrees. No new client collection."
+    ],
+    "metrics": {
+      "sources_reviewed": 8,
+      "publisher_pages": 6,
+      "community_pages": 2,
+      "exception_rows": 12,
+      "prior_repeat_questions_reviewed": 9,
+      "conditional_joint_cases": 6,
+      "actor_events": 14,
+      "existing_chains_rechecked": 10,
+      "precedence_edges_rechecked": 29,
+      "complete_selections_rechecked": 5,
+      "structural_negative_selections": 1,
+      "existing_scenarios_rechecked": 21,
+      "topology_corrections": 1,
+      "unique_new_supported_fields": null,
+      "exact_current_admissions": 0,
+      "verified_results": 0
+    },
+    "host_static_validation": {
+      "errors": 0,
+      "checks": "Reconstructed historical complete-selection guards; verified DAG edges and acyclicity; catalog and ID references, unique scenario instance IDs, actor/team relation and null admissions. Native Core QA and consumer workflows not yet run on candidate."
+    },
+    "remaining": [
+      "Same-name support grant overwrite or refresh, target debuff priority and simultaneous event arbitration; no supported global order.",
+      "Helia/Harmonic recursive eligibility, Font of Life target choice and active-slot capacity/current purchase legality remain bounded unknowns.",
+      "Community Abyssal field pending same-scope owner/tooltip reconciliation; no automatic source independence or canonical admission.",
+      "Exact-SHA native CI and any remaining actionable source paths before champion-phase decision; no empirical work."
     ],
     "runtime_activation_allowed": false,
     "release_admitted": false

@@ -765,3 +765,83 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
         self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["multi_owner_repeated_effect_metrics"],m)
         l=next(v for v in t["multi_component_temporal_review"]["chains"] if v["id"]=="luden_version_chain")
         self.assertEqual(l["nodes"][-1]["kind"],"calculate_primary_and_secondary_payloads")
+
+    def test_final_bounded_multi_component_qa(self):
+        t=load("knowledge/item_spell_rune_resolution.json")
+        d=load("knowledge/consumer_demand.json")
+        q=t["multi_component_final_bounded_qa"]
+        tem=t["multi_component_temporal_review"]
+        old=t["multi_owner_repeated_effect_review"]
+        rows={v["id"]:v for v in q["exception_rows"]}
+        self.assertEqual(len(rows),len(q["exception_rows"]))
+        cats=set(d["item_rift_scope"]["catalog_ids"])|set(d["rune_pair_resolution"]["catalog"])|set(d["spell_pair_resolution"]["catalog"])
+        sources=q["sources"]
+        for v in sources.values():
+            self.assertTrue(v["url"] and v["section"] and v["scope"] and v["retrieved_at"])
+            self.assertFalse(v["current_admission"])
+        for v in rows.values():
+            self.assertTrue(v["entities"] and set(v["entities"])<=cats)
+            self.assertTrue(v["source_refs"] and set(v["source_refs"])<=set(sources))
+            self.assertTrue(v["finding"] and v["remaining"])
+            self.assertFalse(v["current_admission"]); self.assertIsNone(v["actual_result"])
+        prior={v["question_id"]:v for v in q["prior_repeat_dispositions"]}
+        self.assertEqual(set(prior),{v["id"] for v in old["questions"]})
+        for v in old["questions"]:
+            a=prior[v["id"]]
+            self.assertEqual(a["prior_disposition"],v["disposition"])
+            self.assertEqual(a["remaining"],v["remaining"])
+            self.assertTrue(set(a["followup_refs"])<=set(rows))
+        self.assertEqual(rows["locket_recipient_window"]["fields"]["window_seconds"],20)
+        self.assertEqual(rows["locket_recipient_window"]["fields"]["repeat_multiplier"],.5)
+        self.assertEqual(rows["redemption_version_guard"]["disposition"],"legacy_only")
+        self.assertEqual(rows["abyssal_duplicate_aura"]["disposition"],"community_candidate_nonstack")
+        self.assertEqual(rows["wounds_overlap"]["disposition"],"source_limited")
+        self.assertTrue(rows["phantom_dancer_extension_removed"]["fields"]["crit_extension_removed"])
+        self.assertTrue(rows["censer_staff_full_health"]["fields"]["full_health_heal_eligible"])
+        iface={v["id"] for v in t["multi_component_interface_review"]["interfaces"]}
+        chains={v["id"] for v in tem["chains"]}
+        loadouts={v["id"]:v for v in tem["loadouts"]}
+        scenarios={v["id"] for v in t["multi_component_review"]["scenarios"]}
+        cases=q["joint_cases"]
+        self.assertEqual(len(cases),len({v["id"] for v in cases}))
+        for v in cases:
+            self.assertTrue(v["loadouts"] or v["scenarios"])
+            self.assertTrue(set(v["loadouts"])<=set(loadouts))
+            self.assertTrue(set(v["scenarios"])<=scenarios)
+            self.assertTrue(set(v["interfaces"])<=iface and set(v["chains"])<=chains)
+            self.assertTrue(set(v["rules"])<=set(rows))
+            for lid in v["loadouts"]:
+                l=loadouts[lid]
+                self.assertEqual(v["actors"][l["owner"]],l["team"])
+            self.assertEqual(len(v["events"]),len({e["id"] for e in v["events"]}))
+            for e in v["events"]:
+                self.assertNotEqual(e["source"],e["target"])
+                self.assertIn(e["relation"],("ally","opponent"))
+                self.assertEqual(v["actors"][e["source"]]==v["actors"][e["target"]],e["relation"]=="ally")
+            self.assertTrue(v["boundary"])
+            self.assertIsNone(v["selected_global_order"])
+            self.assertFalse(v["current_admission"]); self.assertIsNone(v["actual_result"])
+        by_id={v["id"]:v for v in cases}
+        reciprocal=by_id["opposed_damage_packets"]["events"]
+        self.assertEqual({(e["source"],e["target"]) for e in reciprocal},{("B","C"),("C","B")})
+        common=by_id["two_allies_one_enemy"]["events"]
+        self.assertEqual({e["target"] for e in common},{"C"})
+        self.assertEqual({e["source"] for e in common},{"A","B","D"})
+        self.assertEqual(q["topology_correction"]["context_id"],"same_target_distinct_attackers")
+        m=q["metrics"]
+        self.assertEqual(m["sources_reviewed"],len(sources))
+        self.assertEqual(m["publisher_pages"],sum(v["source_id"]=="riot_global" for v in sources.values()))
+        self.assertEqual(m["community_pages"],sum(v["source_id"]!="riot_global" for v in sources.values()))
+        self.assertEqual(m["exception_rows"],len(rows))
+        self.assertEqual(m["prior_repeat_questions_reviewed"],len(prior))
+        self.assertEqual(m["conditional_joint_cases"],len(cases))
+        self.assertEqual(m["actor_events"],sum(len(v["events"]) for v in cases))
+        self.assertEqual(m["existing_chains_rechecked"],len(chains))
+        self.assertEqual(m["precedence_edges_rechecked"],sum(len(v["precedence"]) for v in tem["chains"]))
+        self.assertEqual(m["complete_selections_rechecked"],len(loadouts))
+        self.assertEqual(m["structural_negative_selections"],tem["metrics"]["structurally_negative_examples"])
+        self.assertEqual(m["existing_scenarios_rechecked"],len(scenarios))
+        self.assertEqual(m["exact_current_admissions"],0)
+        self.assertEqual(m["verified_results"],0)
+        self.assertFalse(q["runtime_activation_allowed"]); self.assertFalse(q["release_admitted"])
+        self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["multi_component_final_qa_metrics"],m)
