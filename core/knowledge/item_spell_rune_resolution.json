@@ -13551,5 +13551,379 @@
     ],
     "runtime_activation_allowed": false,
     "release_admitted": false
+  },
+  "bounded_nonchampion_acceptance": {
+    "baseline": "3c0c45326e1ea0a6a77fd99147c054fea6e859b5",
+    "baseline_ci": [
+      {
+        "name": "Suite Yi Lab QA",
+        "id": 48724624025,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite core QA",
+        "id": 48724623838,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite laboratory QA",
+        "id": 48724624087,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite strategy QA",
+        "id": 48724623852,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "core_test_evidence": {
+      "run_id": 48724623838,
+      "job_id": 149779035985,
+      "tests_run": 329,
+      "conclusion": "success",
+      "gap_counter_log_prefix": "ITEM_GAP_COUNTER",
+      "command": "python -m tools.item_rift_scope --item-gap-counter --patch 7.3h --summary-only"
+    },
+    "scope": {
+      "game": "Wild Rift",
+      "map": "Summoner's Rift standard 5v5",
+      "target_patch": "7.3h",
+      "champion_specific": false,
+      "scope_note": "Historical routing catalog 175/52/9; single-item documentary candidate set 177 is a different denominator, not a shop roster. Pair/triple classifications and named questions overlap across domains and must not be summed as unique resolved interactions."
+    },
+    "single_item_gap_snapshot": {
+      "active_document_cells": 0,
+      "active_named_document_issues": 0,
+      "applicability_pending_cells": 0,
+      "by_dimension": {
+        "activation_and_targets": {
+          "reference_addressed": 140,
+          "source_limited": 37
+        },
+        "all_effect_components": {
+          "reference_addressed": 143,
+          "source_limited": 34
+        },
+        "complete_stat_set": {
+          "reference_addressed": 177
+        },
+        "exceptions_and_variants": {
+          "reference_addressed": 132,
+          "source_limited": 45
+        },
+        "identity_and_availability": {
+          "reference_addressed": 175,
+          "source_limited": 2
+        },
+        "patch_continuity": {
+          "exact_current_deferred": 177
+        },
+        "price": {
+          "reference_addressed": 177
+        },
+        "recipe_or_upgrade": {
+          "reference_addressed": 177
+        },
+        "timing_and_limits": {
+          "reference_addressed": 130,
+          "source_limited": 47
+        }
+      },
+      "catalog_candidates": 177,
+      "current_admission": false,
+      "deduplicated_question_conflict_aliases": 3,
+      "dimension_cells": 1593,
+      "dimension_counts": {
+        "exact_current_deferred": 177,
+        "reference_addressed": 1251,
+        "source_limited": 165
+      },
+      "documentary_queue_closed": true,
+      "explicit_source_questions": 152,
+      "items_with_active_document_work": 0,
+      "named_issue_counts": {
+        "cross_item_deferred": 2,
+        "empirical_detail_deferred": 12,
+        "historical_resolved": 7,
+        "owner_visible_field_preferred": 1,
+        "reference_addressed": 7,
+        "source_limited": 147
+      },
+      "named_issues": 176,
+      "owner_direct_item_attachments": 1,
+      "owner_mapped_item_images": 22,
+      "owner_mapped_items": 15,
+      "owner_unique_visible_fields": 132,
+      "owner_unknowns": 4,
+      "owner_unmapped_item_images": 0,
+      "recorded_conflicts": 23,
+      "runtime_activation_allowed": false
+    },
+    "single_item_snapshot_policy": "Native exact baseline output, not a fresh gameplay finding. Earlier reopened static_review_closed=false and all_source_fields_closed=false remain historical/source-completeness markers; queue closure is the measured active-work state, not a retroactive blanket claim.",
+    "pair_domains": [
+      {
+        "id": "item_item",
+        "scope": "distinct unordered historical item identities; same-identity purchase guards separate",
+        "universe": 15225,
+        "partition": {
+          "existing_reference_or_exclusion": 3670,
+          "residual_classified": 11555
+        },
+        "source": "knowledge/item_pair_resolution.json#relevance_review",
+        "documentary_followup": "static_residual_review and qa_review",
+        "named_residual": {
+          "source_limited_pairs": 97
+        },
+        "bounded_queue_remaining": 0,
+        "current_admission": 0
+      },
+      {
+        "id": "rune_rune",
+        "scope": "unordered historical rune identities including equal-identity questions",
+        "universe": 1378,
+        "partition": {
+          "mapped_reference_candidates": 761,
+          "no_mapped_reference": 617
+        },
+        "source": "knowledge/rune_pair_context_review.json#stats",
+        "documentary_followup": "consumer_demand.json#rune_pair_resolution and final context review",
+        "bounded_queue_remaining": null,
+        "current_admission": 0
+      },
+      {
+        "id": "spell_spell",
+        "scope": "unordered historical spell identities including equal-identity questions",
+        "universe": 45,
+        "partition": {
+          "distinct_pairs": 36,
+          "same_identity_pairs": 9
+        },
+        "source": "knowledge/consumer_demand.json#spell_pair_resolution",
+        "documentary_followup": "completion_review; 178 question dispositions",
+        "bounded_queue_remaining": 0,
+        "current_admission": 0
+      },
+      {
+        "id": "item_rune",
+        "scope": "historical item/rune Cartesian routing, not legality",
+        "universe": 9100,
+        "partition": {
+          "prior_targeted": 49,
+          "prior_coefficient": 979,
+          "prior_role_reviewed": 2231,
+          "prior_unlinked": 3985,
+          "broad_reviewed": 1524,
+          "plant_residual_reviewed": 332
+        },
+        "source": "knowledge/item_rune_resolution.json#documentary_closure",
+        "documentary_followup": "named material overlays and plant residual review; no inferred independence",
+        "bounded_queue_remaining": 0,
+        "current_admission": 0
+      },
+      {
+        "id": "item_spell",
+        "scope": "historical item/spell Cartesian routing, not legality",
+        "universe": 1575,
+        "partition": {
+          "targeted": 73,
+          "conditional_stat_input": 132,
+          "role_predicate_reviewed": 443,
+          "broad_only_no_specific_link": 233,
+          "no_specific_link_in_reviewed_sources": 694
+        },
+        "source": "knowledge/item_spell_resolution.json#final_documentary_review",
+        "documentary_followup": "named semantic corrections and role boundaries",
+        "bounded_queue_remaining": 0,
+        "current_admission": 0
+      },
+      {
+        "id": "rune_spell",
+        "scope": "historical rune/spell Cartesian routing, not legality",
+        "universe": 468,
+        "partition": {
+          "material_or_general": 219,
+          "boundary_only": 63,
+          "no_material_dependency_identified": 186
+        },
+        "source": "knowledge/rune_spell_resolution.json#final_review",
+        "documentary_followup": "63 rule families, boundary-only distinct from material",
+        "bounded_queue_remaining": 0,
+        "current_admission": 0
+      }
+    ],
+    "triple": {
+      "universe": 81900,
+      "partition": {
+        "two_edge_candidate": 25678,
+        "one_edge_only": 31066,
+        "no_positive_route": 15123,
+        "three_edge_candidate": 10033
+      },
+      "candidate_reviewed": 35711,
+      "final_route_partition": {
+        "joint_channel_or_bridge_questions": 28606,
+        "actor_context_limited": 1998,
+        "actor_conflict_limited": 726,
+        "two_edge_no_bridge": 4346,
+        "priority_residuals_individually_rechecked": 35,
+        "one_edge": 31066,
+        "no_edge": 15123
+      },
+      "bounded_queue_remaining": 0,
+      "unclassified": 0,
+      "current_admission": 0
+    },
+    "multi_component": {
+      "family_coverage": {
+        "item_roots": {
+          "linked": 28,
+          "total": 28
+        },
+        "item_rune_roles": {
+          "linked": 55,
+          "total": 55
+        },
+        "item_spell_roles": {
+          "linked": 36,
+          "total": 36
+        },
+        "rune_spell_rules": {
+          "linked": 59,
+          "total": 63
+        }
+      },
+      "final_rune_spell_rule_coverage": 63,
+      "negative_structural_scenarios_linked": 2,
+      "complete_selection_examples": 5,
+      "active_access_negative_fixture": 1,
+      "combat_dispositions": {
+        "scenario_linked_source_limited": 31,
+        "champion_phase_deferred": 5,
+        "catalog_identity_limited": 1
+      }
+    },
+    "residual_register": [
+      {
+        "id": "repeated_effects",
+        "kind": "source_limited",
+        "refs": [
+          "same_named_support_buff",
+          "cleaver_multi_owner",
+          "multi_recipient_grant",
+          "legacy_internal_cooldown",
+          "font_target_selection",
+          "wounds_same_recipient",
+          "same_target_mr_and_damage_amp",
+          "helia_harmonic_repeat",
+          "shield_suppression_multiple"
+        ],
+        "source": "multi_component_version_boundary_review.prior_repeat_dispositions",
+        "reopen": "New same-scope evidence for target, source, effect magnitude, refresh, overwrite, cap or clock; do not repeat the same reads."
+      },
+      {
+        "id": "combat_order",
+        "kind": "source_limited",
+        "refs": [
+          "armor_order",
+          "mr_order",
+          "damage_order",
+          "shield_heal_order",
+          "proc_dispatch",
+          "lifeline_priority",
+          "bonus_pen_order",
+          "lifesteal_basis",
+          "ally_proc_chain",
+          "summoner_cc_interaction"
+        ],
+        "source": "consolidated_combat_review.hypothesis_reviews",
+        "reopen": "New evidence for order, damage class, coefficient basis, recipient, snapshots or eligibility; no invented global total order."
+      },
+      {
+        "id": "champion_phase",
+        "kind": "champion_phase_deferred",
+        "refs": [
+          "jax_dodge",
+          "bonus_armor_pen",
+          "zyra_pen_inheritance",
+          "crit_exceptions",
+          "kraken_yunara"
+        ],
+        "source": "consolidated_combat_review.rule_reviews",
+        "reopen": "Champion-specific phase, distinct ability identity/patch, no transfer from other champions."
+      },
+      {
+        "id": "catalog_identity",
+        "kind": "catalog_identity_limited",
+        "refs": [
+          "fimbulwinter_impairment"
+        ],
+        "source": "consolidated_combat_review.rule_reviews",
+        "reopen": "Fimbulwinter exact identity and version scope; not Winter's Approach substitution or silent pinned catalog expansion."
+      },
+      {
+        "id": "current_selection_and_access",
+        "kind": "source_limited",
+        "refs": [
+          "active_access_capacity",
+          "spellblade_series_later_identity",
+          "furor_legacy_cross_name"
+        ],
+        "source": "multi_component_residual_source_review.exceptions and multi_component_version_boundary_review.rows",
+        "reopen": "Explicit standard-map shop, active access, class and upgrade rule evidence; no Arena extrapolation."
+      },
+      {
+        "id": "source_conflicts",
+        "kind": "preserved_documentary_conflict",
+        "refs": [
+          "font_target_and_cooldown",
+          "oceanid_first_application",
+          "abyssal_duplicate_aura"
+        ],
+        "source": "multi_component_residual_source_review.exceptions and multi_component_final_bounded_qa.exception_rows",
+        "reopen": "New owner-visible same-field evidence or source-specific disambiguation; owner Font 20s remains documentary preferred, Oceanid AP basis and aura arbitration unresolved."
+      },
+      {
+        "id": "external_empirical",
+        "kind": "empirical_deferred",
+        "refs": [
+          "RC-018"
+        ],
+        "source": "AGENTS.md and existing empirical deferral",
+        "reopen": "Owner reopens or existing new empirical evidence becomes available; no synthetic substitute."
+      }
+    ],
+    "metrics": {
+      "historical_item_identities": 175,
+      "historical_rune_identities": 52,
+      "historical_spell_identities": 9,
+      "single_item_candidate_identities": 177,
+      "pair_domains_reviewed": 6,
+      "triple_routes_classified": 81900,
+      "multi_component_families": 12,
+      "directed_interfaces": 20,
+      "existing_scenarios": 21,
+      "source_local_chains": 10,
+      "source_local_edges": 29,
+      "complete_selection_examples": 5,
+      "combat_rules_reviewed": 37,
+      "combat_hypotheses_reviewed": 10,
+      "repeat_questions_reviewed": 9,
+      "open_source_limited_topic_groups": 7,
+      "exact_current_interaction_admissions": 0,
+      "verified_gameplay_results": 0
+    },
+    "documentary_disposition": "bounded_nonchampion_documentary_review_complete",
+    "technical_acceptance": "candidate_requires_four_exact_sha_native_ci_success",
+    "all_possible_external_sources_exhausted": false,
+    "all_current_mechanics_verified": false,
+    "global_event_order_selected": false,
+    "empirical_deferred": true,
+    "runtime_activation_allowed": false,
+    "release_admitted": false,
+    "rollback": "Revert this candidate only; underlying knowledge/ledger/pins unchanged."
   }
 }

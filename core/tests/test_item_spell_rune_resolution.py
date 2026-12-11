@@ -1010,3 +1010,88 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
         self.assertEqual(m["verified_gameplay_results"],0)
         self.assertFalse(q["runtime_activation_allowed"]); self.assertFalse(q["release_admitted"])
         self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["version_boundary_metrics"],m)
+
+    def test_bounded_nonchampion_acceptance(self):
+        t=load("knowledge/item_spell_rune_resolution.json")
+        q=t["bounded_nonchampion_acceptance"]
+        d=load("knowledge/consumer_demand.json")
+        p=load("knowledge/item_pair_resolution.json")
+        ir=load("knowledge/item_rune_resolution.json")
+        sp=load("knowledge/item_spell_resolution.json")
+        rs=load("knowledge/rune_spell_resolution.json")
+        rp=load("knowledge/rune_pair_context_review.json")
+        I=len(d["item_rift_scope"]["catalog_ids"])
+        R=len(d["rune_pair_resolution"]["catalog"])
+        S=len(d["spell_pair_resolution"]["catalog"])
+        expected={"item_item":I*(I-1)//2,"rune_rune":R*(R+1)//2,"spell_spell":S*(S+1)//2,
+                  "item_rune":I*R,"item_spell":I*S,"rune_spell":R*S}
+        pairs={v["id"]:v for v in q["pair_domains"]}
+        self.assertEqual(set(pairs),set(expected))
+        for k,v in pairs.items():
+            self.assertEqual(v["universe"],expected[k])
+            self.assertEqual(sum(v["partition"].values()),v["universe"])
+            self.assertEqual(v["current_admission"],0)
+            self.assertIn(v["bounded_queue_remaining"],(0,None))
+            self.assertTrue(v["source"] and v["documentary_followup"])
+        pm=p["relevance_review"]["metrics"]
+        self.assertEqual(pairs["item_item"]["partition"],{k:pm[k] for k in ("existing_reference_or_exclusion","residual_classified")})
+        self.assertEqual(pairs["item_item"]["named_residual"]["source_limited_pairs"],p["static_residual_review"]["metrics"]["disjoint_pair_dispositions"]["partial_documentary_source_limited"])
+        self.assertEqual(pairs["rune_rune"]["partition"],{"mapped_reference_candidates":rp["stats"]["combined_candidates"],"no_mapped_reference":rp["stats"]["remaining_unmapped"]})
+        self.assertEqual(pairs["spell_spell"]["bounded_queue_remaining"],d["spell_pair_resolution"]["stats"]["total_pairs"]-d["spell_pair_resolution"]["stats"]["static_reviewed_pairs"])
+        im=ir["documentary_closure"]["metrics"]
+        self.assertEqual(pairs["item_rune"]["partition"],{
+            "prior_targeted":im["previous_targeted"],"prior_coefficient":im["previous_coefficient"],
+            "prior_role_reviewed":im["previous_role_reviewed"],"prior_unlinked":im["previous_unlinked"],
+            "broad_reviewed":im["broad_reviewed"],"plant_residual_reviewed":im["plant_residual_reviewed"]})
+        self.assertEqual(pairs["item_spell"]["partition"],sp["final_documentary_review"]["metrics"]["partition"])
+        self.assertEqual(pairs["rune_spell"]["partition"],rs["final_review"]["classifications"])
+        tri=q["triple"]
+        self.assertEqual(tri["universe"],I*R*S)
+        self.assertEqual(tri["partition"],t["metrics"]["partition"])
+        self.assertEqual(sum(tri["partition"].values()),tri["universe"])
+        self.assertEqual(sum(tri["final_route_partition"].values()),tri["universe"])
+        self.assertEqual(tri["candidate_reviewed"],tri["partition"]["two_edge_candidate"]+tri["partition"]["three_edge_candidate"])
+        self.assertEqual(tri["bounded_queue_remaining"],0)
+        self.assertEqual(tri["unclassified"],0)
+        self.assertEqual(tri["current_admission"],0)
+        gap=q["single_item_gap_snapshot"]
+        self.assertTrue(gap["documentary_queue_closed"])
+        for k in ("active_document_cells","active_named_document_issues","applicability_pending_cells"):
+            self.assertEqual(gap[k],0)
+        self.assertEqual(sum(gap["dimension_counts"].values()),gap["dimension_cells"])
+        self.assertEqual(sum(gap["named_issue_counts"].values()),gap["named_issues"])
+        self.assertFalse(gap["current_admission"])
+        self.assertEqual(q["core_test_evidence"]["conclusion"],"success")
+        self.assertTrue(any(v["name"]=="Suite core QA" and v["id"]==q["core_test_evidence"]["run_id"] and v["conclusion"]=="success" for v in q["baseline_ci"]))
+        cr=t["consolidated_combat_review"]
+        rem={v["id"]:v for v in q["residual_register"]}
+        self.assertEqual(set(rem["repeated_effects"]["refs"]),{v["question_id"] for v in t["multi_component_version_boundary_review"]["prior_repeat_dispositions"]})
+        self.assertEqual(set(rem["combat_order"]["refs"]),{v["hypothesis_id"] for v in cr["hypothesis_reviews"]})
+        for k,disposition in (("champion_phase","champion_phase_deferred"),("catalog_identity","catalog_identity_limited")):
+            self.assertEqual(set(rem[k]["refs"]),{v["rule_id"] for v in cr["rule_reviews"] if v["disposition"]==disposition})
+        self.assertTrue(all(v["reopen"] and v["refs"] for v in rem.values()))
+        m=q["metrics"]
+        self.assertEqual((m["historical_item_identities"],m["historical_rune_identities"],m["historical_spell_identities"]),(I,R,S))
+        self.assertEqual(m["single_item_candidate_identities"],gap["catalog_candidates"])
+        self.assertEqual(m["pair_domains_reviewed"],len(pairs))
+        self.assertEqual(m["triple_routes_classified"],tri["universe"])
+        self.assertEqual(m["multi_component_families"],len(t["multi_component_depth"]["families"]))
+        self.assertEqual(m["directed_interfaces"],len(t["multi_component_interface_review"]["interfaces"]))
+        self.assertEqual(m["existing_scenarios"],len(t["multi_component_review"]["scenarios"]))
+        self.assertEqual(m["source_local_chains"],len(t["multi_component_temporal_review"]["chains"]))
+        self.assertEqual(m["source_local_edges"],sum(len(v["precedence"]) for v in t["multi_component_temporal_review"]["chains"]))
+        self.assertEqual(m["complete_selection_examples"],len(t["multi_component_temporal_review"]["loadouts"]))
+        self.assertEqual(m["combat_rules_reviewed"],len(cr["rule_reviews"]))
+        self.assertEqual(m["combat_hypotheses_reviewed"],len(cr["hypothesis_reviews"]))
+        self.assertEqual(m["repeat_questions_reviewed"],len(rem["repeated_effects"]["refs"]))
+        self.assertEqual(m["open_source_limited_topic_groups"],len(rem))
+        self.assertEqual(m["exact_current_interaction_admissions"],0)
+        self.assertEqual(m["verified_gameplay_results"],0)
+        self.assertEqual(q["documentary_disposition"],"bounded_nonchampion_documentary_review_complete")
+        self.assertEqual(q["technical_acceptance"],"candidate_requires_four_exact_sha_native_ci_success")
+        for k in ("all_possible_external_sources_exhausted","all_current_mechanics_verified","global_event_order_selected","runtime_activation_allowed","release_admitted"):
+            self.assertFalse(q[k])
+        self.assertTrue(q["empirical_deferred"])
+        active=load("management/backlog.json")["active_development"]
+        self.assertEqual(active["item_spell_rune_resolution"]["bounded_acceptance_metrics"],m)
+        self.assertEqual(active["item_single_review"]["latest_gap_counter_observation"]["dimension_counts"],gap["dimension_counts"])

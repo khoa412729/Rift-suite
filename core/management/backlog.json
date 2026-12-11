@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3/C4 multi-component generalization",
+    "active_batch": "C3/C4 bounded non-champion documentary acceptance",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "multi_component_version_boundary_candidate_ci_pending",
+    "status": "bounded_nonchampion_documentary_acceptance_candidate_ci_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact candidate CI and reconcile the bounded documentary closure; preserve remaining source-limited questions, no empirical substitute or champion-phase promotion before acceptance.",
+    "next": "Verify exact four native workflows for acceptance candidate. Once passed, non-champion documentary scope is closed with residuals retained; next champion research under existing C1/C2 scope. No further repeated source sweep without new concrete evidence.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -1974,6 +1974,32 @@
           "new_named_questions": 12,
           "ci": "pending"
         }
+      },
+      "latest_gap_counter_observation": {
+        "baseline": "3c0c45326e1ea0a6a77fd99147c054fea6e859b5",
+        "run_id": 48724623838,
+        "job_id": 149779035985,
+        "documentary_queue_closed": true,
+        "active_document_cells": 0,
+        "active_named_document_issues": 0,
+        "applicability_pending_cells": 0,
+        "dimension_counts": {
+          "exact_current_deferred": 177,
+          "reference_addressed": 1251,
+          "source_limited": 165
+        },
+        "named_issue_counts": {
+          "cross_item_deferred": 2,
+          "empirical_detail_deferred": 12,
+          "historical_resolved": 7,
+          "owner_visible_field_preferred": 1,
+          "reference_addressed": 7,
+          "source_limited": 147
+        },
+        "catalog_candidates": 177,
+        "receipt": "knowledge/item_spell_rune_resolution.json#bounded_nonchampion_acceptance",
+        "all_source_fields_closed": false,
+        "current_admission": false
       }
     },
     "client_tooltip_intake": {
@@ -3764,7 +3790,7 @@
         48711004698,
         48711004709
       ],
-      "status": "multi_component_version_boundary_candidate_ci_pending",
+      "status": "bounded_nonchampion_documentary_acceptance_candidate_ci_pending",
       "receipt": "knowledge/item_spell_rune_resolution.json",
       "metrics": {
         "historical_triples": 81900,
@@ -3839,7 +3865,7 @@
         "exact_current_admissions": 0,
         "new_verified_triple_results": 0
       },
-      "next": "Verify exact candidate CI and reconcile the bounded documentary closure; preserve remaining source-limited questions, no empirical substitute or champion-phase promotion before acceptance.",
+      "next": "Verify exact four native workflows for acceptance candidate. Once passed, non-champion documentary scope is closed with residuals retained; next champion research under existing C1/C2 scope. No further repeated source sweep without new concrete evidence.",
       "acceptance": "Exact partition, targeted references, no inferred outcome, four exact CI pass.",
       "actor_topology_metrics": {
         "candidate_triples": 35711,
@@ -4394,7 +4420,28 @@
         "unique_new_supported_fields": null,
         "exact_current_interaction_admissions": 0,
         "verified_gameplay_results": 0
-      }
+      },
+      "bounded_acceptance_metrics": {
+        "historical_item_identities": 175,
+        "historical_rune_identities": 52,
+        "historical_spell_identities": 9,
+        "single_item_candidate_identities": 177,
+        "pair_domains_reviewed": 6,
+        "triple_routes_classified": 81900,
+        "multi_component_families": 12,
+        "directed_interfaces": 20,
+        "existing_scenarios": 21,
+        "source_local_chains": 10,
+        "source_local_edges": 29,
+        "complete_selection_examples": 5,
+        "combat_rules_reviewed": 37,
+        "combat_hypotheses_reviewed": 10,
+        "repeat_questions_reviewed": 9,
+        "open_source_limited_topic_groups": 7,
+        "exact_current_interaction_admissions": 0,
+        "verified_gameplay_results": 0
+      },
+      "bounded_acceptance_receipt": "knowledge/item_spell_rune_resolution.json#bounded_nonchampion_acceptance"
     }
   }
 }
