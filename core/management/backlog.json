@@ -865,9 +865,9 @@
     "active_batch": "C3/C4 item x rune mechanism research",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "item_rune_ir1_ir2_targeted_candidate_pending",
+    "status": "item_rune_role_expansion_candidate_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Review positive roles and material residuals beyond the targeted findings, then IR3/IR4. No claim all 3783 candidates reviewed.",
+    "next": "Refine broad and unlinked residuals by exact role/field; source-limited and no-special-edge not equivalent to independence. Review concrete owner-priority source conflicts. Native CI pending.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -3076,6 +3076,31 @@
         },
         "state": "targeted_candidate_native_ci_pending",
         "next": "Review positive roles and material residuals beyond the targeted findings, then IR3/IR4. No claim all 3783 candidates reviewed."
+      },
+      "role_expansion": {
+        "baseline": "601bc2c2c9ccc771a7e5daaef0f9b45b21566b31",
+        "receipt": "knowledge/item_rune_resolution.json#role_expansion",
+        "metrics": {
+          "identity_routes_added": 10,
+          "remaining_unrouted_identities": 0,
+          "role_families": 36,
+          "role_context_incidence": 3398,
+          "distinct_role_candidate_pairs": 2798,
+          "role_candidates_outside_initial": 701,
+          "partition": {
+            "targeted_prior": 35,
+            "role_specific_candidate": 2766,
+            "broad_initial_only": 1683,
+            "unlinked_review_required": 4616
+          },
+          "pair_universe": 9100,
+          "conditional_examples_added": 10,
+          "external_pages_reviewed": 3,
+          "exact_current_admissions": 0,
+          "new_verified_pair_results": 0
+        },
+        "state": "candidate_native_ci_pending",
+        "next": "Refine broad and unlinked residuals by exact role/field; source-limited and no-special-edge not equivalent to independence. Review concrete owner-priority source conflicts. Native CI pending."
       }
     }
   }

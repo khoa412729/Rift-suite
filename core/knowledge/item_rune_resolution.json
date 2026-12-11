@@ -2904,5 +2904,1263 @@
   "remaining": "Review positive roles and material residuals beyond the targeted findings, then IR3/IR4. No claim all 3783 candidates reviewed.",
   "empirical_deferred": true,
   "runtime_activation_allowed": false,
-  "release_admitted": false
+  "release_admitted": false,
+  "role_expansion": {
+    "baseline": "601bc2c2c9ccc771a7e5daaef0f9b45b21566b31",
+    "policy": "Root role routing is not a special edge or resolved pair. Explicit item memberships are separate local overlay; no modification of item-pair pools. Broad initial-only and unlinked pairs remain for residual review. Prior targeted findings take precedence for partition counting only.",
+    "source_index": {
+      "p72": {
+        "patch": "7.2",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/"
+      },
+      "p73": {
+        "patch": "7.3",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/"
+      },
+      "p73h": {
+        "patch": "7.3h",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
+      },
+      "owner_mana": {
+        "patch": null,
+        "receipt": "knowledge/consumer_demand.json#rune_manaflow_owner_ui_receipt"
+      },
+      "existing_rune": {
+        "patch": null,
+        "receipt": "knowledge/consumer_demand.json#rune_pair_resolution.conditional_formulas"
+      },
+      "item_qa": {
+        "patch": null,
+        "receipt": "knowledge/item_pair_resolution.json#qa_review"
+      },
+      "p71": {
+        "patch": "7.1",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1/"
+      },
+      "reuse_combat": {
+        "receipt": "knowledge/consumer_demand.json#combat_resolution.rules",
+        "patch": null
+      },
+      "reuse_rune_index": {
+        "receipt": "knowledge/consumer_demand.json#rune_pair_resolution.component_reference_index",
+        "patch": null
+      },
+      "reuse_item_pools": {
+        "receipt": "knowledge/item_pair_resolution.json#root_rule_expansion,scaling_context_expansion,temporal_event_expansion,qa_review",
+        "patch": null
+      }
+    },
+    "identity_routes": [
+      {
+        "entity_id": "item:executioner-s-calling",
+        "role": "physical_damage_wounds",
+        "claim_ids": [
+          "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209"
+        ],
+        "source_refs": [],
+        "boundary": "Historical physical champion damage applies healing reduction; no automatic trigger from true/magic damage or current coefficient.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:immortal-shieldbow",
+        "role": "threshold_self_shield",
+        "claim_ids": [
+          "core-c2c3-7.3g-immortal-shieldbow-rule-20261209",
+          "7.3g-shieldbow-melee",
+          "7.3g-shieldbow-ranged"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "boundary": "7.3 specifies threshold below 35%, 3s shield, 70s cooldown; 7.3g amounts differ. Do not infer same-hit shield ordering.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:sunfire-aegis",
+        "role": "periodic_magic_damage",
+        "claim_ids": [
+          "targeted-7.3-item-sunfire-aegis-effect-rule-20261209",
+          "riftitem-7.3-item-sunfire-aegis-effect-immolate-damage-20261209"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "boundary": "Combat burn has a one-second tick and bonus-HP coefficient; not a basic attack or proof of independent rune counter.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:wit-s-end",
+        "role": "magic_onhit_tenacity_as",
+        "claim_ids": [
+          "accel-7.3-item-wit-s-end-effect-rule-20261209"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "boundary": "Publisher 7.3: 50% AS, 20% tenacity, 40 magic on-hit. Separate stat and packet routes.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:spectral-sickle",
+        "role": "support_economy_adaptive_self_heal",
+        "claim_ids": [
+          "itemdepth2-4.3-item-spectral-sickle-effect-rule-20261209"
+        ],
+        "source_refs": [
+          "item_qa"
+        ],
+        "boundary": "Owner-visible alternative AD/AP, quest, partner and team-active limit override only matching fields; no implied rune gold quest credit.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:black-mist-scythe",
+        "role": "support_upgrade_economy_adaptive_partner",
+        "claim_ids": [
+          "7.3f-scythe-gpm"
+        ],
+        "source_refs": [
+          "item_qa"
+        ],
+        "boundary": "Owner-visible upgrade-only, adaptive alternative and toward-partner speed; not independent starting purchase.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:bulwark-of-the-mountain",
+        "role": "support_upgrade_economy_adaptive_partner",
+        "claim_ids": [
+          "7.3f-bulwark-gpm"
+        ],
+        "source_refs": [
+          "item_qa"
+        ],
+        "boundary": "Owner-visible upgrade-only and partner-specific speed; no automatic global movement modifier.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:yordle-trap",
+        "role": "cc_ally_buff_kill_gold",
+        "claim_ids": [],
+        "source_refs": [
+          "p73"
+        ],
+        "boundary": "7.3 Catcher accepts slow or immobilization; 8/4 s owner duration, 20 movement speed, owner/ally 30/20% AS and inspired kill gold. Distinguish owner/recipient.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:botanist",
+        "role": "plant_economy_cc",
+        "claim_ids": [
+          "runes1-7.1-botanist-effect-rule-20261209",
+          "runes1-7.2-botanist-effect-rule-20261209"
+        ],
+        "source_refs": [
+          "p71",
+          "p72"
+        ],
+        "boundary": "7.2 fruit gold 30; removed Soulflower bonus. Plant slow attribution and item proc credit not established.",
+        "current_admission": false
+      },
+      {
+        "entity_id": "rune:ixtali-seedjar",
+        "role": "plant_trinket_replacement",
+        "claim_ids": [
+          "runes1-7.1-ixtali-seedjar-effect-rule-20261209"
+        ],
+        "source_refs": [
+          "p71"
+        ],
+        "boundary": "7.1 plant seeds from own/allied hit, trinket replaced for 30s, available after 120s; do not assume item haste affects rune cooldown.",
+        "current_admission": false
+      }
+    ],
+    "families": [
+      {
+        "id": "attack_counter",
+        "context": "same_owner",
+        "pool_ids": [
+          "extra_on_hit",
+          "secondary_delivery",
+          "attack_counter_events"
+        ],
+        "explicit_items": [
+          "item:wit-s-end"
+        ],
+        "runes": [
+          "rune:lethal-tempo",
+          "rune:brutal",
+          "rune:empowered-attack",
+          "rune:empowerment",
+          "rune:electrocute",
+          "rune:phase-rush",
+          "rune:chain-assault",
+          "rune:fleet-footwork",
+          "rune:tyrant",
+          "rune:grasp-of-the-undying"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Distinct attack/hit/cast counters; extra packets do not automatically advance counters; source-limited credit.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 140,
+        "current_admission": false
+      },
+      {
+        "id": "as_input",
+        "context": "same_owner",
+        "pool_ids": [
+          "attack_speed",
+          "personal_attack_speed_effect",
+          "ally_as_onhit_buff"
+        ],
+        "explicit_items": [
+          "item:wit-s-end",
+          "item:yordle-trap"
+        ],
+        "runes": [
+          "rune:lethal-tempo",
+          "rune:legend-alacrity",
+          "rune:fleet-footwork"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Separate attack frequency from bonus-AS damage term and cap; conditional shared stat only.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 72,
+        "current_admission": false
+      },
+      {
+        "id": "as_ally",
+        "context": "ally",
+        "pool_ids": [
+          "ally_as_onhit_buff"
+        ],
+        "explicit_items": [
+          "item:yordle-trap"
+        ],
+        "runes": [
+          "rune:lethal-tempo",
+          "rune:legend-alacrity",
+          "rune:fleet-footwork"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Buff recipient AS may be input, not extra rune trigger; recipient class and snapshot.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 6,
+        "current_admission": false
+      },
+      {
+        "id": "as_slow",
+        "context": "opponent",
+        "pool_ids": [
+          "attack_speed_slow"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:lethal-tempo",
+          "rune:legend-alacrity",
+          "rune:fleet-footwork"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Effective AS versus bonus-AS stat; aura range, stacking and cap unresolved.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 6,
+        "current_admission": false
+      },
+      {
+        "id": "critical_eligibility",
+        "context": "same_owner",
+        "pool_ids": [
+          "crit_chance",
+          "ordinary_crit_multiplier",
+          "special_crit",
+          "crit_growth"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:brutal",
+          "rune:empowered-attack",
+          "rune:empowerment",
+          "rune:tyrant",
+          "rune:lethal-tempo",
+          "rune:grasp-of-the-undying",
+          "rune:demolish"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "No crit eligibility inferred for rune packet from triggering attack crit.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 77,
+        "current_admission": false
+      },
+      {
+        "id": "rune_attack_damage_vamp",
+        "context": "same_owner",
+        "pool_ids": [
+          "lifesteal",
+          "omnivamp"
+        ],
+        "explicit_items": [
+          "item:wit-s-end"
+        ],
+        "runes": [
+          "rune:brutal",
+          "rune:empowered-attack",
+          "rune:lethal-tempo",
+          "rune:tyrant",
+          "rune:grasp-of-the-undying"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Attack/on-hit classification, shield/overkill and separate packet eligibility.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 50,
+        "current_admission": false
+      },
+      {
+        "id": "rune_nonattack_damage_vamp",
+        "context": "same_owner",
+        "pool_ids": [
+          "omnivamp"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:aery",
+          "rune:arcane-comet",
+          "rune:chain-assault",
+          "rune:electrocute",
+          "rune:scorch",
+          "rune:cheap-shot",
+          "rune:sudden-impact",
+          "rune:dark-harvest"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Omnivamp damage basis and rune proc eligibility not established by damage alone.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 32,
+        "current_admission": false
+      },
+      {
+        "id": "damage_amp",
+        "context": "same_owner",
+        "pool_ids": [
+          "personal_combat_amp",
+          "true_modifier"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:coup-de-grace",
+          "rune:cut-down",
+          "rune:last-stand",
+          "rune:empowerment",
+          "rune:battle-zeal",
+          "rune:axiom-arcanist",
+          "rune:first-strike"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Qualifying packet, ultimate-only vs general modifier, additive/multiplicative, true-damage exceptions.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 14,
+        "current_admission": false
+      },
+      {
+        "id": "magic_packet_defense",
+        "context": "opponent",
+        "pool_ids": [
+          "magic_resistance",
+          "mr_shred",
+          "target_magic_amp",
+          "flat_magic_pen",
+          "percent_magic_pen"
+        ],
+        "explicit_items": [
+          "item:wit-s-end",
+          "item:sunfire-aegis"
+        ],
+        "runes": [
+          "rune:aery",
+          "rune:arcane-comet",
+          "rune:scorch",
+          "rune:electrocute",
+          "rune:chain-assault"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Apply resistance only if rune damage component is magic; damage-class and shred ownership must be confirmed.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 135,
+        "current_admission": false
+      },
+      {
+        "id": "rune_packet_defense",
+        "context": "opponent",
+        "pool_ids": [
+          "basic_attack_defense",
+          "crit_defense",
+          "self_shield",
+          "spell_denial"
+        ],
+        "explicit_items": [
+          "item:immortal-shieldbow"
+        ],
+        "runes": [
+          "rune:brutal",
+          "rune:empowered-attack",
+          "rune:lethal-tempo",
+          "rune:dark-harvest",
+          "rune:aery",
+          "rune:electrocute",
+          "rune:first-strike"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Flat block, spell denial and absorption are separate; no inferred packet ordering.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 84,
+        "current_admission": false
+      },
+      {
+        "id": "adaptive_to_item",
+        "context": "same_owner",
+        "pool_ids": [
+          "ap_damage_coeff",
+          "ap_heal_coeff",
+          "ap_amplifier",
+          "bonus_ad_damage_coeff",
+          "bonus_ad_defense_coeff",
+          "total_ad_damage_coeff",
+          "total_ad_heal_coeff"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:absolute-focus",
+          "rune:conqueror",
+          "rune:gathering-storm",
+          "rune:eyeball-collector",
+          "rune:hubris",
+          "rune:zombie-ward"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Use selected final AP/AD input and matching basis; not both adaptive alternatives.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 60,
+        "current_admission": false
+      },
+      {
+        "id": "item_ad_ap_to_rune",
+        "context": "same_owner",
+        "pool_ids": [
+          "ap_stat",
+          "ad_stat",
+          "ap_amplifier"
+        ],
+        "explicit_items": [
+          "item:spectral-sickle",
+          "item:black-mist-scythe",
+          "item:bulwark-of-the-mountain"
+        ],
+        "runes": [
+          "rune:aery",
+          "rune:brutal",
+          "rune:chain-assault",
+          "rune:tyrant",
+          "rune:guardian",
+          "rune:font-of-life"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Only documented coefficient terms; no automatic selection of adaptive damage type.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 564,
+        "current_admission": false
+      },
+      {
+        "id": "max_health_to_rune",
+        "context": "same_owner",
+        "pool_ids": [
+          "health_stat"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:demolish",
+          "rune:grasp-of-the-undying",
+          "rune:guardian",
+          "rune:courage-of-the-colossus",
+          "rune:font-of-life",
+          "rune:nullifying-orb"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Explicit max/bonus health coefficient required; no arbitrary max HP substitute.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 372,
+        "current_admission": false
+      },
+      {
+        "id": "rune_health_to_item",
+        "context": "same_owner",
+        "pool_ids": [
+          "health_damage_bonus",
+          "health_damage_own_max",
+          "health_heal_own_max",
+          "health_shield_bonus",
+          "health_shield_max"
+        ],
+        "explicit_items": [
+          "item:sunfire-aegis"
+        ],
+        "runes": [
+          "rune:grasp-of-the-undying",
+          "rune:overgrowth"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "External health gain is conditional input; preserve classification and snapshot.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 24,
+        "current_admission": false
+      },
+      {
+        "id": "enemy_hp_threshold",
+        "context": "opponent",
+        "pool_ids": [
+          "health_stat",
+          "health_damage_target_current",
+          "health_damage_target_max",
+          "health_damage_target_bonus"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:cut-down",
+          "rune:coup-de-grace",
+          "rune:dark-harvest",
+          "rune:tyrant"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Target HP pool versus ratio threshold; no first-hit order.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 264,
+        "current_admission": false
+      },
+      {
+        "id": "self_threshold",
+        "context": "same_owner",
+        "pool_ids": [
+          "self_shield",
+          "combat_exit_recovery",
+          "health_stat"
+        ],
+        "explicit_items": [
+          "item:immortal-shieldbow"
+        ],
+        "runes": [
+          "rune:absolute-focus",
+          "rune:last-stand",
+          "rune:nullifying-orb",
+          "rune:revitalize",
+          "rune:second-wind"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Health before/after damage, triggering shield and restoration; no automatic order.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 340,
+        "current_admission": false
+      },
+      {
+        "id": "mana_growth",
+        "context": "same_owner",
+        "pool_ids": [
+          "max_mana_to_ad",
+          "max_mana_to_ap",
+          "max_mana_to_damage",
+          "max_mana_to_shield",
+          "max_mana_to_ally_heal",
+          "max_mana_to_heal_shield_power"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:manaflow-band"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Permanent max mana delta can feed eligible coefficient; mana restoration separate.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 6,
+        "current_admission": false
+      },
+      {
+        "id": "mana_triggers",
+        "context": "same_owner",
+        "pool_ids": [
+          "mana_charge_events",
+          "mana_refund",
+          "mana_spend_heal"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:manaflow-band",
+          "rune:fleet-footwork",
+          "rune:triumph"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Cost/spend versus restore versus hit; no shared charge credit.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 30,
+        "current_admission": false
+      },
+      {
+        "id": "heal_amplification",
+        "context": "same_owner",
+        "pool_ids": [
+          "heal_shield_power",
+          "lifesteal",
+          "omnivamp",
+          "periodic_ally_heal"
+        ],
+        "explicit_items": [
+          "item:spectral-sickle"
+        ],
+        "runes": [
+          "rune:revitalize"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Check source/recipient, heal vs shield, missing health clamp; not assume stacking composition.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 18,
+        "current_admission": false
+      },
+      {
+        "id": "rune_heal_power",
+        "context": "same_owner",
+        "pool_ids": [
+          "heal_shield_power"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:fleet-footwork",
+          "rune:conqueror",
+          "rune:grasp-of-the-undying",
+          "rune:font-of-life",
+          "rune:second-wind",
+          "rune:triumph",
+          "rune:guardian",
+          "rune:aery",
+          "rune:courage-of-the-colossus",
+          "rune:nullifying-orb"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Heal/shield power candidate only if effect class eligible.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 70,
+        "current_admission": false
+      },
+      {
+        "id": "heal_suppression",
+        "context": "opponent",
+        "pool_ids": [
+          "wounds",
+          "wounds_extra"
+        ],
+        "explicit_items": [
+          "item:executioner-s-calling"
+        ],
+        "runes": [
+          "rune:fleet-footwork",
+          "rune:conqueror",
+          "rune:grasp-of-the-undying",
+          "rune:font-of-life",
+          "rune:second-wind",
+          "rune:triumph",
+          "rune:legend-bloodline",
+          "rune:revitalize"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Healing reduction vs shield suppression; actual application and duration, same-event order.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 48,
+        "current_admission": false
+      },
+      {
+        "id": "shield_suppression",
+        "context": "opponent",
+        "pool_ids": [
+          "shield_suppression"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:guardian",
+          "rune:aery",
+          "rune:courage-of-the-colossus",
+          "rune:nullifying-orb",
+          "rune:revitalize"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Existing shield and new shield are separate under documented first application rule.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 5,
+        "current_admission": false
+      },
+      {
+        "id": "ally_heal_chain",
+        "context": "same_owner",
+        "pool_ids": [
+          "other_ally_effect",
+          "ally_heal_chain_source",
+          "ally_ap_haste_buff",
+          "ally_as_onhit_buff",
+          "damage_after_heal_chain"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:aery",
+          "rune:guardian",
+          "rune:font-of-life"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Qualifying other-ally effect, no recursive proc assumption; Harmonic and Staff are not damage payloads.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 18,
+        "current_admission": false
+      },
+      {
+        "id": "ally_recipient",
+        "context": "ally",
+        "pool_ids": [
+          "other_ally_effect",
+          "ally_protection",
+          "ally_ap_haste_buff",
+          "ally_as_onhit_buff",
+          "periodic_ally_heal"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:revitalize",
+          "rune:guardian",
+          "rune:aery",
+          "rune:font-of-life"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Recipient vs caster amplification and shield/heal attribution; no cross-owner assumed stacking.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 32,
+        "current_admission": false
+      },
+      {
+        "id": "resistance_input",
+        "context": "same_owner",
+        "pool_ids": [
+          "armor",
+          "magic_resistance",
+          "resistance_ramp"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:ice-overlord",
+          "rune:unshakeable",
+          "rune:perseverance"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Armor/MR separate, no recursive percentage calculation.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 105,
+        "current_admission": false
+      },
+      {
+        "id": "resistance_damage",
+        "context": "opponent",
+        "pool_ids": [
+          "armor_shred",
+          "mr_shred",
+          "flat_armor_pen",
+          "percent_armor_pen",
+          "flat_magic_pen",
+          "percent_magic_pen"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:ice-overlord",
+          "rune:unshakeable",
+          "rune:perseverance"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Target reduction vs attacker penetration; bonus/total basis and order unresolved.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 54,
+        "current_admission": false
+      },
+      {
+        "id": "cc_source",
+        "context": "same_owner",
+        "pool_ids": [
+          "slow_delivery",
+          "cc_mark",
+          "immobilization_response"
+        ],
+        "explicit_items": [
+          "item:yordle-trap"
+        ],
+        "runes": [
+          "rune:cheap-shot",
+          "rune:courage-of-the-colossus",
+          "rune:ice-overlord",
+          "rune:botanist"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Impairment vs immobilization; plant attribution and damage timing not inferred.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 40,
+        "current_admission": false
+      },
+      {
+        "id": "cc_recipient",
+        "context": "opponent",
+        "pool_ids": [
+          "slow_delivery",
+          "self_cleanse",
+          "ally_cleanse",
+          "spell_denial",
+          "tenacity_stat",
+          "slow_resistance"
+        ],
+        "explicit_items": [
+          "item:wit-s-end"
+        ],
+        "runes": [
+          "rune:perseverance",
+          "rune:unshakeable",
+          "rune:phase-rush",
+          "rune:ice-overlord",
+          "rune:cheap-shot"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Slow resistance vs tenacity vs cleanse; do not remove all debuffs by analogy.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 90,
+        "current_admission": false
+      },
+      {
+        "id": "mobility",
+        "context": "same_owner",
+        "pool_ids": [
+          "movement_stat",
+          "personal_movement_effect",
+          "energized_items"
+        ],
+        "explicit_items": [
+          "item:black-mist-scythe",
+          "item:bulwark-of-the-mountain",
+          "item:yordle-trap"
+        ],
+        "runes": [
+          "rune:celerity",
+          "rune:phase-rush",
+          "rune:fleet-footwork",
+          "rune:nimbus-cloak",
+          "rune:relentless-hunter"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Speed stat, out-of-combat and toward-partner conditions; no movement charge rate without source.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 175,
+        "current_admission": false
+      },
+      {
+        "id": "relocation",
+        "context": "same_owner",
+        "pool_ids": [
+          "personal_movement_effect"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:sudden-impact",
+          "rune:hextech-flashtraption"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Speed alone is not dash/blink; exact item relocation predicate must be supported; candidate only.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 26,
+        "current_admission": false
+      },
+      {
+        "id": "ability_haste",
+        "context": "same_owner",
+        "pool_ids": [
+          "ability_haste_stat",
+          "basic_haste",
+          "ultimate_haste"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:legend-haste",
+          "rune:transcendence",
+          "rune:phase-rush",
+          "rune:axiom-arcanist"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Distinct haste channels; generic haste not item cooldown reduction.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 204,
+        "current_admission": false
+      },
+      {
+        "id": "refund_events",
+        "context": "same_owner",
+        "pool_ids": [
+          "attack_cd_recovery",
+          "cc_haste",
+          "basic_ability_cast_trigger",
+          "takedown_effect"
+        ],
+        "explicit_items": [],
+        "runes": [
+          "rune:transcendence",
+          "rune:phase-rush",
+          "rune:axiom-arcanist"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Remaining vs initial cooldown, ability vs item, triggering hit and kill/assist.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 63,
+        "current_admission": false
+      },
+      {
+        "id": "takedown",
+        "context": "same_owner",
+        "pool_ids": [
+          "takedown_effect",
+          "enemy_death_branch"
+        ],
+        "explicit_items": [
+          "item:yordle-trap"
+        ],
+        "runes": [
+          "rune:triumph",
+          "rune:dark-harvest",
+          "rune:hubris",
+          "rune:eyeball-collector",
+          "rune:legend-alacrity",
+          "rune:legend-bloodline",
+          "rune:legend-haste",
+          "rune:relentless-hunter",
+          "rune:axiom-arcanist"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Kill vs assist vs epic monster, credit and cooldown; no universal takedown semantics.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 72,
+        "current_admission": false
+      },
+      {
+        "id": "combat_clock",
+        "context": "same_owner",
+        "pool_ids": [
+          "combat_ramp",
+          "combat_exit_recovery",
+          "periodic_enemy_damage"
+        ],
+        "explicit_items": [
+          "item:sunfire-aegis"
+        ],
+        "runes": [
+          "rune:conqueror",
+          "rune:battle-zeal",
+          "rune:first-strike",
+          "rune:grasp-of-the-undying",
+          "rune:phase-rush",
+          "rune:electrocute"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Separate enter/exit, timer and per-event credit; tick not independent cast.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 78,
+        "current_admission": false
+      },
+      {
+        "id": "support_economy",
+        "context": "same_owner",
+        "pool_ids": [],
+        "explicit_items": [
+          "item:spectral-sickle",
+          "item:black-mist-scythe",
+          "item:bulwark-of-the-mountain",
+          "item:yordle-trap"
+        ],
+        "runes": [
+          "rune:first-strike",
+          "rune:botanist",
+          "rune:zombie-ward",
+          "rune:ixtali-seedjar"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Separate gold channels, quest eligible credit and ward/plant attribution; no special economy multiplier inferred.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 16,
+        "current_admission": false
+      },
+      {
+        "id": "plant_context",
+        "context": "same_owner",
+        "pool_ids": [],
+        "explicit_items": [
+          "item:spectral-sickle",
+          "item:black-mist-scythe",
+          "item:bulwark-of-the-mountain",
+          "item:yordle-trap"
+        ],
+        "runes": [
+          "rune:botanist",
+          "rune:ixtali-seedjar"
+        ],
+        "rune_ref": "reuse_rune_index",
+        "item_ref": "reuse_item_pools",
+        "explicit_route_ref": "identity_routes",
+        "boundary": "Plant and trinket routes separate from support quest; no item haste or gold interaction without evidence.",
+        "remaining": "Exact eligibility, timing and exceptions require field-specific evidence; do not promote this group to pair results.",
+        "candidate_incidence": 8,
+        "current_admission": false
+      }
+    ],
+    "conditional_examples": [
+      {
+        "id": "sunfire_bonus_hp",
+        "item": "item:sunfire-aegis",
+        "rune": "rune:overgrowth",
+        "claim_id": "riftitem-7.3-item-sunfire-aegis-effect-immolate-damage-20261209",
+        "source_patch": "7.3",
+        "input": 100,
+        "coefficient": 0.015,
+        "result": 1.5,
+        "condition": "supplied eligible bonus HP; marginal raw magic per tick",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "brutal_bonus_ad",
+        "item": "item:long-sword",
+        "rune": "rune:brutal",
+        "claim_id": "family-7.2-rune-brutal-damage-bonus-ad-ratio-20261209",
+        "source_patch": "7.2",
+        "input": 40,
+        "coefficient": 0.06,
+        "result": 2.4,
+        "condition": "supplied eligible bonus AD; raw rune packet delta",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "brutal_ap",
+        "item": "item:rabadon-s-deathcap",
+        "rune": "rune:brutal",
+        "claim_id": "family-7.2-rune-brutal-damage-ap-ratio-20261209",
+        "source_patch": "7.2",
+        "input": 100,
+        "coefficient": 0.03,
+        "result": 3,
+        "condition": "supplied eligible final AP; raw rune packet delta",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "guardian_bonus_health",
+        "item": "item:heartsteel",
+        "rune": "rune:guardian",
+        "claim_id": "runes5-7.2-guardian-shield-bonus-health-ratio-20261209",
+        "source_patch": "7.2",
+        "input": 250,
+        "coefficient": 0.06,
+        "result": 15,
+        "condition": "supplied eligible bonus HP; raw shield delta",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "font_ap",
+        "item": "item:staff-of-flowing-water",
+        "rune": "rune:font-of-life",
+        "claim_id": "runes5-7.2-font-of-life-healing-ally-owner-ap-ratio-20261209",
+        "source_patch": "7.2",
+        "input": 30,
+        "coefficient": 0.05,
+        "result": 1.5,
+        "condition": "supplied eligible final AP; raw ally-heal delta",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "axiom_refund",
+        "item": "item:experimental-hexplate",
+        "rune": "rune:axiom-arcanist",
+        "claim_id": "runes4-6.3a-axiom-arcanist-effect-ultimate-remaining-cooldown-refund-20261209",
+        "source_patch": "6.3a",
+        "input": 40,
+        "coefficient": 0.07,
+        "result": 2.8000000000000003,
+        "condition": "supplied remaining ultimate cooldown; seconds refunded, not item cooldown",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "transcendence_refund",
+        "item": "item:navori-quickblades",
+        "rune": "rune:transcendence",
+        "claim_id": "runes5-7.2-transcendence-effect-on-hit-cooldown-refund-20261209",
+        "source_patch": "7.2",
+        "input": 10,
+        "coefficient": 0.08,
+        "result": 0.8,
+        "condition": "supplied eligible refund basis; seconds refunded; not same-event order",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "phase_rush_refund",
+        "item": "item:spear-of-shojin",
+        "rune": "rune:phase-rush",
+        "claim_id": "runes6-3.5-phase-rush-effect-basic-cooldown-remaining-refund-20261209",
+        "source_patch": "3.5",
+        "input": 8,
+        "coefficient": 0.2,
+        "result": 1.6,
+        "condition": "historical basic ability remaining cooldown; seconds refunded",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "first_strike_gold_melee",
+        "item": "item:spectral-sickle",
+        "rune": "rune:first-strike",
+        "claim_id": "runes4-7.2-first-strike-effect-gold-conversion-melee-20261209",
+        "source_patch": "7.2",
+        "input": 100,
+        "coefficient": 0.6,
+        "result": 60,
+        "condition": "supplied eligible First Strike conversion basis; not support quest credit",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "first_strike_gold_ranged",
+        "item": "item:spectral-sickle",
+        "rune": "rune:first-strike",
+        "claim_id": "runes4-7.2-first-strike-effect-gold-conversion-ranged-20261209",
+        "source_patch": "7.2",
+        "input": 100,
+        "coefficient": 0.45,
+        "result": 45,
+        "condition": "supplied eligible First Strike conversion basis; not support quest credit",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "metrics": {
+      "identity_routes_added": 10,
+      "remaining_unrouted_identities": 0,
+      "role_families": 36,
+      "role_context_incidence": 3398,
+      "distinct_role_candidate_pairs": 2798,
+      "role_candidates_outside_initial": 701,
+      "partition": {
+        "targeted_prior": 35,
+        "role_specific_candidate": 2766,
+        "broad_initial_only": 1683,
+        "unlinked_review_required": 4616
+      },
+      "pair_universe": 9100,
+      "conditional_examples_added": 10,
+      "external_pages_reviewed": 3,
+      "exact_current_admissions": 0,
+      "new_verified_pair_results": 0
+    },
+    "source_review": [
+      {
+        "ref": "p73",
+        "sections": [
+          "At Wit's End",
+          "Immortal Shieldbow",
+          "Yordle Trap"
+        ],
+        "finding": "Confirm separate on-hit/stat, threshold shield, and slow OR immobilization buff predicates."
+      },
+      {
+        "ref": "p72",
+        "sections": [
+          "Botanist",
+          "Transcendence",
+          "Font of Life",
+          "Brutal"
+        ],
+        "finding": "Fruit gold versus prior plant effect, refund and heal/damage coefficients; no event order."
+      },
+      {
+        "ref": "p71",
+        "sections": [
+          "Botanist",
+          "Ixtali Seedjar"
+        ],
+        "finding": "Plant seed, trinket replacement, early time gate; no automatic shop item connection."
+      }
+    ],
+    "remaining": "Refine broad and unlinked residuals by exact role/field; source-limited and no-special-edge not equivalent to independence. Review concrete owner-priority source conflicts. Native CI pending.",
+    "current_admission": false,
+    "runtime_activation_allowed": false
+  }
 }
