@@ -5,6 +5,9 @@ from math import ceil, isfinite, prod
 from functools import wraps
 from .mechanics import YiState, UnsupportedMechanic, finite, nonnegative, r_attack_speed_bonus
 
+BUFF_KINDS = ("ad","ap","attack_speed","movement_speed","damage_amp","attack_range","tenacity")
+
+
 def resistance_multiplier(resistance):
     r = finite(resistance, "resistance")
     return 100 / (100 + r) if r >= 0 else 2 - 100 / (100 - r)
@@ -412,7 +415,7 @@ class Combat:
         self._alive()
         if not self.policy.extended_yi:
             raise UnsupportedMechanic("ally buffs require extended profile")
-        if not isinstance(name,str) or not name or kind not in ("ad","ap","attack_speed","movement_speed","damage_amp","attack_range","tenacity") or type(duration) is not int or duration<=0:
+        if not isinstance(name,str) or not name or kind not in BUFF_KINDS or type(duration) is not int or duration<=0:
             raise ValueError("buff configuration")
         nonnegative(amount,"buff amount")
         if kind=="tenacity" and amount>1:
@@ -522,7 +525,7 @@ class Combat:
         if not isinstance(self._buffs,dict):
             raise ValueError("buff state")
         for name,entry in self._buffs.items():
-            if not isinstance(name,str) or not name or not isinstance(entry,tuple) or len(entry)!=3 or type(entry[0]) is not int or entry[0]<=y.now or entry[1] not in ("ad","ap","attack_speed","movement_speed","damage_amp","attack_range","tenacity"):
+            if not isinstance(name,str) or not name or not isinstance(entry,tuple) or len(entry)!=3 or type(entry[0]) is not int or entry[0]<=y.now or entry[1] not in BUFF_KINDS:
                 raise ValueError("buff state")
             nonnegative(entry[2],"buff amount")
             if entry[1]=="tenacity" and entry[2]>1: raise ValueError("tenacity fraction")
@@ -531,6 +534,9 @@ class Combat:
             nonnegative(self._bonus(kind,y.now),"buff total")
         if not isinstance(self._proc_ready,dict) or not set(self._proc_ready)<={p.name for p in self.procs} or any(type(v) is not int or v<0 for v in self._proc_ready.values()):
             raise ValueError("proc cooldown state")
+
+    def _recipient(self, target):
+        return self.self_target if target is None else self._target(target)
 
     def _target(self, name):
         if not isinstance(name,str) or name not in self.targets or self.targets[name].hp <= 0:
@@ -721,7 +727,7 @@ class Combat:
 
     @atomic
     def grant_timed_shield(self,target,name,amount,duration,kind="all",blocks_control=False):
-        t=self.self_target if target is None else self._target(target)
+        t=self._recipient(target)
         if t is None or t.hp<=0 or type(duration) is not int or duration<=0:
             raise ValueError("recipient or duration")
         if any(s.name==name for s in t.timed_shields):
@@ -741,7 +747,7 @@ class Combat:
 
     @atomic
     def grant_resistance_buff(self,target,name,kind,amount,duration):
-        t=self.self_target if target is None else self._target(target)
+        t=self._recipient(target)
         if t is None or t.hp<=0 or not isinstance(name,str) or not name or name in t.resistance_buffs or kind not in ("armor","mr") or type(duration) is not int or duration<=0:
             raise ValueError("resistance buff configuration")
         nonnegative(amount,"resistance bonus")
@@ -759,7 +765,7 @@ class Combat:
 
     @atomic
     def grant_spell_shield(self,target,duration):
-        t=self.self_target if target is None else self._target(target)
+        t=self._recipient(target)
         if t is None or t.hp<=0 or type(duration) is not int or duration<=0 or t.spell_shield_until>self.yi.now:
             raise ValueError("spell shield configuration")
         t.spell_shield_until=self.yi.now+duration
@@ -767,7 +773,7 @@ class Combat:
 
     @atomic
     def grant_directional(self,target,duration,reduction,source_side=None):
-        t=self.self_target if target is None else self._target(target)
+        t=self._recipient(target)
         if t is None or t.hp<=0 or type(duration) is not int or duration<=0 or source_side not in (None,"front","rear") or t.directional(self.yi.now):
             raise ValueError("directional configuration")
         if nonnegative(reduction,"directional reduction")>1:
@@ -779,7 +785,7 @@ class Combat:
 
     @atomic
     def directional_side(self,target,source_side):
-        t=self.self_target if target is None else self._target(target)
+        t=self._recipient(target)
         if t is None or t.hp<=0 or source_side not in ("front","rear") or not t.directional(self.yi.now):
             raise ValueError("directional side configuration")
         t.directional_guard=(*t.directional_guard[:2],source_side)
@@ -798,7 +804,7 @@ class Combat:
 
     @atomic
     def grant_defense(self,target,kind,duration,floor=None):
-        t=self.self_target if target is None else self._target(target)
+        t=self._recipient(target)
         if t is None or t.hp<=0 or kind not in ("untargetable","damage_immunity","death_floor") or type(duration) is not int or duration<=0:
             raise ValueError("defense configuration")
         if t.defense(kind,self.yi.now):
@@ -819,7 +825,7 @@ class Combat:
 
     @atomic
     def grant_attack_guard(self,target,kind,duration):
-        t=self.self_target if target is None else self._target(target)
+        t=self._recipient(target)
         if t is None or t.hp<=0 or kind not in ("dodge","block") or type(duration) is not int or duration<=0:
             raise ValueError("attack guard configuration")
         if t.attack_guards.get(kind,0)>self.yi.now:

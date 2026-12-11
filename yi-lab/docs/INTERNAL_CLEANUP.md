@@ -12,3 +12,15 @@ Baseline: `bf2d35d1bf2e99e383695742121fcfdaf1715f45`. Scope: Yi Lab only; behavi
 - DEFER: isolated Core worker hash implementation (separate execution boundary), broader combat/timing dedup and legacy removal until semantic equivalence and consumer usage are proven. No claim of exhaustive redundancy elimination.
 
 Added tests for identity parity including Unicode, invalid numbers, review grouping, import compatibility and metadata delegation. Native CI required on exact candidate; local native execution unavailable via GitHub connector. Rollback: revert this commit only.
+
+## Follow-up — combat/timing and documentation
+
+Baseline `608666bc9cd976cde4fb6b097ae581d3ca1554bc`: all four workflows PASS (Yi 48783396415, Core 48783396364, Lab 48783396341, Strategy 48783396326).
+
+- MERGE: shared buff-kind list across combat validation, application and timing zones. Preserve profile gates, error messages and independent runtime checks.
+- MERGE: 7 identical optional-self recipient lookups into Combat._recipient; preserve lookup errors and each caller's distinct checks.
+- MERGE: periodic schedule input bounds and tick consumption; preserve damage/heal order, expiry, trace names and payloads. Deduplicate DOT defeated-recipient check and cancellation trace; when target is None the recipient is self, so the previous extra target-is-not-None condition is redundant.
+- REPLACE: chronological README (7808 characters) with a current navigation index (3889 characters). Detailed milestone docs, evidence and Git history retained. No removal of research files or compatibility interfaces.
+- KEEP: distinct timed and combat transaction scopes, explicit model constants, version-specific source references, and generic interaction fixtures. Do not deduplicate by superficially matching coefficient values or change model assumptions.
+
+Native regression includes existing periodic order, partition, failure rollback, zone/guard and historical parity tests plus new helper and mixed schedule checks. No local native execution available through connector; CI required. Revert follow-up commit only to roll back.
