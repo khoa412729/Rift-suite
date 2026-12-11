@@ -2435,5 +2435,1803 @@
     ],
     "runtime_activation_allowed": false,
     "release_admitted": false
+  },
+  "event_channel_review": {
+    "baseline": "889384a21e1a3f74493807e1295d4e523caf8429",
+    "policy": "Manual semantic channel tags derived from named role-family questions and coefficient inputs in existing receipts. Multiple tags are screening dimensions, not positive event eligibility. Overlays and targeted records not typed in this projection remain untyped; no shared channel does not establish independence. Actor relation is screened first; shared channel means at least two edge references address a common question, not that the same event or recipient is established. All 453 coarse actor signatures have semantic routing; event order, stacking, exact patch and eligibility remain source-limited unless individually documented.",
+    "role_channel_tags": {
+      "item_rune": {
+        "role:attack_counter": [
+          "attack"
+        ],
+        "role:as_input": [
+          "attack",
+          "stat"
+        ],
+        "role:as_ally": [
+          "attack",
+          "stat"
+        ],
+        "role:as_slow": [
+          "attack",
+          "stat"
+        ],
+        "role:critical_eligibility": [
+          "attack",
+          "damage"
+        ],
+        "role:rune_attack_damage_vamp": [
+          "attack",
+          "damage",
+          "heal"
+        ],
+        "role:health_scaling_attack": [
+          "attack",
+          "damage",
+          "health"
+        ],
+        "role:rune_nonattack_damage_vamp": [
+          "damage",
+          "heal"
+        ],
+        "role:damage_amp": [
+          "damage"
+        ],
+        "role:magic_packet_defense": [
+          "damage"
+        ],
+        "role:rune_packet_defense": [
+          "damage",
+          "shield"
+        ],
+        "role:resistance_damage": [
+          "damage"
+        ],
+        "role:owner_magic_pen": [
+          "damage"
+        ],
+        "role:ally_mr_shred": [
+          "damage"
+        ],
+        "role:owner_physical_pen": [
+          "damage"
+        ],
+        "role:target_physical_defense": [
+          "damage"
+        ],
+        "role:ally_armor_shred": [
+          "damage"
+        ],
+        "role:rune_damage_to_combat_items": [
+          "damage",
+          "combat"
+        ],
+        "role:damage_to_helia": [
+          "damage"
+        ],
+        "role:damage_to_wounds": [
+          "damage",
+          "heal"
+        ],
+        "role:rune_amp_item_damage": [
+          "damage"
+        ],
+        "role:deferred_damage_threshold": [
+          "damage",
+          "health",
+          "shield"
+        ],
+        "role:adaptive_to_item": [
+          "stat"
+        ],
+        "role:item_ad_ap_to_rune": [
+          "stat"
+        ],
+        "role:max_health_to_rune": [
+          "stat",
+          "health"
+        ],
+        "role:rune_health_to_item": [
+          "stat",
+          "health"
+        ],
+        "role:mana_growth": [
+          "stat",
+          "mana"
+        ],
+        "role:resistance_input": [
+          "stat"
+        ],
+        "role:ally_buff_stat": [
+          "stat"
+        ],
+        "role:enemy_hp_threshold": [
+          "health"
+        ],
+        "role:self_threshold": [
+          "health",
+          "shield"
+        ],
+        "role:recipient_health_sustain": [
+          "health",
+          "heal"
+        ],
+        "role:heal_amplification": [
+          "heal"
+        ],
+        "role:rune_heal_power": [
+          "heal",
+          "shield"
+        ],
+        "role:heal_suppression": [
+          "heal"
+        ],
+        "role:ally_heal_chain": [
+          "heal"
+        ],
+        "role:ally_recipient": [
+          "heal",
+          "shield"
+        ],
+        "role:shield_suppression": [
+          "shield"
+        ],
+        "role:impairment_shield": [
+          "shield",
+          "control"
+        ],
+        "role:mana_triggers": [
+          "mana"
+        ],
+        "role:cc_source": [
+          "control"
+        ],
+        "role:cc_recipient": [
+          "control",
+          "movement"
+        ],
+        "role:receiver_tenacity": [
+          "control",
+          "movement"
+        ],
+        "role:receiver_cleanse": [
+          "control"
+        ],
+        "role:ally_cleanse": [
+          "control"
+        ],
+        "role:rune_to_cc_consumers": [
+          "control"
+        ],
+        "role:mobility": [
+          "movement"
+        ],
+        "role:move_buff_recipient": [
+          "movement"
+        ],
+        "role:relocation": [
+          "relocation"
+        ],
+        "role:ability_haste": [
+          "cooldown"
+        ],
+        "role:refund_events": [
+          "cooldown",
+          "kill"
+        ],
+        "role:takedown": [
+          "kill"
+        ],
+        "role:combat_clock": [
+          "combat"
+        ],
+        "role:support_economy": [
+          "economy",
+          "objects"
+        ],
+        "role:plant_context": [
+          "economy",
+          "objects"
+        ],
+        "stat:ap_stat:damage.ap_ratio": [
+          "stat",
+          "damage"
+        ],
+        "stat:ap_stat:shield.ap_ratio": [
+          "stat",
+          "shield"
+        ],
+        "stat:ap_stat:healing.ally_owner_ap_ratio": [
+          "stat",
+          "heal"
+        ],
+        "stat:ad_stat:damage.bonus_ad_ratio": [
+          "stat",
+          "damage"
+        ],
+        "stat:health_stat:damage.melee_max_health_ratio": [
+          "stat",
+          "damage"
+        ],
+        "stat:health_stat:damage.ranged_max_health_ratio": [
+          "stat",
+          "damage"
+        ],
+        "stat:health_stat:shield.bonus_health_ratio": [
+          "stat",
+          "heal"
+        ],
+        "stat:health_stat:shield.max_health_ratio": [
+          "stat",
+          "heal"
+        ],
+        "stat:health_stat:healing.ally_owner_max_health_ratio": [
+          "stat",
+          "heal"
+        ]
+      },
+      "item_spell": {
+        "role:crimson_spell_cast": [
+          "cast",
+          "cooldown",
+          "movement"
+        ],
+        "role:spell_ability_boundary": [
+          "cast",
+          "cooldown",
+          "attack",
+          "mana"
+        ],
+        "role:ionian_scope": [
+          "cooldown"
+        ],
+        "role:smite_raw_stat": [
+          "stat"
+        ],
+        "role:smite_stat_conversion": [
+          "stat",
+          "mana"
+        ],
+        "role:smite_ally_stats": [
+          "stat"
+        ],
+        "role:smite_damage_proc": [
+          "damage",
+          "attack",
+          "combat"
+        ],
+        "role:ignite_absorb": [
+          "damage",
+          "shield"
+        ],
+        "role:spell_damage_amp": [
+          "damage"
+        ],
+        "role:exhaust_outgoing": [
+          "damage"
+        ],
+        "role:defense_packet": [
+          "damage",
+          "attack"
+        ],
+        "role:spell_kill_credit": [
+          "damage",
+          "kill",
+          "combat"
+        ],
+        "role:smite_kill_economy": [
+          "kill",
+          "economy"
+        ],
+        "role:support_jungle_bounty": [
+          "kill",
+          "economy"
+        ],
+        "role:smite_jungle_speed": [
+          "movement",
+          "combat"
+        ],
+        "role:smite_speed_recipient": [
+          "movement"
+        ],
+        "role:move_owner": [
+          "movement"
+        ],
+        "role:move_ally": [
+          "movement"
+        ],
+        "role:move_enemy": [
+          "movement",
+          "control"
+        ],
+        "role:exhaust_receiver": [
+          "movement",
+          "control"
+        ],
+        "role:smite_sustain": [
+          "heal",
+          "health"
+        ],
+        "role:heal_shield_caster": [
+          "heal",
+          "shield",
+          "health"
+        ],
+        "role:heal_other_ally": [
+          "heal",
+          "health"
+        ],
+        "role:heal_received": [
+          "heal",
+          "shield",
+          "health"
+        ],
+        "role:heal_wounds": [
+          "heal",
+          "health"
+        ],
+        "role:ignite_wounds_owner": [
+          "heal"
+        ],
+        "role:ignite_wounds_ally": [
+          "heal"
+        ],
+        "role:ignite_sustain": [
+          "heal",
+          "health"
+        ],
+        "role:personal_shield": [
+          "shield",
+          "health"
+        ],
+        "role:shield_counter": [
+          "shield"
+        ],
+        "role:cleanse_self": [
+          "control"
+        ],
+        "role:cleanse_ally": [
+          "control"
+        ],
+        "role:cleanse_enemy_cc": [
+          "control"
+        ],
+        "role:exhaust_cc_consumer": [
+          "control"
+        ],
+        "role:relocation_item": [
+          "relocation"
+        ],
+        "role:teleport_objects": [
+          "relocation",
+          "objects"
+        ],
+        "stat:ad_stat:burn.bonus_ad_ratio": [
+          "stat",
+          "damage"
+        ],
+        "stat:ap_stat:burn.ap_ratio": [
+          "stat",
+          "damage"
+        ],
+        "stat:armor:burn.bonus_armor_ratio": [
+          "stat",
+          "damage"
+        ],
+        "stat:magic_resistance:burn.bonus_magic_resistance_ratio": [
+          "stat",
+          "damage"
+        ],
+        "stat:health_stat:burn.bonus_health_ratio": [
+          "stat",
+          "damage"
+        ]
+      },
+      "rune_spell": {
+        "rule:nimbus_cast": [
+          "cast",
+          "cooldown",
+          "movement"
+        ],
+        "rule:spell_trigger_specific": [
+          "cast",
+          "damage",
+          "attack"
+        ],
+        "rule:hexflash_channel_interrupt": [
+          "cast",
+          "control",
+          "combat"
+        ],
+        "rule:flash_proc_boundary": [
+          "cast",
+          "relocation",
+          "attack"
+        ],
+        "rule:teleport_proc_boundary": [
+          "cast",
+          "relocation",
+          "attack"
+        ],
+        "rule:heal_proc_boundary": [
+          "cast",
+          "attack"
+        ],
+        "rule:ghost_hexflash_channel": [
+          "cast",
+          "combat"
+        ],
+        "rule:hexflash_replacement": [
+          "cooldown",
+          "relocation"
+        ],
+        "rule:spell_haste_boundary": [
+          "cooldown"
+        ],
+        "rule:axiom_spell_scope": [
+          "cooldown",
+          "heal",
+          "shield",
+          "damage"
+        ],
+        "rule:spell_takedown": [
+          "cooldown",
+          "kill"
+        ],
+        "rule:ghost_takedown": [
+          "cooldown",
+          "kill"
+        ],
+        "rule:relocation_damage": [
+          "relocation",
+          "damage"
+        ],
+        "rule:relocation_charge": [
+          "relocation",
+          "movement"
+        ],
+        "rule:relocation_combat": [
+          "relocation",
+          "combat"
+        ],
+        "rule:teleport_ward_target": [
+          "relocation",
+          "objects"
+        ],
+        "rule:teleport_interrupt": [
+          "relocation",
+          "control"
+        ],
+        "rule:flash_guardian_range": [
+          "relocation",
+          "shield"
+        ],
+        "rule:flash_ice_zone_exit": [
+          "relocation",
+          "movement",
+          "control"
+        ],
+        "rule:speed_stack": [
+          "movement"
+        ],
+        "rule:ally_speed": [
+          "movement"
+        ],
+        "rule:charge_speed": [
+          "movement"
+        ],
+        "rule:enemy_slow": [
+          "movement",
+          "control"
+        ],
+        "rule:slow_proc": [
+          "movement",
+          "control"
+        ],
+        "rule:cleanse_movement_boundary": [
+          "movement",
+          "control"
+        ],
+        "rule:cleanse_cc": [
+          "control"
+        ],
+        "rule:cleanse_rune_debuff": [
+          "control"
+        ],
+        "rule:slow_immobilization_boundary": [
+          "control"
+        ],
+        "rule:heal_amp": [
+          "heal"
+        ],
+        "rule:heal_amp_ally": [
+          "heal"
+        ],
+        "rule:heal_overlap": [
+          "heal"
+        ],
+        "rule:ally_heal_overlap": [
+          "heal"
+        ],
+        "rule:heal_threshold": [
+          "heal",
+          "health"
+        ],
+        "rule:ally_threshold": [
+          "heal",
+          "health"
+        ],
+        "rule:wounds": [
+          "heal"
+        ],
+        "rule:smite_vamp": [
+          "heal",
+          "damage"
+        ],
+        "rule:heal_shield_same_recipient": [
+          "heal",
+          "shield"
+        ],
+        "rule:barrier_sustain_same_recipient": [
+          "heal",
+          "shield"
+        ],
+        "rule:exhaust_hp_sustain": [
+          "heal",
+          "health"
+        ],
+        "rule:heal_missing_hp": [
+          "heal",
+          "health"
+        ],
+        "rule:shield_amp": [
+          "shield"
+        ],
+        "rule:shield_overlap": [
+          "shield"
+        ],
+        "rule:shield_threshold": [
+          "shield",
+          "health"
+        ],
+        "rule:damage_vs_shield": [
+          "shield",
+          "damage"
+        ],
+        "rule:incoming_damage": [
+          "shield",
+          "health",
+          "damage"
+        ],
+        "rule:rune_vs_barrier": [
+          "shield",
+          "damage"
+        ],
+        "rule:exhaust_reactive_defense": [
+          "shield",
+          "health",
+          "damage"
+        ],
+        "rule:rune_smite_health_threshold": [
+          "health"
+        ],
+        "rule:ignite_own_hp_threshold": [
+          "health",
+          "damage"
+        ],
+        "rule:ignite_target_threshold": [
+          "health",
+          "damage"
+        ],
+        "rule:ignite_overgrowth_fraction": [
+          "health",
+          "damage",
+          "stat"
+        ],
+        "rule:spell_damage_proc": [
+          "damage",
+          "attack"
+        ],
+        "rule:damage_modifier": [
+          "damage"
+        ],
+        "rule:exhaust_rune_damage": [
+          "damage"
+        ],
+        "rule:smite_adaptive_burn": [
+          "damage",
+          "stat"
+        ],
+        "rule:smite_resist_burn": [
+          "damage",
+          "stat"
+        ],
+        "rule:smite_health_burn": [
+          "damage",
+          "stat"
+        ],
+        "rule:attack_basic_modifier_scope": [
+          "damage",
+          "attack"
+        ],
+        "rule:first_strike_combat_entry": [
+          "damage",
+          "combat"
+        ],
+        "rule:smite_attack_boundary": [
+          "attack"
+        ],
+        "rule:ignite_attack_boundary": [
+          "attack"
+        ],
+        "rule:smite_unit_reward": [
+          "kill",
+          "economy"
+        ],
+        "rule:smite_burn_monster_takedown": [
+          "kill",
+          "economy"
+        ]
+      }
+    },
+    "channel_boundaries": {
+      "attack": {
+        "condition": "Separate actual attack, empowered attack, on-hit, secondary packet and spell cast.",
+        "limit": "No spell-to-attack credit or additional attack counter without explicit source.",
+        "current_admission": false
+      },
+      "damage": {
+        "condition": "Match actual packet, target class, owner, damage type, applicable amplification/reduction and delivery.",
+        "limit": "No inferred true damage coverage for Exhaust; no direct Smite burn-to-cast transfer.",
+        "current_admission": false
+      },
+      "stat": {
+        "condition": "Use eligible final stat and bonus/total/max basis, adaptive selection, scope and snapshot.",
+        "limit": "No double-count of item/rune stat grants, recursive conversion or mixed-patch calculation.",
+        "current_admission": false
+      },
+      "health": {
+        "condition": "Track actual current/max/missing HP separately from shield capacity; sample at named event.",
+        "limit": "No threshold crossing from shield alone or pre/post-hit assumption.",
+        "current_admission": false
+      },
+      "heal": {
+        "condition": "Track source, actual recipient, outgoing/received power, wound application, missing-health clamp and repeat restrictions.",
+        "limit": "No assumed additive wounds or recursive ally proc; no cast heal for Smite inferred from jungle sustain.",
+        "current_admission": false
+      },
+      "shield": {
+        "condition": "Track source, recipient, shield type, expiry, repeat mark and actual damage consumption.",
+        "limit": "No global Locket repeat reduction, Wounds-to-shield reduction or assumed absorption priority.",
+        "current_admission": false
+      },
+      "mana": {
+        "condition": "Separate cost, spend, restore, max mana and charge/refund triggers.",
+        "limit": "No mana cost or mana charge from summoner cast alone.",
+        "current_admission": false
+      },
+      "control": {
+        "condition": "Separate slow, immobilization, duration, resistance, tenacity, removal, prevention and ownership.",
+        "limit": "No slow-to-immobilization credit, no cleanse of unrelated damage or counters.",
+        "current_admission": false
+      },
+      "movement": {
+        "condition": "Distinguish flat/percent speed, source, recipient, location, combat state, cap and charge distance.",
+        "limit": "No simple sum of Nimbus, item and Ghost ratios or automatic speed-to-dash equivalence.",
+        "current_admission": false
+      },
+      "relocation": {
+        "condition": "Distinguish accepted cast, channel start, success, endpoint, interruption and later qualifying hit.",
+        "limit": "No automatic Sudden Impact, Guardian refresh or ward eligibility.",
+        "current_admission": false
+      },
+      "cooldown": {
+        "condition": "Separate ability, basic, ultimate, item, summoner and charge clocks; base vs remaining and reset vs reduction.",
+        "limit": "No inferred haste formula or transfer of Axiom/Phase Rush into spell cooldown.",
+        "current_admission": false
+      },
+      "kill": {
+        "condition": "Separate champion kill, assist, epic and ordinary monster death, nearby participation and attribution window.",
+        "limit": "No universal Smite takedown or same-event reset.",
+        "current_admission": false
+      },
+      "combat": {
+        "condition": "Track combat entry/exit, eligibility, independent counters and tick/cast distinction.",
+        "limit": "No automatic first-hit, stack, refresh or combat exit on spell cast.",
+        "current_admission": false
+      },
+      "economy": {
+        "condition": "Separate source-specific gold awards, bounty accounting, conservation and quest eligibility.",
+        "limit": "Common accounting does not imply common award triggers.",
+        "current_admission": false
+      },
+      "objects": {
+        "condition": "Match ward, plant, structure and target ownership, expiry and mode.",
+        "limit": "No automatic Teleport target or plant/ward proc.",
+        "current_admission": false
+      },
+      "cast": {
+        "condition": "Identify accepted summoner cast vs ability, attack or item active; track channel and failed cast.",
+        "limit": "No universal cast-trigger credit or simultaneous event order.",
+        "current_admission": false
+      }
+    },
+    "signatures": {
+      "shared_channel_candidate|health+shield": 733,
+      "shared_channel_candidate|damage": 4054,
+      "shared_channel_candidate|health": 1052,
+      "no_shared_mapped_channel|": 10511,
+      "shared_channel_candidate|damage+health": 352,
+      "shared_channel_candidate|heal": 578,
+      "shared_channel_candidate|damage+shield": 326,
+      "actor_context_untyped|damage": 572,
+      "shared_channel_candidate|shield": 510,
+      "shared_channel_candidate|movement": 1036,
+      "actor_context_untyped|shield": 88,
+      "shared_channel_candidate|cooldown": 2187,
+      "shared_channel_candidate|mana": 139,
+      "shared_channel_candidate|cast+cooldown": 196,
+      "shared_channel_candidate|damage+heal+shield": 12,
+      "actor_context_untyped|damage+shield": 44,
+      "shared_channel_candidate|heal+shield": 119,
+      "actor_route_conflict|damage+shield": 20,
+      "semantic_reference_untyped|": 1529,
+      "shared_channel_candidate|damage+health+shield": 375,
+      "actor_context_untyped|damage+health+shield": 7,
+      "actor_context_untyped|": 665,
+      "actor_route_conflict|heal+shield": 4,
+      "shared_channel_candidate|heal+health+shield": 186,
+      "actor_route_conflict|shield": 14,
+      "actor_route_conflict|": 153,
+      "actor_route_conflict|health+shield": 53,
+      "shared_channel_candidate|cast+cooldown+movement": 40,
+      "shared_channel_candidate|cooldown+movement": 72,
+      "shared_channel_candidate|cooldown+shield": 5,
+      "shared_channel_candidate|cooldown+heal+shield": 17,
+      "actor_context_untyped|health+shield": 15,
+      "shared_channel_candidate|heal+mana+shield": 6,
+      "actor_route_conflict|heal+health+shield": 4,
+      "actor_route_conflict|damage": 77,
+      "shared_channel_candidate|attack+damage+health": 117,
+      "actor_context_untyped|attack+damage": 54,
+      "actor_route_conflict|attack": 37,
+      "shared_channel_candidate|attack": 796,
+      "shared_channel_candidate|attack+cooldown": 88,
+      "actor_route_conflict|damage+heal+shield": 10,
+      "shared_channel_candidate|damage+heal+health+shield": 65,
+      "actor_route_conflict|cooldown+heal+shield": 5,
+      "actor_route_conflict|cooldown": 74,
+      "actor_route_conflict|attack+damage": 18,
+      "shared_channel_candidate|attack+damage": 1438,
+      "actor_context_untyped|heal": 27,
+      "actor_context_untyped|heal+shield": 4,
+      "shared_channel_candidate|mana+shield": 2,
+      "shared_channel_candidate|cast": 173,
+      "shared_channel_candidate|control": 348,
+      "actor_route_conflict|control": 13,
+      "actor_context_untyped|attack": 6,
+      "shared_channel_candidate|control+cooldown": 8,
+      "shared_channel_candidate|cast+control": 5,
+      "actor_context_untyped|control": 7,
+      "shared_channel_candidate|control+movement": 281,
+      "shared_channel_candidate|attack+movement": 16,
+      "actor_route_conflict|control+movement": 18,
+      "actor_route_conflict|movement": 24,
+      "actor_context_untyped|control+movement": 2,
+      "shared_channel_candidate|combat": 117,
+      "shared_channel_candidate|attack+cast+damage": 147,
+      "actor_context_untyped|attack+cast+damage": 38,
+      "shared_channel_candidate|attack+cast": 899,
+      "actor_route_conflict|mana": 25,
+      "shared_channel_candidate|attack+cast+mana": 49,
+      "shared_channel_candidate|attack+cast+cooldown": 84,
+      "shared_channel_candidate|cooldown+damage": 69,
+      "shared_channel_candidate|combat+damage": 59,
+      "actor_route_conflict|cooldown+damage": 13,
+      "shared_channel_candidate|control+damage+movement": 19,
+      "shared_channel_candidate|heal+health": 238,
+      "shared_channel_candidate|cast+movement": 2,
+      "shared_channel_candidate|control+cooldown+movement": 12,
+      "shared_channel_candidate|attack+cast+combat+damage": 9,
+      "shared_channel_candidate|attack+cast+cooldown+damage": 25,
+      "shared_channel_candidate|attack+cast+control+movement": 2,
+      "shared_channel_candidate|cast+control+cooldown+movement": 2,
+      "actor_route_conflict|attack+movement": 2,
+      "shared_channel_candidate|attack+cast+control": 1,
+      "actor_route_conflict|control+mana": 2,
+      "shared_channel_candidate|cast+control+cooldown": 1,
+      "actor_context_untyped|attack+cast": 54,
+      "shared_channel_candidate|relocation": 203,
+      "actor_route_conflict|attack+cast": 20,
+      "shared_channel_candidate|cast+relocation": 22,
+      "shared_channel_candidate|movement+relocation": 9,
+      "shared_channel_candidate|cooldown+relocation": 3,
+      "shared_channel_candidate|cast+cooldown+movement+relocation": 1,
+      "actor_context_untyped|relocation": 10,
+      "shared_channel_candidate|attack+relocation": 7,
+      "actor_route_conflict|relocation": 16,
+      "shared_channel_candidate|relocation+shield": 6,
+      "actor_context_untyped|cooldown": 13,
+      "shared_channel_candidate|cooldown+mana": 26,
+      "shared_channel_candidate|damage+kill": 25,
+      "actor_context_untyped|damage+kill": 1,
+      "shared_channel_candidate|kill": 158,
+      "shared_channel_candidate|combat+movement": 2,
+      "shared_channel_candidate|kill+movement": 11,
+      "shared_channel_candidate|cooldown+damage+kill": 38,
+      "shared_channel_candidate|cooldown+kill": 55,
+      "shared_channel_candidate|control+cooldown+kill+movement": 1,
+      "actor_context_untyped|movement": 3,
+      "shared_channel_candidate|combat+cooldown": 2,
+      "actor_route_conflict|kill": 1,
+      "shared_channel_candidate|attack+cast+shield": 9,
+      "shared_channel_candidate|attack+cast+heal": 28,
+      "actor_context_untyped|heal+health": 7,
+      "shared_channel_candidate|heal+movement+shield": 1,
+      "shared_channel_candidate|heal+health+movement+shield": 1,
+      "actor_route_conflict|heal": 23,
+      "actor_route_conflict|cooldown+heal": 6,
+      "shared_channel_candidate|cooldown+heal": 7,
+      "shared_channel_candidate|attack+cast+heal+shield": 6,
+      "shared_channel_candidate|attack+cast+heal+health+shield": 2,
+      "shared_channel_candidate|heal+health+mana+shield": 2,
+      "shared_channel_candidate|attack+health": 11,
+      "shared_channel_candidate|control+heal": 3,
+      "actor_context_untyped|heal+health+shield": 2,
+      "actor_route_conflict|heal+health": 1,
+      "actor_context_untyped|control+heal": 1,
+      "shared_channel_candidate|attack+damage+heal": 142,
+      "shared_channel_candidate|attack+cast+damage+shield": 10,
+      "actor_context_untyped|attack+cast+cooldown+damage": 8,
+      "actor_route_conflict|damage+health": 5,
+      "actor_context_untyped|damage+health": 7,
+      "shared_channel_candidate|damage+heal+kill": 13,
+      "shared_channel_candidate|combat+damage+heal": 6,
+      "actor_context_untyped|damage+health+kill": 1,
+      "shared_channel_candidate|damage+heal": 92,
+      "shared_channel_candidate|heal+kill": 7,
+      "shared_channel_candidate|attack+damage+shield": 31,
+      "shared_channel_candidate|attack+damage+health+shield": 3,
+      "shared_channel_candidate|damage+health+stat": 106,
+      "actor_route_conflict|health": 25,
+      "actor_context_untyped|attack+heal": 4,
+      "actor_route_conflict|attack+damage+health": 2,
+      "actor_context_untyped|attack+damage+health": 6,
+      "actor_route_conflict|attack+heal": 6,
+      "actor_route_conflict|attack+damage+heal": 7,
+      "actor_context_untyped|attack+damage+heal+health": 4,
+      "actor_route_conflict|attack+health": 9,
+      "actor_route_conflict|attack+cast+cooldown+health": 2,
+      "actor_context_untyped|health": 12,
+      "shared_channel_candidate|damage+heal+health": 65,
+      "shared_channel_candidate|cooldown+damage+heal+kill": 6,
+      "shared_channel_candidate|damage+health+kill": 3,
+      "shared_channel_candidate|cooldown+damage+kill+shield": 1,
+      "shared_channel_candidate|attack+damage+kill": 2,
+      "shared_channel_candidate|attack+combat+damage": 98,
+      "shared_channel_candidate|attack+cooldown+damage+kill": 8,
+      "shared_channel_candidate|attack+heal": 2,
+      "shared_channel_candidate|attack+cast+cooldown+health": 2,
+      "shared_channel_candidate|heal+mana": 4,
+      "shared_channel_candidate|attack+cast+heal+health": 2,
+      "shared_channel_candidate|attack+cooldown+heal": 2,
+      "shared_channel_candidate|cooldown+heal+mana": 2,
+      "shared_channel_candidate|attack+cast+cooldown+damage+health": 5,
+      "actor_context_untyped|attack+cast+cooldown+damage+health": 5,
+      "actor_route_conflict|cooldown+damage+shield": 2,
+      "actor_route_conflict|attack+cooldown+damage": 15,
+      "shared_channel_candidate|damage+heal+health+kill": 4,
+      "shared_channel_candidate|attack+damage+heal+health": 24,
+      "actor_context_untyped|damage+heal": 3,
+      "actor_route_conflict|damage+heal": 10,
+      "actor_route_conflict|attack+damage+heal+health": 1,
+      "shared_channel_candidate|health+stat": 5,
+      "shared_channel_candidate|attack+cast+damage+heal": 2,
+      "shared_channel_candidate|attack+cooldown+damage": 69,
+      "actor_route_conflict|damage+health+shield": 6,
+      "shared_channel_candidate|attack+damage+heal+shield": 5,
+      "shared_channel_candidate|cooldown+damage+heal+kill+shield": 1,
+      "shared_channel_candidate|attack+combat+damage+heal": 2,
+      "shared_channel_candidate|attack+damage+heal+health+kill+shield": 1,
+      "shared_channel_candidate|attack+combat+damage+heal+shield": 1,
+      "shared_channel_candidate|attack+combat+damage+shield": 1,
+      "shared_channel_candidate|attack+damage+heal+kill": 2,
+      "shared_channel_candidate|attack+combat+cooldown+damage": 4,
+      "actor_context_untyped|attack+damage+heal": 1,
+      "shared_channel_candidate|control+health": 3,
+      "actor_route_conflict|cooldown+damage+heal": 1,
+      "shared_channel_candidate|cooldown+damage+shield": 1,
+      "shared_channel_candidate|attack+cast+cooldown+damage+shield": 1,
+      "shared_channel_candidate|attack+cast+damage+mana": 5,
+      "shared_channel_candidate|combat+heal+health": 1,
+      "shared_channel_candidate|combat+cooldown+damage": 2,
+      "shared_channel_candidate|combat+heal": 1,
+      "shared_channel_candidate|damage+health+shield+stat": 110,
+      "shared_channel_candidate|attack+damage+stat": 177,
+      "shared_channel_candidate|damage+stat": 1458,
+      "shared_channel_candidate|attack+damage+heal+stat": 68,
+      "shared_channel_candidate|damage+shield+stat": 32,
+      "actor_context_untyped|damage+stat": 151,
+      "shared_channel_candidate|damage+movement": 21,
+      "shared_channel_candidate|damage+heal+stat": 49,
+      "actor_context_untyped|damage+shield+stat": 55,
+      "shared_channel_candidate|damage+movement+stat": 12,
+      "shared_channel_candidate|attack+combat+damage+stat": 16,
+      "shared_channel_candidate|attack+combat+damage+health": 5,
+      "shared_channel_candidate|combat+damage+stat": 10,
+      "actor_context_untyped|damage+health+stat": 28,
+      "shared_channel_candidate|attack+cast+damage+shield+stat": 8,
+      "actor_context_untyped|attack+cast+damage+stat": 15,
+      "actor_context_untyped|attack+cast+cooldown+damage+stat": 8,
+      "actor_context_untyped|attack+damage+stat": 42,
+      "shared_channel_candidate|cooldown+damage+stat": 42,
+      "shared_channel_candidate|attack+cast+damage+heal+stat": 15,
+      "shared_channel_candidate|attack+cast+damage+mana+stat": 6,
+      "shared_channel_candidate|damage+heal+health+stat": 24,
+      "shared_channel_candidate|attack+damage+heal+shield+stat": 3,
+      "shared_channel_candidate|attack+damage+movement": 12,
+      "actor_context_untyped|attack+damage+heal+health+stat": 1,
+      "shared_channel_candidate|attack+heal+movement+stat": 1,
+      "actor_context_untyped|damage+heal+health+shield+stat": 5,
+      "shared_channel_candidate|attack+stat": 13,
+      "shared_channel_candidate|damage+heal+health+shield+stat": 28,
+      "shared_channel_candidate|heal+health+movement": 1,
+      "shared_channel_candidate|damage+health+movement+stat": 2,
+      "shared_channel_candidate|combat+damage+heal+stat": 3,
+      "actor_context_untyped|damage+heal+health+kill+stat": 1,
+      "shared_channel_candidate|damage+kill+stat": 8,
+      "shared_channel_candidate|heal+movement": 2,
+      "shared_channel_candidate|combat+damage+movement": 2,
+      "shared_channel_candidate|heal+health+kill+movement": 2,
+      "actor_context_untyped|control+damage+movement": 4,
+      "shared_channel_candidate|control+damage+stat": 30,
+      "shared_channel_candidate|control+damage+movement+stat": 20,
+      "shared_channel_candidate|economy+kill": 66,
+      "shared_channel_candidate|economy": 16,
+      "shared_channel_candidate|economy+kill+movement": 5,
+      "shared_channel_candidate|attack+damage+shield+stat": 5,
+      "shared_channel_candidate|attack+control+damage+movement": 9,
+      "shared_channel_candidate|control+damage": 3,
+      "shared_channel_candidate|attack+damage+health+stat": 9,
+      "shared_channel_candidate|attack+damage+heal+health+stat": 13,
+      "actor_context_untyped|damage+health+shield+stat": 13,
+      "shared_channel_candidate|cooldown+damage+heal": 6,
+      "shared_channel_candidate|cooldown+damage+movement": 4,
+      "shared_channel_candidate|cast+combat": 8,
+      "shared_channel_candidate|cooldown+damage+economy+kill": 4,
+      "shared_channel_candidate|damage+economy+kill": 17,
+      "shared_channel_candidate|damage+economy+kill+stat": 23,
+      "shared_channel_candidate|cooldown+economy+kill": 3,
+      "shared_channel_candidate|attack+damage+economy+kill+stat": 1,
+      "shared_channel_candidate|attack+damage+economy+kill": 1,
+      "shared_channel_candidate|attack+cast+damage+heal+shield": 2,
+      "shared_channel_candidate|attack+cast+cooldown+damage+heal+health": 2,
+      "shared_channel_candidate|attack+cast+damage+heal+health+stat": 2,
+      "shared_channel_candidate|attack+cooldown+damage+heal": 2,
+      "shared_channel_candidate|cooldown+heal+health+mana": 2,
+      "shared_channel_candidate|attack+cast+damage+stat": 11,
+      "shared_channel_candidate|attack+cast+cooldown+damage+health+stat": 6,
+      "shared_channel_candidate|attack+cooldown+stat": 3,
+      "shared_channel_candidate|control+cooldown+damage+kill+movement": 1,
+      "shared_channel_candidate|movement+stat": 3,
+      "shared_channel_candidate|stat": 12,
+      "shared_channel_candidate|attack+cast+combat+damage+shield+stat": 1,
+      "shared_channel_candidate|attack+cast+combat+damage+stat": 1,
+      "shared_channel_candidate|attack+cast+combat+cooldown+damage+stat": 1,
+      "shared_channel_candidate|attack+cooldown+damage+movement": 3,
+      "shared_channel_candidate|cooldown+damage+economy+heal+kill": 2,
+      "shared_channel_candidate|attack+damage+economy+heal+health+kill": 2,
+      "shared_channel_candidate|attack+damage+economy+heal+kill": 2,
+      "shared_channel_candidate|economy+heal+health+kill": 2,
+      "actor_context_untyped|damage+heal+health+stat": 3,
+      "shared_channel_candidate|attack+cast+control+damage+movement": 2,
+      "shared_channel_candidate|attack+control+cooldown+damage+movement": 2,
+      "shared_channel_candidate|attack+combat+damage+shield+stat": 2,
+      "shared_channel_candidate|attack+combat+damage+health+stat": 2,
+      "shared_channel_candidate|attack+cast+damage+movement": 2,
+      "shared_channel_candidate|attack+combat+damage+heal+stat": 3,
+      "shared_channel_candidate|attack+damage+heal+health+kill+stat": 1,
+      "shared_channel_candidate|heal+health+kill": 2,
+      "shared_channel_candidate|control+damage+health+stat": 2,
+      "shared_channel_candidate|control+cooldown+damage+movement": 1,
+      "shared_channel_candidate|control+damage+health+movement+stat": 1,
+      "shared_channel_candidate|attack+cast+movement": 1,
+      "shared_channel_candidate|attack+cast+combat": 1,
+      "shared_channel_candidate|attack+cooldown+movement": 1,
+      "shared_channel_candidate|damage+heal+shield+stat": 1,
+      "shared_channel_candidate|damage+economy+health+kill": 1,
+      "actor_context_untyped|damage+economy+kill+stat": 1,
+      "shared_channel_candidate|attack+cast+cooldown+damage+stat": 1,
+      "shared_channel_candidate|heal+health+stat": 2,
+      "shared_channel_candidate|heal+shield+stat": 1,
+      "shared_channel_candidate|heal+stat": 3,
+      "actor_route_conflict|heal+health+shield+stat": 1,
+      "shared_channel_candidate|cooldown+stat": 3,
+      "shared_channel_candidate|attack+movement+stat": 1,
+      "shared_channel_candidate|combat+damage+heal+health+stat": 1,
+      "shared_channel_candidate|damage+health+kill+stat": 1,
+      "shared_channel_candidate|control+damage+shield+stat": 1,
+      "shared_channel_candidate|damage+health+movement": 1,
+      "shared_channel_candidate|attack+combat+control+damage+movement": 1,
+      "shared_channel_candidate|attack+combat+control+cooldown+damage+movement": 1,
+      "shared_channel_candidate|objects": 12,
+      "shared_channel_candidate|objects+relocation": 7,
+      "actor_route_conflict|control+relocation": 1
+    },
+    "actor_signature_partition": {
+      "1,0,5|shared_channel_candidate": 505,
+      "7,0,7|shared_channel_candidate": 1,
+      "7,0,4|shared_channel_candidate": 6,
+      "1,0,4|shared_channel_candidate": 494,
+      "4,0,5|shared_channel_candidate": 227,
+      "9,0,3|no_shared_mapped_channel": 127,
+      "5,0,5|shared_channel_candidate": 45,
+      "9,0,3|shared_channel_candidate": 299,
+      "1,0,4|no_shared_mapped_channel": 554,
+      "9,0,7|shared_channel_candidate": 192,
+      "1,0,7|shared_channel_candidate": 374,
+      "8,0,4|actor_context_untyped": 192,
+      "9,0,4|shared_channel_candidate": 357,
+      "8,0,5|actor_context_untyped": 151,
+      "1,0,3|no_shared_mapped_channel": 278,
+      "1,0,1|shared_channel_candidate": 1414,
+      "8,0,7|actor_context_untyped": 60,
+      "1,0,1|no_shared_mapped_channel": 676,
+      "9,0,5|shared_channel_candidate": 211,
+      "1,0,5|no_shared_mapped_channel": 258,
+      "0,1,5|no_shared_mapped_channel": 450,
+      "9,1,7|shared_channel_candidate": 72,
+      "8,1,4|actor_context_untyped": 65,
+      "1,1,5|shared_channel_candidate": 427,
+      "0,1,4|no_shared_mapped_channel": 785,
+      "9,1,4|actor_context_untyped": 152,
+      "0,1,3|no_shared_mapped_channel": 338,
+      "8,1,5|actor_context_untyped": 52,
+      "1,1,3|shared_channel_candidate": 280,
+      "9,1,3|shared_channel_candidate": 161,
+      "1,1,1|shared_channel_candidate": 1251,
+      "1,1,0|shared_channel_candidate": 245,
+      "0,1,1|shared_channel_candidate": 1614,
+      "8,1,7|actor_context_untyped": 21,
+      "9,1,5|shared_channel_candidate": 91,
+      "0,3,5|shared_channel_candidate": 16,
+      "11,3,7|shared_channel_candidate": 12,
+      "8,3,4|actor_context_untyped": 7,
+      "1,3,4|actor_route_conflict": 11,
+      "9,3,4|actor_context_untyped": 20,
+      "1,3,0|semantic_reference_untyped": 4,
+      "0,3,4|shared_channel_candidate": 34,
+      "1,3,3|shared_channel_candidate": 39,
+      "1,3,5|shared_channel_candidate": 20,
+      "8,3,5|actor_context_untyped": 4,
+      "8,3,0|actor_context_untyped": 12,
+      "3,3,3|shared_channel_candidate": 9,
+      "11,3,3|shared_channel_candidate": 20,
+      "3,3,0|semantic_reference_untyped": 3,
+      "0,3,3|shared_channel_candidate": 23,
+      "0,3,1|semantic_reference_untyped": 9,
+      "3,3,4|actor_route_conflict": 2,
+      "1,3,1|shared_channel_candidate": 59,
+      "9,3,7|shared_channel_candidate": 4,
+      "1,3,1|semantic_reference_untyped": 2,
+      "3,3,5|shared_channel_candidate": 14,
+      "9,3,5|shared_channel_candidate": 12,
+      "1,0,7|no_shared_mapped_channel": 114,
+      "4,0,4|shared_channel_candidate": 202,
+      "4,1,7|shared_channel_candidate": 8,
+      "0,1,4|shared_channel_candidate": 205,
+      "0,1,5|shared_channel_candidate": 587,
+      "4,1,4|shared_channel_candidate": 66,
+      "0,1,3|shared_channel_candidate": 201,
+      "4,1,5|shared_channel_candidate": 111,
+      "9,1,0|shared_channel_candidate": 76,
+      "5,1,4|shared_channel_candidate": 18,
+      "1,1,4|actor_route_conflict": 266,
+      "0,1,1|no_shared_mapped_channel": 779,
+      "1,1,7|shared_channel_candidate": 166,
+      "1,1,0|no_shared_mapped_channel": 750,
+      "0,1,5|semantic_reference_untyped": 174,
+      "13,1,7|shared_channel_candidate": 5,
+      "0,1,4|semantic_reference_untyped": 189,
+      "13,1,4|shared_channel_candidate": 19,
+      "4,1,4|semantic_reference_untyped": 4,
+      "0,1,3|semantic_reference_untyped": 99,
+      "12,1,5|shared_channel_candidate": 20,
+      "12,1,4|shared_channel_candidate": 5,
+      "0,1,1|semantic_reference_untyped": 343,
+      "4,1,0|semantic_reference_untyped": 29,
+      "4,1,1|actor_route_conflict": 45,
+      "2,0,4|shared_channel_candidate": 10,
+      "2,0,5|shared_channel_candidate": 2,
+      "4,0,5|semantic_reference_untyped": 2,
+      "5,0,4|semantic_reference_untyped": 2,
+      "5,0,4|no_shared_mapped_channel": 18,
+      "5,0,1|no_shared_mapped_channel": 57,
+      "11,0,7|shared_channel_candidate": 6,
+      "10,0,4|shared_channel_candidate": 3,
+      "11,0,4|shared_channel_candidate": 2,
+      "12,0,5|shared_channel_candidate": 37,
+      "13,0,5|shared_channel_candidate": 54,
+      "0,1,7|shared_channel_candidate": 114,
+      "5,0,4|shared_channel_candidate": 55,
+      "4,0,3|shared_channel_candidate": 92,
+      "4,0,5|no_shared_mapped_channel": 74,
+      "0,1,7|no_shared_mapped_channel": 327,
+      "9,1,3|no_shared_mapped_channel": 25,
+      "9,1,0|no_shared_mapped_channel": 400,
+      "1,1,1|no_shared_mapped_channel": 40,
+      "13,0,3|shared_channel_candidate": 20,
+      "0,1,7|semantic_reference_untyped": 72,
+      "1,1,0|semantic_reference_untyped": 95,
+      "1,0,3|shared_channel_candidate": 69,
+      "4,0,7|shared_channel_candidate": 29,
+      "13,1,5|shared_channel_candidate": 25,
+      "3,3,7|shared_channel_candidate": 22,
+      "4,3,5|shared_channel_candidate": 37,
+      "9,3,3|shared_channel_candidate": 13,
+      "9,3,0|shared_channel_candidate": 7,
+      "0,3,1|shared_channel_candidate": 22,
+      "1,3,0|shared_channel_candidate": 2,
+      "5,1,5|shared_channel_candidate": 14,
+      "1,1,3|no_shared_mapped_channel": 55,
+      "5,0,1|shared_channel_candidate": 11,
+      "13,3,5|shared_channel_candidate": 6,
+      "9,1,3|semantic_reference_untyped": 5,
+      "9,1,0|semantic_reference_untyped": 44,
+      "1,1,7|no_shared_mapped_channel": 15,
+      "4,0,3|no_shared_mapped_channel": 18,
+      "1,1,3|semantic_reference_untyped": 18,
+      "1,1,7|semantic_reference_untyped": 1,
+      "1,0,4|semantic_reference_untyped": 18,
+      "1,0,3|semantic_reference_untyped": 5,
+      "13,0,7|shared_channel_candidate": 3,
+      "12,0,4|shared_channel_candidate": 7,
+      "13,0,4|shared_channel_candidate": 32,
+      "5,1,4|no_shared_mapped_channel": 5,
+      "5,1,0|no_shared_mapped_channel": 10,
+      "5,1,1|shared_channel_candidate": 14,
+      "9,1,1|shared_channel_candidate": 275,
+      "1,2,5|actor_route_conflict": 10,
+      "0,2,7|shared_channel_candidate": 1,
+      "0,2,4|shared_channel_candidate": 22,
+      "0,2,5|shared_channel_candidate": 9,
+      "4,2,4|shared_channel_candidate": 30,
+      "0,2,3|shared_channel_candidate": 21,
+      "4,2,5|shared_channel_candidate": 30,
+      "9,2,3|shared_channel_candidate": 8,
+      "9,2,0|shared_channel_candidate": 5,
+      "5,2,4|shared_channel_candidate": 4,
+      "9,2,7|shared_channel_candidate": 3,
+      "1,2,4|actor_route_conflict": 10,
+      "1,2,1|actor_route_conflict": 24,
+      "0,2,1|no_shared_mapped_channel": 11,
+      "1,2,7|shared_channel_candidate": 10,
+      "1,2,0|no_shared_mapped_channel": 12,
+      "1,1,5|no_shared_mapped_channel": 19,
+      "3,2,5|shared_channel_candidate": 7,
+      "14,2,7|shared_channel_candidate": 1,
+      "11,2,3|shared_channel_candidate": 4,
+      "11,2,7|shared_channel_candidate": 6,
+      "11,2,5|shared_channel_candidate": 1,
+      "8,1,0|actor_context_untyped": 186,
+      "8,1,3|actor_context_untyped": 13,
+      "4,0,4|no_shared_mapped_channel": 209,
+      "4,3,4|shared_channel_candidate": 13,
+      "0,3,1|no_shared_mapped_channel": 70,
+      "6,3,0|no_shared_mapped_channel": 4,
+      "7,3,1|shared_channel_candidate": 1,
+      "1,4,5|shared_channel_candidate": 113,
+      "9,4,7|shared_channel_candidate": 32,
+      "8,4,4|actor_context_untyped": 23,
+      "0,4,5|semantic_reference_untyped": 13,
+      "0,4,4|semantic_reference_untyped": 24,
+      "9,4,4|shared_channel_candidate": 97,
+      "0,4,3|semantic_reference_untyped": 21,
+      "4,4,5|shared_channel_candidate": 78,
+      "9,4,3|actor_context_untyped": 42,
+      "12,4,5|shared_channel_candidate": 8,
+      "9,4,0|semantic_reference_untyped": 7,
+      "1,4,4|semantic_reference_untyped": 4,
+      "0,4,1|semantic_reference_untyped": 34,
+      "13,4,5|shared_channel_candidate": 19,
+      "5,0,3|shared_channel_candidate": 9,
+      "0,4,5|shared_channel_candidate": 227,
+      "0,4,4|shared_channel_candidate": 328,
+      "0,4,3|shared_channel_candidate": 107,
+      "1,4,4|shared_channel_candidate": 305,
+      "6,2,7|shared_channel_candidate": 2,
+      "3,2,7|shared_channel_candidate": 8,
+      "1,2,0|shared_channel_candidate": 1,
+      "10,3,5|shared_channel_candidate": 1,
+      "11,3,5|shared_channel_candidate": 2,
+      "4,1,0|no_shared_mapped_channel": 174,
+      "13,4,7|shared_channel_candidate": 1,
+      "4,4,3|shared_channel_candidate": 98,
+      "8,4,5|actor_context_untyped": 22,
+      "1,4,3|actor_route_conflict": 41,
+      "5,4,7|shared_channel_candidate": 22,
+      "4,4,7|shared_channel_candidate": 27,
+      "9,4,5|shared_channel_candidate": 55,
+      "4,0,1|no_shared_mapped_channel": 345,
+      "3,0,3|no_shared_mapped_channel": 1,
+      "3,0,1|shared_channel_candidate": 31,
+      "3,1,7|shared_channel_candidate": 7,
+      "2,1,4|actor_route_conflict": 2,
+      "3,1,3|shared_channel_candidate": 5,
+      "3,1,1|shared_channel_candidate": 7,
+      "3,1,5|shared_channel_candidate": 2,
+      "2,1,5|actor_route_conflict": 2,
+      "9,0,4|semantic_reference_untyped": 12,
+      "9,0,3|semantic_reference_untyped": 3,
+      "9,0,1|shared_channel_candidate": 109,
+      "9,0,1|semantic_reference_untyped": 19,
+      "11,0,3|semantic_reference_untyped": 1,
+      "11,0,4|semantic_reference_untyped": 2,
+      "5,0,7|shared_channel_candidate": 8,
+      "7,0,4|no_shared_mapped_channel": 2,
+      "9,0,5|no_shared_mapped_channel": 75,
+      "9,0,4|no_shared_mapped_channel": 93,
+      "13,1,0|semantic_reference_untyped": 10,
+      "12,1,4|semantic_reference_untyped": 1,
+      "12,1,0|semantic_reference_untyped": 2,
+      "9,4,0|no_shared_mapped_channel": 53,
+      "8,4,0|actor_context_untyped": 19,
+      "0,4,1|no_shared_mapped_channel": 469,
+      "1,4,0|semantic_reference_untyped": 15,
+      "4,4,0|semantic_reference_untyped": 3,
+      "1,4,0|shared_channel_candidate": 50,
+      "0,4,1|shared_channel_candidate": 370,
+      "5,4,5|shared_channel_candidate": 36,
+      "1,4,0|no_shared_mapped_channel": 148,
+      "1,4,1|actor_route_conflict": 182,
+      "11,0,4|no_shared_mapped_channel": 1,
+      "12,0,4|no_shared_mapped_channel": 15,
+      "2,0,4|no_shared_mapped_channel": 6,
+      "1,0,1|semantic_reference_untyped": 12,
+      "9,1,5|no_shared_mapped_channel": 25,
+      "4,1,4|no_shared_mapped_channel": 27,
+      "13,0,4|no_shared_mapped_channel": 10,
+      "3,1,0|no_shared_mapped_channel": 23,
+      "11,1,0|no_shared_mapped_channel": 4,
+      "11,1,0|semantic_reference_untyped": 6,
+      "5,1,0|shared_channel_candidate": 11,
+      "13,1,0|shared_channel_candidate": 15,
+      "12,1,4|no_shared_mapped_channel": 5,
+      "9,0,5|semantic_reference_untyped": 3,
+      "1,5,0|no_shared_mapped_channel": 65,
+      "1,5,1|shared_channel_candidate": 132,
+      "1,5,0|shared_channel_candidate": 26,
+      "4,5,0|no_shared_mapped_channel": 42,
+      "0,5,1|shared_channel_candidate": 174,
+      "0,5,4|shared_channel_candidate": 88,
+      "5,5,5|shared_channel_candidate": 11,
+      "9,5,5|shared_channel_candidate": 13,
+      "4,5,4|shared_channel_candidate": 19,
+      "9,5,0|no_shared_mapped_channel": 43,
+      "5,5,0|no_shared_mapped_channel": 3,
+      "0,5,5|shared_channel_candidate": 62,
+      "8,0,1|actor_context_untyped": 282,
+      "13,1,0|no_shared_mapped_channel": 23,
+      "12,1,0|no_shared_mapped_channel": 18,
+      "3,2,0|semantic_reference_untyped": 6,
+      "0,2,1|shared_channel_candidate": 2,
+      "1,2,0|semantic_reference_untyped": 3,
+      "4,2,0|semantic_reference_untyped": 3,
+      "9,2,5|actor_context_untyped": 1,
+      "9,2,0|semantic_reference_untyped": 3,
+      "11,2,0|semantic_reference_untyped": 2,
+      "0,2,1|semantic_reference_untyped": 7,
+      "6,2,5|shared_channel_candidate": 2,
+      "7,2,5|shared_channel_candidate": 2,
+      "8,5,0|actor_context_untyped": 8,
+      "9,5,4|shared_channel_candidate": 16,
+      "12,5,4|shared_channel_candidate": 1,
+      "4,5,5|shared_channel_candidate": 23,
+      "13,5,0|no_shared_mapped_channel": 3,
+      "3,0,5|shared_channel_candidate": 5,
+      "4,4,0|no_shared_mapped_channel": 43,
+      "12,4,4|actor_context_untyped": 5,
+      "13,4,0|no_shared_mapped_channel": 3,
+      "1,0,5|semantic_reference_untyped": 1,
+      "9,4,0|shared_channel_candidate": 31,
+      "11,4,1|actor_context_untyped": 3,
+      "11,4,0|semantic_reference_untyped": 2,
+      "5,4,0|no_shared_mapped_channel": 14,
+      "5,4,4|shared_channel_candidate": 39,
+      "1,1,5|semantic_reference_untyped": 16,
+      "7,0,5|shared_channel_candidate": 3,
+      "9,0,7|no_shared_mapped_channel": 37,
+      "9,0,1|no_shared_mapped_channel": 556,
+      "0,4,7|no_shared_mapped_channel": 73,
+      "11,4,5|shared_channel_candidate": 9,
+      "0,4,7|shared_channel_candidate": 55,
+      "1,4,7|no_shared_mapped_channel": 6,
+      "3,4,4|shared_channel_candidate": 13,
+      "11,4,7|shared_channel_candidate": 4,
+      "0,4,5|no_shared_mapped_channel": 150,
+      "3,4,0|no_shared_mapped_channel": 1,
+      "3,4,7|shared_channel_candidate": 2,
+      "1,4,7|shared_channel_candidate": 99,
+      "1,4,4|no_shared_mapped_channel": 31,
+      "0,4,4|no_shared_mapped_channel": 141,
+      "4,0,7|no_shared_mapped_channel": 19,
+      "9,4,7|no_shared_mapped_channel": 4,
+      "9,4,1|actor_context_untyped": 55,
+      "4,4,4|actor_route_conflict": 74,
+      "13,4,4|shared_channel_candidate": 11,
+      "8,4,7|actor_context_untyped": 5,
+      "11,0,5|shared_channel_candidate": 3,
+      "10,0,5|shared_channel_candidate": 1,
+      "9,1,7|no_shared_mapped_channel": 8,
+      "4,4,5|no_shared_mapped_channel": 2,
+      "13,0,1|no_shared_mapped_channel": 56,
+      "1,5,7|shared_channel_candidate": 38,
+      "0,5,5|no_shared_mapped_channel": 3,
+      "0,5,4|no_shared_mapped_channel": 23,
+      "0,5,7|no_shared_mapped_channel": 7,
+      "0,5,7|shared_channel_candidate": 4,
+      "4,5,4|no_shared_mapped_channel": 6,
+      "9,5,7|shared_channel_candidate": 9,
+      "4,5,5|no_shared_mapped_channel": 1,
+      "9,5,1|no_shared_mapped_channel": 2,
+      "5,5,4|shared_channel_candidate": 7,
+      "1,5,4|no_shared_mapped_channel": 4,
+      "0,5,1|no_shared_mapped_channel": 52,
+      "1,5,4|shared_channel_candidate": 67,
+      "0,4,7|semantic_reference_untyped": 10,
+      "1,4,7|semantic_reference_untyped": 1,
+      "11,1,1|shared_channel_candidate": 6,
+      "11,1,7|shared_channel_candidate": 1,
+      "3,1,4|actor_route_conflict": 2,
+      "11,0,1|no_shared_mapped_channel": 18,
+      "3,0,7|shared_channel_candidate": 9,
+      "1,5,5|shared_channel_candidate": 46,
+      "9,5,1|shared_channel_candidate": 12,
+      "8,5,7|actor_context_untyped": 1,
+      "0,2,4|semantic_reference_untyped": 28,
+      "0,2,7|semantic_reference_untyped": 11,
+      "4,2,4|semantic_reference_untyped": 5,
+      "9,2,7|semantic_reference_untyped": 1,
+      "9,2,1|actor_context_untyped": 1,
+      "0,2,5|semantic_reference_untyped": 14,
+      "1,2,7|semantic_reference_untyped": 4,
+      "5,5,7|shared_channel_candidate": 5,
+      "9,1,1|no_shared_mapped_channel": 12,
+      "1,4,5|no_shared_mapped_channel": 7,
+      "14,0,5|shared_channel_candidate": 1,
+      "3,0,4|no_shared_mapped_channel": 3,
+      "3,2,5|semantic_reference_untyped": 1,
+      "4,2,7|shared_channel_candidate": 2,
+      "4,2,5|semantic_reference_untyped": 1,
+      "11,2,1|semantic_reference_untyped": 1,
+      "3,2,4|actor_route_conflict": 1,
+      "6,2,4|shared_channel_candidate": 1,
+      "6,0,5|shared_channel_candidate": 1,
+      "10,4,7|shared_channel_candidate": 1,
+      "11,4,4|shared_channel_candidate": 9,
+      "8,5,5|actor_context_untyped": 1,
+      "12,5,5|shared_channel_candidate": 3,
+      "8,5,4|actor_context_untyped": 4,
+      "4,5,7|shared_channel_candidate": 1,
+      "13,5,4|shared_channel_candidate": 1,
+      "3,0,4|shared_channel_candidate": 3,
+      "3,0,5|semantic_reference_untyped": 1,
+      "3,0,1|no_shared_mapped_channel": 5,
+      "1,0,7|semantic_reference_untyped": 1,
+      "11,1,4|actor_context_untyped": 3,
+      "1,1,1|semantic_reference_untyped": 15,
+      "7,0,1|no_shared_mapped_channel": 9,
+      "8,1,1|actor_context_untyped": 133,
+      "11,0,1|semantic_reference_untyped": 3,
+      "11,0,3|shared_channel_candidate": 14,
+      "12,0,1|no_shared_mapped_channel": 28,
+      "2,0,1|no_shared_mapped_channel": 14,
+      "5,0,1|semantic_reference_untyped": 4,
+      "10,0,1|no_shared_mapped_channel": 4,
+      "11,1,3|shared_channel_candidate": 2,
+      "13,1,1|shared_channel_candidate": 17,
+      "4,0,1|shared_channel_candidate": 9,
+      "13,0,1|shared_channel_candidate": 4,
+      "14,0,1|semantic_reference_untyped": 1,
+      "7,0,1|shared_channel_candidate": 3,
+      "5,1,0|semantic_reference_untyped": 4,
+      "5,1,1|semantic_reference_untyped": 2,
+      "6,0,1|no_shared_mapped_channel": 1,
+      "12,1,1|actor_context_untyped": 9,
+      "3,0,1|semantic_reference_untyped": 1,
+      "3,0,3|shared_channel_candidate": 2,
+      "11,0,1|shared_channel_candidate": 7,
+      "3,1,1|no_shared_mapped_channel": 1,
+      "3,1,0|semantic_reference_untyped": 2,
+      "4,1,0|shared_channel_candidate": 9,
+      "5,4,0|shared_channel_candidate": 36,
+      "4,4,0|shared_channel_candidate": 14,
+      "5,4,1|shared_channel_candidate": 16,
+      "4,4,1|no_shared_mapped_channel": 12,
+      "9,5,0|shared_channel_candidate": 11,
+      "5,5,0|shared_channel_candidate": 18,
+      "4,5,0|shared_channel_candidate": 10,
+      "5,5,1|shared_channel_candidate": 9,
+      "4,5,1|shared_channel_candidate": 8,
+      "12,4,0|no_shared_mapped_channel": 2,
+      "8,4,1|actor_context_untyped": 33,
+      "4,5,1|no_shared_mapped_channel": 7,
+      "1,5,1|no_shared_mapped_channel": 5,
+      "12,5,1|shared_channel_candidate": 2,
+      "4,4,1|shared_channel_candidate": 125,
+      "9,3,0|no_shared_mapped_channel": 10,
+      "3,3,1|shared_channel_candidate": 8,
+      "8,3,1|actor_context_untyped": 9,
+      "12,5,1|no_shared_mapped_channel": 1,
+      "5,4,1|no_shared_mapped_channel": 5,
+      "7,0,3|no_shared_mapped_channel": 1,
+      "0,3,7|shared_channel_candidate": 3,
+      "9,3,0|semantic_reference_untyped": 8,
+      "9,3,1|semantic_reference_untyped": 5,
+      "1,3,7|shared_channel_candidate": 8,
+      "5,0,3|no_shared_mapped_channel": 3,
+      "12,0,5|no_shared_mapped_channel": 2,
+      "2,0,3|no_shared_mapped_channel": 1,
+      "2,0,5|no_shared_mapped_channel": 2,
+      "0,4,3|no_shared_mapped_channel": 42,
+      "5,4,3|shared_channel_candidate": 20,
+      "9,1,1|semantic_reference_untyped": 10,
+      "4,4,3|no_shared_mapped_channel": 2,
+      "13,4,3|shared_channel_candidate": 11,
+      "9,1,5|semantic_reference_untyped": 3,
+      "4,1,3|actor_route_conflict": 30,
+      "13,1,5|semantic_reference_untyped": 2,
+      "0,3,3|semantic_reference_untyped": 5,
+      "9,4,5|no_shared_mapped_channel": 3,
+      "13,0,3|no_shared_mapped_channel": 1,
+      "0,5,3|shared_channel_candidate": 33,
+      "9,5,3|shared_channel_candidate": 22,
+      "5,5,3|no_shared_mapped_channel": 2,
+      "0,5,3|no_shared_mapped_channel": 7,
+      "5,5,3|shared_channel_candidate": 3,
+      "4,2,0|no_shared_mapped_channel": 6,
+      "0,2,3|no_shared_mapped_channel": 6,
+      "5,2,3|shared_channel_candidate": 2,
+      "1,2,3|shared_channel_candidate": 2,
+      "14,2,3|shared_channel_candidate": 1,
+      "4,2,1|actor_route_conflict": 4,
+      "13,4,3|no_shared_mapped_channel": 1,
+      "12,4,1|no_shared_mapped_channel": 2,
+      "13,4,1|no_shared_mapped_channel": 1,
+      "4,5,3|no_shared_mapped_channel": 1,
+      "1,5,3|shared_channel_candidate": 19,
+      "1,5,3|no_shared_mapped_channel": 4,
+      "0,3,3|no_shared_mapped_channel": 18,
+      "4,3,0|no_shared_mapped_channel": 5,
+      "7,3,3|shared_channel_candidate": 1,
+      "6,3,3|shared_channel_candidate": 1,
+      "4,3,1|actor_route_conflict": 4,
+      "5,3,3|shared_channel_candidate": 1,
+      "1,3,0|no_shared_mapped_channel": 4,
+      "4,5,3|shared_channel_candidate": 17,
+      "10,3,7|shared_channel_candidate": 1,
+      "9,3,1|no_shared_mapped_channel": 2,
+      "1,3,1|no_shared_mapped_channel": 1,
+      "8,5,1|actor_context_untyped": 8,
+      "13,5,5|shared_channel_candidate": 4,
+      "13,0,5|no_shared_mapped_channel": 2,
+      "13,1,3|shared_channel_candidate": 17,
+      "12,1,5|no_shared_mapped_channel": 1,
+      "4,4,7|semantic_reference_untyped": 2,
+      "9,4,5|semantic_reference_untyped": 1,
+      "0,3,7|no_shared_mapped_channel": 4,
+      "0,3,5|no_shared_mapped_channel": 17,
+      "8,3,7|actor_context_untyped": 1,
+      "9,3,5|no_shared_mapped_channel": 1,
+      "2,1,0|semantic_reference_untyped": 1,
+      "2,1,1|actor_route_conflict": 1,
+      "9,5,3|no_shared_mapped_channel": 1,
+      "5,4,3|no_shared_mapped_channel": 2,
+      "7,4,5|shared_channel_candidate": 1,
+      "7,4,1|shared_channel_candidate": 4,
+      "8,0,3|actor_context_untyped": 31,
+      "8,4,3|actor_context_untyped": 8,
+      "3,4,1|actor_route_conflict": 5,
+      "8,5,3|actor_context_untyped": 1,
+      "13,4,1|shared_channel_candidate": 9,
+      "12,4,3|shared_channel_candidate": 3,
+      "12,4,1|shared_channel_candidate": 8,
+      "2,0,1|shared_channel_candidate": 4,
+      "2,0,3|shared_channel_candidate": 1,
+      "5,4,1|semantic_reference_untyped": 1,
+      "10,0,1|shared_channel_candidate": 2,
+      "12,0,3|shared_channel_candidate": 12,
+      "0,7,4|shared_channel_candidate": 7,
+      "1,7,5|shared_channel_candidate": 3,
+      "1,7,1|shared_channel_candidate": 12,
+      "0,7,1|shared_channel_candidate": 12,
+      "5,7,1|shared_channel_candidate": 6,
+      "4,7,5|shared_channel_candidate": 7,
+      "0,7,3|shared_channel_candidate": 2,
+      "1,7,3|shared_channel_candidate": 1,
+      "0,7,1|no_shared_mapped_channel": 12,
+      "0,7,5|shared_channel_candidate": 3,
+      "4,7,4|shared_channel_candidate": 4,
+      "5,7,4|shared_channel_candidate": 4,
+      "0,7,5|no_shared_mapped_channel": 2,
+      "1,7,4|shared_channel_candidate": 9,
+      "5,7,3|shared_channel_candidate": 3,
+      "9,3,1|shared_channel_candidate": 12,
+      "0,3,4|no_shared_mapped_channel": 24,
+      "4,3,3|actor_route_conflict": 4,
+      "13,3,3|shared_channel_candidate": 4,
+      "5,3,4|shared_channel_candidate": 8,
+      "13,5,1|shared_channel_candidate": 6,
+      "0,5,4|semantic_reference_untyped": 1,
+      "1,5,0|semantic_reference_untyped": 2,
+      "0,5,1|semantic_reference_untyped": 1,
+      "13,5,3|shared_channel_candidate": 2,
+      "3,5,4|shared_channel_candidate": 4,
+      "3,5,5|shared_channel_candidate": 2,
+      "11,5,5|shared_channel_candidate": 1,
+      "11,5,4|shared_channel_candidate": 1,
+      "5,1,3|shared_channel_candidate": 5,
+      "12,1,3|actor_context_untyped": 7,
+      "11,1,5|shared_channel_candidate": 3,
+      "14,4,5|shared_channel_candidate": 1,
+      "3,4,5|shared_channel_candidate": 4,
+      "3,6,4|shared_channel_candidate": 4,
+      "3,6,5|shared_channel_candidate": 2,
+      "0,6,1|no_shared_mapped_channel": 16,
+      "1,6,1|actor_route_conflict": 3,
+      "0,6,4|shared_channel_candidate": 2,
+      "4,6,1|shared_channel_candidate": 1,
+      "1,6,5|shared_channel_candidate": 2,
+      "4,6,3|shared_channel_candidate": 4,
+      "9,6,4|shared_channel_candidate": 1,
+      "9,6,0|shared_channel_candidate": 1,
+      "0,6,5|no_shared_mapped_channel": 1,
+      "1,6,4|shared_channel_candidate": 2,
+      "11,6,5|shared_channel_candidate": 1,
+      "11,6,4|shared_channel_candidate": 1,
+      "0,6,5|shared_channel_candidate": 2,
+      "4,6,4|shared_channel_candidate": 1,
+      "6,6,4|shared_channel_candidate": 2,
+      "7,6,1|shared_channel_candidate": 1,
+      "5,3,5|shared_channel_candidate": 1,
+      "6,4,5|shared_channel_candidate": 1,
+      "10,4,4|shared_channel_candidate": 1,
+      "12,5,3|shared_channel_candidate": 1,
+      "2,4,1|actor_route_conflict": 2,
+      "2,4,3|actor_route_conflict": 1,
+      "4,7,3|shared_channel_candidate": 2,
+      "9,7,4|shared_channel_candidate": 2,
+      "9,7,0|shared_channel_candidate": 1,
+      "13,7,5|shared_channel_candidate": 1,
+      "1,13,5|shared_channel_candidate": 125,
+      "7,13,5|shared_channel_candidate": 1,
+      "7,13,1|shared_channel_candidate": 4,
+      "0,13,1|shared_channel_candidate": 490,
+      "0,13,4|shared_channel_candidate": 44,
+      "0,13,5|no_shared_mapped_channel": 148,
+      "1,13,3|shared_channel_candidate": 7,
+      "4,13,5|shared_channel_candidate": 96,
+      "9,13,7|shared_channel_candidate": 18,
+      "5,13,5|shared_channel_candidate": 20,
+      "9,13,0|shared_channel_candidate": 18,
+      "0,13,5|shared_channel_candidate": 173,
+      "9,13,1|shared_channel_candidate": 35,
+      "1,13,1|shared_channel_candidate": 95,
+      "9,13,4|shared_channel_candidate": 18,
+      "1,13,7|shared_channel_candidate": 74,
+      "0,13,1|no_shared_mapped_channel": 55,
+      "0,13,7|no_shared_mapped_channel": 26,
+      "0,9,5|shared_channel_candidate": 542,
+      "9,9,5|shared_channel_candidate": 150,
+      "8,9,1|actor_context_untyped": 129,
+      "0,9,1|shared_channel_candidate": 1370,
+      "0,9,4|shared_channel_candidate": 97,
+      "9,9,1|shared_channel_candidate": 258,
+      "1,9,5|shared_channel_candidate": 353,
+      "0,9,3|shared_channel_candidate": 81,
+      "0,9,7|shared_channel_candidate": 270,
+      "8,9,5|actor_context_untyped": 69,
+      "0,9,1|no_shared_mapped_channel": 166,
+      "9,9,4|actor_context_untyped": 67,
+      "1,9,1|shared_channel_candidate": 413,
+      "0,9,5|no_shared_mapped_channel": 311,
+      "1,9,3|shared_channel_candidate": 8,
+      "4,9,5|shared_channel_candidate": 143,
+      "9,9,7|shared_channel_candidate": 45,
+      "5,9,5|shared_channel_candidate": 19,
+      "9,9,0|shared_channel_candidate": 44,
+      "1,9,7|shared_channel_candidate": 73,
+      "0,9,7|no_shared_mapped_channel": 57,
+      "11,9,5|shared_channel_candidate": 7,
+      "8,9,0|actor_context_untyped": 2,
+      "3,9,5|shared_channel_candidate": 13,
+      "11,9,1|shared_channel_candidate": 6,
+      "11,9,4|actor_context_untyped": 5,
+      "3,9,1|shared_channel_candidate": 2,
+      "1,9,0|shared_channel_candidate": 13,
+      "1,9,4|actor_context_untyped": 26,
+      "4,9,7|shared_channel_candidate": 37,
+      "4,13,1|shared_channel_candidate": 129,
+      "0,13,3|shared_channel_candidate": 25,
+      "5,13,1|shared_channel_candidate": 28,
+      "13,9,5|shared_channel_candidate": 38,
+      "13,9,1|shared_channel_candidate": 5,
+      "4,9,3|actor_context_untyped": 4,
+      "12,9,5|shared_channel_candidate": 23,
+      "12,9,1|actor_context_untyped": 5,
+      "4,9,1|actor_context_untyped": 12,
+      "4,9,4|shared_channel_candidate": 1,
+      "1,9,0|no_shared_mapped_channel": 6,
+      "5,9,3|shared_channel_candidate": 5,
+      "5,9,7|shared_channel_candidate": 5,
+      "10,9,1|actor_context_untyped": 2,
+      "2,9,1|actor_context_untyped": 1,
+      "0,9,5|semantic_reference_untyped": 11,
+      "1,9,5|semantic_reference_untyped": 1,
+      "0,9,1|semantic_reference_untyped": 5,
+      "0,9,7|semantic_reference_untyped": 2,
+      "0,13,7|shared_channel_candidate": 40,
+      "4,13,7|shared_channel_candidate": 9,
+      "9,13,5|shared_channel_candidate": 17,
+      "13,13,5|shared_channel_candidate": 12,
+      "13,13,1|shared_channel_candidate": 13,
+      "5,13,7|shared_channel_candidate": 11,
+      "1,13,0|no_shared_mapped_channel": 3,
+      "8,13,1|actor_context_untyped": 9,
+      "1,13,4|shared_channel_candidate": 7,
+      "0,13,5|semantic_reference_untyped": 3,
+      "8,9,4|actor_context_untyped": 1,
+      "3,9,7|shared_channel_candidate": 3,
+      "9,9,3|shared_channel_candidate": 1,
+      "5,9,1|shared_channel_candidate": 2,
+      "8,13,5|actor_context_untyped": 7,
+      "12,13,1|shared_channel_candidate": 4,
+      "5,13,3|shared_channel_candidate": 2,
+      "3,13,5|shared_channel_candidate": 6,
+      "14,13,5|shared_channel_candidate": 1,
+      "11,13,1|shared_channel_candidate": 2,
+      "11,13,4|shared_channel_candidate": 2,
+      "11,13,5|shared_channel_candidate": 2,
+      "3,13,7|shared_channel_candidate": 2,
+      "8,9,7|actor_context_untyped": 2,
+      "4,13,3|shared_channel_candidate": 2,
+      "6,9,7|shared_channel_candidate": 1,
+      "7,9,5|shared_channel_candidate": 1,
+      "6,9,5|shared_channel_candidate": 1,
+      "1,13,0|shared_channel_candidate": 1,
+      "6,13,5|shared_channel_candidate": 1,
+      "10,9,5|actor_context_untyped": 1,
+      "5,9,4|shared_channel_candidate": 1,
+      "0,11,5|shared_channel_candidate": 8,
+      "9,11,5|shared_channel_candidate": 2,
+      "8,11,1|actor_context_untyped": 2,
+      "1,11,1|shared_channel_candidate": 3,
+      "0,11,1|shared_channel_candidate": 14,
+      "0,11,4|shared_channel_candidate": 1,
+      "9,11,1|shared_channel_candidate": 3,
+      "3,11,5|shared_channel_candidate": 5,
+      "0,11,3|shared_channel_candidate": 1,
+      "0,11,7|shared_channel_candidate": 5,
+      "8,11,5|actor_context_untyped": 2,
+      "0,11,1|no_shared_mapped_channel": 2,
+      "9,11,4|actor_context_untyped": 1,
+      "2,3,1|shared_channel_candidate": 2,
+      "2,3,5|shared_channel_candidate": 1,
+      "9,9,0|semantic_reference_untyped": 1,
+      "8,13,4|actor_context_untyped": 1
+    },
+    "metrics": {
+      "candidate_triples": 35711,
+      "actor_signatures_reviewed": 453,
+      "semantic_signatures": 300,
+      "dispositions": {
+        "shared_channel_candidate": 20947,
+        "no_shared_mapped_channel": 10511,
+        "actor_context_untyped": 1998,
+        "actor_route_conflict": 726,
+        "semantic_reference_untyped": 1529
+      },
+      "channel_incidence": {
+        "health": 3808,
+        "shield": 2985,
+        "damage": 11432,
+        "heal": 2047,
+        "movement": 1675,
+        "cooldown": 3285,
+        "mana": 270,
+        "cast": 1950,
+        "attack": 4944,
+        "control": 808,
+        "combat": 363,
+        "relocation": 285,
+        "kill": 485,
+        "stat": 2687,
+        "economy": 146,
+        "objects": 19
+      },
+      "by_spell": {
+        "spell:barrier": {
+          "shared_channel_candidate": 2454,
+          "no_shared_mapped_channel": 893,
+          "actor_context_untyped": 292,
+          "actor_route_conflict": 101,
+          "semantic_reference_untyped": 252
+        },
+        "spell:cleanse": {
+          "no_shared_mapped_channel": 1190,
+          "shared_channel_candidate": 752,
+          "actor_context_untyped": 121,
+          "semantic_reference_untyped": 112,
+          "actor_route_conflict": 31
+        },
+        "spell:exhaust": {
+          "shared_channel_candidate": 2387,
+          "no_shared_mapped_channel": 1414,
+          "actor_context_untyped": 289,
+          "actor_route_conflict": 170,
+          "semantic_reference_untyped": 222
+        },
+        "spell:flash": {
+          "no_shared_mapped_channel": 1309,
+          "actor_context_untyped": 163,
+          "shared_channel_candidate": 1213,
+          "semantic_reference_untyped": 116,
+          "actor_route_conflict": 39
+        },
+        "spell:ghost": {
+          "no_shared_mapped_channel": 1081,
+          "actor_context_untyped": 132,
+          "shared_channel_candidate": 1069,
+          "semantic_reference_untyped": 21,
+          "actor_route_conflict": 14
+        },
+        "spell:heal": {
+          "shared_channel_candidate": 2014,
+          "no_shared_mapped_channel": 1544,
+          "actor_context_untyped": 266,
+          "semantic_reference_untyped": 257,
+          "actor_route_conflict": 75
+        },
+        "spell:ignite": {
+          "shared_channel_candidate": 3734,
+          "actor_route_conflict": 277,
+          "no_shared_mapped_channel": 1100,
+          "actor_context_untyped": 321,
+          "semantic_reference_untyped": 274
+        },
+        "spell:smite": {
+          "shared_channel_candidate": 6594,
+          "no_shared_mapped_channel": 1240,
+          "actor_context_untyped": 351,
+          "semantic_reference_untyped": 179,
+          "actor_route_conflict": 15
+        },
+        "spell:teleport": {
+          "no_shared_mapped_channel": 740,
+          "shared_channel_candidate": 730,
+          "actor_context_untyped": 63,
+          "semantic_reference_untyped": 96,
+          "actor_route_conflict": 4
+        }
+      },
+      "typed_role_families": [
+        55,
+        36,
+        63
+      ],
+      "typed_stat_routes": [
+        9,
+        5
+      ],
+      "new_verified_triple_results": 0,
+      "exact_current_admissions": 0
+    },
+    "remaining": [
+      "Targeted review of untyped actor references and conflicting role alternatives; do not force a shared actor or event.",
+      "Inspect material two-edge and no-shared-channel exceptions before bounded closure.",
+      "Multi-component composition and consolidated Combat QA before champions."
+    ],
+    "runtime_activation_allowed": false,
+    "release_admitted": false
   }
 }

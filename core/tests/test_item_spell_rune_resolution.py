@@ -150,3 +150,61 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
         self.assertFalse(review["runtime_activation_allowed"])
         self.assertFalse(review["release_admitted"])
         self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["actor_topology_metrics"],m2)
+
+        # Semantic channels are routing questions, not inferred common events.
+        ev=q["event_channel_review"]
+        t=ev["role_channel_tags"]
+        bounds=set(ev["channel_boundaries"])
+        self.assertEqual(len(bounds),16)
+        for v in ev["channel_boundaries"].values():
+            self.assertTrue(v["condition"] and v["limit"])
+            self.assertFalse(v["current_admission"])
+        roots=[ir["role_expansion"]["families"]+x["additional_families"],sp["families"],rs["rules"]]
+        for j,k in enumerate(("item_rune","item_spell","rune_spell")):
+            prefix="rule:" if j==2 else "role:"
+            self.assertEqual({v for v in t[k] if v.startswith(prefix)},{prefix+f["id"] for f in roots[j]})
+            self.assertTrue(all(v and len(v)==len(set(v)) and set(v)<=bounds for v in t[k].values()))
+        self.assertEqual(set(t["item_rune"])-{"role:"+f["id"] for f in roots[0]},{"stat:"+v["pool"]+":"+v["field"] for v in x["stat_coefficient_groups"]})
+        self.assertEqual(set(t["item_spell"])-{"role:"+f["id"] for f in roots[1]},{"stat:"+v["pool"]+":"+v["field"] for v in sp["coefficient_groups"]})
+        def project_channels(edges,tags):
+            return {k:(set().union(*(set(tags.get(v,[])) for v in refs)),any(v not in tags for v in refs)) for k,refs in edges.items()}
+        ca,cb,cr=(project_channels(edges,t[k]) for edges,k in zip((a,b,c),("item_rune","item_spell","rune_spell")))
+        counts=Counter(); signatures=Counter(); ac=Counter(); incidence=Counter(); by_spell={}
+        for s in S:
+            sc=Counter()
+            for i in I:
+                for r in R:
+                    ms=(ma.get((i,r),0),mb.get((i,s),0),mc.get((r,s),0))
+                    if sum(bool(v) for v in ms)<2: continue
+                    actor=",".join(map(str,ms))
+                    ad=classify(ms)
+                    ts=(ca.get((i,r),(set(),False)),cb.get((i,s),(set(),False)),cr.get((r,s),(set(),False)))
+                    ccnt=Counter(tag for channels,_ in ts for tag in channels)
+                    shared=sorted(tag for tag,n in ccnt.items() if n>=2)
+                    label=("actor_route_conflict" if ad=="no_compatible_coarse_topology_in_explicit_routes" else
+                           "actor_context_untyped" if ad=="untyped_context_needed" else
+                           "shared_channel_candidate" if shared else
+                           "semantic_reference_untyped" if any(u for _,u in ts) else "no_shared_mapped_channel")
+                    sc[label]+=1
+                    signatures[label+"|"+"+".join(shared)]+=1
+                    ac[actor+"|"+label]+=1
+                    incidence.update(shared)
+            counts.update(sc); by_spell[s]=dict(sc)
+        m3=ev["metrics"]
+        self.assertEqual(m3["candidate_triples"],35711)
+        self.assertEqual(sum(counts.values()),35711)
+        self.assertEqual(m3["actor_signatures_reviewed"],len({k.split("|")[0] for k in ac}))
+        self.assertEqual(m3["actor_signatures_reviewed"],453)
+        self.assertEqual(m3["semantic_signatures"],len(signatures))
+        self.assertEqual(m3["dispositions"],dict(counts))
+        self.assertEqual(m3["channel_incidence"],dict(incidence))
+        self.assertEqual(m3["by_spell"],by_spell)
+        self.assertEqual(m3["typed_role_families"],[len(v) for v in roots])
+        self.assertEqual(m3["typed_stat_routes"],[len(x["stat_coefficient_groups"]),len(sp["coefficient_groups"])])
+        self.assertEqual(ev["signatures"],dict(signatures))
+        self.assertEqual(ev["actor_signature_partition"],dict(ac))
+        self.assertEqual(m3["new_verified_triple_results"],0)
+        self.assertEqual(m3["exact_current_admissions"],0)
+        self.assertFalse(ev["runtime_activation_allowed"])
+        self.assertFalse(ev["release_admitted"])
+        self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["event_channel_metrics"],m3)
