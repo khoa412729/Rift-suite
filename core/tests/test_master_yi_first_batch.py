@@ -312,3 +312,54 @@ class MasterYiFirstBatchTests(unittest.TestCase):
             self.assertIsNone(z["actual_result"])
         self.assertFalse(m["runtime_activation_allowed"] or m["release_admitted"])
         self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")
+
+    def test_yi_multi_component_family_routing(self):
+        from collections import Counter
+        b = load("management/backlog.json")["active_development"]
+        x = b["master_yi_multi_component_family_review"]
+        item_rows = b["master_yi_item_role_depth"]["identity_routes"]
+        rune_rows = b["master_yi_rune_documentary_review"]["rows"]
+        spell_rows = [z for z in b["master_yi_spell_documentary_review"]["rows"] if z["spell_id"] != "spell:teleport"]
+        items = {z["item_id"]: set() for z in item_rows}
+        runes = {z["rune_id"]: set() for z in rune_rows}
+        spells = {z["spell_id"]: set() for z in spell_rows}
+        groups = {z["id"] for z in b["master_yi_item_role_depth"]["groups"]}
+        self.assertEqual(len({f["id"] for f in x["families"]}), x["metrics"]["family_count"])
+        for f in x["families"]:
+            self.assertTrue(set(f["item_groups"]) <= groups)
+            self.assertEqual(set(f["item_ids"]), {z["item_id"] for z in item_rows if set(z["groups"]) & set(f["item_groups"])})
+            self.assertTrue(set(f["rune_ids"]) <= runes.keys())
+            self.assertTrue(set(f["spell_ids"]) <= spells.keys())
+            self.assertTrue(f["rule"] and f["conditional_precedence"] and f["owner_context"])
+            self.assertTrue(set(f["slots"]) <= set("PQWER"))
+            self.assertFalse(f["current_admission"])
+            self.assertIsNone(f["actual_result"])
+            for i in f["item_ids"]:
+                items[i].add(f["id"])
+            for i in f["rune_ids"]:
+                runes[i].add(f["id"])
+            for i in f["spell_ids"]:
+                spells[i].add(f["id"])
+        self.assertEqual(x["metrics"]["nominal_triples"], len(items)*len(runes)*len(spells))
+        self.assertEqual(x["metrics"]["pair_route_counts"], {
+            "item_rune": sum(bool(a & b) for a in items.values() for b in runes.values()),
+            "item_spell": sum(bool(a & b) for a in items.values() for b in spells.values()),
+            "rune_spell": sum(bool(a & b) for a in runes.values() for b in spells.values())})
+        total = Counter()
+        for sid, fs in spells.items():
+            c = Counter(dict.fromkeys(x["metrics"]["partition"], 0))
+            for fi in items.values():
+                for fr in runes.values():
+                    n = sum([bool(fi & fr), bool(fi & fs), bool(fr & fs)])
+                    k = "shared_family_candidate" if fi & fr & fs else "bridge_question" if n >= 2 else "one_edge_only" if n == 1 else "no_mapped_edge"
+                    c[k] += 1
+            self.assertEqual(dict(c), x["metrics"]["by_spell"][sid])
+            total.update(c)
+        self.assertEqual(dict(total), x["metrics"]["partition"])
+        for key, mapping in (("items", items), ("runes", runes), ("spells", spells)):
+            self.assertEqual(set(x["metrics"]["unrouted"][key]), {i for i, f in mapping.items() if not f})
+        old = load("knowledge/item_spell_rune_resolution.json")
+        self.assertEqual(set(x["prior_interface_ids"]), {z["id"] for z in old["multi_component_interface_review"]["interfaces"]})
+        self.assertEqual(set(x["prior_chain_ids"]), {z["id"] for z in old["multi_component_temporal_review"]["chains"]})
+        self.assertFalse(x["runtime_activation_allowed"] or x["release_admitted"])
+        self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")
