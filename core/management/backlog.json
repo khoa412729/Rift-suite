@@ -865,9 +865,9 @@
     "active_batch": "C3/C4 multi-component generalization",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "multi_component_residual_source_review_candidate_ci_pending",
+    "status": "multi_component_version_boundary_candidate_ci_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify native exact-SHA CI, close reviewed documentary source paths only; retain bounded unresolved mechanics and empirical deferrals; assess remaining actionable scope before champion research.",
+    "next": "Verify exact candidate CI and reconcile the bounded documentary closure; preserve remaining source-limited questions, no empirical substitute or champion-phase promotion before acceptance.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -3764,7 +3764,7 @@
         48711004698,
         48711004709
       ],
-      "status": "multi_component_residual_source_review_candidate_ci_pending",
+      "status": "multi_component_version_boundary_candidate_ci_pending",
       "receipt": "knowledge/item_spell_rune_resolution.json",
       "metrics": {
         "historical_triples": 81900,
@@ -3839,7 +3839,7 @@
         "exact_current_admissions": 0,
         "new_verified_triple_results": 0
       },
-      "next": "Verify native exact-SHA CI, close reviewed documentary source paths only; retain bounded unresolved mechanics and empirical deferrals; assess remaining actionable scope before champion research.",
+      "next": "Verify exact candidate CI and reconcile the bounded documentary closure; preserve remaining source-limited questions, no empirical substitute or champion-phase promotion before acceptance.",
       "acceptance": "Exact partition, targeted references, no inferred outcome, four exact CI pass.",
       "actor_topology_metrics": {
         "candidate_triples": 35711,
@@ -4377,6 +4377,20 @@
         "conditional_negative_active_access_fixture": 1,
         "existing_73h_claims_reconciled": 4,
         "documentary_conflicts_explicit": 2,
+        "unique_new_supported_fields": null,
+        "exact_current_interaction_admissions": 0,
+        "verified_gameplay_results": 0
+      },
+      "version_boundary_metrics": {
+        "source_pages_reviewed": 6,
+        "publisher_pages": 5,
+        "community_pages": 1,
+        "version_guard_rows": 9,
+        "conditional_join_cases": 3,
+        "prior_repeat_questions_dispositioned": 9,
+        "existing_claim_links": 11,
+        "distinct_existing_claim_links": 9,
+        "unreviewed_named_positive_paths_in_selected_batch": 0,
         "unique_new_supported_fields": null,
         "exact_current_interaction_admissions": 0,
         "verified_gameplay_results": 0

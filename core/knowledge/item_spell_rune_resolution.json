@@ -12944,5 +12944,612 @@
     ],
     "runtime_activation_allowed": false,
     "release_admitted": false
+  },
+  "multi_component_version_boundary_review": {
+    "baseline": "bc70018eec079068949799dee3deec52e3a40020",
+    "prior_ci": [
+      {
+        "name": "Suite core QA",
+        "id": 48723852807,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite Yi Lab QA",
+        "id": 48723852806,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite laboratory QA",
+        "id": 48723852822,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite strategy QA",
+        "id": 48723852818,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "policy": "Version-specific documentary guard overlay, not gameplay or exhaustive proof. Existing ledger and prior historical receipts unchanged. Explicitly distinguish removed behavior, same-name membership candidate, and active source limitation.",
+    "sources": {
+      "p33": {
+        "source_id": "riot_global",
+        "patch": "3.3",
+        "url": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-3-3/",
+        "section": "Items / Boots of Furor",
+        "scope": "standard gameplay announcement, not Adventure mode",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p43": {
+        "source_id": "riot_global",
+        "patch": "4.3",
+        "url": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-4-3/",
+        "section": "Boots and Enchantments / removed Boots of Furor; Redeeming Enchant",
+        "scope": "standard gameplay announcement, not Adventure mode",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p70": {
+        "source_id": "riot_global",
+        "patch": "7.0",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "section": "Equipment Mutual Exclusivity Changes; standard item changes before Battlefest",
+        "scope": "standard gameplay announcement, not Adventure mode",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p73": {
+        "source_id": "riot_global",
+        "patch": "7.3",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Item Adjustments / Youmuu, Sunfire, Nashor, Dusk and Dawn, Yordle Trap, Frozen Heart, Imperial Mandate, Mantle",
+        "scope": "standard gameplay announcement, not Adventure mode",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "p24": {
+        "source_id": "riot_global",
+        "patch": "2.4",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4/",
+        "section": "Items / Mortal Reminder; Systematic / Ignite",
+        "scope": "standard gameplay announcement, not Adventure mode",
+        "retrieved_at": "2026-12-11",
+        "current_admission": false
+      },
+      "helia": {
+        "source_id": "wildriftcore_external",
+        "patch": "7.3b site label",
+        "url": "https://wildriftcore.com/en/items/echoes-of-helia/",
+        "section": "Soul Siphon; comparison with Harmonic Echo",
+        "scope": "community standard-item reference, separate Adventure navigation",
+        "retrieved_at": "2026-12-11",
+        "limit": "Restricted reference only. Repeats known storage/recipient rule; no recursion evidence or independent upstream assurance.",
+        "current_admission": false
+      }
+    },
+    "rows": [
+      {
+        "id": "youmuu_rework_clock",
+        "entities": [
+          "item:youmuu-s-ghostblade"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "claims": [
+          "riftitem-7.3-item-youmuu-s-ghostblade-effect-rule-20261209"
+        ],
+        "scenario_refs": [
+          "movement_clocks"
+        ],
+        "fields": {
+          "combat_exit_seconds": 3,
+          "melee_flat_ms": 30,
+          "ranged_flat_ms": 20,
+          "persistent_ms_ratio": 0.04,
+          "spectral_haste_removed": true
+        },
+        "boundary": "7.3 removes old moving/stacking model. Ghost/Nimbus are distinct events; do not reset the out-of-combat clock on ally actions or assume movement charge generates attack buff.",
+        "remaining": "Combat exit detection, speed cap and simultaneous transitions.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "sunfire_periodic_rework",
+        "entities": [
+          "item:sunfire-aegis"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "claims": [
+          "targeted-7.3-item-sunfire-aegis-effect-rule-20261209",
+          "riftitem-7.3-item-sunfire-aegis-effect-immolate-damage-20261209"
+        ],
+        "scenario_refs": [
+          "stack_clocks",
+          "attack_delivery"
+        ],
+        "fields": {
+          "tick_seconds": 1,
+          "base_magic": 20,
+          "bonus_hp_ratio": 0.015,
+          "minion_multiplier_endpoints": [
+            1.75,
+            2.5
+          ],
+          "monster_multiplier": 1.3,
+          "flametouch_removed": true
+        },
+        "boundary": "7.3 combat-periodic damage is not a basic-attack counter or old stack-scaled Flametouch. Multiple owners have separately sourced packets; no automatic shared tick or attack-speed multiplication.",
+        "remaining": "First tick timing, overlapping source aura arbitration and damage credit.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "nashor_dusk_packet_rework",
+        "entities": [
+          "item:nashor-s-tooth",
+          "item:dusk-and-dawn"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "claims": [
+          "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209",
+          "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209"
+        ],
+        "scenario_refs": [
+          "spellblade_chain",
+          "attack_delivery"
+        ],
+        "fields": {
+          "gnaw_base": 15,
+          "gnaw_bonus_ap_ratio": 0.2,
+          "magic_fang_removed": true,
+          "spellblade_base_ad_ratio": 0.75,
+          "spellblade_ap_ratio": 0.1,
+          "self_heal_ap_ratio": 0.1,
+          "self_heal_bonus_hp_ratio": 0.03,
+          "cooldown_seconds": 1.5,
+          "additional_delayed_onhit": 1
+        },
+        "boundary": "Bonus AP Gnaw differs from total AP Spellblade terms. Named additional on-hit is delayed; self-heal is not an other-ally grant. No repeat of on-cast/attack event or recursive extra dispatch inferred.",
+        "remaining": "Exact delayed eligibility, snapshot and order with Guinsoo, wounds, secondary hits.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "spellblade_series_later_identity",
+        "entities": [
+          "item:dusk-and-dawn",
+          "item:trinity-force",
+          "item:lich-bane"
+        ],
+        "source_refs": [
+          "p70",
+          "p73"
+        ],
+        "claims": [
+          "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209"
+        ],
+        "scenario_refs": [
+          "purchase_conflict",
+          "spellblade_chain"
+        ],
+        "fields": {
+          "dusk_named_spellblade_73": true,
+          "explicitly_listed_in_70_group": false
+        },
+        "boundary": "Historical 7.0 purchase list omits Dusk and Dawn, but 7.3 labels its effect Spellblade. Treat shared-name interaction as a candidate; historical group is not an exhaustive later shop legality rule.",
+        "remaining": "Actual purchase exclusion, precedence and effect selection for later identity.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "furor_legacy_cross_name",
+        "entities": [
+          "item:phage"
+        ],
+        "legacy_identity": "Boots of Furor (removed in 4.3)",
+        "source_refs": [
+          "p33",
+          "p43"
+        ],
+        "claims": [],
+        "scenario_refs": [
+          "movement_clocks"
+        ],
+        "fields": {
+          "historical_boots_flat_ms": 30,
+          "historical_seconds": 2,
+          "historical_cross_rage_nonstack": true,
+          "boots_removed_43": true
+        },
+        "boundary": "3.3 explicitly barred stacking the boot's Rage with Phage-family Rage. 4.3 removed boots. Do not use this removed identity as a 7.3h legal selection or infer all movement effects nonstack.",
+        "remaining": "Current Phage renewal and interactions with unrelated speed effects.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "wounds_historical_version_escalation",
+        "entities": [
+          "item:mortal-reminder",
+          "spell:ignite"
+        ],
+        "source_refs": [
+          "p24",
+          "p73"
+        ],
+        "claims": [
+          "spells1-2.4-ignite-effect-rule-20261209",
+          "riftitem-7.3-item-mortal-reminder-effect-grievous-wounds-ratio-20261209"
+        ],
+        "scenario_refs": [
+          "wounds_multi"
+        ],
+        "fields": {
+          "mortal_24_base": 0.4,
+          "mortal_24_enhanced": 0.6,
+          "mortal_24_consecutive_attacks": 3,
+          "mortal_24_duration": 3,
+          "ignite_24_ratio": 0.6,
+          "mortal_73_ratio": 0.5
+        },
+        "boundary": "2.4 documents one effect's internal escalation until expiry, not cross-source priority. 7.3 Mortal has different named rule. Do not use 2.4 attack-counter escalation for 7.3 or infer current Ignite strength.",
+        "remaining": "Current strongest-only, independent expiry, refresh/overwrite and simultaneous heal.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "yordle_ally_rate_credit",
+        "entities": [
+          "item:yordle-trap",
+          "item:ardent-censer",
+          "item:frozen-heart"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "claims": [
+          "core-c2c3-7.3-frozen-heart-rule-20261209"
+        ],
+        "scenario_refs": [
+          "attack_delivery",
+          "economy_credit",
+          "control_removal"
+        ],
+        "fields": {
+          "melee_seconds": 8,
+          "ranged_seconds": 4,
+          "owner_flat_ms": 20,
+          "melee_ally_as_ratio": 0.3,
+          "ranged_ally_as_ratio": 0.2,
+          "qualifying_kill_gold": 20,
+          "frozen_radius": 650,
+          "frozen_as_reduction": 0.25
+        },
+        "boundary": "7.3 Catcher triggers on slow/immobilization; owner speed, nearby inspired allies' attack rate and owner gold credit are separate outputs. Distinguish attack-speed buff, enemy aura reduction, and actual kill event. No assumed additive/multiplicative composition, stacking of Catcher across owners, or repeated gold payment for one kill.",
+        "remaining": "Range, refresh, multi-owner buff arbitration, slow eligibility and kill-credit timing.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "mandate_abyssal_target_modifier",
+        "entities": [
+          "item:imperial-mandate",
+          "item:abyssal-mask",
+          "item:frozen-heart"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "claims": [
+          "assetdepth-7.3-item-imperial-mandate-effect-rule-20261209",
+          "core-c2c3-7.3-frozen-heart-rule-20261209"
+        ],
+        "scenario_refs": [
+          "resistance",
+          "control_removal"
+        ],
+        "fields": {
+          "mandate_mark_seconds": 4,
+          "mandate_damage_taken_ratio": 0.07,
+          "cc_ability_haste": 20,
+          "abyssal_magic_taken_ratio": 0.12,
+          "abyssal_radius_m": 6.5
+        },
+        "boundary": "Target mark and spatial magic-damage aura differ from attacker penetration and attack-speed reduction. Do not import old mark detonation as 7.3 behavior, or assume aura membership is a qualifying CC event.",
+        "remaining": "First hit, same-name mark stacking, composition, true damage scope and edge of aura.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "helia_scope_no_new_recursion",
+        "entities": [
+          "item:echoes-of-helia",
+          "item:harmonic-echo"
+        ],
+        "source_refs": [
+          "helia",
+          "p73"
+        ],
+        "claims": [],
+        "scenario_refs": [
+          "heal_chain"
+        ],
+        "fields": {
+          "helia_other_ally_required": true,
+          "storage_pre_mitigation": true,
+          "consume_all": true
+        },
+        "boundary": "Additional permitted community page agrees on named storage and other-ally payout but provides no generated-effect eligibility. No self-heal to other-ally transfer or recursive cascade.",
+        "remaining": "Raw/effective base, simultaneous recipient and recursion.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "joint_cases": [
+      {
+        "id": "dusk_named_effect_later_version",
+        "actor": "A",
+        "items": [
+          "item:dusk-and-dawn",
+          "item:trinity-force"
+        ],
+        "row_refs": [
+          "spellblade_series_later_identity",
+          "nashor_dusk_packet_rework"
+        ],
+        "interface_refs": [
+          "counter_to_secondary",
+          "secondary_to_damage",
+          "damage_to_heal"
+        ],
+        "historical_group_conflict": false,
+        "later_named_conflict_candidate": true,
+        "current_legal": null,
+        "boundary": "Historical test returns false; later shared label creates review candidate, not confirmed legal or illegal.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "ally_rate_and_target_aura",
+        "actor": "B",
+        "items": [
+          "item:yordle-trap",
+          "item:ardent-censer",
+          "item:frozen-heart"
+        ],
+        "row_refs": [
+          "yordle_ally_rate_credit",
+          "mandate_abyssal_target_modifier"
+        ],
+        "interface_refs": [
+          "recipient_buff_to_stat",
+          "stat_to_attack_rate",
+          "control_to_damage",
+          "damage_to_credit"
+        ],
+        "owner_teams": {
+          "A": "alpha",
+          "B": "alpha",
+          "C": "beta",
+          "D": "alpha"
+        },
+        "effect_events": [
+          {
+            "source": "A",
+            "target": "C",
+            "kind": "control",
+            "relation": "opponent"
+          },
+          {
+            "source": "A",
+            "target": "B",
+            "kind": "inspired_ally",
+            "relation": "ally"
+          },
+          {
+            "source": "D",
+            "target": "B",
+            "kind": "ally_grant",
+            "relation": "ally"
+          },
+          {
+            "source": "C",
+            "target": "B",
+            "kind": "enemy_aura",
+            "relation": "opponent"
+          }
+        ],
+        "current_legal": null,
+        "boundary": "Items are actor-specific sources (A Catcher, D Censer, C Frozen Heart), not one loadout. Recipient B attack speed and A's possible kill reward are separate; no resolved composition.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "periodic_and_attack_clock",
+        "actor": "A",
+        "items": [
+          "item:sunfire-aegis",
+          "item:guinsoo-s-rageblade",
+          "item:nashor-s-tooth"
+        ],
+        "row_refs": [
+          "sunfire_periodic_rework",
+          "nashor_dusk_packet_rework"
+        ],
+        "interface_refs": [
+          "stat_to_attack_rate",
+          "counter_to_secondary",
+          "secondary_to_damage"
+        ],
+        "current_legal": null,
+        "boundary": "Independent periodic timer and attack-derived dispatch; no extra Sunfire tick from AS or additional on-hit. Exact timing unselected.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "prior_repeat_dispositions": [
+      {
+        "question_id": "same_named_support_buff",
+        "prior_state": "retain_prior_bounded_source_limit",
+        "documentary_queue": "reviewed_bounded_no_named_unreviewed_positive_path_in_this_batch",
+        "mechanics_status": "unresolved_residual_retained",
+        "prior_followups": [],
+        "new_row_refs": [
+          "yordle_ally_rate_credit"
+        ],
+        "remaining": "Current source-specific continuity, exact refresh/overwrite and differing source magnitudes remain unknown.",
+        "reopen_on": "New source-specific same-scope documentary evidence or owner-authorized empirical evidence."
+      },
+      {
+        "question_id": "cleaver_multi_owner",
+        "prior_state": "retain_prior_bounded_source_limit",
+        "documentary_queue": "reviewed_bounded_no_named_unreviewed_positive_path_in_this_batch",
+        "mechanics_status": "unresolved_residual_retained",
+        "prior_followups": [],
+        "new_row_refs": [],
+        "remaining": "7.1g changed stack count/cap; confirm present shared debuff scope, simultaneous hit arbitration, refresh and first-hit timing.",
+        "reopen_on": "New source-specific same-scope documentary evidence or owner-authorized empirical evidence."
+      },
+      {
+        "question_id": "multi_recipient_grant",
+        "prior_state": "conditional_boundary_with_residual",
+        "documentary_queue": "reviewed_bounded_no_named_unreviewed_positive_path_in_this_batch",
+        "mechanics_status": "unresolved_residual_retained",
+        "prior_followups": [
+          "font_full_health_vs_support"
+        ],
+        "new_row_refs": [],
+        "remaining": "Current item proc eligibility, per-recipient versus per-cast cooldown, exact order and recursion not established.",
+        "reopen_on": "New source-specific same-scope documentary evidence or owner-authorized empirical evidence."
+      },
+      {
+        "question_id": "legacy_internal_cooldown",
+        "prior_state": "historical_only_no_transfer",
+        "documentary_queue": "reviewed_bounded_no_named_unreviewed_positive_path_in_this_batch",
+        "mechanics_status": "unresolved_residual_retained",
+        "prior_followups": [
+          "helia_harmonic_repeat_boundary"
+        ],
+        "new_row_refs": [],
+        "remaining": "Legacy identities not admitted; modern item-specific predicates needed.",
+        "reopen_on": "New source-specific same-scope documentary evidence or owner-authorized empirical evidence."
+      },
+      {
+        "question_id": "font_target_selection",
+        "prior_state": "owner_documentary_preferred_with_residual",
+        "documentary_queue": "reviewed_bounded_no_named_unreviewed_positive_path_in_this_batch",
+        "mechanics_status": "unresolved_residual_retained",
+        "prior_followups": [
+          "font_target_and_cooldown"
+        ],
+        "new_row_refs": [],
+        "remaining": "Current multi-target mark selection remains unknown.",
+        "reopen_on": "New source-specific same-scope documentary evidence or owner-authorized empirical evidence."
+      },
+      {
+        "question_id": "wounds_same_recipient",
+        "prior_state": "historical_candidate_only",
+        "documentary_queue": "reviewed_bounded_no_named_unreviewed_positive_path_in_this_batch",
+        "mechanics_status": "unresolved_residual_retained",
+        "prior_followups": [
+          "wounds_nonstack_candidate"
+        ],
+        "new_row_refs": [
+          "wounds_historical_version_escalation"
+        ],
+        "remaining": "Strongest-only/refresh/overwrite versus other composition; preserve historical magnitude differences.",
+        "reopen_on": "New source-specific same-scope documentary evidence or owner-authorized empirical evidence."
+      },
+      {
+        "question_id": "same_target_mr_and_damage_amp",
+        "prior_state": "retain_prior_bounded_source_limit",
+        "documentary_queue": "reviewed_bounded_no_named_unreviewed_positive_path_in_this_batch",
+        "mechanics_status": "unresolved_residual_retained",
+        "prior_followups": [],
+        "new_row_refs": [
+          "mandate_abyssal_target_modifier"
+        ],
+        "remaining": "Multiple owners, first hit, aura/mark overlap and modifier order.",
+        "reopen_on": "New source-specific same-scope documentary evidence or owner-authorized empirical evidence."
+      },
+      {
+        "question_id": "helia_harmonic_repeat",
+        "prior_state": "source_limited_after_named_recheck",
+        "documentary_queue": "reviewed_bounded_no_named_unreviewed_positive_path_in_this_batch",
+        "mechanics_status": "unresolved_residual_retained",
+        "prior_followups": [
+          "font_full_health_vs_support",
+          "helia_harmonic_repeat_boundary"
+        ],
+        "new_row_refs": [
+          "helia_scope_no_new_recursion"
+        ],
+        "remaining": "Simultaneous eligible recipients, chain-trigger eligibility, allocation and recursion guard.",
+        "reopen_on": "New source-specific same-scope documentary evidence or owner-authorized empirical evidence."
+      },
+      {
+        "question_id": "shield_suppression_multiple",
+        "prior_state": "historical_rule_with_residual",
+        "documentary_queue": "reviewed_bounded_no_named_unreviewed_positive_path_in_this_batch",
+        "mechanics_status": "unresolved_residual_retained",
+        "prior_followups": [
+          "oceanid_first_application"
+        ],
+        "new_row_refs": [],
+        "remaining": "Actual named debuff priority, overlap and existing/new shield timing.",
+        "reopen_on": "New source-specific same-scope documentary evidence or owner-authorized empirical evidence."
+      }
+    ],
+    "source_path_limits": [
+      {
+        "url": "https://www.reddit.com/r/wildrift/comments/oqkfpg",
+        "state": "direct_page_unavailable",
+        "used_as_evidence": false
+      },
+      {
+        "url": "https://wiki.leagueoflegends.com",
+        "state": "registered_robots_blocked_no_bypass",
+        "used_as_evidence": false
+      },
+      {
+        "url": "https://liquipedia.net/wildrift/Portal:Game_mechanics",
+        "state": "prior_direct_403_no_bypass",
+        "used_as_evidence": false
+      }
+    ],
+    "metrics": {
+      "source_pages_reviewed": 6,
+      "publisher_pages": 5,
+      "community_pages": 1,
+      "version_guard_rows": 9,
+      "conditional_join_cases": 3,
+      "prior_repeat_questions_dispositioned": 9,
+      "existing_claim_links": 11,
+      "distinct_existing_claim_links": 9,
+      "unreviewed_named_positive_paths_in_selected_batch": 0,
+      "unique_new_supported_fields": null,
+      "exact_current_interaction_admissions": 0,
+      "verified_gameplay_results": 0
+    },
+    "host_static_validation": {
+      "errors": 0,
+      "checks": "Catalog/claim/scenario/interface identifiers, historical Spellblade membership, actor relations and current-null boundaries checked."
+    },
+    "documentary_scope": "Selected non-champion multi-component residual paths reviewed or retained as source-limited. No assertion of zero missing knowledge or all possible interactions. No automatic champion-phase change until candidate technical acceptance and remaining scope decision.",
+    "remaining": [
+      "Named source-specific current buff magnitude/overwrite, multi-owner debuff refresh, event arbitration, recursion, current purchase and active enforcement remain unresolved. Preserve the exact questions above; no repeat without plausible new evidence.",
+      "Furor removed; no later catalog admission. Dusk and Dawn later shared-name candidate not a shop legality ruling.",
+      "Exact candidate CI pending; prior CI snapshot may include pending workflows."
+    ],
+    "runtime_activation_allowed": false,
+    "release_admitted": false
   }
 }

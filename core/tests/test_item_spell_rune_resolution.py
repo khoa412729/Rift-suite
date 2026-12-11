@@ -944,3 +944,69 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
         self.assertEqual(m["verified_gameplay_results"],0)
         self.assertFalse(q["runtime_activation_allowed"]); self.assertFalse(q["release_admitted"])
         self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["residual_source_review_metrics"],m)
+
+    def test_multi_component_version_boundary_review(self):
+        t=load("knowledge/item_spell_rune_resolution.json")
+        d=load("knowledge/consumer_demand.json")
+        p=load("knowledge/item_pair_resolution.json")
+        q=t["multi_component_version_boundary_review"]
+        ledger={x["id"]:x for x in load("knowledge/research.json")["records"]}
+        cats=set(d["item_rift_scope"]["catalog_ids"])|set(d["rune_pair_resolution"]["catalog"])|set(d["spell_pair_resolution"]["catalog"])
+        scenarios={x["id"] for x in t["multi_component_review"]["scenarios"]}
+        iface={x["id"] for x in t["multi_component_interface_review"]["interfaces"]}
+        rows={x["id"]:x for x in q["rows"]}
+        self.assertEqual(len(rows),len(q["rows"]))
+        for x in rows.values():
+            self.assertTrue(x["entities"] and set(x["entities"])<=cats)
+            self.assertTrue(set(x["claims"])<=set(ledger))
+            self.assertTrue(x["source_refs"] and set(x["source_refs"])<=set(q["sources"]))
+            self.assertTrue(set(x["scenario_refs"])<=scenarios)
+            self.assertTrue(x["boundary"] and x["remaining"])
+            self.assertFalse(x["current_admission"]); self.assertIsNone(x["actual_result"])
+        for x in q["sources"].values():
+            self.assertTrue(x["url"] and x["section"] and x["scope"])
+            self.assertFalse(x["current_admission"])
+        sg=next(x for x in p["purchase_groups"] if x["id"]=="spellblade")
+        self.assertNotIn("item:dusk-and-dawn",sg["members"])
+        self.assertTrue(rows["spellblade_series_later_identity"]["fields"]["dusk_named_spellblade_73"])
+        self.assertFalse(rows["spellblade_series_later_identity"]["fields"]["explicitly_listed_in_70_group"])
+        self.assertTrue(rows["furor_legacy_cross_name"]["fields"]["boots_removed_43"])
+        self.assertTrue(rows["sunfire_periodic_rework"]["fields"]["flametouch_removed"])
+        self.assertTrue(rows["youmuu_rework_clock"]["fields"]["spectral_haste_removed"])
+        self.assertTrue(rows["nashor_dusk_packet_rework"]["fields"]["magic_fang_removed"])
+        cases={x["id"]:x for x in q["joint_cases"]}
+        for x in cases.values():
+            self.assertTrue(set(x["items"])<=cats)
+            self.assertTrue(set(x["row_refs"])<=set(rows) and set(x["interface_refs"])<=iface)
+            self.assertIsNone(x["current_legal"]); self.assertFalse(x["current_admission"]); self.assertIsNone(x["actual_result"])
+            for e in x.get("effect_events",[]):
+                self.assertNotEqual(e["source"],e["target"])
+                self.assertEqual(x["owner_teams"][e["source"]]==x["owner_teams"][e["target"]],e["relation"]=="ally")
+        c=cases["dusk_named_effect_later_version"]
+        self.assertEqual(c["historical_group_conflict"],len(set(c["items"])&set(sg["members"]))>1)
+        self.assertTrue(c["later_named_conflict_candidate"])
+        prev={x["id"]:x for x in t["multi_owner_repeated_effect_review"]["questions"]}
+        follow={x["question_id"]:x for x in t["multi_component_residual_source_review"]["prior_repeat_dispositions"]}
+        self.assertEqual({x["question_id"] for x in q["prior_repeat_dispositions"]},set(prev))
+        for x in q["prior_repeat_dispositions"]:
+            k=x["question_id"]
+            self.assertEqual(x["remaining"],prev[k]["remaining"])
+            self.assertEqual(x["prior_state"],follow[k]["state"])
+            self.assertEqual(x["prior_followups"],follow[k]["followup_refs"])
+            self.assertTrue(set(x["new_row_refs"])<=set(rows))
+            self.assertEqual(x["mechanics_status"],"unresolved_residual_retained")
+            self.assertTrue(x["reopen_on"])
+        self.assertTrue(all(not x["used_as_evidence"] for x in q["source_path_limits"]))
+        m=q["metrics"]
+        self.assertEqual(m["source_pages_reviewed"],len(q["sources"]))
+        self.assertEqual(m["publisher_pages"],sum(x["source_id"]=="riot_global" for x in q["sources"].values()))
+        self.assertEqual(m["community_pages"],sum(x["source_id"]!="riot_global" for x in q["sources"].values()))
+        self.assertEqual(m["version_guard_rows"],len(rows))
+        self.assertEqual(m["conditional_join_cases"],len(cases))
+        self.assertEqual(m["prior_repeat_questions_dispositioned"],len(prev))
+        self.assertEqual(m["existing_claim_links"],sum(len(x["claims"]) for x in rows.values()))
+        self.assertEqual(m["distinct_existing_claim_links"],len({k for x in rows.values() for k in x["claims"]}))
+        self.assertEqual(m["exact_current_interaction_admissions"],0)
+        self.assertEqual(m["verified_gameplay_results"],0)
+        self.assertFalse(q["runtime_activation_allowed"]); self.assertFalse(q["release_admitted"])
+        self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["version_boundary_metrics"],m)
