@@ -3739,6 +3739,92 @@
         "state": "candidate_native_ci_pending",
         "next": "Verify exact CI for final documentary checkpoint; if all pass, close bounded item × spell research. Preserve open source-limited conflicts and external gates; next independent ready Core scope requires roadmap review."
       }
+    },
+    "item_spell_rune_resolution": {
+      "baseline": "159823172cd0e6285ef14e21ac5129d7b4892e98",
+      "prior_ci": [
+        48711004690,
+        48711004719,
+        48711004698,
+        48711004709
+      ],
+      "status": "routing_and_targeted_documentary_candidate_ci_pending",
+      "receipt": "knowledge/item_spell_rune_resolution.json",
+      "metrics": {
+        "historical_triples": 81900,
+        "pair_route_counts": {
+          "item_rune": 3275,
+          "item_spell": 648,
+          "rune_spell": 282
+        },
+        "partition": {
+          "two_edge_candidate": 25678,
+          "one_edge_only": 31066,
+          "no_positive_route": 15123,
+          "three_edge_candidate": 10033
+        },
+        "by_spell": {
+          "spell:barrier": {
+            "two_edge_candidate": 2972,
+            "one_edge_only": 3606,
+            "no_positive_route": 1502,
+            "three_edge_candidate": 1020
+          },
+          "spell:cleanse": {
+            "one_edge_only": 4214,
+            "no_positive_route": 2680,
+            "two_edge_candidate": 1873,
+            "three_edge_candidate": 333
+          },
+          "spell:exhaust": {
+            "two_edge_candidate": 3315,
+            "one_edge_only": 3685,
+            "no_positive_route": 933,
+            "three_edge_candidate": 1167
+          },
+          "spell:flash": {
+            "one_edge_only": 3672,
+            "two_edge_candidate": 2424,
+            "no_positive_route": 2588,
+            "three_edge_candidate": 416
+          },
+          "spell:ghost": {
+            "one_edge_only": 4463,
+            "no_positive_route": 2320,
+            "two_edge_candidate": 1874,
+            "three_edge_candidate": 443
+          },
+          "spell:heal": {
+            "two_edge_candidate": 2799,
+            "one_edge_only": 3451,
+            "no_positive_route": 1493,
+            "three_edge_candidate": 1357
+          },
+          "spell:ignite": {
+            "three_edge_candidate": 1953,
+            "two_edge_candidate": 3753,
+            "one_edge_only": 3004,
+            "no_positive_route": 390
+          },
+          "spell:smite": {
+            "three_edge_candidate": 3127,
+            "two_edge_candidate": 5252,
+            "one_edge_only": 701,
+            "no_positive_route": 20
+          },
+          "spell:teleport": {
+            "one_edge_only": 4270,
+            "no_positive_route": 3197,
+            "two_edge_candidate": 1416,
+            "three_edge_candidate": 217
+          }
+        },
+        "targeted_contexts": 16,
+        "exact_current_admissions": 0,
+        "new_verified_triple_results": 0
+      },
+      "next": "Review material two/three-edge signatures and actor compatibility, then multi-component composition and consolidated Combat QA before champions.",
+      "acceptance": "Exact partition, targeted references, no inferred outcome, four exact CI pass."
     }
   }
 }

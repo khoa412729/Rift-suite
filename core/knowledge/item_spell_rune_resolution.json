@@ -1,0 +1,504 @@
+{
+  "schema": 1,
+  "baseline": "159823172cd0e6285ef14e21ac5129d7b4892e98",
+  "scope": {
+    "game": "Wild Rift",
+    "map": "Summoner's Rift standard 5v5",
+    "target_patch": "7.3h",
+    "catalog": "Historical reference identities; not exact current legal loadouts"
+  },
+  "policy": "Route edges are documentary roles, coefficient inputs, targeted questions or explicit overlays, including boundary-only rune-spell rules. Two or three edges are candidates, not actor compatibility or verified gameplay. Zero/one edge does not prove independence. Counts are not event order. No inferred third edge, stacking, legality or current admission.",
+  "inputs": [
+    {
+      "path": "core/knowledge/item_pair_resolution.json",
+      "blob": "217e60c04c832bd4b9a171ec4148393a1379b5ac"
+    },
+    {
+      "path": "core/knowledge/item_rune_resolution.json",
+      "blob": "323d18877aa285e6f86796ea864270ff16db2ced"
+    },
+    {
+      "path": "core/knowledge/item_spell_resolution.json",
+      "blob": "e6eeda60fb116faf5592446de393e93081ef3bcc"
+    },
+    {
+      "path": "core/knowledge/rune_spell_resolution.json",
+      "blob": "cf7493228f89ce7d4274e2729bc858eccb1ae7bc"
+    },
+    {
+      "path": "core/knowledge/consumer_demand.json",
+      "blob": "b409244b8f115c3d8e59e49ec0752a5878f32084"
+    }
+  ],
+  "metrics": {
+    "historical_triples": 81900,
+    "pair_route_counts": {
+      "item_rune": 3275,
+      "item_spell": 648,
+      "rune_spell": 282
+    },
+    "partition": {
+      "two_edge_candidate": 25678,
+      "one_edge_only": 31066,
+      "no_positive_route": 15123,
+      "three_edge_candidate": 10033
+    },
+    "by_spell": {
+      "spell:barrier": {
+        "two_edge_candidate": 2972,
+        "one_edge_only": 3606,
+        "no_positive_route": 1502,
+        "three_edge_candidate": 1020
+      },
+      "spell:cleanse": {
+        "one_edge_only": 4214,
+        "no_positive_route": 2680,
+        "two_edge_candidate": 1873,
+        "three_edge_candidate": 333
+      },
+      "spell:exhaust": {
+        "two_edge_candidate": 3315,
+        "one_edge_only": 3685,
+        "no_positive_route": 933,
+        "three_edge_candidate": 1167
+      },
+      "spell:flash": {
+        "one_edge_only": 3672,
+        "two_edge_candidate": 2424,
+        "no_positive_route": 2588,
+        "three_edge_candidate": 416
+      },
+      "spell:ghost": {
+        "one_edge_only": 4463,
+        "no_positive_route": 2320,
+        "two_edge_candidate": 1874,
+        "three_edge_candidate": 443
+      },
+      "spell:heal": {
+        "two_edge_candidate": 2799,
+        "one_edge_only": 3451,
+        "no_positive_route": 1493,
+        "three_edge_candidate": 1357
+      },
+      "spell:ignite": {
+        "three_edge_candidate": 1953,
+        "two_edge_candidate": 3753,
+        "one_edge_only": 3004,
+        "no_positive_route": 390
+      },
+      "spell:smite": {
+        "three_edge_candidate": 3127,
+        "two_edge_candidate": 5252,
+        "one_edge_only": 701,
+        "no_positive_route": 20
+      },
+      "spell:teleport": {
+        "one_edge_only": 4270,
+        "no_positive_route": 3197,
+        "two_edge_candidate": 1416,
+        "three_edge_candidate": 217
+      }
+    },
+    "targeted_contexts": 16,
+    "exact_current_admissions": 0,
+    "new_verified_triple_results": 0
+  },
+  "mechanism_review": [
+    {
+      "item": "item:crimson-lucidity",
+      "rune": "rune:nimbus-cloak",
+      "spell": "spell:ghost",
+      "context": "same_owner",
+      "boundary": "Independent cast and movement triggers; do not add three speed percentages directly.",
+      "remaining": "Accepted cast, cooldown basis, cap, refresh.",
+      "refs": {
+        "item_rune": [
+          "role:mobility"
+        ],
+        "item_spell": [
+          "role:crimson_spell_cast",
+          "role:move_owner",
+          "target:crimson_all"
+        ],
+        "rune_spell": [
+          "rule:nimbus_cast",
+          "rule:speed_stack"
+        ]
+      },
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "item": "item:crimson-lucidity",
+      "rune": "rune:nimbus-cloak",
+      "spell": "spell:teleport",
+      "context": "same_owner",
+      "boundary": "Cast start, completion and cancellation are distinct events.",
+      "remaining": "Accepted cast and cooldown sampling.",
+      "refs": {
+        "item_rune": [
+          "role:mobility"
+        ],
+        "item_spell": [
+          "role:crimson_spell_cast",
+          "role:relocation_item",
+          "target:crimson_all"
+        ],
+        "rune_spell": [
+          "rule:nimbus_cast"
+        ]
+      },
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "item": "item:ionian-boots-of-lucidity",
+      "rune": "rune:phase-rush",
+      "spell": "spell:flash",
+      "context": "same_owner",
+      "boundary": "Summoner cooldown and basic ability cooldown are distinct; Flash not automatically a Phase Rush credit.",
+      "remaining": "Haste conversion and event credit.",
+      "refs": {
+        "item_rune": [
+          "overlay:boots_haste",
+          "role:ability_haste",
+          "role:mobility"
+        ],
+        "item_spell": [
+          "role:ionian_scope",
+          "target:ionian_all"
+        ],
+        "rune_spell": [
+          "rule:flash_proc_boundary",
+          "rule:spell_haste_boundary"
+        ]
+      },
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "item": "item:ardent-censer",
+      "rune": "rune:revitalize",
+      "spell": "spell:heal",
+      "context": "caster_and_ally",
+      "boundary": "Healing modifier and ally buff trigger differ; identify actual healed ally.",
+      "remaining": "Recipient, modifier order and refresh.",
+      "refs": {
+        "item_rune": [
+          "role:ally_recipient",
+          "role:heal_amplification",
+          "target:revitalize_censer"
+        ],
+        "item_spell": [
+          "role:heal_other_ally",
+          "role:heal_received",
+          "role:heal_shield_caster",
+          "role:move_owner",
+          "target:heal_ardent"
+        ],
+        "rune_spell": [
+          "rule:ally_threshold",
+          "rule:heal_amp",
+          "rule:heal_amp_ally",
+          "rule:heal_threshold"
+        ]
+      },
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "item": "item:immortal-treads",
+      "rune": "rune:revitalize",
+      "spell": "spell:barrier",
+      "context": "same_owner",
+      "boundary": "Keep raw spell shield and independent eligible modifiers distinct.",
+      "remaining": "Eligibility, stacking and rounding.",
+      "refs": {
+        "item_rune": [
+          "role:heal_amplification"
+        ],
+        "item_spell": [
+          "role:heal_shield_caster"
+        ],
+        "rune_spell": [
+          "rule:shield_amp",
+          "rule:shield_threshold"
+        ]
+      },
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "item": "item:locket-of-the-iron-solari",
+      "rune": "rune:guardian",
+      "spell": "spell:barrier",
+      "context": "caster_and_ally",
+      "boundary": "Distinct shield packets; Locket repeat-recipient reduction is not global.",
+      "remaining": "Recipient, trigger, packet order and expiry.",
+      "refs": {
+        "item_rune": [
+          "role:ally_recipient",
+          "role:max_health_to_rune",
+          "stat:health_stat:shield.bonus_health_ratio"
+        ],
+        "item_spell": [
+          "role:heal_received"
+        ],
+        "rune_spell": [
+          "rule:shield_overlap",
+          "rule:shield_threshold"
+        ]
+      },
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "item": "item:executioner-s-calling",
+      "rune": "rune:revitalize",
+      "spell": "spell:ignite",
+      "context": "opponent_and_recipient",
+      "boundary": "Wounds sources not automatically additive; identify healing recipient.",
+      "remaining": "Application, refresh and modifier order.",
+      "refs": {
+        "item_rune": [
+          "role:heal_suppression"
+        ],
+        "item_spell": [
+          "role:ignite_wounds_ally",
+          "role:ignite_wounds_owner"
+        ],
+        "rune_spell": [
+          "rule:incoming_damage"
+        ]
+      },
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "item": "item:muramana",
+      "rune": "rune:conqueror",
+      "spell": "spell:smite",
+      "context": "same_owner",
+      "boundary": "Historical burn bonus AD input is not cast damage; rune stack eligibility not presumed.",
+      "remaining": "Adaptive selection, stat snapshot and target.",
+      "refs": {
+        "item_rune": [],
+        "item_spell": [
+          "role:smite_raw_stat",
+          "role:smite_stat_conversion",
+          "role:spell_ability_boundary",
+          "stat:ad_stat:burn.bonus_ad_ratio"
+        ],
+        "rune_spell": [
+          "rule:heal_overlap",
+          "rule:smite_adaptive_burn",
+          "rule:smite_vamp",
+          "rule:spell_damage_proc"
+        ]
+      },
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "item": "item:rabadon-s-deathcap",
+      "rune": "rune:gathering-storm",
+      "spell": "spell:smite",
+      "context": "same_owner",
+      "boundary": "Historical AP burn coefficient uses eligible AP, not automatically all adaptive growth.",
+      "remaining": "AP order and snapshot.",
+      "refs": {
+        "item_rune": [
+          "role:adaptive_to_item"
+        ],
+        "item_spell": [
+          "role:smite_raw_stat",
+          "role:smite_stat_conversion",
+          "stat:ap_stat:burn.ap_ratio"
+        ],
+        "rune_spell": [
+          "rule:smite_adaptive_burn"
+        ]
+      },
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "item": "item:warmog-s-armor",
+      "rune": "rune:overgrowth",
+      "spell": "spell:smite",
+      "context": "same_owner",
+      "boundary": "Bonus HP and max HP differ; monster growth and heal events separate.",
+      "remaining": "Stat basis and kill credit.",
+      "refs": {
+        "item_rune": [
+          "role:rune_health_to_item"
+        ],
+        "item_spell": [
+          "role:smite_raw_stat",
+          "role:smite_sustain",
+          "role:spell_kill_credit",
+          "stat:health_stat:burn.bonus_health_ratio"
+        ],
+        "rune_spell": [
+          "rule:smite_burn_monster_takedown",
+          "rule:smite_health_burn",
+          "rule:smite_unit_reward"
+        ]
+      },
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "item": "item:riftmaker",
+      "rune": "rune:last-stand",
+      "spell": "spell:exhaust",
+      "context": "opponent_and_attacker",
+      "boundary": "Amplifiers do not establish Exhaust reduction of true damage.",
+      "remaining": "Damage category and ordering.",
+      "refs": {
+        "item_rune": [
+          "role:damage_amp",
+          "role:self_threshold"
+        ],
+        "item_spell": [
+          "role:exhaust_outgoing"
+        ],
+        "rune_spell": [
+          "rule:exhaust_rune_damage"
+        ]
+      },
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "item": "item:quicksilver-sash",
+      "rune": "rune:perseverance",
+      "spell": "spell:cleanse",
+      "context": "same_owner",
+      "boundary": "Removal, immunity, tenacity and slow resistance distinct; cleanse is not immobilization.",
+      "remaining": "Control eligibility and recast order.",
+      "refs": {
+        "item_rune": [
+          "role:cc_recipient",
+          "role:receiver_cleanse",
+          "role:receiver_tenacity",
+          "role:resistance_input"
+        ],
+        "item_spell": [
+          "role:cleanse_self",
+          "target:cleanse_qss"
+        ],
+        "rune_spell": [
+          "rule:cleanse_cc"
+        ]
+      },
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "item": "item:hextech-rocketbelt",
+      "rune": "rune:sudden-impact",
+      "spell": "spell:flash",
+      "context": "same_owner",
+      "boundary": "Dash and blink events not automatically duplicate rune proc.",
+      "remaining": "Accepted relocation and cooldown.",
+      "refs": {
+        "item_rune": [],
+        "item_spell": [
+          "role:relocation_item",
+          "target:flash_rocketbelt"
+        ],
+        "rune_spell": [
+          "rule:relocation_combat",
+          "rule:relocation_damage"
+        ]
+      },
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "item": "item:death-s-dance",
+      "rune": "rune:last-stand",
+      "spell": "spell:ignite",
+      "context": "opponent_and_recipient",
+      "boundary": "Delayed damage and health threshold sampling distinct; Ignite delay not established.",
+      "remaining": "Packet eligibility and timing.",
+      "refs": {
+        "item_rune": [
+          "role:deferred_damage_threshold",
+          "role:rune_amp_item_damage",
+          "target:death_dance_last"
+        ],
+        "item_spell": [
+          "role:defense_packet",
+          "role:ignite_absorb",
+          "role:spell_kill_credit",
+          "target:ignite_death_dance"
+        ],
+        "rune_spell": [
+          "rule:damage_modifier",
+          "rule:ignite_own_hp_threshold",
+          "rule:incoming_damage"
+        ]
+      },
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "item": "item:dead-man-s-plate",
+      "rune": "rune:celerity",
+      "spell": "spell:ghost",
+      "context": "same_owner",
+      "boundary": "Flat movement, item ramp, rune and spell movement separate.",
+      "remaining": "Cap, basis and ramp.",
+      "refs": {
+        "item_rune": [
+          "role:mobility"
+        ],
+        "item_spell": [
+          "role:move_owner"
+        ],
+        "rune_spell": [
+          "rule:speed_stack"
+        ]
+      },
+      "current_admission": false,
+      "actual_result": null
+    },
+    {
+      "item": "item:the-collector",
+      "rune": "rune:triumph",
+      "spell": "spell:smite",
+      "context": "same_owner",
+      "boundary": "Monster kill, champion takedown and execute distinct.",
+      "remaining": "Target class and credit.",
+      "refs": {
+        "item_rune": [],
+        "item_spell": [
+          "role:smite_kill_economy",
+          "role:smite_raw_stat",
+          "role:spell_kill_credit",
+          "stat:ad_stat:burn.bonus_ad_ratio"
+        ],
+        "rune_spell": [
+          "rule:enemy_slow",
+          "rule:heal_missing_hp",
+          "rule:heal_overlap",
+          "rule:smite_unit_reward",
+          "rule:speed_stack",
+          "rule:spell_takedown"
+        ]
+      },
+      "current_admission": false,
+      "actual_result": null
+    }
+  ],
+  "remaining": [
+    "Review candidate signatures and directed actor compatibility; retain mixed contexts and source limitations.",
+    "Review two-edge residuals without forcing a third edge.",
+    "Then multi-component resolution and consolidated combat QA before champions."
+  ],
+  "runtime_activation_allowed": false,
+  "release_admitted": false,
+  "empirical_deferred": true
+}
