@@ -404,6 +404,10 @@
         {
           "file": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
           "check": "Items 3 fourth batch: 177/220 reviewed, 77 named item/forms, 72 assigned recipes, 30 complementary scrolls; 43 pending. No canonical admission."
+        },
+        {
+          "file": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+          "check": "Items 3 final visual batch: 220/220 reviewed, 95 named item/forms, 91 assigned recipes, 36 complementary scrolls; no pending image. All sources resolve and are referenced; reconciliation pending. No canonical admission."
         }
       ],
       "next_action": "C3 standard Summoner's Rift only: review remaining main gameplay sections, classify historical/shop availability and variants, close numeric/trigger/interaction gaps; never import AAA/ARAM/Adventure-only items or values; no patch carry-forward."
