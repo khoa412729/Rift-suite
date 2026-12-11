@@ -3748,7 +3748,7 @@
         48711004698,
         48711004709
       ],
-      "status": "event_channel_screening_candidate_ci_pending",
+      "status": "exception_channel_review_candidate_ci_pending",
       "receipt": "knowledge/item_spell_rune_resolution.json",
       "metrics": {
         "historical_triples": 81900,
@@ -3823,7 +3823,7 @@
         "exact_current_admissions": 0,
         "new_verified_triple_results": 0
       },
-      "next": "Review untyped/conflicting actor routes and material semantic exceptions; then multi-component composition and consolidated Combat QA.",
+      "next": "Residual no-shared-channel and actor limitation review; then multi-component composition and consolidated Combat QA.",
       "acceptance": "Exact partition, targeted references, no inferred outcome, four exact CI pass.",
       "actor_topology_metrics": {
         "candidate_triples": 35711,
@@ -3990,6 +3990,96 @@
         ],
         "new_verified_triple_results": 0,
         "exact_current_admissions": 0
+      },
+      "exception_channel_metrics": {
+        "candidate_triples": 35711,
+        "typed_targeted_and_overlay_refs": [
+          50,
+          29,
+          57
+        ],
+        "dispositions": {
+          "shared_channel_candidate": 21613,
+          "no_shared_mapped_channel": 11374,
+          "actor_context_untyped": 1998,
+          "actor_route_conflict": 726
+        },
+        "transitions": {
+          "shared_channel_candidate -> shared_channel_candidate": 20947,
+          "no_shared_mapped_channel -> no_shared_mapped_channel": 10511,
+          "actor_context_untyped -> actor_context_untyped": 1998,
+          "actor_route_conflict -> actor_route_conflict": 726,
+          "semantic_reference_untyped -> no_shared_mapped_channel": 863,
+          "semantic_reference_untyped -> shared_channel_candidate": 666
+        },
+        "by_spell": {
+          "spell:barrier": {
+            "shared_channel_candidate": 2582,
+            "no_shared_mapped_channel": 1017,
+            "actor_context_untyped": 292,
+            "actor_route_conflict": 101
+          },
+          "spell:cleanse": {
+            "no_shared_mapped_channel": 1262,
+            "shared_channel_candidate": 792,
+            "actor_context_untyped": 121,
+            "actor_route_conflict": 31
+          },
+          "spell:exhaust": {
+            "shared_channel_candidate": 2484,
+            "no_shared_mapped_channel": 1539,
+            "actor_context_untyped": 289,
+            "actor_route_conflict": 170
+          },
+          "spell:flash": {
+            "no_shared_mapped_channel": 1367,
+            "actor_context_untyped": 163,
+            "shared_channel_candidate": 1271,
+            "actor_route_conflict": 39
+          },
+          "spell:ghost": {
+            "no_shared_mapped_channel": 1100,
+            "actor_context_untyped": 132,
+            "shared_channel_candidate": 1071,
+            "actor_route_conflict": 14
+          },
+          "spell:heal": {
+            "shared_channel_candidate": 2145,
+            "no_shared_mapped_channel": 1670,
+            "actor_context_untyped": 266,
+            "actor_route_conflict": 75
+          },
+          "spell:ignite": {
+            "shared_channel_candidate": 3885,
+            "actor_route_conflict": 277,
+            "no_shared_mapped_channel": 1223,
+            "actor_context_untyped": 321
+          },
+          "spell:smite": {
+            "shared_channel_candidate": 6603,
+            "no_shared_mapped_channel": 1410,
+            "actor_context_untyped": 351,
+            "actor_route_conflict": 15
+          },
+          "spell:teleport": {
+            "no_shared_mapped_channel": 786,
+            "shared_channel_candidate": 780,
+            "actor_context_untyped": 63,
+            "actor_route_conflict": 4
+          }
+        },
+        "edge_count_partition": {
+          "2|shared_channel_candidate": 13749,
+          "2|no_shared_mapped_channel": 10986,
+          "2|actor_context_untyped": 943,
+          "3|shared_channel_candidate": 7864,
+          "3|actor_context_untyped": 1055,
+          "3|actor_route_conflict": 726,
+          "3|no_shared_mapped_channel": 388
+        },
+        "new_verified_triple_results": 0,
+        "exact_current_admissions": 0,
+        "additional_targeted_contexts": 9
       }
     }
   }

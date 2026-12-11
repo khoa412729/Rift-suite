@@ -208,3 +208,66 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
         self.assertFalse(ev["runtime_activation_allowed"])
         self.assertFalse(ev["release_admitted"])
         self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["event_channel_metrics"],m3)
+
+        # All named pair exceptions now have channel tags; original metrics are retained.
+        ex=q.get("exception_channel_review")
+        et=ex["supplemental_tags"]
+        ir_target=ir["findings"]+x["targeted_documentary_boundaries"]
+        ir_overlay=ir["role_predicate_documentary_review"]["exception_overlays"]+ir["documentary_closure"]["broad_exception_overlays"]
+        sp_target=sp["targeted_overlays"]+sp["final_documentary_review"]["additional_overlays"]
+        self.assertEqual(set(et["item_rune"]),{"target:"+v["id"] for v in ir_target}|{"overlay:"+v["id"] for v in ir_overlay})
+        self.assertEqual(set(et["item_spell"]),{"target:"+v["id"] for v in sp_target})
+        self.assertEqual(et["rune_spell"],{})
+        for k in et:
+            self.assertFalse(set(et[k])&set(t[k]))
+            self.assertTrue(all(v and len(v)==len(set(v)) and set(v)<=bounds for v in et[k].values()))
+        merged={k:{**t[k],**et[k]} for k in t}
+        for k,edges in zip(("item_rune","item_spell","rune_spell"),(a,b,c)):
+            self.assertTrue(all(ref in merged[k] for refs in edges.values() for ref in refs))
+        na,nb,nc=(project_channels(edges,merged[k]) for edges,k in zip((a,b,c),("item_rune","item_spell","rune_spell")))
+        def event_label(ad,shared,untyped):
+            return ("actor_route_conflict" if ad=="no_compatible_coarse_topology_in_explicit_routes" else
+                    "actor_context_untyped" if ad=="untyped_context_needed" else
+                    "shared_channel_candidate" if shared else
+                    "semantic_reference_untyped" if untyped else "no_shared_mapped_channel")
+        counts2=Counter(); transitions=Counter(); edge_counts=Counter(); by_spell2={}
+        for s in S:
+            sc=Counter()
+            for i in I:
+                for r in R:
+                    ms=(ma.get((i,r),0),mb.get((i,s),0),mc.get((r,s),0))
+                    ne=sum(bool(v) for v in ms)
+                    if ne<2: continue
+                    ad=classify(ms)
+                    oldts=(ca.get((i,r),(set(),False)),cb.get((i,s),(set(),False)),cr.get((r,s),(set(),False)))
+                    newts=(na.get((i,r),(set(),False)),nb.get((i,s),(set(),False)),nc.get((r,s),(set(),False)))
+                    def get_label(ts):
+                        cct=Counter(tag for channels,_ in ts for tag in channels)
+                        return event_label(ad,any(n>=2 for n in cct.values()),any(u for _,u in ts))
+                    before,after=get_label(oldts),get_label(newts)
+                    transitions[before+" -> "+after]+=1
+                    sc[after]+=1
+                    edge_counts[str(ne)+"|"+after]+=1
+            counts2.update(sc)
+            by_spell2[s]=dict(sc)
+        em=ex["metrics"]
+        self.assertEqual(em["candidate_triples"],sum(counts2.values()))
+        self.assertEqual(em["candidate_triples"],35711)
+        self.assertEqual(em["typed_targeted_and_overlay_refs"],[len(ir_target),len(ir_overlay),len(sp_target)])
+        self.assertEqual(em["dispositions"],dict(counts2))
+        self.assertEqual(em["transitions"],dict(transitions))
+        self.assertEqual(em["by_spell"],by_spell2)
+        self.assertEqual(em["edge_count_partition"],dict(edge_counts))
+        self.assertNotIn("semantic_reference_untyped",counts2)
+        self.assertEqual(em["additional_targeted_contexts"],len(ex["examples"]))
+        for v in ex["examples"]:
+            i,r,s=v["item"],v["rune"],v["spell"]
+            self.assertEqual(v["refs"],{"item_rune":sorted(a.get((i,r),[])),"item_spell":sorted(b.get((i,s),[])),"rune_spell":sorted(c.get((r,s),[]))})
+            self.assertGreaterEqual(sum(bool(refs) for refs in v["refs"].values()),2)
+            self.assertTrue(v["boundary"] and v["remaining"])
+            self.assertIsNone(v["actual_result"]); self.assertFalse(v["current_admission"])
+        self.assertEqual(em["new_verified_triple_results"],0)
+        self.assertEqual(em["exact_current_admissions"],0)
+        self.assertFalse(ex["runtime_activation_allowed"])
+        self.assertFalse(ex["release_admitted"])
+        self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["exception_channel_metrics"],em)
