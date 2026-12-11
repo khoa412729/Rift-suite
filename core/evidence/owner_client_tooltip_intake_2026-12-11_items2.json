@@ -14,15 +14,16 @@
   "policy": "Owner-supplied documentary field priority within matching scope only. Read in place, no raw images or personal content. Do not treat blank passive area as proven absence. Group by item identity, retain complementary scrolls/recipes; no runtime, empirical promotion, canonical admission, or source conflict overwrite. Existing 2026-12-10 intake remains historical. No canonical ID mapping or cross-source reconciliation performed yet.",
   "counts": {
     "files": 136,
-    "visually_reviewed": 71,
-    "pending": 65,
-    "distinct_named_items": 49,
-    "complementary_scrolls": 1,
-    "unassigned_recipe_panels": 1,
+    "visually_reviewed": 136,
+    "pending": 0,
+    "distinct_named_items": 67,
+    "complementary_scrolls": 4,
+    "unassigned_recipe_panels": 0,
     "gameplay_tests": 0,
     "canonical_admissions": 0,
     "duplicate_tooltips": 3,
-    "assigned_recipe_panels": 17
+    "assigned_recipe_panels": 61,
+    "unnamed_tooltip_candidates": 1
   },
   "files": [
     {
@@ -585,273 +586,329 @@
       "name": "Screenshot_2026-12-11-21-56-57-587_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1146902,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Áo Choàng Bạc"
     },
     {
       "id": "1g3RWYTz1i2x0UN3sFO9istHjgQOLLMXu",
       "name": "Screenshot_2026-12-11-21-56-59-154_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1126465,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Đai Thanh Thoát"
     },
     {
       "id": "1T5u-d0Z0lrlCm__M93-IbrC6YcRMIodn",
       "name": "Screenshot_2026-12-11-21-57-00-457_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1149585,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Giáp Lưới"
     },
     {
       "id": "1wyytf-zREqJb9w7HQN3m7-KyZ_iG1CsJ",
       "name": "Screenshot_2026-12-11-21-57-02-012_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1135475,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Thủy Kiếm"
     },
     {
       "id": "1Zf5DH_aiDzoKFruZ4KLbuZdH9H7FfRAo",
       "name": "Screenshot_2026-12-11-21-57-10-758_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1064266,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Sách Chiêu Hồn Mejai"
     },
     {
       "id": "1vFYCirEWzZV0qkyEjKKclmhOJyJkKqAd",
       "name": "Screenshot_2026-12-11-21-57-12-498_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1085706,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Gậy Quá Khổ"
     },
     {
       "id": "1KReE9XuoEX3WSvdsP4pSoDQEtoJ8fjIN",
       "name": "Screenshot_2026-12-11-21-57-14-018_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1088855,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Mặt Nạ Ma Ám"
     },
     {
       "id": "1jG9iJgAUpAYmN5gXaDfnYiKkJnTKsoC5",
       "name": "Screenshot_2026-12-11-21-57-15-538_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1106307,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Bí Chương Thất Truyền"
     },
     {
       "id": "1GViiJTESlQ_dZwE9kd-MPhdEG54BMiLG",
       "name": "Screenshot_2026-12-11-21-57-17-088_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1105595,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Máy Chuyển Pha Hextech"
     },
     {
       "id": "1RrFVO4QlrkTMLu_BEok3xDaW0_UW4nQX",
       "name": "Screenshot_2026-12-11-21-57-20-729_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1077315,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Ngọc Hư Vô"
     },
     {
       "id": "1xtbezfW4fz9_ueM0URkdglo0vvMHq-Z8",
       "name": "Screenshot_2026-12-11-21-57-22-842_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1108768,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Linh Hồn Lạc Lõng"
     },
     {
       "id": "1-NHEcxogTFTjjsPifL-BlgEE-f0DvmGC",
       "name": "Screenshot_2026-12-11-21-57-24-373_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1077871,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Ngọc Quên Lãng"
     },
     {
       "id": "11REpcOc4Wn_3ochm09P-HyIqRMcC4zPt",
       "name": "Screenshot_2026-12-11-21-57-25-811_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1105557,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Sách Quỷ"
     },
     {
       "id": "1dsEHMqkw6wbeTuM_oVzSxdaA5JQjeXLQ",
       "name": "Screenshot_2026-12-11-21-57-27-289_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1118934,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Gương Thần Bandle"
     },
     {
       "id": "1E8rYYH1tKco1bO5kwo5oA6oYruSf9lF8",
       "name": "Screenshot_2026-12-11-21-57-28-850_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1098015,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Gậy Bùng Nổ"
     },
     {
       "id": "1AlL9RtwlJHW32APWdnPvnQqNYk3YgJl6",
       "name": "Screenshot_2026-12-11-21-57-30-523_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1080976,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Tro Tàn Định Mệnh"
     },
     {
       "id": "1PfW7NOgX6_SfNAGcUy2Tm3_eNu3e22Xb",
       "name": "Screenshot_2026-12-11-21-57-34-068_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1089156,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Dị Vật Tai Ương"
     },
     {
       "id": "11ZJdb-l4OHoVq1gqZjRtK-LlFnNSJv5x",
       "name": "Screenshot_2026-12-11-21-57-43-600_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1132201,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Kiếm B.F."
     },
     {
       "id": "1D7EjKz2lPsd2Jw90iU1THkLqBkzLmimx",
       "name": "Screenshot_2026-12-11-21-57-45-096_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1135476,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Song Kiếm"
     },
     {
       "id": "1gM2bctIMxYu2TWFzRhtU7mr1hUU0GFZ9",
       "name": "Screenshot_2026-12-11-21-57-46-451_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1131077,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Bó Tên Ánh Sáng"
     },
     {
       "id": "1McJmI3g_CnRVizeqdtHy-e7UiXTnLWrs",
       "name": "Screenshot_2026-12-11-21-57-58-458_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1102665,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Búa Chiến Caulfield"
     },
     {
       "id": "18ktcVaTCGLj7Y7_LpGqUqzetppFOJVXL",
       "name": "Screenshot_2026-12-11-21-58-00-211_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1078066,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Cung Xanh"
     },
     {
       "id": "1sb1LdwT3KrMAQjbmzcTb4QjtgVQbqr8j",
       "name": "Screenshot_2026-12-11-21-58-02-367_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1092853,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Huyết Trượng"
     },
     {
       "id": "14l8EZUvVSuc6dMgk59zgJvtOvyt-PQ5u",
       "name": "Screenshot_2026-12-11-21-58-04-091_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1093208,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Rìu Nhanh Nhẹn"
     },
     {
       "id": "1mG7d0Y_18N0W9GuDHrIMVwdgtjoXwlX9",
       "name": "Screenshot_2026-12-11-21-58-05-743_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1101495,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Cung Gỗ"
     },
     {
       "id": "1r5rijJKKLbZd-GhfhQmMseSU3D-vMaH6",
       "name": "Screenshot_2026-12-11-21-58-07-341_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1075539,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Gươm Đồ Tể"
     },
     {
       "id": "1RSJNJywInB3Vgj140Z_m-97zrKRHjhad",
       "name": "Screenshot_2026-12-11-21-58-09-084_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1105835,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Mảnh Vỡ Kircheis"
     },
     {
       "id": "156JPwMnvKGaDc1O-q12ynvmvn8Q6k-rn",
       "name": "Screenshot_2026-12-11-21-58-11-959_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1100710,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Cuốc Chim"
     },
     {
       "id": "1w77L2g0m9VdKv6R0aQn0fLWrm1d1USNQ",
       "name": "Screenshot_2026-12-11-21-58-23-147_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1021053,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Dao Hung Tàn"
     },
     {
       "id": "1Y3ntRvUj-xcFlQb9qDW6rM7_N3ohhdca",
       "name": "Screenshot_2026-12-11-21-58-35-178_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1013162,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Kiếm Răng Cưa"
     },
     {
       "id": "1POn4bOAlUmLffpYHBZX4BrwoKa53rcgC",
       "name": "Screenshot_2026-12-11-21-58-46-696_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1071599,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Búa Gỗ"
     },
     {
       "id": "1GCau22nuXyXZVNChrIerk_xEWxmLA2HP",
       "name": "Screenshot_2026-12-11-21-59-12-621_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1122467,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read_identity_pending",
+      "note": "Scrolled title not visible; selected red/gold first upgraded boot icon, 2000 gold. Distinct from standard Giày Phàm Ăn. Do not merge or assign unobserved name.",
+      "sample": {
+        "category": "boots",
+        "price_gold": 2000,
+        "stats": {
+          "move_speed_flat": 45
+        },
+        "effect": {
+          "adaptive_attack_damage": 12,
+          "adaptive_ability_power": 20,
+          "base_omnivamp_fraction": 0.05,
+          "omnivamp_per_champion_takedown_fraction": 0.005,
+          "additional_omnivamp_cap_fraction": 0.05,
+          "above_half_health_damage_amp_fraction": 0.05,
+          "below_half_health_heal_shield_power_fraction": 0.12
+        },
+        "scope_limit": "Exact 50% HP boundary not stated; title unavailable."
+      }
     },
     {
       "id": "1RAHgleOBagFjhMxmugJ8-px6XN8mOK8q",
       "name": "Screenshot_2026-12-11-21-59-22-649_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1128759,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Giày Đỏ Khai Sáng"
     },
     {
       "id": "1aOVNS1JRs9fU4UCJ3oMom0wp5_mOY2Wj",
       "name": "Screenshot_2026-12-11-21-59-24-745_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1136114,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "complementary_scroll",
+      "entity_candidate": "Giày Đỏ Khai Sáng"
     },
     {
       "id": "10eHwXQEo6BqrTbf5-hk1sHCyhmVUtQSo",
       "name": "Screenshot_2026-12-11-21-59-26-733_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1096709,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Giày Hắc Kim"
     },
     {
       "id": "1UK3CejFEtn0qoNiC70mzACgrULXVEV2d",
       "name": "Screenshot_2026-12-11-21-59-28-050_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1096628,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Giày Giáp Sắt"
     },
     {
       "id": "1r2xj0NpfzZlatpfblNWe2dF2flaIV6WI",
       "name": "Screenshot_2026-12-11-21-59-29-294_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1104337,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Giày Xung Kích"
     },
     {
       "id": "10-Gi1yVuwceb14cJ1WGGDqihLySKDfWf",
       "name": "Screenshot_2026-12-11-21-59-30-750_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1117157,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Giày Ma Pháp Sư"
     },
     {
       "id": "1qqxjKJ5jFNP6aHV3j8Co8bcX5WBSE69h",
       "name": "Screenshot_2026-12-11-21-59-33-268_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1062891,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Giày Nghiền Giáp"
     },
     {
       "id": "1MyQczNLu-WcQTWPzweefCKRQmsPnsGa5",
@@ -866,190 +923,217 @@
       "name": "Screenshot_2026-12-11-22-00-40-659_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1189830,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Chùy Phản Kích"
     },
     {
       "id": "1rwuLmi8NsBPLKKdFe_8cOocDujVMgLMn",
       "name": "Screenshot_2026-12-11-22-00-43-342_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1188754,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Chùy Hấp Huyết"
     },
     {
       "id": "1cKEAJiDAg2X6MueW4lqy9-G1bG0TSiZn",
       "name": "Screenshot_2026-12-11-22-00-46-655_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1182191,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Đao Thủy Ngân"
     },
     {
       "id": "1Uch6rtXdkhO4RihpSSOhUYOfqsIJU9WK",
       "name": "Screenshot_2026-12-11-22-00-48-714_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1187318,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "complementary_scroll",
+      "entity_candidate": "Đao Thủy Ngân"
     },
     {
       "id": "1N7XSqiQkf9kzTplQEq3nBwn98C7ORH9z",
       "name": "Screenshot_2026-12-11-22-00-51-975_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1089407,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Khăn Giải Thuật"
     },
     {
       "id": "1BK7qcG24p3N379zaTU_L1vUyacJqWFoi",
       "name": "Screenshot_2026-12-11-22-00-54-032_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1132741,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Chùy Phản Kích"
     },
     {
       "id": "1Byu-H7otEniXNG29JNStbHRAy6QSBTwu",
       "name": "Screenshot_2026-12-11-22-00-55-804_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1134927,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Chùy Hấp Huyết"
     },
     {
       "id": "14ceMFGuKbDy1-nPn9_AHitGRwe3sff8p",
       "name": "Screenshot_2026-12-11-22-00-57-850_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1123154,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Đao Thủy Ngân"
     },
     {
       "id": "1RZJxgnrUhD4T1StET3nZbK28qkeEKuxp",
       "name": "Screenshot_2026-12-11-22-01-03-172_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1169821,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Cung Phong Linh"
     },
     {
       "id": "1iNyVveAbedLUkDJDMdiploq95tEzvVe0",
       "name": "Screenshot_2026-12-11-22-01-05-753_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1129124,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Cung Phong Linh"
     },
     {
       "id": "1fb8X8mkYKrH6Crat6SF6AyZSkewfVtt2",
       "name": "Screenshot_2026-12-11-22-01-15-196_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1165006,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Giáp Tay Seeker"
     },
     {
       "id": "1rMl258rPlEK2lAKexbH8tyl1zqPv-nZE",
       "name": "Screenshot_2026-12-11-22-01-17-444_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1213793,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Dây Chuyền Chuộc Tội"
     },
     {
       "id": "1sv7Y1lXY2zOyZDmxzu_ucMiCs4c6-KV2",
       "name": "Screenshot_2026-12-11-22-01-20-155_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1205345,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "complementary_scroll",
+      "entity_candidate": "Dây Chuyền Chuộc Tội"
     },
     {
       "id": "17sJDsgkytKnwrgb4O2YJlykhc6Qli2QD",
       "name": "Screenshot_2026-12-11-22-01-22-005_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1202072,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Đai Tên Lửa Hextech"
     },
     {
       "id": "1974RV4kr5LBRHa2OOQKrWmtV37aLbSNX",
       "name": "Screenshot_2026-12-11-22-01-23-878_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1171026,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Đồng Hồ Cát Zhonya"
     },
     {
       "id": "1JqWVGEufnpVNnmkEATARWy8z0RoKvEY9",
       "name": "Screenshot_2026-12-11-22-01-28-450_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1122086,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Giáp Tay Seeker"
     },
     {
       "id": "1WKG-z7SUtFg0CPIX4hDRrSjT-AsEWOLl",
       "name": "Screenshot_2026-12-11-22-01-29-746_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1129217,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Dây Chuyền Chuộc Tội"
     },
     {
       "id": "1YTMnvK9BVS_nIttCxNwIbTT1X0Ed0uZ6",
       "name": "Screenshot_2026-12-11-22-01-31-130_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1150735,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Đai Tên Lửa Hextech"
     },
     {
       "id": "1q1-34euME1k0rXOsGfq_FH7QcykDI3zf",
       "name": "Screenshot_2026-12-11-22-01-32-743_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1150336,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Đồng Hồ Cát Zhonya"
     },
     {
       "id": "14JNSPN1NU3mpc9l_caFBJqJs5ll28pEJ",
       "name": "Screenshot_2026-12-11-22-01-37-145_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1230449,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Dây Chuyền Iron Solari"
     },
     {
       "id": "19-6ngAyz9Xw1arCO3rbPK6GRA-kOyeLu",
       "name": "Screenshot_2026-12-11-22-01-43-631_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1203370,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Thú Tượng Thạch Giáp"
     },
     {
       "id": "1y0J1rwyU6nZ92g4mpf3_Ucl_BVW3uYg5",
       "name": "Screenshot_2026-12-11-22-01-46-201_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1167338,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Dây Chuyền Iron Solari"
     },
     {
       "id": "1S6Zsrh_OMSxpjgCpRT_h5_um2pGnkzfz",
       "name": "Screenshot_2026-12-11-22-01-48-826_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1176548,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Thú Tượng Thạch Giáp"
     },
     {
       "id": "1IXRCJtp8hGMQKL8gY43qDlPvyQmHscIh",
       "name": "Screenshot_2026-12-11-22-02-12-757_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1200598,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Chuông Bảo Hộ Mikael"
     },
     {
       "id": "14fMD50J-Vhb99HKD6Roo3YNh-cfO9sIO",
       "name": "Screenshot_2026-12-11-22-02-15-877_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1169742,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "tooltip_fields_read",
+      "entity_candidate": "Vương Miện Shurelya"
     },
     {
       "id": "1E553SeSjAIYNkKwNfpUxHNYN8oX4-ArJ",
       "name": "Screenshot_2026-12-11-22-02-18-314_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1126673,
       "mime": "image/jpeg",
-      "status": "pending"
+      "status": "recipe_panel_read",
+      "entity_candidate": "Chuông Bảo Hộ Mikael"
     },
     {
       "id": "1SbgxqXGCpTXG4gA8Xbz8BScYQvua3AFh",
       "name": "Screenshot_2026-12-11-22-02-20-732_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1144682,
       "mime": "image/jpeg",
-      "status": "recipe_panel_read_identity_pending",
-      "note": "Selected active item 2500 gold, no upgrade; visible components icons correspond to Bandle Mirror and Lost Soul, with lower-level book/ring icons; do not assign parent identity or recipe until matched to its named tooltip."
+      "status": "recipe_panel_read",
+      "note": "Parent icon matched to Shurelya named tooltip.",
+      "entity_candidate": "Vương Miện Shurelya"
     }
   ],
   "observations": [
@@ -1063,9 +1147,23 @@
         "ability_haste": 10
       },
       "source_file_ids": [
-        "15Dl6ldImz8dIsOO3dp9Nk1E5iUlBlck1"
+        "15Dl6ldImz8dIsOO3dp9Nk1E5iUlBlck1",
+        "1McJmI3g_CnRVizeqdtHy-e7UiXTnLWrs"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1McJmI3g_CnRVizeqdtHy-e7UiXTnLWrs",
+        "components_icon_candidates": [
+          "Kiếm Dài",
+          "Kiếm Dài"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [
+          3,
+          4
+        ],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Kiếm Răng Cưa",
@@ -1077,9 +1175,20 @@
         "magic_resistance": 20
       },
       "source_file_ids": [
-        "1ltvPeab4VNF94eqcWz-24ENaQrGIguuG"
+        "1ltvPeab4VNF94eqcWz-24ENaQrGIguuG",
+        "1Y3ntRvUj-xcFlQb9qDW6rM7_N3ohhdca"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1Y3ntRvUj-xcFlQb9qDW6rM7_N3ohhdca",
+        "components_icon_candidates": [
+          "Kiếm Dài",
+          "Áo Choàng Kháng Phép"
+        ],
+        "visible_upgrade_icon_count": 1,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Cung Xanh",
@@ -1091,9 +1200,23 @@
         "armor_penetration_fraction": 0.15
       },
       "source_file_ids": [
-        "11x7C1BAOUb3R6ZPPAnroSzIKRPE6SDW9"
+        "11x7C1BAOUb3R6ZPPAnroSzIKRPE6SDW9",
+        "18ktcVaTCGLj7Y7_LpGqUqzetppFOJVXL"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "18ktcVaTCGLj7Y7_LpGqUqzetppFOJVXL",
+        "components_icon_candidates": [
+          "Kiếm Dài"
+        ],
+        "visible_upgrade_icon_count": 3,
+        "locked_upgrade_icon_positions_1based": [
+          1,
+          2,
+          3
+        ],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Huyết Trượng",
@@ -1105,9 +1228,19 @@
         "lifesteal_fraction": 0.08
       },
       "source_file_ids": [
-        "1KFFqSvAtNZosyD_8LeBtkMyMQfAkbvZA"
+        "1KFFqSvAtNZosyD_8LeBtkMyMQfAkbvZA",
+        "1sb1LdwT3KrMAQjbmzcTb4QjtgVQbqr8j"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1sb1LdwT3KrMAQjbmzcTb4QjtgVQbqr8j",
+        "components_icon_candidates": [
+          "Kiếm Dài"
+        ],
+        "visible_upgrade_icon_count": 3,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Rìu Nhanh Nhẹn",
@@ -1119,9 +1252,23 @@
         "attack_speed_fraction": 0.15
       },
       "source_file_ids": [
-        "1F-FCrToEHBvQTzvVJctQH7AJsvZF_9Hs"
+        "1F-FCrToEHBvQTzvVJctQH7AJsvZF_9Hs",
+        "14l8EZUvVSuc6dMgk59zgJvtOvyt-PQ5u"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "14l8EZUvVSuc6dMgk59zgJvtOvyt-PQ5u",
+        "components_icon_candidates": [
+          "Kiếm Dài",
+          "Dao Găm"
+        ],
+        "visible_upgrade_icon_count": 3,
+        "locked_upgrade_icon_positions_1based": [
+          2,
+          3
+        ],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Búa Gỗ",
@@ -1139,9 +1286,21 @@
         "ranged_multiplier": 0.5
       },
       "source_file_ids": [
-        "14pEn4FIUWt1lfJ-tAnVP7tIgxczPJiIB"
+        "14pEn4FIUWt1lfJ-tAnVP7tIgxczPJiIB",
+        "1POn4bOAlUmLffpYHBZX4BrwoKa53rcgC"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1POn4bOAlUmLffpYHBZX4BrwoKa53rcgC",
+        "components_icon_candidates": [
+          "Kiếm Dài"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [
+          4
+        ],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Gươm Đồ Tể",
@@ -1157,9 +1316,21 @@
         "duration_seconds": 3
       },
       "source_file_ids": [
-        "1X228GLZ8l__czOwNBzOcMJ4PSqo7F0jC"
+        "1X228GLZ8l__czOwNBzOcMJ4PSqo7F0jC",
+        "1r5rijJKKLbZd-GhfhQmMseSU3D-vMaH6"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1r5rijJKKLbZd-GhfhQmMseSU3D-vMaH6",
+        "components_icon_candidates": [
+          "Kiếm Dài"
+        ],
+        "visible_upgrade_icon_count": 2,
+        "locked_upgrade_icon_positions_1based": [
+          1
+        ],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Thủy Kiếm",
@@ -1177,9 +1348,24 @@
         "structure_damage_reduced": true
       },
       "source_file_ids": [
-        "125Ms1pzxcmiQtQKt5R8a4Yvi3Szp3lLi"
+        "125Ms1pzxcmiQtQKt5R8a4Yvi3Szp3lLi",
+        "1wyytf-zREqJb9w7HQN3m7-KyZ_iG1CsJ"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1wyytf-zREqJb9w7HQN3m7-KyZ_iG1CsJ",
+        "components_icon_candidates": [
+          "green ring (icon; identity pending)"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Cuốc Chim",
@@ -1190,9 +1376,19 @@
         "attack_damage": 20
       },
       "source_file_ids": [
-        "1EDIxt1KY9IdIMRv6_QwKOp3KUxfUoM02"
+        "1EDIxt1KY9IdIMRv6_QwKOp3KUxfUoM02",
+        "156JPwMnvKGaDc1O-q12ynvmvn8Q6k-rn"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "156JPwMnvKGaDc1O-q12ynvmvn8Q6k-rn",
+        "components_icon_candidates": [
+          "Kiếm Dài"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Dao Hung Tàn",
@@ -1204,9 +1400,19 @@
         "armor_penetration_flat": 8
       },
       "source_file_ids": [
-        "1kKhAQrmN9GaFrjHxFQ9Ri70GjKVW2c5M"
+        "1kKhAQrmN9GaFrjHxFQ9Ri70GjKVW2c5M",
+        "1w77L2g0m9VdKv6R0aQn0fLWrm1d1USNQ"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1w77L2g0m9VdKv6R0aQn0fLWrm1d1USNQ",
+        "components_icon_candidates": [
+          "Kiếm Dài"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Kiếm B.F.",
@@ -1217,9 +1423,20 @@
         "attack_damage": 40
       },
       "source_file_ids": [
-        "14x-kudsS7RHtadT5N5C2nnVsuiWbUXC9"
+        "14x-kudsS7RHtadT5N5C2nnVsuiWbUXC9",
+        "11ZJdb-l4OHoVq1gqZjRtK-LlFnNSJv5x"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "11ZJdb-l4OHoVq1gqZjRtK-LlFnNSJv5x",
+        "components_icon_candidates": [
+          "Kiếm Dài",
+          "Kiếm Dài"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Song Kiếm",
@@ -1232,9 +1449,20 @@
         "move_speed_fraction": 0.04
       },
       "source_file_ids": [
-        "1XqN9J6B-bCevNuplnqhZI7z26l5egg1q"
+        "1XqN9J6B-bCevNuplnqhZI7z26l5egg1q",
+        "1D7EjKz2lPsd2Jw90iU1THkLqBkzLmimx"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1D7EjKz2lPsd2Jw90iU1THkLqBkzLmimx",
+        "components_icon_candidates": [
+          "Găng Tay Gai",
+          "Dao Găm"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Bó Tên Ánh Sáng",
@@ -1246,9 +1474,22 @@
         "critical_strike_fraction": 0.15
       },
       "source_file_ids": [
-        "1vIMHnomOy5AdISOB9eCxGb_Qu_B5sApS"
+        "1vIMHnomOy5AdISOB9eCxGb_Qu_B5sApS",
+        "1gM2bctIMxYu2TWFzRhtU7mr1hUU0GFZ9"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1gM2bctIMxYu2TWFzRhtU7mr1hUU0GFZ9",
+        "components_icon_candidates": [
+          "Kiếm Dài",
+          "Găng Tay Gai"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [
+          3
+        ],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Cung Gỗ",
@@ -1263,9 +1504,19 @@
         "bonus_physical_damage": 15
       },
       "source_file_ids": [
-        "1BY2K0isQuRUuCwd5SVagssQNsuAAtZR8"
+        "1BY2K0isQuRUuCwd5SVagssQNsuAAtZR8",
+        "1mG7d0Y_18N0W9GuDHrIMVwdgtjoXwlX9"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1mG7d0Y_18N0W9GuDHrIMVwdgtjoXwlX9",
+        "components_icon_candidates": [
+          "Dao Găm"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Mảnh Vỡ Kircheis",
@@ -1282,9 +1533,19 @@
         "cooldown_reduction_per_attack_seconds": 1
       },
       "source_file_ids": [
-        "1jYp0aNFhu7Uor17LLdFFdnOYY6D6W4nz"
+        "1jYp0aNFhu7Uor17LLdFFdnOYY6D6W4nz",
+        "1RSJNJywInB3Vgj140Z_m-97zrKRHjhad"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1RSJNJywInB3Vgj140Z_m-97zrKRHjhad",
+        "components_icon_candidates": [
+          "Dao Găm"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Sách Chiêu Hồn Mejai",
@@ -1307,9 +1568,19 @@
       },
       "source_file_ids": [
         "1CmfcaLO4NIFdA8I-GaXffaXryJiP7r54",
-        "1c4mjZVx3PLsCbDmHocQHQCvdBhAVmgdl"
+        "1c4mjZVx3PLsCbDmHocQHQCvdBhAVmgdl",
+        "1Zf5DH_aiDzoKFruZ4KLbuZdH9H7FfRAo"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1Zf5DH_aiDzoKFruZ4KLbuZdH9H7FfRAo",
+        "components_icon_candidates": [
+          "Sách Cũ"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Dây Chuyền Sự Sống",
@@ -1348,9 +1619,19 @@
         "ability_power": 65
       },
       "source_file_ids": [
-        "1HP9zovy2n7eLIVuTTwFT6lYoCrn9c2Zv"
+        "1HP9zovy2n7eLIVuTTwFT6lYoCrn9c2Zv",
+        "1vFYCirEWzZV0qkyEjKKclmhOJyJkKqAd"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1vFYCirEWzZV0qkyEjKKclmhOJyJkKqAd",
+        "components_icon_candidates": [
+          "Sách Cũ"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Mặt Nạ Ma Ám",
@@ -1368,9 +1649,20 @@
         "damage_amp_cap_fraction": 0.06
       },
       "source_file_ids": [
-        "17ctjUzb7vArHRy8ANUOWMQ2NTF7pIjxC"
+        "17ctjUzb7vArHRy8ANUOWMQ2NTF7pIjxC",
+        "1KReE9XuoEX3WSvdsP4pSoDQEtoJ8fjIN"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1KReE9XuoEX3WSvdsP4pSoDQEtoJ8fjIN",
+        "components_icon_candidates": [
+          "Hồng Ngọc",
+          "Sách Cũ"
+        ],
+        "visible_upgrade_icon_count": 3,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Bí Chương Thất Truyền",
@@ -1388,9 +1680,22 @@
         "duration_seconds": 3
       },
       "source_file_ids": [
-        "1VK8PgF75_rPrvB0xkYtTu_8dSz3_5bUM"
+        "1VK8PgF75_rPrvB0xkYtTu_8dSz3_5bUM",
+        "1jG9iJgAUpAYmN5gXaDfnYiKkJnTKsoC5"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1jG9iJgAUpAYmN5gXaDfnYiKkJnTKsoC5",
+        "components_icon_candidates": [
+          "Sách Cũ",
+          "green ring (icon; identity pending)"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [
+          3
+        ],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Máy Chuyển Pha Hextech",
@@ -1409,9 +1714,19 @@
         "cooldown_seconds": 20
       },
       "source_file_ids": [
-        "15YCicrA8GHwhBerdWj6uZY0PXSWVNrJ_"
+        "15YCicrA8GHwhBerdWj6uZY0PXSWVNrJ_",
+        "1GViiJTESlQ_dZwE9kd-MPhdEG54BMiLG"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1GViiJTESlQ_dZwE9kd-MPhdEG54BMiLG",
+        "components_icon_candidates": [
+          "Sách Cũ"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Đá Vĩnh Hằng",
@@ -1476,9 +1791,19 @@
         "magic_penetration_fraction": 0.1
       },
       "source_file_ids": [
-        "1nnDyNxRkrh15QlrSwFyJL7Djyggf5D4J"
+        "1nnDyNxRkrh15QlrSwFyJL7Djyggf5D4J",
+        "1RrFVO4QlrkTMLu_BEok3xDaW0_UW4nQX"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1RrFVO4QlrkTMLu_BEok3xDaW0_UW4nQX",
+        "components_icon_candidates": [
+          "Sách Cũ"
+        ],
+        "visible_upgrade_icon_count": 2,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Linh Hồn Lạc Lõng",
@@ -1490,9 +1815,21 @@
         "move_speed_fraction": 0.04
       },
       "source_file_ids": [
-        "16wZVU8osJeADoJc0Qi3s8YRPmkj7Ec50"
+        "16wZVU8osJeADoJc0Qi3s8YRPmkj7Ec50",
+        "1xtbezfW4fz9_ueM0URkdglo0vvMHq-Z8"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1xtbezfW4fz9_ueM0URkdglo0vvMHq-Z8",
+        "components_icon_candidates": [
+          "Sách Cũ"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [
+          4
+        ],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Ngọc Quên Lãng",
@@ -1508,9 +1845,19 @@
         "duration_seconds": 3
       },
       "source_file_ids": [
-        "1uX96n6xET16_naZOktgoyKE2ZP1XpZQQ"
+        "1uX96n6xET16_naZOktgoyKE2ZP1XpZQQ",
+        "1-NHEcxogTFTjjsPifL-BlgEE-f0DvmGC"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1-NHEcxogTFTjjsPifL-BlgEE-f0DvmGC",
+        "components_icon_candidates": [
+          "Sách Cũ"
+        ],
+        "visible_upgrade_icon_count": 1,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Sách Quỷ",
@@ -1522,9 +1869,21 @@
         "ability_haste": 10
       },
       "source_file_ids": [
-        "14-kOSN6XB4Y9OWJmy7D7Jjply1QcX94Z"
+        "14-kOSN6XB4Y9OWJmy7D7Jjply1QcX94Z",
+        "11REpcOc4Wn_3ochm09P-HyIqRMcC4zPt"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "11REpcOc4Wn_3ochm09P-HyIqRMcC4zPt",
+        "components_icon_candidates": [
+          "Sách Cũ"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [
+          4
+        ],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Gương Thần Bandle",
@@ -1537,9 +1896,20 @@
         "ability_haste": 10
       },
       "source_file_ids": [
-        "1KzfU3YkPifnHBzsFA-I0vuVKN3CNBcu0"
+        "1KzfU3YkPifnHBzsFA-I0vuVKN3CNBcu0",
+        "1dsEHMqkw6wbeTuM_oVzSxdaA5JQjeXLQ"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1dsEHMqkw6wbeTuM_oVzSxdaA5JQjeXLQ",
+        "components_icon_candidates": [
+          "Sách Cũ",
+          "green ring (icon; identity pending)"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Gậy Bùng Nổ",
@@ -1550,9 +1920,21 @@
         "ability_power": 40
       },
       "source_file_ids": [
-        "1_I2mk5RNKLbO1zVlVE7G5dV9KB9i1jYz"
+        "1_I2mk5RNKLbO1zVlVE7G5dV9KB9i1jYz",
+        "1E8rYYH1tKco1bO5kwo5oA6oYruSf9lF8"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1E8rYYH1tKco1bO5kwo5oA6oYruSf9lF8",
+        "components_icon_candidates": [
+          "Sách Cũ"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [
+          1
+        ],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Tro Tàn Định Mệnh",
@@ -1570,9 +1952,19 @@
         "limit": "tooltip does not resolve tick cadence or whether monster amount is incremental to 5"
       },
       "source_file_ids": [
-        "1R0qh3nyZLPS-FL-nzUP74ASQKG9f9m16"
+        "1R0qh3nyZLPS-FL-nzUP74ASQKG9f9m16",
+        "1AlL9RtwlJHW32APWdnPvnQqNYk3YgJl6"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1AlL9RtwlJHW32APWdnPvnQqNYk3YgJl6",
+        "components_icon_candidates": [
+          "Sách Cũ"
+        ],
+        "visible_upgrade_icon_count": 2,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Dị Vật Tai Ương",
@@ -1584,9 +1976,19 @@
         "heal_shield_power_fraction": 0.06
       },
       "source_file_ids": [
-        "1QVA5MTxQeZEqaSJXVIN3WwxaY1lnBC6C"
+        "1QVA5MTxQeZEqaSJXVIN3WwxaY1lnBC6C",
+        "1PfW7NOgX6_SfNAGcUy2Tm3_eNu3e22Xb"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1PfW7NOgX6_SfNAGcUy2Tm3_eNu3e22Xb",
+        "components_icon_candidates": [],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [
+          1
+        ],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Khăn Giải Thuật",
@@ -1609,9 +2011,19 @@
         ]
       },
       "source_file_ids": [
-        "1MyQczNLu-WcQTWPzweefCKRQmsPnsGa5"
+        "1MyQczNLu-WcQTWPzweefCKRQmsPnsGa5",
+        "1N7XSqiQkf9kzTplQEq3nBwn98C7ORH9z"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1N7XSqiQkf9kzTplQEq3nBwn98C7ORH9z",
+        "components_icon_candidates": [
+          "Áo Choàng Kháng Phép"
+        ],
+        "visible_upgrade_icon_count": 1,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Nắm Đấm của Jaurim",
@@ -1810,9 +2222,19 @@
         "magic_resistance": 40
       },
       "source_file_ids": [
-        "1aX3AW-klB-LElPYheagq1dlQqXXrgqaY"
+        "1aX3AW-klB-LElPYheagq1dlQqXXrgqaY",
+        "1aBMpPXBtWpi_L_2cjAiC1zIK0QWWP2IK"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1aBMpPXBtWpi_L_2cjAiC1zIK0QWWP2IK",
+        "components_icon_candidates": [
+          "Áo Choàng Kháng Phép"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Đai Thanh Thoát",
@@ -1824,9 +2246,19 @@
         "move_speed_fraction": 0.04
       },
       "source_file_ids": [
-        "1jndSbWChURcToodgPjJ_p7sHVzpmmxo9"
+        "1jndSbWChURcToodgPjJ_p7sHVzpmmxo9",
+        "1g3RWYTz1i2x0UN3sFO9istHjgQOLLMXu"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1g3RWYTz1i2x0UN3sFO9istHjgQOLLMXu",
+        "components_icon_candidates": [
+          "Hồng Ngọc"
+        ],
+        "visible_upgrade_icon_count": 2,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Giáp Lưới",
@@ -1837,9 +2269,19 @@
         "armor": 40
       },
       "source_file_ids": [
-        "1hzfGcL1zM7EdXbimeH2UaBBfqTUUNaty"
+        "1hzfGcL1zM7EdXbimeH2UaBBfqTUUNaty",
+        "1T5u-d0Z0lrlCm__M93-IbrC6YcRMIodn"
       ],
-      "prior_intake_matches": []
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1T5u-d0Z0lrlCm__M93-IbrC6YcRMIodn",
+        "components_icon_candidates": [
+          "Giáp Lụa"
+        ],
+        "visible_upgrade_icon_count": 4,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
     },
     {
       "entity_candidate": "Giày Phàm Ăn",
@@ -2035,6 +2477,577 @@
         "visible_upgrade_icon_count": 1,
         "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
       }
+    },
+    {
+      "entity_candidate": "Giày Đỏ Khai Sáng",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "boots",
+      "price_gold": 2000,
+      "stats": {
+        "mana_regeneration_bonus_fraction": 0.75,
+        "ability_haste": 25,
+        "move_speed_flat": 45
+      },
+      "effect": {
+        "summoner_spell_cooldown_reduction_fraction": 0.2,
+        "noxus_move_speed": {
+          "trigger": "heal or shield allied champion, cast ability, or damage enemy with ability",
+          "melee_fraction": 0.1,
+          "ranged_fraction": 0.08,
+          "duration_seconds": 4,
+          "per_ability_cooldown_seconds": 4
+        }
+      },
+      "source_file_ids": [
+        "1RAHgleOBagFjhMxmugJ8-px6XN8mOK8q",
+        "1aOVNS1JRs9fU4UCJ3oMom0wp5_mOY2Wj"
+      ],
+      "prior_intake_matches": []
+    },
+    {
+      "entity_candidate": "Giày Hắc Kim",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "boots",
+      "price_gold": 2200,
+      "stats": {
+        "attack_speed_fraction": 0.45,
+        "move_speed_flat": 45,
+        "lifesteal_fraction": 0.05
+      },
+      "effect": {
+        "trigger": "hit enemy champion",
+        "melee_move_speed_fraction": 0.1,
+        "ranged_move_speed_fraction": 0.07,
+        "decay_seconds": 2,
+        "health_restored_per_basic_attack_hit": 5
+      },
+      "source_file_ids": [
+        "10eHwXQEo6BqrTbf5-hk1sHCyhmVUtQSo"
+      ],
+      "prior_intake_matches": []
+    },
+    {
+      "entity_candidate": "Giày Giáp Sắt",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "boots",
+      "price_gold": 2200,
+      "stats": {
+        "max_health": 150,
+        "magic_resistance": 30,
+        "tenacity_fraction": 0.3,
+        "move_speed_flat": 45
+      },
+      "effect": {
+        "trigger": "receive magic damage from champion",
+        "magic_shield_base_range": [
+          20,
+          140
+        ],
+        "magic_shield_max_hp_ratio": 0.05,
+        "duration_seconds": 5,
+        "cooldown_seconds": 12
+      },
+      "source_file_ids": [
+        "1UK3CejFEtn0qoNiC70mzACgrULXVEV2d"
+      ],
+      "prior_intake_matches": []
+    },
+    {
+      "entity_candidate": "Giày Xung Kích",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "boots",
+      "price_gold": 2200,
+      "stats": {
+        "max_health": 150,
+        "armor": 30,
+        "move_speed_flat": 45
+      },
+      "effect": {
+        "champion_basic_attack_damage_reduction_fraction": 0.1,
+        "trigger": "receive physical damage from champion",
+        "physical_shield_base_range": [
+          20,
+          140
+        ],
+        "physical_shield_max_hp_ratio": 0.05,
+        "duration_seconds": 5,
+        "cooldown_seconds": 12
+      },
+      "source_file_ids": [
+        "1r2xj0NpfzZlatpfblNWe2dF2flaIV6WI"
+      ],
+      "prior_intake_matches": []
+    },
+    {
+      "entity_candidate": "Giày Ma Pháp Sư",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "boots",
+      "price_gold": 2200,
+      "stats": {
+        "ability_power": 35,
+        "magic_penetration_flat": 18,
+        "magic_penetration_fraction": 0.08,
+        "mana_regeneration_bonus_fraction": 1,
+        "move_speed_flat": 45
+      },
+      "effect": {
+        "manaless_base_health_regeneration_bonus_fraction": 0.5,
+        "bonus_true_damage_to_minions": 18,
+        "trigger": "basic attack or active ability"
+      },
+      "source_file_ids": [
+        "10-Gi1yVuwceb14cJ1WGGDqihLySKDfWf"
+      ],
+      "prior_intake_matches": []
+    },
+    {
+      "entity_candidate": "Giày Nghiền Giáp",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "boots",
+      "price_gold": 2200,
+      "stats": {
+        "attack_damage": 20,
+        "armor_penetration_flat": 10,
+        "armor_penetration_fraction": 0.06,
+        "move_speed_flat": 45
+      },
+      "effect": {
+        "out_of_combat_move_speed_flat": 20
+      },
+      "source_file_ids": [
+        "1qqxjKJ5jFNP6aHV3j8Co8bcX5WBSE69h"
+      ],
+      "prior_intake_matches": []
+    },
+    {
+      "entity_candidate": "Chùy Phản Kích",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "active",
+      "price_gold": 3100,
+      "stats": {
+        "max_health": 400,
+        "attack_damage": 40,
+        "attack_speed_fraction": 0.25
+      },
+      "effect": {
+        "active": "short dash; physical damage to nearby enemies",
+        "physical_damage_ad_ratio": 1,
+        "slow_fraction": 0.4,
+        "slow_seconds": 3,
+        "cooldown_seconds": 25,
+        "passive_trigger": "deal physical damage",
+        "passive_move_speed_flat": 20,
+        "passive_duration_seconds": 2
+      },
+      "source_file_ids": [
+        "1Fe8lBI2ODiBkhBnULGuYZtnnDVEglxZd",
+        "1BK7qcG24p3N379zaTU_L1vUyacJqWFoi"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1BK7qcG24p3N379zaTU_L1vUyacJqWFoi",
+        "components_icon_candidates": [
+          "Búa Gỗ",
+          "Nắm Đấm của Jaurim",
+          "Dao Găm"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
+    },
+    {
+      "entity_candidate": "Chùy Hấp Huyết",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "active",
+      "price_gold": 3100,
+      "stats": {
+        "max_health": 400,
+        "attack_damage": 45,
+        "ability_haste": 15
+      },
+      "effect": {
+        "omnivamp_fraction": 0.08,
+        "active": "physical damage to nearby enemies; heal per enemy champion hit",
+        "damage_base_ad_ratio": 1.75,
+        "heal_ad_ratio": 0.2,
+        "heal_missing_health_ratio": 0.1,
+        "cooldown_seconds": 12
+      },
+      "source_file_ids": [
+        "1rwuLmi8NsBPLKKdFe_8cOocDujVMgLMn",
+        "1Byu-H7otEniXNG29JNStbHRAy6QSBTwu"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1Byu-H7otEniXNG29JNStbHRAy6QSBTwu",
+        "components_icon_candidates": [
+          "Búa Gỗ",
+          "Nắm Đấm của Jaurim",
+          "green ring (icon; identity pending)"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
+    },
+    {
+      "entity_candidate": "Đao Thủy Ngân",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "active",
+      "price_gold": 3100,
+      "stats": {
+        "attack_damage": 45,
+        "magic_resistance": 40,
+        "lifesteal_fraction": 0.12
+      },
+      "effect": {
+        "active": "remove current control debuffs; brief control immunity",
+        "immunity_seconds": 0.25,
+        "post_immunity_tenacity_fraction": 0.3,
+        "post_immunity_slow_resistance_fraction": 0.3,
+        "post_immunity_duration_seconds": 1.5,
+        "cooldown_seconds": 60,
+        "unusable_during": [
+          "airborne",
+          "knockback"
+        ]
+      },
+      "source_file_ids": [
+        "1cKEAJiDAg2X6MueW4lqy9-G1bG0TSiZn",
+        "1Uch6rtXdkhO4RihpSSOhUYOfqsIJU9WK",
+        "14ceMFGuKbDy1-nPn9_AHitGRwe3sff8p"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "14ceMFGuKbDy1-nPn9_AHitGRwe3sff8p",
+        "components_icon_candidates": [
+          "Khăn Giải Thuật",
+          "Huyết Trượng",
+          "Kiếm Dài"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
+    },
+    {
+      "entity_candidate": "Cung Phong Linh",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "active",
+      "price_gold": 3100,
+      "stats": {
+        "attack_damage": 60,
+        "critical_strike_fraction": 0.25,
+        "move_speed_fraction": 0.04
+      },
+      "effect": {
+        "active": "dash in specified direction; three projectiles toward lowest-health enemy near destination, prioritize champions",
+        "physical_damage_base_range": [
+          40,
+          125
+        ],
+        "bonus_ad_ratio": 0.35,
+        "cooldown_seconds": 60,
+        "limit": "Tooltip does not specify whether displayed damage applies per projectile or total."
+      },
+      "source_file_ids": [
+        "1RZJxgnrUhD4T1StET3nZbK28qkeEKuxp",
+        "1iNyVveAbedLUkDJDMdiploq95tEzvVe0"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1iNyVveAbedLUkDJDMdiploq95tEzvVe0",
+        "components_icon_candidates": [
+          "Cuốc Chim",
+          "Bó Tên Ánh Sáng",
+          "Kiếm Dài"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
+    },
+    {
+      "entity_candidate": "Giáp Tay Seeker",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "active",
+      "price_gold": 1400,
+      "stats": {
+        "armor": 20,
+        "ability_power": 35
+      },
+      "effect": {
+        "active": "stasis: invulnerable and untargetable; cannot move, attack, cast or use items",
+        "duration_seconds": 2.5,
+        "cooldown_seconds": 150
+      },
+      "source_file_ids": [
+        "1fb8X8mkYKrH6Crat6SF6AyZSkewfVtt2",
+        "1JqWVGEufnpVNnmkEATARWy8z0RoKvEY9"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1JqWVGEufnpVNnmkEATARWy8z0RoKvEY9",
+        "components_icon_candidates": [
+          "Sách Cũ",
+          "Giáp Lụa"
+        ],
+        "visible_upgrade_icon_count": 1,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
+    },
+    {
+      "entity_candidate": "Dây Chuyền Chuộc Tội",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "active",
+      "price_gold": 2450,
+      "stats": {
+        "ability_power": 40,
+        "mana_regeneration_bonus_fraction": 0.5,
+        "ability_haste": 10,
+        "heal_shield_power_fraction": 0.08
+      },
+      "effect": {
+        "active": "target large area; delayed heal allied units and damage enemy champions; usable after death",
+        "delay_seconds": 2.5,
+        "heal_range": [
+          150,
+          350
+        ],
+        "heal_level_basis": "allied unit level",
+        "true_damage_target_max_health_ratio": 0.1,
+        "cooldown_seconds": 60
+      },
+      "source_file_ids": [
+        "1rMl258rPlEK2lAKexbH8tyl1zqPv-nZE",
+        "1sv7Y1lXY2zOyZDmxzu_ucMiCs4c6-KV2",
+        "1WKG-z7SUtFg0CPIX4hDRrSjT-AsEWOLl"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1WKG-z7SUtFg0CPIX4hDRrSjT-AsEWOLl",
+        "components_icon_candidates": [
+          "Sách Quỷ",
+          "Dị Vật Tai Ương"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
+    },
+    {
+      "entity_candidate": "Đai Tên Lửa Hextech",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "active",
+      "price_gold": 2650,
+      "stats": {
+        "max_health": 300,
+        "ability_power": 70,
+        "ability_haste": 20
+      },
+      "effect": {
+        "active": "forward dash and cone of rockets",
+        "magic_damage_base": 110,
+        "ap_ratio": 0.15,
+        "additional_rocket_damage_multiplier": 0.1,
+        "additional_rocket_target": "champion or monster hit by more than one rocket",
+        "cooldown_seconds": 30
+      },
+      "source_file_ids": [
+        "17sJDsgkytKnwrgb4O2YJlykhc6Qli2QD",
+        "1YTMnvK9BVS_nIttCxNwIbTT1X0Ed0uZ6"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1YTMnvK9BVS_nIttCxNwIbTT1X0Ed0uZ6",
+        "components_icon_candidates": [
+          "Máy Chuyển Pha Hextech",
+          "Hỏa Ngọc",
+          "Sách Cũ"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
+    },
+    {
+      "entity_candidate": "Đồng Hồ Cát Zhonya",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "active",
+      "price_gold": 3300,
+      "stats": {
+        "armor": 40,
+        "ability_power": 110
+      },
+      "effect": {
+        "active": "stasis: invulnerable and untargetable; cannot move, attack, cast or use items",
+        "duration_seconds": 2.5,
+        "cooldown_seconds": 90
+      },
+      "source_file_ids": [
+        "1974RV4kr5LBRHa2OOQKrWmtV37aLbSNX",
+        "1q1-34euME1k0rXOsGfq_FH7QcykDI3zf"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1q1-34euME1k0rXOsGfq_FH7QcykDI3zf",
+        "components_icon_candidates": [
+          "Gậy Quá Khổ",
+          "Giáp Tay Seeker"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
+    },
+    {
+      "entity_candidate": "Dây Chuyền Iron Solari",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "active",
+      "price_gold": 2500,
+      "stats": {
+        "max_health": 300,
+        "armor": 30,
+        "magic_resistance": 30,
+        "ability_haste": 10
+      },
+      "effect": {
+        "active": "shield self and nearby allied champions",
+        "shield_range": [
+          250,
+          370
+        ],
+        "duration_seconds": 2.5,
+        "cooldown_seconds": 60,
+        "repeated_other_locket_shield_reduction_fraction": 0.5,
+        "repeat_window_seconds": 20,
+        "scope_limit": "Bottom line faded; visible reduction and 20-second window, no further wording inferred."
+      },
+      "source_file_ids": [
+        "14JNSPN1NU3mpc9l_caFBJqJs5ll28pEJ",
+        "1y0J1rwyU6nZ92g4mpf3_Ucl_BVW3uYg5"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1y0J1rwyU6nZ92g4mpf3_Ucl_BVW3uYg5",
+        "components_icon_candidates": [
+          "Hỏa Ngọc",
+          "Giáp Lụa",
+          "Áo Choàng Kháng Phép"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
+    },
+    {
+      "entity_candidate": "Thú Tượng Thạch Giáp",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "active",
+      "price_gold": 2900,
+      "stats": {
+        "max_health": 200,
+        "armor": 45,
+        "magic_resistance": 45,
+        "ability_haste": 10
+      },
+      "effect": {
+        "active": "gain shield and increase size, decays",
+        "shield_base": 100,
+        "shield_bonus_health_ratio": 0.9,
+        "decay_seconds": 2.5,
+        "cooldown_seconds": 60
+      },
+      "source_file_ids": [
+        "19-6ngAyz9Xw1arCO3rbPK6GRA-kOyeLu",
+        "1S6Zsrh_OMSxpjgCpRT_h5_um2pGnkzfz"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1S6Zsrh_OMSxpjgCpRT_h5_um2pGnkzfz",
+        "components_icon_candidates": [
+          "Giáp Lưới",
+          "Áo Choàng Bạc",
+          "Hồng Ngọc"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
+    },
+    {
+      "entity_candidate": "Chuông Bảo Hộ Mikael",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "active",
+      "price_gold": 2500,
+      "stats": {
+        "max_health": 300,
+        "mana_regeneration_bonus_fraction": 0.5,
+        "ability_haste": 15,
+        "heal_shield_power_fraction": 0.09
+      },
+      "effect": {
+        "active": "cleanse one allied champion; immunity and heal",
+        "excluded_control": [
+          "airborne",
+          "suppression"
+        ],
+        "immunity_seconds": 0.2,
+        "heal_range": [
+          150,
+          250
+        ],
+        "cooldown_seconds": 75
+      },
+      "source_file_ids": [
+        "1IXRCJtp8hGMQKL8gY43qDlPvyQmHscIh",
+        "1E553SeSjAIYNkKwNfpUxHNYN8oX4-ArJ"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1E553SeSjAIYNkKwNfpUxHNYN8oX4-ArJ",
+        "components_icon_candidates": [
+          "Dị Vật Tai Ương",
+          "Hỏa Ngọc"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "locked_upgrade_icon_positions_1based": [],
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+      }
+    },
+    {
+      "entity_candidate": "Vương Miện Shurelya",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "active",
+      "price_gold": 2500,
+      "stats": {
+        "ability_power": 55,
+        "mana_regeneration_bonus_fraction": 0.5,
+        "ability_haste": 20,
+        "move_speed_fraction": 0.04
+      },
+      "effect": {
+        "active": "increase nearby allies movement speed",
+        "move_speed_fraction": 0.3,
+        "duration_seconds": 4,
+        "cooldown_seconds": 60
+      },
+      "source_file_ids": [
+        "14fMD50J-Vhb99HKD6Roo3YNh-cfO9sIO",
+        "1SbgxqXGCpTXG4gA8Xbz8BScYQvua3AFh"
+      ],
+      "prior_intake_matches": [],
+      "recipe": {
+        "source_file_id": "1SbgxqXGCpTXG4gA8Xbz8BScYQvua3AFh",
+        "components_icon_candidates": [
+          "Gương Thần Bandle",
+          "Linh Hồn Lạc Lõng"
+        ],
+        "visible_upgrade_icon_count": 0,
+        "scope_limit": "Prior unattributed panel matched by parent icon; candidate component names."
+      }
     }
   ],
   "continuation_batches": [
@@ -2051,6 +3064,30 @@
         "yi_lab": "failure"
       },
       "scope": "documentary only; no raw images, no runtime changes"
+    },
+    {
+      "baseline": "3ff9f0a09ab497fcfbbe2ef8255e70bdc174a208",
+      "reviewed_new": 65,
+      "new_named_items": 18,
+      "unnamed_tooltip_candidates": 1,
+      "complementary_scrolls": 3,
+      "new_recipe_panels": 43,
+      "prior_recipe_panel_resolved": 1,
+      "baseline_ci": {
+        "core": "success",
+        "strategy": "success",
+        "laboratory": "success",
+        "yi_lab": "failure"
+      },
+      "scope": "All source images reviewed for visible fields; final boot name pending, upgrade icon identity/canonical ledger reconciliation and tooltip QA outstanding. No gameplay, runtime, pin, scoring, rights or release changes."
     }
-  ]
+  ],
+  "additional_visible_catalog_context": {
+    "basic_boot_icon_price_gold": 400,
+    "source_file_ids": [
+      "1GCau22nuXyXZVNChrIerk_xEWxmLA2HP",
+      "1RAHgleOBagFjhMxmugJ8-px6XN8mOK8q"
+    ],
+    "scope_limit": "Basic boot icon visible, title and tooltip not directly read."
+  }
 }

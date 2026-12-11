@@ -519,3 +519,6 @@ Verified baseline 4f4959267a0fbc096cf10049de7bc4efe6738024, all four exact PR wo
 
 
 Items 2 continuation: 37 more images reviewed; cumulative 71/136, 49 distinct named items (17 new), 3 duplicate tooltip locators, 17 assigned recipe panels, 65 pending. Seven upgraded boots documented with recipe candidates, defense intermediates, no raw images. Upgrade icon identities and canonical ledger mapping remain pending. Previous SHA d472121dd4bb7e7424ca2a4f498ddac42508403b: Core/Strategy/Laboratory CI success, Yi Lab failure. No runtime or pin changes; receipt-only candidate.
+
+
+Items 2 third batch: visual intake completed 136/136; 67 named item observations, 1 unnamed upgraded boot tooltip, 61 recipe panels linked (including resolved Shurelya panel), 4 complementary scrolls and 3 duplicate tooltip locators. Added six named upgraded boots and twelve active items. Preserved locked-upgrade icon positions where visible in new panels, not a legal inventory. Next: reconcile canonical item identities, exact component/upgrade identities and source conflicts, admit eligible documentary claims into the existing research ledger, regenerate projections and QA. Previous 3ff9f0a09ab497fcfbbe2ef8255e70bdc174a208: Core/Strategy/Laboratory CI success, Yi Lab failure. No canonical admission, raw images, runtime or pin changes.
