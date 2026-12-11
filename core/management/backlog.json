@@ -376,6 +376,10 @@
         {
           "file": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
           "check": "Items 3: 220 indexed, 32 visually reviewed, 14 named item/forms, 12 attributed recipe panels, 6 complementary scrolls, 188 pending. Documentary only; exact scope/ID and canonical reconciliation pending."
+        },
+        {
+          "file": "evidence/owner_client_tooltip_intake_2026-12-11_items2.json",
+          "check": "Two owner attachments resolve Giày Thường and Giáp Chân Bất Tử; 136 Drive images + 2 direct attachments, 69 named item observations, zero unnamed tooltip candidates. Owner clarification about Tear-derived locked equipment recorded; existing Tear-family limit 1 linked; no universal lock cause inferred."
         }
       ],
       "next_action": "C3 standard Summoner's Rift only: review remaining main gameplay sections, classify historical/shop availability and variants, close numeric/trigger/interaction gaps; never import AAA/ARAM/Adventure-only items or values; no patch carry-forward."

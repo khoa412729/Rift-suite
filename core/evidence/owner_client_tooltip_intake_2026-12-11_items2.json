@@ -16,14 +16,17 @@
     "files": 136,
     "visually_reviewed": 136,
     "pending": 0,
-    "distinct_named_items": 67,
+    "distinct_named_items": 69,
     "complementary_scrolls": 4,
     "unassigned_recipe_panels": 0,
     "gameplay_tests": 0,
     "canonical_admissions": 0,
     "duplicate_tooltips": 3,
     "assigned_recipe_panels": 61,
-    "unnamed_tooltip_candidates": 1
+    "unnamed_tooltip_candidates": 0,
+    "direct_owner_attachments": 2,
+    "direct_owner_attachments_reviewed": 2,
+    "total_reviewed_sources": 138
   },
   "files": [
     {
@@ -834,8 +837,8 @@
       "name": "Screenshot_2026-12-11-21-59-12-621_com.riotgames.league.wildriftvn.jpg",
       "bytes": 1122467,
       "mime": "image/jpeg",
-      "status": "tooltip_fields_read_identity_pending",
-      "note": "Scrolled title not visible; selected red/gold first upgraded boot icon, 2000 gold. Distinct from standard Giày Phàm Ăn. Do not merge or assign unobserved name.",
+      "status": "tooltip_fields_read",
+      "note": "Identity resolved from direct owner attachment 16741.jpg; earlier sample retained for provenance, combined observation preferred. Earlier heal/shield key is not independently established by the new visible healing wording.",
       "sample": {
         "category": "boots",
         "price_gold": 2000,
@@ -852,7 +855,8 @@
           "below_half_health_heal_shield_power_fraction": 0.12
         },
         "scope_limit": "Exact 50% HP boundary not stated; title unavailable."
-      }
+      },
+      "entity_candidate": "Giáp Chân Bất Tử"
     },
     {
       "id": "1RAHgleOBagFjhMxmugJ8-px6XN8mOK8q",
@@ -1162,7 +1166,7 @@
           3,
           4
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1187,7 +1191,7 @@
         ],
         "visible_upgrade_icon_count": 1,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1215,7 +1219,7 @@
           2,
           3
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1239,7 +1243,7 @@
         ],
         "visible_upgrade_icon_count": 3,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1267,7 +1271,7 @@
           2,
           3
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1299,7 +1303,7 @@
         "locked_upgrade_icon_positions_1based": [
           4
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1329,7 +1333,7 @@
         "locked_upgrade_icon_positions_1based": [
           1
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1364,7 +1368,7 @@
           3,
           4
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1387,7 +1391,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1411,7 +1415,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1435,7 +1439,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1461,7 +1465,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1488,7 +1492,7 @@
         "locked_upgrade_icon_positions_1based": [
           3
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1515,7 +1519,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1544,7 +1548,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1579,7 +1583,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1607,7 +1611,7 @@
           "Áo Choàng Kháng Phép (icon candidate)"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1630,7 +1634,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1661,7 +1665,7 @@
         ],
         "visible_upgrade_icon_count": 3,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1694,7 +1698,7 @@
         "locked_upgrade_icon_positions_1based": [
           3
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1725,7 +1729,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1754,7 +1758,7 @@
           "Hồng Ngọc"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1778,7 +1782,7 @@
           "Hồng Ngọc"
         ],
         "visible_upgrade_icon_count": 4,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1802,7 +1806,7 @@
         ],
         "visible_upgrade_icon_count": 2,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1828,7 +1832,7 @@
         "locked_upgrade_icon_positions_1based": [
           4
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1856,7 +1860,7 @@
         ],
         "visible_upgrade_icon_count": 1,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1882,7 +1886,7 @@
         "locked_upgrade_icon_positions_1based": [
           4
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1908,7 +1912,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1933,7 +1937,7 @@
         "locked_upgrade_icon_positions_1based": [
           1
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1963,7 +1967,7 @@
         ],
         "visible_upgrade_icon_count": 2,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -1987,7 +1991,7 @@
         "locked_upgrade_icon_positions_1based": [
           1
         ],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2022,7 +2026,7 @@
         ],
         "visible_upgrade_icon_count": 1,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2046,7 +2050,7 @@
           "Kiếm Dài"
         ],
         "visible_upgrade_icon_count": 4,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2077,7 +2081,7 @@
           "green ring (icon; identity pending)"
         ],
         "visible_upgrade_icon_count": 2,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2105,7 +2109,7 @@
           "Áo Choàng Kháng Phép (icon candidate)"
         ],
         "visible_upgrade_icon_count": 2,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2132,7 +2136,7 @@
           "Giáp Lụa"
         ],
         "visible_upgrade_icon_count": 2,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2156,7 +2160,7 @@
           "Giáp Lụa"
         ],
         "visible_upgrade_icon_count": 2,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2188,7 +2192,7 @@
           "Giáp Lụa"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2210,7 +2214,7 @@
           "Hồng Ngọc"
         ],
         "visible_upgrade_icon_count": 4,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2233,7 +2237,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2257,7 +2261,7 @@
         ],
         "visible_upgrade_icon_count": 2,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2280,7 +2284,7 @@
         ],
         "visible_upgrade_icon_count": 4,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2307,10 +2311,10 @@
       "recipe": {
         "source_file_id": "1OJbBCfvUEGCGCp0_jBJRs6YT0Rw0v5gk",
         "components_icon_candidates": [
-          "Giày cơ bản"
+          "Giày Thường"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2334,11 +2338,11 @@
       "recipe": {
         "source_file_id": "1sWVNOFn9cRIlBZcvMurrqjV6PGJrZJC9",
         "components_icon_candidates": [
-          "Giày cơ bản",
+          "Giày Thường",
           "green ring (icon; identity pending)"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2361,11 +2365,11 @@
       "recipe": {
         "source_file_id": "1V5bzZWTYr7aBWXH-hLcFGG2N2RBgo6oe",
         "components_icon_candidates": [
-          "Giày cơ bản",
+          "Giày Thường",
           "Dao Găm"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2387,11 +2391,11 @@
       "recipe": {
         "source_file_id": "1IaYZjBocRGTGzgRD1ih704liAdbAbMUg",
         "components_icon_candidates": [
-          "Giày cơ bản",
+          "Giày Thường",
           "Hồng Ngọc"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2415,11 +2419,11 @@
       "recipe": {
         "source_file_id": "1tJjtTKz9lKdlyPXa7XTa16rnu1zVEZT9",
         "components_icon_candidates": [
-          "Giày cơ bản",
+          "Giày Thường",
           "Hồng Ngọc"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2446,11 +2450,11 @@
       "recipe": {
         "source_file_id": "1-yMqMnehJrSCbW2fi3IQypkIX7AYYskL",
         "components_icon_candidates": [
-          "Giày cơ bản",
+          "Giày Thường",
           "Sách Cũ"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2471,11 +2475,11 @@
       "recipe": {
         "source_file_id": "1gpPePeUNjDK0eL7X9TNOR5nPt9zjDTHK",
         "components_icon_candidates": [
-          "Giày cơ bản",
+          "Giày Thường",
           "Kiếm Dài"
         ],
         "visible_upgrade_icon_count": 1,
-        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference."
+        "scope_limit": "Icon mapping is candidate only; no complete upgrade set, legality or locked-item inference. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2653,7 +2657,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2688,7 +2692,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2728,7 +2732,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2765,7 +2769,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2795,7 +2799,7 @@
         ],
         "visible_upgrade_icon_count": 1,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2834,7 +2838,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2869,7 +2873,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2899,7 +2903,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2939,7 +2943,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -2974,7 +2978,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -3014,7 +3018,7 @@
         ],
         "visible_upgrade_icon_count": 0,
         "locked_upgrade_icon_positions_1based": [],
-        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed."
+        "scope_limit": "Matched selected parent icon with named tooltip; component icons remain candidates, count only visible upgrade icons, no shop legality or full upgrade-list claim. Empty components means no component displayed. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
     },
     {
@@ -3046,8 +3050,53 @@
           "Linh Hồn Lạc Lõng"
         ],
         "visible_upgrade_icon_count": 0,
-        "scope_limit": "Prior unattributed panel matched by parent icon; candidate component names."
+        "scope_limit": "Prior unattributed panel matched by parent icon; candidate component names. Owner clarification: check Tear-family ancestry/exclusivity for locked equipment; lock icon alone cannot establish cause or illegality."
       }
+    },
+    {
+      "entity_candidate": "Giày Thường",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "boots",
+      "tier": "basic",
+      "price_gold": 400,
+      "stats": {
+        "move_speed_flat": 25
+      },
+      "source_file_ids": [
+        "owner-2026-12-11-16742"
+      ],
+      "prior_intake_matches": [],
+      "scope_limit": "No passive displayed; not proof of absence."
+    },
+    {
+      "entity_candidate": "Giáp Chân Bất Tử",
+      "identity_status": "visible_vi_VN_name; canonical ID not yet reconciled",
+      "category": "boots",
+      "tier": "upgraded",
+      "price_gold": 2000,
+      "stats": {
+        "move_speed_flat": 45
+      },
+      "effect": {
+        "adaptive_attack_damage": 12,
+        "adaptive_ability_power": 20,
+        "base_omnivamp_fraction": 0.05,
+        "omnivamp_per_champion_takedown_fraction": 0.005,
+        "additional_omnivamp_cap_fraction": 0.05,
+        "above_half_health_damage_amp_fraction": 0.05,
+        "below_half_health_healing_effectiveness_fraction": 0.12,
+        "health_threshold_fraction": 0.5,
+        "threshold_equality": "unknown",
+        "above_threshold_condition": "strictly greater than 50% HP",
+        "below_threshold_condition": "strictly less than 50% HP",
+        "takedown_stack_target": "champion"
+      },
+      "source_file_ids": [
+        "1GCau22nuXyXZVNChrIerk_xEWxmLA2HP",
+        "owner-2026-12-11-16741"
+      ],
+      "prior_intake_matches": [],
+      "scope_limit": "Combined prior scrolled tooltip with owner attachment. Do not infer shield amplification from the visible healing line; exact 50% boundary unknown. Lock overlay observed, cause unverified."
     }
   ],
   "continuation_batches": [
@@ -3080,6 +3129,14 @@
         "yi_lab": "failure"
       },
       "scope": "All source images reviewed for visible fields; final boot name pending, upgrade icon identity/canonical ledger reconciliation and tooltip QA outstanding. No gameplay, runtime, pin, scoring, rights or release changes."
+    },
+    {
+      "baseline": "8d6ef669649b85f03cc4257d44326b360cd2a4ca",
+      "reviewed_new_direct_attachments": 2,
+      "new_named_items": 2,
+      "unnamed_tooltip_candidates_resolved": 1,
+      "owner_tear_family_lock_clarification": true,
+      "scope": "Documentary only. No ledger promotion, runtime changes or raw image redistribution."
     }
   ],
   "additional_visible_catalog_context": {
@@ -3088,6 +3145,44 @@
       "1GCau22nuXyXZVNChrIerk_xEWxmLA2HP",
       "1RAHgleOBagFjhMxmugJ8-px6XN8mOK8q"
     ],
-    "scope_limit": "Basic boot icon visible, title and tooltip not directly read."
+    "scope_limit": "Basic boot name, price and movement speed directly visible in owner attachment; map/numeric patch not shown.",
+    "basic_boot_name": "Giày Thường",
+    "basic_boot_move_speed_flat": 25,
+    "basic_boot_name_resolved_by": "owner-2026-12-11-16742"
+  },
+  "direct_owner_attachments": [
+    {
+      "id": "owner-2026-12-11-16742",
+      "filename": "16742.jpg",
+      "sha256": "e786806e160a1fec1241d4d52d15c020f0e237f49a876a63b0d5205b1dc6050c",
+      "source_kind": "direct_owner_attachment",
+      "entity_candidate": "Giày Thường",
+      "status": "tooltip_fields_read",
+      "locator": "Selected basic boot price 400; right tooltip title and +25 movement speed. No passive displayed.",
+      "scope_limit": "Build editor; no map or numeric patch shown."
+    },
+    {
+      "id": "owner-2026-12-11-16741",
+      "filename": "16741.jpg",
+      "sha256": "2b4a93a1134ad863868f91c59bc0699acb41f241b1a1105650ddd6c7425c4b51",
+      "source_kind": "direct_owner_attachment",
+      "entity_candidate": "Giáp Chân Bất Tử",
+      "status": "complementary_identity_tooltip",
+      "locator": "Right tooltip title and adaptive stats, omnivamp, above/below-half-health effects; same red/gold icon as earlier scroll. Lock overlay visible on selected upgrade.",
+      "scope_limit": "Price from earlier Drive panel; last effect line faded, combined with earlier scroll. Lock cause not shown."
+    }
+  ],
+  "owner_lock_clarification": {
+    "date": "2026-12-11",
+    "source_kind": "explicit_owner_clarification",
+    "owner_statement_summary": "Owner points out that the locked equipment under discussion upgrades from Tear of the Goddess.",
+    "prior_evidence": {
+      "receipt": "core/evidence/owner_client_tooltip_intake_2026-12-10.json",
+      "source_file_id": "1_s6DDkECTG2HT8WvkrVL8wAm28c-zr6y",
+      "entity": "Nước Mắt Nữ Thần / Tear of the Goddess",
+      "tear_family_limit": 1
+    },
+    "interpretation": "Prioritize family exclusivity when checking locked Tear-derived equipment; identify each upgrade by its own source and recipe. Do not treat all lock overlays as proof of Tear ancestry, removal, or game-mode illegality. Giáp Chân Bất Tử visibly locked in new attachment, reason not established. The UI alone does not prove the precise trigger for each locked icon.",
+    "status": "owner clarification recorded; per-icon family mapping and actual lock trigger pending"
   }
 }
