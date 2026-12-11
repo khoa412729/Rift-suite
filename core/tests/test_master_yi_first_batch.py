@@ -157,3 +157,31 @@ class MasterYiFirstBatchTests(unittest.TestCase):
             self.assertFalse(c["current_admission"])
         self.assertFalse(x["runtime_activation_allowed"] or x["release_admitted"])
         self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")
+
+    def test_yi_item_exception_depth(self):
+        b = load("management/backlog.json")["active_development"]
+        x = b["master_yi_item_exception_depth"]
+        prev = b["master_yi_item_role_depth"]
+        old = b["master_yi_documentary_pairs_item_start"]["item_start"]["selected_items"]
+        rows = {r["id"]:r for r in load("knowledge/research.json")["records"]}
+        cat = set(load("knowledge/consumer_demand.json")["item_rift_scope"]["catalog_ids"])
+        cases = x["case_review"]
+        self.assertEqual(len(cases), x["metrics"]["new_targeted_cases"])
+        self.assertEqual(len({r["item_id"] for r in cases}), len(cases))
+        for c in cases:
+            self.assertIn(c["item_id"], cat)
+            self.assertTrue(c["finding"] and c["residual"] and c["claim_ids"])
+            self.assertTrue(set(c["slots"]) <= set("PQWER"))
+            self.assertTrue(all(rows[i]["entity_id"] == c["item_id"] and rows[i]["patch"] == c["source_patch"] for i in c["claim_ids"]))
+            self.assertFalse(c["current_admission"])
+            self.assertIsNone(c["actual_result"])
+        deep = {r["item_id"] for r in prev["targeted_depth"] + prev["owner_depth"] + cases}
+        self.assertEqual(len(deep), x["metrics"]["unique_items_with_targeted_depth"])
+        self.assertTrue({r["item_id"] for r in old} <= deep)
+        correction = next(r for r in x["corrections"] if r["id"] == "kraken_item_damage_type")
+        self.assertIn("physical", rows[correction["claim_ids"][0]]["value"]["effect"])
+        self.assertIn("physical", correction["corrected"])
+        g = next(r for r in x["corrections"] if r["id"] == "magic_item_group_precision")
+        self.assertEqual(set(g["magic_only_pools"] + g["generic_pools"]), set(next(z for z in prev["groups"] if z["id"] == "magic_item_damage")["pools"]))
+        self.assertFalse(x["runtime_activation_allowed"] or x["release_admitted"])
+        self.assertTrue(x["external_empirical_deferred"])

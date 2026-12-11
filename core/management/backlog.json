@@ -10556,6 +10556,592 @@
       "external_empirical_deferred": true,
       "runtime_activation_allowed": false,
       "release_admitted": false
+    },
+    "master_yi_item_exception_depth": {
+      "date": "2026-12-11",
+      "baseline": "6b8906beebcbb3f77228f1e1302d486a0f1fad2f",
+      "prior_ci": [
+        {
+          "name": "Suite core QA",
+          "id": 48732342448,
+          "status": "completed",
+          "conclusion": "failure",
+          "head_sha": "6b8906beebcbb3f77228f1e1302d486a0f1fad2f"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48732342333,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "6b8906beebcbb3f77228f1e1302d486a0f1fad2f"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48732342630,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "6b8906beebcbb3f77228f1e1302d486a0f1fad2f"
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48732342306,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "6b8906beebcbb3f77228f1e1302d486a0f1fad2f"
+        }
+      ],
+      "scope": "Second Yi item depth pass; historical publisher and owner-reference reuse, direct targeted 7.3 recheck; no inter-champion abilities",
+      "corrections": [
+        {
+          "id": "kraken_item_damage_type",
+          "historical_pointer": "master_yi_documentary_pairs_item_start.item_start.selected_items[item:kraken-slayer].boundary",
+          "previous": "attack counter and true-damage packet independent of E; no phantom attack credit without explicit evidence",
+          "corrected": "7.3 Kraken Slayer item third-attack bonus is physical, not true; do not conflate with historical Kraken Slayer rune. E remains separate true-damage packet.",
+          "claim_ids": [
+            "accel-7.3-item-kraken-slayer-effect-rule-20261209"
+          ],
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/#",
+          "section": "Kraken Slayer / Bring It Down",
+          "source_patch": "7.3",
+          "current_admission": false
+        },
+        {
+          "id": "magic_item_group_precision",
+          "historical_pointer": "master_yi_item_role_depth.groups[magic_item_damage]",
+          "corrected": "The broad group combines magic-only modifiers and generic item-damage coefficient pools. Only flat_magic_pen, percent_magic_pen, mr_shred and target_magic_amp are intrinsically magic-scoped. Generic coefficient pools retain named item packet type, including physical/true; group membership is not a magic damage classification.",
+          "magic_only_pools": [
+            "flat_magic_pen",
+            "percent_magic_pen",
+            "mr_shred",
+            "target_magic_amp"
+          ],
+          "generic_pools": [
+            "ap_damage_coeff",
+            "bonus_ad_damage_coeff",
+            "total_ad_damage_coeff",
+            "health_damage_bonus",
+            "health_damage_own_max",
+            "health_damage_target_max",
+            "health_damage_target_current",
+            "health_damage_target_bonus",
+            "max_mana_to_damage"
+          ],
+          "current_admission": false
+        }
+      ],
+      "case_review": [
+        {
+          "item_id": "item:kraken-slayer",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "R"
+          ],
+          "claim_ids": [
+            "accel-7.3-item-kraken-slayer-effect-rule-20261209"
+          ],
+          "source_patch": "7.3",
+          "finding": "7.3 item third-attack packet is PHYSICAL, not true; distinguish historical rune of same name. For eligible supplied melee base d=180 and missing-health fraction .4, raw packet=180*(1+.75*.4)=234, before armor. Do not add E coefficient or infer Q counts.",
+          "residual": "Counter credit from P secondary/extra on-hit, health sample, interpolation of level endpoints, current continuity.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:nashor-s-tooth",
+          "slots": [
+            "P",
+            "W",
+            "E",
+            "R"
+          ],
+          "claim_ids": [
+            "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209"
+          ],
+          "source_patch": "7.3",
+          "finding": "7.3 AP-based magic on-hit separate from P physical and E true. At caller-supplied eligible bonus AP 100, raw on-hit 35. W baseline heal rate independently +25/s if actual AP rises by 100, no tick/curve assumption.",
+          "residual": "Bonus vs total AP sampling, P secondary delivery, no Q on-hit inferred.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:terminus",
+          "slots": [
+            "P",
+            "Q",
+            "W",
+            "E",
+            "R"
+          ],
+          "claim_ids": [
+            "accel-7.3-item-terminus-effect-rule-20261209"
+          ],
+          "source_patch": "7.3",
+          "finding": "7.3 separate magic on-hit, light defenses and dark penetration. Three accepted dark stacks yield 30% personal armor/magic penetration under source-local cap. E true packet not changed by penetration itself.",
+          "residual": "Light/dark alternation, stack refresh, same-hit sampling, P credit and cap ordering.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:phantom-dancer",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "R"
+          ],
+          "claim_ids": [
+            "accel-7.3-item-phantom-dancer-effect-rule-20261209"
+          ],
+          "source_patch": "7.3",
+          "finding": "7.3 five qualifying champion-hit stacks give 30 percentage points bonus AS and 5 percentage points MS, six-second buff. Old 7.0 nonstacking buff superseded within historical sequence, no carry-forward beyond named patch.",
+          "residual": "P secondary qualifying attack? expiry per stack vs shared, AS/MS cap and timing.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:statikk-shiv",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "R"
+          ],
+          "claim_ids": [
+            "accel-7.3-item-statikk-shiv-effect-rule-20261209"
+          ],
+          "source_patch": "7.3",
+          "finding": "7.3 secondary lightning targets receive on-hit delivery, not established primary attacks. 7.3b adds charge gain on eligible basic attack; no per-Q-mark or per-secondary chain credit.",
+          "residual": "Charge and consumption, number/selection of targets, recursive on-hit, whether item-generated damage grants R takedown credit.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:stormrazor",
+          "slots": [
+            "P",
+            "Q",
+            "R"
+          ],
+          "claim_ids": [
+            "accel-7.3d-item-stormrazor-effect-rule-20261209"
+          ],
+          "source_patch": "7.3d",
+          "finding": "7.3d changes bolt damage to 100 and movement bonus 35%; 7.3 historical duration 1.5s remains separate, not an independently verified current value. Yi R movement and Energized movement buff not simply added to final speed.",
+          "residual": "Charge from Q movement, P secondary consumption, speed order and duration continuity.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:rapid-firecannon",
+          "slots": [
+            "P",
+            "Q",
+            "R"
+          ],
+          "claim_ids": [
+            "accel-7.3-item-rapid-firecannon-effect-rule-20261209"
+          ],
+          "source_patch": "7.3",
+          "finding": "7.3 Energized range bonus limited to 150, magic payload separate. Attack range and melee eligibility not proved by item identity; no Q range extension by default.",
+          "residual": "Yi melee purchase/trigger restriction, range sampling and secondary P retarget.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:infinity-edge",
+          "slots": [
+            "P",
+            "Q"
+          ],
+          "claim_ids": [
+            "accel-7.3-item-infinity-edge-effect-rule-20261209"
+          ],
+          "source_patch": "7.3",
+          "finding": "7.3 ordinary crit multiplier 2.3 instead of 2. For eligible ordinary raw physical attack 100 and crit p=.4, expected 152 instead of 140. Q uses a special crit rule; cannot substitute ordinary 2.3, and P secondary needs own crit predicate.",
+          "residual": "Q special modifier, P secondary independence, crit defense; no E critical true damage inference.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:bloodthirster",
+          "slots": [
+            "P",
+            "W",
+            "E"
+          ],
+          "claim_ids": [
+            "accel-7.3-item-bloodthirster-effect-rule-20261209"
+          ],
+          "source_patch": "7.3",
+          "finding": "7.3 shield from excess lifesteal, not arbitrary healing. W self-heal cannot be classified as lifesteal just because it overheals. E and other on-hit damage need explicit eligible lifesteal classification.",
+          "residual": "P secondary and E vamp basis, shield cap level curve, W and lifesteal ordering.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:death-s-dance",
+          "slots": [
+            "W",
+            "R"
+          ],
+          "claim_ids": [
+            "core-c2c3-7.3-death-s-dance-rule-20261209"
+          ],
+          "source_patch": "7.3",
+          "finding": "7.3 melee stores 30% eligible physical/magic damage, then true damage over three seconds. If 100 damage enters eligible defer basis, 30 stored and 70 immediate only under explicit split assumption. W guard, shield, delayed debt and takedown branch need distinct stages.",
+          "residual": "Pre/post-W or shield defer basis, delayed tick mitigation, takedown clearing/timing.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:gargoyle-stoneplate",
+          "slots": [
+            "W"
+          ],
+          "claim_ids": [
+            "assetdepth-7.2-item-gargoyle-stoneplate-effect-rule-20261209"
+          ],
+          "source_patch": "7.2",
+          "finding": "7.2 active shield scales with bonus health and decays; distinct from W heal and mitigation. Do not infer activation while channeling/Q or treat all absorbed amount as reduced damage.",
+          "residual": "Activation legality, decay and threshold, W/shield order.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:riftmaker",
+          "slots": [
+            "P",
+            "Q",
+            "W",
+            "E",
+            "R"
+          ],
+          "claim_ids": [
+            "family-7.2-item-riftmaker-effect-rule-20261209"
+          ],
+          "source_patch": "7.2",
+          "finding": "7.2 champion combat ramp 2 percentage points/s up to 8%, melee omnivamp at cap 10%, AP conversion from bonus HP. AP feeds W baseline rate conditionally, vamp and true-damage amp need independent eligible predicates.",
+          "residual": "Combat start/tick timing, E true damage modifier, Q multi-hit vamp, W direct healing separate.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:muramana",
+          "slots": [
+            "P",
+            "Q",
+            "W",
+            "E"
+          ],
+          "claim_ids": [
+            "itembreadth-7.3-item-muramana-effect-rule-20261209"
+          ],
+          "source_patch": "7.3",
+          "finding": "7.3 max-mana AD conversion 2% and spend refund 15% separate from Shock physical damage. At max mana 1500, source-local AWE AD=30, Shock attack=22.5, eligible melee ability=52.5; no automatic sum on one event or per Q mark. Old mana cost per proc not carried into 7.3.",
+          "residual": "Converted AD bucket, E empowered attack classification, per-cast/target ICD, P secondary eligibility and rounding.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:ardent-censer",
+          "slots": [
+            "P",
+            "W",
+            "E",
+            "R"
+          ],
+          "claim_ids": [
+            "riftitem-7.3-item-ardent-censer-effect-rule-20261209"
+          ],
+          "source_patch": "7.3",
+          "finding": "7.3 requires healing/shielding another allied champion, so W self-heal alone does not satisfy. Once eligible item recipient buff is supplied, AS affects attack frequency and magic on-hit is separate from P/E packets.",
+          "residual": "Same owner vs recipient, multiple buffs, secondary on-hit delivery and expiry.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:staff-of-flowing-water",
+          "slots": [
+            "Q",
+            "W",
+            "E",
+            "R"
+          ],
+          "claim_ids": [
+            "riftitem-7.3-item-staff-of-flowing-water-effect-rule-20261209"
+          ],
+          "source_patch": "7.3",
+          "finding": "7.3 other-ally heal/shield predicate, W alone fails it. If separately granted +40 AP and +15 haste apply to Yi, W baseline rate rises by 10/s and cooldown changes under eligible haste bucket only.",
+          "residual": "Caster vs recipient, temporary haste sampling, W healing curve, reapplication.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:runaan-s-hurricane",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "R"
+          ],
+          "claim_ids": [
+            "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209"
+          ],
+          "source_patch": "7.3",
+          "finding": "7.3 bolt effect on two other targets is documentary only; publisher section does not establish Yi eligibility. Retain ranged/melee shop and effect scope as unknown; do not generate bolts for Yi. No inter-champion-specific exception imported.",
+          "residual": "Exact melee eligibility, current shop, secondary target and counter rule if eligible.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:rabadon-s-deathcap",
+          "slots": [
+            "W"
+          ],
+          "claim_ids": [
+            "family-7.2-item-rabadon-s-deathcap-effect-rule-20261209"
+          ],
+          "source_patch": "7.2",
+          "finding": "7.2 AP amp 30%; if caller-established AP base 100 gets 30 additional AP, W baseline rate gains 7.5/s over unamplified input. No recursive AP amplification, missing-HP curve or Q AP assumption.",
+          "residual": "Actual AP conversion basis, W tick sampling, patch continuity.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:abyssal-mask",
+          "slots": [
+            "P",
+            "Q",
+            "W",
+            "E"
+          ],
+          "claim_ids": [
+            "itembreadth-7.3-item-abyssal-mask-effect-rule-20261209"
+          ],
+          "source_patch": "7.3",
+          "finding": "7.3 aura increases eligible target magic damage taken by 12%. Native Yi P/Q physical and E true not changed by a magic-only aura; separate item magic damage may qualify. W self-heal is not magic damage.",
+          "residual": "Aura range, first-hit timing, target coverage and other amplification.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:liandry-s-torment",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "claim_ids": [
+            "family-7.2-item-liandry-s-torment-effect-rule-20261209"
+          ],
+          "source_patch": "7.2",
+          "finding": "7.2 combat amp increments 2 points/sec up to 6%; older Torment 0.6–3% target max HP/sec separate patch reference. Do not combine old burn interpolation with current amp or infer E triggers burn.",
+          "residual": "Damage classification, application/refresh per Q mark or E hit, true damage amp, combat clock.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:divine-sunderer",
+          "slots": [
+            "P",
+            "Q",
+            "W",
+            "E",
+            "R"
+          ],
+          "claim_ids": [
+            "breadth-6.0-item-divine-sunderer-effect-rule-20261209"
+          ],
+          "source_patch": "6.0",
+          "finding": "6.0 historical melee Spellblade heal 6% of documented max-HP basis; no choice of owner/target basis from incomplete record. Ability cast and subsequent hit separate; W heal not Spellblade heal.",
+          "residual": "HP owner, exact damage and healing basis, E reset, Q cast/landing and current continuity.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:lich-bane",
+          "slots": [
+            "P",
+            "Q",
+            "W",
+            "E",
+            "R"
+          ],
+          "claim_ids": [
+            "family-7.2-item-lich-bane-effect-rule-20261209"
+          ],
+          "source_patch": "7.2",
+          "finding": "7.2 AP coefficient .45 on Spellblade magic packet only; no complete damage formula inferred. E reset and P secondary do not automatically duplicate ICD-limited proc.",
+          "residual": "Base coefficient, arming/consumption, W channel and Q state.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:essence-reaver",
+          "slots": [
+            "P",
+            "Q",
+            "W",
+            "E",
+            "R"
+          ],
+          "claim_ids": [
+            "accel-7.3-item-essence-reaver-effect-rule-20261209"
+          ],
+          "source_patch": "7.3",
+          "finding": "7.3 next qualifying attack after ability within 10s, ICD 1.5s; base AD term and crit-dependent flat endpoint distinct, mana return from damage dealt. With base AD 100 and eligible endpoint 0, pre-defense packet 135; refund not assumed 67.5 without actual dealt damage.",
+          "residual": "Crit endpoint curve, pre/post-defense refund basis, E reset, Q cast and mark identity.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:guardian-angel",
+          "slots": [
+            "W",
+            "R"
+          ],
+          "claim_ids": [
+            "family-7.2-item-guardian-angel-effect-rule-20261209"
+          ],
+          "source_patch": "7.2",
+          "finding": "7.2 resurrection completion restores mana, historical CD 180s. This is not a takedown or ability cast; do not assume Q/W/E/R clock or P stack reset/retention.",
+          "residual": "Death/resurrection timer, active buff expiry, pending delayed effects.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:zhonya-s-hourglass",
+          "slots": [
+            "Q",
+            "W",
+            "E",
+            "R"
+          ],
+          "claim_ids": [
+            "assetdepth-7.2-item-zhonya-s-hourglass-effect-rule-20261209"
+          ],
+          "source_patch": "7.2",
+          "finding": "7.2 stasis 2.5s disables normal actions and grants damage immunity/untargetability. Distinct from Q targetability and W guard; no assumption stasis usable while Q/W active or pauses R/E.",
+          "residual": "Cast legality, active timers, deferred/pending packets, post-stasis order.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:quicksilver-sash",
+          "slots": [
+            "Q",
+            "W",
+            "R"
+          ],
+          "claim_ids": [
+            "assetdepth-7.2-item-quicksilver-sash-effect-rule-20261209"
+          ],
+          "source_patch": "7.2",
+          "finding": "7.2 self-cleanse followed by short CC immunity then tenacity/slow resistance. R slow immunity is not hard-CC immunity; Q untargetability not cleanse. W interruption already occurred cannot be presumed undone.",
+          "residual": "CC exclusions, activation during W/Q, existing vs new debuff, overlapping durations.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:frozen-heart",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "R"
+          ],
+          "claim_ids": [
+            "core-c2c3-7.3-frozen-heart-rule-20261209"
+          ],
+          "source_patch": "7.3",
+          "finding": "7.3 enemy attack speed slow aura 25% within 650 units. For Yi as affected target, R slow-immunity subclasses vs AS reduction need source-specific resolution; do not treat immunity to movement slow as proven immunity to AS slow. For Yi owner, aura affects enemies, not self.",
+          "residual": "Whether R prevents this exact aura, AS reduction order/cap and attack cadence.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:randuin-s-omen",
+          "slots": [
+            "P",
+            "W"
+          ],
+          "claim_ids": [
+            "breadth-5.0-item-randuin-s-omen-effect-rule-20261209"
+          ],
+          "source_patch": "5.0",
+          "finding": "5.0 historical received-crit charge uses pre-mitigation fraction and later healing; distinct from W direct heal and enemy crit packet. No 7.3h continuity inferred.",
+          "residual": "Which P/Q crit components qualify on target, storage and expiry, W mitigation ordering.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:plated-steelcaps",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "claim_ids": [
+            "assetdepth-7.2-item-plated-steelcaps-effect-rule-20261209"
+          ],
+          "source_patch": "7.2",
+          "finding": "7.2 defender reduces eligible champion basic-attack damage. Do not apply to all P secondary, Q mark, E true or unrelated item on-hit merely because an attack initiated the chain.",
+          "residual": "Packet eligibility and order with crit/armor/W, actual version.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "item_id": "item:mortal-reminder",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "W"
+          ],
+          "claim_ids": [
+            "accel-7.3-item-mortal-reminder-effect-rule-20261209"
+          ],
+          "source_patch": "7.3",
+          "finding": "7.3 physical damage to enemy champion applies 50% healing suppression for 3s. E true packet alone not physical; when Yi is target of independently established debuff, W direct heal is the affected resource, not shield.",
+          "residual": "Refresh on Q marks or P secondary, actual heal modifier order and patch continuity.",
+          "current_admission": false,
+          "actual_result": null
+        }
+      ],
+      "source_recheck": {
+        "source_id": "riot_global",
+        "locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "retrieved_at": "2026-12-11",
+        "sections": [
+          "Kraken Slayer",
+          "Terminus",
+          "Phantom Dancer",
+          "Runaan's Hurricane",
+          "Mortal Reminder",
+          "Infinity Edge",
+          "Muramana",
+          "Lifesteal"
+        ],
+        "finding": "Verified item Kraken physical; explicit melee/ranged endpoints; historical lifesteal event class distinct from arbitrary ability damage. Runaan bolt description does not establish Yi eligibility. No current patch continuity inferred."
+      },
+      "metrics": {
+        "new_targeted_cases": 29,
+        "unique_items_with_targeted_depth": 52,
+        "initial_priority_items": 25,
+        "initial_priority_items_with_depth": 25,
+        "semantic_corrections": 2,
+        "exact_current_admissions": 0,
+        "actual_results": 0,
+        "ledger_added": 0
+      },
+      "remaining": [
+        "Prioritize special item triggers not yet in targeted depth; use source-backed single-item and event predicates, not mandatory cross-product.",
+        "Retain per-event source-limited questions and exact version boundaries; do not assert whole Yi × item closure from 175 routing or priority depth counts."
+      ],
+      "external_empirical_deferred": true,
+      "runtime_activation_allowed": false,
+      "release_admitted": false
     }
   }
 }
