@@ -1730,5 +1730,667 @@
   },
   "remaining": "IS1–IS3 bounded reference candidate pass implemented; IS4 partition and static regression candidate. Source-limited predicates and unlinked  pairs retained. No current game or empirical result; reopen on named positive evidence. Independent external validation deferred.",
   "runtime_activation_allowed": false,
-  "release_admitted": false
+  "release_admitted": false,
+  "final_documentary_review": {
+    "baseline": "e6d73aeb09204e218cfd0b5a6b1aa48950e26794",
+    "source_index": {
+      "wr_ionian": {
+        "url": "https://wrstats.app/en/items/ionian-boots-of-lucidity",
+        "patch": "7.3h",
+        "section": "Standard item / Summoned",
+        "retrieval": "2026-12-11",
+        "kind": "community_card_minimal_facts",
+        "limits": "Card patch label, not verified client; no upstream independence or exact current admission."
+      },
+      "wr_crimson": {
+        "url": "https://wrstats.app/en/items/crimson-lucidity",
+        "patch": "7.3g",
+        "section": "Standard item / Summoned and 7.2 history",
+        "retrieval": "2026-12-11",
+        "kind": "community_card_minimal_facts",
+        "limits": "Card describes percentage reduction; embedded history reproduces publisher haste label, not independent."
+      },
+      "pocket_crimson": {
+        "url": "https://wrpocket.app/en/items/crimson-lucidity",
+        "patch": null,
+        "section": "Effect / Summoned",
+        "retrieval": "2026-12-11",
+        "kind": "community_card_minimal_facts",
+        "limits": "Card current patch unclear; upstream mixed; no independent corroboration."
+      },
+      "wr_sickle": {
+        "url": "https://wrstats.app/en/items/spectral-sickle",
+        "patch": "7.3g",
+        "section": "Standard / Tribute, Restraint",
+        "retrieval": "2026-12-11",
+        "kind": "community_card_minimal_facts"
+      },
+      "wr_relic": {
+        "url": "https://wrstats.app/en/items/relic-shield",
+        "patch": "7.3g",
+        "section": "Standard / Tribute, Restraint",
+        "retrieval": "2026-12-11",
+        "kind": "community_card_minimal_facts"
+      },
+      "p62": {
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/",
+        "patch": "6.2",
+        "section": "SPELLS / TELEPORT",
+        "retrieval": "2026-12-11",
+        "kind": "historical_publisher"
+      },
+      "p72": {
+        "patch": "7.2",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "retrieval": "2026-12-11",
+        "scope": "standard item and battlefield changes"
+      },
+      "p73": {
+        "patch": "7.3",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "retrieval": "2026-12-11",
+        "scope": "standard support, jungle, lifesteal and Death's Dance changes"
+      },
+      "p73a": {
+        "patch": "7.3a",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+        "retrieval": "2026-12-11",
+        "scope": "standard Smite historical adjustment"
+      },
+      "p73f": {
+        "patch": "7.3f",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "retrieval": "2026-12-11",
+        "scope": "standard Smite and Conservation adjustments"
+      },
+      "p73h": {
+        "patch": "7.3h",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+        "retrieval": "2026-12-11",
+        "scope": "standard Teleport and bounty changes"
+      },
+      "spell": {
+        "receipt": "knowledge/consumer_demand.json#spell_pair_resolution",
+        "scope": "existing spell parameters and conflicts; prior source review"
+      },
+      "item": {
+        "receipt": "knowledge/item_pair_resolution.json#qa_review",
+        "scope": "existing scoped item pools and owner precedence"
+      },
+      "combat": {
+        "receipt": "knowledge/consumer_demand.json#combat_resolution.rules",
+        "scope": "existing historical shared combat rules"
+      }
+    },
+    "semantic_corrections": [
+      {
+        "id": "ionian_positive_cooldown",
+        "family": "ionian_scope",
+        "overlay": "ionian_all",
+        "source_ids": [
+          "p72",
+          "wr_ionian"
+        ],
+        "condition": "7.3h-labeled WRstats card supplies positive 15% spell cooldown reduction for Ionian Summoned, distinct from +15 ordinary ability haste. Base boot not equivalent to Crimson. Supersedes prior missing-positive-evidence disposition, not historical publisher scope.",
+        "remaining": "Exact client field, duration/recharge and cooldown rounding."
+      },
+      {
+        "id": "crimson_label",
+        "family": "crimson_spell_cast",
+        "overlay": "crimson_all",
+        "source_ids": [
+          "p72",
+          "wr_crimson",
+          "pocket_crimson"
+        ],
+        "condition": "7.3g WRstats and undated Pocket card describe 20% reduction; Riot 7.2 labels 20% summoner spell haste. Preserve semantic distinction and use both as explicit hypotheses until verified, not two stacking effects.",
+        "remaining": "Current definition, base-vs-remaining cooldown, charge/recharge and cancellation."
+      },
+      {
+        "id": "move_enemy_roles",
+        "family": "move_enemy",
+        "source_ids": [
+          "p72",
+          "spell"
+        ],
+        "condition": "For slow-delivery items opponent role means item owner slows spell owner. Slow resistance/tenacity are receiver stats, not an opponent-applied buff; use same-owner receiver or opposing Exhaust caster with item holder as actual target. Do not interpret pool membership as positive opposite-role effect.",
+        "remaining": "Resolve event direction before any numeric application."
+      },
+      {
+        "id": "defense_smite_roles",
+        "family": "defense_packet",
+        "source_ids": [
+          "p73",
+          "combat"
+        ],
+        "condition": "Monster burn and cast vs historical champion Smite damage must remain separate. Item owner as opponent may have relevant defense only if actually targeted by a qualifying champion spell; jungle burn on monsters does not target champions.",
+        "remaining": "Current champion-cast eligibility and damage class."
+      },
+      {
+        "id": "heal_received_roles",
+        "family": "heal_received",
+        "source_ids": [
+          "spell",
+          "p73"
+        ],
+        "condition": "Barrier belongs to caster, not ally recipient; ally-owned item grant is an independent event on Barrier owner, never a spell-granted ally shield.",
+        "remaining": "Actual recipient and shield order."
+      },
+      {
+        "id": "smite_conflict_precision",
+        "source_ids": [
+          "p73",
+          "p73a",
+          "p73f"
+        ],
+        "condition": "7.3 announced 30–225 per burn; 7.3a previous text 30–198 and new 22–162; 7.3f 18–158. Armor/MR 7.3 announced 20%, 7.3f previous text 25% then 20%. No silent history correction.",
+        "remaining": "Exact level interpolation and 7.3h carryforward."
+      }
+    ],
+    "additional_overlays": [
+      {
+        "id": "barrier_spell_denial",
+        "item": "item:banshee-s-veil",
+        "spells": [
+          "spell:barrier"
+        ],
+        "context": "same_owner",
+        "source": "p72",
+        "condition": "Annul blocks one qualifying enemy ability; own Barrier is a separate absorption pool, not an enemy ability.",
+        "limit": "Ordering if attack hits both defensive layers.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "barrier_edge",
+        "item": "item:edge-of-night",
+        "spells": [
+          "spell:barrier"
+        ],
+        "context": "same_owner",
+        "source": "combat",
+        "condition": "Spell-denial layer and personal numeric shield distinct; no shared cooldown or consumption rule inferred.",
+        "limit": "Qualifying attack/spell and layer order.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "barrier_wounds",
+        "item": "item:morellonomicon",
+        "spells": [
+          "spell:barrier"
+        ],
+        "context": "opponent",
+        "source": "combat",
+        "condition": "Healing reduction is not shield suppression. No positive link from wound alone.",
+        "limit": "Other independent effects separate.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "barrier_mantle",
+        "item": "item:mantle-of-the-twelfth-hour",
+        "spells": [
+          "spell:barrier"
+        ],
+        "context": "same_owner",
+        "source": "item",
+        "condition": "Barrier grants shield, not health; Mantle Lifeline requires actual HP state, not shield total.",
+        "limit": "HP threshold, shield order and healing basis.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "heal_mantle",
+        "item": "item:mantle-of-the-twelfth-hour",
+        "spells": [
+          "spell:heal"
+        ],
+        "context": "same_owner",
+        "source": "item",
+        "condition": "Actual Heal can alter current HP, not necessarily bonus HP; no automatic Lifeline proc.",
+        "limit": "Actual HP snapshot and threshold.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "heal_serpent",
+        "item": "item:serpent-s-fang",
+        "spells": [
+          "spell:heal"
+        ],
+        "context": "opponent",
+        "source": "combat",
+        "condition": "Shield suppression does not establish reduced healing from Heal.",
+        "limit": "Separate shield gained by eligible item.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "heal_oceanid",
+        "item": "item:oceanid-s-trident",
+        "spells": [
+          "spell:heal"
+        ],
+        "context": "opponent",
+        "source": "item",
+        "condition": "Shield-suppression channel separate from healing; no wound inferred.",
+        "limit": "Independent item effects.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "heal_warmog",
+        "item": "item:warmog-s-armor",
+        "spells": [
+          "spell:heal"
+        ],
+        "context": "same_owner",
+        "source": "item",
+        "condition": "Direct spell heal and out-of-combat regeneration are separate. No spell cast timer reset inferred.",
+        "limit": "Combat state and health cap.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "exhaust_armor",
+        "item": "item:plated-steelcaps",
+        "spells": [
+          "spell:exhaust"
+        ],
+        "context": "ally",
+        "source": "p72",
+        "condition": "Attack-class damage reduction on recipient and outgoing spell reduction on attacker are separate; both must qualify.",
+        "limit": "Composition and true damage exceptions.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "exhaust_shield",
+        "item": "item:gargoyle-stoneplate",
+        "spells": [
+          "spell:exhaust"
+        ],
+        "context": "ally",
+        "source": "combat",
+        "condition": "Reduced outgoing attacker damage and target shield absorption are distinct defensive layers.",
+        "limit": "Which effects qualify and absorption order.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "cleanse_stasis",
+        "item": "item:zhonya-s-hourglass",
+        "spells": [
+          "spell:cleanse"
+        ],
+        "context": "same_owner",
+        "source": "p72",
+        "condition": "Stasis and control removal separate; no assumption of casting during stasis or clearing delayed damage.",
+        "limit": "Cast availability and persistence.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "cleanse_denial",
+        "item": "item:banshee-s-veil",
+        "spells": [
+          "spell:cleanse"
+        ],
+        "context": "same_owner",
+        "source": "p72",
+        "condition": "Spell denial prevents one qualifying ability; Cleanse removes eligible existing control; distinct stages.",
+        "limit": "Same-event and unblockable exceptions.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "flash_energized",
+        "item": "item:statikk-shiv",
+        "spells": [
+          "spell:flash"
+        ],
+        "context": "same_owner",
+        "source": "p73",
+        "condition": "Instant relocation does not establish traveled-distance charge credit or attack discharge.",
+        "limit": "Blink charge integration.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "teleport_energized",
+        "item": "item:statikk-shiv",
+        "spells": [
+          "spell:teleport"
+        ],
+        "context": "same_owner",
+        "source": "p62",
+        "condition": "Teleport channel and relocation do not establish energized charge or independent attack.",
+        "limit": "Travel credit and cast cancellation.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "flash_qss",
+        "item": "item:quicksilver-sash",
+        "spells": [
+          "spell:flash"
+        ],
+        "context": "same_owner",
+        "source": "p72",
+        "condition": "Actual removal of eligible control may change cast eligibility; not all disable or grounded conditions guaranteed.",
+        "limit": "Exact flash cast restrictions.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "teleport_qss",
+        "item": "item:quicksilver-sash",
+        "spells": [
+          "spell:teleport"
+        ],
+        "context": "same_owner",
+        "source": "p62",
+        "condition": "Actual control removal and subsequent channel are distinct; immunity does not guarantee full channel completion.",
+        "limit": "Interrupt and refund rules.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "heal_death_dance",
+        "item": "item:death-s-dance",
+        "spells": [
+          "spell:heal"
+        ],
+        "context": "same_owner",
+        "source": "p73",
+        "condition": "Heal affects actual HP but does not fulfill Defy's recently damaged champion death predicate or remove stored damage by itself.",
+        "limit": "Heal and delayed tick ordering.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "ignite_harmonic",
+        "item": "item:harmonic-echo",
+        "spells": [
+          "spell:ignite"
+        ],
+        "context": "same_owner",
+        "source": "item",
+        "condition": "Ignite damage is not an ally heal; charge/damage event eligibility needs positive source.",
+        "limit": "Spell-cast/movement charge credit.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "smite_relic_penalty",
+        "item": "item:relic-shield",
+        "spells": [
+          "spell:smite"
+        ],
+        "context": "same_owner",
+        "source": "wr_relic",
+        "condition": "Card shows 50% monster-kill gold penalty for support item. Smite Conservation and monster bounty are separate fields; do not apply 50% to all bonus gold by analogy.",
+        "limit": "Actual legal coexistence and bonus-gold basis.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "smite_sickle_penalty",
+        "item": "item:spectral-sickle",
+        "spells": [
+          "spell:smite"
+        ],
+        "context": "same_owner",
+        "source": "wr_sickle",
+        "condition": "Card shows monster gold penalty, separate from Tribute and Smite Conservation. Do not transfer automatically to upgraded item forms.",
+        "limit": "Current continuity, eligible gold channel and co-equip legality.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "ignite_sickle",
+        "item": "item:spectral-sickle",
+        "spells": [
+          "spell:ignite"
+        ],
+        "context": "same_owner",
+        "source": "wr_sickle",
+        "condition": "Tribute uses specified attack/ability damage events and ally proximity; summoner Ignite damage not explicitly included.",
+        "limit": "Whether spell damage qualifies, per-tick credit.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "ignite_relic",
+        "item": "item:relic-shield",
+        "spells": [
+          "spell:ignite"
+        ],
+        "context": "same_owner",
+        "source": "wr_relic",
+        "condition": "Separate qualifying Tribute event from Ignite damage, minion execute and ally proximity.",
+        "limit": "Spell-source filter and repeated ticks.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "barrier_stasis",
+        "item": "item:zhonya-s-hourglass",
+        "spells": [
+          "spell:barrier"
+        ],
+        "context": "same_owner",
+        "source": "p72",
+        "condition": "Personal shield and stasis not identical; no assumption duration pauses during stasis.",
+        "limit": "Cast availability, expiry and damage order.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "heal_guardian",
+        "item": "item:guardian-angel",
+        "spells": [
+          "spell:heal"
+        ],
+        "context": "same_owner",
+        "source": "spell",
+        "condition": "Healing and resurrection are distinct; no ability to cast Heal during death inferred.",
+        "limit": "Revive state and actual heal recipient.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "barrier_guardian",
+        "item": "item:guardian-angel",
+        "spells": [
+          "spell:barrier"
+        ],
+        "context": "same_owner",
+        "source": "spell",
+        "condition": "Shield and death/revival are distinct; no persistence or casting during death inferred.",
+        "limit": "Expiry through revive and cast eligibility.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "ignite_serpent",
+        "item": "item:serpent-s-fang",
+        "spells": [
+          "spell:ignite"
+        ],
+        "context": "same_owner",
+        "source": "combat",
+        "condition": "Do not assume summoner damage applies item's shield-suppression debuff. Need item-specific damage-source predicate.",
+        "limit": "Whether each tick qualifies.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "ignite_oceanid",
+        "item": "item:oceanid-s-trident",
+        "spells": [
+          "spell:ignite"
+        ],
+        "context": "same_owner",
+        "source": "item",
+        "condition": "No automatic transfer of Serpent or ability-specific shield reduction to spell damage.",
+        "limit": "Exact damage type/source filter.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "initial_family_checks": {
+      "summoner_haste": "Only exact named summoner cooldown field; ordinary ability/item haste not evidence of spell haste.",
+      "smite_scaling": "Only matched eligible bonus stat/AP coefficient; burn not active cast.",
+      "smite_jungle": "Separate monster kill, burn, on-hit and conservation; no universal proc.",
+      "shield_grant": "Health, shield amount and other-ally grant are distinct; no generic HP coefficient for Barrier.",
+      "shield_counter": "Qualifying absorption or suppression, not armor or wounds by generic defense label.",
+      "heal_cast": "Actual heal/recipient and matched effect; generic HP stat not heal coefficient.",
+      "heal_counter": "Only healing suppression eligible; shield suppression not wound.",
+      "ignite_wounds": "Separate damage, wounds, vision, cleanse, target and source.",
+      "spell_damage": "Use actual spell/item damage class and direction; no generic mitigation or amp from stat tags.",
+      "cleanse_cc": "Remove, prevent and resist; no generic item CC or all-debuff cleanse.",
+      "move_relocate": "Speed not blink, travel-distance charge or channel time; actual relocation event required.",
+      "cast_and_credit": "Summoner cast not generic attack, ability or spend; separate credit and cooldown.",
+      "teleport_objects": "Actual historical target classes only; item-generated object not automatically valid."
+    },
+    "broad_signature_review": {
+      "shield_grant": {
+        "reviewed": 37,
+        "targeted": 2
+      },
+      "spell_damage": {
+        "reviewed": 24,
+        "targeted": 3
+      },
+      "heal_cast": {
+        "reviewed": 30,
+        "targeted": 1
+      },
+      "move_relocate": {
+        "reviewed": 90,
+        "targeted": 4
+      },
+      "cast_and_credit": {
+        "reviewed": 38,
+        "targeted": 1
+      },
+      "cast_and_credit+move_relocate": {
+        "reviewed": 11,
+        "targeted": 0
+      },
+      "shield_counter": {
+        "reviewed": 3,
+        "targeted": 1
+      },
+      "cleanse_cc": {
+        "reviewed": 6,
+        "targeted": 2
+      },
+      "shield_counter+shield_grant": {
+        "reviewed": 2,
+        "targeted": 1
+      },
+      "move_relocate+spell_damage": {
+        "reviewed": 2,
+        "targeted": 0
+      },
+      "heal_cast+move_relocate": {
+        "reviewed": 1,
+        "targeted": 0
+      },
+      "cast_and_credit+spell_damage": {
+        "reviewed": 1,
+        "targeted": 0
+      },
+      "cast_and_credit+heal_cast": {
+        "reviewed": 2,
+        "targeted": 1
+      },
+      "heal_counter": {
+        "reviewed": 1,
+        "targeted": 1
+      },
+      "cast_and_credit+shield_grant": {
+        "reviewed": 1,
+        "targeted": 0
+      },
+      "cleanse_cc+spell_damage": {
+        "reviewed": 1,
+        "targeted": 0
+      }
+    },
+    "role_review_policy": "All 60 prior signatures inherit all directed predicates and their limits. Corrections are named overlays, not deletion of historical routing evidence; resolve actor/recipient before interpreting a candidate. Disposition counts are not order or fully resolved gameplay.",
+    "no_specific_link_policy": "Retain no-specific-link disposition except explicit new target overlays; no claim of exhaustive 701 independent pair researches or proof of noninteraction.",
+    "cooldown_sensitivities": [
+      {
+        "item": "item:ionian-boots-of-lucidity",
+        "source": "wr_ionian",
+        "parameter": 0.15,
+        "base": 180,
+        "formula": "base*(1-r)",
+        "result": 153,
+        "condition": "If the 7.3h-labeled reduction card is literal and applies to full Teleport base cooldown, not cancellation or remaining cooldown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "item": "item:crimson-lucidity",
+        "source": "wr_crimson",
+        "parameter": 0.2,
+        "base": 180,
+        "formula": "base*(1-r)",
+        "result": 144,
+        "condition": "If community percentage-reduction wording is literal and applies to full base cooldown; cross-patch reference sensitivity.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "item": "item:crimson-lucidity",
+        "source": "p72",
+        "parameter": 20,
+        "base": 180,
+        "formula": "base*100/(100+h)",
+        "result": 150,
+        "condition": "Hypothetical standard haste-point interpretation only; Riot 20% wording does not establish this definition for Wild Rift.",
+        "actual_result": null,
+        "current_admission": false
+      }
+    ],
+    "metrics": {
+      "historical_pairs": 1575,
+      "prior_role_candidates_reviewed": 445,
+      "prior_role_signatures_reviewed": 60,
+      "broad_pairs_reviewed": 250,
+      "broad_signatures_reviewed": 16,
+      "prior_no_specific_link": 701,
+      "targeted_overlay_groups": 27,
+      "distinct_overlay_pairs": 27,
+      "new_targeted_pairs": 27,
+      "broad_to_targeted": 17,
+      "unlinked_to_targeted": 7,
+      "role_dispositions": {
+        "documentary_or_boundary_only": 202,
+        "conditional_input_only": 57,
+        "event_source_limited": 184
+      },
+      "partition": {
+        "targeted": 73,
+        "conditional_stat_input": 132,
+        "role_predicate_reviewed": 443,
+        "broad_only_no_specific_link": 233,
+        "no_specific_link_in_reviewed_sources": 694
+      },
+      "active_unreviewed_bounded_queue": 0,
+      "unclassified_routing_pairs": 0,
+      "new_verified_pair_results": 0,
+      "exact_current_admissions": 0,
+      "source_pages_read_additional": 6,
+      "conditional_cooldown_sensitivities": 3
+    },
+    "limits": "Bounded review candidate only; exact current admission zero, unresolved specific spell/packet/actor source limits retained. Native CI required. No new empirical data.",
+    "runtime_activation_allowed": false,
+    "release_admitted": false
+  }
 }

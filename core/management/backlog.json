@@ -865,9 +865,9 @@
     "active_batch": "C3/C4 item x rune mechanism research",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "item_spell_directed_documentary_candidate_pending",
+    "status": "item_spell_documentary_closure_candidate_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact CI and QA of item-spell directed routes; review high-impact residual signature/exception scope and source-limited issues before documentary closure. No empirical or champion work.",
+    "next": "Verify exact CI for final documentary checkpoint; if all pass, close bounded item × spell research. Preserve open source-limited conflicts and external gates; next independent ready Core scope requires roadmap review.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -3701,6 +3701,43 @@
         },
         "state": "candidate_native_ci_pending",
         "next": "Verify exact CI and QA of item-spell directed routes; review high-impact residual signature/exception scope and source-limited issues before documentary closure. No empirical or champion work."
+      },
+      "documentary_closure": {
+        "baseline": "e6d73aeb09204e218cfd0b5a6b1aa48950e26794",
+        "receipt": "knowledge/item_spell_resolution.json#final_documentary_review",
+        "metrics": {
+          "historical_pairs": 1575,
+          "prior_role_candidates_reviewed": 445,
+          "prior_role_signatures_reviewed": 60,
+          "broad_pairs_reviewed": 250,
+          "broad_signatures_reviewed": 16,
+          "prior_no_specific_link": 701,
+          "targeted_overlay_groups": 27,
+          "distinct_overlay_pairs": 27,
+          "new_targeted_pairs": 27,
+          "broad_to_targeted": 17,
+          "unlinked_to_targeted": 7,
+          "role_dispositions": {
+            "documentary_or_boundary_only": 202,
+            "conditional_input_only": 57,
+            "event_source_limited": 184
+          },
+          "partition": {
+            "targeted": 73,
+            "conditional_stat_input": 132,
+            "role_predicate_reviewed": 443,
+            "broad_only_no_specific_link": 233,
+            "no_specific_link_in_reviewed_sources": 694
+          },
+          "active_unreviewed_bounded_queue": 0,
+          "unclassified_routing_pairs": 0,
+          "new_verified_pair_results": 0,
+          "exact_current_admissions": 0,
+          "source_pages_read_additional": 6,
+          "conditional_cooldown_sensitivities": 3
+        },
+        "state": "candidate_native_ci_pending",
+        "next": "Verify exact CI for final documentary checkpoint; if all pass, close bounded item × spell research. Preserve open source-limited conflicts and external gates; next independent ready Core scope requires roadmap review."
       }
     }
   }
