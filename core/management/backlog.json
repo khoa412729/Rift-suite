@@ -865,9 +865,9 @@
     "active_batch": "C3/C4 item x item documentary mechanism families",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "event_context_expansion_candidate_native_ci_pending",
+    "status": "root_rule_expansion_candidate_native_ci_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact candidate CI; deepen new event families using ledger and owner fields, distinct-owner and historical purchase restrictions. Do not infer same-event order or stacking from candidate links.",
+    "next": "Verify exact CI; use compact root-rule and shared evidence pools for new event families. Deepen uncovered material rules only when documentary evidence supports them; distinguish candidate links from resolved effects. Track unique fields and actual source attempts.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -2059,7 +2059,7 @@
       }
     },
     "item_pair_resolution": {
-      "baseline": "69b7083e4f130cc506b2871fba5c39766608ca7d",
+      "baseline": "425587160346678f9b424054b8be966ff3836a4e",
       "receipt": "knowledge/item_pair_resolution.json",
       "stats": {
         "catalog_identities": 175,
@@ -2070,7 +2070,7 @@
         "distinct_component_pairs": 45,
         "current_pair_admissions": 0
       },
-      "state": "event_context_expansion_candidate_native_ci_pending",
+      "state": "root_rule_expansion_candidate_native_ci_pending",
       "owner_direction": "2026-12-11 item x item before item x rune",
       "rollback": "Revert this candidate only; no protected values or runtime changes.",
       "family_metrics": {
@@ -2111,7 +2111,7 @@
         "run_id": 48616763991,
         "reason": "Fimbulwinter source name not joined to pinned catalog; removed from projected members, retained in unmapped source list. No gate weakened."
       },
-      "next": "Verify exact candidate CI; deepen new event families using ledger and owner fields, distinct-owner and historical purchase restrictions. Do not infer same-event order or stacking from candidate links.",
+      "next": "Verify exact CI; use compact root-rule and shared evidence pools for new event families. Deepen uncovered material rules only when documentary evidence supports them; distinguish candidate links from resolved effects. Track unique fields and actual source attempts.",
       "depth_metrics": {
         "new_documentary_boundaries": 12,
         "conditional_coefficient_links": 6,
@@ -2120,26 +2120,30 @@
         "new_exact_current_admissions": 0
       },
       "previous_candidate": {
-        "commit": "69b7083e4f130cc506b2871fba5c39766608ca7d",
+        "commit": "425587160346678f9b424054b8be966ff3836a4e",
         "ci": [
           {
             "name": "Suite core QA",
-            "id": 48697186357,
+            "id": 48698263437,
+            "status": "completed",
             "conclusion": "success"
           },
           {
             "name": "Suite Yi Lab QA",
-            "id": 48697186370,
+            "id": 48698263463,
+            "status": "completed",
             "conclusion": "success"
           },
           {
             "name": "Suite laboratory QA",
-            "id": 48697186349,
+            "id": 48698263471,
+            "status": "completed",
             "conclusion": "success"
           },
           {
             "name": "Suite strategy QA",
-            "id": 48697186402,
+            "id": 48698263507,
+            "status": "completed",
             "conclusion": "success"
           }
         ]
@@ -2206,6 +2210,59 @@
         "conditional_examples": 14,
         "source_sections_reviewed": 5,
         "exact_current_pair_admissions": 0
+      },
+      "root_rule_metrics": {
+        "root_rules": 9,
+        "pools": 26,
+        "mechanism_families": 32,
+        "field_context_questions": 890,
+        "by_family": {
+          "flat_pen_armor": 100,
+          "percent_pen_armor": 120,
+          "armor_shred_target": 20,
+          "personal_armor_pen_mix": 29,
+          "same_owner_armor_shred_pen": 6,
+          "ally_armor_shred_pen": 6,
+          "ally_armor_shred_flat": 5,
+          "flat_pen_mr": 48,
+          "percent_pen_mr": 80,
+          "mr_shred_target": 16,
+          "personal_mr_pen_mix": 14,
+          "same_owner_mr_shred_pen": 5,
+          "ally_mr_shred_pen": 5,
+          "ally_mr_shred_flat": 3,
+          "attack_speed_stats_effect": 97,
+          "attack_speed_stats_slow": 40,
+          "attack_speed_effect_slow": 10,
+          "crit_chance_multiplier": 7,
+          "crit_chance_special": 13,
+          "crit_chance_defense": 7,
+          "crit_multiplier_defense": 1,
+          "crit_attack_defense": 14,
+          "as_on_hit": 77,
+          "as_extra_onhit": 58,
+          "lifesteal_on_hit": 15,
+          "lifesteal_extra_on_hit": 12,
+          "wounds_lifesteal": 16,
+          "power_self_shield": 35,
+          "power_other_ally_trigger": 13,
+          "ally_heal_protection_chain": 8,
+          "distinct_ally_protection_chain": 8,
+          "true_damage_modifier": 2
+        },
+        "by_context": {
+          "opposing": 472,
+          "same_owner": 391,
+          "allied_distinct_owners": 27
+        },
+        "new_distinct_component_pairs": 681,
+        "new_distinct_pairs_with_reference_or_exclusion": 678,
+        "total_distinct_component_pairs": 1647,
+        "total_distinct_pairs_with_reference_or_exclusion": 1675,
+        "unmapped_distinct_pairs": 13550,
+        "unique_pool_entities": 90,
+        "unique_source_pointers": 173,
+        "current_pair_admissions": 0
       }
     }
   }

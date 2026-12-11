@@ -282,3 +282,99 @@ class ItemPairResolutionTests(unittest.TestCase):
         self.assertTrue(any(e["patch"] == "7.3g" and e["classification"] == "excluded_mode"
                             for e in exp["source_reviews"]))
         self.assertEqual(m["exact_current_pair_admissions"], 0)
+
+    def test_root_rule_expansion_shared_pointers_and_conservation(self):
+        from math import isfinite
+        r = self.r
+        exp = r["root_rule_expansion"]
+        catalog = set(self.d["item_rift_scope"]["catalog_ids"])
+        rules = {x["id"]: x for x in self.d["combat_resolution"]["rules"]}
+        cards = {x["entity_id"]: x for x in
+                 load("knowledge/item_single_static_closure.json")["additional_references"]}
+        roots = {x["id"]: x for x in exp["root_rules"]}
+        self.assertEqual(len(roots), len(exp["root_rules"]))
+        for x in roots.values():
+            self.assertFalse(x["current_admission"])
+            self.assertIsNone(x["actual_result"])
+            self.assertTrue(x["documented_boundary"] and x["conditions"] and x["unresolved"])
+            self.assertTrue(x["combat_rule_refs"])
+            for q in x["combat_rule_refs"]:
+                self.assertFalse(rules[q]["current_admission"])
+        pools = exp["pools"]
+        entities, pointers = set(), set()
+        import json
+        for pool in pools.values():
+            self.assertTrue(pool["members"])
+            for entity, refs in pool["members"].items():
+                self.assertIn(entity, catalog)
+                self.assertTrue(refs)
+                entities.add(entity)
+                for p in refs:
+                    pointers.add((entity, json.dumps(p, sort_keys=True)))
+                    if p["kind"] == "card":
+                        c = cards[entity]
+                        self.assertEqual((c["map"], c["mode"]), ("summoners_rift", "standard_balance"))
+                        self.assertFalse(c["current_admission"])
+                        self.assertEqual(tuple(c[k] for k in ("source_id","source_patch","source_locator")),
+                                         tuple(p[k] for k in ("source_id","source_patch","source_locator")))
+                        v = c[p["section"]][p["field"]]
+                        self.assertTrue(v is True or (type(v) in (int,float) and isfinite(v) and v > 0))
+                    elif p["kind"] == "ledger":
+                        v = self.claims[p["claim_id"]]
+                        self.assertEqual((v["entity_id"],v["region"],v["mode"]),
+                                         (entity,"global","standard_balance"))
+                        self.assertTrue(type(v["value"]) in (int,float) and isfinite(v["value"]) and v["value"] > 0)
+                    else:
+                        self.assertEqual(p["kind"], "combat_rule")
+                        q = rules[p["rule_id"]]
+                        self.assertIn(entity,q["entities"])
+                        self.assertFalse(q["current_admission"])
+        old = {tuple(sorted((x["producer"], x["consumer"]))) for x in r["relations"]}
+        for block in ("family_expansion","card_link_expansion","event_context_expansion"):
+            for f in r[block]["families"]:
+                old.update(tuple(sorted((a["entity_id"],b["entity_id"])))
+                           for a in f["producers"] for b in f["consumers"]
+                           if a["entity_id"] != b["entity_id"])
+        pairs, ids, directed, by_context = set(old), set(), set(), {}
+        m = exp["metrics"]
+        for f in exp["families"]:
+            self.assertNotIn(f["id"], ids)
+            ids.add(f["id"])
+            self.assertIn(f["context"], {"same_owner","opposing","allied_distinct_owners"})
+            self.assertIn(f["root_rule"], roots)
+            self.assertFalse(f["current_admission"])
+            self.assertIsNone(f["actual_result"])
+            self.assertTrue(f["question"])
+            n = 0
+            for a in pools[f["producer_pool"]]["members"]:
+                for b in pools[f["consumer_pool"]]["members"]:
+                    if a == b:
+                        continue
+                    k = (f["id"],f["context"],a,b)
+                    self.assertNotIn(k,directed)
+                    directed.add(k)
+                    pairs.add(tuple(sorted((a,b))))
+                    n += 1
+            self.assertEqual(n,m["by_family"][f["id"]])
+            by_context[f["context"]] = by_context.get(f["context"],0)+n
+        ex = {tuple(sorted((a,b))) for g in r["purchase_groups"]
+              for a,b in combinations(g["members"],2)}
+        self.assertEqual(len(roots),m["root_rules"])
+        self.assertEqual(len(pools),m["pools"])
+        self.assertEqual(len(ids),m["mechanism_families"])
+        self.assertEqual(len(directed),m["field_context_questions"])
+        self.assertEqual(by_context,m["by_context"])
+        self.assertEqual(len(entities),m["unique_pool_entities"])
+        self.assertEqual(len(pointers),m["unique_source_pointers"])
+        self.assertEqual(len(pairs)-len(old),m["new_distinct_component_pairs"])
+        self.assertEqual(len(pairs | ex)-len(old | ex),m["new_distinct_pairs_with_reference_or_exclusion"])
+        self.assertEqual(len(pairs),m["total_distinct_component_pairs"])
+        self.assertEqual(len(pairs | ex),m["total_distinct_pairs_with_reference_or_exclusion"])
+        self.assertEqual(len(pairs | ex)+m["unmapped_distinct_pairs"],r["stats"]["distinct_pair_universe"])
+        self.assertEqual(m["current_pair_admissions"],0)
+        self.assertNotIn("item:guinsoos-rageblade", entities)
+        self.assertNotIn("item:ardent-censer", pools["personal_attack_speed_effect"]["members"])
+        self.assertNotIn("item:fimbulwinter", entities)
+        self.assertIn("item:guinsoo-s-rageblade", pools["extra_on_hit"]["members"])
+        self.assertIn("item:terminus", pools["percent_armor_pen"]["members"])
+        self.assertIn("item:terminus", pools["percent_magic_pen"]["members"])
