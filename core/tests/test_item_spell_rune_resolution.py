@@ -595,3 +595,69 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
         self.assertFalse(q["runtime_activation_allowed"])
         self.assertFalse(q["release_admitted"])
         self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["multi_component_depth_metrics"],m)
+
+    def test_multi_component_interfaces(self):
+        t=load("knowledge/item_spell_rune_resolution.json")
+        d=load("knowledge/consumer_demand.json")
+        rs=load("knowledge/rune_spell_resolution.json")
+        depth=t["multi_component_depth"]
+        q=t["multi_component_interface_review"]
+        f={x["id"] for x in depth["families"]}
+        roots={v for x in depth["families"] for v in x["item_roots"]}
+        rules={x["id"]:x for x in rs["rules"]}
+        residual=q["residual_rule_overlays"]
+        self.assertEqual({x["rule_id"] for x in residual},set(depth["residual"]["rune_spell_rules"]))
+        self.assertEqual(len(residual),len({x["rule_id"] for x in residual}))
+        for x in residual:
+            r=rules[x["rule_id"]]
+            self.assertEqual(x["contexts"],r["contexts"])
+            self.assertEqual(x["parameter_reference_ids"],r["parameter_reference_ids"])
+            self.assertTrue(x["families"] and set(x["families"])<=f and x["boundary"])
+            self.assertFalse(x["current_admission"]); self.assertIsNone(x["actual_result"])
+        interfaces=q["interfaces"]
+        self.assertEqual(len(interfaces),len({x["id"] for x in interfaces}))
+        for x in interfaces:
+            self.assertIn(x["from"],f); self.assertIn(x["to"],f)
+            self.assertNotEqual(x["from"],x["to"])
+            self.assertIn(x["relation"],("same_owner","ally","opponent"))
+            self.assertTrue(x["join"] and x["boundary"] and x["item_roots"])
+            self.assertTrue(set(x["item_roots"])<=roots)
+            self.assertTrue(set(x["rune_spell_rules"])<=set(rules))
+            self.assertTrue(set(x["source_refs"])<=set(depth["sources"]))
+            self.assertIsNone(x["selected_global_order"])
+            self.assertFalse(x["current_admission"]); self.assertIsNone(x["actual_result"])
+        scenarios={x["id"]:x for x in t["multi_component_review"]["scenarios"]}
+        prior={v for x in depth["families"] for v in x["scenario_refs"]}
+        negatives=q["negative_structural_scenarios"]
+        self.assertEqual({x["scenario_ref"] for x in negatives},set(scenarios)-prior)
+        for x in negatives:
+            s=scenarios[x["scenario_ref"]]
+            self.assertEqual(set(x["guard_keys"]),{k for k,v in s["structural_guards"].items() if v})
+            self.assertTrue(x["guard_keys"])
+            self.assertFalse(x["current_admission"]); self.assertIsNone(x["actual_result"])
+        rec=q["historical_reconciliation"]
+        cr=next(x for x in d["combat_resolution"]["rules"] if x["id"]==rec["combat_rule_ref"])
+        pr=next(x for x in d["spell_pair_resolution"]["parameter_references"] if x["id"]==rec["existing_parameter_ref"])
+        self.assertEqual(rec["previous_immunity_seconds"],cr["parameters"]["historical_immunity_seconds"])
+        self.assertEqual(rec["announced_immunity_seconds"],pr["value"])
+        self.assertEqual(rec["source_patch"],pr["source_patch"])
+        self.assertEqual(rec["source_locator"],pr["source_locator"])
+        self.assertEqual(rec["existing_claim_ids"],pr["claim_ids"])
+        self.assertEqual((rec["previous_immunity_seconds"],rec["announced_immunity_seconds"]),(0.75,0.25))
+        self.assertEqual((rec["announced_cooldown_previous"],rec["announced_cooldown_after"]),(100,110))
+        self.assertFalse(rec["current_admission"]); self.assertIsNone(rec["actual_result"])
+        m=q["metrics"]
+        self.assertEqual(m["interfaces"],len(interfaces))
+        self.assertEqual(m["interface_families"],len({v for x in interfaces for v in (x["from"],x["to"])}))
+        self.assertEqual(m["residual_rules_reviewed"],len(residual))
+        self.assertEqual(m["rune_spell_rule_coverage"],len({v for x in depth["families"] for v in x["rune_spell_rules"]}|{x["rule_id"] for x in residual}))
+        self.assertEqual(m["rune_spell_rule_coverage"],len(rules))
+        self.assertEqual(m["rune_spell_rule_total"],len(rules))
+        self.assertEqual(m["negative_structural_scenarios_linked"],len(negatives))
+        self.assertEqual(m["all_prior_scenarios_addressed"],len(scenarios))
+        self.assertEqual(m["historical_discrepancies_reconciled"],1)
+        self.assertEqual(m["exact_current_admissions"],0)
+        self.assertEqual(m["verified_results"],0)
+        self.assertFalse(q["runtime_activation_allowed"])
+        self.assertFalse(q["release_admitted"])
+        self.assertEqual(load("management/backlog.json")["active_development"]["item_spell_rune_resolution"]["multi_component_interface_metrics"],m)

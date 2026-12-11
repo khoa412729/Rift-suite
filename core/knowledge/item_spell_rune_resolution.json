@@ -9929,5 +9929,579 @@
     ],
     "runtime_activation_allowed": false,
     "release_admitted": false
+  },
+  "multi_component_interface_review": {
+    "baseline": "4aefaa4be13fb70fd6c1610780631e1e8ff254d8",
+    "prior_ci": [
+      {
+        "name": "Suite core QA",
+        "id": 48720066200,
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite Yi Lab QA",
+        "id": 48720066198,
+        "conclusion": "success"
+      },
+      {
+        "name": "Suite strategy QA",
+        "id": 48720066193,
+        "conclusion": null
+      },
+      {
+        "name": "Suite laboratory QA",
+        "id": 48720066187,
+        "conclusion": null
+      }
+    ],
+    "policy": "Cross-family directed dependency questions, not a runtime graph or a universal event order. Cycles between family types may represent different event instances, never recursive proc permission. Historical negative guards and evidence scopes retained. Residual links close only the explicit reference routing denominator.",
+    "residual_rule_overlays": [
+      {
+        "rule_id": "exhaust_reactive_defense",
+        "contexts": [
+          "same_owner",
+          "ally",
+          "enemy"
+        ],
+        "parameter_reference_ids": [
+          "exhaust_slow"
+        ],
+        "families": [
+          "damage_pipeline",
+          "shield_pipeline",
+          "heal_chain"
+        ],
+        "boundary": "Outgoing modifier belongs to the actual attack source targeted by Exhaust; only a qualifying changed incoming packet can change recipient reactive thresholds, shields or recovery. Caster identity alone cannot establish defense eligibility.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "flash_guardian_range",
+        "contexts": [
+          "same_owner",
+          "ally"
+        ],
+        "parameter_reference_ids": [
+          "teleport_channel"
+        ],
+        "families": [
+          "timed_state",
+          "shield_pipeline"
+        ],
+        "boundary": "A successful relocation of the Guardian owner or ally can change proximity. Require actual new position, ally relation, eligible protection event and ready cooldown; range change alone does not trigger or refresh the shield.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "ignite_overgrowth_fraction",
+        "contexts": [
+          "enemy"
+        ],
+        "parameter_reference_ids": [
+          "ignite_total_damage"
+        ],
+        "families": [
+          "stat_conversion",
+          "damage_pipeline"
+        ],
+        "boundary": "Target max HP changes the denominator of remaining HP fraction; fixed Ignite damage does not acquire a target max-HP ratio. Require actual health loss after eligible defenses; no change to wounds magnitude.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "rule_id": "ignite_own_hp_threshold",
+        "contexts": [
+          "enemy"
+        ],
+        "parameter_reference_ids": [
+          "ignite_total_damage"
+        ],
+        "families": [
+          "damage_pipeline",
+          "stat_conversion",
+          "shield_pipeline"
+        ],
+        "boundary": "Track each eligible Ignite tick, shield consumption and resulting owner HP separately. Absolute Focus/Last Stand thresholds use the required owner state, not spell caster state; no selected before/after-tick snapshot.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "interfaces": [
+      {
+        "id": "conversion_to_damage",
+        "from": "stat_conversion",
+        "to": "damage_pipeline",
+        "relation": "same_owner",
+        "join": "final eligible stat input",
+        "item_roots": [
+          "mana_conversion",
+          "ap_conversion"
+        ],
+        "rune_spell_rules": [
+          "smite_adaptive_burn",
+          "ignite_overgrowth_fraction"
+        ],
+        "source_refs": [
+          "p72"
+        ],
+        "boundary": "Final eligible stat delta enters only the named coefficient; do not feed the calculated damage or conversion back into the original stat. Distinguish Smite jungle burn from direct cast and max-HP fraction from fixed Ignite damage.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "conversion_to_shield",
+        "from": "stat_conversion",
+        "to": "shield_pipeline",
+        "relation": "same_owner",
+        "join": "eligible shield coefficient basis",
+        "item_roots": [
+          "mana_conversion",
+          "health_basis"
+        ],
+        "rune_spell_rules": [
+          "shield_amp",
+          "shield_threshold"
+        ],
+        "source_refs": [
+          "p72"
+        ],
+        "boundary": "Seraph shield and AP conversion consume eligible max mana as separate outputs. A shield does not become health or mana; activation threshold, current snapshot and suppression remain open.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "recipient_buff_to_stat",
+        "from": "heal_chain",
+        "to": "stat_conversion",
+        "relation": "ally",
+        "join": "actual buff recipient final stat",
+        "item_roots": [
+          "ally_buff_routing"
+        ],
+        "rune_spell_rules": [
+          "heal_amp_ally"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "boundary": "A qualifying other-ally heal/shield may route an item buff to its named recipient. Only that recipient's resulting eligible AP or AS can become another coefficient input; no free duplicate caster buff or recursive grant.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "stat_to_attack_rate",
+        "from": "stat_conversion",
+        "to": "counter_dispatch",
+        "relation": "same_owner",
+        "join": "eligible attack speed input",
+        "item_roots": [
+          "attack_frequency"
+        ],
+        "rune_spell_rules": [
+          "attack_basic_modifier_scope"
+        ],
+        "source_refs": [],
+        "boundary": "Final AS may affect ordinary attack frequency; a cap, windup or special attack rule may constrain it. Frequency is not observed attack count or proof of eligible hits.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "counter_to_secondary",
+        "from": "counter_dispatch",
+        "to": "secondary_dispatch",
+        "relation": "same_owner",
+        "join": "qualified source counter event",
+        "item_roots": [
+          "counter_classes",
+          "event_class"
+        ],
+        "rune_spell_rules": [
+          "smite_attack_boundary",
+          "ignite_attack_boundary"
+        ],
+        "source_refs": [],
+        "boundary": "Rageblade extra delivery, delayed Spellblade and Runaan secondary payload are not independent basic attack counters by default. Source-specific per-target eligibility and recursion guard required.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "secondary_to_damage",
+        "from": "secondary_dispatch",
+        "to": "damage_pipeline",
+        "relation": "same_owner",
+        "join": "per-target damage packet",
+        "item_roots": [
+          "secondary_target_events",
+          "crit_eligible_packet"
+        ],
+        "rune_spell_rules": [
+          "spell_damage_proc"
+        ],
+        "source_refs": [],
+        "boundary": "Evaluate each actual secondary target's packet type, critical eligibility, mitigation and source attribution separately. Do not copy main target damage or award duplicate spell/attack credit.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "resistance_to_damage",
+        "from": "resistance",
+        "to": "damage_pipeline",
+        "relation": "opponent",
+        "join": "eligible target resistance and attacker penetration",
+        "item_roots": [
+          "armor_personal_vs_shared",
+          "mr_personal_vs_shared",
+          "shred_cap"
+        ],
+        "rune_spell_rules": [
+          "exhaust_rune_damage"
+        ],
+        "source_refs": [],
+        "boundary": "Bind shared target reduction to actual target and personal penetration to actual attacker. Do not aggregate allied personal penetration; true-damage eligibility remains separate. First-hit shred timing and order stay unresolved.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "damage_to_shield",
+        "from": "damage_pipeline",
+        "to": "shield_pipeline",
+        "relation": "opponent",
+        "join": "eligible incoming damage packet",
+        "item_roots": [
+          "damage_modifiers"
+        ],
+        "rune_spell_rules": [
+          "incoming_damage",
+          "rune_vs_barrier",
+          "exhaust_reactive_defense"
+        ],
+        "source_refs": [
+          "p52c"
+        ],
+        "boundary": "An accepted incoming packet may consume eligible shield capacity or meet a threshold. Shieldbow 5.2c explicitly grants an advance shield for its historical trigger; this is not a universal shield-first or Defy-first order.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "shield_to_health_state",
+        "from": "shield_pipeline",
+        "to": "stat_conversion",
+        "relation": "same_owner",
+        "join": "actual remaining health state",
+        "item_roots": [
+          "health_basis"
+        ],
+        "rune_spell_rules": [
+          "shield_threshold",
+          "ignite_own_hp_threshold"
+        ],
+        "source_refs": [],
+        "boundary": "Absorption is not healing or added max HP; only actual health loss changes HP fraction. Keep shield capacity, current HP and missing HP separate; no inferred tick order.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "damage_to_heal",
+        "from": "damage_pipeline",
+        "to": "heal_chain",
+        "relation": "same_owner",
+        "join": "qualified damage basis and recipient",
+        "item_roots": [
+          "heal_scope",
+          "ally_event"
+        ],
+        "rune_spell_rules": [
+          "smite_vamp",
+          "exhaust_hp_sustain"
+        ],
+        "source_refs": [],
+        "boundary": "Lifesteal eligible damage and Helia pre-mitigation storage are not the same measure. Store and consume only under their named source predicates; no heal from any arbitrary packet.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "heal_to_shield",
+        "from": "heal_chain",
+        "to": "shield_pipeline",
+        "relation": "ally",
+        "join": "eligible grant and exact recipient",
+        "item_roots": [
+          "ally_chain_clock"
+        ],
+        "rune_spell_rules": [
+          "heal_shield_same_recipient",
+          "barrier_sustain_same_recipient"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "boundary": "Harmonic routes a heal as heal or shield as shield with different historical fractions; extra recipient fallback is documented. Do not convert overheal into shields or infer that a chained grant retriggers Helia, Harmonic or Censer.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "control_to_damage",
+        "from": "control_channel",
+        "to": "damage_pipeline",
+        "relation": "opponent",
+        "join": "qualifying applied mark or impairment",
+        "item_roots": [
+          "slow_and_cc_roles",
+          "damage_amplification_roles"
+        ],
+        "rune_spell_rules": [
+          "slow_proc",
+          "slow_immobilization_boundary"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "boundary": "Mandate 7.3 requires crowd control applied to enemy champion for its four-second target mark; item CC ability haste and damage-taken mark are distinct. Do not infer that every slow or summoner spell is eligible.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "control_to_clock",
+        "from": "control_channel",
+        "to": "cooldown_clocks",
+        "relation": "same_owner",
+        "join": "qualified ability class or interruption",
+        "item_roots": [
+          "haste_buckets",
+          "slow_and_cc_roles"
+        ],
+        "rune_spell_rules": [
+          "teleport_interrupt",
+          "hexflash_channel_interrupt",
+          "spell_haste_boundary"
+        ],
+        "source_refs": [
+          "p73"
+        ],
+        "boundary": "Named CC-ability haste is not global ability/item/spell haste; interruption requires actual qualifying control and active channel. No refund or shared cooldown inferred.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "clock_to_movement",
+        "from": "cooldown_clocks",
+        "to": "timed_state",
+        "relation": "same_owner",
+        "join": "accepted cast or ready clock",
+        "item_roots": [
+          "cooldown_event_recovery",
+          "mobility_state"
+        ],
+        "rune_spell_rules": [
+          "nimbus_cast",
+          "hexflash_replacement",
+          "ghost_hexflash_channel"
+        ],
+        "source_refs": [
+          "p60",
+          "p72"
+        ],
+        "boundary": "Ready state is not cast success. Nimbus trigger uses accepted summoner cast; historical active-item switching changes active cooldown only, not spell cooldown. Relocation and movement speed remain distinct.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "movement_to_defense",
+        "from": "timed_state",
+        "to": "shield_pipeline",
+        "relation": "ally",
+        "join": "actual post-relocation range",
+        "item_roots": [
+          "mobility_state",
+          "ally_chain_clock"
+        ],
+        "rune_spell_rules": [
+          "flash_guardian_range"
+        ],
+        "source_refs": [],
+        "boundary": "Recheck actual Guardian proximity, source eligibility and cooldown when either actor relocates. Do not infer trigger from entering range or reapply a shield to a non-recipient.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "resource_to_conversion",
+        "from": "resource_charge",
+        "to": "stat_conversion",
+        "relation": "same_owner",
+        "join": "permanent eligible max mana change",
+        "item_roots": [
+          "mana_event_windows",
+          "mana_conversion"
+        ],
+        "rune_spell_rules": [
+          "smite_adaptive_burn"
+        ],
+        "source_refs": [
+          "p72"
+        ],
+        "boundary": "Permanent max mana changes may feed a named conversion after correct charge/transform state; expenditure, refund and restoration are not max mana. No recursive mana-to-output-to-mana loop.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "damage_to_credit",
+        "from": "damage_pipeline",
+        "to": "credit_objects",
+        "relation": "same_owner",
+        "join": "victim class and accepted credit",
+        "item_roots": [
+          "death_credit"
+        ],
+        "rune_spell_rules": [
+          "spell_takedown",
+          "smite_burn_monster_takedown"
+        ],
+        "source_refs": [],
+        "boundary": "Actual champion takedown, large monster kill, marked-target death and prior damage are different; no kill credit from a damage packet alone.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "credit_to_clock",
+        "from": "credit_objects",
+        "to": "cooldown_clocks",
+        "relation": "same_owner",
+        "join": "named qualifying kill or assist",
+        "item_roots": [
+          "death_credit",
+          "cooldown_event_recovery"
+        ],
+        "rune_spell_rules": [
+          "ghost_takedown",
+          "spell_takedown"
+        ],
+        "source_refs": [],
+        "boundary": "Only the named credit can modify the correct cooldown or duration. Ghost extension, item cooldown recovery and Smite charge are distinct; no shared reset.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "timed_to_secondary",
+        "from": "timed_state",
+        "to": "secondary_dispatch",
+        "relation": "same_owner",
+        "join": "item-specific eligible charge event",
+        "item_roots": [
+          "energized_delivery",
+          "mobility_state"
+        ],
+        "rune_spell_rules": [
+          "relocation_charge",
+          "charge_speed"
+        ],
+        "source_refs": [
+          "p72"
+        ],
+        "boundary": "Movement and cast cannot be treated as universal charge generators. Luden 7.2 explicitly replaced charge with fixed cooldown; keep different versioned clocks and actual event eligibility.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "control_to_shield",
+        "from": "control_channel",
+        "to": "shield_pipeline",
+        "relation": "same_owner",
+        "join": "actual qualifying impairment",
+        "item_roots": [
+          "slow_and_cc_roles"
+        ],
+        "rune_spell_rules": [
+          "slow_proc",
+          "cleanse_cc"
+        ],
+        "source_refs": [],
+        "boundary": "Fimbulwinter historical movement impairment shield belongs to transformed item; precursor identity cannot inherit it. Removal/immunity and shield creation remain separate; no generic CC-trigger shield.",
+        "selected_global_order": null,
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "negative_structural_scenarios": [
+      {
+        "scenario_ref": "purchase_conflict",
+        "guard_keys": [
+          "historical_purchase_conflicts"
+        ],
+        "boundary": "Negative structural fixture only: historical purchase exclusions and inherited rune declarations are not live legality; no numerical composition result from excluded same-owner selection.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "scenario_ref": "rune_conflict",
+        "guard_keys": [
+          "declared_rune_exclusions"
+        ],
+        "boundary": "Negative structural fixture only: historical purchase exclusions and inherited rune declarations are not live legality; no numerical composition result from excluded same-owner selection.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "historical_reconciliation": {
+      "id": "cleanse_patch_transition",
+      "source_id": "riot_global",
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-0d/",
+      "section": "Gameplay Changes / Summoner Spell / Cleanse",
+      "retrieved_at": "2026-12-11",
+      "source_patch": "6.0d",
+      "mode": "standard_gameplay_section",
+      "combat_rule_ref": "cleanse_boundary",
+      "existing_parameter_ref": "cleanse_immunity",
+      "existing_claim_ids": [
+        "breadth2-6.0d-spell-cleanse-effect-cc-immunity-duration-20261209"
+      ],
+      "previous_patch": "6.0",
+      "previous_immunity_seconds": 0.75,
+      "announced_immunity_seconds": 0.25,
+      "announced_cooldown_previous": 100,
+      "announced_cooldown_after": 110,
+      "disposition": "historical_transition_explains_prior_value_discrepancy",
+      "remaining": "0.25s community reference agrees numerically with the 6.0d announced change; no exact-current continuity or suppression/debuff exceptions established. Existing historical receipt retained.",
+      "current_admission": false,
+      "actual_result": null
+    },
+    "metrics": {
+      "interfaces": 20,
+      "interface_families": 12,
+      "residual_rules_reviewed": 4,
+      "rune_spell_rule_coverage": 63,
+      "rune_spell_rule_total": 63,
+      "negative_structural_scenarios_linked": 2,
+      "all_prior_scenarios_addressed": 21,
+      "historical_discrepancies_reconciled": 1,
+      "additional_source_pages_rechecked": 1,
+      "unique_new_supported_fields": null,
+      "exact_current_admissions": 0,
+      "verified_results": 0
+    },
+    "remaining": [
+      "Review material source-specific order and event-instance identity for long chains, multi-owner repeated effects, complete loadout and active-slot constraints; no universal DAG or event schedule inferred.",
+      "Evaluate additional eligible historical documentary evidence rather than synthetic outcomes. Fimbulwinter catalog gap, modifier order, current scope and empirical work remain deferred or limited."
+    ],
+    "runtime_activation_allowed": false,
+    "release_admitted": false
   }
 }
