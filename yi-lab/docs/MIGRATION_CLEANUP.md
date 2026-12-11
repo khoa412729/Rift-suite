@@ -27,3 +27,5 @@ Retain Yi-specific curated champion questions, mechanism mapping, scenario fixtu
 No Yi Lab HTML was tracked in Suite at the baseline. The temporary v0.1 artifact is retired; no replacement or UI development until the owner requests it. Other Suite products' HTML files are out of scope.
 
 Rollback: revert this cleanup commit only; restore the three historical projections from the prior tree, and retain all source/evidence history.
+
+Cross-module QA correction: Core's consumer-demand projection now derives only champion/slot/name from the already verified R2 pack; its first-batch regression test invokes Yi Lab's actual read-in-place adapter. No ledger or receipt changes. The initial cleanup passed Yi Lab native QA but exposed five Core errors through two removed-file dependencies; these are corrected without restoring the snapshots.

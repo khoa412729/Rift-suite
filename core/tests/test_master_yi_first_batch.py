@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 from tools.check_research_batch import load
@@ -10,8 +12,14 @@ class MasterYiFirstBatchTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         k, p = read_originals(root / "laboratory", load("baseline/r2_manifest.json"))
         yi = next(c for c in k["champions"] if c["name"] == "Master Yi")
-        cat = json.loads((root / "yi-lab/data/catalog.json").read_text())["yi"]
-        stats = json.loads((root / "yi-lab/data/yi_stats.json").read_text())
+        # Exercise the real consumer projection, without importing its module
+        # namespace or requiring a duplicated file in the Core checkout.
+        projected = json.loads(subprocess.check_output(
+            [sys.executable, "-c",
+             "import json; from yilab.historical_r2 import load_catalog, load_stats; "
+             "print(json.dumps({'yi': load_catalog()['yi'], 'stats': load_stats()}))"],
+            cwd=root / "yi-lab", text=True))
+        cat, stats = projected["yi"], projected["stats"]
         self.assertEqual(cat, yi)
         self.assertEqual(stats["stats"], p["stats"]["Master Yi"])
         self.assertEqual(stats["growth"], p["growth"])

@@ -114,7 +114,12 @@ def current_models(strategy_queue=None,*,ledger=None,record=None,originals=None)
     def read(relative):return json.loads((root/relative).read_text())
     rec=load("knowledge/consumer_demand.json") if record is None else record
     ledger=load("knowledge/research.json")["records"] if ledger is None else ledger
-    return model_projection(k,p,read("laboratory/quality/coverage.json"),read("yi-lab/data/champion_metadata.json"),
+    # The removed Yi snapshot was an exact projection of the same pinned pack.
+    # Demand only consumes champion/slot/name; derive those fields from the
+    # already verified inputs rather than re-reading or importing a consumer.
+    metadata = {"slots": [{"champion": name, "slot": a["slot"], "name": a["name"]}
+                          for name, abilities in p["abilities"].items() for a in abilities]}
+    return model_projection(k,p,read("laboratory/quality/coverage.json"),metadata,
          read("yi-lab/data/champion_research.json"),read("yi-lab/data/mechanism_map.json"),ledger,
          rec["ready_mechanism_rule_queue"] if strategy_queue is None else strategy_queue)
 
