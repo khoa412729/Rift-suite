@@ -865,9 +865,9 @@
     "active_batch": "C1/C2 Master Yi individual research",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "master_yi_ledger_integrated_candidate_ci_pending",
+    "status": "master_yi_individual_depth_candidate_native_ci_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact candidate CI and refresh consistency; deepen individual Master Yi base stats and P/Q/W/E/R numeric/conditional coverage, then intra-champion and same-champion item/rune/spell/multi-component research. Inter-champion interactions remain deferred.",
+    "next": "Verify exact candidate CI. Resolve remaining documentary individual source paths if evidence exists, then accept bounded individual slice with explicit source-limited/empirical residuals. Deepen ten intra-champion pair routes before Yi×item/rune/spell; no Tướng×Tướng.",
     "tested_commit": "82138b04dc410fc94cae49bed3deedb07b09deae",
     "core_ci": 48725422164,
     "acceleration": {
@@ -5351,6 +5351,543 @@
       },
       "native_refresh_status": "pending exact CI; host derived reports recomputed per existing code; no native checkout",
       "release_admitted": false
+    },
+    "master_yi_individual_depth": {
+      "date": "2026-12-11",
+      "baseline": "ce3e3ba75dc84088b4bc2b2a5eca7c8d363b7e30",
+      "prior_ci": [
+        {
+          "name": "Suite core QA",
+          "id": 48728865269,
+          "head_sha": "ce3e3ba75dc84088b4bc2b2a5eca7c8d363b7e30",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48728865291,
+          "head_sha": "ce3e3ba75dc84088b4bc2b2a5eca7c8d363b7e30",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48728865502,
+          "head_sha": "ce3e3ba75dc84088b4bc2b2a5eca7c8d363b7e30",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48728865397,
+          "head_sha": "ce3e3ba75dc84088b4bc2b2a5eca7c8d363b7e30",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "ledger_before": 3004,
+      "ledger_after": 3033,
+      "added_claim_ids": [
+        "yi-depth-01-20261211",
+        "yi-depth-02-20261211",
+        "yi-depth-03-20261211",
+        "yi-depth-04-20261211",
+        "yi-depth-05-20261211",
+        "yi-depth-06-20261211",
+        "yi-depth-07-20261211",
+        "yi-depth-08-20261211",
+        "yi-depth-09-20261211",
+        "yi-depth-10-20261211",
+        "yi-depth-11-20261211",
+        "yi-depth-12-20261211",
+        "yi-depth-13-20261211",
+        "yi-depth-14-20261211",
+        "yi-depth-15-20261211",
+        "yi-depth-16-20261211",
+        "yi-depth-17-20261211",
+        "yi-depth-18-20261211",
+        "yi-depth-19-20261211",
+        "yi-depth-20-20261211",
+        "yi-depth-21-20261211",
+        "yi-depth-22-20261211",
+        "yi-depth-23-20261211",
+        "yi-depth-24-20261211",
+        "yi-depth-25-20261211",
+        "yi-depth-26-20261211",
+        "yi-depth-27-20261211",
+        "yi-depth-28-20261211",
+        "yi-depth-29-20261211"
+      ],
+      "sources": [
+        "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-6-0/",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2a/",
+        "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-2-4a/",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4b/",
+        "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-0c/",
+        "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-6-2a/",
+        "https://wrpocket.app/champions/master-yi"
+      ],
+      "source_policy": "15 historical publisher rows and 14 minimal factual unversioned Pocket rows; community reference, no guide copy or simulation output; no new rights grant",
+      "scope": "individual Yi and initial intra-champion routing only",
+      "stat_endpoints": [
+        {
+          "stat": "hp",
+          "level_1": 630,
+          "level_15": 2450,
+          "scope": "inherited arithmetic only"
+        },
+        {
+          "stat": "ad",
+          "level_1": 54,
+          "level_15": 104.4,
+          "scope": "inherited arithmetic only"
+        },
+        {
+          "stat": "armor",
+          "level_1": 40,
+          "level_15": 103,
+          "scope": "inherited arithmetic only"
+        },
+        {
+          "stat": "mr",
+          "level_1": 38,
+          "level_15": 66,
+          "scope": "inherited arithmetic only"
+        },
+        {
+          "stat": "mana",
+          "level_1": 345,
+          "level_15": 1031,
+          "scope": "inherited arithmetic only"
+        },
+        {
+          "stat": "hpRegen",
+          "level_1": 9,
+          "level_15": 18.52,
+          "scope": "inherited arithmetic only"
+        },
+        {
+          "stat": "manaRegen",
+          "level_1": 12,
+          "level_15": 21.8,
+          "scope": "inherited arithmetic only"
+        },
+        {
+          "stat": "ms",
+          "level_1": 355,
+          "level_15": 355,
+          "scope": "inherited arithmetic only"
+        }
+      ],
+      "stat_reference_coverage": {
+        "historical_publisher_corroborated": [
+          "hp.base",
+          "hp.growth",
+          "ad.base",
+          "armor.growth",
+          "mr.growth",
+          "attack_speed.base",
+          "attack_speed.ratio",
+          "attack_speed.bonus",
+          "attack_speed.growth"
+        ],
+        "inherited_only_in_this_slice": [
+          "ad.growth",
+          "armor.base",
+          "mr.base",
+          "mana.base",
+          "mana.growth",
+          "hpRegen.base",
+          "hpRegen.growth",
+          "manaRegen.base",
+          "manaRegen.growth",
+          "ms.base",
+          "attack_range"
+        ],
+        "current_admissions": 0
+      },
+      "unregistered_field_references": [
+        {
+          "field": "P qualifying attack count",
+          "value": 4,
+          "source": "https://wrpocket.app/champions/master-yi",
+          "scope": "unknown/unspecified",
+          "limit": "does not establish subsequent stack carry"
+        },
+        {
+          "field": "W later mitigation",
+          "value": [
+            0.55,
+            0.6,
+            0.65,
+            0.7
+          ],
+          "source": "https://wrpocket.app/champions/master-yi",
+          "scope": "unknown/unspecified",
+          "limit": "does not extend to all damage kinds"
+        },
+        {
+          "field": "R movement speed bonus",
+          "value": [
+            0.35,
+            0.45,
+            0.55
+          ],
+          "source": "https://wrpocket.app/champions/master-yi",
+          "scope": "unknown/unspecified",
+          "limit": "raw coefficient, not final movement speed"
+        },
+        {
+          "field": "R extension",
+          "value": 7,
+          "source": "https://wrpocket.app/champions/master-yi",
+          "scope": "unknown/unspecified",
+          "limit": "no additive arithmetic selected"
+        }
+      ],
+      "questions": [
+        {
+          "slot": "P",
+          "question_index": 0,
+          "state": "reference_addressed",
+          "finding": "Fourth consecutive attack and 150% aggregate physical AD documented by Pocket; 50% secondary conditional on ordinary 100% primary; four-second expiry remains inherited, not independently established.",
+          "claim_ids": [
+            "yi-depth-16-20261211",
+            "yi-first-yi-doc-01-20261211"
+          ],
+          "residual": "stack expiry, sequence with secondary stack retention and current scope",
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "P",
+          "question_index": 1,
+          "state": "source_limited",
+          "finding": "Existing Yi Lab reference to lethal-primary retarget is retained, no independent radius/priority established.",
+          "claim_ids": [],
+          "residual": "exact retarget eligibility and priority",
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "P",
+          "question_index": 2,
+          "state": "source_limited",
+          "finding": "Primary/secondary delivery distinction known; no evidence all procs or crit/refund transfer.",
+          "claim_ids": [
+            "yi-depth-16-20261211",
+            "yi-first-yi-doc-08-20261211"
+          ],
+          "residual": "separate on-attack/on-hit/crit/refund and reset ordering",
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "Q",
+          "question_index": 0,
+          "state": "reference_addressed",
+          "finding": "Four-target/repeat and untargetability documented; no generic immunity, target selection or landing rules inferred.",
+          "claim_ids": [
+            "yi-first-yi-doc-03-20261211",
+            "yi-first-yi-doc-06-20261211",
+            "yi-first-yi-doc-07-20261211"
+          ],
+          "residual": "landing, persistent damage and CC exceptions",
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "Q",
+          "question_index": 1,
+          "state": "source_limited",
+          "finding": "1s refund per attack wording known, base cooldown known; secondary/phantom and start/haste order not proven.",
+          "claim_ids": [
+            "yi-first-yi-doc-08-20261211",
+            "yi-first-yi-doc-18-20261211"
+          ],
+          "residual": "event identity and timing",
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "Q",
+          "question_index": 2,
+          "state": "reference_addressed",
+          "finding": "Published 60% AD, 60% special crit bonus, 25% repeat and rank PvE bonus; raw components separate. Crit/PvE/repeat grouping and snapshots unresolved.",
+          "claim_ids": [
+            "yi-depth-29-20261211",
+            "yi-first-yi-doc-09-20261211",
+            "yi-first-yi-doc-19-20261211",
+            "yi-first-yi-doc-20-20261211"
+          ],
+          "residual": "exact grouping and hit-time stat sampling",
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "W",
+          "question_index": 0,
+          "state": "reference_addressed",
+          "finding": "40/60/80/100 + .25 AP healing per second; lower health increases heal, inherited half-second tick converts rate only under uniform tick hypothesis.",
+          "claim_ids": [
+            "yi-depth-20-20261211",
+            "yi-depth-21-20261211",
+            "yi-depth-22-20261211"
+          ],
+          "residual": "curve and discrete tick phase",
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "W",
+          "question_index": 1,
+          "state": "reference_addressed",
+          "finding": "Opening 90%, later 55/60/65/70% documented; opening mitigation persists after interruption at 5.1b. No turret/true damage admission.",
+          "claim_ids": [
+            "yi-first-yi-doc-12-20261211",
+            "yi-first-yi-doc-15-20261211",
+            "yi-depth-22-20261211"
+          ],
+          "residual": "turret, true damage and mitigation ordering",
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "W",
+          "question_index": 2,
+          "state": "source_limited",
+          "finding": "Immediate cast between attacks documented; W attack reset and E/R pause remain inherited opt-in scenario hypotheses.",
+          "claim_ids": [
+            "yi-first-yi-doc-12-20261211",
+            "yi-depth-18-20261211",
+            "yi-depth-19-20261211"
+          ],
+          "residual": "attack reset timing and pause semantics",
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "E",
+          "question_index": 0,
+          "state": "reference_addressed",
+          "finding": "8% AD historical official and off-cooldown provider reference; active 5s and cooldown known; exact AD basis, active/ready/cooldown and cost unresolved.",
+          "claim_ids": [
+            "yi-depth-09-20261211",
+            "yi-depth-23-20261211",
+            "yi-depth-24-20261211",
+            "yi-depth-25-20261211"
+          ],
+          "residual": "resource cost, stat accounting and active eligibility",
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "E",
+          "question_index": 1,
+          "state": "reference_addressed",
+          "finding": "5.1 attack reset documented separately from eligible true damage per attack; no proc duplication assumption.",
+          "claim_ids": [
+            "yi-first-yi-doc-13-20261211",
+            "wide3-7.0-ability-master-yi-e-damage-base-by-rank-20261209",
+            "wide3-7.0-ability-master-yi-e-damage-bonus-ad-ratio-20261209"
+          ],
+          "residual": "Double Strike/event eligibility, exact cadence",
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "E",
+          "question_index": 2,
+          "state": "source_limited",
+          "finding": "True damage formula recorded; no snapshot, amplification or cooldown-start order established.",
+          "claim_ids": [
+            "wide3-7.0-ability-master-yi-e-damage-base-by-rank-20261209",
+            "yi-depth-23-20261211"
+          ],
+          "residual": "modifier and cooldown ordering",
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "R",
+          "question_index": 0,
+          "state": "reference_addressed",
+          "finding": "6.2a AS series; Pocket movement series and 7s extension wording; no automatic extension or movement cap decision.",
+          "claim_ids": [
+            "yi-depth-11-20261211",
+            "yi-depth-28-20261211"
+          ],
+          "residual": "refresh vs additive extension and exact stat ordering",
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "R",
+          "question_index": 1,
+          "state": "reference_addressed",
+          "finding": "5.1 W 90% vs Q/E 70% takedown reduction; learned/unlearned R, rounding and order unresolved.",
+          "claim_ids": [
+            "yi-first-yi-doc-14-20261211"
+          ],
+          "residual": "rank-zero eligibility, remaining-vs-total and rounding",
+          "exact_current_admitted": false
+        },
+        {
+          "slot": "R",
+          "question_index": 2,
+          "state": "source_limited",
+          "finding": "Slow immunity documented, no hard CC immunity or precise attack-speed slow behavior assumed.",
+          "claim_ids": [
+            "yi-first-yi-doc-02-20261211"
+          ],
+          "residual": "slow subclass and existing debuff treatment",
+          "exact_current_admitted": false
+        }
+      ],
+      "initial_intra_champion_routes": [
+        {
+          "pair": "P+Q",
+          "channel": "basic attack vs cooldown refund",
+          "refs": [
+            "yi-first-yi-doc-08-20261211",
+            "yi-depth-16-20261211"
+          ],
+          "state": "source_limited",
+          "limit": "no per-secondary refund assertion"
+        },
+        {
+          "pair": "P+W",
+          "channel": "stack expiry during channel",
+          "refs": [
+            "yi-depth-19-20261211"
+          ],
+          "state": "source_limited",
+          "limit": "no assumed stack preservation"
+        },
+        {
+          "pair": "P+E",
+          "channel": "secondary attack and true damage",
+          "refs": [
+            "yi-depth-16-20261211",
+            "yi-first-yi-doc-13-20261211",
+            "wide3-7.0-ability-master-yi-e-effect-rule-20261209"
+          ],
+          "state": "source_limited",
+          "limit": "one eligible component per independently established hit only"
+        },
+        {
+          "pair": "P+R",
+          "channel": "attack cadence vs count threshold",
+          "refs": [
+            "yi-depth-16-20261211",
+            "yi-depth-11-20261211"
+          ],
+          "state": "conditional_reference",
+          "limit": "no phantom attacks or cadence validation"
+        },
+        {
+          "pair": "Q+W",
+          "channel": "cast and channel state",
+          "refs": [
+            "yi-first-yi-doc-03-20261211",
+            "yi-first-yi-doc-12-20261211",
+            "yi-depth-19-20261211"
+          ],
+          "state": "source_limited",
+          "limit": "no cast legality or persistent guard assumption"
+        },
+        {
+          "pair": "Q+E",
+          "channel": "ability packet vs empowered attack",
+          "refs": [
+            "yi-first-yi-doc-03-20261211",
+            "yi-depth-25-20261211"
+          ],
+          "state": "source_limited",
+          "limit": "no E proc on Q asserted"
+        },
+        {
+          "pair": "Q+R",
+          "channel": "takedown cooldown reduction",
+          "refs": [
+            "yi-first-yi-doc-08-20261211",
+            "yi-first-yi-doc-14-20261211"
+          ],
+          "state": "conditional_reference",
+          "limit": "no order between same-event hit refund and takedown"
+        },
+        {
+          "pair": "W+E",
+          "channel": "channel and active buff timing",
+          "refs": [
+            "yi-depth-19-20261211",
+            "yi-depth-24-20261211"
+          ],
+          "state": "source_limited",
+          "limit": "timer pause remains opt-in scenario"
+        },
+        {
+          "pair": "W+R",
+          "channel": "channel, guard and takedown reduction",
+          "refs": [
+            "yi-first-yi-doc-12-20261211",
+            "yi-first-yi-doc-14-20261211",
+            "yi-depth-28-20261211"
+          ],
+          "state": "conditional_reference",
+          "limit": "no timer pause/current rounding inferred"
+        },
+        {
+          "pair": "E+R",
+          "channel": "attack true damage vs attack speed and takedown reduction",
+          "refs": [
+            "yi-depth-11-20261211",
+            "yi-first-yi-doc-14-20261211",
+            "yi-depth-24-20261211"
+          ],
+          "state": "conditional_reference",
+          "limit": "no automatic passive AD/AS cap order or proc count"
+        }
+      ],
+      "conditional_arithmetic": [
+        {
+          "id": "p-total",
+          "expression": "1.5*total_AD",
+          "guard": "qualifying double attack, raw noncritical physical total; secondary .5 only if primary exactly 1.0; no proc addition",
+          "refs": [
+            "yi-depth-16-20261211"
+          ]
+        },
+        {
+          "id": "w-rate",
+          "expression": "base_rank+0.25*AP per second",
+          "guard": "baseline full-health rate; convert to half-second only with explicitly assumed uniform tick schedule, no missing-health interpolation",
+          "refs": [
+            "yi-depth-20-20261211",
+            "yi-depth-21-20261211"
+          ]
+        },
+        {
+          "id": "r-refund",
+          "expression": "remaining_W*0.1; remaining_Q_or_E*0.3",
+          "guard": "conditional on applying documented fractions to remaining cooldown of learned R; no rounding/current eligibility/order",
+          "refs": [
+            "yi-first-yi-doc-14-20261211"
+          ]
+        }
+      ],
+      "excluded_variant": {
+        "patch": "6.0",
+        "reason": "Mini Alpha Strike on Wuju passive appears in alternate mode, not standard-map stat section.",
+        "source": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-6-0/"
+      },
+      "metrics": {
+        "added": 29,
+        "riot": 15,
+        "pocket": 14,
+        "stat_rows": 8,
+        "ability_rows": 21,
+        "questions_reviewed": 15,
+        "reference_addressed": 9,
+        "source_limited": 6,
+        "residual_questions_retained": 15,
+        "intra_routes": 10,
+        "intra_source_limited": 6,
+        "intra_conditional": 4,
+        "exact_current_admissions": 0,
+        "inter_champion_expansion": 0
+      },
+      "release_admitted": false,
+      "runtime_activation_allowed": false,
+      "external_empirical_deferred": true
     }
   }
 }

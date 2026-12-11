@@ -1,26 +1,26 @@
 {
   "schema": 1,
   "as_of": "2026-12-11",
-  "records": 3004,
+  "records": 3033,
   "by_source": {
-    "riot_global": 2910,
+    "riot_global": 2925,
     "wrstats": 70,
-    "wrpocket": 19,
+    "wrpocket": 33,
     "wildriftcore_external": 1,
     "riftpatchnotes": 2,
     "wildrifter": 2
   },
   "by_mode": {
-    "unspecified": 205,
-    "standard_balance": 2764,
+    "unspecified": 219,
+    "standard_balance": 2779,
     "aaa_aram": 25,
     "aram": 1,
     "ranked": 8,
     "legendary_ranked": 1
   },
   "by_region": {
-    "global": 2811,
-    "unspecified": 188,
+    "global": 2826,
+    "unspecified": 202,
     "CN": 5
   },
   "unique_entities_by_domain": {
@@ -43,7 +43,7 @@
     "ranked_global_exact": 0,
     "standard_balance_global": 34
   },
-  "unknown_patch": 126,
+  "unknown_patch": 140,
   "ranked_snapshots_missing_sample": 5,
   "client_verified": 0,
   "canonical_values": 0,

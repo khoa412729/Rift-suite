@@ -58,3 +58,27 @@ class MasterYiFirstBatchTests(unittest.TestCase):
         self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")
         self.assertFalse(b["champion_phase_scope"]["inter_champion"]["expand_existing"])
         self.assertFalse(integration["release_admitted"])
+
+    def test_individual_depth_receipt(self):
+        from tools.research_lookup import lookup
+        from itertools import combinations
+        b = load("management/backlog.json")["active_development"]
+        x = b["master_yi_individual_depth"]
+        rows = load("knowledge/research.json")["records"]
+        added = rows[x["ledger_before"]:x["ledger_after"]]
+        self.assertEqual([r["id"] for r in added], x["added_claim_ids"])
+        self.assertEqual(len(added), 29)
+        self.assertEqual(sum(r["source_id"] == "riot_global" for r in added), 15)
+        self.assertEqual(sum(r["source_id"] == "wrpocket" for r in added), 14)
+        by_id = {r["id"]: r for r in rows}
+        self.assertEqual({(q["slot"], q["question_index"]) for q in x["questions"]}, {(s,i) for s in "PQWER" for i in range(3)})
+        for q in x["questions"]:
+            self.assertTrue(q["residual"])
+            self.assertTrue(set(q["claim_ids"]) <= by_id.keys())
+            self.assertFalse(q["exact_current_admitted"])
+        self.assertEqual({q["pair"] for q in x["initial_intra_champion_routes"]}, {"+".join(p) for p in combinations("PQWER",2)})
+        for r in added:
+            self.assertIsNone(lookup(rows,r["entity_id"],r["field"],"7.3h","global","ranked")["canonical_value"])
+        self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")
+        self.assertFalse(x["release_admitted"])
+        self.assertFalse(x["runtime_activation_allowed"])
