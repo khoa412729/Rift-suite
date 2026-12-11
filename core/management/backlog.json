@@ -2190,6 +2190,38 @@
           }
         },
         "ledger_records_at_measurement": 2983
+      },
+      "items2_interaction_impact": {
+        "baseline": "0f7601750b49adbb5d84780f854e70e4711ed4f8",
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items2.json#interaction_impact_qa",
+        "candidate": "c20c3716083f7a57a0084daccbcb85e2d033d6c7",
+        "state": "documentary_overlay_candidate",
+        "metrics": {
+          "items": 69,
+          "compared_fields": 237,
+          "historical_difference_fields": 38,
+          "new_reference_fields": 62,
+          "field_routes": 100,
+          "conditional_item_rules": 43,
+          "identity_route_counts": {
+            "item_item": 68,
+            "item_rune": 68,
+            "item_spell": 23,
+            "multi_component": 24,
+            "yi": 69
+          },
+          "exact_current_admissions": 0,
+          "verified_gameplay": 0
+        },
+        "remaining": [
+          "Identity occurrence routing does not prove field consumption; targeted conditional rows do not exhaust every pair or triple.",
+          "Price-only changes affect build budget/recipe feasibility, not direct combat mechanics.",
+          "No new empirical evidence, no client testing, patch/mode not directly displayed.",
+          "Prior Yi Lab CI failure is independent and remains unresolved in this overlay."
+        ],
+        "native_ci": "pending",
+        "runtime_activation_allowed": false,
+        "release_admitted": false
       }
     },
     "item_pair_resolution": {
