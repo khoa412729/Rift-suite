@@ -46,3 +46,24 @@ class StackedCoreTests(unittest.TestCase):
         snap=session.snapshot()
         self.assertAlmostEqual(snap["effective_attack_speed"],1.32)
         self.assertEqual([x["stacks"] for x in snap["trace"] if x["kind"]=="proc_as_stack"],[1,2,3,4])
+
+
+class HistoricalStackIdentityTests(unittest.TestCase):
+    def test_reviewed_guinsoo_alias_and_scope_rejection(self):
+        from copy import deepcopy
+        from yilab.core_reference import query
+        from yilab.conditional_core import historical_claim
+        e = query("build", items=["Guinsoo's Rageblade"])["result"]["items"][0]
+        self.assertEqual(e["entity_id"], "item:guinsoo-s-rageblade")
+        cid = "7.3-rageblade-stack-as"
+        row = historical_claim(e, cid, "effect.attack_speed_per_stack", "ratio")
+        self.assertEqual(row["entity_id"], "item:guinsoos-rageblade")
+        self.assertEqual(row["value"], .08)
+        with self.assertRaisesRegex(ValueError, "catalog identity mismatch"):
+            historical_claim({**e, "entity_id":"item:terminus"}, cid, "effect.attack_speed_per_stack", "ratio")
+        for field, value in (("entity_id","item:terminus"), ("patch","7.3h"), ("mode","aaa_aram"), ("unit","damage"), ("source_id","wrpocket")):
+            bad = deepcopy(e)
+            changed = next(x for x in bad["historical_or_other_scope"]+bad["exact_records"] if x["id"] == cid)
+            changed[field] = value
+            with self.assertRaisesRegex(ValueError, "scope mismatch"):
+                historical_claim(bad, cid, "effect.attack_speed_per_stack", "ratio")

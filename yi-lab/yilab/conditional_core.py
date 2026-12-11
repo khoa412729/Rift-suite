@@ -66,8 +66,17 @@ def historical_claim(entity, claim_id, field, unit):
     if len(claims)!=1:
         raise ValueError("missing historical claim: "+claim_id)
     row=claims[0]
+    # Core selects by catalog ID but preserves the publisher claim identity.
+    # Accept only the exact reviewed alias, not arbitrary normalized names.
+    name = entity.get("name")
+    if name not in ("Guinsoo\'s Rageblade", "Terminus"):
+        raise ValueError("unreviewed historical stack identity")
+    source_entity = HISTORICAL[name][1]
+    catalog_entity = ("item:guinsoo-s-rageblade" if name == "Guinsoo\'s Rageblade" else source_entity)
+    if entity["entity_id"] != catalog_entity:
+        raise ValueError("historical stack catalog identity mismatch")
     if (row["entity_id"],row["field"],row["unit"],row["patch"],row["mode"],row["region"],row["source_id"])!=(
-            entity["entity_id"],field,unit,"7.3","standard_balance","global","riot_global"):
+            source_entity,field,unit,"7.3","standard_balance","global","riot_global"):
         raise ValueError("historical stack claim scope mismatch")
     return row
 
