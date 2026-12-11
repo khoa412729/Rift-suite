@@ -10007,9 +10007,6 @@
           ],
           "supplement": "7.3 on-hit magic and AS/tenacity fields; no undocumented heal or secondary eligibility.",
           "supplement_claim_ids": [
-            "7.3-wits-as",
-            "7.3-wits-onhit",
-            "7.3-wits-tenacity",
             "accel-7.3-item-wit-s-end-effect-rule-20261209"
           ],
           "owner_capture_refs": [],
@@ -10555,7 +10552,60 @@
       ],
       "external_empirical_deferred": true,
       "runtime_activation_allowed": false,
-      "release_admitted": false
+      "release_admitted": false,
+      "identity_link_repair": {
+        "date": "2026-12-11",
+        "baseline": "28709a436c87c104b1b63d5e5a8abce5db1fef6e",
+        "failed_commit": "6b8906beebcbb3f77228f1e1302d486a0f1fad2f",
+        "failed_run": 48732342448,
+        "job": 149804449328,
+        "test": "test_yi_item_role_depth",
+        "finding": "Supplement links inherited from broad single-item receipts included cross-entity claim ids; filter only exact entity. Existing single-item source receipt unchanged. Strict assertion retained, no gate relaxation.",
+        "removed": [
+          {
+            "item_id": "item:wit-s-end",
+            "claim_id": "7.3-wits-as",
+            "actual_entity": "item:wits-end"
+          },
+          {
+            "item_id": "item:wit-s-end",
+            "claim_id": "7.3-wits-onhit",
+            "actual_entity": "item:wits-end"
+          },
+          {
+            "item_id": "item:wit-s-end",
+            "claim_id": "7.3-wits-tenacity",
+            "actual_entity": "item:wits-end"
+          }
+        ],
+        "host_check": "every supplemental claim exact entity; all 175 routes retain pool or same-entity claim/owner reference; all new targeted case claim identities exact",
+        "prior_runs": [
+          [
+            "Suite Yi Lab QA",
+            48732823220,
+            "completed",
+            "success"
+          ],
+          [
+            "Suite strategy QA",
+            48732822957,
+            "in_progress",
+            null
+          ],
+          [
+            "Suite laboratory QA",
+            48732822850,
+            "in_progress",
+            null
+          ],
+          [
+            "Suite core QA",
+            48732823002,
+            "completed",
+            "failure"
+          ]
+        ]
+      }
     },
     "master_yi_item_exception_depth": {
       "date": "2026-12-11",
