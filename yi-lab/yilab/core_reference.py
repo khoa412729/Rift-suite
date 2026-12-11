@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CORE = ROOT / "core"
 REVIEWED_HEAD = "872be4baa69f976c60a03810f178a4d4cd29a3ac"
+EQUIPMENT_REVIEWED_HEAD = "de7eee71743b62a790117b6342583d2443c25e9a"
 REFERENCE_TARGET = "7.3h"
 R2_MODEL_PATCH = "7.3g"
 INPUTS = {
@@ -23,6 +24,8 @@ INPUTS = {
     "demand": "knowledge/consumer_demand.json",
     "backlog": "management/backlog.json",
     "owner": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+    "owner_items2": "evidence/owner_client_tooltip_intake_2026-12-11_items2.json",
+    "owner_items3": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
     "sources": "sources/registry.json",
     "rights": "sources/rights_review.json",
     "reported_changes": "patches/reported_changes.json",
@@ -40,6 +43,8 @@ BASELINE_BLOBS = {
     "demand": "33ead33fecc7bde6161098264744b24b3f8881aa",
     "backlog": "b18493a04899068d22e6b8fde81b726d805aa576",
     "owner": "2dbf47b9b4dfe41b241f0bb015f26f8b3eeef35e",
+    "owner_items2": "240b5f2f12ea229e4733832f8a93fa8fc19677c8",
+    "owner_items3": "8d313421cc74dee7f05239be06f0a03c60285b8c",
     "sources": "b23fca4a71fdb966f6af138c2d1c4dd220707097",
     "rights": "1cb43d93eda1883a21a60d46108ad2c404ee36a7",
     "reported_changes": "e621bbcac53268710147fc0e12beefd046b8a8b0",
@@ -54,6 +59,7 @@ BASELINE_BLOBS = {
 }
 HELPERS = {
     "tools/owner_documentary.py": "d94eede32d642a1e63360c3606ac4a473f4c9e9d",
+    "tools/owner_items3.py": "ee641a100ad3d97cc86b69d0e889e784a66d05c6",
     "tools/owner_utilization.py": "a11672de62761579e02b1875513b76bfba0dddad",
     "tools/item_rift_scope.py": "65414152719eb411aa2512bd31dd9e2689227fc2",
     "tools/research_lookup.py": "6f4b6ad230bcf8af4943b56cbe7f682b7547c64f",
@@ -99,7 +105,8 @@ def _worker(req):
     sys.path.insert(0, str(CORE))
     from tools.owner_documentary import project
     from tools.owner_utilization import build, calculate
-    from tools.item_rift_scope import current_receipt, select
+    from tools.item_rift_scope import current_receipt, select, owner_items2_documentary
+    from tools.owner_items3 import owner_items3_documentary, item_row
     from tools.research_lookup import lookup
     operation = req.get("operation")
     if operation not in ("summary", "entity", "section", "formula", "build"):
@@ -133,6 +140,12 @@ def _worker(req):
     spell_ids = {r["spell_id"] for r in active["master_yi_spell_documentary_review"]["rows"]}
     owner = project(docs["owner"], ledger)
     owner_rows = owner["rows"]
+    # Validate the new receipts separately. Their observed scope is unknown;
+    # never substitute for historical exact selection or the existing owner projection.
+    owner2 = owner_items2_documentary(docs["owner_items2"], ledger, receipt)
+    owner3 = owner_items3_documentary(docs["owner_items3"], ledger, receipt)
+    owner2_by_id = {r["entity_id"]: r for r in owner2["rows"]}
+    owner3_ids = {r["entity_id"] for r in owner3["rows"]}
     utilization = build(owner, docs["owner"], docs["rune_spell"])
     domain_by_entity = {r["entity_id"]: r["domain"] for r in ledger}
     # Owner-only shared map/mechanic identities may not exist in the ledger.
@@ -171,6 +184,18 @@ def _worker(req):
         owner_e = [r for r in owner_rows if r["entity_id"] == e and (field is None or r["field"] == field)]
         owner_visible = [r for r in owner_e if r["state"] != "mode_excluded"] if patch == REFERENCE_TARGET else []
         other_owner = [r for r in owner_e if r not in owner_visible]
+        equipment = {}
+        if patch == REFERENCE_TARGET and e in item_ids | extra_items:
+            if e in owner2_by_id:
+                row = owner2_by_id[e]
+                if field is not None:
+                    row = {"entity_id": e, "name_vi": row["name_vi"],
+                           "source_file_ids": row["source_file_ids"],
+                           "fields": {k: v for k, v in row["fields"].items() if k == field},
+                           "canonical_value": None, "current_shop_legal": None}
+                equipment["items2"] = row
+            if e in owner3_ids:
+                equipment["items3"] = item_row(owner3, e, field)
         yi = {}
         if e in YI_ENTITIES:
             if e.startswith("ability:"):
@@ -202,6 +227,8 @@ def _worker(req):
                 "exact_records": [r for r in hist if r["id"] in exact_ids],
                 "historical_or_other_scope": [r for r in hist if r["id"] not in exact_ids],
                 "owner_documentary": owner_visible, "owner_excluded_or_other_patch": other_owner,
+                "owner_equipment_documentary": equipment,
+                "owner_equipment_scope_compatibility_required": True,
                 "owner_priority": docs["owner"]["owner_source_priority"],
                 "yi_receipts": yi,
                 "formula_ids": [f["id"] for f in utilization["formula_recipes"] if f["entity_id"] == e],
@@ -215,8 +242,12 @@ def _worker(req):
                   "runes": len(rune_ids), "spells": len(spell_ids),
                   "shared_ledger_records": sum(r["domain"] in SHARED_DOMAINS for r in ledger),
                   "yi_sections": yi_sections, "shared_backlog_sections": list(SHARED_BACKLOG),
-                  "shared_document_sections": sorted(set(INPUTS) - {"ledger", "demand", "backlog", "owner"}),
+                  "shared_document_sections": sorted(set(INPUTS) - {"ledger", "demand", "backlog", "owner", "owner_items2", "owner_items3"}),
                   "owner": owner["summary"], "owner_formula_count": len(utilization["formula_recipes"]),
+                  "owner_equipment": {"items2": len(owner2["rows"]), "items3": len(owner3["rows"]),
+                                      "combined_identity_candidates": owner3["inventory"]["combined_distinct_identity_candidates"],
+                                      "observed_patch": None, "observed_mode": None,
+                                      "canonical_admission": False},
                   "owner_component_count": len(utilization["component_references"]),
                   "owner_pair_count": len(utilization["pair_references"]),
                   "yi_acceptance": acceptance, "reported_changes": len(docs["reported_changes"]["changes"])}
@@ -250,7 +281,7 @@ def _worker(req):
         # or wholesale raw ledger export. Choose a subpath for shared documents.
         if name in yi_sections or name in SHARED_BACKLOG or name == "champion_phase_scope":
             obj = active[name]
-        elif name in INPUTS and name not in ("ledger", "demand", "backlog", "owner"):
+        elif name in INPUTS and name not in ("ledger", "demand", "backlog", "owner", "owner_items2", "owner_items3"):
             obj = docs[name]
             if not req.get("path"):
                 raise ValueError("choose a shared document field")
@@ -270,7 +301,8 @@ def _worker(req):
         result = {"section": name, "path": path, "reference": obj}
     return {"schema": 1, "kind": "core_documentary_reference", "game": "Wild Rift",
             "documentary_target": REFERENCE_TARGET, "model_patch_unchanged": R2_MODEL_PATCH,
-            "reviewed_head": REVIEWED_HEAD, "source_blobs": blobs, "helper_blobs": helper_blobs,
+            "reviewed_head": REVIEWED_HEAD, "equipment_reviewed_head": EQUIPMENT_REVIEWED_HEAD,
+            "source_blobs": blobs, "helper_blobs": helper_blobs,
             "source_state": "reviewed_snapshot" if not drift else "changed_checkout_reference_only",
             "changed_source_keys": drift, "canonical_admission": False,
             "runtime_activation_allowed": False, "client_verified": False,

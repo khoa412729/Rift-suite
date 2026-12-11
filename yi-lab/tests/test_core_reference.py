@@ -132,3 +132,16 @@ class ReviewedCoreBoundaryTests(unittest.TestCase):
             reviewed({**ref, "source_state": "changed_checkout_reference_only"})
         with self.assertRaisesRegex(ValueError, "documentary inputs changed"):
             reviewed({**ref, "canonical_admission": True})
+
+    def test_owner_equipment_read_in_place(self):
+        r = self.summary["result"]["owner_equipment"]
+        self.assertEqual((r["items2"], r["items3"], r["combined_identity_candidates"]), (69, 95, 177))
+        b = query("entity", entity_id="item:blade-of-the-ruined-king", field="effect.target_current_health_ratio_melee")["result"]
+        self.assertEqual(b["owner_equipment_documentary"]["items3"]["fields"][0]["value"], .09)
+        old = query("entity", entity_id="item:blade-of-the-ruined-king", patch="7.3g")["result"]
+        self.assertFalse(old["owner_equipment_documentary"])
+        l = query("entity", entity_id="item:luden-s-echo", field="effect.additional_nearby_targets_max")["result"]
+        self.assertEqual(l["owner_equipment_documentary"]["items3"]["fields"][0]["value"], 4)
+        x = query("entity", entity_id="item:fimbulwinter")["result"]
+        self.assertFalse(x["owner_equipment_documentary"]["items3"]["historical_strict_catalog_member"])
+        self.assertIsNone(x["current_legal"])
