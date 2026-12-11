@@ -60,13 +60,16 @@ def report(catalog,metadata,research,rules):
         for m in slot["mechanisms"]:
             families[m["family"]].add(key)
             if m["support"]!="generic": gaps[m["family"]].add(key)
-    pairs=list(_rows(catalog,records,curated))
+    pair_count=question_count=0
+    for row in _rows(catalog,records,curated):
+        pair_count+=1
+        question_count+=bool(row["research_question"])
     return {"champions":len(by_champion),"slots":len(slots),"slots_by_status":dict(Counter(r["status"] for r in slots)),
             "champions_with_descriptors":sum(any(r["mechanisms"] for r in v) for v in by_champion.values()),
             "slots_with_descriptors":sum(bool(r["mechanisms"]) for r in slots),
             "family_slot_counts":{k:len(v) for k,v in sorted(families.items())},
             "gap_or_partial_slot_counts":{k:len(v) for k,v in sorted(gaps.items())},
-            "pair_denominator":len(pairs),"pair_questions":sum(bool(r["research_question"]) for r in pairs),
+            "pair_denominator":pair_count,"pair_questions":question_count,
             "champion_implemented":0,"pair_outcomes_known":0,"client_verified":0}
 
 def main():

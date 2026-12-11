@@ -30,9 +30,12 @@ def read_pinned(path, pin, patch_key):
         raise ValueError("R2 patch mismatch: " + path)
     return data
 
+def _read_pack():
+    return read_pinned(PACK, PIN, "targetPatch")
+
 def verify_sources():
     # Always read from disk here; no persistent cache or silent fallback.
-    return (read_pinned(PACK, PIN, "targetPatch"),
+    return (_read_pack(),
             read_pinned(KNOWLEDGE, KNOWLEDGE_PIN, "patch"))
 
 def _yi(knowledge):
@@ -88,10 +91,10 @@ def load_inventory():
     return catalog, project_metadata(catalog, knowledge)
 
 def load_stats():
-    return project_stats(read_pinned(PACK, PIN, "targetPatch"))
+    return project_stats(_read_pack())
 
 def load_items():
-    return read_pinned(PACK, PIN, "targetPatch")["items"]
+    return _read_pack()["items"]
 
 def model_inputs():
     pack, knowledge = verify_sources()

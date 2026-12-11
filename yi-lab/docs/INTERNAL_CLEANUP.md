@@ -35,3 +35,17 @@ Baseline `7bfb689abcebc1e9e1f5ab2a7a5ff702fe945a0c`. Yi Lab and Core CI observed
 - KEEP: source-version-specific coefficients, model hypotheses, isolated Core worker, historical adapters and compatibility APIs; not proven redundant. Migration of historical physics to latest documentary inputs is a separate model-change task, not a cleanup. No runtime admission, pin, scoring or release changes.
 
 Regression checks cover constants, original formula arithmetic, W event schedule, index call count and report parity. Native CI required; connector cannot execute local Python. Revert this commit only for rollback.
+
+## Follow-up — API and report review, bounded cleanup acceptance candidate
+
+Baseline `e59c8a72b248fc18326372ecb84e4c6afebf6637`, all four exact CI workflows PASS: Yi 48785746446, Core 48785746435, Laboratory 48785746429, Strategy 48785746423.
+
+Reviewed the 21 Python modules in yilab and targeted regression consumers. Inventory, champion research and capability mapping are historical research tools, not another current factual catalog. Keep their distinct outputs and stable candidate IDs. Champion-only reports now skip generating discarded item/rune candidates (3,405 of 10,630 rows at the inherited denominator), and inventory/research/mapping summaries aggregate in one pass without retaining candidate lists. Default export order, IDs and schema unchanged. Historical R2 pack reads now share a single verified read function; retain the independent knowledge pin and stat adapter. Remove one unused Counter import. Correct stale catalog path and label superseded milestone status; preserve evidence and historical docs rather than deleting them.
+
+Final disposition for the reviewed scope:
+- DELETE completed earlier: three persisted R2 projections; Yi HTML retired (not tracked at the migration baseline).
+- MERGE/REPLACE: shared serialization, review keys, numeric checks, recipient lookup, buff kinds, periodic scheduling, Q/W invariants, research indexing and streaming aggregates, pinned pack read, README index.
+- KEEP: stats.inherited_stat is used by calibration and tested; load_items is used by optimizer tests; load_inventory, load_catalog, load_stats, verify_sources and pin checks support current regression or historical provenance. Existing import compatibility aliases are not new implementations. Public SimulationSession/run_scenario and low-level mutable APIs support separate scopes and tests. Generic fixtures, curated questions, mapping rules, source receipts, evidence ledgers, conditional source bridge and model constants serve distinct purposes. Do not remove or rewrite evidence to reduce counts. No current 7.3h model migration, no inter-champion expansion.
+- LIMIT: source-level review and targeted consumer checks, not a whole-repository dynamic call graph, exhaustive semantic equivalence proof, or zero-redundancy certificate. No blanket deletion of undocumented external consumers. The isolated Core subprocess is retained; avoid merging runtime/patch contracts merely because their outputs look alike.
+
+Native tests required on candidate. New tests check exact default candidate identity/order, filtered report equality, aggregation counts and pinned read routing. No local execution through connector. Rollback: revert candidate commit only. No changes outside yi-lab, pins, numerical model, scoring or release gates.

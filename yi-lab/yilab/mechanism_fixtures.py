@@ -2,7 +2,6 @@
 import argparse
 import json
 import math
-from collections import Counter
 from .champion_research import load
 from .champion_mapping import mapping,load_rules
 from .scenario import run_scenario
