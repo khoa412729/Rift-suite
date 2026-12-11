@@ -128,3 +128,80 @@ class ItemPairResolutionTests(unittest.TestCase):
         self.assertEqual(r["metrics"]["conditional_coefficient_links"], len(r["conditional_coefficients"]))
         self.assertEqual(r["metrics"]["new_exact_current_admissions"], 0)
 
+    def test_card_link_expansion_exact_references_and_counts(self):
+        from math import isfinite
+        r = self.r
+        exp = r["card_link_expansion"]
+        cards = {x["entity_id"]: x for x in
+                 load("knowledge/item_single_static_closure.json")["additional_references"]}
+        catalog = set(self.d["item_rift_scope"]["catalog_ids"])
+        used = set()
+        def resolve(p):
+            self.assertIn(p["entity_id"], catalog)
+            card = cards[p["entity_id"]]
+            used.add(p["entity_id"])
+            self.assertEqual((card["source_id"], card["source_locator"], card["source_patch"]),
+                             (p["source_id"], p["source_locator"], p["source_patch"]))
+            self.assertEqual((card["map"], card["mode"]), ("summoners_rift", "standard_balance"))
+            self.assertFalse(card["current_admission"])
+            return card[p["section"]][p["field"]]
+        old = {tuple(sorted((x["producer"], x["consumer"]))) for x in r["relations"]}
+        for f in r["family_expansion"]["families"]:
+            old.update(tuple(sorted((a["entity_id"], b["entity_id"])))
+                       for a in f["producers"] for b in f["consumers"]
+                       if a["entity_id"] != b["entity_id"])
+        pairs = set(old)
+        directed = set()
+        for f in exp["families"]:
+            self.assertFalse(f["current_admission"])
+            self.assertIsNone(f["actual_result"])
+            self.assertTrue(f["remaining"])
+            count = 0
+            for a in f["producers"]:
+                v = resolve(a)
+                self.assertEqual(a["section"], "stats")
+                self.assertTrue(type(v) in (int, float) and isfinite(v) and v > 0)
+                for b in f["consumers"]:
+                    resolve(b)
+                    self.assertEqual(b["section"], "effect")
+                    if a["entity_id"] == b["entity_id"]:
+                        continue
+                    k = (f["id"], f["context"], a["entity_id"], b["entity_id"], b["field"])
+                    self.assertNotIn(k, directed)
+                    directed.add(k)
+                    pairs.add(tuple(sorted((a["entity_id"], b["entity_id"]))))
+                    count += 1
+            self.assertEqual(count, exp["metrics"]["by_family"][f["id"]])
+        for s in exp["same_identity_contexts"]:
+            resolve(s["reference"])
+            self.assertIn(s["context"], {"allied_distinct_owners", "opposing_distinct_owners"})
+            self.assertIsNone(s["actual_result"])
+            self.assertFalse(s["current_admission"])
+        for s in exp["boundaries"]:
+            for p in s["references"]:
+                resolve(p)
+            self.assertTrue(s["remaining"])
+            self.assertFalse(s["current_admission"])
+            self.assertIsNone(s["actual_result"])
+        for s in exp["coefficients"]:
+            a,b = [resolve(p) for p in s["references"]]
+            self.assertTrue(all(type(x) in (int, float) and isfinite(x) for x in (a,b)))
+            self.assertEqual(s["operation"], "multiply")
+            self.assertAlmostEqual(a*b, s["value"])
+            self.assertTrue(s["assumptions"])
+            self.assertFalse(s["current_admission"])
+            self.assertIsNone(s["actual_result"])
+        ex = {tuple(sorted((a,b))) for g in r["purchase_groups"]
+              for a,b in combinations(g["members"], 2)}
+        m = exp["metrics"]
+        self.assertEqual(len(directed), m["field_direction_questions"])
+        self.assertEqual(len(pairs)-len(old), m["new_distinct_component_pairs"])
+        self.assertEqual(len(pairs), m["total_distinct_component_pairs"])
+        self.assertEqual(len(pairs | ex), m["total_distinct_pairs_with_reference_or_exclusion"])
+        self.assertEqual(len(pairs | ex)+m["unmapped_distinct_pairs"], r["stats"]["distinct_pair_universe"])
+        self.assertEqual(len(used), m["unique_card_entities_used"])
+        self.assertEqual(len(exp["same_identity_contexts"]), m["same_identity_context_questions"])
+        self.assertEqual(len(exp["boundaries"]), m["distinct_card_boundaries"])
+        self.assertEqual(len(exp["coefficients"]), m["conditional_arithmetic_examples"])
+        self.assertEqual(m["exact_current_pair_admissions"], 0)
+

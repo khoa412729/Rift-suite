@@ -2313,5 +2313,3043 @@
       "actual_source_read_attempts": null,
       "new_exact_current_admissions": 0
     }
+  },
+  "card_link_expansion": {
+    "baseline": "5ae9ab5b7ccb04ff5fead449b6846ba33b79cd7f",
+    "source_receipt": {
+      "path": "knowledge/item_single_static_closure.json",
+      "blob": "d58ebec4f01404059ed7f37b895f8c4afdacad71",
+      "section": "additional_references"
+    },
+    "policy": "Use exact card field pointers, not copied descriptions or current values. Positive stat-to-effect families generate conditional questions only; group contexts and field distinctions retained, distinct pair counts exclude same-identity questions. Do not treat historical group membership as present legality or absence of links as independence. Card source priority remains below owner supplied visible evidence. No new canonical claims.",
+    "families": [
+      {
+        "id": "bonus_health_to_effect",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:edge-of-night",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/edge-of-night",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:catalyst-of-aeons",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/catalyst-of-aeons",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:spectre-s-cowl",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/spectres-cowl",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:oblivion-orb",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/oblivion-orb",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:warmog-s-armor",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/warmogs-armor",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:sundered-sky",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/sundered-sky",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:spear-of-shojin",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/spear-of-shojin",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:heartsteel",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/heartsteel",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:sterak-s-gage",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/steraks-gage",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:mantle-of-the-twelfth-hour",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/mantle-of-the-twelfth-hour",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:dawnshroud",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/dawnshroud",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:trinity-force",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/trinity-force",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:goredrinker",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/goredrinker",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:stridebreaker",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/stridebreaker",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:gargoyle-stoneplate",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/gargoyle-stoneplate",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/locket-of-the-iron-solari",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:mikael-s-blessing",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/mikaels-blessing",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:hextech-rocketbelt",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/hextech-rocketbelt",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:rod-of-ages",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/rod-of-ages",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:rylai-s-crystal-scepter",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/rylais-crystal-scepter",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:randuin-s-omen",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/randuins-omen",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:iceborn-gauntlet",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/iceborn-gauntlet",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:thornmail",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/thornmail",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:bami-s-cinder",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/bamis-cinder",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:knight-s-vow",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/knights-vow",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:radiant-virtue",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/radiant-virtue",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:divine-sunderer",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/divine-sunderer",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:chempunk-chainsword",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/chempunk-chainsword",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:experimental-hexplate",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/experimental-hexplate",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:giant-s-belt",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/giants-belt",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:kindlegem",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/kindlegem",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:mercury-s-treads",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/mercurys-treads",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:jaurim-s-fist",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/jaurims-fist",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:winged-moonplate",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/winged-moonplate",
+            "source_patch": "7.3h"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:thornmail",
+            "section": "effect",
+            "field": "thorns_bonus_health_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/thornmail",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:sterak-s-gage",
+            "section": "effect",
+            "field": "shield_bonus_health_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/steraks-gage",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:gargoyle-stoneplate",
+            "section": "effect",
+            "field": "shield_bonus_health_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/gargoyle-stoneplate",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:dawnshroud",
+            "section": "effect",
+            "field": "damage_bonus_health_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/dawnshroud",
+            "source_patch": "7.3g"
+          }
+        ],
+        "relation": "Added item health is a candidate input to bonus-health scaling if included in the eligible bucket; no base/bonus reclassification.",
+        "remaining": "Source-specific patch labels, item legality, precise stat bucket, eligibility, composition and event sampling remain unverified. Source omission is not absence.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "max_health_to_effect",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:edge-of-night",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/edge-of-night",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:catalyst-of-aeons",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/catalyst-of-aeons",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:spectre-s-cowl",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/spectres-cowl",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:oblivion-orb",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/oblivion-orb",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:warmog-s-armor",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/warmogs-armor",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:sundered-sky",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/sundered-sky",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:spear-of-shojin",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/spear-of-shojin",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:heartsteel",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/heartsteel",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:sterak-s-gage",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/steraks-gage",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:mantle-of-the-twelfth-hour",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/mantle-of-the-twelfth-hour",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:dawnshroud",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/dawnshroud",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:trinity-force",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/trinity-force",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:goredrinker",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/goredrinker",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:stridebreaker",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/stridebreaker",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:gargoyle-stoneplate",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/gargoyle-stoneplate",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/locket-of-the-iron-solari",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:mikael-s-blessing",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/mikaels-blessing",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:hextech-rocketbelt",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/hextech-rocketbelt",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:rod-of-ages",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/rod-of-ages",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:rylai-s-crystal-scepter",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/rylais-crystal-scepter",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:randuin-s-omen",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/randuins-omen",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:iceborn-gauntlet",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/iceborn-gauntlet",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:thornmail",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/thornmail",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:bami-s-cinder",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/bamis-cinder",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:knight-s-vow",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/knights-vow",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:radiant-virtue",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/radiant-virtue",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:divine-sunderer",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/divine-sunderer",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:chempunk-chainsword",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/chempunk-chainsword",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:experimental-hexplate",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/experimental-hexplate",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:giant-s-belt",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/giants-belt",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:kindlegem",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/kindlegem",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:mercury-s-treads",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/mercurys-treads",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:jaurim-s-fist",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/jaurims-fist",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:winged-moonplate",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/winged-moonplate",
+            "source_patch": "7.3h"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:heartsteel",
+            "section": "effect",
+            "field": "own_max_health_damage_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/heartsteel",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:warmog-s-armor",
+            "section": "effect",
+            "field": "regen_max_health_per_second",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/warmogs-armor",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:radiant-virtue",
+            "section": "effect",
+            "field": "heal_owner_max_health_per_second_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/radiant-virtue",
+            "source_patch": "7.3h"
+          }
+        ],
+        "relation": "Added item health can affect owner-max-health effects; combat/tick conditions and health snapshots remain separate.",
+        "remaining": "Source-specific patch labels, item legality, precise stat bucket, eligibility, composition and event sampling remain unverified. Source omission is not absence.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "target_health_to_effect",
+        "context": "opposing",
+        "producers": [
+          {
+            "entity_id": "item:edge-of-night",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/edge-of-night",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:catalyst-of-aeons",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/catalyst-of-aeons",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:spectre-s-cowl",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/spectres-cowl",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:oblivion-orb",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/oblivion-orb",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:warmog-s-armor",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/warmogs-armor",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:sundered-sky",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/sundered-sky",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:spear-of-shojin",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/spear-of-shojin",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:heartsteel",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/heartsteel",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:sterak-s-gage",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/steraks-gage",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:mantle-of-the-twelfth-hour",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/mantle-of-the-twelfth-hour",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:dawnshroud",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/dawnshroud",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:trinity-force",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/trinity-force",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:goredrinker",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/goredrinker",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:stridebreaker",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/stridebreaker",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:gargoyle-stoneplate",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/gargoyle-stoneplate",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/locket-of-the-iron-solari",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:mikael-s-blessing",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/mikaels-blessing",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:hextech-rocketbelt",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/hextech-rocketbelt",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:rod-of-ages",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/rod-of-ages",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:rylai-s-crystal-scepter",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/rylais-crystal-scepter",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:randuin-s-omen",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/randuins-omen",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:iceborn-gauntlet",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/iceborn-gauntlet",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:thornmail",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/thornmail",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:bami-s-cinder",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/bamis-cinder",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:knight-s-vow",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/knights-vow",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:radiant-virtue",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/radiant-virtue",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:divine-sunderer",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/divine-sunderer",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:chempunk-chainsword",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/chempunk-chainsword",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:experimental-hexplate",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/experimental-hexplate",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:giant-s-belt",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/giants-belt",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:kindlegem",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/kindlegem",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:mercury-s-treads",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/mercurys-treads",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:jaurim-s-fist",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/jaurims-fist",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:winged-moonplate",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/winged-moonplate",
+            "source_patch": "7.3h"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:divine-sunderer",
+            "section": "effect",
+            "field": "damage_target_max_health_melee_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/divine-sunderer",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:divine-sunderer",
+            "section": "effect",
+            "field": "damage_target_max_health_ranged_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/divine-sunderer",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:eclipse",
+            "section": "effect",
+            "field": "damage_target_max_health_melee_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/eclipse",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:eclipse",
+            "section": "effect",
+            "field": "damage_target_max_health_ranged_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/eclipse",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:redemption",
+            "section": "effect",
+            "field": "enemy_champion_max_health_true_damage_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/redemption",
+            "source_patch": "7.3g"
+          }
+        ],
+        "relation": "Target max-health scaling can change if the target's item health contributes to max health; no attacker-owner health substitution.",
+        "remaining": "Source-specific patch labels, item legality, precise stat bucket, eligibility, composition and event sampling remain unverified. Source omission is not absence.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mana_to_effect",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:catalyst-of-aeons",
+            "section": "stats",
+            "field": "mana",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/catalyst-of-aeons",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:frozen-heart",
+            "section": "stats",
+            "field": "mana",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/frozen-heart",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:rod-of-ages",
+            "section": "stats",
+            "field": "mana",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/rod-of-ages",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:iceborn-gauntlet",
+            "section": "stats",
+            "field": "mana",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/iceborn-gauntlet",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:archangel-s-staff",
+            "section": "stats",
+            "field": "mana",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/archangels-staff",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:seraph-s-embrace",
+            "section": "stats",
+            "field": "mana",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/seraphs-embrace",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:lost-chapter",
+            "section": "stats",
+            "field": "mana",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/lost-chapter",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:glacial-shroud",
+            "section": "stats",
+            "field": "mana",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/glacial-shroud",
+            "source_patch": "7.3g"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:archangel-s-staff",
+            "section": "effect",
+            "field": "ap_max_mana_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/archangels-staff",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:seraph-s-embrace",
+            "section": "effect",
+            "field": "ap_max_mana_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/seraphs-embrace",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:seraph-s-embrace",
+            "section": "effect",
+            "field": "shield_max_mana_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/seraphs-embrace",
+            "source_patch": "7.3g"
+          }
+        ],
+        "relation": "Mana stat can feed max-mana scaling; Tear purchase restrictions and upgrade identity must be checked first.",
+        "remaining": "Source-specific patch labels, item legality, precise stat bucket, eligibility, composition and event sampling remain unverified. Source omission is not absence.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "bonus_armor_to_effect",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:warden-s-mail",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/wardens-mail",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:death-s-dance",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/deaths-dance",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:dawnshroud",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/dawnshroud",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:frozen-heart",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/frozen-heart",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:guardian-angel",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/guardian-angel",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:gargoyle-stoneplate",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/gargoyle-stoneplate",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/locket-of-the-iron-solari",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:zhonya-s-hourglass",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/zhonyas-hourglass",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:randuin-s-omen",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/randuins-omen",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:iceborn-gauntlet",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/iceborn-gauntlet",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:thornmail",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/thornmail",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:bramble-vest",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/bramble-vest",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:knight-s-vow",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/knights-vow",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:radiant-virtue",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/radiant-virtue",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:chain-vest",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/chain-vest",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:glacial-shroud",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/glacial-shroud",
+            "source_patch": "7.3g"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:thornmail",
+            "section": "effect",
+            "field": "thorns_bonus_armor_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/thornmail",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:bramble-vest",
+            "section": "effect",
+            "field": "thorns_bonus_armor_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/bramble-vest",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:iceborn-gauntlet",
+            "section": "effect",
+            "field": "spellblade_bonus_armor_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/iceborn-gauntlet",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:mantle-of-the-twelfth-hour",
+            "section": "effect",
+            "field": "heal_bonus_armor_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/mantle-of-the-twelfth-hour",
+            "source_patch": "7.3g"
+          }
+        ],
+        "relation": "Item armor can affect bonus-armor coefficients if eligible; no inference about mitigation order.",
+        "remaining": "Source-specific patch labels, item legality, precise stat bucket, eligibility, composition and event sampling remain unverified. Source omission is not absence.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "bonus_mr_to_effect",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:spectre-s-cowl",
+            "section": "stats",
+            "field": "mr",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/spectres-cowl",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:dawnshroud",
+            "section": "stats",
+            "field": "mr",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/dawnshroud",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:gargoyle-stoneplate",
+            "section": "stats",
+            "field": "mr",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/gargoyle-stoneplate",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "section": "stats",
+            "field": "mr",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/locket-of-the-iron-solari",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:quicksilver-sash",
+            "section": "stats",
+            "field": "mr",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/quicksilver-sash",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:mercurial-scimitar",
+            "section": "stats",
+            "field": "mr",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/mercurial-scimitar",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:maw-of-malmortius",
+            "section": "stats",
+            "field": "mr",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/maw-of-malmortius",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:radiant-virtue",
+            "section": "stats",
+            "field": "mr",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/radiant-virtue",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:negatron-cloak",
+            "section": "stats",
+            "field": "mr",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/negatron-cloak",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:mercury-s-treads",
+            "section": "stats",
+            "field": "mr",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/mercurys-treads",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:hexdrinker",
+            "section": "stats",
+            "field": "mr",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/hexdrinker",
+            "source_patch": "7.3g"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:mantle-of-the-twelfth-hour",
+            "section": "effect",
+            "field": "heal_bonus_mr_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/mantle-of-the-twelfth-hour",
+            "source_patch": "7.3g"
+          }
+        ],
+        "relation": "Item magic resistance can affect the separate bonus-MR healing term.",
+        "remaining": "Source-specific patch labels, item legality, precise stat bucket, eligibility, composition and event sampling remain unverified. Source omission is not absence.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ap_to_effect",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:oblivion-orb",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/oblivion-orb",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:redemption",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/redemption",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:shurelya-s-battlesong",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/shurelyas-battlesong",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:zhonya-s-hourglass",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/zhonyas-hourglass",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:hextech-rocketbelt",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/hextech-rocketbelt",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:rod-of-ages",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/rod-of-ages",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:lich-bane",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/lich-bane",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:rylai-s-crystal-scepter",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/rylais-crystal-scepter",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:horizon-focus",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/horizon-focus",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:archangel-s-staff",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/archangels-staff",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:seraph-s-embrace",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/seraphs-embrace",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:infinity-orb",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/infinity-orb",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:fated-ashes",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/fated-ashes",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:boots-of-mana",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/boots-of-mana",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:lost-chapter",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/lost-chapter",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:aether-wisp",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/aether-wisp",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:bandleglass-mirror",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/bandleglass-mirror",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:blasting-wand",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/blasting-wand",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:fiendish-codex",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/fiendish-codex",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:needlessly-large-rod",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/needlessly-large-rod",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:void-amethyst",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/void-amethyst",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:void-staff",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/void-staff",
+            "source_patch": "7.3g"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:lich-bane",
+            "section": "effect",
+            "field": "spellblade_ap_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/lich-bane",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:hextech-rocketbelt",
+            "section": "effect",
+            "field": "damage_ap_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/hextech-rocketbelt",
+            "source_patch": "7.3g"
+          }
+        ],
+        "relation": "AP contributes to an explicitly AP-scaled component; exact timing and source applicability required.",
+        "remaining": "Source-specific patch labels, item legality, precise stat bucket, eligibility, composition and event sampling remain unverified. Source omission is not absence.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "bonus_ad_to_effect",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:edge-of-night",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/edge-of-night",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:serrated-dirk",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/serrated-dirk",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:sundered-sky",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/sundered-sky",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:spear-of-shojin",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/spear-of-shojin",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:death-s-dance",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/deaths-dance",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:blade-of-the-ruined-king",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/blade-of-the-ruined-king",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:trinity-force",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/trinity-force",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:guardian-angel",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/guardian-angel",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:goredrinker",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/goredrinker",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:stridebreaker",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/stridebreaker",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:mercurial-scimitar",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/mercurial-scimitar",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:galeforce",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/galeforce",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:eclipse",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/eclipse",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:maw-of-malmortius",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/maw-of-malmortius",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:divine-sunderer",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/divine-sunderer",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:chempunk-chainsword",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/chempunk-chainsword",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:experimental-hexplate",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/experimental-hexplate",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:duskblade-of-draktharr",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/duskblade-of-draktharr",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:armorcrusher-boots",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/armorcrusher-boots",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:b-f-sword",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/b-f-sword",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:caulfield-s-warhammer",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/caulfields-warhammer",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:hearthbound-axe",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/hearthbound-axe",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:noonquiver",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/noonquiver",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:pickaxe",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/pickaxe",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:boots-of-dynamism",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/boots-of-dynamism",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:hexdrinker",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/hexdrinker",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:jaurim-s-fist",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/jaurims-fist",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:last-whisper",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/last-whisper",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:vampiric-scepter",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/vampiric-scepter",
+            "source_patch": "7.3g"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:death-s-dance",
+            "section": "effect",
+            "field": "defy_heal_bonus_ad_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/deaths-dance",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:eclipse",
+            "section": "effect",
+            "field": "shield_melee_bonus_ad_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/eclipse",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:eclipse",
+            "section": "effect",
+            "field": "shield_ranged_bonus_ad_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/eclipse",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:galeforce",
+            "section": "effect",
+            "field": "damage_bonus_ad_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/galeforce",
+            "source_patch": "7.3h"
+          }
+        ],
+        "relation": "Added item AD is a candidate bonus-AD input; base-AD effects are not included.",
+        "remaining": "Source-specific patch labels, item legality, precise stat bucket, eligibility, composition and event sampling remain unverified. Source omission is not absence.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "heal_shield_power_scope",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:redemption",
+            "section": "stats",
+            "field": "heal_shield_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/redemption",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:mikael-s-blessing",
+            "section": "stats",
+            "field": "heal_shield_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/mikaels-blessing",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:forbidden-idol",
+            "section": "stats",
+            "field": "heal_shield_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/forbidden-idol",
+            "source_patch": "7.3g"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:gargoyle-stoneplate",
+            "section": "effect",
+            "field": "shield_bonus_health_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/gargoyle-stoneplate",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "section": "effect",
+            "field": "shield_min",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/locket-of-the-iron-solari",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:radiant-virtue",
+            "section": "effect",
+            "field": "heal_owner_max_health_per_second_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/radiant-virtue",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:goredrinker",
+            "section": "effect",
+            "field": "active_heal_missing_health_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/goredrinker",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:death-s-dance",
+            "section": "effect",
+            "field": "defy_heal_bonus_ad_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/deaths-dance",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:seraph-s-embrace",
+            "section": "effect",
+            "field": "shield_max_mana_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/seraphs-embrace",
+            "source_patch": "7.3g"
+          }
+        ],
+        "relation": "Source heal/shield power and generated healing/shield components are potential dependencies only; item-origin and self/ally eligibility must be established before multiplying.",
+        "remaining": "Source-specific patch labels, item legality, precise stat bucket, eligibility, composition and event sampling remain unverified. Source omission is not absence.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "attack_speed_defense_scope",
+        "context": "opposing",
+        "producers": [
+          {
+            "entity_id": "item:blade-of-the-ruined-king",
+            "section": "stats",
+            "field": "attack_speed_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/blade-of-the-ruined-king",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:trinity-force",
+            "section": "stats",
+            "field": "attack_speed_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/trinity-force",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:stridebreaker",
+            "section": "stats",
+            "field": "attack_speed_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/stridebreaker",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:experimental-hexplate",
+            "section": "stats",
+            "field": "attack_speed_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/experimental-hexplate",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:recurve-bow",
+            "section": "stats",
+            "field": "attack_speed_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/recurve-bow",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:hearthbound-axe",
+            "section": "stats",
+            "field": "attack_speed_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/hearthbound-axe",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:zeal",
+            "section": "stats",
+            "field": "attack_speed_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/zeal",
+            "source_patch": "7.3g"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:frozen-heart",
+            "section": "effect",
+            "field": "aura_enemy_champion_attack_speed_reduction_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/frozen-heart",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:warden-s-mail",
+            "section": "effect",
+            "field": "attacker_attack_speed_reduction_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/wardens-mail",
+            "source_patch": "7.3h"
+          }
+        ],
+        "relation": "Item speed and opposing aura/on-attack slow share an attack-frequency question; separate owner and attacker predicates and actual composition.",
+        "remaining": "Source-specific patch labels, item legality, precise stat bucket, eligibility, composition and event sampling remain unverified. Source omission is not absence.",
+        "actual_result": null,
+        "current_admission": false
+      }
+    ],
+    "same_identity_contexts": [
+      {
+        "id": "locket_repeat",
+        "context": "allied_distinct_owners",
+        "reference": {
+          "entity_id": "item:locket-of-the-iron-solari",
+          "section": "effect",
+          "field": "repeat_recipient_window_seconds",
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/locket-of-the-iron-solari",
+          "source_patch": "7.3g"
+        },
+        "relation": "Recipient repeat penalty is documented; evaluate two allied casts on the same recipient, not two copies in one build.",
+        "remaining": "Whether cross-caster identity is ignored and exact same-timestamp behavior remain unverified.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "thornmail_multi_owner",
+        "context": "allied_distinct_owners",
+        "reference": {
+          "entity_id": "item:thornmail",
+          "section": "effect",
+          "field": "wounds_ratio",
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/thornmail",
+          "source_patch": "7.3h"
+        },
+        "relation": "Two wearers may apply wounds to one enemy; reflect damage has separate incoming-attack predicates.",
+        "remaining": "Stacking, refresh, source attribution and eligible damage unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "bramble_multi_owner",
+        "context": "allied_distinct_owners",
+        "reference": {
+          "entity_id": "item:bramble-vest",
+          "section": "effect",
+          "field": "wounds_ratio",
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/bramble-vest",
+          "source_patch": "7.3g"
+        },
+        "relation": "Two wearers can target a common enemy through eligible events.",
+        "remaining": "No stacking law or simultaneous reflect behavior established.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "heartsteel_multi_owner",
+        "context": "allied_distinct_owners",
+        "reference": {
+          "entity_id": "item:heartsteel",
+          "section": "effect",
+          "field": "cooldown_per_target_seconds",
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/heartsteel",
+          "source_patch": "7.3g"
+        },
+        "relation": "Individual owner-target charge/cooldown is a candidate distinct context.",
+        "remaining": "Independence across owners and current charge sampling not established.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "warmog_multi_owner",
+        "context": "allied_distinct_owners",
+        "reference": {
+          "entity_id": "item:warmog-s-armor",
+          "section": "effect",
+          "field": "received_heal_shield_amp",
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/warmogs-armor",
+          "source_patch": "7.3g"
+        },
+        "relation": "Each wearer has a received-effect modifier; identify actual recipient separately.",
+        "remaining": "No team aura or transfer inferred.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "shurelya_multi_owner",
+        "context": "allied_distinct_owners",
+        "reference": {
+          "entity_id": "item:shurelya-s-battlesong",
+          "section": "effect",
+          "field": "active_movement_speed_ratio",
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/shurelyas-battlesong",
+          "source_patch": "7.3g"
+        },
+        "relation": "Two allied speed buffs may affect the same recipient.",
+        "remaining": "Additive/multiplicative/refresh rules unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "redemption_multi_owner",
+        "context": "allied_distinct_owners",
+        "reference": {
+          "entity_id": "item:redemption",
+          "section": "effect",
+          "field": "delay_seconds",
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/redemption",
+          "source_patch": "7.3g"
+        },
+        "relation": "Delayed area effects can overlap; source and recipient event identities must be kept distinct.",
+        "remaining": "Simultaneous heal/damage resolution, target scope and suppression order unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mikael_multi_owner",
+        "context": "allied_distinct_owners",
+        "reference": {
+          "entity_id": "item:mikael-s-blessing",
+          "section": "effect",
+          "field": "cc_immunity_seconds",
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/mikaels-blessing",
+          "source_patch": "7.3g"
+        },
+        "relation": "Two cleanses may address one recipient; removal and immunity are distinct effects.",
+        "remaining": "Immunity refresh, overlapping removal, exact exceptions and source identity unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "frozen_heart_multi_owner",
+        "context": "allied_distinct_owners",
+        "reference": {
+          "entity_id": "item:frozen-heart",
+          "section": "effect",
+          "field": "aura_enemy_champion_attack_speed_reduction_ratio",
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/frozen-heart",
+          "source_patch": "7.3g"
+        },
+        "relation": "Two aura sources may cover one opponent.",
+        "remaining": "Actual aura uniqueness and speed slow stacking unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "knights_vow_multi_owner",
+        "context": "allied_distinct_owners",
+        "reference": {
+          "entity_id": "item:knight-s-vow",
+          "section": "effect",
+          "field": "redirect_damage_ratio",
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/knights-vow",
+          "source_patch": "7.3g"
+        },
+        "relation": "Multiple potential pledges to one ally require explicit recipient/owner routing.",
+        "remaining": "Multiple-pledge legality, redirect ordering, caps and floor unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "radiant_multi_owner",
+        "context": "allied_distinct_owners",
+        "reference": {
+          "entity_id": "item:radiant-virtue",
+          "section": "effect",
+          "field": "heal_owner_max_health_per_second_ratio",
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/radiant-virtue",
+          "source_patch": "7.3h"
+        },
+        "relation": "Each owner's max-health-dependent heal may target a common recipient.",
+        "remaining": "Tick order, aura stacking or exclusion, source and target eligibility unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "guardian_opposing",
+        "context": "opposing_distinct_owners",
+        "reference": {
+          "entity_id": "item:guardian-angel",
+          "section": "effect",
+          "field": "revive_base_health_ratio",
+          "source_id": "wrstats",
+          "source_locator": "https://wrstats.app/en/items/guardian-angel",
+          "source_patch": "7.3h"
+        },
+        "relation": "Separate lethal-event and resurrection sequences may overlap in time.",
+        "remaining": "Takedown attribution, event ordering and both-owner cooldown behavior unknown.",
+        "actual_result": null,
+        "current_admission": false
+      }
+    ],
+    "boundaries": [
+      {
+        "id": "locket_recipient_repeat",
+        "references": [
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "section": "effect",
+            "field": "repeat_recipient_window_seconds",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/locket-of-the-iron-solari",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "section": "effect",
+            "field": "repeat_shield_multiplier",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/locket-of-the-iron-solari",
+            "source_patch": "7.3g"
+          }
+        ],
+        "finding": "Riot 7.2 places the repeat condition on the recipient; the card independently records a 20s window and half-strength repeat. Do not assert a second source is exempt or that actual cross-owner ordering is verified.",
+        "remaining": "No exact same-timestamp or caster-specific implementation proof.",
+        "publisher_reference": {
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+          "source_patch": "7.2",
+          "section": "Locket active"
+        },
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "warmog_receive_not_source",
+        "references": [
+          {
+            "entity_id": "item:warmog-s-armor",
+            "section": "effect",
+            "field": "received_heal_shield_amp",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/warmogs-armor",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "section": "effect",
+            "field": "shield_self_and_nearby_allied_champion_target",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/locket-of-the-iron-solari",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:radiant-virtue",
+            "section": "effect",
+            "field": "owner_and_allied_champions_target",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/radiant-virtue",
+            "source_patch": "7.3h"
+          }
+        ],
+        "finding": "Warmog card describes received amplification. Apply it only to the wearer as recipient in a conditional model; do not treat it as teamwide outgoing heal power.",
+        "remaining": "Own regeneration eligibility, composition with source power and anti-heal/anti-shield unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "randuin_scope_correction",
+        "references": [
+          {
+            "entity_id": "item:randuin-s-omen",
+            "section": "effect",
+            "field": "critical_physical_damage_reduction_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/randuins-omen",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:randuin-s-omen",
+            "section": "effect",
+            "field": "physical_critical_hit_trigger",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/randuins-omen",
+            "source_patch": "7.3g"
+          }
+        ],
+        "finding": "The 7.3g card describes physical-critical damage reduction and movement/slow-resist stacks; the historical 5.0 stored-healing description is not a current substitute.",
+        "remaining": "Precise affected crit payload and patch lineage remain unresolved; no automatic canonical override.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "thornmail_trigger_split",
+        "references": [
+          {
+            "entity_id": "item:thornmail",
+            "section": "effect",
+            "field": "champion_attack_received_wounds_trigger",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/thornmail",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:thornmail",
+            "section": "effect",
+            "field": "damage_enemy_champion_wounds_trigger",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/thornmail",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:thornmail",
+            "section": "effect",
+            "field": "thorns_bonus_health_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/thornmail",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:thornmail",
+            "section": "effect",
+            "field": "thorns_bonus_armor_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/thornmail",
+            "source_patch": "7.3h"
+          }
+        ],
+        "finding": "The scoped 7.3h card separates returned damage from wounds application; an attack-received trigger is not the only described wounds route.",
+        "remaining": "Actual qualifying attack components, effect order and refresh unknown.",
+        "publisher_reference": {
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1c/",
+          "source_patch": "7.1c",
+          "section": "Thornmail damage coefficient only"
+        },
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "knight_redirect_not_shield",
+        "references": [
+          {
+            "entity_id": "item:knight-s-vow",
+            "section": "effect",
+            "field": "redirect_damage_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/knights-vow",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:knight-s-vow",
+            "section": "effect",
+            "field": "heal_ally_champion_damage_dealt_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/knights-vow",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:death-s-dance",
+            "section": "effect",
+            "field": "storage_melee_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/deaths-dance",
+            "source_patch": "7.3g"
+          }
+        ],
+        "finding": "Damage redirected to an owner and owner healing based on pledged ally damage are separate operations; Death's Dance storage eligibility must be determined for the redirected event.",
+        "remaining": "Redirect damage class, health floor, eligibility for deferral and order unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "guardian_base_health",
+        "references": [
+          {
+            "entity_id": "item:guardian-angel",
+            "section": "effect",
+            "field": "revive_base_health_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/guardian-angel",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:radiant-virtue",
+            "section": "effect",
+            "field": "max_health_amp_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/radiant-virtue",
+            "source_patch": "7.3h"
+          }
+        ],
+        "finding": "Card resurrection health is based on base health, not maximum health. An item max-health increase is not directly inserted in that base-health term.",
+        "remaining": "Current revive stage, temporary max-health expiration and downstream heal eligibility unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "catalyst_mana_event",
+        "references": [
+          {
+            "entity_id": "item:catalyst-of-aeons",
+            "section": "effect",
+            "field": "mana_from_champion_damage_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/catalyst-of-aeons",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:catalyst-of-aeons",
+            "section": "effect",
+            "field": "heal_mana_spent_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/catalyst-of-aeons",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:catalyst-of-aeons",
+            "section": "effect",
+            "field": "heal_cap_per_cast",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/catalyst-of-aeons",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:archangel-s-staff",
+            "section": "effect",
+            "field": "mana_refund_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/archangels-staff",
+            "source_patch": "7.3h"
+          }
+        ],
+        "finding": "Damage-to-mana, mana-spend healing and mana refund are separate events. Do not treat a refund as a fresh spend.",
+        "remaining": "Gross vs net spent basis, cap per toggle/cast, order and coexistence unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "seraph_shield_mana",
+        "references": [
+          {
+            "entity_id": "item:seraph-s-embrace",
+            "section": "effect",
+            "field": "shield_max_mana_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/seraphs-embrace",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:seraph-s-embrace",
+            "section": "effect",
+            "field": "health_threshold_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/seraphs-embrace",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:rod-of-ages",
+            "section": "effect",
+            "field": "mana_per_stack",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/rod-of-ages",
+            "source_patch": "7.3g"
+          }
+        ],
+        "finding": "Seraph card identifies a max-mana shield term and separate health threshold. Do not substitute current mana or assume the trigger samples post-hit health.",
+        "remaining": "Threshold and shield timing, source continuity and shop compatibility unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "radiant_health_feedback",
+        "references": [
+          {
+            "entity_id": "item:radiant-virtue",
+            "section": "effect",
+            "field": "max_health_amp_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/radiant-virtue",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:radiant-virtue",
+            "section": "effect",
+            "field": "heal_owner_max_health_per_second_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/radiant-virtue",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:heartsteel",
+            "section": "effect",
+            "field": "own_max_health_damage_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/heartsteel",
+            "source_patch": "7.3g"
+          }
+        ],
+        "finding": "Temporary max-health amplification and max-health-dependent damage/healing are separate operations; possible dependency only while buff eligible.",
+        "remaining": "Snapshot, temporary versus permanent growth, per-tick timing and stacking unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "tear_card_limit",
+        "references": [
+          {
+            "entity_id": "item:archangel-s-staff",
+            "section": "effect",
+            "field": "tear_family_limit",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/archangels-staff",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:seraph-s-embrace",
+            "section": "effect",
+            "field": "tear_family_limit",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/seraphs-embrace",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:archangel-s-staff",
+            "section": "effect",
+            "field": "automatic_upgrade_at_cap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/archangels-staff",
+            "source_patch": "7.3h"
+          }
+        ],
+        "finding": "Card limits Tear-family purchases and describes an upgrade; do not treat both stages as independent simultaneously owned bonuses.",
+        "remaining": "Full current membership, exceptions and transition ordering not established.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "sunderer_target_not_owner",
+        "references": [
+          {
+            "entity_id": "item:divine-sunderer",
+            "section": "effect",
+            "field": "heal_target_max_health_melee_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/divine-sunderer",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:divine-sunderer",
+            "section": "effect",
+            "field": "heal_target_max_health_ranged_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/divine-sunderer",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:divine-sunderer",
+            "section": "effect",
+            "field": "damage_target_max_health_melee_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/divine-sunderer",
+            "source_patch": "7.3g"
+          }
+        ],
+        "finding": "7.3g card ties these coefficients to target maximum health; preserve disagreement with earlier wording rather than substituting owner health.",
+        "remaining": "Historical scope and eligible champion/structure cases unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "warden_vs_frozen",
+        "references": [
+          {
+            "entity_id": "item:warden-s-mail",
+            "section": "effect",
+            "field": "struck_by_attack_trigger",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/wardens-mail",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:warden-s-mail",
+            "section": "effect",
+            "field": "attacker_attack_speed_reduction_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/wardens-mail",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:frozen-heart",
+            "section": "effect",
+            "field": "aura_enemy_champion_proximity_trigger",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/frozen-heart",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:frozen-heart",
+            "section": "effect",
+            "field": "aura_enemy_champion_attack_speed_reduction_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/frozen-heart",
+            "source_patch": "7.3g"
+          }
+        ],
+        "finding": "Attack-received slow and proximity aura have distinct activation predicates; no implied additive double slow.",
+        "remaining": "Upgrade legality, aura overlap and stacking composition unknown.",
+        "actual_result": null,
+        "current_admission": false
+      }
+    ],
+    "coefficients": [
+      {
+        "id": "giant_belt_thornmail",
+        "references": [
+          {
+            "entity_id": "item:giant-s-belt",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/giants-belt",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:thornmail",
+            "section": "effect",
+            "field": "thorns_bonus_health_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/thornmail",
+            "source_patch": "7.3h"
+          }
+        ],
+        "operation": "multiply",
+        "value": 3,
+        "unit": "added raw magic damage per eligible reflect",
+        "context": "same_owner",
+        "assumptions": "Both source-specific numeric inputs applicable, item or target coexistence eligible, positive stat enters required bucket without other transforms; no trigger frequency, order or current-patch proof.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "chain_vest_thornmail",
+        "references": [
+          {
+            "entity_id": "item:chain-vest",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/chain-vest",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:thornmail",
+            "section": "effect",
+            "field": "thorns_bonus_armor_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/thornmail",
+            "source_patch": "7.3h"
+          }
+        ],
+        "operation": "multiply",
+        "value": 2.4,
+        "unit": "added raw magic damage per eligible reflect",
+        "context": "same_owner",
+        "assumptions": "Both source-specific numeric inputs applicable, item or target coexistence eligible, positive stat enters required bucket without other transforms; no trigger frequency, order or current-patch proof.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "chain_vest_iceborn",
+        "references": [
+          {
+            "entity_id": "item:chain-vest",
+            "section": "stats",
+            "field": "armor",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/chain-vest",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:iceborn-gauntlet",
+            "section": "effect",
+            "field": "spellblade_bonus_armor_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/iceborn-gauntlet",
+            "source_patch": "7.3g"
+          }
+        ],
+        "operation": "multiply",
+        "value": 10,
+        "unit": "added raw physical damage per eligible Spellblade",
+        "context": "same_owner",
+        "assumptions": "Both source-specific numeric inputs applicable, item or target coexistence eligible, positive stat enters required bucket without other transforms; no trigger frequency, order or current-patch proof.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "giant_belt_sterak",
+        "references": [
+          {
+            "entity_id": "item:giant-s-belt",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/giants-belt",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:sterak-s-gage",
+            "section": "effect",
+            "field": "shield_bonus_health_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/steraks-gage",
+            "source_patch": "7.3g"
+          }
+        ],
+        "operation": "multiply",
+        "value": 225,
+        "unit": "added nominal shield",
+        "context": "same_owner",
+        "assumptions": "Both source-specific numeric inputs applicable, item or target coexistence eligible, positive stat enters required bucket without other transforms; no trigger frequency, order or current-patch proof.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "giant_belt_gargoyle",
+        "references": [
+          {
+            "entity_id": "item:giant-s-belt",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/giants-belt",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:gargoyle-stoneplate",
+            "section": "effect",
+            "field": "shield_bonus_health_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/gargoyle-stoneplate",
+            "source_patch": "7.3g"
+          }
+        ],
+        "operation": "multiply",
+        "value": 270,
+        "unit": "added nominal shield",
+        "context": "same_owner",
+        "assumptions": "Both source-specific numeric inputs applicable, item or target coexistence eligible, positive stat enters required bucket without other transforms; no trigger frequency, order or current-patch proof.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "giant_belt_dawnshroud",
+        "references": [
+          {
+            "entity_id": "item:giant-s-belt",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/giants-belt",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:dawnshroud",
+            "section": "effect",
+            "field": "damage_bonus_health_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/dawnshroud",
+            "source_patch": "7.3g"
+          }
+        ],
+        "operation": "multiply",
+        "value": 7.5,
+        "unit": "added raw magic damage per eligible proc",
+        "context": "same_owner",
+        "assumptions": "Both source-specific numeric inputs applicable, item or target coexistence eligible, positive stat enters required bucket without other transforms; no trigger frequency, order or current-patch proof.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "giant_belt_heartsteel",
+        "references": [
+          {
+            "entity_id": "item:giant-s-belt",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/giants-belt",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:heartsteel",
+            "section": "effect",
+            "field": "own_max_health_damage_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/heartsteel",
+            "source_patch": "7.3g"
+          }
+        ],
+        "operation": "multiply",
+        "value": 10.500000000000002,
+        "unit": "added raw physical damage per eligible proc",
+        "context": "same_owner",
+        "assumptions": "Both source-specific numeric inputs applicable, item or target coexistence eligible, positive stat enters required bucket without other transforms; no trigger frequency, order or current-patch proof.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "giant_belt_radiant",
+        "references": [
+          {
+            "entity_id": "item:giant-s-belt",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/giants-belt",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:radiant-virtue",
+            "section": "effect",
+            "field": "heal_owner_max_health_per_second_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/radiant-virtue",
+            "source_patch": "7.3h"
+          }
+        ],
+        "operation": "multiply",
+        "value": 7.5,
+        "unit": "added raw healing per eligible tick before amplification",
+        "context": "same_owner",
+        "assumptions": "Both source-specific numeric inputs applicable, item or target coexistence eligible, positive stat enters required bucket without other transforms; no trigger frequency, order or current-patch proof.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "glacial_shroud_seraph",
+        "references": [
+          {
+            "entity_id": "item:glacial-shroud",
+            "section": "stats",
+            "field": "mana",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/glacial-shroud",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:seraph-s-embrace",
+            "section": "effect",
+            "field": "shield_max_mana_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/seraphs-embrace",
+            "source_patch": "7.3g"
+          }
+        ],
+        "operation": "multiply",
+        "value": 24,
+        "unit": "added nominal shield",
+        "context": "same_owner",
+        "assumptions": "Both source-specific numeric inputs applicable, item or target coexistence eligible, positive stat enters required bucket without other transforms; no trigger frequency, order or current-patch proof.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "glacial_shroud_archangel",
+        "references": [
+          {
+            "entity_id": "item:glacial-shroud",
+            "section": "stats",
+            "field": "mana",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/glacial-shroud",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:archangel-s-staff",
+            "section": "effect",
+            "field": "ap_max_mana_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/archangels-staff",
+            "source_patch": "7.3h"
+          }
+        ],
+        "operation": "multiply",
+        "value": 1.5,
+        "unit": "added AP conversion term",
+        "context": "same_owner",
+        "assumptions": "Both source-specific numeric inputs applicable, item or target coexistence eligible, positive stat enters required bucket without other transforms; no trigger frequency, order or current-patch proof.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "needless_lich_bane",
+        "references": [
+          {
+            "entity_id": "item:needlessly-large-rod",
+            "section": "stats",
+            "field": "ap",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/needlessly-large-rod",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:lich-bane",
+            "section": "effect",
+            "field": "spellblade_ap_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/lich-bane",
+            "source_patch": "7.3g"
+          }
+        ],
+        "operation": "multiply",
+        "value": 32.5,
+        "unit": "added raw magic damage per eligible Spellblade",
+        "context": "same_owner",
+        "assumptions": "Both source-specific numeric inputs applicable, item or target coexistence eligible, positive stat enters required bucket without other transforms; no trigger frequency, order or current-patch proof.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "bf_sword_death_dance",
+        "references": [
+          {
+            "entity_id": "item:b-f-sword",
+            "section": "stats",
+            "field": "ad",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/b-f-sword",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:death-s-dance",
+            "section": "effect",
+            "field": "defy_heal_bonus_ad_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/deaths-dance",
+            "source_patch": "7.3g"
+          }
+        ],
+        "operation": "multiply",
+        "value": 36,
+        "unit": "added raw healing across eligible Defy",
+        "context": "same_owner",
+        "assumptions": "Both source-specific numeric inputs applicable, item or target coexistence eligible, positive stat enters required bucket without other transforms; no trigger frequency, order or current-patch proof.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "negatron_mantle",
+        "references": [
+          {
+            "entity_id": "item:negatron-cloak",
+            "section": "stats",
+            "field": "mr",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/negatron-cloak",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:mantle-of-the-twelfth-hour",
+            "section": "effect",
+            "field": "heal_bonus_mr_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/mantle-of-the-twelfth-hour",
+            "source_patch": "7.3g"
+          }
+        ],
+        "operation": "multiply",
+        "value": 48,
+        "unit": "added raw healing term",
+        "context": "same_owner",
+        "assumptions": "Both source-specific numeric inputs applicable, item or target coexistence eligible, positive stat enters required bucket without other transforms; no trigger frequency, order or current-patch proof.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "giant_belt_enemy_sunderer",
+        "references": [
+          {
+            "entity_id": "item:giant-s-belt",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/giants-belt",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:divine-sunderer",
+            "section": "effect",
+            "field": "damage_target_max_health_melee_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/divine-sunderer",
+            "source_patch": "7.3g"
+          }
+        ],
+        "operation": "multiply",
+        "value": 30,
+        "unit": "added raw melee physical damage against eligible target",
+        "context": "opposing",
+        "assumptions": "Both source-specific numeric inputs applicable, item or target coexistence eligible, positive stat enters required bucket without other transforms; no trigger frequency, order or current-patch proof.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "giant_belt_enemy_redemption",
+        "references": [
+          {
+            "entity_id": "item:giant-s-belt",
+            "section": "stats",
+            "field": "health",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/giants-belt",
+            "source_patch": "7.3h"
+          },
+          {
+            "entity_id": "item:redemption",
+            "section": "effect",
+            "field": "enemy_champion_max_health_true_damage_ratio",
+            "source_id": "wrstats",
+            "source_locator": "https://wrstats.app/en/items/redemption",
+            "source_patch": "7.3g"
+          }
+        ],
+        "operation": "multiply",
+        "value": 30,
+        "unit": "added raw true damage against eligible enemy champion",
+        "context": "opposing",
+        "assumptions": "Both source-specific numeric inputs applicable, item or target coexistence eligible, positive stat enters required bucket without other transforms; no trigger frequency, order or current-patch proof.",
+        "actual_result": null,
+        "current_admission": false
+      }
+    ],
+    "metrics": {
+      "new_families": 10,
+      "field_direction_questions": 678,
+      "by_family": {
+        "bonus_health_to_effect": 132,
+        "max_health_to_effect": 99,
+        "target_health_to_effect": 168,
+        "mana_to_effect": 21,
+        "bonus_armor_to_effect": 61,
+        "bonus_mr_to_effect": 11,
+        "ap_to_effect": 42,
+        "bonus_ad_to_effect": 112,
+        "heal_shield_power_scope": 18,
+        "attack_speed_defense_scope": 14
+      },
+      "new_distinct_component_pairs": 496,
+      "total_distinct_component_pairs": 771,
+      "total_distinct_pairs_with_reference_or_exclusion": 811,
+      "unmapped_distinct_pairs": 14414,
+      "same_identity_context_questions": 12,
+      "distinct_card_boundaries": 12,
+      "conditional_arithmetic_examples": 15,
+      "unique_card_entities_used": 81,
+      "actual_external_source_read_attempts": null,
+      "external_publisher_sections_reviewed": 2,
+      "exact_current_pair_admissions": 0
+    }
   }
 }
