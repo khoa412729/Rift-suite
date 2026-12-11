@@ -2216,6 +2216,17 @@ def owner_items2_documentary(intake, records, receipt, entity=None, field=None):
                "canonical_value": None, "current_shop_legal": None}
         if field is None:
             row.update({k: item[k] for k in ("price_gold", "stats", "effect", "recipe", "scope_limit", "build_editor_selection_lock") if k in item})
+        impact = intake.get("interaction_impact_qa", {})
+        if impact:
+            row["interaction_impact"] = {
+                "field_routes": [x for x in impact["field_routes"]
+                                 if x["entity_id"] == eid and (field is None or x["field"] == field)],
+                "conditional_rules": [x for x in impact["conditional_rules"]
+                                      if x["entity_id"] == eid] if field is None else [],
+                "identity_routes": impact["identity_routes"][eid],
+                "current_admission": False,
+                "gameplay_verified": False,
+            }
         rows.append(row)
     if len(seen) != intake["counts"]["distinct_named_items"]:
         raise ValueError("Items 2 item count mismatch")
