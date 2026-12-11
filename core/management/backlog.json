@@ -372,6 +372,10 @@
         {
           "file": "evidence/owner_client_tooltip_intake_2026-12-11_items2.json",
           "check": "Items 2 visual intake complete: 136/136 reviewed, 67 unique named items plus one unnamed upgraded boot candidate; 61 linked recipe panels; 4 complementary scrolls and 3 repeated tooltip locators. Canonical mapping, upgrade identity verification, field reconciliation and derived ledger QA remain."
+        },
+        {
+          "file": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+          "check": "Items 3: 220 indexed, 32 visually reviewed, 14 named item/forms, 12 attributed recipe panels, 6 complementary scrolls, 188 pending. Documentary only; exact scope/ID and canonical reconciliation pending."
         }
       ],
       "next_action": "C3 standard Summoner's Rift only: review remaining main gameplay sections, classify historical/shop availability and variants, close numeric/trigger/interaction gaps; never import AAA/ARAM/Adventure-only items or values; no patch carry-forward."
