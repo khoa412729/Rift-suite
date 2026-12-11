@@ -865,9 +865,9 @@
     "active_batch": "C3/C4 item x rune mechanism research",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "item_rune_role_predicate_documentary_candidate_pending",
+    "status": "item_rune_documentary_closure_candidate_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact native CI; review remaining high-impact broad-only/plant routes only if positive documentary evidence identifies a material exception; otherwise close bounded item × rune documentary queue and advance independent ready scope. No client request.",
+    "next": "Verify exact closure candidate CI; if green, close bounded item × rune documentary work and advance item × summoner spell shared-predicate routing; retain existing source-limited and empirical deferral. No client request.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -3159,6 +3159,41 @@
         },
         "state": "candidate_native_ci_pending",
         "next": "Verify exact native CI; review remaining high-impact broad-only/plant routes only if positive documentary evidence identifies a material exception; otherwise close bounded item × rune documentary queue and advance independent ready scope. No client request."
+      },
+      "documentary_closure": {
+        "baseline": "17b189c30c1d6abab4e36b588ef61b7e09363eda",
+        "receipt": "knowledge/item_rune_resolution.json#documentary_closure",
+        "metrics": {
+          "historical_pairs": 9100,
+          "broad_reviewed": 1524,
+          "broad_signatures": 46,
+          "broad_dispositions": {
+            "generic_no_specific_link_in_reviewed_sources": 1508,
+            "conditional_input": 1,
+            "event_source_limited": 7,
+            "predicate_boundary": 8
+          },
+          "material_overlay_groups": 15,
+          "material_overlay_pairs": 16,
+          "plant_residual_reviewed": 332,
+          "plant_prior_routed_rechecked": 18,
+          "plant_by_rune": {
+            "rune:botanist": 161,
+            "rune:ixtali-seedjar": 171
+          },
+          "previous_targeted": 49,
+          "previous_coefficient": 979,
+          "previous_role_reviewed": 2231,
+          "previous_unlinked": 3985,
+          "unclassified_historical_pairs": 0,
+          "active_unreviewed_bounded_queue": 0,
+          "public_source_pages_reviewed": 4,
+          "new_special_pair_links": 0,
+          "new_verified_pair_results": 0,
+          "exact_current_admissions": 0
+        },
+        "state": "candidate_native_ci_pending",
+        "next": "Verify exact closure candidate CI; if green, close bounded item × rune documentary work and advance item × summoner spell shared-predicate routing; retain existing source-limited and empirical deferral. No client request."
       }
     }
   }

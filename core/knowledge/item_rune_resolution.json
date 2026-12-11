@@ -7178,5 +7178,843 @@
     "remaining": "All exact-current applicability and numerical outcomes remain unadmitted; missing event credit, packet classification, modifier composition, cooldown/threshold order, source/recipient filters and patch continuity remain source-limited. Empirical work deferred.",
     "runtime_activation_allowed": false,
     "release_admitted": false
+  },
+  "documentary_closure": {
+    "baseline": "17b189c30c1d6abab4e36b588ef61b7e09363eda",
+    "scope": "Bounded standard Rift historical catalog only, not exact current shop/rune legality; excludes champion interactions and external empirical testing.",
+    "source_index": {
+      "p70": {
+        "patch": "7.0",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "section": "Spectral Sickle / Relic Shield",
+        "retrieved": "2026-12-11"
+      },
+      "p71": {
+        "patch": "7.1",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1/",
+        "section": "Runes",
+        "retrieved": "2026-12-11"
+      },
+      "p72": {
+        "patch": "7.2",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+        "section": "Runes / standard items",
+        "retrieved": "2026-12-11"
+      },
+      "p73": {
+        "patch": "7.3",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Standard item adjustments",
+        "retrieved": "2026-12-11"
+      }
+    },
+    "broad_family_checks": {
+      "attack_delivery": {
+        "condition": "Separate bonus AS, attack delivery, on-hit, crit, and trigger counter. Ordinary stat coexistence or an attack tag alone does not imply an added proc.",
+        "limit": "Requires positive packet/event or matched coefficient; no independent attack from secondary delivery.",
+        "current_admission": false
+      },
+      "damage_amp_threshold": {
+        "condition": "Determine damage class, source, target, threshold owner and whether the modifier applies to attacks/basic/ultimate abilities or general damage.",
+        "limit": "No inferred true-damage eligibility, multiplier order or threshold crossing.",
+        "current_admission": false
+      },
+      "adaptive_stats": {
+        "condition": "Adaptive stat gain and item AD/AP stat may coexist without special effect. Require a named coefficient and matching base/bonus/total stat to assert a scaling interaction.",
+        "limit": "Adaptive selection, positive coefficient, source patch and snapshot.",
+        "current_admission": false
+      },
+      "health_scaling": {
+        "condition": "Separate target current/max HP from owner max/bonus HP, shield and missing HP. Shared HP vocabulary is not a dependency.",
+        "limit": "Require matched positive basis; threshold transitions use actual HP, not max HP alone.",
+        "current_admission": false
+      },
+      "mana": {
+        "condition": "Distinguish max mana, restoration, regeneration, spending, refund and charge. Restoring mana is not spending it.",
+        "limit": "Require explicit conversion or matching event; resource-less exceptions unknown.",
+        "current_admission": false
+      },
+      "heal_shield": {
+        "condition": "Distinguish outgoing vs incoming heal, shield, lifesteal/vamp and recipient. Shield points are not healing.",
+        "limit": "Require effect eligibility and actual caster/recipient; no generic stacking/recursion.",
+        "current_admission": false
+      },
+      "resistance_defense": {
+        "condition": "Resistance, penetration, reduction, crit defense, block and shield are different channels.",
+        "limit": "Only actual damage class and directed actor justify a relation; no generic defense equivalence.",
+        "current_admission": false
+      },
+      "cc": {
+        "condition": "Separate slow, immobilization, duration reduction, slow magnitude resistance, cleanse and reactive effects.",
+        "limit": "An item that responds to CC does not necessarily generate CC; require source and recipient.",
+        "current_admission": false
+      },
+      "movement": {
+        "condition": "Movement speed changes do not establish relocation, cast, hit or energized charge rate.",
+        "limit": "Require actual dash/blink or matched stat input; caps and travel integration unknown.",
+        "current_admission": false
+      },
+      "cooldown": {
+        "condition": "Separate general/basic/ultimate/item haste, refund, remaining time and takedown credit.",
+        "limit": "Haste does not establish refund or item active cooldown interaction.",
+        "current_admission": false
+      },
+      "takedown_combat": {
+        "condition": "Distinguish champion kill/assist, minion/monster/ward, damage and combat timer; source-specific credit.",
+        "limit": "No automatic event sharing or combat refresh from co-occurrence.",
+        "current_admission": false
+      }
+    },
+    "broad_signatures": {
+      "adaptive_stats+attack_delivery+heal_shield+takedown_combat": {
+        "count": 1,
+        "overlay_count": 0
+      },
+      "adaptive_stats+attack_delivery+takedown_combat": {
+        "count": 4,
+        "overlay_count": 0
+      },
+      "adaptive_stats+attack_delivery": {
+        "count": 9,
+        "overlay_count": 0
+      },
+      "adaptive_stats+cooldown+takedown_combat": {
+        "count": 8,
+        "overlay_count": 0
+      },
+      "adaptive_stats+cooldown": {
+        "count": 46,
+        "overlay_count": 0
+      },
+      "adaptive_stats+damage_amp_threshold": {
+        "count": 1,
+        "overlay_count": 0
+      },
+      "adaptive_stats+heal_shield": {
+        "count": 7,
+        "overlay_count": 0
+      },
+      "adaptive_stats+health_scaling": {
+        "count": 2,
+        "overlay_count": 0
+      },
+      "adaptive_stats+takedown_combat": {
+        "count": 9,
+        "overlay_count": 0
+      },
+      "adaptive_stats": {
+        "count": 362,
+        "overlay_count": 0
+      },
+      "attack_delivery+cooldown+takedown_combat": {
+        "count": 3,
+        "overlay_count": 0
+      },
+      "attack_delivery+cooldown": {
+        "count": 4,
+        "overlay_count": 0
+      },
+      "attack_delivery+heal_shield": {
+        "count": 2,
+        "overlay_count": 0
+      },
+      "attack_delivery+health_scaling": {
+        "count": 1,
+        "overlay_count": 0
+      },
+      "attack_delivery+takedown_combat": {
+        "count": 27,
+        "overlay_count": 0
+      },
+      "attack_delivery": {
+        "count": 204,
+        "overlay_count": 2
+      },
+      "cc+damage_amp_threshold": {
+        "count": 1,
+        "overlay_count": 0
+      },
+      "cc+heal_shield+health_scaling": {
+        "count": 2,
+        "overlay_count": 0
+      },
+      "cc+heal_shield+resistance_defense": {
+        "count": 3,
+        "overlay_count": 0
+      },
+      "cc+heal_shield": {
+        "count": 3,
+        "overlay_count": 0
+      },
+      "cc+resistance_defense": {
+        "count": 17,
+        "overlay_count": 1
+      },
+      "cc": {
+        "count": 21,
+        "overlay_count": 0
+      },
+      "cooldown+heal_shield+takedown_combat": {
+        "count": 4,
+        "overlay_count": 0
+      },
+      "cooldown+heal_shield": {
+        "count": 19,
+        "overlay_count": 1
+      },
+      "cooldown+mana": {
+        "count": 5,
+        "overlay_count": 0
+      },
+      "cooldown+movement+takedown_combat": {
+        "count": 1,
+        "overlay_count": 0
+      },
+      "cooldown+movement": {
+        "count": 9,
+        "overlay_count": 1
+      },
+      "cooldown+takedown_combat": {
+        "count": 38,
+        "overlay_count": 0
+      },
+      "cooldown": {
+        "count": 179,
+        "overlay_count": 1
+      },
+      "damage_amp_threshold+health_scaling": {
+        "count": 1,
+        "overlay_count": 0
+      },
+      "damage_amp_threshold+resistance_defense": {
+        "count": 2,
+        "overlay_count": 0
+      },
+      "damage_amp_threshold+takedown_combat": {
+        "count": 12,
+        "overlay_count": 0
+      },
+      "damage_amp_threshold": {
+        "count": 69,
+        "overlay_count": 2
+      },
+      "heal_shield+health_scaling": {
+        "count": 1,
+        "overlay_count": 0
+      },
+      "heal_shield+movement+takedown_combat": {
+        "count": 2,
+        "overlay_count": 0
+      },
+      "heal_shield+movement": {
+        "count": 1,
+        "overlay_count": 0
+      },
+      "heal_shield+resistance_defense": {
+        "count": 14,
+        "overlay_count": 0
+      },
+      "heal_shield+takedown_combat": {
+        "count": 8,
+        "overlay_count": 0
+      },
+      "heal_shield": {
+        "count": 91,
+        "overlay_count": 2
+      },
+      "health_scaling+resistance_defense": {
+        "count": 2,
+        "overlay_count": 0
+      },
+      "health_scaling": {
+        "count": 107,
+        "overlay_count": 6
+      },
+      "mana": {
+        "count": 10,
+        "overlay_count": 0
+      },
+      "movement+takedown_combat": {
+        "count": 1,
+        "overlay_count": 0
+      },
+      "movement": {
+        "count": 54,
+        "overlay_count": 0
+      },
+      "resistance_defense": {
+        "count": 76,
+        "overlay_count": 0
+      },
+      "takedown_combat": {
+        "count": 81,
+        "overlay_count": 0
+      }
+    },
+    "broad_exception_overlays": [
+      {
+        "id": "mantle_overgrowth",
+        "item": "item:mantle-of-the-twelfth-hour",
+        "runes": [
+          "rune:overgrowth"
+        ],
+        "sources": [
+          "p72",
+          "p73"
+        ],
+        "section": "Mantle Lifeline / Overgrowth",
+        "condition": "Historical Mantle healing includes 15% bonus HP; an eligible bonus-HP increment h gives 0.15h raw heal, holding other inputs fixed. Overgrowth minion/monster count changed in 7.2.",
+        "limit": "Classification and active HP grant order; not a current result.",
+        "disposition": "conditional_input",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "mantle_triumph",
+        "item": "item:mantle-of-the-twelfth-hour",
+        "runes": [
+          "rune:triumph"
+        ],
+        "sources": [
+          "p71",
+          "p73"
+        ],
+        "section": "Mantle Lifeline / Triumph",
+        "condition": "Lifeline adds temporary bonus HP and a heal over time; Triumph uses missing HP on champion takedown. Do not treat both heals or HP grant as one event.",
+        "limit": "Missing-HP sampling and timing.",
+        "disposition": "event_source_limited",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "zeke_sudden_impact",
+        "item": "item:zeke-s-convergence",
+        "runes": [
+          "rune:sudden-impact"
+        ],
+        "sources": [
+          "p73"
+        ],
+        "section": "Zeke Converge / Frostfire Tempest",
+        "condition": "Ultimate-triggered delayed magic damage and slow are not themselves a dash or blink. No extra relocation trigger is established.",
+        "limit": "Actual champion relocation excluded pending champion research.",
+        "disposition": "predicate_boundary",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "zeke_bone_plating",
+        "item": "item:zeke-s-convergence",
+        "runes": [
+          "rune:bone-plating"
+        ],
+        "sources": [
+          "p72",
+          "p73"
+        ],
+        "section": "Zeke Frostfire Tempest / Bone Plating",
+        "condition": "An opponent's Zeke damage can be a candidate incoming magic packet; ultimate-cast timestamp may differ from effect onset. Rune cooldown history does not establish packet eligibility.",
+        "limit": "Block eligibility and per-tick handling.",
+        "disposition": "event_source_limited",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "diadem_bone_plating",
+        "item": "item:diadem-of-songs",
+        "runes": [
+          "rune:bone-plating"
+        ],
+        "sources": [
+          "p72",
+          "p73"
+        ],
+        "section": "Diadem / Bone Plating",
+        "condition": "Diadem's actual allied heal and Bone Plating damage prevention are separate. Healing does not establish a qualifying incoming hit or cooldown reset.",
+        "limit": "Actual recipient and event ordering.",
+        "disposition": "predicate_boundary",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "diadem_overgrowth",
+        "item": "item:diadem-of-songs",
+        "runes": [
+          "rune:overgrowth"
+        ],
+        "sources": [
+          "p72",
+          "p73"
+        ],
+        "section": "Diadem / Overgrowth",
+        "condition": "Diadem periodic heal uses caster max mana, not bonus HP; no direct HP coefficient from Overgrowth.",
+        "limit": "Indirect recipient state and targeting remain separate.",
+        "disposition": "predicate_boundary",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "circlet_overgrowth",
+        "item": "item:whispering-circlet",
+        "runes": [
+          "rune:overgrowth"
+        ],
+        "sources": [
+          "p72",
+          "p73"
+        ],
+        "section": "Harmony / Mana Charge / Overgrowth",
+        "condition": "Harmony scales from max mana and mana expenditure; health growth is neither mana nor an eligible expenditure.",
+        "limit": "No HP-to-mana conversion inferred.",
+        "disposition": "predicate_boundary",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "ardent_empowered",
+        "item": "item:ardent-censer",
+        "runes": [
+          "rune:empowered-attack"
+        ],
+        "sources": [
+          "p72",
+          "p73"
+        ],
+        "section": "Censer / Empowered Attack",
+        "condition": "An eligible other-ally heal/shield grants separate attack speed and basic-attack magic payload. Does not establish duplicate empowered proc.",
+        "limit": "Per-packet classification and consumption.",
+        "disposition": "event_source_limited",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "ardent_demolish",
+        "item": "item:ardent-censer",
+        "runes": [
+          "rune:demolish"
+        ],
+        "sources": [
+          "p73"
+        ],
+        "section": "Censer",
+        "condition": "Attack-speed buff and basic-attack bonus damage do not establish a change in the max-HP structure-damage coefficient.",
+        "limit": "Turret applicability and attack cadence separate.",
+        "disposition": "predicate_boundary",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "staff_alacrity",
+        "item": "item:staff-of-flowing-water",
+        "runes": [
+          "rune:legend-alacrity"
+        ],
+        "sources": [
+          "p72",
+          "p73"
+        ],
+        "section": "Rapids / Legend Alacrity",
+        "condition": "Rapids grants AP and ability haste, not attack speed. No direct AS coefficient is established from the buff.",
+        "limit": "Indirect champion-specific conversions excluded.",
+        "disposition": "predicate_boundary",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "staff_full_health",
+        "item": "item:staff-of-flowing-water",
+        "runes": [
+          "rune:bone-plating",
+          "rune:legend-bloodline"
+        ],
+        "sources": [
+          "p72",
+          "p73"
+        ],
+        "section": "Rapids / full-health trigger",
+        "condition": "7.2 expressly included healing at full HP; 7.3 rewrote magnitude and other-ally condition. Do not treat self-vamp or damage prevention as other-ally healing.",
+        "limit": "Full-HP continuity into 7.3 and qualifying effect classification.",
+        "disposition": "event_source_limited",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "redemption_ice",
+        "item": "item:redemption",
+        "runes": [
+          "rune:ice-overlord"
+        ],
+        "sources": [
+          "p72",
+          "p73"
+        ],
+        "section": "Redemption active / Salvation identity",
+        "condition": "7.2 active resolves delayed true damage and ally healing without an announced slow. Do not infer impairment from damage, or merge old periodic Redemption/Salvation or Adventure forms.",
+        "limit": "7.3 Salvation naming and current identity continuity unresolved.",
+        "disposition": "predicate_boundary",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "redemption_demolish",
+        "item": "item:redemption",
+        "runes": [
+          "rune:demolish"
+        ],
+        "sources": [
+          "p72"
+        ],
+        "section": "Redemption active",
+        "condition": "Enemy champion max-HP damage is not a structure-targeted attack. No shared coefficient from both using max HP.",
+        "limit": "Other historical Redemption forms and actual current availability separate.",
+        "disposition": "predicate_boundary",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "relic_first_strike",
+        "item": "item:relic-shield",
+        "runes": [
+          "rune:first-strike"
+        ],
+        "sources": [
+          "p70"
+        ],
+        "section": "Tribute",
+        "condition": "Tribute orb gold requires specified damage/execute or nearby-minion events with ally proximity. First Strike bonus gold is not named as a quest award.",
+        "limit": "Whether eligible rune damage also satisfies the attack/ability event and award timing.",
+        "disposition": "event_source_limited",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "relic_overgrowth",
+        "item": "item:relic-shield",
+        "runes": [
+          "rune:overgrowth"
+        ],
+        "sources": [
+          "p70",
+          "p72"
+        ],
+        "section": "Tribute / Overgrowth",
+        "condition": "Tribute execution and Overgrowth nearby death progression have different counters. Minion execution may supply a death event, not bonus growth per orb.",
+        "limit": "Nearby death radius/credit and exact current count.",
+        "disposition": "event_source_limited",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "plant_rules": [
+      {
+        "id": "botanist",
+        "rune": "rune:botanist",
+        "sources": [
+          "p71",
+          "p72"
+        ],
+        "conditions": [
+          "7.1 plant destruction award and empowered effects; Cryoblossom slow after stasis is a distinct event.",
+          "7.2 removes tower Soulflower bonus and raises fruit-break award from 25 to 30 gold."
+        ],
+        "limit": "Plant type, damage/CC attribution, other seasonal variants and exact current availability; no item gold or on-hit credit inferred."
+      },
+      {
+        "id": "seedjar",
+        "rune": "rune:ixtali-seedjar",
+        "sources": [
+          "p71"
+        ],
+        "conditions": [
+          "Own or allied hit on a plant drops a seed; pickup changes trinket temporarily. Historical 30s replacement and cooldown; earliest pickup 120s."
+        ],
+        "limit": "Plant maturity, ownership, trinket replacement restrictions and later patch continuity; trinket is not item active."
+      }
+    ],
+    "plant_prior_routed_review": [
+      {
+        "item": "item:black-mist-scythe",
+        "rune": "rune:botanist",
+        "disposition": "quest_credit_source_limited",
+        "sources": [
+          "p70",
+          "p71",
+          "p72"
+        ],
+        "condition": "Historical Tribute specifies eligible champion/structure damage and minion events, not plant or ward gold. Upgraded forms require separate evidence.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "item": "item:black-mist-scythe",
+        "rune": "rune:ixtali-seedjar",
+        "disposition": "quest_credit_source_limited",
+        "sources": [
+          "p70",
+          "p71",
+          "p72"
+        ],
+        "condition": "Historical Tribute specifies eligible champion/structure damage and minion events, not plant or ward gold. Upgraded forms require separate evidence.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "item": "item:blade-of-the-ruined-king",
+        "rune": "rune:botanist",
+        "disposition": "cc_attribution_or_coexistence_source_limited",
+        "sources": [
+          "p71",
+          "p72"
+        ],
+        "condition": "Plant-derived control is not automatically an item-applied slow or an independent champion attack; require actual attribution and positive item predicate.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "item": "item:bulwark-of-the-mountain",
+        "rune": "rune:botanist",
+        "disposition": "quest_credit_source_limited",
+        "sources": [
+          "p70",
+          "p71",
+          "p72"
+        ],
+        "condition": "Historical Tribute specifies eligible champion/structure damage and minion events, not plant or ward gold. Upgraded forms require separate evidence.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "item": "item:bulwark-of-the-mountain",
+        "rune": "rune:ixtali-seedjar",
+        "disposition": "quest_credit_source_limited",
+        "sources": [
+          "p70",
+          "p71",
+          "p72"
+        ],
+        "condition": "Historical Tribute specifies eligible champion/structure damage and minion events, not plant or ward gold. Upgraded forms require separate evidence.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "item": "item:dawnshroud",
+        "rune": "rune:botanist",
+        "disposition": "cc_attribution_or_coexistence_source_limited",
+        "sources": [
+          "p71",
+          "p72"
+        ],
+        "condition": "Plant-derived control is not automatically an item-applied slow or an independent champion attack; require actual attribution and positive item predicate.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "item": "item:duskblade-of-draktharr",
+        "rune": "rune:botanist",
+        "disposition": "cc_attribution_or_coexistence_source_limited",
+        "sources": [
+          "p71",
+          "p72"
+        ],
+        "condition": "Plant-derived control is not automatically an item-applied slow or an independent champion attack; require actual attribution and positive item predicate.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "item": "item:iceborn-gauntlet",
+        "rune": "rune:botanist",
+        "disposition": "cc_attribution_or_coexistence_source_limited",
+        "sources": [
+          "p71",
+          "p72"
+        ],
+        "condition": "Plant-derived control is not automatically an item-applied slow or an independent champion attack; require actual attribution and positive item predicate.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "item": "item:imperial-mandate",
+        "rune": "rune:botanist",
+        "disposition": "cc_attribution_or_coexistence_source_limited",
+        "sources": [
+          "p71",
+          "p72"
+        ],
+        "condition": "Plant-derived control is not automatically an item-applied slow or an independent champion attack; require actual attribution and positive item predicate.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "item": "item:rylai-s-crystal-scepter",
+        "rune": "rune:botanist",
+        "disposition": "cc_attribution_or_coexistence_source_limited",
+        "sources": [
+          "p71",
+          "p72"
+        ],
+        "condition": "Plant-derived control is not automatically an item-applied slow or an independent champion attack; require actual attribution and positive item predicate.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "item": "item:serylda-s-grudge",
+        "rune": "rune:botanist",
+        "disposition": "cc_attribution_or_coexistence_source_limited",
+        "sources": [
+          "p71",
+          "p72"
+        ],
+        "condition": "Plant-derived control is not automatically an item-applied slow or an independent champion attack; require actual attribution and positive item predicate.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "item": "item:spectral-sickle",
+        "rune": "rune:botanist",
+        "disposition": "quest_credit_source_limited",
+        "sources": [
+          "p70",
+          "p71",
+          "p72"
+        ],
+        "condition": "Historical Tribute specifies eligible champion/structure damage and minion events, not plant or ward gold. Upgraded forms require separate evidence.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "item": "item:spectral-sickle",
+        "rune": "rune:ixtali-seedjar",
+        "disposition": "quest_credit_source_limited",
+        "sources": [
+          "p70",
+          "p71",
+          "p72"
+        ],
+        "condition": "Historical Tribute specifies eligible champion/structure damage and minion events, not plant or ward gold. Upgraded forms require separate evidence.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "item": "item:stridebreaker",
+        "rune": "rune:botanist",
+        "disposition": "cc_attribution_or_coexistence_source_limited",
+        "sources": [
+          "p71",
+          "p72"
+        ],
+        "condition": "Plant-derived control is not automatically an item-applied slow or an independent champion attack; require actual attribution and positive item predicate.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "item": "item:winter-s-approach",
+        "rune": "rune:botanist",
+        "disposition": "transformation_boundary",
+        "sources": [
+          "p71",
+          "p72"
+        ],
+        "condition": "Do not attach Fimbulwinter shield to precursor; actual plant impairment attribution not established.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "item": "item:yordle-trap",
+        "rune": "rune:botanist",
+        "disposition": "catcher_event_or_economy_source_limited",
+        "sources": [
+          "p71",
+          "p72",
+          "p73"
+        ],
+        "condition": "Catcher requires owner slowing/immobilizing an enemy champion; inspired kill gold is separate from plant destruction or seed pickup.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "item": "item:yordle-trap",
+        "rune": "rune:ixtali-seedjar",
+        "disposition": "catcher_event_or_economy_source_limited",
+        "sources": [
+          "p71",
+          "p72",
+          "p73"
+        ],
+        "condition": "Catcher requires owner slowing/immobilizing an enemy champion; inspired kill gold is separate from plant destruction or seed pickup.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "item": "item:zeke-s-convergence",
+        "rune": "rune:botanist",
+        "disposition": "cc_attribution_or_coexistence_source_limited",
+        "sources": [
+          "p71",
+          "p72"
+        ],
+        "condition": "Plant-derived control is not automatically an item-applied slow or an independent champion attack; require actual attribution and positive item predicate.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "plant_residual_policy": "For remaining 332 pairs no specific item link is supported by the reviewed plant rules; ordinary stats and plant benefits may coexist, not proof of independence or noninteraction. No forced edges. Reopen on a named item predicate or actual same-scope evidence.",
+    "unlinked_policy": "3985 earlier no-specific-link pairs retain their bounded routing disposition; absence of a link is not proof of independence. No pair-by-pair exhaustive research claimed.",
+    "metrics": {
+      "historical_pairs": 9100,
+      "broad_reviewed": 1524,
+      "broad_signatures": 46,
+      "broad_dispositions": {
+        "generic_no_specific_link_in_reviewed_sources": 1508,
+        "conditional_input": 1,
+        "event_source_limited": 7,
+        "predicate_boundary": 8
+      },
+      "material_overlay_groups": 15,
+      "material_overlay_pairs": 16,
+      "plant_residual_reviewed": 332,
+      "plant_prior_routed_rechecked": 18,
+      "plant_by_rune": {
+        "rune:botanist": 161,
+        "rune:ixtali-seedjar": 171
+      },
+      "previous_targeted": 49,
+      "previous_coefficient": 979,
+      "previous_role_reviewed": 2231,
+      "previous_unlinked": 3985,
+      "unclassified_historical_pairs": 0,
+      "active_unreviewed_bounded_queue": 0,
+      "public_source_pages_reviewed": 4,
+      "new_special_pair_links": 0,
+      "new_verified_pair_results": 0,
+      "exact_current_admissions": 0
+    },
+    "prior_ci": {
+      "sha": "17b189c30c1d6abab4e36b588ef61b7e09363eda",
+      "runs": [
+        {
+          "name": "Suite core QA",
+          "id": 48708228493,
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48708228486,
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48708228510,
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48708228504,
+          "conclusion": "success"
+        }
+      ]
+    },
+    "remaining": "Exact-current effects, legality, empirical timing and all prior source-limited questions preserved; close only the bounded documentary queue after native CI.",
+    "runtime_activation_allowed": false,
+    "release_admitted": false
   }
 }
