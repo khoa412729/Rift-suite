@@ -56,3 +56,48 @@ class ItemPairResolutionTests(unittest.TestCase):
         self.assertTrue(r["empirical_deferred"])
         self.assertTrue(all("not established" in x["remaining"] or "Do not credit" in x["remaining"]
                             for x in r["relations"] if x["family"] == "attack_counter"))
+
+    def test_expanded_families_scope_and_pair_conservation(self):
+        r = self.r
+        catalog = set(self.d["item_rift_scope"]["catalog_ids"])
+        exp = r["family_expansion"]
+        keys = set()
+        all_pairs = {tuple(sorted((x["producer"], x["consumer"]))) for x in r["relations"]}
+        exclusions = {tuple(sorted((a,b))) for g in r["purchase_groups"]
+                      for a,b in combinations(g["members"], 2)}
+        for f in exp["families"]:
+            self.assertIn(f["context"], {"same_owner", "opposing", "allied_attackers"})
+            self.assertFalse(f["current_admission"])
+            self.assertIsNone(f["actual_result"])
+            self.assertTrue(f["remaining"].strip())
+            for group in ("producers", "consumers"):
+                self.assertEqual(len(f[group]), len({x["entity_id"] for x in f[group]}))
+                for x in f[group]:
+                    self.assertIn(x["entity_id"], catalog)
+                    claim = self.claims[x["claim_id"]]
+                    self.assertEqual((claim["entity_id"], claim["patch"], claim["field"]),
+                                     (x["entity_id"], x["source_patch"], "effect.rule"))
+            count = 0
+            for a in f["producers"]:
+                for b in f["consumers"]:
+                    a_id,b_id = a["entity_id"],b["entity_id"]
+                    if a_id == b_id:
+                        continue
+                    k = (f["id"], f["context"], a_id, b_id)
+                    self.assertNotIn(k, keys)
+                    keys.add(k)
+                    all_pairs.add(tuple(sorted((a_id,b_id))))
+                    count += 1
+            self.assertEqual(count, exp["metrics"]["by_family"][f["id"]])
+        m = exp["metrics"]
+        self.assertEqual(len(exp["families"]), m["family_count"])
+        self.assertEqual(len(keys), m["generated_directional_questions"])
+        self.assertEqual(len(all_pairs), m["unique_component_pairs_including_first_batch"])
+        self.assertEqual(len(all_pairs | exclusions), m["unique_pairs_with_any_purchase_or_component_reference"])
+        self.assertEqual(len(all_pairs | exclusions) + m["not_mapped_in_pinned_universe"],
+                         r["stats"]["distinct_pair_universe"])
+        self.assertNotIn("item:fimbulwinter", catalog)
+        self.assertTrue(any("Fimbulwinter" in s for g in r["purchase_groups"] for s in g["unmapped_source_names"]))
+        self.assertEqual(r["stats"]["historical_exclusion_pairs"], 49)
+        self.assertEqual(m["new_current_verified_fields"], 0)
+

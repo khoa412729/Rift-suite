@@ -34,11 +34,11 @@
         "item:muramana",
         "item:archangel-s-staff",
         "item:seraph-s-embrace",
-        "item:winter-s-approach",
-        "item:fimbulwinter"
+        "item:winter-s-approach"
       ],
       "unmapped_source_names": [
-        "Sapphire Crystal (not in pinned catalog)"
+        "Sapphire Crystal (not in pinned catalog)",
+        "Fimbulwinter (historical source member; absent from pinned catalog, separate from Winter's Approach) as unjoined source identity"
       ],
       "rule_ref": "purchase_groups",
       "source_patch": "7.0",
@@ -158,7 +158,7 @@
         "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
         "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209"
       ],
-      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "relation": "Documented extra or secondary on-hit delivery may reach this consumer's on-hit damage component.",
       "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
       "status": "conditional_component_relation",
       "actual_result": null,
@@ -174,7 +174,7 @@
         "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
         "accel-7.3-item-wit-s-end-effect-rule-20261209"
       ],
-      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "relation": "Documented extra or secondary on-hit delivery may reach this consumer's on-hit damage component.",
       "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
       "status": "conditional_component_relation",
       "actual_result": null,
@@ -190,7 +190,7 @@
         "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
         "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209"
       ],
-      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "relation": "Documented extra or secondary on-hit delivery may reach this consumer's on-hit damage component.",
       "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
       "status": "conditional_component_relation",
       "actual_result": null,
@@ -206,11 +206,17 @@
         "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
         "accel-7.3-item-terminus-effect-rule-20261209"
       ],
-      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "relation": "Documented extra or secondary on-hit delivery may reach Terminus Shadow damage; the 7.3 Terminus section describes Shadow separately from Juxtaposition stacks.",
       "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
       "status": "conditional_component_relation",
       "actual_result": null,
-      "current_admission": false
+      "current_admission": false,
+      "supplemental_source": {
+        "source_id": "riot_global",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Terminus / Shadow"
+      }
     },
     {
       "id": "attack_counter|guinsoo-s-rageblade|kraken-slayer",
@@ -254,7 +260,7 @@
         "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
         "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209"
       ],
-      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "relation": "Documented extra or secondary on-hit delivery may reach this consumer's on-hit damage component.",
       "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
       "status": "conditional_component_relation",
       "actual_result": null,
@@ -270,7 +276,7 @@
         "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
         "accel-7.3-item-wit-s-end-effect-rule-20261209"
       ],
-      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "relation": "Documented extra or secondary on-hit delivery may reach this consumer's on-hit damage component.",
       "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
       "status": "conditional_component_relation",
       "actual_result": null,
@@ -286,7 +292,7 @@
         "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
         "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209"
       ],
-      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "relation": "Documented extra or secondary on-hit delivery may reach this consumer's on-hit damage component.",
       "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
       "status": "conditional_component_relation",
       "actual_result": null,
@@ -302,11 +308,17 @@
         "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
         "accel-7.3-item-terminus-effect-rule-20261209"
       ],
-      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "relation": "Documented extra or secondary on-hit delivery may reach Terminus Shadow damage; the 7.3 Terminus section describes Shadow separately from Juxtaposition stacks.",
       "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
       "status": "conditional_component_relation",
       "actual_result": null,
-      "current_admission": false
+      "current_admission": false,
+      "supplemental_source": {
+        "source_id": "riot_global",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Terminus / Shadow"
+      }
     },
     {
       "id": "attack_counter|dusk-and-dawn|kraken-slayer",
@@ -350,7 +362,7 @@
         "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
         "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209"
       ],
-      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "relation": "Documented extra or secondary on-hit delivery may reach this consumer's on-hit damage component.",
       "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
       "status": "conditional_component_relation",
       "actual_result": null,
@@ -366,7 +378,7 @@
         "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
         "accel-7.3-item-wit-s-end-effect-rule-20261209"
       ],
-      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "relation": "Documented extra or secondary on-hit delivery may reach this consumer's on-hit damage component.",
       "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
       "status": "conditional_component_relation",
       "actual_result": null,
@@ -382,7 +394,7 @@
         "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
         "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209"
       ],
-      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "relation": "Documented extra or secondary on-hit delivery may reach this consumer's on-hit damage component.",
       "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
       "status": "conditional_component_relation",
       "actual_result": null,
@@ -398,11 +410,17 @@
         "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
         "accel-7.3-item-terminus-effect-rule-20261209"
       ],
-      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "relation": "Documented extra or secondary on-hit delivery may reach Terminus Shadow damage; the 7.3 Terminus section describes Shadow separately from Juxtaposition stacks.",
       "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
       "status": "conditional_component_relation",
       "actual_result": null,
-      "current_admission": false
+      "current_admission": false,
+      "supplemental_source": {
+        "source_id": "riot_global",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Terminus / Shadow"
+      }
     },
     {
       "id": "attack_counter|runaan-s-hurricane|kraken-slayer",
@@ -446,7 +464,7 @@
         "accel-7.3-item-statikk-shiv-effect-rule-20261209",
         "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209"
       ],
-      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "relation": "Documented extra or secondary on-hit delivery may reach this consumer's on-hit damage component.",
       "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
       "status": "conditional_component_relation",
       "actual_result": null,
@@ -462,7 +480,7 @@
         "accel-7.3-item-statikk-shiv-effect-rule-20261209",
         "accel-7.3-item-wit-s-end-effect-rule-20261209"
       ],
-      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "relation": "Documented extra or secondary on-hit delivery may reach this consumer's on-hit damage component.",
       "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
       "status": "conditional_component_relation",
       "actual_result": null,
@@ -478,7 +496,7 @@
         "accel-7.3-item-statikk-shiv-effect-rule-20261209",
         "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209"
       ],
-      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "relation": "Documented extra or secondary on-hit delivery may reach this consumer's on-hit damage component.",
       "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
       "status": "conditional_component_relation",
       "actual_result": null,
@@ -494,11 +512,17 @@
         "accel-7.3-item-statikk-shiv-effect-rule-20261209",
         "accel-7.3-item-terminus-effect-rule-20261209"
       ],
-      "relation": "Producer supplies a documented extra or secondary on-hit opportunity; consumer has a documented on-hit damage component (Terminus Shadow only).",
+      "relation": "Documented extra or secondary on-hit delivery may reach Terminus Shadow damage; the 7.3 Terminus section describes Shadow separately from Juxtaposition stacks.",
       "remaining": "Per-target eligibility, snapshot, proc recursion, primary vs secondary timing and exact damage remain unknown.",
       "status": "conditional_component_relation",
       "actual_result": null,
-      "current_admission": false
+      "current_admission": false,
+      "supplemental_source": {
+        "source_id": "riot_global",
+        "source_patch": "7.3",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "section": "Terminus / Shadow"
+      }
     },
     {
       "id": "attack_counter|statikk-shiv|kraken-slayer",
@@ -542,7 +566,7 @@
         "accel-7.3-item-statikk-shiv-effect-rule-20261209",
         "accel-7.3-item-stormrazor-effect-rule-20261209"
       ],
-      "relation": "Both use Energized attack predicates; Shiv also has a documented extra charge component.",
+      "relation": "Both components use Energized attack predicates; their documented outputs differ.",
       "remaining": "Shared-charge implementation, consumption, simultaneous damage and movement bonus timing unknown.",
       "status": "conditional_component_relation",
       "actual_result": null,
@@ -873,7 +897,7 @@
     "catalog_identities": 175,
     "distinct_pair_universe": 15225,
     "purchase_groups": 8,
-    "historical_exclusion_pairs": 55,
+    "historical_exclusion_pairs": 49,
     "directional_component_relations": 45,
     "distinct_component_pairs": 45,
     "current_pair_admissions": 0
@@ -892,5 +916,1051 @@
   },
   "empirical_deferred": true,
   "runtime_activation_allowed": false,
-  "release_admitted": false
+  "release_admitted": false,
+  "family_expansion": {
+    "baseline": "f9c04fe0aeef84ef7776284eaa1addb6561c3ed1",
+    "previous_core_ci_failure": {
+      "run_id": 48616763991,
+      "reason": "Fimbulwinter source name not joined to pinned catalog; removed from projected members, retained in unmapped source list. No gate weakened."
+    },
+    "families": [
+      {
+        "id": "wounds_vs_healing",
+        "context": "opposing",
+        "producers": [
+          {
+            "entity_id": "item:mortal-reminder",
+            "claim_id": "accel-7.3-item-mortal-reminder-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:chempunk-chainsword",
+            "claim_id": "breadth-4.4-item-chempunk-chainsword-effect-rule-20261209",
+            "source_patch": "4.4"
+          },
+          {
+            "entity_id": "item:morellonomicon",
+            "claim_id": "breadth2-4.4-item-morellonomicon-effect-rule-20261209",
+            "source_patch": "4.4"
+          },
+          {
+            "entity_id": "item:oblivion-orb",
+            "claim_id": "breadth2-2.4-item-oblivion-orb-effect-rule-20261209",
+            "source_patch": "2.4"
+          },
+          {
+            "entity_id": "item:executioner-s-calling",
+            "claim_id": "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209",
+            "source_patch": "2.4"
+          },
+          {
+            "entity_id": "item:bramble-vest",
+            "claim_id": "itemdepth2-2.4-item-bramble-vest-effect-rule-20261209",
+            "source_patch": "2.4"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:bloodthirster",
+            "claim_id": "accel-7.3-item-bloodthirster-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:sundered-sky",
+            "claim_id": "breadth-6.0-item-sundered-sky-effect-rule-20261209",
+            "source_patch": "6.0"
+          },
+          {
+            "entity_id": "item:goredrinker",
+            "claim_id": "assetdepth-7.2-item-goredrinker-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:unending-despair",
+            "claim_id": "breadth2-7.0d-item-unending-despair-effect-rule-20261209",
+            "source_patch": "7.0d"
+          },
+          {
+            "entity_id": "item:warmog-s-armor",
+            "claim_id": "breadth-6.0-item-warmog-s-armor-effect-rule-20261209",
+            "source_patch": "6.0"
+          },
+          {
+            "entity_id": "item:diadem-of-songs",
+            "claim_id": "riftitem-7.3-item-diadem-of-songs-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:cryptbloom",
+            "claim_id": "itembreadth-7.2-item-cryptbloom-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:echoes-of-helia",
+            "claim_id": "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:dusk-and-dawn",
+            "claim_id": "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:harmonic-echo",
+            "claim_id": "wide4-7.0-item-harmonic-echo-effect-rule-20261209",
+            "source_patch": "7.0"
+          }
+        ],
+        "relation": "A healing reduction debuff and a healing output are relevant to the same recipient only when both predicates hold. Bloodthirster shield is downstream of eligible surplus healing, not itself a heal.",
+        "remaining": "Reduction strength, duration, recipient eligibility, item healing class, regen eligibility and order; no generalization of historic values.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "wounds_overlap",
+        "context": "allied_attackers",
+        "producers": [
+          {
+            "entity_id": "item:mortal-reminder",
+            "claim_id": "accel-7.3-item-mortal-reminder-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:chempunk-chainsword",
+            "claim_id": "breadth-4.4-item-chempunk-chainsword-effect-rule-20261209",
+            "source_patch": "4.4"
+          },
+          {
+            "entity_id": "item:morellonomicon",
+            "claim_id": "breadth2-4.4-item-morellonomicon-effect-rule-20261209",
+            "source_patch": "4.4"
+          },
+          {
+            "entity_id": "item:oblivion-orb",
+            "claim_id": "breadth2-2.4-item-oblivion-orb-effect-rule-20261209",
+            "source_patch": "2.4"
+          },
+          {
+            "entity_id": "item:executioner-s-calling",
+            "claim_id": "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209",
+            "source_patch": "2.4"
+          },
+          {
+            "entity_id": "item:bramble-vest",
+            "claim_id": "itemdepth2-2.4-item-bramble-vest-effect-rule-20261209",
+            "source_patch": "2.4"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:mortal-reminder",
+            "claim_id": "accel-7.3-item-mortal-reminder-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:chempunk-chainsword",
+            "claim_id": "breadth-4.4-item-chempunk-chainsword-effect-rule-20261209",
+            "source_patch": "4.4"
+          },
+          {
+            "entity_id": "item:morellonomicon",
+            "claim_id": "breadth2-4.4-item-morellonomicon-effect-rule-20261209",
+            "source_patch": "4.4"
+          },
+          {
+            "entity_id": "item:oblivion-orb",
+            "claim_id": "breadth2-2.4-item-oblivion-orb-effect-rule-20261209",
+            "source_patch": "2.4"
+          },
+          {
+            "entity_id": "item:executioner-s-calling",
+            "claim_id": "breadth2-2.4-item-executioner-s-calling-effect-rule-20261209",
+            "source_patch": "2.4"
+          },
+          {
+            "entity_id": "item:bramble-vest",
+            "claim_id": "itemdepth2-2.4-item-bramble-vest-effect-rule-20261209",
+            "source_patch": "2.4"
+          }
+        ],
+        "relation": "Different owners can present healing-reduction predicates against a common target; directional refresh questions are distinct from purchase restrictions.",
+        "remaining": "Strongest-only/additive/multiplicative law, independent duration, refresh and exact-current values unknown.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "anti_shield",
+        "context": "opposing",
+        "producers": [
+          {
+            "entity_id": "item:serpent-s-fang",
+            "claim_id": "breadth-4.4-item-serpent-s-fang-effect-rule-20261209",
+            "source_patch": "4.4"
+          },
+          {
+            "entity_id": "item:oceanid-s-trident",
+            "claim_id": "breadth-4.4-item-oceanid-s-trident-effect-rule-20261209",
+            "source_patch": "4.4"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:immortal-shieldbow",
+            "claim_id": "core-c2c3-7.3g-immortal-shieldbow-rule-20261209",
+            "source_patch": "7.3g"
+          },
+          {
+            "entity_id": "item:gargoyle-stoneplate",
+            "claim_id": "assetdepth-7.2-item-gargoyle-stoneplate-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "claim_id": "assetdepth-7.2-item-locket-of-the-iron-solari-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:bloodthirster",
+            "claim_id": "accel-7.3-item-bloodthirster-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:kaenic-rookern",
+            "claim_id": "itemdepth2-6.0-item-kaenic-rookern-effect-rule-20261209",
+            "source_patch": "6.0"
+          },
+          {
+            "entity_id": "item:chainlaced-crushers",
+            "claim_id": "parameter-7.2-item-chainlaced-crushers-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:armored-advance",
+            "claim_id": "parameter-7.2-item-armored-advance-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:eclipse",
+            "claim_id": "breadth-6.0-item-eclipse-effect-rule-20261209",
+            "source_patch": "6.0"
+          }
+        ],
+        "relation": "Historical first application and subsequent shield gain are separate suppression events; candidate shield outputs may be eligible. Typed shields retain type.",
+        "remaining": "Existing versus newly generated shields, threshold ordering, same-event shield application, suppression composition and exact-current coefficients unknown.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "anti_shield_overlap",
+        "context": "allied_attackers",
+        "producers": [
+          {
+            "entity_id": "item:serpent-s-fang",
+            "claim_id": "breadth-4.4-item-serpent-s-fang-effect-rule-20261209",
+            "source_patch": "4.4"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:oceanid-s-trident",
+            "claim_id": "breadth-4.4-item-oceanid-s-trident-effect-rule-20261209",
+            "source_patch": "4.4"
+          }
+        ],
+        "relation": "Two distinct suppression sources can target a common recipient; source trigger and application type differ.",
+        "remaining": "No confirmed stacking law, repeated first-application semantics or refresh behavior.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "shield_deferral",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:death-s-dance",
+            "claim_id": "core-c2c3-7.3-death-s-dance-rule-20261209",
+            "source_patch": "7.3"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:bloodthirster",
+            "claim_id": "accel-7.3-item-bloodthirster-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:kaenic-rookern",
+            "claim_id": "itemdepth2-6.0-item-kaenic-rookern-effect-rule-20261209",
+            "source_patch": "6.0"
+          },
+          {
+            "entity_id": "item:chainlaced-crushers",
+            "claim_id": "parameter-7.2-item-chainlaced-crushers-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:armored-advance",
+            "claim_id": "parameter-7.2-item-armored-advance-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:eclipse",
+            "claim_id": "breadth-6.0-item-eclipse-effect-rule-20261209",
+            "source_patch": "6.0"
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "claim_id": "assetdepth-7.2-item-locket-of-the-iron-solari-effect-rule-20261209",
+            "source_patch": "7.2"
+          }
+        ],
+        "relation": "Damage partitioning and shield absorption may contend for the same eligible event. Locket recipient must be the damage recipient.",
+        "remaining": "Order, typed shields, incoming damage source, true-damage ticks and storage basis unknown.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "shield_deferral_stasis",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:death-s-dance",
+            "claim_id": "core-c2c3-7.3-death-s-dance-rule-20261209",
+            "source_patch": "7.3"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:zhonya-s-hourglass",
+            "claim_id": "assetdepth-7.2-item-zhonya-s-hourglass-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:seeker-s-armguard",
+            "claim_id": "assetdepth-7.2-item-seeker-s-armguard-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:guardian-angel",
+            "claim_id": "family-7.2-item-guardian-angel-effect-rule-20261209",
+            "source_patch": "7.2"
+          }
+        ],
+        "relation": "Stored damage may overlap stasis or resurrection; these are separate handlers, not a shield pool.",
+        "remaining": "Whether ticks pause, are prevented or cleared, death ordering and cooldown unknown.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "crit_defense",
+        "context": "opposing",
+        "producers": [
+          {
+            "entity_id": "item:infinity-edge",
+            "claim_id": "accel-7.3-item-infinity-edge-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:runaan-s-hurricane",
+            "claim_id": "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:fiendhunter-bolts",
+            "claim_id": "riftitem-7.3-item-fiendhunter-bolts-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:sundered-sky",
+            "claim_id": "riftitem-5.2-item-sundered-sky-effect-rule-20261209",
+            "source_patch": "5.2"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:randuin-s-omen",
+            "claim_id": "breadth-5.0-item-randuin-s-omen-effect-rule-20261209",
+            "source_patch": "5.0"
+          },
+          {
+            "entity_id": "item:plated-steelcaps",
+            "claim_id": "assetdepth-7.2-item-plated-steelcaps-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:armored-advance",
+            "claim_id": "parameter-7.2-item-armored-advance-effect-rule-20261209",
+            "source_patch": "7.2"
+          }
+        ],
+        "relation": "Critical damage, attack damage and separate on-hit components need distinct eligibility checks for defensive handlers.",
+        "remaining": "Critical component eligibility, Randuin storage basis and current passive continuity, bolt-specific handling and flat/percent order unknown.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "attack_speed_slow",
+        "context": "opposing",
+        "producers": [
+          {
+            "entity_id": "item:frozen-heart",
+            "claim_id": "core-c2c3-7.3-frozen-heart-rule-20261209",
+            "source_patch": "7.3"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:guinsoo-s-rageblade",
+            "claim_id": "core-c2c3-7.3-guinsoo-s-rageblade-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:phantom-dancer",
+            "claim_id": "accel-7.3-item-phantom-dancer-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:experimental-hexplate",
+            "claim_id": "itembreadth-7.0-item-experimental-hexplate-effect-rule-20261209",
+            "source_patch": "7.0"
+          },
+          {
+            "entity_id": "item:yun-tal-wildarrows",
+            "claim_id": "riftitem-7.3-item-yun-tal-wildarrows-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:fiendhunter-bolts",
+            "claim_id": "riftitem-7.3-item-fiendhunter-bolts-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:ardent-censer",
+            "claim_id": "riftitem-7.3-item-ardent-censer-effect-rule-20261209",
+            "source_patch": "7.3"
+          }
+        ],
+        "relation": "Aura speed reduction may affect frequency of attacks benefiting from speed modifiers; proc counters remain separate from attack frequency.",
+        "remaining": "Attack speed slow ordering, cap override and recipient context; Ardent buff recipient must be aura target.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "magic_shred_vs_resist",
+        "context": "opposing",
+        "producers": [
+          {
+            "entity_id": "item:bloodletter-s-curse",
+            "claim_id": "family-7.2-item-bloodletter-s-curse-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:malignance",
+            "claim_id": "breadth-6.1-item-malignance-effect-rule-20261209",
+            "source_patch": "6.1"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:force-of-nature",
+            "claim_id": "breadth2-7.3-item-force-of-nature-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:amaranth-s-twinguard",
+            "claim_id": "breadth2-7.3-item-amaranth-s-twinguard-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:terminus",
+            "claim_id": "accel-7.3-item-terminus-effect-rule-20261209",
+            "source_patch": "7.3"
+          }
+        ],
+        "relation": "Target MR changes and defensive resistance grants may affect resolved magic damage.",
+        "remaining": "Allocation of flat/percentage changes, first-hit benefit, negative resistance, simultaneous stack grant and current values unknown.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "magic_shred_overlap",
+        "context": "allied_attackers",
+        "producers": [
+          {
+            "entity_id": "item:bloodletter-s-curse",
+            "claim_id": "family-7.2-item-bloodletter-s-curse-effect-rule-20261209",
+            "source_patch": "7.2"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:malignance",
+            "claim_id": "breadth-6.1-item-malignance-effect-rule-20261209",
+            "source_patch": "6.1"
+          }
+        ],
+        "relation": "Target percentage MR reduction and ground-effect flat reduction may share a target.",
+        "remaining": "Order, stack cap across owners, simultaneous debuff and patch continuity unknown.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "armor_shred_vs_resist",
+        "context": "opposing",
+        "producers": [
+          {
+            "entity_id": "item:black-cleaver",
+            "claim_id": "breadth-7.1g-item-black-cleaver-effect-rule-20261209",
+            "source_patch": "7.1g"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:amaranth-s-twinguard",
+            "claim_id": "breadth2-7.3-item-amaranth-s-twinguard-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:terminus",
+            "claim_id": "accel-7.3-item-terminus-effect-rule-20261209",
+            "source_patch": "7.3"
+          }
+        ],
+        "relation": "Target armor reduction and defensive armor grants may alter damage basis.",
+        "remaining": "First-hit sampling, cap and base/bonus allocation unknown.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "magic_amp_delivery",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:abyssal-mask",
+            "claim_id": "itembreadth-7.3-item-abyssal-mask-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:riftmaker",
+            "claim_id": "family-7.2-item-riftmaker-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:liandry-s-torment",
+            "claim_id": "family-7.2-item-liandry-s-torment-effect-rule-20261209",
+            "source_patch": "7.2"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:blackfire-torch",
+            "claim_id": "family-7.2-item-blackfire-torch-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:nashor-s-tooth",
+            "claim_id": "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:wit-s-end",
+            "claim_id": "accel-7.3-item-wit-s-end-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:luden-s-echo",
+            "claim_id": "targeted-7.3-item-luden-s-echo-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:stormsurge",
+            "claim_id": "family-7.2-item-stormsurge-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:sunfire-aegis",
+            "claim_id": "targeted-7.3-item-sunfire-aegis-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:runaan-s-hurricane",
+            "claim_id": "itembreadth-7.3-item-runaan-s-hurricane-effect-rule-20261209",
+            "source_patch": "7.3"
+          }
+        ],
+        "relation": "Damage amplifiers can be relevant only for eligible damage components; Runaan's physical bolt is excluded from Abyssal magic-only amplification, but a separately eligible magic on-hit may be relevant.",
+        "remaining": "Damage-class checks, item proc eligibility, proximity, snapshot and modifier composition unknown.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ally_heal_sources",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:harmonic-echo",
+            "claim_id": "assetdepth-7.3-item-harmonic-echo-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:diadem-of-songs",
+            "claim_id": "riftitem-7.3-item-diadem-of-songs-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:cryptbloom",
+            "claim_id": "itembreadth-7.2-item-cryptbloom-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "claim_id": "assetdepth-7.2-item-locket-of-the-iron-solari-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:redemption",
+            "claim_id": "assetdepth-7.2-item-redemption-effect-rule-20261209",
+            "source_patch": "7.2"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:ardent-censer",
+            "claim_id": "riftitem-7.3-item-ardent-censer-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:staff-of-flowing-water",
+            "claim_id": "riftitem-7.3-item-staff-of-flowing-water-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:echoes-of-helia",
+            "claim_id": "itembreadth-7.3-item-echoes-of-helia-effect-rule-20261209",
+            "source_patch": "7.3"
+          }
+        ],
+        "relation": "Ally-directed output may meet a different item's other-ally predicate if item-origin healing/shielding qualifies.",
+        "remaining": "Recursive procs, same event dispatch, recipient targeting and Redemption variant scope remain unresolved.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "health_growth_scaling",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:heartsteel",
+            "claim_id": "breadth-5.0-item-heartsteel-effect-rule-20261209",
+            "source_patch": "5.0"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:warmog-s-armor",
+            "claim_id": "breadth-6.0-item-warmog-s-armor-effect-rule-20261209",
+            "source_patch": "6.0"
+          },
+          {
+            "entity_id": "item:titanic-hydra",
+            "claim_id": "breadth-5.0-item-titanic-hydra-effect-rule-20261209",
+            "source_patch": "5.0"
+          },
+          {
+            "entity_id": "item:overlord-s-bloodmail",
+            "claim_id": "breadth2-7.0d-item-overlord-s-bloodmail-effect-rule-20261209",
+            "source_patch": "7.0d"
+          },
+          {
+            "entity_id": "item:riftmaker",
+            "claim_id": "family-7.2-item-riftmaker-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:kaenic-rookern",
+            "claim_id": "itemdepth2-6.0-item-kaenic-rookern-effect-rule-20261209",
+            "source_patch": "6.0"
+          },
+          {
+            "entity_id": "item:gargoyle-stoneplate",
+            "claim_id": "assetdepth-7.2-item-gargoyle-stoneplate-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:unending-despair",
+            "claim_id": "breadth2-7.0d-item-unending-despair-effect-rule-20261209",
+            "source_patch": "7.0d"
+          },
+          {
+            "entity_id": "item:sunfire-aegis",
+            "claim_id": "targeted-7.3-item-sunfire-aegis-effect-rule-20261209",
+            "source_patch": "7.3"
+          }
+        ],
+        "relation": "Permanent maximum-health growth and health-dependent effects share a stat dependency only when the growth belongs to the specified base/bonus health bucket.",
+        "remaining": "Current growth rate, bonus-health classification, snapshot and patch continuity unknown; Titanic Colossus removed in 7.0d, no revival inferred.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ap_scaling",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:rabadon-s-deathcap",
+            "claim_id": "family-7.2-item-rabadon-s-deathcap-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:riftmaker",
+            "claim_id": "family-7.2-item-riftmaker-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:staff-of-flowing-water",
+            "claim_id": "riftitem-7.3-item-staff-of-flowing-water-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:blackfire-torch",
+            "claim_id": "family-7.2-item-blackfire-torch-effect-rule-20261209",
+            "source_patch": "7.2"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:nashor-s-tooth",
+            "claim_id": "targeted-7.3-item-nashor-s-tooth-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:luden-s-echo",
+            "claim_id": "targeted-7.3-item-luden-s-echo-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:stormsurge",
+            "claim_id": "family-7.2-item-stormsurge-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:dusk-and-dawn",
+            "claim_id": "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:cryptbloom",
+            "claim_id": "itembreadth-7.2-item-cryptbloom-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:lich-bane",
+            "claim_id": "family-7.2-item-lich-bane-effect-rule-20261209",
+            "source_patch": "7.2"
+          }
+        ],
+        "relation": "AP changes may affect a component scaling with the corresponding total or bonus AP input.",
+        "remaining": "Exact AP bucket, buff recipient, cap and snapshot unknown; mixed patch values not combined as live data.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "cc_event_chain",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:serylda-s-grudge",
+            "claim_id": "itembreadth-7.3-item-serylda-s-grudge-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:stridebreaker",
+            "claim_id": "itemdepth2-7.2-item-stridebreaker-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:zeke-s-convergence",
+            "claim_id": "itembreadth-7.3-item-zeke-s-convergence-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:blade-of-the-ruined-king",
+            "claim_id": "core-c2c3-7.3-blade-of-the-ruined-king-rule-20261209",
+            "source_patch": "7.3"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:imperial-mandate",
+            "claim_id": "assetdepth-7.3-item-imperial-mandate-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:dawnshroud",
+            "claim_id": "itemdepth2-4.0-item-dawnshroud-effect-rule-20261209",
+            "source_patch": "4.0"
+          }
+        ],
+        "relation": "Slows and immobilizations are distinct CC predicates. Mandate is a candidate for eligible CC; a slow alone does not establish Dawnshroud immobilization eligibility.",
+        "remaining": "Item-origin CC eligibility, target class, timing, exact Dawnshroud trigger after reworks unknown; no automatic proc.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "stasis_active_window",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:zhonya-s-hourglass",
+            "claim_id": "assetdepth-7.2-item-zhonya-s-hourglass-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:seeker-s-armguard",
+            "claim_id": "assetdepth-7.2-item-seeker-s-armguard-effect-rule-20261209",
+            "source_patch": "7.2"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:goredrinker",
+            "claim_id": "assetdepth-7.2-item-goredrinker-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:galeforce",
+            "claim_id": "assetdepth-7.2-item-galeforce-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:hextech-rocketbelt",
+            "claim_id": "assetdepth-7.2-item-hextech-rocketbelt-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:redemption",
+            "claim_id": "assetdepth-7.2-item-redemption-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:shurelya-s-battlesong",
+            "claim_id": "assetdepth-7.2-item-shurelya-s-battlesong-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "claim_id": "assetdepth-7.2-item-locket-of-the-iron-solari-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:quicksilver-sash",
+            "claim_id": "assetdepth-7.2-item-quicksilver-sash-effect-rule-20261209",
+            "source_patch": "7.2"
+          }
+        ],
+        "relation": "Stasis announcement disables item use during the window; whether particular item coexistence/queued effect is legal is separate.",
+        "remaining": "Current purchase and active slot legality, already-cast effects and special dead-cast Redemption exception not established.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "crit_counter",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:yun-tal-wildarrows",
+            "claim_id": "riftitem-7.3-item-yun-tal-wildarrows-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:fiendhunter-bolts",
+            "claim_id": "riftitem-7.3-item-fiendhunter-bolts-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:sundered-sky",
+            "claim_id": "riftitem-5.2-item-sundered-sky-effect-rule-20261209",
+            "source_patch": "5.2"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:infinity-edge",
+            "claim_id": "accel-7.3-item-infinity-edge-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:navori-quickblades",
+            "claim_id": "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209",
+            "source_patch": "7.1b"
+          },
+          {
+            "entity_id": "item:kraken-slayer",
+            "claim_id": "accel-7.3-item-kraken-slayer-effect-rule-20261209",
+            "source_patch": "7.3"
+          }
+        ],
+        "relation": "Crit chance, forced crit branches, attack-count triggers and ability cooldown reduction are separate predicates.",
+        "remaining": "Actual crit sampling, counter eligibility, special multipliers and cooldown scope unknown; Navori basic ability reduction does not imply item cooldown.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "item_haste_boundary",
+        "context": "same_owner",
+        "producers": [
+          {
+            "entity_id": "item:staff-of-flowing-water",
+            "claim_id": "riftitem-7.3-item-staff-of-flowing-water-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:malignance",
+            "claim_id": "breadth-6.1-item-malignance-effect-rule-20261209",
+            "source_patch": "6.1"
+          },
+          {
+            "entity_id": "item:navori-quickblades",
+            "claim_id": "breadth2-7.1b-item-navori-quickblades-effect-rule-20261209",
+            "source_patch": "7.1b"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:unending-despair",
+            "claim_id": "breadth2-7.0d-item-unending-despair-effect-rule-20261209",
+            "source_patch": "7.0d"
+          }
+        ],
+        "relation": "Ability haste and basic ability cooldown effects are not item haste. Historical Unending Despair explicitly excludes item haste for its periodic trigger.",
+        "remaining": "Current periodic rule and any other haste interactions remain unverified.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "spell_shield_vs_items",
+        "context": "opposing",
+        "producers": [
+          {
+            "entity_id": "item:banshee-s-veil",
+            "claim_id": "family-7.2-item-banshee-s-veil-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:verdant-barrier",
+            "claim_id": "family-7.2-item-verdant-barrier-effect-rule-20261209",
+            "source_patch": "7.2"
+          }
+        ],
+        "consumers": [
+          {
+            "entity_id": "item:luden-s-echo",
+            "claim_id": "targeted-7.3-item-luden-s-echo-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:blackfire-torch",
+            "claim_id": "family-7.2-item-blackfire-torch-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:stormsurge",
+            "claim_id": "family-7.2-item-stormsurge-effect-rule-20261209",
+            "source_patch": "7.2"
+          },
+          {
+            "entity_id": "item:dusk-and-dawn",
+            "claim_id": "targeted-7.3-item-dusk-and-dawn-effect-rule-20261209",
+            "source_patch": "7.3"
+          },
+          {
+            "entity_id": "item:hextech-rocketbelt",
+            "claim_id": "assetdepth-7.2-item-hextech-rocketbelt-effect-rule-20261209",
+            "source_patch": "7.2"
+          }
+        ],
+        "relation": "Annul blocks an eligible enemy ability, not an arbitrary numerical damage pool; item-generated damage eligibility is a separate question.",
+        "remaining": "Whether source spell denial suppresses derived item proc, item-only damage classification and multi-part handling unknown.",
+        "status": "conditional_family_candidate",
+        "actual_result": null,
+        "current_admission": false
+      }
+    ],
+    "policy": "Cartesian expansion only within manually selected component families and declared actor context; every member references existing ledger rule. This is a compressed candidate question index, not individually resolved interactions or legal builds. Same-identity cases omitted; cross-family overlap retained by context and family. Current patch continuity and full shop catalog not asserted.",
+    "source_reconciliation": [
+      {
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "patch": "7.0",
+        "finding": "Eight purchase families confirmed; Fimbulwinter is source member outside pinned identity denominator."
+      },
+      {
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "patch": "7.3",
+        "finding": "Separate extra on-hit dispatch, Shadow damage, Juxtaposition stacks and critical eligible secondary bolts; do not count each as a separate attack."
+      },
+      {
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+        "patch": "7.3g",
+        "finding": "Censer granted attack speed revised to 25%; Rageblade base attack speed revised to 25%; no generalized trigger changes inferred."
+      },
+      {
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+        "patch": "7.3h",
+        "finding": "BORK melee ratio changed from 8% to 9%; preserve historical lineage gap and owner evidence, no full mechanic carry-forward."
+      }
+    ],
+    "metrics": {
+      "family_count": 20,
+      "generated_directional_questions": 255,
+      "by_family": {
+        "wounds_vs_healing": 60,
+        "wounds_overlap": 30,
+        "anti_shield": 16,
+        "anti_shield_overlap": 1,
+        "shield_deferral": 6,
+        "shield_deferral_stasis": 3,
+        "crit_defense": 12,
+        "attack_speed_slow": 6,
+        "magic_shred_vs_resist": 6,
+        "magic_shred_overlap": 1,
+        "armor_shred_vs_resist": 2,
+        "magic_amp_delivery": 21,
+        "ally_heal_sources": 15,
+        "health_growth_scaling": 8,
+        "ap_scaling": 24,
+        "cc_event_chain": 8,
+        "stasis_active_window": 14,
+        "crit_counter": 9,
+        "item_haste_boundary": 3,
+        "spell_shield_vs_items": 10
+      },
+      "unique_component_pairs_including_first_batch": 275,
+      "unique_pairs_with_any_purchase_or_component_reference": 323,
+      "not_mapped_in_pinned_universe": 14902,
+      "external_distinct_pages_reviewed": 4,
+      "actual_source_read_attempts": null,
+      "new_current_verified_fields": 0,
+      "provider_tokens": null,
+      "latency": null
+    }
+  }
 }
