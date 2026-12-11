@@ -384,6 +384,10 @@
         {
           "file": "evidence/owner_client_tooltip_intake_2026-12-11_items2.json",
           "check": "Owner corrected lock causes: Giáp Chân Bất Tử already selected in bottom build row; Tear-derived transformed forms require 700 stacks and automatically upgrade; possession limit 1 remains separate. Per-icon ID mapping pending."
+        },
+        {
+          "file": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+          "check": "Items 3 second batch: 69/220 reviewed, 29 named item/forms, 28 assigned recipes, 12 complementary scrolls; 151 pending. No canonical admission."
         }
       ],
       "next_action": "C3 standard Summoner's Rift only: review remaining main gameplay sections, classify historical/shop availability and variants, close numeric/trigger/interaction gaps; never import AAA/ARAM/Adventure-only items or values; no patch carry-forward."
