@@ -430,3 +430,63 @@ class MasterYiFirstBatchTests(unittest.TestCase):
         self.assertEqual(x["metrics"]["structural_negative"], sum(not z["guards"]["declared_rune_structure_valid"] or z["guards"]["duplicate_spell_identity"] or bool(z["guards"]["historical_purchase_conflicts"]) for z in x["loadouts"]))
         self.assertFalse(x["runtime_activation_allowed"] or x["release_admitted"])
         self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")
+
+    def test_master_yi_total_documentary_acceptance(self):
+        from itertools import combinations
+        b = load("management/backlog.json")["active_development"]
+        x = b["master_yi_total_documentary_acceptance"]
+        m = x["metrics"]
+        ledger = {r["id"] for r in load("knowledge/research.json")["records"]}
+        ids = b["master_yi_ledger_integration"]["added_claim_ids"] + b["master_yi_individual_depth"]["added_claim_ids"]
+        self.assertEqual(len(ids), m["ledger_additions"])
+        self.assertEqual(len(set(ids)), len(ids))
+        self.assertTrue(set(ids) <= ledger)
+        questions = b["master_yi_individual_depth"]["questions"]
+        self.assertEqual(len(questions), m["individual_questions"])
+        self.assertEqual(sum(q["state"] == "reference_addressed" for q in questions), m["individual_reference_addressed"])
+        self.assertEqual(sum(q["state"] == "source_limited" for q in questions), m["individual_source_limited"])
+        self.assertTrue(all(q["residual"] and not q["exact_current_admitted"] for q in questions))
+        pairs = b["master_yi_documentary_pairs_item_start"]["pairs"]
+        self.assertEqual(len(pairs), m["internal_pairs"])
+        self.assertEqual({p["pair"] for p in pairs}, {"+".join(z) for z in combinations("PQWER", 2)})
+        self.assertEqual(sum(p["state"] == "conditional_reference" for p in pairs), m["conditional_pairs"])
+        self.assertEqual(sum(p["state"] == "source_limited" for p in pairs), m["source_limited_pairs"])
+        self.assertTrue(all(p["residual"] and p["actual_result"] is None and not p["exact_current_admitted"] for p in pairs))
+        d = b["master_yi_multi_component_exception_review"]
+        self.assertEqual(len(d["scenario_depth"]), m["scenarios"])
+        self.assertEqual(sum(len(z["precedence"]) for z in d["scenario_depth"]), m["precedence_edges"])
+        for z in d["scenario_depth"]:
+            edges = [tuple(e) for e in z["precedence"]]
+            self.assertEqual(len(edges), len(set(edges)))
+            nodes = {n for edge in edges for n in edge}
+            done = set()
+            while nodes - done:
+                ready = {n for n in nodes - done if all(v != n or u in done for u, v in edges)}
+                self.assertTrue(ready, "cyclic conditional precedence: " + z["scenario_id"])
+                done.update(ready)
+        self.assertEqual(m["acyclic_scenarios"], len(d["scenario_depth"]))
+        self.assertEqual(len(d["loadouts"]), m["loadouts"])
+        for z in d["loadouts"]:
+            self.assertEqual(len(z["items"]), len(set(z["items"])))
+            self.assertEqual(len(z["runes"]), len(set(z["runes"])))
+            self.assertFalse(z["guards"]["duplicate_item_identity"])
+            self.assertEqual(z["owner"], "Yi")
+            self.assertIsNone(z["guards"]["current_legal"])
+        self.assertEqual(x["partition"], d["routing_overlay"]["partition"])
+        self.assertEqual(sum(x["partition"].values()), m["nominal_triples"])
+        self.assertEqual(m["item_catalog"], len(b["master_yi_item_role_depth"]["identity_routes"]))
+        self.assertEqual(m["item_targeted"] + m["item_residual"], m["item_catalog"])
+        self.assertEqual(m["runes"], len(b["master_yi_rune_documentary_review"]["rows"]))
+        self.assertEqual(m["spell_identities"], len(b["master_yi_spell_documentary_review"]["rows"]))
+        self.assertEqual(m["families"], len(b["master_yi_multi_component_family_review"]["families"]))
+        self.assertEqual(m["slots"], len(b["master_yi_first_batch"]["slots"]))
+        self.assertEqual(m["stat_families"], len(b["master_yi_individual_depth"]["stat_endpoints"]))
+        self.assertEqual({c["name"] for c in x["verified_ci"]}, {"Suite core QA", "Suite strategy QA", "Suite laboratory QA", "Suite Yi Lab QA"})
+        self.assertEqual(len(x["verified_ci"]), 4)
+        self.assertTrue(all(c["head_sha"] == x["baseline"] and c["conclusion"] == "success" for c in x["verified_ci"]))
+        self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")
+        self.assertTrue(x["external_empirical_deferred"] and x["source_limited_retained"])
+        for key in ("all_possible_sources_exhausted", "all_current_mechanics_verified", "inter_champion_expanded", "runtime_activation_allowed", "release_admitted"):
+            self.assertFalse(x[key])
+        self.assertEqual(m["exact_current_admissions"], 0)
+        self.assertEqual(m["verified_gameplay"], 0)

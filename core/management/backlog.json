@@ -865,9 +865,9 @@
     "active_batch": "C1/C2 Master Yi individual research",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "master_yi_multi_component_exception_review_candidate_native_ci_pending",
+    "status": "master_yi_bounded_documentary_scope_accepted_at_verified_baseline",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact CI, QA remaining named event/ownership/version guards; close bounded Yi documentary scope when ready, not empirical verification.",
+    "next": "Reuse the accepted bounded reference method on the next individual champion according to existing roadmap; do not expand champion × champion. Reopen Yi only on new accessible permitted source or owner evidence addressing named residual, or an actual regression.",
     "tested_commit": "82138b04dc410fc94cae49bed3deedb07b09deae",
     "core_ci": 48725422164,
     "acceleration": {
@@ -19493,9 +19493,134 @@
       "runtime_activation_allowed": false,
       "release_admitted": false,
       "acceptance": {
-        "state": "exception_depth_candidate",
-        "next": "Verify CI, finish bounded documentary acceptance with explicit residuals and correction; only reopen on new named evidence."
+        "state": "bounded_documentary_technical_accepted",
+        "next": "Retain named residuals; reopen only for new permitted evidence. Total documentary QA receipt follows.",
+        "verified_commit": "4f4959267a0fbc096cf10049de7bc4efe6738024",
+        "verified_ci": [
+          {
+            "name": "Suite core QA",
+            "id": 48745703379,
+            "head_sha": "4f4959267a0fbc096cf10049de7bc4efe6738024",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48745703377,
+            "head_sha": "4f4959267a0fbc096cf10049de7bc4efe6738024",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48745703368,
+            "head_sha": "4f4959267a0fbc096cf10049de7bc4efe6738024",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48745703427,
+            "head_sha": "4f4959267a0fbc096cf10049de7bc4efe6738024",
+            "conclusion": "success"
+          }
+        ]
       }
+    },
+    "master_yi_total_documentary_acceptance": {
+      "date": "2026-12-11",
+      "baseline": "4f4959267a0fbc096cf10049de7bc4efe6738024",
+      "scope": "Core Master Yi individual reference, P/Q/W/E/R, all intra-skill pairs, historical catalog items/runes/spells and same-owner multi-component event families. Standard 5v5 research only; no inter-champion certification.",
+      "state": "bounded_documentary_scope_accepted_at_verified_baseline",
+      "verified_ci": [
+        {
+          "name": "Suite core QA",
+          "id": 48745703379,
+          "head_sha": "4f4959267a0fbc096cf10049de7bc4efe6738024",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48745703377,
+          "head_sha": "4f4959267a0fbc096cf10049de7bc4efe6738024",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48745703368,
+          "head_sha": "4f4959267a0fbc096cf10049de7bc4efe6738024",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48745703427,
+          "head_sha": "4f4959267a0fbc096cf10049de7bc4efe6738024",
+          "conclusion": "success"
+        }
+      ],
+      "metrics": {
+        "stat_families": 8,
+        "slots": 5,
+        "ledger_additions": 50,
+        "individual_questions": 15,
+        "individual_reference_addressed": 9,
+        "individual_source_limited": 6,
+        "internal_pairs": 10,
+        "conditional_pairs": 7,
+        "source_limited_pairs": 3,
+        "item_catalog": 175,
+        "item_targeted": 52,
+        "item_residual": 123,
+        "noncatalog_candidates": 2,
+        "runes": 52,
+        "spell_identities": 9,
+        "families": 14,
+        "scenarios": 18,
+        "precedence_edges": 62,
+        "acyclic_scenarios": 18,
+        "loadouts": 7,
+        "structural_negative": 1,
+        "nominal_triples": 81900,
+        "exact_current_admissions": 0,
+        "verified_gameplay": 0
+      },
+      "partition": {
+        "shared_family_candidate": 24531,
+        "bridge_question": 34535,
+        "one_edge_only": 19590,
+        "no_mapped_edge": 3244
+      },
+      "host_qa": {
+        "ledger_ids_unique_and_resolved": true,
+        "documentary_claim_pointer_missing": 0,
+        "item_partition_disjoint_complete": true,
+        "all_precedence_graphs_acyclic_and_edges_unique": true,
+        "loadout_duplicate_items_and_runes": 0,
+        "method": "Independent static checks against exact GitHub files; native baseline CI separate. New regression assertions must pass CI at the receipt commit."
+      },
+      "residuals": {
+        "individual": "15 named residuals; 6 source-limited questions; inherited-only base/growth parameters and patch continuity retained.",
+        "internal_pairs": "P+W, Q+W, Q+E source-limited; seven conditional pairs retain residuals.",
+        "items": "Historical 175 identities plus two separately reviewed candidates; item availability, event multiplicity, R cripple distinction, Runaan purchase and trigger, Q/W/P timings, E eligibility remain scoped or unknown.",
+        "runes": "P/Q stack dedup, E true damage eligibility, thresholds and event order.",
+        "spells": "Arena Teleport capture excluded; standard 7.3h 180s cooldown only; current legality, channel, target, cast windows, pending effects and credit unresolved.",
+        "multi_component": [
+          "attack/on-hit multiplicity P and Q marks; no recursive event",
+          "E true packet modifier and vamp eligibility",
+          "cooldown sampling and competing refund order",
+          "shield/heal/deferred damage ordering and threshold",
+          "CC subclass and cast legality",
+          "same-owner actual purchase/selection legality and patch continuity",
+          "Teleport standard channel and target detail"
+        ],
+        "topology": "81,900 is a nominal routing partition, not individual triple adjudication, exhaustive legal configurations, or proof that unmapped edges cannot exist."
+      },
+      "next": "Reuse the accepted bounded reference method on the next individual champion according to existing roadmap; do not expand champion × champion. Reopen Yi only on new accessible permitted source or owner evidence addressing named residual, or an actual regression.",
+      "all_possible_sources_exhausted": false,
+      "all_current_mechanics_verified": false,
+      "source_limited_retained": true,
+      "external_empirical_deferred": true,
+      "inter_champion_expanded": false,
+      "runtime_activation_allowed": false,
+      "release_admitted": false,
+      "rollback": "Revert receipt commit only; preserve previously verified reference work and protected pins."
     }
   }
 }
