@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "patch": "7.3g",
+  "lane": "finished_static",
+  "pool": [
+    "Blade of the Ruined King",
+    "Wit's End",
+    "Death's Dance",
+    "Trinity Force",
+    "Black Cleaver",
+    "Terminus"
+  ],
+  "budgets": [
+    3000,
+    6500,
+    9500
+  ],
+  "max_items": 3,
+  "level": 13,
+  "e_rank": 4,
+  "r_rank": 3,
+  "targets": {
+    "light": {
+      "max_hp": 5000,
+      "armor": 60,
+      "mr": 45
+    },
+    "heavy": {
+      "max_hp": 8000,
+      "armor": 180,
+      "mr": 100
+    }
+  },
+  "burst_ms": 2000,
+  "duration_ms": 6000,
+  "incoming": {
+    "physical": 1000,
+    "magic": 500,
+    "true": 0
+  }
+}

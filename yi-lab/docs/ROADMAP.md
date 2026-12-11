@@ -16,3 +16,5 @@ M0 acceptance: deterministic unique IDs, complete cross-product over imported sl
 M1.9c checkpoint: registered software debt accepted within supported scenario-interface scope; M1 full evidence acceptance still blocked by B01–B04. Do not count software acceptance as game accuracy, release approval or interaction coverage. Remaining work: source-history reconciliation, unlearned R / passive retarget / Q proc / W true damage model cases, real recordings, independent review and calibration. M2 research may be planned, but no verified expansion is implied.
 
 M2.1 research inventory started in parallel with M1 evidence remediation; no release gate relaxation. See docs/M2_RESEARCH.md.
+
+M5 v0.1 internal pilot: bounded static item subset comparisons by budget and synthetic target, using the supported scenario API; see M5_BUILD_OPTIMIZER.md. Named effects, crit, rune/spell integration, full purchase-path optimization and actual accuracy remain open. No M2 expansion or release approval.

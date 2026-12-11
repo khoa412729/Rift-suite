@@ -47,3 +47,5 @@ M2.6 mapping: `python -m yilab.champion_mapping` (or `--champion Jax`). Generic 
 Generic mechanism regression pack: `python -m yilab.mechanism_fixtures`. Reports generic fixture associations only, no named champion results.
 
 M2.7: explicit `spell_shield`, `directional`/`directional_side`, `periodic_damage`, `stack_mark`, `resistance_buff` scenario actions. Generic fixture pack expanded to 29 cases. These are partial synthetic policies, not named champion implementations.
+
+M5 bounded internal build research: `python -m yilab.build_optimizer examples/build_optimizer.json`. Static stat projections using the pinned 7.3g data and existing scenario API; item effects explicitly omitted, no live legality or game accuracy. See docs/M5_BUILD_OPTIMIZER.md.
