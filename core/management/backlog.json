@@ -412,6 +412,10 @@
         {
           "file": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
           "check": "Items 1–3 inventory reconciliation: 177 identity candidates; 175/175 historical strict IDs linked; 382 unit-matched numeric comparisons; 212 component candidates, 12 unresolved/conflicting. No canonical or gameplay admission."
+        },
+        {
+          "file": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+          "check": "Items 3 documentary reconciliation: 224/224 component candidate occurrences, 604 effect field dispositions, 144 additional ledger comparisons, 188 original change/gap routes, 28 conditional rules; direct named incidence only. No canonical or runtime admission."
         }
       ],
       "next_action": "C3 standard Summoner's Rift only: review remaining main gameplay sections, classify historical/shop availability and variants, close numeric/trigger/interaction gaps; never import AAA/ARAM/Adventure-only items or values; no patch carry-forward."
