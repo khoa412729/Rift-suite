@@ -862,12 +862,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C3/C4 item x item documentary mechanism families",
+    "active_batch": "C3/C4 item x rune documentary preparation",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "temporal_event_expansion_candidate_native_ci_pending",
+    "status": "item_rune_prepared_candidate_native_ci_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact CI, then targeted source-backed residual review and material-family closure (unknown versus irrelevant, no forced exhaustive pairing). Prioritize high-impact unresolved ordering/stacking and owner evidence; do not count new links as resolved mechanics.",
+    "next": "Start IR1/IR2 by concrete root role predicates, not per-pair research. Verify candidate CI; preserve 97 prior source-limited item-pair cases and reopen only on material evidence.",
     "tested_commit": "18a19c54bb0e8c60f5e571949a259d02fa5f1514",
     "core_ci": 48607382104,
     "acceleration": {
@@ -2678,6 +2678,383 @@
         "state": "targeted_semantic_repairs_candidate",
         "next": "Verify exact four native QA workflows. Reopen affected item-pair question only on material documentary evidence; carry QA correction overlay and named unresolved predicates into item x rune research. No runtime/scoring/pin/release changes."
       }
+    },
+    "item_rune_preparation": {
+      "baseline": "91fcca3fcd95847326f95d9d4970a38440d18054",
+      "state": "prepared_candidate_native_ci_pending",
+      "scope": {
+        "game": "wild_rift",
+        "map": "summoners_rift",
+        "mode": "standard_balance",
+        "region": "global",
+        "target_patch": "7.3h"
+      },
+      "policy": "Routing only; historical catalog pairs are not legal builds or verified interactions. Positive roles and patch/variant checks precede source-backed promotion. No implied irrelevance for unrouted pairs.",
+      "inputs": {
+        "items": "knowledge/consumer_demand.json#item_rift_scope.catalog_ids",
+        "runes": "knowledge/consumer_demand.json#rune_pair_resolution.catalog",
+        "rune_components": "knowledge/consumer_demand.json#rune_pair_resolution.components",
+        "item_pools": "knowledge/item_pair_resolution.json#root_rule_expansion,scaling_context_expansion,temporal_event_expansion",
+        "mandatory_qa_overlay": "knowledge/item_pair_resolution.json#qa_review",
+        "combat": "knowledge/consumer_demand.json#combat_resolution",
+        "owner": "evidence/owner_client_tooltip_intake_2026-12-10.json"
+      },
+      "projection": "Union item pool member keys after owner stat additions and QA repairs; match rune component tags, cross product per family, deduplicate by item/rune IDs. No per-pair rows. Independent routing only, no historical count rewrite.",
+      "routes": [
+        {
+          "id": "attack_delivery",
+          "rune_component_tags": [
+            "attack",
+            "as",
+            "charge",
+            "multi_event"
+          ],
+          "item_pool_ids": [
+            "attack_speed",
+            "personal_attack_speed_effect",
+            "attack_speed_slow",
+            "on_hit",
+            "extra_on_hit",
+            "attack_counter_events",
+            "attack_cd_recovery",
+            "energized_items",
+            "secondary_delivery",
+            "target_range_change",
+            "crit_chance",
+            "ordinary_crit_multiplier",
+            "special_crit",
+            "crit_growth"
+          ],
+          "rune_count": 18,
+          "item_count": 37,
+          "candidate_incidence": 666,
+          "question": "Attack versus on-hit, secondary delivery, counters, crit eligibility."
+        },
+        {
+          "id": "damage_amp_threshold",
+          "rune_component_tags": [
+            "amp",
+            "damage",
+            "threshold",
+            "enemy_threshold",
+            "own_threshold"
+          ],
+          "item_pool_ids": [
+            "personal_combat_amp",
+            "target_magic_amp",
+            "true_damage_packet",
+            "true_modifier",
+            "crit_defense",
+            "basic_attack_defense",
+            "periodic_enemy_damage",
+            "combat_ramp"
+          ],
+          "rune_count": 25,
+          "item_count": 14,
+          "candidate_incidence": 350,
+          "question": "Damage class, threshold sampling, true damage exceptions."
+        },
+        {
+          "id": "adaptive_stats",
+          "rune_component_tags": [
+            "adaptive"
+          ],
+          "item_pool_ids": [
+            "ad_stat",
+            "ap_stat",
+            "ap_amplifier",
+            "ap_damage_coeff",
+            "ap_heal_coeff",
+            "bonus_ad_damage_coeff",
+            "bonus_ad_defense_coeff",
+            "total_ad_damage_coeff",
+            "total_ad_heal_coeff"
+          ],
+          "rune_count": 6,
+          "item_count": 92,
+          "candidate_incidence": 552,
+          "question": "Adaptive selection, total/bonus AD, AP, normal aggregation."
+        },
+        {
+          "id": "health_scaling",
+          "rune_component_tags": [
+            "health",
+            "threshold",
+            "own_threshold",
+            "enemy_threshold",
+            "turret"
+          ],
+          "item_pool_ids": [
+            "health_stat",
+            "health_shield_max",
+            "health_shield_bonus",
+            "health_damage_bonus",
+            "health_damage_own_max",
+            "health_heal_own_max",
+            "health_damage_target_max",
+            "health_damage_target_current",
+            "health_damage_target_bonus"
+          ],
+          "rune_count": 13,
+          "item_count": 66,
+          "candidate_incidence": 858,
+          "question": "Own/target, bonus/max/current HP, structures."
+        },
+        {
+          "id": "mana",
+          "rune_component_tags": [
+            "resource"
+          ],
+          "item_pool_ids": [
+            "mana_stat",
+            "max_mana_to_ad",
+            "max_mana_to_damage",
+            "max_mana_to_ap",
+            "max_mana_to_shield",
+            "max_mana_to_ally_heal",
+            "max_mana_to_heal_shield_power",
+            "mana_charge_events",
+            "mana_refund",
+            "mana_spend_heal"
+          ],
+          "rune_count": 3,
+          "item_count": 16,
+          "candidate_incidence": 48,
+          "question": "Capacity, restoration, gross/net cost, refunds, charges."
+        },
+        {
+          "id": "heal_shield",
+          "rune_component_tags": [
+            "heal",
+            "shield",
+            "ally_heal",
+            "ally_shield",
+            "sustain_amp",
+            "damage_vamp",
+            "damage_reactive"
+          ],
+          "item_pool_ids": [
+            "lifesteal",
+            "omnivamp",
+            "wounds",
+            "wounds_extra",
+            "heal_shield_power",
+            "self_shield",
+            "other_ally_effect",
+            "ally_protection",
+            "shield_suppression",
+            "periodic_ally_heal",
+            "ally_heal_chain_source",
+            "damage_after_heal_chain",
+            "ally_ap_haste_buff",
+            "ally_as_onhit_buff",
+            "combat_exit_recovery"
+          ],
+          "rune_count": 13,
+          "item_count": 34,
+          "candidate_incidence": 442,
+          "question": "Self/ally/opponent roles, vamp eligibility, amplification, recursion."
+        },
+        {
+          "id": "resistance_defense",
+          "rune_component_tags": [
+            "defense",
+            "resist",
+            "resist_scale",
+            "damage_reactive"
+          ],
+          "item_pool_ids": [
+            "armor",
+            "magic_resistance",
+            "flat_armor_pen",
+            "percent_armor_pen",
+            "flat_magic_pen",
+            "percent_magic_pen",
+            "armor_shred",
+            "mr_shred",
+            "resistance_ramp",
+            "basic_attack_defense",
+            "crit_defense"
+          ],
+          "rune_count": 7,
+          "item_count": 53,
+          "candidate_incidence": 371,
+          "question": "Resistance, penetration order and damage defense."
+        },
+        {
+          "id": "cc",
+          "rune_component_tags": [
+            "cc",
+            "cc_trigger",
+            "tenacity",
+            "slow",
+            "slow_resist",
+            "damage_reactive"
+          ],
+          "item_pool_ids": [
+            "slow_delivery",
+            "tenacity_stat",
+            "slow_resistance",
+            "self_cleanse",
+            "ally_cleanse",
+            "immobilization_response",
+            "cc_mark",
+            "spell_denial",
+            "cc_haste"
+          ],
+          "rune_count": 10,
+          "item_count": 19,
+          "candidate_incidence": 190,
+          "question": "Slow, immobilization, cleanse, tenacity, marks, blocked events."
+        },
+        {
+          "id": "movement",
+          "rune_component_tags": [
+            "speed",
+            "speed_amp",
+            "relocation",
+            "charge"
+          ],
+          "item_pool_ids": [
+            "movement_stat",
+            "personal_movement_effect",
+            "ally_movement_effect",
+            "energized_items"
+          ],
+          "rune_count": 8,
+          "item_count": 32,
+          "candidate_incidence": 256,
+          "question": "Movement stacking, caps, travel/blink, charge."
+        },
+        {
+          "id": "cooldown",
+          "rune_component_tags": [
+            "haste",
+            "cooldown_refund",
+            "takedown"
+          ],
+          "item_pool_ids": [
+            "ability_haste_stat",
+            "ultimate_haste",
+            "basic_haste",
+            "cc_haste",
+            "attack_cd_recovery",
+            "basic_ability_cast_trigger",
+            "takedown_effect"
+          ],
+          "rune_count": 11,
+          "item_count": 62,
+          "candidate_incidence": 682,
+          "question": "Ability versus item cooldown, refunds and attribution."
+        },
+        {
+          "id": "takedown_combat",
+          "rune_component_tags": [
+            "takedown",
+            "multi_event"
+          ],
+          "item_pool_ids": [
+            "takedown_effect",
+            "enemy_death_branch",
+            "combat_ramp",
+            "combat_exit_recovery",
+            "attack_counter_events",
+            "periodic_enemy_damage"
+          ],
+          "rune_count": 18,
+          "item_count": 27,
+          "candidate_incidence": 486,
+          "question": "Kill/assist, combat clocks, order, reset and stack decay."
+        }
+      ],
+      "context_review": {
+        "special_runes": [
+          "rune:botanist",
+          "rune:demolish",
+          "rune:hextech-flashtraption",
+          "rune:ixtali-seedjar",
+          "rune:sudden-impact",
+          "rune:zombie-ward"
+        ],
+        "policy": "Plant/vision/economy/structure/relocation separately; review exact item system rules and identity availability. Same-owner, ally and opponent direction; champion-specific and empirical deferred."
+      },
+      "metrics": {
+        "historical_items": 175,
+        "historical_runes": 52,
+        "historical_pair_universe": 9100,
+        "routing_families": 11,
+        "distinct_initial_candidate_pairs": 3783,
+        "overlapping_family_incidences": 1118,
+        "remaining_not_routed_by_initial_families": 5317,
+        "items_in_initial_routes": 167,
+        "runes_in_initial_routes": 50,
+        "unrouted_rune_ids": [
+          "rune:botanist",
+          "rune:ixtali-seedjar"
+        ],
+        "special_context_runes": 6,
+        "exact_current_admissions": 0,
+        "documentary_pairs_resolved_in_preparation": 0
+      },
+      "stages": [
+        {
+          "id": "IR1",
+          "work": "Verify catalog, exact source locators and QA overlay; positive role/predicate candidates and conflicts.",
+          "acceptance": "175/52 identities dispositioned; owner precedence, corrected pools, source scope and variants explicit."
+        },
+        {
+          "id": "IR2",
+          "work": "Attack delivery, damage/defense, sustain and shared quantitative roots.",
+          "acceptance": "Predicates, channels, coefficients, limits linked to sources or precise source limits; no inferred order."
+        },
+        {
+          "id": "IR3",
+          "work": "Movement/CC, cooldown, resources, takedowns, economy/vision/structures; ally/opponent contexts.",
+          "acceptance": "Distinct context keys, no assumed recursion, item versus ability haste, conditional arithmetic only."
+        },
+        {
+          "id": "IR4",
+          "work": "Residual classification, deduplication, QA.",
+          "acceptance": "Conserve 9100 historical pairs in disjoint dispositions; bounded queue reviewed; unknown not absence; regression and exact CI."
+        }
+      ],
+      "source_priority": [
+        "owner-confirmed visible same-scope fields",
+        "Riot exact mode/patch",
+        "scoped community factual evidence",
+        "inherited pinned references"
+      ],
+      "gates": {
+        "runtime": false,
+        "scoring_change": false,
+        "canonical_admission": false,
+        "release": false,
+        "client_tests_deferred": true,
+        "champion_specific_deferred": true
+      },
+      "prior_ci": [
+        {
+          "name": "Core",
+          "id": 48703975941,
+          "conclusion": "success"
+        },
+        {
+          "name": "Yi Lab",
+          "id": 48703975928,
+          "conclusion": "success"
+        },
+        {
+          "name": "Laboratory",
+          "id": 48703975949,
+          "conclusion": "success"
+        },
+        {
+          "name": "Strategy",
+          "id": 48703975931,
+          "conclusion": "success"
+        }
+      ],
+      "next": "Start IR1/IR2 by concrete root role predicates, not per-pair research. Verify candidate CI; preserve 97 prior source-limited item-pair cases and reopen only on material evidence."
     }
   }
 }
