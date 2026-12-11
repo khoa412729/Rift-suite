@@ -242,3 +242,34 @@ class MasterYiFirstBatchTests(unittest.TestCase):
         self.assertEqual(x["metrics"]["unreviewed_catalog"], 0)
         self.assertFalse(x["runtime_activation_allowed"] or x["release_admitted"])
         self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")
+
+    def test_yi_rune_documentary_review(self):
+        b = load("management/backlog.json")["active_development"]
+        x = b["master_yi_rune_documentary_review"]
+        d = load("knowledge/consumer_demand.json")["rune_pair_resolution"]
+        o = load("evidence/owner_client_tooltip_intake_2026-12-10.json")
+        owner = {}
+        for f in next(z for z in o["folders"] if z["name"] == "Runes")["files"]:
+            for e in f.get("sample", {}).get("entities", []):
+                i = o["reconciliation"]["identity_aliases"].get(e["entity_candidate"], {}).get("entity_id")
+                if i:
+                    owner.setdefault(i, set()).add((f["id"], e["entity_candidate"]))
+        l = load("knowledge/research.json")["records"]
+        self.assertEqual(len(x["rows"]), 52)
+        self.assertEqual({r["rune_id"] for r in x["rows"]}, set(d["catalog"]))
+        for r in x["rows"]:
+            i = r["rune_id"]
+            self.assertEqual(r["components"], d["components"][i])
+            self.assertEqual({(p["file_id"], p["label"]) for p in r["owner_refs"]}, owner[i])
+            self.assertEqual(set(r["historical_rule_ids"]), {z["id"] for z in l if z["entity_id"] == i and z["field"] == "effect.rule"})
+            self.assertTrue(r["slots"] and set(r["slots"]) <= set("PQWER"))
+            self.assertTrue(r["finding"] and r["residual"])
+            self.assertFalse(r["current_admission"])
+            self.assertIsNone(r["actual_result"])
+        self.assertEqual(x["metrics"]["slot_links"], sum(len(r["slots"]) for r in x["rows"]))
+        self.assertEqual(x["metrics"]["owner_matched"], 52)
+        self.assertEqual(x["metrics"]["unreviewed"], 0)
+        self.assertFalse(x["runtime_activation_allowed"] or x["release_admitted"])
+        self.assertEqual(b["champion_phase_scope"]["inter_champion"]["status"], "deferred")
+        self.assertTrue(x["external_empirical_deferred"])
+        self.assertEqual(b["master_yi_item_documentary_qa"]["acceptance"]["verified_commit"], x["baseline"])

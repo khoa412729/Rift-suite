@@ -865,9 +865,9 @@
     "active_batch": "C1/C2 Master Yi individual research",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "master_yi_individual_depth_candidate_native_ci_pending",
+    "status": "master_yi_rune_documentary_review_candidate_native_ci_pending",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact candidate CI. Resolve remaining documentary individual source paths if evidence exists, then accept bounded individual slice with explicit source-limited/empirical residuals. Deepen ten intra-champion pair routes before Yi×item/rune/spell; no Tướng×Tướng.",
+    "next": "Verify Yi × rune CI, then targeted reference follow-up if actionable; Yi × spell and same-owner multi-component. No inter-champion expansion.",
     "tested_commit": "82138b04dc410fc94cae49bed3deedb07b09deae",
     "core_ci": 48725422164,
     "acceleration": {
@@ -14143,13 +14143,1536 @@
         "verified_gameplay": 0
       },
       "acceptance": {
-        "state": "bounded_documentary_acceptance_candidate",
+        "state": "bounded_documentary_technical_accepted",
         "catalog_complete": true,
         "scope": "Existing 175 historic identities and 2 separately reviewed candidates; all prior targeted and remaining receipts linked; new source followups dispositioned; no exhaustive all-sources or live correctness claim",
-        "native_qa": "pending exact candidate CI",
+        "native_qa": "4/4 exact SHA success",
         "reopen": "new permitted source addressing named event/identity conflict; no routine external empirical work; source-limited fields not blocking next documentary phase after native CI",
         "remaining": "R cripple vs specific AS slow, Runaan purchase, W/Q/P event identity and timing, proc multiplicity, actual current scope and ordering; no selected gameplay results",
-        "next": "Yi × rune after technical acceptance"
+        "next": "Yi × rune after technical acceptance",
+        "verified_commit": "dd6ef47bdc9db4c3e1c349565af8a86f451eb08a",
+        "verified_ci": [
+          {
+            "name": "Suite core QA",
+            "id": 48734664128,
+            "head_sha": "dd6ef47bdc9db4c3e1c349565af8a86f451eb08a",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48734664029,
+            "head_sha": "dd6ef47bdc9db4c3e1c349565af8a86f451eb08a",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48734664024,
+            "head_sha": "dd6ef47bdc9db4c3e1c349565af8a86f451eb08a",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48734664271,
+            "head_sha": "dd6ef47bdc9db4c3e1c349565af8a86f451eb08a",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "external_empirical_deferred": true,
+      "runtime_activation_allowed": false,
+      "release_admitted": false
+    },
+    "master_yi_rune_documentary_review": {
+      "date": "2026-12-11",
+      "baseline": "dd6ef47bdc9db4c3e1c349565af8a86f451eb08a",
+      "scope": "52 historical rune identities matched to owner-supplied current build-editor fields; native Yi only, standard Rift candidate scope. Reuse existing rune component inventory, no exact current admission.",
+      "source_policy": "Owner tooltip priority for visible fields; historical ledger separately scoped, Yi addendum unversioned. No fresh source reads or empirical claim.",
+      "source_paths": [
+        "core/knowledge/consumer_demand.json#rune_pair_resolution",
+        "core/evidence/owner_client_tooltip_intake_2026-12-10.json",
+        "core/knowledge/research.json"
+      ],
+      "prior_ci": [
+        {
+          "name": "Suite core QA",
+          "id": 48734664128,
+          "head_sha": "dd6ef47bdc9db4c3e1c349565af8a86f451eb08a",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite strategy QA",
+          "id": 48734664029,
+          "head_sha": "dd6ef47bdc9db4c3e1c349565af8a86f451eb08a",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite Yi Lab QA",
+          "id": 48734664024,
+          "head_sha": "dd6ef47bdc9db4c3e1c349565af8a86f451eb08a",
+          "conclusion": "success"
+        },
+        {
+          "name": "Suite laboratory QA",
+          "id": 48734664271,
+          "head_sha": "dd6ef47bdc9db4c3e1c349565af8a86f451eb08a",
+          "conclusion": "success"
+        }
+      ],
+      "rows": [
+        {
+          "rune_id": "rune:absolute-focus",
+          "slots": [
+            "P",
+            "Q",
+            "W",
+            "E"
+          ],
+          "finding": "Own HP >70% gates adaptive stats; W heal can cross threshold and alter later stat sample.",
+          "residual": "HP sampling, adaptive conversion, E AD bucket.",
+          "components": [
+            "adaptive",
+            "threshold",
+            "own_threshold"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1P6PibI0SDCSFvEXWo6rqafUX_mqBksuz",
+              "label": "Tập Trung Tuyệt Đối / Absolute Focus"
+            }
+          ],
+          "historical_rule_ids": [
+            "core-c2c3-7.3g-absolute-focus-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:aery",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "finding": "Q and eligible attacks candidate enemy dispatch; W self-heal does not establish ally shield. Return gate separate.",
+          "residual": "P secondary, Q marks, E attribution and return timing.",
+          "components": [
+            "damage",
+            "shield",
+            "multi_event",
+            "ally_shield"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "16iDn2m3mfN6y-o44gvaiznmY9SLvSeP7",
+              "label": "Aery"
+            }
+          ],
+          "historical_rule_ids": [
+            "parameter-7.3b-rune-aery-effect-rule-20261209",
+            "runes2-7.2-rune-aery-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:arcane-comet",
+          "slots": [
+            "Q"
+          ],
+          "finding": "Q ability damage candidate launch; repeated marks not guaranteed separate launches.",
+          "residual": "Launch cooldown, projectile credit and E class.",
+          "components": [
+            "damage",
+            "multi_event"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "16iDn2m3mfN6y-o44gvaiznmY9SLvSeP7",
+              "label": "Thiên Thạch Bí Ẩn / Arcane Comet"
+            }
+          ],
+          "historical_rule_ids": [
+            "parameter-7.2-rune-arcane-comet-effect-rule-20261209",
+            "runes2-5.1-rune-arcane-comet-effect-rule-20261209",
+            "runes2-6.0-rune-arcane-comet-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:axiom-arcanist",
+          "slots": [
+            "R"
+          ],
+          "finding": "No native R damage/heal/shield to amplify; eligible takedown reduces remaining R cooldown by 7%, distinct from R basic reset.",
+          "residual": "Active cooldown clock, rank and order.",
+          "components": [
+            "amp",
+            "haste",
+            "takedown",
+            "cooldown_refund"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1fcIcY7VwfhKKGqN7D5UknuaGr0SzvfOT",
+              "label": "Bậc Thầy Nguyên Tố"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-6.3a-axiom-arcanist-effect-rule-20261209",
+            "runes2-6.3c-rune-axiom-arcanist-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:battle-zeal",
+          "slots": [
+            "Q",
+            "E"
+          ],
+          "finding": "Three 1.4% champion-combat steps give 4.2% eligible basic ability amp; Q candidate, not blanket attacks or E true damage.",
+          "residual": "Combat timing, Q sample, E eligibility.",
+          "components": [
+            "amp",
+            "multi_event"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "15IZ6UO36tKjYtOLQ0M-aUpWvHWO76bPH",
+              "label": "Sĩ Khí"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-7.1-battle-zeal-effect-rule-20261209",
+            "runes1-7.2-battle-zeal-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:bone-plating",
+          "slots": [
+            "Q",
+            "W"
+          ],
+          "finding": "Incoming champion damage uses up to three protected hits including trigger in 1.5s; Q denial and W guard separate.",
+          "residual": "Packet grouping, mitigation order and DoT.",
+          "components": [
+            "defense",
+            "damage_reactive"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1YdLUCj7JOVl-UZoSnz_Xa3XDbNy9V4xe",
+              "label": "Giáp Cốt / Bone Plating"
+            }
+          ],
+          "historical_rule_ids": [
+            "parameter-2.3-rune-bone-plating-effect-rule-20261209",
+            "runes2-7.2-rune-bone-plating-effect-rule-20261209",
+            "runes3-4.1b-rune-bone-plating-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:botanist",
+          "slots": [
+            "W",
+            "R"
+          ],
+          "finding": "Plant healing and blast cone speed independent of casts, may alter W HP context and R movement.",
+          "residual": "Plant ownership, healing and speed caps.",
+          "components": [
+            "plant_vision"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1fcIcY7VwfhKKGqN7D5UknuaGr0SzvfOT",
+              "label": "Nhà Thực Vật Học / Botanist"
+            },
+            {
+              "file_id": "1QrQpAQMGZt1Z5t0SlzH_myzlbgnBWz8C",
+              "label": "Nhà Thực Vật Học / Botanist"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-7.1-botanist-effect-rule-20261209",
+            "runes1-7.2-botanist-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:brutal",
+          "slots": [
+            "P",
+            "E"
+          ],
+          "finding": "Champion basic attack on-hit 5+.06 bonus AD+.03 AP; E distinct true packet.",
+          "residual": "P secondary, order and Q exclusion.",
+          "components": [
+            "attack",
+            "damage"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "15IZ6UO36tKjYtOLQ0M-aUpWvHWO76bPH",
+              "label": "Tàn Bạo / Brutal"
+            }
+          ],
+          "historical_rule_ids": [
+            "parameter-7.2-rune-brutal-effect-rule-20261209",
+            "wide5-3.3-rune-brutal-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:celerity",
+          "slots": [
+            "R"
+          ],
+          "finding": "2% movement speed plus 7% amplification of bonuses; R bonus candidate, not multiplication of final capped speed.",
+          "residual": "Flat/percent buckets, caps and timing.",
+          "components": [
+            "speed",
+            "speed_amp"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1P6PibI0SDCSFvEXWo6rqafUX_mqBksuz",
+              "label": "Mau Lẹ / Celerity"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-6.3a-celerity-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:chain-assault",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "finding": "Q active ability damage candidate mark, next two eligible hits same champion; initial mark not assumed consumed by itself.",
+          "residual": "Mark order, Q per-cast dedup, P/E event class.",
+          "components": [
+            "damage",
+            "multi_event"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1eJOkDPHgAKmRRoucsMnrLZjJLS-A3yy5",
+              "label": "Liên Kích"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-6.3a-chain-assault-effect-rule-20261209",
+            "runes1-7.2-chain-assault-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:cheap-shot",
+          "slots": [
+            "R"
+          ],
+          "finding": "Requires movement-impaired enemy; R self immunity is not outgoing impairment.",
+          "residual": "External impairment credit and qualifying hit class.",
+          "components": [
+            "damage",
+            "cc_trigger"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1M5GV8cLJfKO1GWbr_FLvmP0odA8UC7e1",
+              "label": "Phát Bắn Đơn Giản / Cheap Shot"
+            }
+          ],
+          "historical_rule_ids": [
+            "breadth-4.3-rune-cheap-shot-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:conqueror",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "finding": "Distinct champion attack/ability hits, six stacks for six seconds; full melee 9% omnivamp distinct from W heal. E cast alone not damage.",
+          "residual": "P secondary/Q mark dedup, expiry, true damage vamp and stat sample.",
+          "components": [
+            "adaptive",
+            "multi_event",
+            "heal",
+            "damage_vamp"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1ysEXjZk-nrvTbV500zBm1QTkMmvyC8jm",
+              "label": "Chinh Phục / Conqueror"
+            }
+          ],
+          "historical_rule_ids": [
+            "core-c2c3-7.3-conqueror-rule-20261209",
+            "wide5-3.3-rune-conqueror-effect-rule-20261209",
+            "runes6-5.0-conqueror-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:coup-de-grace",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "finding": "Enemy HP below 40% grants 8% damage amp; separate Q, P physical and E true packets.",
+          "residual": "Threshold sample and true damage exclusions.",
+          "components": [
+            "amp",
+            "threshold",
+            "enemy_threshold"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "19HQ2fYeqE1nmDz2rjTQ6SDFlrHtHnmYl",
+              "label": "Nhát Chém Ân Huệ / Coup de Grace"
+            }
+          ],
+          "historical_rule_ids": [
+            "breadth-4.3-rune-coup-de-grace-effect-rule-20261209",
+            "breadth-5.2a-rune-coup-de-grace-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:courage-of-the-colossus",
+          "slots": [
+            "R"
+          ],
+          "finding": "Outgoing champion immobilization required; no native positive Yi trigger, R self immunity does not qualify.",
+          "residual": "External item immobilization credit and shield order.",
+          "components": [
+            "shield",
+            "cc_trigger"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "12OFUuqae9o8xyk_vXeRyzNnP41Jd3GAG",
+              "label": "Khổng Lồ Can Đảm / Courage of the Colossus"
+            }
+          ],
+          "historical_rule_ids": [
+            "breadth-7.2-rune-courage-of-the-colossus-effect-rule-20261209",
+            "runes1-4.3-courage-of-the-colossus-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:cut-down",
+          "slots": [
+            "P",
+            "E"
+          ],
+          "finding": "Enemy HP >60% gates 6.5% attack damage amp; not blanket Q spell amp.",
+          "residual": "Attack vs E rider, P and threshold sampling.",
+          "components": [
+            "attack",
+            "amp",
+            "threshold",
+            "enemy_threshold"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "19HQ2fYeqE1nmDz2rjTQ6SDFlrHtHnmYl",
+              "label": "Đốn Hạ / Cut Down"
+            }
+          ],
+          "historical_rule_ids": [
+            "breadth-7.2-rune-cut-down-effect-rule-20261209",
+            "breadth2-7.1-rune-cut-down-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:dark-harvest",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "R"
+          ],
+          "finding": "Enemy HP <50% gate; eligible takedown resets rune cooldown to 1s independently of R basic reset; soul distinct.",
+          "residual": "Lethal threshold, P/Q multiplicity and order.",
+          "components": [
+            "damage",
+            "takedown",
+            "multi_event",
+            "threshold",
+            "enemy_threshold"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1RPjcSQA1mp-bNL-QgmqQxnXPmwRbE_ym",
+              "label": "Thu Thập Hắc Ám / Dark Harvest"
+            }
+          ],
+          "historical_rule_ids": [
+            "parameter-7.2-rune-dark-harvest-effect-rule-20261209",
+            "runes1-6.3a-dark-harvest-effect-rule-20261209",
+            "runes2-6.3c-rune-dark-harvest-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:demolish",
+          "slots": [
+            "P",
+            "E",
+            "R"
+          ],
+          "finding": "Third turret attack, melee raw 85+.28 max HP; R AS changes opportunity not count; Q marks not turret attacks.",
+          "residual": "P secondary turret eligibility and E turret rider.",
+          "components": [
+            "attack",
+            "turret"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1A1E7V_fBURxm25YaMiYbfv0KCzKXvK3r",
+              "label": "Tàn Phá Hủy Diệt / Demolish"
+            }
+          ],
+          "historical_rule_ids": [
+            "accel-7.3-rune-demolish-effect-rule-20261209",
+            "breadth-7.1g-rune-demolish-effect-rule-20261209",
+            "wide5-3.2-rune-demolish-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:electrocute",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "finding": "Three eligible attacks or abilities on same champion in 3s; P secondary and Q marks not automatically distinct.",
+          "residual": "Hit attribution, E activation vs attack and cooldown.",
+          "components": [
+            "damage",
+            "multi_event"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1RPjcSQA1mp-bNL-QgmqQxnXPmwRbE_ym",
+              "label": "Sốc Điện / Electrocute"
+            }
+          ],
+          "historical_rule_ids": [
+            "breadth2-7.2-rune-electrocute-effect-rule-20261209",
+            "runes2-3.5-rune-electrocute-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:empowered-attack",
+          "slots": [
+            "P",
+            "E"
+          ],
+          "finding": "Ready next champion attack gains adaptive packet; E separate.",
+          "residual": "P consumption, retarget and trigger order.",
+          "components": [
+            "attack",
+            "damage"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1M5GV8cLJfKO1GWbr_FLvmP0odA8UC7e1",
+              "label": "Đòn Đánh Cường Hóa"
+            }
+          ],
+          "historical_rule_ids": [
+            "breadth-4.3-rune-empowered-attack-effect-rule-20261209",
+            "runes2-5.1-rune-empowered-attack-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:empowerment",
+          "slots": [
+            "P",
+            "E",
+            "R"
+          ],
+          "finding": "Three consecutive basic attacks vs champion, Q marks not presumed attacks; 8% champion amp persists in combat.",
+          "residual": "P counter, switching target, E amp and same hit.",
+          "components": [
+            "attack",
+            "damage",
+            "amp",
+            "multi_event"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "17Zq0nejnO2z7yigPoJZ-xXfx2dsE4vkR",
+              "label": "Cường Lực / Press the Attack"
+            }
+          ],
+          "historical_rule_ids": [
+            "breadth2-7.1-rune-empowerment-effect-rule-20261209",
+            "breadth2-7.2-rune-empowerment-effect-rule-20261209",
+            "breadth2-5.1-rune-empowerment-effect-rule-20261209",
+            "runes3-6.0d-rune-empowerment-effect-rule-20261209",
+            "runes6-5.1a-empowerment-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:eyeball-collector",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "R"
+          ],
+          "finding": "Champion or epic monster takedown participation grants adaptive stats; R champion credit not epic monster credit.",
+          "residual": "Participation, sample and simultaneous kills.",
+          "components": [
+            "adaptive",
+            "takedown"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "12-qZqBnUoyVL7eZ32aQFObOkvBjaEBUq",
+              "label": "Thu Thập Nhãn Cầu / Eyeball Collection"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-7.1-eyeball-collector-effect-rule-20261209",
+            "runes1-7.2-eyeball-collector-effect-rule-20261209",
+            "runes2-4.3-rune-eyeball-collector-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:first-strike",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "finding": "Initiation within .25s, 3s bonus true packet 7%, melee gold 60% of accepted bonus damage; separate native E.",
+          "residual": "Combat start, Q timing, proc exclusions.",
+          "components": [
+            "damage",
+            "threshold"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "15DrDFaPEfcrynX02kbXYeuk5lPdyNlFM",
+              "label": "Đòn Phủ Đầu / First Strike"
+            },
+            {
+              "file_id": "1aY0TJcHE480lAwz7EmF8yi6FWL1iUIA-",
+              "label": "Đòn Phủ Đầu / First Strike"
+            }
+          ],
+          "historical_rule_ids": [
+            "parameter-7.2-rune-first-strike-effect-rule-20261209",
+            "runes2-7.1-rune-first-strike-effect-rule-20261209",
+            "runes2-4.3-rune-first-strike-effect-rule-20261209",
+            "runes2-5.1a-rune-first-strike-effect-rule-20261209",
+            "runes2-5.3d-rune-first-strike-effect-rule-20261209",
+            "runes2-6.3c-rune-first-strike-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:fleet-footwork",
+          "slots": [
+            "P",
+            "Q",
+            "W",
+            "R"
+          ],
+          "finding": "Charge 100 via movement/attack/ability, heal/speed/AS on eligible proc; melee minion/monster heal .35. Q travel not proven charge.",
+          "residual": "Charge increment, P/Q multiplicity, AS duration.",
+          "components": [
+            "attack",
+            "as",
+            "heal",
+            "speed",
+            "resource",
+            "charge"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1ysEXjZk-nrvTbV500zBm1QTkMmvyC8jm",
+              "label": "Bước Chân Thần Tốc / Fleet Footwork"
+            }
+          ],
+          "historical_rule_ids": [
+            "parameter-7.2-rune-fleet-footwork-effect-rule-20261209",
+            "wide5-3.2-rune-fleet-footwork-effect-rule-20261209",
+            "wide5-3.3-rune-fleet-footwork-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:font-of-life",
+          "slots": [
+            "P",
+            "Q",
+            "W"
+          ],
+          "finding": "Champion hit candidate, nearby ally and health predicates required; W self heal alone not hit. Melee 1.3 multiplier.",
+          "residual": "Range, full-health logic and P/Q attribution.",
+          "components": [
+            "heal",
+            "ally_heal"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1A1E7V_fBURxm25YaMiYbfv0KCzKXvK3r",
+              "label": "Suối Nguồn Sinh Mệnh / Font of Life"
+            },
+            {
+              "file_id": "12OFUuqae9o8xyk_vXeRyzNnP41Jd3GAG",
+              "label": "Suối Nguồn Sinh Mệnh / Font of Life"
+            }
+          ],
+          "historical_rule_ids": [
+            "breadth-7.2-rune-font-of-life-effect-rule-20261209",
+            "breadth2-7.1-rune-font-of-life-effect-rule-20261209",
+            "runes3-2.3-rune-font-of-life-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:gathering-storm",
+          "slots": [
+            "P",
+            "Q",
+            "W",
+            "E"
+          ],
+          "finding": "Timed adaptive totals; at minute 15 AD14 or AP28 if corresponding bucket selected.",
+          "residual": "Adaptive selection, E AD recursion and sampling.",
+          "components": [
+            "adaptive"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1A2aFj4QOI920BwwR5bPfPD03iY5muGtI",
+              "label": "Cuồng Phong Tích Tụ / Gathering Storm"
+            },
+            {
+              "file_id": "1A1wQM-w5xIIvA18n9O7u-c1ITFtsBME4",
+              "label": "Cuồng Phong Tích Tụ / Gathering Storm"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-7.1-gathering-storm-effect-rule-20261209",
+            "runes3-2.3-rune-gathering-storm-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:grasp-of-the-undying",
+          "slots": [
+            "P",
+            "E"
+          ],
+          "finding": "Three-second combat gate then next champion basic attack; magic rune damage, heal and permanent HP separate.",
+          "residual": "HP icon basis, P secondary and ordering.",
+          "components": [
+            "attack",
+            "damage",
+            "heal",
+            "health"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "16ruRlz4YyvsqgghTcYF_0SkFzDRzquIZ",
+              "label": "Grasp of the Undying / Quyền Năng Bất Diệt"
+            }
+          ],
+          "historical_rule_ids": [
+            "parameter-7.3b-rune-grasp-of-the-undying-effect-rule-20261209",
+            "wide5-3.3-rune-grasp-of-the-undying-effect-rule-20261209",
+            "runes2-7.2-rune-grasp-of-the-undying-effect-rule-20261209",
+            "runes2-6.0-rune-grasp-of-the-undying-effect-rule-20261209",
+            "runes3-3.2-rune-grasp-of-the-undying-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:guardian",
+          "slots": [
+            "Q",
+            "W"
+          ],
+          "finding": "Ally proximity or ally-targeted ability opens protection; W self heal not ally targeting; incoming threshold distinct from Q denial/W mitigation.",
+          "residual": "Threshold, shield timing, ally selection.",
+          "components": [
+            "shield",
+            "ally_shield",
+            "damage_reactive"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "16ruRlz4YyvsqgghTcYF_0SkFzDRzquIZ",
+              "label": "Guardian / Người Bảo Hộ"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-7.1-guardian-effect-rule-20261209",
+            "runes1-7.2-guardian-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:hextech-flashtraption",
+          "slots": [
+            "Q",
+            "W"
+          ],
+          "finding": "Spell replacement while Flash cooling, channel up to 2s; Q relocation not substitute.",
+          "residual": "Channel cancellation and cast overlap.",
+          "components": [
+            "relocation"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1QrQpAQMGZt1Z5t0SlzH_myzlbgnBWz8C",
+              "label": "Tốc Biến Ma Thuật / Hexflash"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-7.2-hextech-flashtraption-effect-rule-20261209",
+            "runes1-4.3-hextech-flashtraption-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:hubris",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "R"
+          ],
+          "finding": "Eligible takedown within 3s of damaging champion grants temporary adaptive force 5+accepted takedown count.",
+          "residual": "Refresh, count basis and R credit.",
+          "components": [
+            "adaptive",
+            "takedown"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1eJOkDPHgAKmRRoucsMnrLZjJLS-A3yy5",
+              "label": "Nguyệt Quế Cao Ngạo"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-7.1-hubris-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:ice-overlord",
+          "slots": [
+            "R"
+          ],
+          "finding": "Outgoing champion immobilization required; R immunity cannot trigger.",
+          "residual": "External CC ownership, ice unit ambiguity.",
+          "components": [
+            "damage",
+            "defense",
+            "cc",
+            "cc_trigger",
+            "resist",
+            "resist_scale",
+            "slow"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1aY0TJcHE480lAwz7EmF8yi6FWL1iUIA-",
+              "label": "Bá Chủ Vùng Băng"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-7.1-ice-overlord-effect-rule-20261209",
+            "runes1-7.2-ice-overlord-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:ixtali-seedjar",
+          "slots": [
+            "Q",
+            "R"
+          ],
+          "finding": "Plant seed replaces trinket; blast cone displacement independent of Q/R.",
+          "residual": "Plant attribution, cast availability, movement state.",
+          "components": [
+            "plant_vision"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1A1wQM-w5xIIvA18n9O7u-c1ITFtsBME4",
+              "label": "Lọ Đựng Hạt Ixtal / Ixtali Seedjar"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-7.1-ixtali-seedjar-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:last-stand",
+          "slots": [
+            "P",
+            "E",
+            "W"
+          ],
+          "finding": "Own HP <60% gates attack damage amp, max below 30%; W changes later HP context.",
+          "residual": "HP sample, attack class and E true eligibility.",
+          "components": [
+            "amp",
+            "threshold",
+            "own_threshold"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "19HQ2fYeqE1nmDz2rjTQ6SDFlrHtHnmYl",
+              "label": "Chốt Chặn Cuối Cùng / Last Stand"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-4.3-last-stand-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:legend-alacrity",
+          "slots": [
+            "P",
+            "R"
+          ],
+          "finding": "Base 3% plus up to 18% additional AS; affects cadence not passive threshold.",
+          "residual": "Stack conversion, cap and P cadence.",
+          "components": [
+            "attack",
+            "as",
+            "takedown"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1RiOog0JWUoGybUjtFto5kndqPFwdW-Em",
+              "label": "Huyền Thoại: Tốc Độ Đánh / Legend: Alacrity"
+            }
+          ],
+          "historical_rule_ids": [
+            "accel-7.3-rune-legend-alacrity-effect-rule-20261209",
+            "runes2-7.2-rune-legend-alacrity-effect-rule-20261209",
+            "runes2-4.3-rune-legend-alacrity-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:legend-bloodline",
+          "slots": [
+            "P",
+            "Q",
+            "E",
+            "W"
+          ],
+          "finding": "Base 1% plus up to 7% additional omnivamp; separate W heal.",
+          "residual": "Stack conversion, AoE/true eligibility and healing order.",
+          "components": [
+            "heal",
+            "takedown",
+            "damage_vamp"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1RiOog0JWUoGybUjtFto5kndqPFwdW-Em",
+              "label": "Huyền Thoại: Hút Máu / Legend: Bloodline"
+            }
+          ],
+          "historical_rule_ids": [
+            "breadth-4.3-rune-legend-bloodline-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:legend-haste",
+          "slots": [
+            "Q",
+            "W",
+            "E",
+            "R"
+          ],
+          "finding": "Up to 15 haste; normal cooldown transformation distinct from Q flat refund and R reset.",
+          "residual": "Stack conversion, cooldown sample and order.",
+          "components": [
+            "haste",
+            "takedown"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1RiOog0JWUoGybUjtFto5kndqPFwdW-Em",
+              "label": "Huyền Thoại: Gia Tốc / Legend: Haste"
+            }
+          ],
+          "historical_rule_ids": [
+            "accel-7.3-rune-legend-haste-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:lethal-tempo",
+          "slots": [
+            "P",
+            "E",
+            "R"
+          ],
+          "finding": "Six 6% melee AS stacks =36% before other stats; cap projectile separate adaptive packet scaling with bonus AS.",
+          "residual": "P secondary/Q count, projectile cadence, AS cap and bucket.",
+          "components": [
+            "attack",
+            "damage",
+            "as",
+            "multi_event"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "17Zq0nejnO2z7yigPoJZ-xXfx2dsE4vkR",
+              "label": "Nhịp Độ Chết Người / Lethal Tempo"
+            }
+          ],
+          "historical_rule_ids": [
+            "core-c2c3-7.3-lethal-tempo-rule-20261209",
+            "wide5-3.2-rune-lethal-tempo-effect-rule-20261209",
+            "runes6-5.0-lethal-tempo-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:manaflow-band",
+          "slots": [
+            "P",
+            "Q",
+            "E"
+          ],
+          "finding": "Ability or empowered attack champion hit +30 max mana to 300; Q candidate; E cast alone not hit, P empowered classification unknown.",
+          "residual": "Dedup, cooldown not shown, current mana.",
+          "components": [
+            "resource"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1fcIcY7VwfhKKGqN7D5UknuaGr0SzvfOT",
+              "label": "Dải Băng Năng Lượng / Manaflow Band"
+            },
+            {
+              "file_id": "1QrQpAQMGZt1Z5t0SlzH_myzlbgnBWz8C",
+              "label": "Dải Băng Năng Lượng / Manaflow Band"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes2-7.1-rune-manaflow-band-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:nimbus-cloak",
+          "slots": [
+            "R"
+          ],
+          "finding": "Summoner cast grants 10–40% speed for 3s; R cast not summoner cast.",
+          "residual": "Cooldown mapping, speed cap and overlap.",
+          "components": [
+            "speed"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1A2aFj4QOI920BwwR5bPfPD03iY5muGtI",
+              "label": "Áo Choàng Mây / Nimbus Cloak"
+            },
+            {
+              "file_id": "1A1wQM-w5xIIvA18n9O7u-c1ITFtsBME4",
+              "label": "Áo Choàng Mây / Nimbus Cloak"
+            }
+          ],
+          "historical_rule_ids": [
+            "wide5-3.2-rune-nimbus-cloak-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:nullifying-orb",
+          "slots": [
+            "Q",
+            "W"
+          ],
+          "finding": "Champion damage drops own HP below 35%, shield 4s; W may change crossing, Q not shield.",
+          "residual": "Threshold, pending damage and W/shield order.",
+          "components": [
+            "shield",
+            "threshold",
+            "damage_reactive",
+            "own_threshold"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1YdLUCj7JOVl-UZoSnz_Xa3XDbNy9V4xe",
+              "label": "Quả Cầu Hư Không / Nullifying Orb"
+            }
+          ],
+          "historical_rule_ids": [
+            "breadth-3.2-rune-nullifying-orb-effect-rule-20261209",
+            "breadth-4.3-rune-nullifying-orb-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:overgrowth",
+          "slots": [
+            "W"
+          ],
+          "finding": "Three nearby minion/monster kills per +3 max HP, 30 stacks grants 3% extra max HP; W missing-HP fraction changes.",
+          "residual": "Radius, HP basis and current HP adjustment.",
+          "components": [
+            "health"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1PLImSGvqH5WR5DsEVMZtex0bkJtFv_lE",
+              "label": "Lan Tràn / Overgrowth"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-7.2-overgrowth-effect-rule-20261209",
+            "runes1-4.3-overgrowth-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:perseverance",
+          "slots": [
+            "Q",
+            "W",
+            "R"
+          ],
+          "finding": "10% tenacity; immobilization grants 10–15 resistances for 1.5s, refresh; R slow immunity not all CC immunity.",
+          "residual": "CC classification, Q targetability, W mitigation.",
+          "components": [
+            "defense",
+            "cc_trigger",
+            "resist",
+            "tenacity"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1PLImSGvqH5WR5DsEVMZtex0bkJtFv_lE",
+              "label": "Bền Bỉ"
+            }
+          ],
+          "historical_rule_ids": [
+            "breadth-7.2-rune-perseverance-effect-rule-20261209",
+            "runes2-4.2-rune-perseverance-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:phase-rush",
+          "slots": [
+            "P",
+            "Q",
+            "R"
+          ],
+          "finding": "Three champion hits in 4s, 10 basic haste and 20% basic remaining cooldown reduction; R speed independent.",
+          "residual": "P/Q count and order with Q flat/R proportional refunds.",
+          "components": [
+            "speed",
+            "haste",
+            "multi_event",
+            "slow_resist"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "15DrDFaPEfcrynX02kbXYeuk5lPdyNlFM",
+              "label": "Tăng Tốc Pha / Phase Rush"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-7.2-phase-rush-effect-rule-20261209",
+            "runes1-3.5-phase-rush-effect-rule-20261209",
+            "runes3-2.3-rune-phase-rush-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:relentless-hunter",
+          "slots": [
+            "R"
+          ],
+          "finding": "Out-of-combat flat MS 10+2 per eligible kill up to five; R cast not proven combat entry.",
+          "residual": "Kill vs participation, combat timeout and cap.",
+          "components": [
+            "speed",
+            "takedown"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "12-qZqBnUoyVL7eZ32aQFObOkvBjaEBUq",
+              "label": "Thợ Săn Tàn Nhẫn / Relentless Hunter"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-7.1-relentless-hunter-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:revitalize",
+          "slots": [
+            "W"
+          ],
+          "finding": "5% heal/shield power and additional effect below 40%; W direct self heal candidate.",
+          "residual": "Self eligibility, extra multiplier, pre-tick HP.",
+          "components": [
+            "sustain_amp",
+            "threshold",
+            "own_threshold"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1PLImSGvqH5WR5DsEVMZtex0bkJtFv_lE",
+              "label": "Tiếp Sức / Revitalize"
+            }
+          ],
+          "historical_rule_ids": [
+            "breadth-4.3-rune-revitalize-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:scorch",
+          "slots": [
+            "Q"
+          ],
+          "finding": "Champion ability damage triggers delayed magic packet; 8s cooldown; E on-hit not automatically ability hit.",
+          "residual": "Q mark attribution, death before delay, E class.",
+          "components": [
+            "damage"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1A2aFj4QOI920BwwR5bPfPD03iY5muGtI",
+              "label": "Thiêu Rụi / Scorch"
+            }
+          ],
+          "historical_rule_ids": [
+            "breadth2-3.2-rune-scorch-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:second-wind",
+          "slots": [
+            "Q",
+            "W"
+          ],
+          "finding": "Champion damage triggers heal over 5s, melee multiplier 2; W heal changes missing HP context.",
+          "residual": "Refresh, HP snapshot, zero damage.",
+          "components": [
+            "heal",
+            "threshold",
+            "damage_reactive",
+            "own_threshold"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1YdLUCj7JOVl-UZoSnz_Xa3XDbNy9V4xe",
+              "label": "Ngọn Gió Thứ Hai / Second Wind"
+            }
+          ],
+          "historical_rule_ids": [
+            "parameter-2.3-rune-second-wind-effect-rule-20261209",
+            "parameter-3.0b-rune-second-wind-effect-rule-20261209",
+            "parameter-7.2-rune-second-wind-effect-rule-20261209",
+            "runes3-4.1b-rune-second-wind-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:sudden-impact",
+          "slots": [
+            "Q"
+          ],
+          "finding": "Q relocation candidate if accepted dash/leap/teleport/stealth predicate; untargetability itself not stealth; next hit 4s.",
+          "residual": "Q relocation classification, same mark and level bonuses.",
+          "components": [
+            "damage",
+            "relocation"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1M5GV8cLJfKO1GWbr_FLvmP0odA8UC7e1",
+              "label": "Tác Động Bất Chợt / Sudden Impact"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-7.2-sudden-impact-effect-rule-20261209",
+            "runes1-6.0-sudden-impact-effect-rule-20261209",
+            "runes2-3.5-rune-sudden-impact-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:transcendence",
+          "slots": [
+            "Q",
+            "W",
+            "E"
+          ],
+          "finding": "5 haste at level 1 and 5; level 9 basic hit 8% remaining cooldown refund, 8s ICD; Q candidate; W heal/E cast not hits.",
+          "residual": "Hitting vs all cooldowns, P/Q/E event and order.",
+          "components": [
+            "haste",
+            "cooldown_refund"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1P6PibI0SDCSFvEXWo6rqafUX_mqBksuz",
+              "label": "Thăng Tiến Sức Mạnh / Transcendence"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-7.2-transcendence-effect-rule-20261209",
+            "runes2-4.2-rune-transcendence-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:triumph",
+          "slots": [
+            "P",
+            "Q",
+            "R",
+            "W"
+          ],
+          "finding": "Eligible takedown restores 10% missing HP, 10% max mana, +35 MS for 2s; R reset distinct; W alters HP sample.",
+          "residual": "Credit, HP sample, simultaneous kills and speed cap.",
+          "components": [
+            "heal",
+            "speed",
+            "resource",
+            "takedown"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "15IZ6UO36tKjYtOLQ0M-aUpWvHWO76bPH",
+              "label": "Đắc Thắng / Triumph"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-7.1-triumph-effect-rule-20261209",
+            "runes2-4.3-rune-triumph-effect-rule-20261209",
+            "runes3-3.0b-rune-triumph-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:tyrant",
+          "slots": [
+            "P",
+            "E"
+          ],
+          "finding": "Enemy HP <50% attack candidate from historical trigger plus owner threshold, distinct adaptive packet.",
+          "residual": "Current trigger incomplete, P and Q classification.",
+          "components": [
+            "attack",
+            "damage",
+            "threshold",
+            "enemy_threshold"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "1eJOkDPHgAKmRRoucsMnrLZjJLS-A3yy5",
+              "label": "Bạo Chúa"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-6.3a-tyrant-effect-rule-20261209",
+            "runes1-7.2-tyrant-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:unshakeable",
+          "slots": [
+            "W",
+            "R"
+          ],
+          "finding": "Nearby count 3%+2% resistances per champion up to three =9%; cap slow resistance distinct from R immunity.",
+          "residual": "Resistance bucket, radius and W/R ordering.",
+          "components": [
+            "defense",
+            "resist",
+            "slow_resist"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "12OFUuqae9o8xyk_vXeRyzNnP41Jd3GAG",
+              "label": "Vững Vàng"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-6.3a-unshakeable-effect-rule-20261209",
+            "runes1-7.2-unshakeable-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "rune_id": "rune:zombie-ward",
+          "slots": [
+            "P",
+            "E"
+          ],
+          "finding": "Enemy ward destruction participation grants ward and adaptive stats; R champion takedown not ward event.",
+          "residual": "P secondary/E ward eligibility and sampling.",
+          "components": [
+            "adaptive",
+            "plant_vision"
+          ],
+          "owner_refs": [
+            {
+              "file_id": "12-qZqBnUoyVL7eZ32aQFObOkvBjaEBUq",
+              "label": "Mắt Thây Ma / Zombie Ward"
+            }
+          ],
+          "historical_rule_ids": [
+            "runes1-7.1-zombie-ward-effect-rule-20261209",
+            "runes1-7.2-zombie-ward-effect-rule-20261209",
+            "runes2-4.3-rune-zombie-ward-effect-rule-20261209"
+          ],
+          "actual_result": null,
+          "current_admission": false
+        }
+      ],
+      "conditional_examples": [
+        {
+          "id": "Lethal Tempo",
+          "expression": "6*.06=.36",
+          "conditions": "accepted 6 stacks, before caps"
+        },
+        {
+          "id": "Battle Zeal",
+          "expression": "3*.014=.042",
+          "conditions": "accepted 3 steps, eligible basic ability damage"
+        },
+        {
+          "id": "Brutal",
+          "expression": "5+.06*100+.03*0=11",
+          "conditions": "eligible attack, bonus AD100/AP0"
+        },
+        {
+          "id": "Demolish",
+          "expression": "85+.28*2000=645",
+          "conditions": "eligible melee third turret attack, max HP2000, raw"
+        },
+        {
+          "id": "Triumph",
+          "expression": ".1*800=80 HP; .1*1200=120 mana",
+          "conditions": "eligible takedown, missing HP800/max mana1200"
+        },
+        {
+          "id": "Phase Rush Q",
+          "expression": "0.8*(10-1)=7.2s vs 0.8*10-1=7s",
+          "conditions": "both refunds accepted; no elapsed time or chosen order"
+        },
+        {
+          "id": "Axiom Arcanist",
+          "expression": ".93*40=37.2s",
+          "conditions": "eligible takedown, R remaining 40s"
+        },
+        {
+          "id": "Font of Life",
+          "expression": "1.3*(.01*2000+.05*100)=32.5 self; 1.3*(.015*2000+.05*100)=45.5 ally",
+          "conditions": "eligible hit/ally conditions, max HP2000/AP100"
+        }
+      ],
+      "metrics": {
+        "catalog": 52,
+        "owner_matched": 52,
+        "reviewed": 52,
+        "unreviewed": 0,
+        "slot_links": 125,
+        "new_ledger_records": 0,
+        "current_admissions": 0,
+        "verified_gameplay": 0,
+        "new_external_reads": 0
+      },
+      "acceptance": {
+        "state": "bounded_documentary_review_candidate",
+        "remaining": "P/Q hit dedup, E damage class, thresholds/order, legality and event scope; all residuals preserved",
+        "next": "After exact CI, targeted new source follow-up where plausible; Yi × spell then same-owner multi-component."
       },
       "external_empirical_deferred": true,
       "runtime_activation_allowed": false,
